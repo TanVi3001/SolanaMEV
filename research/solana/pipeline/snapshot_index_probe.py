@@ -4,10 +4,12 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -23,6 +25,14 @@ FIELDS = "nextPageToken,items(name,size,generation,md5Hash,storageClass,updated)
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(8 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def list_epoch_objects(epoch: int, max_results: int) -> dict[str, Any]:
@@ -117,9 +127,12 @@ def write_report(path: Path, payload: dict[str, Any]) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--epochs", type=int, nargs="+", required=True)
+    scope = parser.add_mutually_exclusive_group(required=True)
+    scope.add_argument("--epochs", type=int, nargs="+")
+    scope.add_argument("--manifest", type=Path, help="M2-02 sampling manifest with selected_epochs[].epoch")
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--max-results", type=int, default=1000)
+    parser.add_argument("--request-delay-seconds", type=float, default=0.25)
     return parser.parse_args()
 
 
@@ -127,16 +140,46 @@ def main() -> int:
     args = parse_args()
     if args.max_results < 1 or args.max_results > 1000:
         raise SystemExit("--max-results must be between 1 and 1000")
-    epochs = list(dict.fromkeys(args.epochs))
+    if args.request_delay_seconds < 0 or args.request_delay_seconds > 10:
+        raise SystemExit("--request-delay-seconds must be between 0 and 10")
+    input_manifest: dict[str, Any] | None = None
+    if args.manifest:
+        manifest_path = args.manifest.resolve()
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        selected = manifest.get("selected_epochs")
+        if not isinstance(selected, list) or not selected:
+            raise SystemExit("manifest must contain a non-empty selected_epochs list")
+        epochs = [int(item["epoch"]) for item in selected]
+        input_manifest = {
+            "path": str(manifest_path),
+            "sha256": sha256_file(manifest_path),
+            "selected_epoch_count": len(epochs),
+        }
+    else:
+        epochs = list(args.epochs)
+    epochs = list(dict.fromkeys(epochs))
     if any(epoch < 0 for epoch in epochs):
         raise SystemExit("epoch values must be non-negative")
-    results = [list_epoch_objects(epoch, args.max_results) for epoch in epochs]
+    results = []
+    for index, epoch in enumerate(epochs):
+        results.append(list_epoch_objects(epoch, args.max_results))
+        if args.request_delay_seconds and index + 1 < len(epochs):
+            time.sleep(args.request_delay_seconds)
+    script_path = Path(__file__).resolve()
     payload = {
         "schema_version": "m2-03.snapshot-index-probe.v1",
         "checked_at_utc": utc_now(),
         "source": "Google Cloud Storage JSON API object listing for the public Marinade snapshot bucket",
         "bucket": BUCKET,
         "scope_note": "Metadata-only object listing; no snapshot, stakes, validator, or schedule object bodies were downloaded.",
+        "requested_epochs": epochs,
+        "input_manifest": input_manifest,
+        "probe_implementation": {
+            "path": str(script_path),
+            "sha256": sha256_file(script_path),
+            "python_version": sys.version.split()[0],
+            "request_delay_seconds": args.request_delay_seconds,
+        },
         "results": results,
     }
     write_report(args.report, payload)
