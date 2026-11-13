@@ -197,6 +197,8 @@ python research\solana\pipeline\bam_history.py `
 
 The expanded `validator-history-program-accounts` panel enumerated 3,711 initialized Jito ValidatorHistory accounts in a finalized `getProgramAccounts` snapshot at context slot 468,945,945. All 3,711 account histories were fetched, and PDA mappings were checked against the vote-account keys. Its 349 x 3,711 frame has 28.55% observed BAM status; all 3,711 cells at epoch 854 remain unknown (3,048 unset and 663 missing). In the 40 M2-02 epochs, status coverage is 26.77%. A cross-check of 236,971 cells for 679 accounts shared with the old panel matched exactly for both status and client type. This reduces dependence on current-validator membership but does not reconstruct a complete historical validator universe or enable DiD. See the [expanded-panel summary](evidence/m2-04/m2-04-program-panel-summary-20261113.json) and [epoch coverage](evidence/m2-04/m2-04-program-panel-epoch-coverage-20261113.csv).
 
+An aggregate cross-tab of `client_type_id=6` against direct BAM status found 74,740 client-label rows across 710 accounts; 820 of those rows have direct status `not_connected`, and 30,372 are unknown. The earliest such client label in this panel is e832 for one account, with unknown BAM status; this is not a network-wide adoption date. See the [client/BAM signal report](evidence/m2-04/m2-04-client-bam-signal-20261113.json) and [analysis script](../validation/analyze_m2_04_client_bam_signal.py).
+
 Reproduce or resume the expanded collection with:
 
 ```powershell

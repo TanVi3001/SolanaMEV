@@ -116,3 +116,29 @@ python research\solana\pipeline\bam_history.py `
   --resume-dir research\solana\data\raw\m2-04\run-20261113T133819Z `
   --batch-size 20 --request-delay-seconds 0.75
 ```
+
+## Client-type 6 cross-check against direct BAM status — 2026-11-13
+
+A new aggregate-only analysis compares `client_type_id=6` with the direct on-chain `bam_status` field across all 1,295,139 rows in the saved 3,711-account × 349-epoch program-account panel. The script verifies the gzip input hash, row/account/epoch counts, direct BAM status totals, and client-type coverage against the checksum-verified M2-04 program-panel summary. It emits epoch aggregates only; no vote-account identities are included in the committed report.
+
+| Measure | Result | Interpretation |
+| --- | ---: | --- |
+| Rows labeled `client_type_id=6` | 74,740 across 710 of 3,711 panel accounts | Client-type observations are sparse relative to the panel. |
+| Earliest observed label in this panel | Epoch 832; one account's first observed row | Lower bound within this current program-account panel, not network-wide adoption. At e832 and candidate e854, that row's direct BAM status is unknown. |
+| Direct status among all e6 client-label rows | 43,548 connected; 820 not connected; 30,372 unknown | `client_type_id=6` is not equivalent to `is_bam_connected=1`; keep software label and direct connection status separate. |
+| Epoch 964 e6 client-label rows | 352 total: 346 connected, 6 not connected, 0 unknown | Even where both fields are observed, the labels differ for some rows. |
+
+This finding does not establish BAM's first network-wide adoption or validate epoch 854 as the treatment boundary. Unknown status remains unknown; the panel also excludes validators whose history accounts are absent from the saved finalized snapshot. M2-04 remains **Chờ kiểm chứng** and the S-01 treatment window remains unresolved.
+
+- [Aggregate signal report](m2-04-client-bam-signal-20261113.json), SHA-256 `0e8ce28af148cd42ed92f252f91d9e70e484a060a35c3fb09a2ec943608fd5db`.
+- [Reproducible analysis script](../../validation/analyze_m2_04_client_bam_signal.py), SHA-256 `927f8b2cfc5d8ac139e499ec4ab22798de30b6cb6607ab9dd7d09da1aa0e18ac`.
+- Input gzip SHA-256 `5e390ae32e19474f9ee856b7594e1f420c6a505a1f9c65cc4c05f51a8e01a2cd`; the identity-level CSV remains in ignored local `research/solana/data/`.
+
+Reproduce with the existing environment, using the saved local panel only:
+
+```powershell
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  python /repo/research/solana/validation/analyze_m2_04_client_bam_signal.py
+```
