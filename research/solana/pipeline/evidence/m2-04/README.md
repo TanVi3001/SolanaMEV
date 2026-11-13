@@ -27,6 +27,12 @@ The on-chain layout and sentinel semantics come from the [Jito Validator History
 
 The on-chain flag is not absorbing in the observed adjacent pairs. No validator can be classified as fully observed never-treated, and there are zero prefix-complete not-yet-treated cells under the draft window. Therefore **M4 DiD cohorts are not ready**. This is a data-coverage result; it does not estimate causal effects.
 
+## S-01 launch-window cross-check — 2026-11-13
+
+The S-01 protocol-timeline verification compared the 2025-09-25 BAM early-mainnet announcement with this validator-history panel. The project maps that date to epoch 854, but the panel has **0/699 BAM statuses observed** there: 0 connected, 0 not connected, and 699 unknown. Client type is present for 552/699 accounts; it is not a proxy for the BAM connection bit. The first epoch with any BAM status in this current-survivor panel is epoch 964 (629/699 observed: 301 connected, 328 not connected, 70 unknown). This does not identify networkwide first adoption because the panel excludes validators that exited before the current snapshot.
+
+Consequently epoch 854 is not a usable validated BAM treatment boundary from this source. Unknown cells remain unknown, not untreated. See the [S-01 protocol timeline](../../validation/protocol-timeline-20261113.md) and its [machine-readable RPC evidence](../../validation/protocol-timeline-20261113.json).
+
 ## Artifacts and integrity
 
 Only compact aggregate evidence is committed. The identity-level panel, account responses, and full validator–epoch export remain in ignored local `research/solana/data/` paths.
@@ -61,4 +67,5 @@ python research\solana\pipeline\bam_history.py `
 - S-01 still needs to verify protocol/treatment windows and approve the design interval.
 - The snapshot does not cover validators that exited before collection; historical survivor bias remains.
 - Missing/unset epochs are unknown, not non-adoption. Account history has 32.39% status coverage over this frame.
+- Epoch 854 (BAM launch-announcement candidate) has no observed BAM status in the 699-account survivor panel; first observed status in this panel is epoch 964, not a networkwide adoption date.
 - The available output supports describing direct on-chain BAM history where observed, but it does not meet the Notion completion gate for reliable treated/control cohort construction. M2-04 remains **Chờ kiểm chứng**.
