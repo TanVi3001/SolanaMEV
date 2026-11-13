@@ -247,3 +247,9 @@ retention floor. This is limited source-availability evidence; it does not
 replace a full slot-to-leader mapping or establish that no other archive can
 provide one. The reproducible probe and report are documented in the
 [M2-03 evidence note](evidence/m2-03/README.md).
+
+A bounded review of other public sources found no free independent source with
+the required historical slot-level mapping, including skipped slots. The
+review distinguishes aggregate validator history and produced-block datasets
+from a complete schedule and is recorded in
+[alternative-schedule-source-review-20261113.md](evidence/m2-03/alternative-schedule-source-review-20261113.md).

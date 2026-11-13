@@ -208,3 +208,21 @@ is `ec0b73e81f1649a6659858004454cc085b55dad330be35ba7b7bc0a823168e20`.
 The method contracts are documented for [`getSlotLeaders`](https://solana.com/docs/rpc/http/getslotleaders)
 and [`getBlockProduction`](https://solana.com/docs/rpc/http/getblockproduction).
 This does not supply any missing schedule or change M2-03's status.
+
+## Alternative public-source review — 2026-11-13
+
+A bounded documentation review found no free independent source that provides
+an exact historical leader assignment for every slot, including slots without
+a produced block. DexData's endpoint is limited to the current and next epoch
+and requires a key. Mostly Right publishes validator-epoch aggregates such as
+assigned/produced/skipped counts through e1052, but not a slot map; its stated
+source is Marinade snapshots and its usage rights are unspecified. Solarchive
+publishes transaction/account/token Parquet but no documented scheduled-leader
+table. Bitquery's full exports are paid; aggregate block data still cannot
+assign leaders to skipped slots. The service/source limitations are recorded
+in [alternative-schedule-source-review-20261113.md](alternative-schedule-source-review-20261113.md).
+
+This search is bounded, so it does not prove that no suitable archive exists.
+No API key was used and no third-party datasets were downloaded. A paid or
+authorized archive, or approved snapshot processing capacity, remains needed
+for missing slot-level schedules. S-01 must still lock the selected frame.
