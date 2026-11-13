@@ -4,6 +4,8 @@
 
 **M1: Hoàn thành theo phạm vi có fallback được chấp thuận.** Cả năm subtasks đã có bằng chứng; M1-04 dùng public RPC cho cùng cửa sổ 2.000 slot vì Dune view-only. Dune-specific discrepancy vẫn chưa đo, và không được ghi như kết quả Dune. Quota, SSH/VPN, Slurm, GPU/MIG và hiệu chỉnh 48–60 MIG-hour vẫn thuộc S-05.
 
+**M2: Đang triển khai theo gate.** M2-03 đã hoàn tất một pilot nguồn leader schedule cho ba epoch, nhưng chưa chốt Tier A/B vì S-01 còn mở. M2-05 có planner/job-array/checkpoint/manifest và synthetic smoke; chưa ingest real CAR bằng worker hoặc submit HPC vì source windows và S-05 chưa được xác minh. Xem [M2-03 evidence](pipeline/evidence/m2-03/README.md), [M2-05 evidence](pipeline/evidence/m2-05/README.md) và [J1 job guide](jobs/README.md).
+
 ## Tiến độ pipeline
 
 - **M1-01 — Môi trường:** hoàn thành; build Apptainer và smoke test dataset mẫu đã chạy trên máy local. HPC/GPU/MIG chưa được xác minh.

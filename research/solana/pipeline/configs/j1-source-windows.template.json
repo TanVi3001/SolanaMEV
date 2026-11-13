@@ -1,0 +1,9 @@
+{
+  "schema_version": "j1.source-windows.v1",
+  "plan_id": "replace-with-reviewed-m2-window-manifest-id",
+  "sampling": {
+    "design": "record-the-approved-sampling-design-here",
+    "seed": null
+  },
+  "windows": []
+}

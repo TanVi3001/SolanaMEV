@@ -32,6 +32,9 @@ htmlcov/
 /research/solana/data/raw/
 /research/solana/data/derived/
 /research/solana/artifacts/runs/
+/research/solana/jobs/logs/
+/research/solana/data/tmp/
+/research/solana/data/derived/j1_ranges/
 
 # Local machine inventory may contain user paths; use the summarized report instead.
 /research/solana/validation/m1-05-local-storage-*.json

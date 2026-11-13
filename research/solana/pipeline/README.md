@@ -124,6 +124,21 @@ The detailed status, source availability, and limitations are in the
 S-01 has not locked the final event windows, and 1020/1024 are unavailable from
 the checked historical endpoints.
 
+## M2-05 J1 job array, checkpoint and manifest
+
+`j1_jobs.py` compiles a reviewed source-window manifest into deterministic
+array units of at most approximately 10,000 requested slots. It pins plan and
+config hashes, rejects overlapping windows within an epoch, tracks unit
+attempts/checkpoints, and validates child QC plus Parquet checksums/row counts
+before publishing each `.tmp` range directory by atomic rename. See the [job
+runner guide](../jobs/README.md) and [M2-05 evidence note](evidence/m2-05/README.md).
+
+The offline smoke passed using only synthetic rows and a stub worker subprocess;
+it made no RPC calls and submitted no HPC jobs. It validates retry/resume and
+the output publisher, not real-source throughput or cluster behavior. The real
+source windows remain unapproved pending S-01, and UIT Slurm/storage/Apptainer
+remain unverified pending S-05. M2-05 is therefore waiting for verification.
+
 To independently rerun the local checksum, slot-coverage, signature-uniqueness and Parquet audit on the prepared WSL2 / Apptainer environment:
 
 ```powershell

@@ -1,0 +1,639 @@
+#!/usr/bin/env python3
+"""Create resumable J1 array plans and publish completed range outputs atomically.
+
+Planning is local and has no network side effects. `run-unit` is intended to run
+inside the pinned SolMEV SIF after S-05 has verified the target Slurm profile.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import uuid
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Iterator
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RUN_PILOT = PROJECT_ROOT / "pipeline" / "run_pilot.py"
+DEFAULT_UNIT_SLOTS = 10_000
+DEFAULT_MAX_RANGES = 128
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def json_bytes(payload: Any) -> bytes:
+    return (json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
+
+
+def sha256_bytes(payload: bytes) -> str:
+    return hashlib.sha256(payload).hexdigest()
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(8 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def stable_payload_hash(payload: dict[str, Any], *, hash_key: str) -> str:
+    canonical = dict(payload)
+    canonical.pop(hash_key, None)
+    canonical.pop("created_at_utc", None)
+    return sha256_bytes(json_bytes(canonical))
+
+
+def atomic_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(
+        mode="wb", dir=path.parent, prefix=path.name + ".", suffix=".tmp", delete=False
+    ) as handle:
+        tmp = Path(handle.name)
+        handle.write(json_bytes(payload))
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(tmp, path)
+
+
+def read_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def source_config_path(value: str) -> Path:
+    path = Path(value).expanduser()
+    if not path.is_absolute():
+        path = PROJECT_ROOT / path
+    path = path.resolve()
+    if not path.is_file():
+        raise FileNotFoundError(f"source config does not exist: {path}")
+    return path
+
+
+def relative_config_path(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(PROJECT_ROOT.resolve()).as_posix()
+    except ValueError:
+        return path.resolve().as_posix()
+
+
+def plan_ranges(source_plan_path: Path, output_path: Path, unit_slots: int, max_ranges: int) -> dict[str, Any]:
+    source_plan = read_json(source_plan_path)
+    if source_plan.get("schema_version") != "j1.source-windows.v1":
+        raise ValueError("source window plan schema_version must be 'j1.source-windows.v1'")
+    windows = source_plan.get("windows")
+    if not isinstance(windows, list) or not windows:
+        raise ValueError("source window plan must contain a non-empty windows array")
+    if unit_slots < 1 or max_ranges < 1:
+        raise ValueError("unit slot and range limits must be positive")
+
+    normalized: list[dict[str, Any]] = []
+    window_ids: set[str] = set()
+    overlap_index: dict[int, list[tuple[int, int, str]]] = {}
+    for index, window in enumerate(windows):
+        if not isinstance(window, dict):
+            raise ValueError(f"windows[{index}] must be an object")
+        window_id = str(window.get("window_id") or f"window-{index:05d}")
+        if window_id in window_ids:
+            raise ValueError(f"duplicate window_id: {window_id}")
+        window_ids.add(window_id)
+        epoch = int(window["epoch"])
+        start = int(window["start_slot"])
+        end = int(window["end_slot_exclusive"])
+        if epoch < 0 or start < 0 or end <= start:
+            raise ValueError(f"invalid epoch/slot range in window {window_id}")
+        cohort_id = str(window.get("cohort_id") or window.get("stratum") or "default")
+        stratum = str(window.get("stratum") or cohort_id)
+        config_path = source_config_path(str(window["source_config"]))
+        config = read_json(config_path)
+        if int(config.get("epoch", -1)) != epoch:
+            raise ValueError(f"window {window_id} epoch does not match its source config")
+        config_sha = sha256_file(config_path)
+        span = (start, end, window_id)
+        overlap_index.setdefault(epoch, []).append(span)
+        normalized.append({
+            "window_id": window_id,
+            "cohort_id": cohort_id,
+            "stratum": stratum,
+            "epoch": epoch,
+            "start_slot": start,
+            "end_slot_exclusive": end,
+            "requested_slots": end - start,
+            "source_config": relative_config_path(config_path),
+            "source_config_sha256": config_sha,
+            "sampling_probability": window.get("sampling_probability"),
+            "sampling_cluster_id": window.get("sampling_cluster_id"),
+        })
+
+    for epoch, spans in overlap_index.items():
+        spans.sort()
+        for previous, current in zip(spans, spans[1:]):
+            if current[0] < previous[1]:
+                raise ValueError(
+                    f"overlapping windows within epoch={epoch}: "
+                    f"{previous[2]} and {current[2]}"
+                )
+
+    normalized.sort(key=lambda item: (
+        item["cohort_id"], item["epoch"], item["source_config"], item["start_slot"], item["window_id"]
+    ))
+    segments: list[dict[str, Any]] = []
+    for window in normalized:
+        cursor = window["start_slot"]
+        while cursor < window["end_slot_exclusive"]:
+            end = min(cursor + unit_slots, window["end_slot_exclusive"])
+            range_seed = {
+                "cohort_id": window["cohort_id"],
+                "epoch": window["epoch"],
+                "start_slot": cursor,
+                "end_slot_exclusive": end,
+                "source_config_sha256": window["source_config_sha256"],
+            }
+            segments.append({
+                **range_seed,
+                "range_id": "r-" + sha256_bytes(json_bytes(range_seed))[:16],
+                "stratum": window["stratum"],
+                "window_ids": [window["window_id"]],
+                "sampling_probability": window["sampling_probability"],
+                "sampling_cluster_id": window["sampling_cluster_id"],
+                "source_config": window["source_config"],
+                "requested_slots": end - cursor,
+            })
+            cursor = end
+
+    units: list[dict[str, Any]] = []
+    current: list[dict[str, Any]] = []
+    current_key: tuple[str, str, int, str] | None = None
+    current_count = 0
+
+    def flush() -> None:
+        nonlocal current, current_count
+        if not current:
+            return
+        index = len(units)
+        identity = {
+            "index": index,
+            "cohort_id": current[0]["cohort_id"],
+            "stratum": current[0]["stratum"],
+            "epoch": current[0]["epoch"],
+            "source_config": current[0]["source_config"],
+            "ranges": [row["range_id"] for row in current],
+        }
+        units.append({
+            "index": index,
+            "unit_id": f"u{index:05d}-" + sha256_bytes(json_bytes(identity))[:10],
+            "cohort_id": identity["cohort_id"],
+            "stratum": identity["stratum"],
+            "epoch": identity["epoch"],
+            "source_config": identity["source_config"],
+            "source_config_sha256": current[0]["source_config_sha256"],
+            "requested_slots": current_count,
+            "ranges": current,
+        })
+        current = []
+        current_count = 0
+
+    for segment in segments:
+        key = (segment["cohort_id"], segment["stratum"], segment["epoch"], segment["source_config"])
+        if current and (key != current_key or current_count + segment["requested_slots"] > unit_slots or len(current) >= max_ranges):
+            flush()
+        current_key = key
+        current.append(segment)
+        current_count += segment["requested_slots"]
+    flush()
+
+    payload: dict[str, Any] = {
+        "schema_version": "j1.job-plan.v1",
+        "source_window_plan": relative_config_path(source_plan_path.resolve()),
+        "source_window_plan_sha256": sha256_file(source_plan_path),
+        "source_plan_id": source_plan.get("plan_id"),
+        "sampling": source_plan.get("sampling", {}),
+        "unit_slot_limit": unit_slots,
+        "max_ranges_per_unit": max_ranges,
+        "window_count": len(normalized),
+        "range_count": len(segments),
+        "unit_count": len(units),
+        "total_requested_slots": sum(item["requested_slots"] for item in normalized),
+        "units": units,
+    }
+    payload["plan_sha256"] = stable_payload_hash(payload, hash_key="plan_sha256")
+    payload["created_at_utc"] = utc_now()
+    if output_path.exists():
+        existing = read_json(output_path)
+        if existing.get("plan_sha256") == payload["plan_sha256"]:
+            return {"status": "already_exists", "plan_sha256": payload["plan_sha256"], "unit_count": len(units)}
+        raise FileExistsError(f"refusing to overwrite a different job plan: {output_path}")
+    atomic_json(output_path, payload)
+    return {"status": "created", "plan_sha256": payload["plan_sha256"], "unit_count": len(units), "output": str(output_path)}
+
+
+def validate_plan(plan: dict[str, Any]) -> str:
+    if plan.get("schema_version") != "j1.job-plan.v1":
+        raise ValueError("unsupported job plan schema")
+    expected_hash = stable_payload_hash(plan, hash_key="plan_sha256")
+    if plan.get("plan_sha256") != expected_hash:
+        raise ValueError("job plan SHA-256 does not match its contents")
+    units = plan.get("units")
+    if not isinstance(units, list) or int(plan.get("unit_count", -1)) != len(units):
+        raise ValueError("job plan unit_count does not match units")
+    return expected_hash
+
+
+def safe_path_part(value: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._=-]+", "_", value).strip("._") or "default"
+
+
+def state_paths(data_root: Path, plan_hash: str, unit_id: str) -> tuple[Path, Path]:
+    checkpoint_dir = data_root / "raw" / "j1" / "checkpoints" / f"plan={plan_hash}"
+    return checkpoint_dir / f"{unit_id}.json", checkpoint_dir / "locks" / f"{unit_id}.lock"
+
+
+@contextmanager
+def file_lock(path: Path) -> Iterator[None]:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle = path.open("a+b")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            handle.seek(0, os.SEEK_END)
+            if handle.tell() == 0:
+                handle.write(b"\0")
+                handle.flush()
+            handle.seek(0)
+            try:
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            except OSError as error:
+                raise RuntimeError(f"unit lock is held: {path}") from error
+        else:
+            import fcntl
+            try:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError as error:
+                raise RuntimeError(f"unit lock is held: {path}") from error
+        handle.seek(0)
+        handle.truncate()
+        handle.write(json_bytes({"pid": os.getpid(), "host": os.uname().nodename if hasattr(os, "uname") else os.environ.get("COMPUTERNAME"), "locked_at_utc": utc_now()}))
+        handle.flush()
+        yield
+    finally:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+        finally:
+            handle.close()
+
+
+def range_output_dir(data_root: Path, plan_hash: str, item: dict[str, Any]) -> Path:
+    return (
+        data_root / "derived" / "j1_ranges" / f"plan={plan_hash}"
+        / f"stratum={safe_path_part(item['stratum'])}"
+        / f"epoch={item['epoch']}" / f"range={item['range_id']}"
+    )
+
+
+def verify_range_output(
+    path: Path, plan_hash: str, range_id: str, expected_slots: int | None = None
+) -> dict[str, Any]:
+    import pyarrow.parquet as pq
+
+    manifest_path = path / "j1_range_manifest.json"
+    if not manifest_path.is_file():
+        raise ValueError(f"completed range is missing its atomic manifest: {manifest_path}")
+    manifest = read_json(manifest_path)
+    if manifest.get("status") != "done" or manifest.get("plan_sha256") != plan_hash or manifest.get("range_id") != range_id:
+        raise ValueError(f"completed range manifest identity/status mismatch: {manifest_path}")
+    child_manifest = path / "manifest.json"
+    if not child_manifest.is_file() or sha256_file(child_manifest) != manifest.get("run_pilot_manifest_sha256"):
+        raise ValueError(f"run_pilot manifest missing or checksum mismatch: {child_manifest}")
+    child_manifest_data = read_json(child_manifest)
+    qc_path = path / "qc.json"
+    if not qc_path.is_file() or sha256_file(qc_path) != manifest.get("run_pilot_qc_sha256"):
+        raise ValueError(f"run_pilot QC missing or checksum mismatch: {qc_path}")
+    qc = read_json(qc_path)
+    expected = int(manifest.get("requested_slots", -1))
+    if expected <= 0 or (expected_slots is not None and expected != expected_slots):
+        raise ValueError(f"range manifest requested_slots mismatch: {manifest_path}")
+    if child_manifest_data.get("status") != "complete" or qc.get("status") != "complete":
+        raise ValueError(f"range child manifest/QC is not complete: {manifest_path}")
+    if int(qc.get("slot_count_requested", -1)) != expected:
+        raise ValueError(f"run_pilot QC slot count mismatch: {qc_path}")
+    epoch = int(manifest.get("epoch", -1))
+    start = int(manifest.get("start_slot", -1))
+    end = int(manifest.get("end_slot_exclusive", -1))
+    child_range = child_manifest_data.get("slot_range") or {}
+    if (epoch < 0 or end <= start or int(child_manifest_data.get("epoch", -1)) != epoch
+            or int(child_range.get("start_inclusive", -1)) != start
+            or int(child_range.get("end_inclusive", -1)) != end - 1
+            or int(child_range.get("slot_count", -1)) != expected):
+        raise ValueError(f"run_pilot manifest slot range does not match its J1 range: {manifest_path}")
+    if (int(qc.get("epoch", -1)) != epoch
+            or int(qc.get("slot_start_inclusive", -1)) != start
+            or int(qc.get("slot_end_inclusive", -1)) != end - 1
+            or qc.get("slots_index_getBlocks_match") is not True):
+        raise ValueError(f"run_pilot QC range/source-index comparison mismatch: {qc_path}")
+    if not isinstance(manifest.get("parquet"), dict) or not manifest["parquet"]:
+        raise ValueError(f"range manifest has no Parquet artifacts: {manifest_path}")
+    worker_log = path / "worker.log"
+    if not worker_log.is_file() or sha256_file(worker_log) != manifest.get("worker_log_sha256"):
+        raise ValueError(f"worker log missing or checksum mismatch: {worker_log}")
+    child_parquet = child_manifest_data.get("parquet")
+    if not isinstance(child_parquet, dict):
+        raise ValueError(f"run_pilot manifest has no Parquet inventory: {child_manifest}")
+    wrapper_names = {Path(item["path"]).name for item in manifest["parquet"].values()}
+    child_names = {Path(item["path"]).name for item in child_parquet.values()}
+    if wrapper_names != child_names:
+        raise ValueError(f"wrapper and run_pilot Parquet inventories differ: {manifest_path}")
+    for artifact in manifest.get("parquet", {}).values():
+        relpath = Path(artifact["path"])
+        if relpath.is_absolute() or len(relpath.parts) != 1 or relpath.name in (".", ".."):
+            raise ValueError(f"range manifest contains an unsafe artifact path: {artifact['path']}")
+        artifact_path = path / relpath
+        if not artifact_path.is_file() or artifact_path.stat().st_size != artifact["bytes"]:
+            raise ValueError(f"Parquet file missing or size mismatch: {artifact_path}")
+        if sha256_file(artifact_path) != artifact["sha256"]:
+            raise ValueError(f"Parquet SHA-256 mismatch: {artifact_path}")
+        if pq.read_metadata(artifact_path).num_rows != artifact["rows"]:
+            raise ValueError(f"Parquet row count mismatch: {artifact_path}")
+        child_item = child_parquet.get(artifact_path.stem)
+        if (not child_item or child_item.get("path") != artifact_path.name
+                or int(child_item.get("rows", -1)) != artifact["rows"]
+                or child_item.get("sha256") != artifact["sha256"]):
+            raise ValueError(f"Parquet wrapper does not match run_pilot manifest: {artifact_path}")
+    return manifest
+
+
+def prepare_range_config(item: dict[str, Any], data_root: Path, plan_hash: str) -> tuple[Path, str]:
+    config_path = source_config_path(item["source_config"])
+    if sha256_file(config_path) != item["source_config_sha256"]:
+        raise ValueError(f"pinned source config changed after planning: {config_path}")
+    config = read_json(config_path)
+    if int(config.get("epoch", -1)) != int(item["epoch"]):
+        raise ValueError(f"source config epoch changed for range {item['range_id']}")
+    start = int(item["start_slot"])
+    end = int(item["end_slot_exclusive"])
+    config["start_slot"] = start
+    config["end_slot_exclusive"] = end
+    config["expected_window_slots"] = end - start
+    config["source_slots_index_path"] = str(
+        data_root / "raw" / f"epoch={item['epoch']}" / f"epoch-{item['epoch']}.slots.txt"
+    )
+    config_dir = data_root / "raw" / "j1" / "configs" / f"plan={plan_hash}"
+    config_file = config_dir / f"{item['range_id']}.json"
+    encoded = json_bytes(config)
+    if config_file.exists():
+        if config_file.read_bytes() != encoded:
+            raise FileExistsError(f"runtime config differs from existing pinned file: {config_file}")
+    else:
+        atomic_json(config_file, config)
+    return config_file, sha256_bytes(encoded)
+
+
+def run_one_range(
+    item: dict[str, Any], *, plan_hash: str, unit_id: str, data_root: Path,
+    attempt: int, max_attempts: int,
+) -> dict[str, Any]:
+    import pyarrow.parquet as pq
+
+    final_dir = range_output_dir(data_root, plan_hash, item)
+    if final_dir.exists():
+        manifest = verify_range_output(final_dir, plan_hash, item["range_id"], item["requested_slots"])
+        return {"range_id": item["range_id"], "status": "already_complete", "manifest_sha256": sha256_file(final_dir / "j1_range_manifest.json"), "path": str(final_dir), "rows": manifest["parquet"]}
+
+    config_file, config_sha = prepare_range_config(item, data_root, plan_hash)
+    stage_parent = data_root / "derived" / "j1_ranges" / ".staging" / f"plan={plan_hash}"
+    stage_parent.mkdir(parents=True, exist_ok=True)
+    stage_dir = stage_parent / f"{item['range_id']}.attempt={attempt}.{os.getpid()}.{uuid.uuid4().hex[:8]}.tmp"
+    if stage_dir.exists():
+        raise FileExistsError(f"unique staging output unexpectedly exists: {stage_dir}")
+
+    tool_path = data_root / "tools" / "faithful-cli"
+    command = [
+        sys.executable, str(RUN_PILOT), "--config", str(config_file),
+        "--data-root", str(data_root), "--output-dir", str(stage_dir), "--tool-path", str(tool_path),
+    ]
+    completed = subprocess.run(command, cwd=PROJECT_ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
+    if not stage_dir.exists():
+        stage_dir.mkdir(parents=True, exist_ok=True)
+    log_path = stage_dir / "worker.log"
+    log_path.write_text(completed.stdout or "", encoding="utf-8")
+    if completed.returncode != 0:
+        atomic_json(stage_dir / "attempt-failure.json", {
+            "schema_version": "j1.range-attempt.v1",
+            "status": "failed" if attempt >= max_attempts else "retry",
+            "plan_sha256": plan_hash,
+            "unit_id": unit_id,
+            "range_id": item["range_id"],
+            "attempt": attempt,
+            "max_attempts": max_attempts,
+            "exit_code": completed.returncode,
+            "command": command,
+            "log_sha256": sha256_file(log_path),
+            "failed_at_utc": utc_now(),
+        })
+        raise RuntimeError(f"run_pilot failed for {item['range_id']} with exit code {completed.returncode}; kept {stage_dir}")
+
+    child_manifest_path = stage_dir / "manifest.json"
+    child_qc_path = stage_dir / "qc.json"
+    if not child_manifest_path.is_file() or not child_qc_path.is_file():
+        raise RuntimeError(f"run_pilot returned success without manifest/qc for {item['range_id']}; kept {stage_dir}")
+    child_manifest = read_json(child_manifest_path)
+    child_qc = read_json(child_qc_path)
+    if child_manifest.get("status") != "complete" or child_qc.get("status") != "complete":
+        raise RuntimeError(f"run_pilot output is not complete for {item['range_id']}; kept {stage_dir}")
+    if int(child_qc.get("slot_count_requested", -1)) != int(item["requested_slots"]):
+        raise RuntimeError(f"run_pilot requested slot count differs for {item['range_id']}; kept {stage_dir}")
+
+    parquet_artifacts: dict[str, Any] = {}
+    for path in sorted(stage_dir.glob("*.parquet")):
+        parquet_artifacts[path.name] = {
+            "path": path.name,
+            "rows": pq.read_metadata(path).num_rows,
+            "bytes": path.stat().st_size,
+            "sha256": sha256_file(path),
+        }
+    if not parquet_artifacts:
+        raise RuntimeError(f"run_pilot produced no Parquet files for {item['range_id']}; kept {stage_dir}")
+    wrapper_manifest = {
+        "schema_version": "j1.range-manifest.v1",
+        "status": "done",
+        "plan_sha256": plan_hash,
+        "unit_id": unit_id,
+        "range_id": item["range_id"],
+        "cohort_id": item["cohort_id"],
+        "stratum": item["stratum"],
+        "epoch": item["epoch"],
+        "start_slot": item["start_slot"],
+        "end_slot_exclusive": item["end_slot_exclusive"],
+        "requested_slots": item["requested_slots"],
+        "window_ids": item["window_ids"],
+        "sampling_probability": item["sampling_probability"],
+        "sampling_cluster_id": item["sampling_cluster_id"],
+        "source_config": item["source_config"],
+        "source_config_sha256": item["source_config_sha256"],
+        "runtime_config_sha256": config_sha,
+        "run_pilot_manifest_sha256": sha256_file(child_manifest_path),
+        "run_pilot_qc_sha256": sha256_file(child_qc_path),
+        "worker_log_sha256": sha256_file(log_path),
+        "parquet": parquet_artifacts,
+        "completed_at_utc": utc_now(),
+    }
+    atomic_json(stage_dir / "j1_range_manifest.json", wrapper_manifest)
+    final_dir.parent.mkdir(parents=True, exist_ok=True)
+    if final_dir.exists():
+        raise FileExistsError(f"refusing to replace completed range output: {final_dir}")
+    os.replace(stage_dir, final_dir)
+    verified = verify_range_output(final_dir, plan_hash, item["range_id"], item["requested_slots"])
+    return {"range_id": item["range_id"], "status": "done", "manifest_sha256": sha256_file(final_dir / "j1_range_manifest.json"), "path": str(final_dir), "rows": verified["parquet"]}
+
+
+def run_unit(plan_path: Path, task_id: int, data_root: Path, max_attempts: int) -> int:
+    if max_attempts < 1:
+        raise ValueError("max_attempts must be at least one")
+    plan = read_json(plan_path)
+    plan_hash = validate_plan(plan)
+    if task_id < 0 or task_id >= len(plan["units"]):
+        raise IndexError(f"array task ID {task_id} is outside [0, {len(plan['units'])})")
+    unit = plan["units"][task_id]
+    if int(unit.get("index", -1)) != task_id:
+        raise ValueError("array task ID does not match the unit index in the plan")
+    data_root = data_root.resolve()
+    state_path, lock_path = state_paths(data_root, plan_hash, unit["unit_id"])
+    with file_lock(lock_path):
+        previous = read_json(state_path) if state_path.exists() else {}
+        if previous and previous.get("plan_sha256") != plan_hash:
+            raise ValueError(f"checkpoint belongs to a different plan: {state_path}")
+        if previous.get("status") == "done":
+            results = [verify_range_output(
+                range_output_dir(data_root, plan_hash, item), plan_hash,
+                item["range_id"], item["requested_slots"]
+            ) for item in unit["ranges"]]
+            print(json.dumps({"status": "already_complete", "unit_id": unit["unit_id"], "verified_ranges": len(results)}, indent=2))
+            return 0
+
+        attempt = int(previous.get("attempts", 0)) + 1
+        state: dict[str, Any] = {
+            "schema_version": "j1.unit-checkpoint.v1",
+            "plan_sha256": plan_hash,
+            "task_id": task_id,
+            "unit_id": unit["unit_id"],
+            "status": "running",
+            "attempts": attempt,
+            "max_attempts": max_attempts,
+            "requested_slots": unit["requested_slots"],
+            "range_states": [],
+            "started_at_utc": previous.get("started_at_utc") or utc_now(),
+            "last_attempt_started_at_utc": utc_now(),
+            "updated_at_utc": utc_now(),
+        }
+        atomic_json(state_path, state)
+        completed_ranges: list[dict[str, Any]] = []
+        try:
+            for item in unit["ranges"]:
+                try:
+                    result = run_one_range(
+                        item, plan_hash=plan_hash, unit_id=unit["unit_id"],
+                        data_root=data_root, attempt=attempt, max_attempts=max_attempts
+                    )
+                except Exception as error:
+                    state.update({
+                        "status": "failed" if attempt >= max_attempts else "retry",
+                        "failure": {"type": type(error).__name__, "message": str(error), "range_id": item["range_id"]},
+                        "attempts_remaining": max(0, max_attempts - attempt),
+                        "range_states": completed_ranges,
+                        "updated_at_utc": utc_now(),
+                    })
+                    atomic_json(state_path, state)
+                    raise
+                completed_ranges.append(result)
+                state["range_states"] = completed_ranges
+                state["updated_at_utc"] = utc_now()
+                atomic_json(state_path, state)
+        except Exception:
+            print(json.dumps(read_json(state_path), ensure_ascii=False, indent=2), file=sys.stderr)
+            return 2
+
+        state.update({
+            "status": "done",
+            "range_states": completed_ranges,
+            "completed_at_utc": utc_now(),
+            "updated_at_utc": utc_now(),
+        })
+        atomic_json(state_path, state)
+        print(json.dumps(state, ensure_ascii=False, indent=2))
+        return 0
+
+
+def pending_ids(plan_path: Path, data_root: Path) -> list[int]:
+    plan = read_json(plan_path)
+    plan_hash = validate_plan(plan)
+    pending = []
+    for unit in plan["units"]:
+        state_path, _ = state_paths(data_root, plan_hash, unit["unit_id"])
+        state = read_json(state_path) if state_path.exists() else {}
+        if state.get("status") != "done":
+            pending.append(int(unit["index"]))
+    return pending
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    plan_parser = subparsers.add_parser("plan", help="compile versioned source windows into bounded array units")
+    plan_parser.add_argument("--input", type=Path, required=True)
+    plan_parser.add_argument("--output", type=Path, required=True)
+    plan_parser.add_argument("--unit-slots", type=int, default=DEFAULT_UNIT_SLOTS)
+    plan_parser.add_argument("--max-ranges-per-unit", type=int, default=DEFAULT_MAX_RANGES)
+    count_parser = subparsers.add_parser("count", help="print array unit count")
+    count_parser.add_argument("--plan", type=Path, required=True)
+    pending_parser = subparsers.add_parser("pending-ids", help="print array indexes not checkpointed as done")
+    pending_parser.add_argument("--plan", type=Path, required=True)
+    pending_parser.add_argument("--data-root", type=Path, required=True)
+    run_parser = subparsers.add_parser("run-unit", help="run/resume one array task ID")
+    run_parser.add_argument("--plan", type=Path, required=True)
+    run_parser.add_argument("--task-id", type=int, required=True)
+    run_parser.add_argument("--data-root", type=Path, required=True)
+    run_parser.add_argument("--max-attempts", type=int, default=3)
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    try:
+        if args.command == "plan":
+            result = plan_ranges(args.input.resolve(), args.output.resolve(), args.unit_slots, args.max_ranges_per_unit)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0
+        if args.command == "count":
+            plan = read_json(args.plan)
+            validate_plan(plan)
+            print(len(plan["units"]))
+            return 0
+        if args.command == "pending-ids":
+            print(",".join(str(value) for value in pending_ids(args.plan, args.data_root)))
+            return 0
+        if args.command == "run-unit":
+            return run_unit(args.plan.resolve(), args.task_id, args.data_root, args.max_attempts)
+        raise AssertionError(args.command)
+    except Exception as error:  # report a machine-readable failure to the Slurm log
+        print(f"ERROR: {type(error).__name__}: {error}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

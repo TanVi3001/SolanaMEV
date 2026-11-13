@@ -174,15 +174,20 @@ def verify_remote_car(config: dict[str, Any]) -> dict[str, Any]:
 
 def load_source_slots(config: dict[str, Any], raw_dir: Path) -> tuple[list[int], str, Path]:
     raw_dir.mkdir(parents=True, exist_ok=True)
-    path = raw_dir / f"epoch-{config['epoch']}.slots.txt"
+    configured_path = config.get("source_slots_index_path")
+    path = Path(configured_path).expanduser().resolve() if configured_path else raw_dir / f"epoch-{config['epoch']}.slots.txt"
     url = f"{config['source_base_url'].rstrip('/')}/{config['epoch']}.slots.txt"
-    data, status, _ = http_bytes(url, timeout=180)
-    if status != 200:
-        raise ValueError(f"slots index returned HTTP {status}")
+    if path.is_file():
+        data = path.read_bytes()
+    else:
+        data, status, _ = http_bytes(url, timeout=180)
+        if status != 200:
+            raise ValueError(f"slots index returned HTTP {status}")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temp = path.with_name(path.name + f".{os.getpid()}.part")
+        temp.write_bytes(data)
+        os.replace(temp, path)
     digest = sha256_bytes(data)
-    temp = path.with_name(path.name + ".part")
-    temp.write_bytes(data)
-    os.replace(temp, path)
     slots = []
     for line_no, line in enumerate(data.decode("ascii").splitlines(), 1):
         if not line.strip():

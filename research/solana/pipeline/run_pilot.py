@@ -42,6 +42,16 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 REGISTRY_PATH = PROJECT_ROOT / "programs" / "registry.json"
 
 
+def manifest_relpath(path: Path, data_root: Path) -> str:
+    resolved = path.resolve()
+    for root in (PROJECT_ROOT.resolve(), data_root.resolve()):
+        try:
+            return resolved.relative_to(root).as_posix()
+        except ValueError:
+            continue
+    return resolved.as_posix()
+
+
 def json_text(value: Any) -> str | None:
     if value is None:
         return None
@@ -312,12 +322,15 @@ def run(args: argparse.Namespace) -> int:
     config = json.loads(config_path.read_text(encoding="utf-8"))
     epoch = int(config["epoch"])
     start, end = int(config["start_slot"]), int(config["end_slot_exclusive"])
-    if end <= start or end - start != 2000:
-        raise ValueError("the configured M1-03 pilot must contain exactly 2,000 inclusive slots")
-    data_root = PROJECT_ROOT / "data"
+    expected_window_slots = int(config.get("expected_window_slots", 2000))
+    if end <= start or end - start != expected_window_slots:
+        raise ValueError(f"configured slot window must contain exactly {expected_window_slots:,} slots")
+    data_root = args.data_root.resolve() if args.data_root else PROJECT_ROOT / "data"
     raw_dir = data_root / "raw" / f"epoch={epoch}" / f"slot_range={start}-{end - 1}"
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    output_dir = data_root / "derived" / f"epoch={epoch}" / f"slot_range={start}-{end - 1}" / f"run={run_id}"
+    output_dir = args.output_dir.resolve() if args.output_dir else (
+        data_root / "derived" / f"epoch={epoch}" / f"slot_range={start}-{end - 1}" / f"run={run_id}"
+    )
     output_dir.mkdir(parents=True, exist_ok=False)
     logging.basicConfig(
         level=logging.INFO,
@@ -331,13 +344,13 @@ def run(args: argparse.Namespace) -> int:
     slots, slots_sha, slots_path = load_source_slots(config, raw_dir)
     slot_set = set(slots)
     in_range_blocks = sorted(slot for slot in slots if start <= slot < end)
-    log.info("Verified remote CAR header/root; source slot index contains %d blocks in the 2,000-slot window", len(in_range_blocks))
+    log.info("Verified remote CAR header/root; source slot index contains %d blocks in the %d-slot window", len(in_range_blocks), expected_window_slots)
 
     registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
     registry_rows = registry["programs"]
     registry_by_id = {row["program_id"]: row for row in registry_rows}
     registry_sha = sha256_file(REGISTRY_PATH)
-    cli_path = PROJECT_ROOT / "pipeline" / "build" / "faithful-cli"
+    cli_path = args.tool_path.resolve() if args.tool_path else PROJECT_ROOT / "pipeline" / "build" / "faithful-cli"
     cli_sha = download_faithful_cli(config, cli_path)
     rpc_config_path = write_source_config(config, raw_dir / f"epoch-{epoch}-rpc.yaml")
     checkpoint_path = raw_dir / "checkpoint.jsonl"
@@ -408,7 +421,7 @@ def run(args: argparse.Namespace) -> int:
                 result = block_payload.get("result")
                 if not isinstance(result, dict) or ("slot" in result and int(result["slot"]) != slot):
                     raise ValueError(f"saved getBlock response is inconsistent with requested slot {slot}")
-                rel_raw_path = str(raw_path.relative_to(PROJECT_ROOT)).replace("\\", "/")
+                rel_raw_path = manifest_relpath(raw_path, data_root)
                 block_row, tx_rows, instruction_rows, swap_rows, errors = decode_block(
                     result=result, epoch=epoch, slot=slot, raw_path=rel_raw_path,
                     raw_sha=response_sha, car_cid=config["car_cid"],
@@ -518,7 +531,7 @@ def run(args: argparse.Namespace) -> int:
         for sink in sinks.values():
             sink.close()
 
-    expected_slots = end - start
+    expected_slots = expected_window_slots
     complete_window = processed_slots == expected_slots
     duplicate_free = duplicate_signature_count == 0
     block_range_consistent = block_list_match is True
@@ -570,7 +583,7 @@ def run(args: argparse.Namespace) -> int:
             **car_metadata,
             "slots_index_url": f"{config['source_base_url'].rstrip('/')}/{epoch}.slots.txt",
             "slots_index_sha256": slots_sha,
-            "slots_index_path": str(slots_path.relative_to(PROJECT_ROOT)).replace("\\", "/"),
+            "slots_index_path": manifest_relpath(slots_path, data_root),
             "slots_index_block_count_in_range": len(in_range_blocks),
             "access_mode": "faithful-cli JSON-RPC over remote HTTP Range CAR/index URIs; full epoch CAR was not downloaded",
             "source_integrity_scope": "published whole-file SHA-256 recorded; CARv1 header/root CID checked; full CAR SHA-256 not recomputed locally",
@@ -583,9 +596,9 @@ def run(args: argparse.Namespace) -> int:
             "program_registry_sha256": registry_sha,
         },
         "checkpoint": {
-            "path": str(checkpoint_path.relative_to(PROJECT_ROOT)).replace("\\", "/"),
+            "path": manifest_relpath(checkpoint_path, data_root),
             "sha256": sha256_file(checkpoint_path) if checkpoint_path.exists() else None,
-            "raw_blocks_directory": str((raw_dir / "blocks").relative_to(PROJECT_ROOT)).replace("\\", "/"),
+            "raw_blocks_directory": manifest_relpath(raw_dir / "blocks", data_root),
         },
         "rpc": {
             "version_response": rpc.get("version_response") if "rpc" in locals() else None,
@@ -609,6 +622,9 @@ def run(args: argparse.Namespace) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path(__file__).parent / "configs" / "pilot-epoch1064.json")
+    parser.add_argument("--data-root", type=Path, help="root for raw checkpoints and derived output; defaults to project data/")
+    parser.add_argument("--output-dir", type=Path, help="write one run to this directory; used by the J1 atomic publisher")
+    parser.add_argument("--tool-path", type=Path, help="cached faithful-cli path; defaults to pipeline/build/faithful-cli")
     parser.add_argument("--max-present-blocks", type=int, help="stop after this many present blocks for a restartable RPC smoke run")
     args = parser.parse_args()
     try:
