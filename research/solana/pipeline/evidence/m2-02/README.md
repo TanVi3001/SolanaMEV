@@ -127,3 +127,14 @@ Raw responses, checkpoint files, and Parquet remain under the ignored `research/
 | S-05 HPC quota / access | Not verified; no job submitted | Open |
 
 M2-02 remains **Chờ kiểm chứng**. Do not start full 40-epoch collection until the research window/design is approved and capacity is assigned; this pilot is not the full Tier-B deliverable.
+
+## Offline revalidation addendum (2026-11-14)
+
+The existing pilot was rechecked locally without refreshing Old Faithful preflight, calling RPC, or collecting more data.
+
+- Added seven standard-library unit tests in [`test_tier_b_pilot.py`](../../test_tier_b_pilot.py). They cover deterministic selection across four strata, the two-stage sample probability, explicit sample/buffer metadata, and rejection of duplicate windows, missing buffers, wrong probabilities, and incorrect cohort metadata. Command: `python -m unittest discover -s /work/solana/pipeline -p "test_*.py" -v` inside the pinned Apptainer image. Result: **7/7 passed**.
+- Re-ran the existing `smoke_j1_jobs.py` control-flow smoke on E:. All 12 checks passed, including retry/resume, completed-unit idempotency, independent unit completion, and atomic output checks. It used synthetic control-flow fixtures only; it made 0 RPC calls, submitted 0 Slurm jobs, and removed its temporary files.
+- Re-ran `audit_m2_02_pilot.py` against the saved real pilot data. Result: **PASS**, with 768/768 slot positions, 12 ranges, 761 present blocks, 7 skipped positions, 0 fetch errors, 1,112,578 unique-signature transactions, 3,748,850 instructions, 307,797 candidates, and 0 validation errors. All summary and range-level results match the first committed audit except for the audit timestamp. The append-only repeat report is [`tier-b-pilot-audit-revalidation-20261114.json`](tier-b-pilot-audit-revalidation-20261114.json), SHA-256 `9c6ac3caef0e8199036e0f7c3091771109d76c1cd6912c7aec450ef3a04d8f27`.
+- E: had **29.16 GiB** free when checked. This does not support the full planned collection: the existing M1-05 linear projection is about **3.275 TB** of raw-plus-Parquet data without buffers and **8.878 TB** with buffers. Those are projections, not M2 measurements or an HPC quota. M2 pilot peak CPU/RAM remains unmeasured.
+
+This revalidation does not resolve S-01 design approval or S-05 capacity/access, and it does not produce the full 40-epoch Parquet. Keep M2-02 **Chờ kiểm chứng**. Full collection requires approved scope and an assigned storage/compute environment; no HPC or Slurm job was run.

@@ -1,0 +1,978 @@
+{
+  "schema_version": "m2-02.local-pilot-audit.v1",
+  "created_at_utc": "2026-11-13T20:50:08.852803+00:00",
+  "status": "PASS",
+  "m2_02_status": "Chờ kiểm chứng",
+  "design": {
+    "seed": 20261113,
+    "cluster_size_slots": 64,
+    "full_selected_epochs": 40,
+    "full_sample_clusters": 27000,
+    "full_sample_slots": 1728000,
+    "full_buffer_clusters": 46185,
+    "full_buffer_slots": 2955840,
+    "full_window_count": 73185,
+    "pilot_rule": [
+      {
+        "cluster_id": "e741:c4",
+        "cohort_id": "tier-b-boundary-buffer",
+        "end_slot_exclusive": 320112320,
+        "epoch": 741,
+        "is_buffer": true,
+        "start_slot": 320112256,
+        "stratum": "tier-b-time-q1"
+      },
+      {
+        "cluster_id": "e741:c5",
+        "cohort_id": "tier-b-sampled",
+        "end_slot_exclusive": 320112384,
+        "epoch": 741,
+        "is_buffer": false,
+        "start_slot": 320112320,
+        "stratum": "tier-b-time-q1"
+      },
+      {
+        "cluster_id": "e741:c6",
+        "cohort_id": "tier-b-boundary-buffer",
+        "end_slot_exclusive": 320112448,
+        "epoch": 741,
+        "is_buffer": true,
+        "start_slot": 320112384,
+        "stratum": "tier-b-time-q1"
+      },
+      {
+        "cluster_id": "e835:c8",
+        "cohort_id": "tier-b-boundary-buffer",
+        "end_slot_exclusive": 360720576,
+        "epoch": 835,
+        "is_buffer": true,
+        "start_slot": 360720512,
+        "stratum": "tier-b-time-q2"
+      },
+      {
+        "cluster_id": "e835:c9",
+        "cohort_id": "tier-b-sampled",
+        "end_slot_exclusive": 360720640,
+        "epoch": 835,
+        "is_buffer": false,
+        "start_slot": 360720576,
+        "stratum": "tier-b-time-q2"
+      },
+      {
+        "cluster_id": "e835:c10",
+        "cohort_id": "tier-b-boundary-buffer",
+        "end_slot_exclusive": 360720704,
+        "epoch": 835,
+        "is_buffer": true,
+        "start_slot": 360720640,
+        "stratum": "tier-b-time-q2"
+      },
+      {
+        "cluster_id": "e911:c46",
+        "cohort_id": "tier-b-boundary-buffer",
+        "end_slot_exclusive": 393555008,
+        "epoch": 911,
+        "is_buffer": true,
+        "start_slot": 393554944,
+        "stratum": "tier-b-time-q3"
+      },
+      {
+        "cluster_id": "e911:c47",
+        "cohort_id": "tier-b-sampled",
+        "end_slot_exclusive": 393555072,
+        "epoch": 911,
+        "is_buffer": false,
+        "start_slot": 393555008,
+        "stratum": "tier-b-time-q3"
+      },
+      {
+        "cluster_id": "e911:c48",
+        "cohort_id": "tier-b-boundary-buffer",
+        "end_slot_exclusive": 393555136,
+        "epoch": 911,
+        "is_buffer": true,
+        "start_slot": 393555072,
+        "stratum": "tier-b-time-q3"
+      },
+      {
+        "cluster_id": "e1000:c14",
+        "cohort_id": "tier-b-boundary-buffer",
+        "end_slot_exclusive": 432000960,
+        "epoch": 1000,
+        "is_buffer": true,
+        "start_slot": 432000896,
+        "stratum": "tier-b-time-q4"
+      },
+      {
+        "cluster_id": "e1000:c15",
+        "cohort_id": "tier-b-sampled",
+        "end_slot_exclusive": 432001024,
+        "epoch": 1000,
+        "is_buffer": false,
+        "start_slot": 432000960,
+        "stratum": "tier-b-time-q4"
+      },
+      {
+        "cluster_id": "e1000:c16",
+        "cohort_id": "tier-b-boundary-buffer",
+        "end_slot_exclusive": 432001088,
+        "epoch": 1000,
+        "is_buffer": true,
+        "start_slot": 432001024,
+        "stratum": "tier-b-time-q4"
+      }
+    ],
+    "pilot_is_inference_sample": false
+  },
+  "provenance": {
+    "sampling_manifest_path": "pipeline/evidence/m2-02/tier-b-sampling-manifest-20261113.json",
+    "sampling_manifest_sha256": "365e3abc630f050cb4479fc4fdd1541c89ec193aba93316953e40061cc65024f",
+    "source_windows_path": "data/raw/m2-02/tier-b-source-windows.json",
+    "source_windows_sha256": "b14de7a0fbab358ef23d091a902609f7a51f7e0c2e0f991c8205b78c8ac39a62",
+    "pilot_windows_path": "data/raw/m2-02/tier-b-pilot-source-windows-20261114.json",
+    "pilot_windows_sha256": "b8d18afdc3e4036fa578b088a588d5a570aaeaba2986d604b61757e0fffddfdb",
+    "pilot_job_plan_path": "data/raw/m2-02/tier-b-pilot-job-plan-20261114.json",
+    "pilot_job_plan_sha256": "41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb",
+    "source_preflight_epochs_passed": 40,
+    "source_preflight_rerun": false
+  },
+  "pilot_coverage": {
+    "planned_slots": 768,
+    "processed_slots": 768,
+    "coverage_fraction": 1.0,
+    "sample_clusters": 4,
+    "sample_slots": 256,
+    "boundary_buffer_clusters": 8,
+    "buffer_slots_excluded_from_sample_denominator": 512,
+    "present_blocks": 761,
+    "skipped_slots": 7,
+    "fetch_error_slots": 0,
+    "transactions": 1112578,
+    "unique_signatures": 1112578,
+    "duplicate_signatures_across_ranges": 0,
+    "instructions": 3748850,
+    "swap_candidates": 307797,
+    "errors": 0
+  },
+  "sampling_weights": {
+    "probability_components_and_weights": [
+      {
+        "stratum": "tier-b-time-q1",
+        "epoch": 741,
+        "cluster_id": "e741:c5",
+        "sampling_probability": 0.01149425287356322,
+        "inverse_probability_weight": 86.99999999999999
+      },
+      {
+        "stratum": "tier-b-time-q2",
+        "epoch": 835,
+        "cluster_id": "e835:c9",
+        "sampling_probability": 0.01149425287356322,
+        "inverse_probability_weight": 86.99999999999999
+      },
+      {
+        "stratum": "tier-b-time-q3",
+        "epoch": 911,
+        "cluster_id": "e911:c47",
+        "sampling_probability": 0.01149425287356322,
+        "inverse_probability_weight": 86.99999999999999
+      },
+      {
+        "stratum": "tier-b-time-q4",
+        "epoch": 1000,
+        "cluster_id": "e1000:c15",
+        "sampling_probability": 0.011363636363636364,
+        "inverse_probability_weight": 88.0
+      }
+    ],
+    "buffer_probability": null,
+    "buffer_counted_in_sample_denominator": false,
+    "limitations": [
+      "The pilot purposively selects one frozen sample cluster per time stratum; it is a pipeline check, not an independent inferential sample.",
+      "The intended sample inclusion probability is epoch inclusion times within-epoch cluster inclusion; sample slot weight is its inverse.",
+      "Cluster correlation affects variance; variance estimation must retain the cluster as the primary sampling unit.",
+      "Rare MEV and cross-cluster/cross-slot events may be missed; boundary buffers are not sample observations.",
+      "Ten percent applies only inside the 40 selected epochs; full-frame slot coverage remains 1.1461 percent."
+    ]
+  },
+  "units": [
+    {
+      "unit_id": "u00000-5012bd71b0",
+      "status": "done",
+      "attempts": 1,
+      "requested_slots": 128
+    },
+    {
+      "unit_id": "u00001-1451568c7c",
+      "status": "done",
+      "attempts": 1,
+      "requested_slots": 128
+    },
+    {
+      "unit_id": "u00002-07f1b9eaaa",
+      "status": "done",
+      "attempts": 1,
+      "requested_slots": 128
+    },
+    {
+      "unit_id": "u00003-a235ac4cfb",
+      "status": "done",
+      "attempts": 1,
+      "requested_slots": 128
+    },
+    {
+      "unit_id": "u00004-35bb63e368",
+      "status": "done",
+      "attempts": 3,
+      "requested_slots": 64
+    },
+    {
+      "unit_id": "u00005-a18aecade2",
+      "status": "done",
+      "attempts": 1,
+      "requested_slots": 64
+    },
+    {
+      "unit_id": "u00006-792898a5d8",
+      "status": "done",
+      "attempts": 1,
+      "requested_slots": 64
+    },
+    {
+      "unit_id": "u00007-9ce9455ffc",
+      "status": "done",
+      "attempts": 1,
+      "requested_slots": 64
+    }
+  ],
+  "ranges": [
+    {
+      "range_id": "r-6eb63b1ce0c92e9a",
+      "epoch": 741,
+      "stratum": "tier-b-time-q1",
+      "cluster_id": "e741:c4",
+      "cohort_id": "tier-b-boundary-buffer",
+      "is_buffer": true,
+      "sampling_probability": null,
+      "epoch_inclusion_probability": null,
+      "cluster_inclusion_probability": null,
+      "start_slot": 320112256,
+      "end_slot_exclusive": 320112320,
+      "requested_slots": 64,
+      "slot_status_counts": {
+        "present": 64
+      },
+      "transaction_rows": 120757,
+      "instruction_rows": 365814,
+      "swap_candidate_rows": 38119,
+      "error_rows": 0,
+      "source_car_cid": "bafyreibv5z7ioy6sdb7lmu64dx3ru7h3plc2nog736ufu24bt7swelef5m",
+      "source_car_size_bytes": 787590537464,
+      "source_access_mode": "faithful-cli JSON-RPC over remote HTTP Range CAR/index URIs; full epoch CAR was not downloaded",
+      "schema_version": "1.1.0",
+      "parser_version": "solmev-run-pilot/1.1.0",
+      "checkpoint_sha256": "823bfdedf02f9a2477d150ae95636990c2a302cc00c9b4b331ce74ed68f49b77",
+      "j1_range_manifest_sha256": "21aa9b773c80e2d9ac771e0a1d7cc9cf9f736028a813567f3c253de282f4c8a7",
+      "parquet": {
+        "errors.parquet": {
+          "bytes": 2059,
+          "path": "errors.parquet",
+          "rows": 0,
+          "sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069"
+        },
+        "instructions.parquet": {
+          "bytes": 28050922,
+          "path": "instructions.parquet",
+          "rows": 365814,
+          "sha256": "f27bd0f7fad3839a3b2a392b034b8a17cc30d3bf1c9d367810453a9e56732f15"
+        },
+        "slots.parquet": {
+          "bytes": 10640,
+          "path": "slots.parquet",
+          "rows": 64,
+          "sha256": "f916680e3d8938a178142ab9c2a86c70577af4b68a7e638cf4ac2351f893935f"
+        },
+        "swaps.parquet": {
+          "bytes": 2851091,
+          "path": "swaps.parquet",
+          "rows": 38119,
+          "sha256": "7a039efc6d6d32ef34122362e4536b16162308d67732c9d7c8f1973088d89d4a"
+        },
+        "transactions.parquet": {
+          "bytes": 20463744,
+          "path": "transactions.parquet",
+          "rows": 120757,
+          "sha256": "8aad50b47ab90cddb8713240bcaaff717b30758c5dbd4f2687d0760f2bd64348"
+        }
+      }
+    },
+    {
+      "range_id": "r-0532870b9e4dc290",
+      "epoch": 741,
+      "stratum": "tier-b-time-q1",
+      "cluster_id": "e741:c6",
+      "cohort_id": "tier-b-boundary-buffer",
+      "is_buffer": true,
+      "sampling_probability": null,
+      "epoch_inclusion_probability": null,
+      "cluster_inclusion_probability": null,
+      "start_slot": 320112384,
+      "end_slot_exclusive": 320112448,
+      "requested_slots": 64,
+      "slot_status_counts": {
+        "present": 64
+      },
+      "transaction_rows": 122338,
+      "instruction_rows": 371700,
+      "swap_candidate_rows": 38459,
+      "error_rows": 0,
+      "source_car_cid": "bafyreibv5z7ioy6sdb7lmu64dx3ru7h3plc2nog736ufu24bt7swelef5m",
+      "source_car_size_bytes": 787590537464,
+      "source_access_mode": "faithful-cli JSON-RPC over remote HTTP Range CAR/index URIs; full epoch CAR was not downloaded",
+      "schema_version": "1.1.0",
+      "parser_version": "solmev-run-pilot/1.1.0",
+      "checkpoint_sha256": "2734d90ee0f66e22b993533e06bd32f9f6d9b543ad18d28b4375d32c762f3bca",
+      "j1_range_manifest_sha256": "3946a74bca56492c36cb194105a5a79ea90923506b2c4c035a051122a7199f42",
+      "parquet": {
+        "errors.parquet": {
+          "bytes": 2059,
+          "path": "errors.parquet",
+          "rows": 0,
+          "sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069"
+        },
+        "instructions.parquet": {
+          "bytes": 28703782,
+          "path": "instructions.parquet",
+          "rows": 371700,
+          "sha256": "d167a0fc3b6acd8f473332882ab11469d46c5488a15d17ce24c985933185cf4e"
+        },
+        "slots.parquet": {
+          "bytes": 10646,
+          "path": "slots.parquet",
+          "rows": 64,
+          "sha256": "21770aa33d66e8266b8343ff3e117ed6f45146683eae6f5446d882bde0bca18f"
+        },
+        "swaps.parquet": {
+          "bytes": 2758462,
+          "path": "swaps.parquet",
+          "rows": 38459,
+          "sha256": "eab416c10f41d5e6a53820041da7ca49c01664be36123899065d771048e7cbac"
+        },
+        "transactions.parquet": {
+          "bytes": 20218828,
+          "path": "transactions.parquet",
+          "rows": 122338,
+          "sha256": "cc3a2e56e67d89ea8e90da0cc48fb4a880faf584fd85dc7bcf5175dfe2580618"
+        }
+      }
+    },
+    {
+      "range_id": "r-b8350721271e73ba",
+      "epoch": 835,
+      "stratum": "tier-b-time-q2",
+      "cluster_id": "e835:c8",
+      "cohort_id": "tier-b-boundary-buffer",
+      "is_buffer": true,
+      "sampling_probability": null,
+      "epoch_inclusion_probability": null,
+      "cluster_inclusion_probability": null,
+      "start_slot": 360720512,
+      "end_slot_exclusive": 360720576,
+      "requested_slots": 64,
+      "slot_status_counts": {
+        "present": 64
+      },
+      "transaction_rows": 94072,
+      "instruction_rows": 268711,
+      "swap_candidate_rows": 17056,
+      "error_rows": 0,
+      "source_car_cid": "bafyreiecr5krscbwp7kylj7zrmwedmfbamarrn7xya6ugfcyx3jcb3cxeu",
+      "source_car_size_bytes": 696589932847,
+      "source_access_mode": "faithful-cli JSON-RPC over remote HTTP Range CAR/index URIs; full epoch CAR was not downloaded",
+      "schema_version": "1.1.0",
+      "parser_version": "solmev-run-pilot/1.1.0",
+      "checkpoint_sha256": "283efaace37d5ee9b258bb838061d55a49da6b96bc07f1d7be1530e1515b326a",
+      "j1_range_manifest_sha256": "b13633b84f021cf04f54dc169107b462087d0fd612dc4f1c0363f6e6a22cb5f4",
+      "parquet": {
+        "errors.parquet": {
+          "bytes": 2059,
+          "path": "errors.parquet",
+          "rows": 0,
+          "sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069"
+        },
+        "instructions.parquet": {
+          "bytes": 22742061,
+          "path": "instructions.parquet",
+          "rows": 268711,
+          "sha256": "7a9e7f9559f4df77e069e1e5aff8361724a73b8da383e8a87a3676d02de6fd60"
+        },
+        "slots.parquet": {
+          "bytes": 10629,
+          "path": "slots.parquet",
+          "rows": 64,
+          "sha256": "a25dd60e3eb200e827887223473b9662fc06bb0d147e5324ff6818e1e4c24a74"
+        },
+        "swaps.parquet": {
+          "bytes": 3172406,
+          "path": "swaps.parquet",
+          "rows": 17056,
+          "sha256": "1090eadaac1eb13fa45eeaad65c01d495a694b8bca2c943325934a19fbef0a99"
+        },
+        "transactions.parquet": {
+          "bytes": 17407032,
+          "path": "transactions.parquet",
+          "rows": 94072,
+          "sha256": "6c037d1b537cf1e8bf5e464de4aad5880056c51b8473f2fbaa10c816862aa072"
+        }
+      }
+    },
+    {
+      "range_id": "r-4449455a751181e9",
+      "epoch": 835,
+      "stratum": "tier-b-time-q2",
+      "cluster_id": "e835:c10",
+      "cohort_id": "tier-b-boundary-buffer",
+      "is_buffer": true,
+      "sampling_probability": null,
+      "epoch_inclusion_probability": null,
+      "cluster_inclusion_probability": null,
+      "start_slot": 360720640,
+      "end_slot_exclusive": 360720704,
+      "requested_slots": 64,
+      "slot_status_counts": {
+        "present": 64
+      },
+      "transaction_rows": 96027,
+      "instruction_rows": 281995,
+      "swap_candidate_rows": 18963,
+      "error_rows": 0,
+      "source_car_cid": "bafyreiecr5krscbwp7kylj7zrmwedmfbamarrn7xya6ugfcyx3jcb3cxeu",
+      "source_car_size_bytes": 696589932847,
+      "source_access_mode": "faithful-cli JSON-RPC over remote HTTP Range CAR/index URIs; full epoch CAR was not downloaded",
+      "schema_version": "1.1.0",
+      "parser_version": "solmev-run-pilot/1.1.0",
+      "checkpoint_sha256": "b79cae495f74fea85bd5f60a8f11071f71b7ccd13311e7244397ccf864673448",
+      "j1_range_manifest_sha256": "d62f841fadb783ed487294da7b1d0d24a449c3f29d74227d85cfe8154ad9efe1",
+      "parquet": {
+        "errors.parquet": {
+          "bytes": 2059,
+          "path": "errors.parquet",
+          "rows": 0,
+          "sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069"
+        },
+        "instructions.parquet": {
+          "bytes": 22780131,
+          "path": "instructions.parquet",
+          "rows": 281995,
+          "sha256": "4cec41cb64365096b574324884827fa18fa7ceacf6c0a0046ef8c3aa0459c708"
+        },
+        "slots.parquet": {
+          "bytes": 10627,
+          "path": "slots.parquet",
+          "rows": 64,
+          "sha256": "93d6991a930a479fb43e68047ce15c7ad05fbb681354e0e89ba2deb3f9b0212c"
+        },
+        "swaps.parquet": {
+          "bytes": 3273957,
+          "path": "swaps.parquet",
+          "rows": 18963,
+          "sha256": "ee2852eafdd3d64a9cf04508b2c43c80e224c849272a80a1afe67a14d0fc0382"
+        },
+        "transactions.parquet": {
+          "bytes": 18068541,
+          "path": "transactions.parquet",
+          "rows": 96027,
+          "sha256": "d5d78e2e354a20a6d6b60667fa6d52fb5ec1d738684405b8ae897c227eea2d9a"
+        }
+      }
+    },
+    {
+      "range_id": "r-e6efa54ba455af48",
+      "epoch": 911,
+      "stratum": "tier-b-time-q3",
+      "cluster_id": "e911:c46",
+      "cohort_id": "tier-b-boundary-buffer",
+      "is_buffer": true,
+      "sampling_probability": null,
+      "epoch_inclusion_probability": null,
+      "cluster_inclusion_probability": null,
+      "start_slot": 393554944,
+      "end_slot_exclusive": 393555008,
+      "requested_slots": 64,
+      "slot_status_counts": {
+        "present": 64
+      },
+      "transaction_rows": 77922,
+      "instruction_rows": 290395,
+      "swap_candidate_rows": 20531,
+      "error_rows": 0,
+      "source_car_cid": "bafyreietyxxg7hdhji4htaxmt7cjpuozdec2xhpto32efa2tlm73bav2ee",
+      "source_car_size_bytes": 684252066371,
+      "source_access_mode": "faithful-cli JSON-RPC over remote HTTP Range CAR/index URIs; full epoch CAR was not downloaded",
+      "schema_version": "1.1.0",
+      "parser_version": "solmev-run-pilot/1.1.0",
+      "checkpoint_sha256": "0e55d108d2f0c4b93966ebf2b41b499c053d382c0833da973e01239215839c83",
+      "j1_range_manifest_sha256": "d3b278dd602694562947d3fa4ceb874ba6c7e0998cce6532a29088297a2d87ab",
+      "parquet": {
+        "errors.parquet": {
+          "bytes": 2059,
+          "path": "errors.parquet",
+          "rows": 0,
+          "sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069"
+        },
+        "instructions.parquet": {
+          "bytes": 21859678,
+          "path": "instructions.parquet",
+          "rows": 290395,
+          "sha256": "9b0a18d2f5791c56207f3391655ea6b86900f9faa6759784104155e98bbdb496"
+        },
+        "slots.parquet": {
+          "bytes": 10590,
+          "path": "slots.parquet",
+          "rows": 64,
+          "sha256": "cf415be515824c0216933a3950bddac9496994aaa6c4abd50cbea742c75ca9d6"
+        },
+        "swaps.parquet": {
+          "bytes": 3637730,
+          "path": "swaps.parquet",
+          "rows": 20531,
+          "sha256": "1e0c5965a98bb606de00f42ff978ce7c8b2c953dd3af2131546376fabf4f720e"
+        },
+        "transactions.parquet": {
+          "bytes": 16680943,
+          "path": "transactions.parquet",
+          "rows": 77922,
+          "sha256": "3f1ade531d039bfabf98969280a52152c28253f945675ed5dfee7d8b46523cbd"
+        }
+      }
+    },
+    {
+      "range_id": "r-529782743282a759",
+      "epoch": 911,
+      "stratum": "tier-b-time-q3",
+      "cluster_id": "e911:c48",
+      "cohort_id": "tier-b-boundary-buffer",
+      "is_buffer": true,
+      "sampling_probability": null,
+      "epoch_inclusion_probability": null,
+      "cluster_inclusion_probability": null,
+      "start_slot": 393555072,
+      "end_slot_exclusive": 393555136,
+      "requested_slots": 64,
+      "slot_status_counts": {
+        "present": 64
+      },
+      "transaction_rows": 75174,
+      "instruction_rows": 263400,
+      "swap_candidate_rows": 19115,
+      "error_rows": 0,
+      "source_car_cid": "bafyreietyxxg7hdhji4htaxmt7cjpuozdec2xhpto32efa2tlm73bav2ee",
+      "source_car_size_bytes": 684252066371,
+      "source_access_mode": "faithful-cli JSON-RPC over remote HTTP Range CAR/index URIs; full epoch CAR was not downloaded",
+      "schema_version": "1.1.0",
+      "parser_version": "solmev-run-pilot/1.1.0",
+      "checkpoint_sha256": "b2aac1c39d7f36af7bb59027e18f461d980075c45f74b2db41b694a154a52040",
+      "j1_range_manifest_sha256": "7d9e2c28b596f0d1ebab14c15e9581fb8d7b1cd620ce35f8544e549da907506b",
+      "parquet": {
+        "errors.parquet": {
+          "bytes": 2059,
+          "path": "errors.parquet",
+          "rows": 0,
+          "sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069"
+        },
+        "instructions.parquet": {
+          "bytes": 20325667,
+          "path": "instructions.parquet",
+          "rows": 263400,
+          "sha256": "f1e8b949a8c42ac9bae2d280375b1065ded4ae28bfc6e0a9c89d67dca0b45930"
+        },
+        "slots.parquet": {
+          "bytes": 10593,
+          "path": "slots.parquet",
+          "rows": 64,
+          "sha256": "a2a251f7bb41c28d30f5e9e6a49ffe08f25f539d7c5a214da478e1f86da14a77"
+        },
+        "swaps.parquet": {
+          "bytes": 3327377,
+          "path": "swaps.parquet",
+          "rows": 19115,
+          "sha256": "5c58ab40e98485e5fd0ea57e870039dc0af8bf0a63dd6e564da1ba05d83bb405"
+        },
+        "transactions.parquet": {
+          "bytes": 15565770,
+          "path": "transactions.parquet",
+          "rows": 75174,
+          "sha256": "c424740ed5171e0be51e0eb53419704c514cdbfa3bdbe619ee660c783d294de1"
+        }
+      }
+    },
+    {
+      "range_id": "r-314790c42c186fda",
+      "epoch": 1000,
+      "stratum": "tier-b-time-q4",
+      "cluster_id": "e1000:c14",
+      "cohort_id": "tier-b-boundary-buffer",
+      "is_buffer": true,
+      "sampling_probability": null,
+      "epoch_inclusion_probability": null,
+      "cluster_inclusion_probability": null,
+      "start_slot": 432000896,
+      "end_slot_exclusive": 432000960,
+      "requested_slots": 64,
+      "slot_status_counts": {
+        "present": 64
+      },
+      "transaction_rows": 89210,
+      "instruction_rows": 380699,
+      "swap_candidate_rows": 32316,
+      "error_rows": 0,
+      "source_car_cid": "bafyreihvgnloaiilehijbe42cloousmwvl2z666zr7wvqprs6wnqfeqo4q",
+      "source_car_size_bytes": 767389334224,
+      "source_access_mode": "faithful-cli JSON-RPC over remote HTTP Range CAR/index URIs; full epoch CAR was not downloaded",
+      "schema_version": "1.1.0",
+      "parser_version": "solmev-run-pilot/1.1.0",
+      "checkpoint_sha256": "568109a1c4da00a297bc68eaefd427e63087d82ddf683c80d9c6bf18da0a7aa1",
+      "j1_range_manifest_sha256": "aa2c155686ba804db348ffa4c48da0f1af4661ab957c7599e783530bc03a6265",
+      "parquet": {
+        "errors.parquet": {
+          "bytes": 2059,
+          "path": "errors.parquet",
+          "rows": 0,
+          "sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069"
+        },
+        "instructions.parquet": {
+          "bytes": 27581060,
+          "path": "instructions.parquet",
+          "rows": 380699,
+          "sha256": "4fc1968984e2ca9d37ae13ca18076ef638f3dd20adc99dee0061b402d5219efd"
+        },
+        "slots.parquet": {
+          "bytes": 10665,
+          "path": "slots.parquet",
+          "rows": 64,
+          "sha256": "9056f911bb1a2962a85594a07eee25c9e7abcc077d3663ca9d18a6e5aaf4978b"
+        },
+        "swaps.parquet": {
+          "bytes": 4429204,
+          "path": "swaps.parquet",
+          "rows": 32316,
+          "sha256": "920ff02bf0f2193830b2605821ce5e97ae62e658e7fbf9525ed7466dfcc87961"
+        },
+        "transactions.parquet": {
+          "bytes": 17011008,
+          "path": "transactions.parquet",
+          "rows": 89210,
+          "sha256": "fb8b08eedae38d5a9fe2b05074f3a2cc817e28982817d7a312b9b3a3db7f89f7"
+        }
+      }
+    },
+    {
+      "range_id": "r-d310518406025826",
+      "epoch": 1000,
+      "stratum": "tier-b-time-q4",
+      "cluster_id": "e1000:c16",
+      "cohort_id": "tier-b-boundary-buffer",
+      "is_buffer": true,
+      "sampling_probability": null,
+      "epoch_inclusion_probability": null,
+      "cluster_inclusion_probability": null,
+      "start_slot": 432001024,
+      "end_slot_exclusive": 432001088,
+      "requested_slots": 64,
+      "slot_status_counts": {
+        "present": 64
+      },
+      "transaction_rows": 81546,
+      "instruction_rows": 331326,
+      "swap_candidate_rows": 26000,
+      "error_rows": 0,
+      "source_car_cid": "bafyreihvgnloaiilehijbe42cloousmwvl2z666zr7wvqprs6wnqfeqo4q",
+      "source_car_size_bytes": 767389334224,
+      "source_access_mode": "faithful-cli JSON-RPC over remote HTTP Range CAR/index URIs; full epoch CAR was not downloaded",
+      "schema_version": "1.1.0",
+      "parser_version": "solmev-run-pilot/1.1.0",
+      "checkpoint_sha256": "78584c5ea03777c6231db4a39a72249adc43da46715784a1558f33993c4562b4",
+      "j1_range_manifest_sha256": "82b6fc791cfba585a55ff66737eb55502625755f58b31ea44520926bc372875d",
+      "parquet": {
+        "errors.parquet": {
+          "bytes": 2059,
+          "path": "errors.parquet",
+          "rows": 0,
+          "sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069"
+        },
+        "instructions.parquet": {
+          "bytes": 26236214,
+          "path": "instructions.parquet",
+          "rows": 331326,
+          "sha256": "206941adeeb7650778357e6f9599bfb47a382c5ed275ddbb91133a925c909bed"
+        },
+        "slots.parquet": {
+          "bytes": 10654,
+          "path": "slots.parquet",
+          "rows": 64,
+          "sha256": "ced632049f85e6fbdd34c24e76f3c82754cd91930433c3c0d521ad51a7e1d6ee"
+        },
+        "swaps.parquet": {
+          "bytes": 4046971,
+          "path": "swaps.parquet",
+          "rows": 26000,
+          "sha256": "26bf29d4447a78469088fd48aa281cc5664978fcfb7811b4c2ccdb3ff6eece7b"
+        },
+        "transactions.parquet": {
+          "bytes": 16437553,
+          "path": "transactions.parquet",
+          "rows": 81546,
+          "sha256": "2f02d6dd4b8e5554c7ff13099d07bc5bb84540f129ce21afd961d2bf26840b23"
+        }
+      }
+    },
+    {
+      "range_id": "r-26ceeeb3a9ce2bd2",
+      "epoch": 741,
+      "stratum": "tier-b-time-q1",
+      "cluster_id": "e741:c5",
+      "cohort_id": "tier-b-sampled",
+      "is_buffer": false,
+      "sampling_probability": 0.01149425287356322,
+      "epoch_inclusion_probability": 0.11494252873563218,
+      "cluster_inclusion_probability": 0.1,
+      "start_slot": 320112320,
+      "end_slot_exclusive": 320112384,
+      "requested_slots": 64,
+      "slot_status_counts": {
+        "present": 57,
+        "skipped": 7
+      },
+      "transaction_rows": 104808,
+      "instruction_rows": 326671,
+      "swap_candidate_rows": 34686,
+      "error_rows": 0,
+      "source_car_cid": "bafyreibv5z7ioy6sdb7lmu64dx3ru7h3plc2nog736ufu24bt7swelef5m",
+      "source_car_size_bytes": 787590537464,
+      "source_access_mode": "faithful-cli JSON-RPC over remote HTTP Range CAR/index URIs; full epoch CAR was not downloaded",
+      "schema_version": "1.1.0",
+      "parser_version": "solmev-run-pilot/1.1.0",
+      "checkpoint_sha256": "0ee94a56f18f593d4c0f68bb570073c5d0003460df7717e75d5c3d7160ec17e5",
+      "j1_range_manifest_sha256": "921f8949b2c35758451c945f6d02bd72392109078a8431b6a59af9f0dbda31ba",
+      "parquet": {
+        "errors.parquet": {
+          "bytes": 2059,
+          "path": "errors.parquet",
+          "rows": 0,
+          "sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069"
+        },
+        "instructions.parquet": {
+          "bytes": 24769621,
+          "path": "instructions.parquet",
+          "rows": 326671,
+          "sha256": "4e4d8c3fa5dffa2fbfc9d84eb48a853bf78a7291c465da8222f326d235b0e75f"
+        },
+        "slots.parquet": {
+          "bytes": 10602,
+          "path": "slots.parquet",
+          "rows": 64,
+          "sha256": "e377b2935cb068c4124353c146b05ce368d7a0d4c279822ba8e22a4abb1220d3"
+        },
+        "swaps.parquet": {
+          "bytes": 2657146,
+          "path": "swaps.parquet",
+          "rows": 34686,
+          "sha256": "43342b751d8ac11e21c0b3e47d114ec718f707657ebf636cf3847f7410f0c044"
+        },
+        "transactions.parquet": {
+          "bytes": 18138819,
+          "path": "transactions.parquet",
+          "rows": 104808,
+          "sha256": "998aa628dd58af705f4453d89a6943dabbcb42e9a13d128635bdf9430aeb2fa2"
+        }
+      }
+    },
+    {
+      "range_id": "r-3c1d3c9450a33629",
+      "epoch": 835,
+      "stratum": "tier-b-time-q2",
+      "cluster_id": "e835:c9",
+      "cohort_id": "tier-b-sampled",
+      "is_buffer": false,
+      "sampling_probability": 0.01149425287356322,
+      "epoch_inclusion_probability": 0.11494252873563218,
+      "cluster_inclusion_probability": 0.1,
+      "start_slot": 360720576,
+      "end_slot_exclusive": 360720640,
+      "requested_slots": 64,
+      "slot_status_counts": {
+        "present": 64
+      },
+      "transaction_rows": 92770,
+      "instruction_rows": 263083,
+      "swap_candidate_rows": 16583,
+      "error_rows": 0,
+      "source_car_cid": "bafyreiecr5krscbwp7kylj7zrmwedmfbamarrn7xya6ugfcyx3jcb3cxeu",
+      "source_car_size_bytes": 696589932847,
+      "source_access_mode": "faithful-cli JSON-RPC over remote HTTP Range CAR/index URIs; full epoch CAR was not downloaded",
+      "schema_version": "1.1.0",
+      "parser_version": "solmev-run-pilot/1.1.0",
+      "checkpoint_sha256": "3760c485ba042d17d618eda81fc7c38c41da2be561aad3b37d1778c1bcc1aefb",
+      "j1_range_manifest_sha256": "c4e7d1c44b5db137d1716026d1d23ce853ed332c6cd785ddabeb77e97db30375",
+      "parquet": {
+        "errors.parquet": {
+          "bytes": 2059,
+          "path": "errors.parquet",
+          "rows": 0,
+          "sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069"
+        },
+        "instructions.parquet": {
+          "bytes": 22110606,
+          "path": "instructions.parquet",
+          "rows": 263083,
+          "sha256": "991882ae4778db9d3b1f470525a13efee67a84632c50108c65f96f5a30caba86"
+        },
+        "slots.parquet": {
+          "bytes": 10855,
+          "path": "slots.parquet",
+          "rows": 64,
+          "sha256": "3d57d56ce4b8be56e9e7e3f754269b35d96c7263b87ac0f7deabc5c80f12b6df"
+        },
+        "swaps.parquet": {
+          "bytes": 3071979,
+          "path": "swaps.parquet",
+          "rows": 16583,
+          "sha256": "02afcbc2eefcc4d244927169fc0f09543451efe9fdecebe924cc2ed394bcbaa3"
+        },
+        "transactions.parquet": {
+          "bytes": 17183070,
+          "path": "transactions.parquet",
+          "rows": 92770,
+          "sha256": "dd4089426ad6bb3960408e5fb7f5da31023ca1ac6d2be5bb91ce65b38089c805"
+        }
+      }
+    },
+    {
+      "range_id": "r-91445573e488786a",
+      "epoch": 911,
+      "stratum": "tier-b-time-q3",
+      "cluster_id": "e911:c47",
+      "cohort_id": "tier-b-sampled",
+      "is_buffer": false,
+      "sampling_probability": 0.01149425287356322,
+      "epoch_inclusion_probability": 0.11494252873563218,
+      "cluster_inclusion_probability": 0.1,
+      "start_slot": 393555008,
+      "end_slot_exclusive": 393555072,
+      "requested_slots": 64,
+      "slot_status_counts": {
+        "present": 64
+      },
+      "transaction_rows": 76319,
+      "instruction_rows": 272639,
+      "swap_candidate_rows": 18910,
+      "error_rows": 0,
+      "source_car_cid": "bafyreietyxxg7hdhji4htaxmt7cjpuozdec2xhpto32efa2tlm73bav2ee",
+      "source_car_size_bytes": 684252066371,
+      "source_access_mode": "faithful-cli JSON-RPC over remote HTTP Range CAR/index URIs; full epoch CAR was not downloaded",
+      "schema_version": "1.1.0",
+      "parser_version": "solmev-run-pilot/1.1.0",
+      "checkpoint_sha256": "da4687cf0ead4f12370b4d866fbc1ffee60cc04619e82371419960c0045ddd5f",
+      "j1_range_manifest_sha256": "a4f0eda315b983b2e7ddb63b81df0588610dae78cd6b1e022b6d172ca064d385",
+      "parquet": {
+        "errors.parquet": {
+          "bytes": 2059,
+          "path": "errors.parquet",
+          "rows": 0,
+          "sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069"
+        },
+        "instructions.parquet": {
+          "bytes": 20531910,
+          "path": "instructions.parquet",
+          "rows": 272639,
+          "sha256": "1465fa7facccfc731e0e1c6649842ed5a4cb71c860e4b8b7970cb143aa268b3e"
+        },
+        "slots.parquet": {
+          "bytes": 10861,
+          "path": "slots.parquet",
+          "rows": 64,
+          "sha256": "db8915641e70549ead5a9c0d5e463e84a6de3451fba052c6b758a4ca96871900"
+        },
+        "swaps.parquet": {
+          "bytes": 3383988,
+          "path": "swaps.parquet",
+          "rows": 18910,
+          "sha256": "fe6441b21674faa360fad8df8cc79b94c9ab66807d74ad02fb8aa6ed11dd4a92"
+        },
+        "transactions.parquet": {
+          "bytes": 15635534,
+          "path": "transactions.parquet",
+          "rows": 76319,
+          "sha256": "90c693af7ef1ac8dc2cee75879e3b439dcc2dc4515b17656ea55164a13c5582e"
+        }
+      }
+    },
+    {
+      "range_id": "r-3fa8be6ac445af7d",
+      "epoch": 1000,
+      "stratum": "tier-b-time-q4",
+      "cluster_id": "e1000:c15",
+      "cohort_id": "tier-b-sampled",
+      "is_buffer": false,
+      "sampling_probability": 0.011363636363636364,
+      "epoch_inclusion_probability": 0.11363636363636363,
+      "cluster_inclusion_probability": 0.1,
+      "start_slot": 432000960,
+      "end_slot_exclusive": 432001024,
+      "requested_slots": 64,
+      "slot_status_counts": {
+        "present": 64
+      },
+      "transaction_rows": 81635,
+      "instruction_rows": 332417,
+      "swap_candidate_rows": 27059,
+      "error_rows": 0,
+      "source_car_cid": "bafyreihvgnloaiilehijbe42cloousmwvl2z666zr7wvqprs6wnqfeqo4q",
+      "source_car_size_bytes": 767389334224,
+      "source_access_mode": "faithful-cli JSON-RPC over remote HTTP Range CAR/index URIs; full epoch CAR was not downloaded",
+      "schema_version": "1.1.0",
+      "parser_version": "solmev-run-pilot/1.1.0",
+      "checkpoint_sha256": "18a17c62387cd55c38522b21214a890ea4ec9e2c213bec7f842b4449bfb2c1a5",
+      "j1_range_manifest_sha256": "9d1cb4107d13b483f8d676ef95ef63dffc2a1d28890b9ce86e4e703af731017f",
+      "parquet": {
+        "errors.parquet": {
+          "bytes": 2059,
+          "path": "errors.parquet",
+          "rows": 0,
+          "sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069"
+        },
+        "instructions.parquet": {
+          "bytes": 26487238,
+          "path": "instructions.parquet",
+          "rows": 332417,
+          "sha256": "d03377dc950fe1cefc708cba51b01992c4cea128aca798f08628b91d68671389"
+        },
+        "slots.parquet": {
+          "bytes": 10852,
+          "path": "slots.parquet",
+          "rows": 64,
+          "sha256": "e5c88fffcd641e03a64266fa815b70a2f7feb027049ba6a47e13fa376ef0f9af"
+        },
+        "swaps.parquet": {
+          "bytes": 4047935,
+          "path": "swaps.parquet",
+          "rows": 27059,
+          "sha256": "e794b603cea964502d9fa0ba19ee140ef97292b50aaf6dc45b9865f0e51f8f46"
+        },
+        "transactions.parquet": {
+          "bytes": 16523174,
+          "path": "transactions.parquet",
+          "rows": 81635,
+          "sha256": "abffe8f3d2bec4ec760e4275dbfb7f5d9c38d0cb5dce96d6cc2d3fd046b6d447"
+        }
+      }
+    }
+  ],
+  "validation_errors": [],
+  "unresolved_gates": [
+    "Complete Parquet for all 40 selected epochs / 73,185 windows is not present.",
+    "S-01 treatment-window approval and acceptance of the sampling design are not evidenced here.",
+    "UIT HPC quota, Slurm, SSH/VPN, and GPU/MIG capacity remain unverified; no HPC job was submitted.",
+    "Independent public RPC spot-check is recorded separately and may be not_verified for pruned history/rate limits."
+  ]
+}
