@@ -148,3 +148,10 @@ the schedule/epoch outputs have been audited for every selected epoch. The
 external spot-check strengthens identity validation for the three existing
 pilot schedules, but it does not close the missing 1020/1024 schedules or the
 full selected Tier B frame.
+
+
+## Additional unauthenticated RPC probes — 2026-11-13
+
+A narrow follow-up checked the public Ankr and Alchemy “docs-demo” endpoints for e1020 at slot 440,640,000. Both returned HTTP 403 to the unauthenticated request, so neither returned a schedule result; access denial is not evidence that the schedule is absent. [Trawl](https://trawl.run/) describes a paid Old Faithful scanning service (launch price USD 2/TB), not a free independent archive endpoint, so it is not used as a substitute source. No source among these probes resolves e1020/e1024.
+
+See [machine-readable probe](alternative-rpc-probe-20261113.json), SHA-256 `9dda404685bd998b686282cb0222aa73b1fe82a35c3bcbe69c128d973b9e0c59`. M2-03 remains **Chờ kiểm chứng**. The current evidence is a bounded availability search, not an exhaustive claim that no other archive can provide the schedule.

@@ -132,6 +132,8 @@ The discrepancy is unresolved, and these produced-block rows cannot assign a
 leader to skipped slots. See
 [`evidence/m2-03/leader-crosscheck-20261113.json`](evidence/m2-03/leader-crosscheck-20261113.json).
 
+Alternative public RPC availability was also checked: unauthenticated Ankr and Alchemy docs-demo calls for e1020 returned HTTP 403 (no schedule result), while the earlier OnFinality call returned 429. These are access/rate-limit responses, not evidence that schedules are absent. The paid Trawl service is not treated as a free independent source. See the [probe report](evidence/m2-03/alternative-rpc-probe-20261113.json); M2-03 remains waiting for the final window list and a usable source for missing epochs.
+
 ## M2-05 J1 job array, checkpoint and manifest
 
 `j1_jobs.py` compiles a reviewed source-window manifest into deterministic
