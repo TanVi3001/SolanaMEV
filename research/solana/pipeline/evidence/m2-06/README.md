@@ -197,3 +197,37 @@ wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
   /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
   python /repo/research/solana/pipeline/m2_06_qc.py --run-label post-pilot-refresh
 ```
+
+## M2-01 digest-erratum follow-up — 2026-11-14
+
+The original M2-01 pilot report remains unchanged. A separately checksummed erratum rehashes the saved manifest and verifies that its contents agree with the saved QC/audit reports and all five Parquet outputs. This reconciles the earlier summary-field mismatch while retaining both original and corrected values in the provenance chain.
+
+| Check | Result |
+| --- | --- |
+| Original report digest field matches saved manifest | No; preserved as recorded |
+| Erratum recomputed digest matches saved manifest | Yes |
+| QC and audit report checksums/content | Match |
+| Parquet checks | 5/5 hash, byte-size, and row-count checks pass |
+| Unresolved manifest digest mismatch after erratum | 0 |
+| Full Tier-A / Tier-B samples | 0 / 0; still pending |
+| DEX/pool universe coverage / Dune export | Not assessed / unavailable |
+
+The new QC JSON retains `manifest_digest_matches=false` to show the original report discrepancy and adds `effective_manifest_digest_matches=true` plus `manifest_digest_erratum_verified=true` for the corrected provenance. The M2-06 status remains **Chờ kiểm chứng** because bounded pilots do not satisfy the full-sample or Dune/DEX requirements.
+
+- [M2-01 erratum](../m2-01/alpenglow-boundary-pilot-manifest-erratum-20261114.json), SHA-256 `89641adbeb64d2da276e7284715ddc14851522afb6a791b7a36ed953ea8bc8ba`.
+- [QC JSON](m2-06-data-quality-20261113-post-manifest-erratum.json), SHA-256 `b043b8b1b9b3bbd379383c8771ab318e901edd24ab8fd61f89612e7a502ac9bc`.
+- [Quality-by-range CSV](m2-06-quality-by-range-20261113-post-manifest-erratum.csv), SHA-256 `6567883a70f9c207faa2fcd8d7ee4f17a2c496b8732e9d64dfd4f328629a66bf`.
+
+Reproduce with the existing E-backed SIF:
+
+```powershell
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  python /repo/research/solana/pipeline/record_m2_01_manifest_erratum.py
+
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  python /repo/research/solana/pipeline/m2_06_qc.py --run-label post-manifest-erratum
+```

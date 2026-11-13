@@ -205,3 +205,11 @@ The offline M2-06 refresh rehashed the saved bounded-pilot outputs. All five Par
 - Recomputed file SHA-256: `963d28c5c962e4ddb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1`
 
 The `manifest.json` contents agree with the five Parquet records and QC. The original machine report is preserved; the discrepancy is recorded as a manifest-digest warning, not silently corrected. See the [post-pilot M2-06 QC report](../m2-06/m2-06-data-quality-20261113-post-pilot-refresh.json), SHA-256 `9c1e2d8565738b1fc426da5711863743926bb5b8cf1fb5ae32956498f5244230`.
+
+## Manifest digest erratum — 2026-11-14
+
+The source report remains unchanged. A separate erratum independently recomputed the saved manifest hash and reconciled it with the report's QC/audit hashes and all five Parquet SHA-256 values, byte sizes, and row counts. The original report value was `963d28c5c962e4ddbb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1`; the verified digest of the saved manifest is `963d28c5c962e4ddb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1`.
+
+- [Erratum JSON](alpenglow-boundary-pilot-manifest-erratum-20261114.json), SHA-256 `89641adbeb64d2da276e7284715ddc14851522afb6a791b7a36ed953ea8bc8ba`.
+- Reproduce with the E-backed SIF: `python /repo/research/solana/pipeline/record_m2_01_manifest_erratum.py`.
+- The erratum only resolves the checksum record. It does not change the 256-slot pilot into a full-epoch Tier-A dataset; S-01/S-05 and full collection remain open.

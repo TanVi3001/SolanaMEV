@@ -515,8 +515,11 @@ def verify_parquet_set(directory: Path, expected: dict[str, Any], *, append_exte
 
 def inspect_m2_01_bounded_pilot() -> dict[str, Any]:
     evidence_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-01/alpenglow-boundary-pilot-20261113.json"
+    erratum_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-01/alpenglow-boundary-pilot-manifest-erratum-20261114.json"
     evidence = read_json(evidence_path)
     evidence_integrity = verify_report_sidecar(evidence_path)
+    erratum = read_json(erratum_path)
+    erratum_integrity = verify_report_sidecar(erratum_path)
     bounded = evidence["bounded_real_collection"]
     artifact = bounded["artifacts"]
     run_dir = REPO_ROOT / artifact["run_directory"].rstrip("/\\")
@@ -553,6 +556,32 @@ def inspect_m2_01_bounded_pilot() -> dict[str, Any]:
         or not audit_parquet_match
     ):
         raise ValueError("M2-01 bounded pilot QC/audit/manifest contents disagree")
+    correction = erratum["manifest_digest_correction"]
+    erratum_parquets = correction.get("parquet_checks", [])
+    erratum_verified = (
+        erratum.get("schema_version") == "solanamev.m2_01.manifest_digest_erratum.v1"
+        and erratum.get("source_report", {}).get("path") == evidence_path.relative_to(REPO_ROOT).as_posix()
+        and erratum.get("source_report", {}).get("sha256") == evidence_integrity["report"]["sha256"]
+        and erratum.get("source_report", {}).get("sidecar_matches") is True
+        and correction.get("manifest_path") == manifest_path.relative_to(REPO_ROOT).as_posix()
+        and correction.get("original_reported_sha256") == artifact["manifest_sha256"]
+        and correction.get("recomputed_manifest_sha256") == actual_manifest_hash
+        and correction.get("corrected_sha256") == actual_manifest_hash
+        and correction.get("source_report_modified") is False
+        and correction.get("qc_checksum_matches_report") is True
+        and correction.get("audit_checksum_matches_report") is True
+        and correction.get("manifest_quality_control_matches_saved_qc") is True
+        and correction.get("parquet_count_verified") == 5
+        and len(erratum_parquets) == 5
+        and all(
+            item.get("matches_source_report") is True
+            and item.get("matches_manifest") is True
+            and item.get("matches_audit") is True
+            for item in erratum_parquets
+        )
+    )
+    if not erratum_verified:
+        raise ValueError("M2-01 manifest digest erratum does not reconcile with its source report and saved artifacts")
     quality = bounded["quality_control"]
     if (
         quality["pipeline_status"] != "complete"
@@ -581,8 +610,12 @@ def inspect_m2_01_bounded_pilot() -> dict[str, Any]:
         cohort_id="tier-a-alpenglow-boundary-pilot", range_id="459652872-459653127",
         manifest_digest_matches=actual_manifest_hash == artifact["manifest_sha256"],
     )
+    row["effective_manifest_digest_matches"] = actual_manifest_hash == correction["corrected_sha256"]
+    row["manifest_digest_erratum_verified"] = erratum_verified
     return {
         "evidence": evidence_integrity,
+        "manifest_digest_erratum": erratum,
+        "manifest_digest_erratum_integrity": erratum_integrity,
         "run_directory": run_dir.relative_to(REPO_ROOT).as_posix(),
         "raw_range_directory": raw_dir.relative_to(REPO_ROOT).as_posix(),
         "manifest": record_source(manifest_path), "qc": record_source(qc_path),
@@ -591,8 +624,10 @@ def inspect_m2_01_bounded_pilot() -> dict[str, Any]:
             "reported_sha256": artifact["manifest_sha256"],
             "actual_sha256": actual_manifest_hash,
             "matches": actual_manifest_hash == artifact["manifest_sha256"],
+            "effective_corrected_digest_matches": actual_manifest_hash == correction["corrected_sha256"],
+            "erratum_verified": erratum_verified,
             "manifest_content_matches_parquet_and_qc": manifest_parquet_match and manifest.get("quality_control") == qc,
-            "note": "The prior M2-01 summary's manifest digest differs from the current file hash; the manifest content agrees with all five verified Parquet outputs and QC. Preserve this discrepancy for correction rather than treating the reported digest as valid.",
+            "note": "The original M2-01 summary is preserved with its mismatched digest. A separately checksummed erratum verifies the recomputed manifest hash against the saved manifest, QC, audit report, and all five Parquet files.",
         },
         "quality_control": quality, "parquet_checks": parquet_checks,
         "quality_row": row, "full_epoch_tier_a_complete": False,
@@ -952,10 +987,13 @@ def main() -> int:
         m2_01_pilot["quality_row"],
         *m2_02_pilot["quality_rows"],
     ]
+    for quality_row in quality_rows:
+        quality_row.setdefault("effective_manifest_digest_matches", quality_row.get("manifest_digest_matches"))
+        quality_row.setdefault("manifest_digest_erratum_verified", False)
     report = {
         "schema_version": "solanamev.m2_06.data_quality_report.v2",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-        "assessment": "partial_bounded_pilots_qc_with_manifest_digest_warning_full_tier_a_b_and_dune_pending",
+        "assessment": "partial_bounded_pilots_qc_with_manifest_digest_erratum_verified_full_tier_a_b_and_dune_pending",
         "scope": "Offline QC of the M1 baseline, one bounded M2-01 range, 12 bounded M2-02 ranges, M2-03 leader outputs, M2-04 validator history, and source probes. Full Tier-A/Tier-B samples and Dune comparison are not complete.",
         "quality_by_range": {
             "epoch": pilot_qc["epoch"],
@@ -1020,9 +1058,11 @@ def main() -> int:
             "bounded_m2_pilot_ranges_qc_checked": 1 + m2_02_pilot["observed_totals"]["range_count"],
             "bounded_m2_pilot_parquet_hash_row_counts_verified": len(m2_01_pilot["parquet_checks"]) + m2_02_pilot["observed_totals"]["parquet_files"],
             "m2_01_manifest_digest_mismatches": int(not m2_01_pilot["manifest_hash_check"]["matches"]),
+            "m2_01_manifest_digest_errata_verified": int(m2_01_pilot["manifest_hash_check"]["erratum_verified"]),
+            "m2_01_unresolved_manifest_digest_mismatches": int(not m2_01_pilot["manifest_hash_check"]["effective_corrected_digest_matches"]),
             "dex_program_pool_coverage": "not_assessed; registered instruction candidates are not a pool/DEX coverage denominator",
             "dune_comparison_available": False,
-            "status": "bounded_pilots_checked_one_manifest_digest_mismatch_full_sample_and_dune_pending",
+            "status": "bounded_pilots_checked_m2_01_manifest_erratum_verified_full_sample_and_dune_pending",
         },
         "verification": {
             "m1_pilot": m1_pilot,
@@ -1042,7 +1082,7 @@ def main() -> int:
         "interpretation_limits": [
             "M1's 2,000-slot sample is a pipeline feasibility pilot and is not an M2 Tier-A/Tier-B research sample.",
             "M2-01 has one 256-slot boundary pilot and M2-02 has 12 pilot ranges; neither is the full Tier-A/Tier-B research dataset.",
-            "The M2-01 bounded-pilot summary's manifest SHA-256 does not match the saved manifest; the manifest's internal QC and all five Parquet hashes/row counts do match, and the discrepancy is preserved in this report.",
+            "The original M2-01 bounded-pilot summary's manifest SHA-256 mismatch is preserved and reconciled by a separate checksummed erratum; the saved manifest, QC, audit report, and all five Parquet hashes/row counts agree.",
             "M2-03 leader schedule Parquet describes scheduled leaders and archive-slot presence, not transaction completeness or swap coverage.",
             "The bounded M2 pilot decoder records candidate and decode counts, but DEX/pool coverage against a complete program universe is not measured.",
             "M2-04 current and ValidatorHistory program-account panels are not a complete historical validator universe; sparse/unset BAM status cannot establish adoption cohorts.",
@@ -1070,6 +1110,7 @@ def main() -> int:
         "decoded_swaps", "unsupported", "failed", "unknown", "out_of_scope", "parse_or_qc_errors", "duplicate_signatures",
         "slot_index_matches", "parquet_files_verified", "external_rpc_samples_passed", "dune_comparison",
         "cohort_id", "cluster_id", "is_buffer", "sampling_probability", "range_id", "manifest_digest_matches",
+        "effective_manifest_digest_matches", "manifest_digest_erratum_verified",
     ]
     csv_tmp = output_dir / (csv_name + ".tmp")
     with csv_tmp.open("w", encoding="utf-8", newline="") as stream:
@@ -1086,6 +1127,7 @@ def main() -> int:
         "m2_01_bounded_pilot_parquet_verified": len(m2_01_pilot["parquet_checks"]),
         "m2_02_tier_b_pilot_parquet_verified": m2_02_pilot["observed_totals"]["parquet_files"],
         "m2_01_manifest_digest_matches": m2_01_pilot["manifest_hash_check"]["matches"],
+        "m2_01_manifest_digest_erratum_verified": m2_01_pilot["manifest_hash_check"]["erratum_verified"],
         "m2_full_tier_a_b_parquet": 0,
     }, indent=2))
     return 0

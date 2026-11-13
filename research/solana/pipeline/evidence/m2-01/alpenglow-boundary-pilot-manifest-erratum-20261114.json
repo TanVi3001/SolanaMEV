@@ -1,0 +1,75 @@
+{
+  "manifest_digest_correction": {
+    "audit_checksum_matches_report": true,
+    "corrected_sha256": "963d28c5c962e4ddb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1",
+    "interpretation": "The original summary field disagrees with the saved manifest bytes. The computed digest is corroborated by the saved manifest, QC, audit report, and all five Parquet outputs; this record does not alter any collection artifact.",
+    "manifest_path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/manifest.json",
+    "manifest_quality_control_matches_saved_qc": true,
+    "original_reported_sha256": "963d28c5c962e4ddbb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1",
+    "parquet_checks": [
+      {
+        "bytes": 19032,
+        "matches_audit": true,
+        "matches_manifest": true,
+        "matches_source_report": true,
+        "name": "slots",
+        "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/slots.parquet",
+        "rows": 256,
+        "sha256": "3691e53bb29e5d093d40aa2e72f97ffc4d8a0d0c4120e8a96c78300952094ae3"
+      },
+      {
+        "bytes": 39537298,
+        "matches_audit": true,
+        "matches_manifest": true,
+        "matches_source_report": true,
+        "name": "transactions",
+        "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/transactions.parquet",
+        "rows": 173485,
+        "sha256": "d2b01fe12b731c52022e9df6fc264cfa2ad61a71d233eeadcc1e3a340f82df02"
+      },
+      {
+        "bytes": 56493526,
+        "matches_audit": true,
+        "matches_manifest": true,
+        "matches_source_report": true,
+        "name": "instructions",
+        "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/instructions.parquet",
+        "rows": 680831,
+        "sha256": "84693c117412983d7c11e4810fb73a67b3a9dad2b77584ead41089a9fc704ada"
+      },
+      {
+        "bytes": 10553927,
+        "matches_audit": true,
+        "matches_manifest": true,
+        "matches_source_report": true,
+        "name": "swaps",
+        "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/swaps.parquet",
+        "rows": 60986,
+        "sha256": "bf21939268b33e08ff28ce3162560318b7173f561a7d379c2242ffe91e0f2ea1"
+      },
+      {
+        "bytes": 1410,
+        "matches_audit": true,
+        "matches_manifest": true,
+        "matches_source_report": true,
+        "name": "errors",
+        "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/errors.parquet",
+        "rows": 0,
+        "sha256": "fa94c6ee2b245bed7b3fb3ffd648e8bd43e55707607b692455c7c4e9ddd45c35"
+      }
+    ],
+    "parquet_count_verified": 5,
+    "qc_checksum_matches_report": true,
+    "recomputed_manifest_sha256": "963d28c5c962e4ddb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1",
+    "source_report_modified": false,
+    "status": "verified_erratum"
+  },
+  "purpose": "Correct the manifest digest record while preserving the original M2-01 summary unchanged.",
+  "recorded_at_utc": "2026-11-13T20:37:14Z",
+  "schema_version": "solanamev.m2_01.manifest_digest_erratum.v1",
+  "source_report": {
+    "path": "research/solana/pipeline/evidence/m2-01/alpenglow-boundary-pilot-20261113.json",
+    "sha256": "802548846081c03a9989502b0264b2edb6020a5300f5619a03f0690917156c98",
+    "sidecar_matches": true
+  }
+}
