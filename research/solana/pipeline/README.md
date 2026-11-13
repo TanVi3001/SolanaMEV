@@ -253,3 +253,12 @@ the required historical slot-level mapping, including skipped slots. The
 review distinguishes aggregate validator history and produced-block datasets
 from a complete schedule and is recorded in
 [alternative-schedule-source-review-20261113.md](evidence/m2-03/alternative-schedule-source-review-20261113.md).
+
+An 8 KiB range check of both e1020/e1024 sidecar types found `stakes.json`
+stake-account rows and `validators.json` vote-account rows, both at each
+epoch's final slot. The sampled shapes do not provide a key-based vote-account
+to node-identity join, and the pinned schedule parser reads the earlier
+`epoch_stakes(E)` vintage from E-1. The combination is not established as an
+exact schedule input; no full sidecar or snapshot was downloaded. See the
+[prefix report](evidence/m2-03/stake-sidecar-prefix-probe-20261113.json) and
+[source review](evidence/m2-03/alternative-schedule-source-review-20261113.md).

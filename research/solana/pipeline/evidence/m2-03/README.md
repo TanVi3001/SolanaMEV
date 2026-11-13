@@ -226,3 +226,35 @@ This search is bounded, so it does not prove that no suitable archive exists.
 No API key was used and no third-party datasets were downloaded. A paid or
 authorized archive, or approved snapshot processing capacity, remains needed
 for missing slot-level schedules. S-01 must still lock the selected frame.
+
+## Small stake/validator-sidecar prefix check — 2026-11-13
+
+To check whether the smaller public sidecars are an obvious alternative to
+the 110+ GB snapshots, a reproducible probe requested only the first 8,192
+bytes from `stakes.json` and `validators.json` for e1020 and e1024 (HTTP 206
+for all four requests; 32,768 bytes total). Both files report the epoch's final
+slot: 441,071,999 for e1020 and 442,799,999 for e1024. Sampled `stake_metas`
+rows contain stake-account pubkey, active/activating/deactivating delegation,
+and validator identity, but no vote-account key. Sampled pre-Alpenglow
+`validator_metas` rows contain vote-account key and stake, but no node identity.
+
+At the pinned parser commit, `stakes.json` is generated from stake accounts at
+the snapshot bank slot; the schedule parser separately reads
+`epoch_stakes(E)`, which the README documents as captured at the first slot of
+E-1. The two sidecar schemas therefore do not establish an exact vote-account
+to node-identity join at the schedule vintage. A key-based exact reconstruction
+has not been demonstrated. No complete sidecar or snapshot was downloaded.
+
+Run with:
+
+```powershell
+python research\solana\pipeline\inspect_stake_sidecar_prefix.py `
+  --report research\solana\pipeline\evidence\m2-03\stake-sidecar-prefix-probe-20261113.json
+```
+
+See the [machine-readable prefix report](stake-sidecar-prefix-probe-20261113.json),
+SHA-256 `b13001f76d566ed6d6df8dfea03946f3e1c3fd33efa66d6f6a4c29af6419b37a`,
+the [stake-meta parser](https://github.com/marinade-finance/solana-snapshot-parser/blob/80676f563d29e43216ea15fe0eb69be65c36c4ce/snapshot-parser/src/stake_meta.rs),
+the [validator-meta parser](https://github.com/marinade-finance/solana-snapshot-parser/blob/80676f563d29e43216ea15fe0eb69be65c36c4ce/snapshot-parser-validator-cli/src/validator_meta.rs),
+and the [schedule parser](https://github.com/marinade-finance/solana-snapshot-parser/blob/80676f563d29e43216ea15fe0eb69be65c36c4ce/snapshot-parser-validator-cli/src/leader_schedule.rs).
+This is a schema/vintage feasibility probe, not schedule reconstruction.
