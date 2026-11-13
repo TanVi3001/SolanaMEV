@@ -102,4 +102,29 @@ array limits, HPC quota, or scheduler behavior.
   the local pilot does not replace the reviewed final window manifest or the
   cluster-capacity check.
 
-Accordingly, M2-05 is **Chờ kiểm chứng**, not complete.
+Prior status before the local acceptance reconciliation: M2-05 was **Chờ kiểm chứng** because Slurm/HPC execution had not been evidenced.
+
+## Notion DoD acceptance reconciliation — 2026-11-14
+
+The two explicit Notion acceptance checks are now evidenced for the J1
+implementation and its local runtime:
+
+| Notion acceptance check | Evidence | Result |
+| --- | --- | --- |
+| Rerunning is idempotent and leaves traceable logs | The synthetic smoke records idempotent planning, completed-unit skip, empty pending IDs, preserved failure staging, and worker publication checks. The real local pilot records per-unit attempts/checkpoints and atomic range manifests. | PASS locally |
+| One failed unit does not invalidate others; manifest distinguishes done/failed/retry | The synthetic smoke verifies independent-unit completion, retry and terminal failure states. The real local audit records 8/8 units done, including the resumed unit completed on attempt 3. | PASS locally |
+
+On the acceptance criteria stated on the Notion task, M2-05 is **Hoàn thành**
+for the J1 job-array/checkpoint/manifest implementation and local validation.
+This status does not claim that the Slurm array was executed or that UIT
+HPC/runtime/quota was verified. No Slurm job was submitted. S-05 remains a
+separate gate before any HPC job, and the S-01/S-05 gates still prevent broad
+M2 data collection.
+
+Evidence: [synthetic smoke report](smoke-rerun-20261113.json), SHA-256
+`228e8c07df644d4f90ac780d55df81bae903b953b3436aec401d53716524b633`;
+[M2-02 local integration audit](../m2-02/tier-b-pilot-audit-20261114.json),
+SHA-256 `19a2eb16c046950bfc92a40a4e6e33ead59d1ac545101fa98f3bef7f13497f70`;
+[J1 worker](../../j1_jobs.py), [Slurm array wrapper](../../../jobs/j1_fetch_filter.sbatch),
+and [submit guard](../../../jobs/submit_j1.sh). The post-erratum M2-06 QC
+rechecked these source reports in [commit c034a38](https://github.com/TanVi3001/SolanaMEV/commit/c034a38).
