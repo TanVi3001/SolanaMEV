@@ -2,7 +2,16 @@
 
 from __future__ import annotations
 
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "1.1.0"
+
+TIER_B_FIELDS = [
+    ("cluster_id", "string"),
+    ("sampling_probability", "float64"),
+    ("epoch_inclusion_probability", "float64"),
+    ("cluster_inclusion_probability", "float64"),
+    ("cohort_id", "string"),
+    ("is_buffer", "bool_"),
+]
 
 
 def arrow_schemas(pa):
@@ -12,7 +21,14 @@ def arrow_schemas(pa):
     }
 
     def schema(fields, unit):
-        return pa.schema(fields, metadata={**metadata, b"unit_of_observation": unit.encode("ascii")})
+        tier_b_fields = [
+            (name, getattr(pa, type_name)())
+            for name, type_name in TIER_B_FIELDS
+        ]
+        return pa.schema(
+            [*fields, *tier_b_fields],
+            metadata={**metadata, b"unit_of_observation": unit.encode("ascii")},
+        )
 
     return {
         "slots": schema(

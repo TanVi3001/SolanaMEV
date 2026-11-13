@@ -2,6 +2,12 @@
 
 ## State
 
+### Current state as of 2026-11-14
+
+The frozen sampling plan still passes its 40/40 source preflight. A bounded real-data pilot has now collected all 12 pilot windows across four time strata: 4 sampled clusters and their 8 manifest-adjacent boundary buffers, totaling 768 requested slots. The local pilot audit passed, and an independent public-RPC spot-check matched 4/4 sampled blocks. This does **not** complete M2-02: the approved 40-epoch Tier-B Parquet has not been collected, S-01 design approval is still open, and S-05 HPC quota/access is unverified. Keep the Notion status **Chờ kiểm chứng**.
+
+### Historical state recorded on 2026-11-13
+
 **Sampling plan and source preflight: 40/40 passed. Tier-B block/Parquet collection: not started.** The Notion task remains **Chờ kiểm chứng** because the deliverable is a Parquet sample and the S-01/S-05 gates are still open.
 
 ## Sampling frame and realized rate
@@ -48,3 +54,76 @@ The script reuses prior source checks only when the report, source configs, and 
 - If the research requirement means 10% of every slot in the full 349-epoch frame, this plan does not satisfy that interpretation. It applies 10% within each of 40 sampled epochs and reports the resulting 1.1461% frame coverage explicitly.
 
 Accordingly, M2-02 is **Chờ kiểm chứng**, not complete.
+
+## Bounded real Tier-B pilot (2026-11-14)
+
+### Frozen sample selection
+
+The pilot plan is deterministically derived from the existing seed `20261113`, the unchanged 40-epoch manifest, and its checksum-pinned source-window plan. It takes the first selected epoch and first eligible sampled cluster in each time stratum, then includes both 64-slot boundary buffers already present in the manifest. The selected tuples are:
+
+| Stratum | Epoch | Sample cluster | Buffer clusters |
+|---|---:|---:|---:|
+| q1 | 741 | c5 | c4, c6 |
+| q2 | 835 | c9 | c8, c10 |
+| q3 | 911 | c47 | c46, c48 |
+| q4 | 1000 | c15 | c14, c16 |
+
+This is a pipeline-validation subset, not an independent inferential sample. The pilot contains 4 sample clusters / 256 sample slots and 8 buffer clusters / 512 slots. Buffers have null inclusion probabilities and do not enter the sample denominator.
+
+### Collection and QC
+
+Old Faithful `faithful-cli` v0.7.34 served the selected CAR ranges using HTTP Range access; no whole CAR was downloaded. For each requested window, the runner checked the source CAR CID, published SHA-256 record, CAR header/root CID, source slot index against `getBlocks`, and generated the five typed Parquet outputs with checkpoint and range manifests.
+
+| QC measure | Result |
+|---|---:|
+| Planned / processed slot positions | 768 / 768 |
+| Present blocks / skipped slots / fetch errors | 761 / 7 / 0 |
+| Transactions / unique signatures | 1,112,578 / 1,112,578 |
+| Instructions | 3,748,850 |
+| Registered pool/curve instruction candidates | 307,797 |
+| Parse/QC errors | 0 |
+| Completed J1 ranges / output Parquet files | 12 / 60 |
+| Parquet rows: slots / transactions / instructions / swaps / errors | 768 / 1,112,578 / 3,748,850 / 307,797 / 0 |
+
+All 12 range manifests were checked for schema `1.1.0`, parser version, cohort/cluster metadata, per-table row counts and SHA-256. The independent audit also re-read all 768 slot rows, all transaction signatures and indices, all 12 checkpoint files, and the compressed plus decompressed hashes of every present raw block. The seven skipped positions were absent from the source slot index; none were converted to fetch errors. There were no duplicate transaction signatures within or across pilot ranges.
+
+### Checkpoint/resume evidence
+
+For sample range e741:c5, the first run was intentionally stopped after two present blocks. A later user interruption stopped a resume attempt after additional responses had been checkpointed. The final J1 attempt loaded those saved responses, fetched the remaining slots, and completed the range with `status=done`, 64 requested slots, 57 present blocks, 7 skipped positions, and 0 fetch errors. J1 recorded three attempts and atomically published the validated final range. The partial attempts are preserved under the ignored `.staging` directory for audit; they are not used as dataset outputs.
+
+### Independent public-RPC spot-check
+
+One present block from each sampled cluster was queried with `getBlock` on `api.mainnet-beta.solana.com`. All four matched the local block's transaction count and ordered signatures; the first transaction fee and execution status also matched in all four. The public `getBlock` response did not echo a slot field, so the report records the requested slot and notes that slot identity is based on the returned block object for that requested slot. This spot-check is not a full-window comparison.
+
+### Inclusion probabilities and interpretation
+
+For q1–q3, epoch inclusion is `10/87`, within-epoch cluster inclusion is `0.1`, and the pilot sample cluster has overall inclusion probability `1/87` (inverse-probability weight 87). For q4, the corresponding values are `10/88`, `0.1`, and `1/88` (weight 88). These are the full-design probabilities; the purposive four-cluster pilot itself should not be used to estimate population prevalence or uncertainty.
+
+The two-stage design estimates with inverse-probability weights over the specified eligible frame; variance estimation must retain epoch and cluster structure. Correlation among slots within a cluster affects uncertainty. Rare events, activity spanning unsampled clusters, and cross-slot MEV may be missed. The 10% rate applies within the 40 selected epochs and corresponds to 1.1461% of the 349-epoch frame. No DEX/leader coverage or event prevalence is claimed from this pilot.
+
+### Local resources and reproducible evidence
+
+The pilot was processed sequentially on local WSL2/Apptainer with all project data directed to E:. E: had 32,515,584,000 bytes free before the pilot and 31,309,430,784 bytes after; net change was 1,206,153,216 bytes (about 1.123 GiB). The 5 GB manual stop threshold was not reached. The measured pilot output trees used 1,205,574,190 bytes, mostly 657,275,999 bytes of raw block/checkpoint data and 542,499,366 bytes of completed J1 range outputs. An M2-specific peak RSS/CPU measurement was not captured; the existing M1-05 cached-replay measurement is reference context only. No package install, SIF rebuild, or HPC run was performed.
+
+Evidence files:
+
+- [`tier-b-pilot-plan-20261114.json`](tier-b-pilot-plan-20261114.json), SHA-256 `b8d18afdc3e4036fa578b088a588d5a570aaeaba2986d604b61757e0fffddfdb`.
+- [`tier-b-pilot-audit-20261114.json`](tier-b-pilot-audit-20261114.json), SHA-256 `19a2eb16c046950bfc92a40a4e6e33ead59d1ac545101fa98f3bef7f13497f70`.
+- [`tier-b-pilot-rpc-crosscheck-20261114.json`](tier-b-pilot-rpc-crosscheck-20261114.json), SHA-256 `e552bea54e05d51fd2fead14a1dd32df12f95a4537cf0ef404581f917095d283`.
+- [`tier-b-pilot-resource-usage-20261114.json`](tier-b-pilot-resource-usage-20261114.json), SHA-256 `2c267f1ef200b1b8334b4f7ddd3630e69eebc67bb3b42a0fd927c944facba62d`.
+
+Raw responses, checkpoint files, and Parquet remain under the ignored `research/solana/data/` tree and are not committed. Only the small deterministic plan, audit summaries, code, tests and documentation are versioned.
+
+### Definition of Done assessment
+
+| Criterion | Pilot result | M2-02 gate |
+|---|---|---|
+| Frozen plan and sampling metadata integrity | Manifest/source checksums and J1 plan hash validated; pilot plan reproduces from frozen inputs | Pilot pass |
+| Approved research sampling design | S-01 approval is not evidenced | Open |
+| Complete Tier-B Parquet for 40 selected epochs | Only 12 pilot windows / 768 slots collected | Open |
+| Completeness, provenance and QC | Passed for the bounded pilot; not the full planned dataset | Partial |
+| Weights, cluster bias and rare-event limitations | Documented for the two-stage design and this non-inferential pilot | Documented for pilot |
+| Independent RPC check | 4/4 sampled block checks matched transaction count/order, fee and status | Pilot pass |
+| S-05 HPC quota / access | Not verified; no job submitted | Open |
+
+M2-02 remains **Chờ kiểm chứng**. Do not start full 40-epoch collection until the research window/design is approved and capacity is assigned; this pilot is not the full Tier-B deliverable.

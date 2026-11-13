@@ -196,7 +196,9 @@ wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
 
 `tier_b_sampling.py` fixes a reproducible 40-epoch, two-stage sample for the requested 2025-02–2026-11 window. It ranks epochs and 64-slot clusters with SHA-256 and seed `20261113`, records each slot's inclusion probability, adds adjacent boundary clusters, validates public Old Faithful metadata/indexes, and compiles a bounded J1 plan. See the [M2-02 evidence note](evidence/m2-02/README.md) and [machine-readable report](evidence/m2-02/tier-b-sampling-manifest-20261113.json).
 
-The preflight passed for 40/40 selected epochs. The 10% rate applies within the 40 selected epochs; the realized rate across the full 349-epoch frame is 1.1461%. Boundary buffers are 2,955,840 slots and are excluded from the sample denominator. No CAR body, block response or Parquet was collected, and no Slurm job was submitted. S-01 treatment windows and S-05 UIT capacity remain unresolved, so this is a sampling/source plan and M2-02 remains waiting for verification.
+The preflight passed for 40/40 selected epochs. The 10% rate applies within the 40 selected epochs; the realized rate across the full 349-epoch frame is 1.1461%. Boundary buffers are 2,955,840 slots and are excluded from the sample denominator. The preceding collection status is a snapshot from 2026-11-13, when no CAR body, block response or Parquet had been collected.
+
+On 2026-11-14, a bounded local pilot collected all 12 planned pilot windows across the four time strata: 4 sample clusters and 8 adjacent buffers (768 requested slots). The independent local audit passed, and four sampled blocks matched a public mainnet RPC on transaction count/order, first-transaction fee and status. The full 40-epoch Tier-B Parquet remains uncollected; S-01 design approval and S-05 UIT capacity remain unresolved. M2-02 stays **Chờ kiểm chứng**. See the [pilot evidence and acceptance table](evidence/m2-02/README.md).
 
 ## M2-04 validator BAM and client history
 

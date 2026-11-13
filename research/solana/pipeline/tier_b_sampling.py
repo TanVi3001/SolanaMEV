@@ -298,6 +298,8 @@ def make_windows(
             "stratum": row["stratum_id"],
         }
         p_total = row["overall_slot_inclusion_probability"]
+        p_epoch = row["epoch_inclusion_probability"]
+        p_cluster = row["cluster_inclusion_probability_given_epoch"]
         for run in row["sampled_cluster_runs"]:
             for cluster_id in range(run["cluster_start_inclusive"], run["cluster_end_exclusive"]):
                 start = epoch * slots_per_epoch + cluster_id * cluster_size
@@ -308,6 +310,10 @@ def make_windows(
                     "start_slot": start,
                     "end_slot_exclusive": start + cluster_size,
                     "sampling_probability": p_total,
+                    "epoch_inclusion_probability": p_epoch,
+                    "cluster_inclusion_probability": p_cluster,
+                    "cluster_id": f"e{epoch}:c{cluster_id}",
+                    "is_buffer": False,
                     "sampling_cluster_id": f"tier-b:e{epoch}:c{cluster_id}",
                 })
         for run in row["buffer_cluster_runs"]:
@@ -320,6 +326,10 @@ def make_windows(
                     "start_slot": start,
                     "end_slot_exclusive": start + cluster_size,
                     "sampling_probability": None,
+                    "epoch_inclusion_probability": None,
+                    "cluster_inclusion_probability": None,
+                    "cluster_id": f"e{epoch}:c{cluster_id}",
+                    "is_buffer": True,
                     "sampling_cluster_id": f"tier-b-buffer:e{epoch}:c{cluster_id}",
                 })
     windows.sort(key=lambda row: (row["epoch"], row["cohort_id"], row["start_slot"]))

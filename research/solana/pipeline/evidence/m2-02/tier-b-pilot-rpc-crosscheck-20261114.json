@@ -1,0 +1,130 @@
+{
+  "schema_version": "m2-02.rpc-crosscheck.v1",
+  "created_at_utc": "2026-11-13T19:33:18.803612+00:00",
+  "endpoint_host": "api.mainnet-beta.solana.com",
+  "endpoint_type": "public Solana mainnet JSON-RPC; no credential required by default",
+  "status": "complete",
+  "sample_cluster_count": 4,
+  "verified_block_count": 4,
+  "mismatch_count": 0,
+  "not_verified_count": 0,
+  "checks": [
+    {
+      "epoch": 741,
+      "stratum": "tier-b-time-q1",
+      "cluster_id": "e741:c5",
+      "cohort_id": "tier-b-sampled",
+      "is_buffer": false,
+      "range_id": "r-26ceeeb3a9ce2bd2",
+      "status": "verified",
+      "slot": 320112320,
+      "http_status": 200,
+      "slot_identity": {
+        "requested_slot": 320112320,
+        "response_slot": null,
+        "basis": "getBlock returned a block object for the requested slot; this RPC response schema omits a slot echo",
+        "matches": true
+      },
+      "checks": {
+        "slot_identity": true,
+        "transaction_count": true,
+        "signature_order": true,
+        "first_transaction_fee": true,
+        "first_transaction_status": true
+      },
+      "local_transaction_count": 2101,
+      "rpc_transaction_count": 2101,
+      "local_first_signature": "3FbGSBdMdMk3J1bVvK68DAjcXAJtm2VBiS9HchPpQpgx91tKJ9KkYGdXEdSFHHqy3ZN5yuGvQrbLQoKmbmRaVZ1X",
+      "rpc_first_signature": "3FbGSBdMdMk3J1bVvK68DAjcXAJtm2VBiS9HchPpQpgx91tKJ9KkYGdXEdSFHHqy3ZN5yuGvQrbLQoKmbmRaVZ1X"
+    },
+    {
+      "epoch": 835,
+      "stratum": "tier-b-time-q2",
+      "cluster_id": "e835:c9",
+      "cohort_id": "tier-b-sampled",
+      "is_buffer": false,
+      "range_id": "r-3c1d3c9450a33629",
+      "status": "verified",
+      "slot": 360720580,
+      "http_status": 200,
+      "slot_identity": {
+        "requested_slot": 360720580,
+        "response_slot": null,
+        "basis": "getBlock returned a block object for the requested slot; this RPC response schema omits a slot echo",
+        "matches": true
+      },
+      "checks": {
+        "slot_identity": true,
+        "transaction_count": true,
+        "signature_order": true,
+        "first_transaction_fee": true,
+        "first_transaction_status": true
+      },
+      "local_transaction_count": 1494,
+      "rpc_transaction_count": 1494,
+      "local_first_signature": "627FKhRHjSvJigvsLTgo9vLyDTgHr9NwETpq2W3tsTrsV43r1aLYNvaFNbtSrj7bR5wyeiM81HW78L1fRU6fPf5M",
+      "rpc_first_signature": "627FKhRHjSvJigvsLTgo9vLyDTgHr9NwETpq2W3tsTrsV43r1aLYNvaFNbtSrj7bR5wyeiM81HW78L1fRU6fPf5M"
+    },
+    {
+      "epoch": 911,
+      "stratum": "tier-b-time-q3",
+      "cluster_id": "e911:c47",
+      "cohort_id": "tier-b-sampled",
+      "is_buffer": false,
+      "range_id": "r-91445573e488786a",
+      "status": "verified",
+      "slot": 393555012,
+      "http_status": 200,
+      "slot_identity": {
+        "requested_slot": 393555012,
+        "response_slot": null,
+        "basis": "getBlock returned a block object for the requested slot; this RPC response schema omits a slot echo",
+        "matches": true
+      },
+      "checks": {
+        "slot_identity": true,
+        "transaction_count": true,
+        "signature_order": true,
+        "first_transaction_fee": true,
+        "first_transaction_status": true
+      },
+      "local_transaction_count": 1198,
+      "rpc_transaction_count": 1198,
+      "local_first_signature": "Q4Z3jxzPBRdocKHu6zedKKfdswLDriZM7axJ2azqhhRoiNXRqcbYLhaPiQQPhApPhZPBb1Vu3GU6zdPAjyUdz8T",
+      "rpc_first_signature": "Q4Z3jxzPBRdocKHu6zedKKfdswLDriZM7axJ2azqhhRoiNXRqcbYLhaPiQQPhApPhZPBb1Vu3GU6zdPAjyUdz8T"
+    },
+    {
+      "epoch": 1000,
+      "stratum": "tier-b-time-q4",
+      "cluster_id": "e1000:c15",
+      "cohort_id": "tier-b-sampled",
+      "is_buffer": false,
+      "range_id": "r-3fa8be6ac445af7d",
+      "status": "verified",
+      "slot": 432000961,
+      "http_status": 200,
+      "slot_identity": {
+        "requested_slot": 432000961,
+        "response_slot": null,
+        "basis": "getBlock returned a block object for the requested slot; this RPC response schema omits a slot echo",
+        "matches": true
+      },
+      "checks": {
+        "slot_identity": true,
+        "transaction_count": true,
+        "signature_order": true,
+        "first_transaction_fee": true,
+        "first_transaction_status": true
+      },
+      "local_transaction_count": 1250,
+      "rpc_transaction_count": 1250,
+      "local_first_signature": "3x6NZ6yHQKCLmVJgMYfQrnFBhYW5dws5bk7ur8jUouh8eZfHCv6sjGwtx1HMjfKgUXBizarV8gM5LPk8DRXRop5U",
+      "rpc_first_signature": "3x6NZ6yHQKCLmVJgMYfQrnFBhYW5dws5bk7ur8jUouh8eZfHCv6sjGwtx1HMjfKgUXBizarV8gM5LPk8DRXRop5U"
+    }
+  ],
+  "limitations": [
+    "A pruned historical block, rate limit, provider error, or null getBlock result is recorded as not_verified.",
+    "Solana getBlock response does not always echo the requested slot; the requested slot is retained and the returned block object is treated as belonging to that request.",
+    "This is an independent spot-check of one produced block per sampled stratum, not full-window validation."
+  ]
+}

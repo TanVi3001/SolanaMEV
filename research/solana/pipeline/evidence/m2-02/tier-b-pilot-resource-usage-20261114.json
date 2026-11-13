@@ -1,0 +1,93 @@
+{
+    "schema_version":  "m2-02.pilot-resource-usage.v1",
+    "measured_at_utc":  "2026-11-13T19:35:52.3908913Z",
+    "environment":  {
+                        "host":  "Windows / WSL2 SolMEVBuilder / existing Apptainer solmev.sif",
+                        "data_drive":  "E:",
+                        "hpc_used":  false,
+                        "windows_temp_or_system_variables_changed":  false
+                    },
+    "disk":  {
+                 "e_free_before_bytes":  32515584000,
+                 "e_free_after_bytes":  31309430784,
+                 "e_net_consumption_bytes":  1206153216,
+                 "e_net_consumption_gib":  1.1233,
+                 "manual_stop_threshold_bytes":  5000000000,
+                 "threshold_exceeded":  false,
+                 "measured_pilot_tree_bytes":  {
+                                                   "raw_blocks_and_checkpoints":  657275999,
+                                                   "final_j1_range_outputs":  542499366,
+                                                   "preserved_interrupted_staging":  5705053,
+                                                   "j1_unit_checkpoints":  16839,
+                                                   "j1_runtime_configs":  15390,
+                                                   "pilot_plan_and_local_reports":  61543
+                                               },
+                 "full_car_downloaded":  false
+             },
+    "timing":  {
+                   "successful_attempt_elapsed_seconds_by_unit":  [
+                                                                      {
+                                                                          "task_id":  0,
+                                                                          "seconds":  849
+                                                                      },
+                                                                      {
+                                                                          "task_id":  1,
+                                                                          "seconds":  691
+                                                                      },
+                                                                      {
+                                                                          "task_id":  2,
+                                                                          "seconds":  655
+                                                                      },
+                                                                      {
+                                                                          "task_id":  3,
+                                                                          "seconds":  607
+                                                                      },
+                                                                      {
+                                                                          "attempts":  3,
+                                                                          "task_id":  4,
+                                                                          "seconds":  333
+                                                                      },
+                                                                      {
+                                                                          "task_id":  5,
+                                                                          "seconds":  325
+                                                                      },
+                                                                      {
+                                                                          "task_id":  6,
+                                                                          "seconds":  272
+                                                                      },
+                                                                      {
+                                                                          "task_id":  7,
+                                                                          "seconds":  204
+                                                                      }
+                                                                  ],
+                   "successful_attempt_elapsed_seconds_sum":  3936,
+                   "measurement_note":  "Sum of the final successful J1 attempt intervals from UTC checkpoints; excludes earlier partial/interrupted attempts and is not total wall-clock time."
+               },
+    "cpu_ram":  {
+                    "m2_pilot_cpu_time_measured":  false,
+                    "m2_pilot_peak_rss_measured":  false,
+                    "reference_m1_2000_slot_cached_replay":  {
+                                                                 "elapsed_seconds":  949.15,
+                                                                 "total_cpu_seconds":  612.29,
+                                                                 "maximum_rss_bytes":  1101008896,
+                                                                 "maximum_rss_gib":  1.0254,
+                                                                 "measured_on":  "M1-05 local cached replay; reference only, not M2 pilot"
+                                                             },
+                    "no_cpu_or_ram_extrapolation":  true
+                },
+    "comparison":  {
+                       "m1_2000_slot_raw_bytes":  1773182518,
+                       "m1_2000_slot_parquet_bytes":  3949870722,
+                       "linear_768_slot_storage_projection_from_m1_bytes":  2197652444,
+                       "projection_is_estimate":  true,
+                       "actual_m2_pilot_tree_bytes":  1205574190,
+                       "not_a_full_m2_storage_measurement":  true
+                   },
+    "guardrails":  {
+                       "local_only":  true,
+                       "full_40_epoch_collection_started":  false,
+                       "uit_hpc_job_submitted":  false,
+                       "full_m2_estimated_storage_with_buffers_bytes":  8878006738184,
+                       "hpc_quota_verified":  false
+                   }
+}

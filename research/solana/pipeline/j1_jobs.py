@@ -88,6 +88,42 @@ def relative_config_path(path: Path) -> str:
         return path.resolve().as_posix()
 
 
+TIER_B_ROW_METADATA_FIELDS = (
+    "cluster_id",
+    "sampling_probability",
+    "epoch_inclusion_probability",
+    "cluster_inclusion_probability",
+    "cohort_id",
+    "is_buffer",
+)
+
+
+def tier_b_metadata_from_item(item: dict[str, Any]) -> dict[str, Any] | None:
+    if not isinstance(item.get("cluster_id"), str) or not isinstance(item.get("is_buffer"), bool):
+        return None
+    return {name: item.get(name) for name in TIER_B_ROW_METADATA_FIELDS}
+
+
+def verify_tier_b_parquet(path: Path, expected: dict[str, Any]) -> None:
+    import pyarrow.parquet as pq
+
+    parquet = pq.ParquetFile(path)
+    missing = [name for name in TIER_B_ROW_METADATA_FIELDS if name not in parquet.schema_arrow.names]
+    if missing:
+        raise ValueError(f"Tier-B columns missing from {path.name}: {', '.join(missing)}")
+    if (parquet.schema_arrow.metadata or {}).get(b"schema_version") != b"1.1.0":
+        raise ValueError(f"unsupported Tier-B Parquet schema version in {path.name}")
+    for batch in parquet.iter_batches(columns=list(TIER_B_ROW_METADATA_FIELDS), batch_size=65536):
+        for row in batch.to_pylist():
+            for name in TIER_B_ROW_METADATA_FIELDS:
+                actual, wanted = row.get(name), expected.get(name)
+                if isinstance(wanted, (float, int)) and isinstance(actual, (float, int)):
+                    if abs(float(actual) - float(wanted)) > 1e-12:
+                        raise ValueError(f"Tier-B {name} mismatch in {path.name}")
+                elif actual != wanted:
+                    raise ValueError(f"Tier-B {name} mismatch in {path.name}")
+
+
 def plan_ranges(source_plan_path: Path, output_path: Path, unit_slots: int, max_ranges: int) -> dict[str, Any]:
     source_plan = read_json(source_plan_path)
     if source_plan.get("schema_version") != "j1.source-windows.v1":
@@ -95,6 +131,10 @@ def plan_ranges(source_plan_path: Path, output_path: Path, unit_slots: int, max_
     windows = source_plan.get("windows")
     if not isinstance(windows, list) or not windows:
         raise ValueError("source window plan must contain a non-empty windows array")
+    strict_tier_b_metadata = (
+        (source_plan.get("sampling") or {}).get("tier_b_metadata_schema_version")
+        == "m2-02.tier-b-row-metadata.v1"
+    )
     if unit_slots < 1 or max_ranges < 1:
         raise ValueError("unit slot and range limits must be positive")
 
@@ -118,6 +158,28 @@ def plan_ranges(source_plan_path: Path, output_path: Path, unit_slots: int, max_
             raise ValueError(f"invalid epoch/slot range in window {window_id}")
         cohort_id = str(window.get("cohort_id") or window.get("stratum") or "default")
         stratum = str(window.get("stratum") or cohort_id)
+        is_tier_b = cohort_id in {"tier-b-sampled", "tier-b-boundary-buffer"}
+        cluster_id = window.get("cluster_id")
+        is_buffer = window.get("is_buffer", cohort_id == "tier-b-boundary-buffer")
+        p_sample = window.get("sampling_probability")
+        p_epoch = window.get("epoch_inclusion_probability")
+        p_cluster = window.get("cluster_inclusion_probability")
+        if strict_tier_b_metadata and is_tier_b:
+            if not isinstance(cluster_id, str) or not cluster_id:
+                raise ValueError(f"Tier-B window {window_id} is missing cluster_id")
+            if not isinstance(is_buffer, bool) or is_buffer != (cohort_id == "tier-b-boundary-buffer"):
+                raise ValueError(f"Tier-B window {window_id} has inconsistent is_buffer")
+            if end - start != int((source_plan.get("sampling") or {}).get("cluster_size_slots", 64)):
+                raise ValueError(f"Tier-B window {window_id} is not one full sampling cluster")
+            if is_buffer:
+                if any(value is not None for value in (p_sample, p_epoch, p_cluster)):
+                    raise ValueError(f"Tier-B buffer {window_id} must not have inclusion probabilities")
+            else:
+                if any(not isinstance(value, (float, int)) or not 0 < float(value) <= 1
+                       for value in (p_sample, p_epoch, p_cluster)):
+                    raise ValueError(f"Tier-B sample {window_id} has invalid inclusion probabilities")
+                if abs(float(p_sample) - float(p_epoch) * float(p_cluster)) > 1e-12:
+                    raise ValueError(f"Tier-B sample {window_id} has inconsistent two-stage probability")
         config_value = str(window["source_config"])
         config_path = source_config_path_cache.get(config_value)
         if config_path is None:
@@ -153,6 +215,10 @@ def plan_ranges(source_plan_path: Path, output_path: Path, unit_slots: int, max_
             "source_config_sha256": config_sha,
             "sampling_probability": window.get("sampling_probability"),
             "sampling_cluster_id": window.get("sampling_cluster_id"),
+            "cluster_id": cluster_id,
+            "epoch_inclusion_probability": p_epoch,
+            "cluster_inclusion_probability": p_cluster,
+            "is_buffer": is_buffer if is_tier_b else None,
         })
 
     for epoch, spans in overlap_index.items():
@@ -186,6 +252,10 @@ def plan_ranges(source_plan_path: Path, output_path: Path, unit_slots: int, max_
                 "window_ids": [window["window_id"]],
                 "sampling_probability": window["sampling_probability"],
                 "sampling_cluster_id": window["sampling_cluster_id"],
+                "cluster_id": window["cluster_id"],
+                "epoch_inclusion_probability": window["epoch_inclusion_probability"],
+                "cluster_inclusion_probability": window["cluster_inclusion_probability"],
+                "is_buffer": window["is_buffer"],
                 "source_config": window["source_config"],
                 "requested_slots": end - cursor,
             })
@@ -327,7 +397,8 @@ def range_output_dir(data_root: Path, plan_hash: str, item: dict[str, Any]) -> P
 
 
 def verify_range_output(
-    path: Path, plan_hash: str, range_id: str, expected_slots: int | None = None
+    path: Path, plan_hash: str, range_id: str, expected_slots: int | None = None,
+    expected_tier_b_metadata: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     import pyarrow.parquet as pq
 
@@ -350,6 +421,21 @@ def verify_range_output(
         raise ValueError(f"range manifest requested_slots mismatch: {manifest_path}")
     if child_manifest_data.get("status") != "complete" or qc.get("status") != "complete":
         raise ValueError(f"range child manifest/QC is not complete: {manifest_path}")
+    if expected_tier_b_metadata is not None:
+        if (child_manifest_data.get("schema_version") != "1.1.0"
+                or child_manifest_data.get("parser_version") != "solmev-run-pilot/1.1.0"):
+            raise ValueError(f"Tier-B parser/schema provenance mismatch: {child_manifest}")
+        for label, payload in (("range", manifest), ("child manifest", child_manifest_data), ("child QC", qc)):
+            actual = payload.get("tier_b_metadata")
+            if not isinstance(actual, dict):
+                raise ValueError(f"{label} is missing Tier-B metadata: {manifest_path}")
+            for name in TIER_B_ROW_METADATA_FIELDS:
+                wanted, value = expected_tier_b_metadata.get(name), actual.get(name)
+                if isinstance(wanted, (float, int)) and isinstance(value, (float, int)):
+                    if abs(float(value) - float(wanted)) > 1e-12:
+                        raise ValueError(f"{label} Tier-B {name} mismatch: {manifest_path}")
+                elif value != wanted:
+                    raise ValueError(f"{label} Tier-B {name} mismatch: {manifest_path}")
     if int(qc.get("slot_count_requested", -1)) != expected:
         raise ValueError(f"run_pilot QC slot count mismatch: {qc_path}")
     epoch = int(manifest.get("epoch", -1))
@@ -389,6 +475,8 @@ def verify_range_output(
             raise ValueError(f"Parquet SHA-256 mismatch: {artifact_path}")
         if pq.read_metadata(artifact_path).num_rows != artifact["rows"]:
             raise ValueError(f"Parquet row count mismatch: {artifact_path}")
+        if expected_tier_b_metadata is not None:
+            verify_tier_b_parquet(artifact_path, expected_tier_b_metadata)
         child_item = child_parquet.get(artifact_path.stem)
         if (not child_item or child_item.get("path") != artifact_path.name
                 or int(child_item.get("rows", -1)) != artifact["rows"]
@@ -414,6 +502,15 @@ def prepare_range_config(item: dict[str, Any], data_root: Path, plan_hash: str) 
     config["source_slots_index_path"] = str(
         data_root / "raw" / f"epoch={item['epoch']}" / f"epoch-{item['epoch']}.slots.txt"
     )
+    tier_b_metadata = tier_b_metadata_from_item(item)
+    if tier_b_metadata is not None:
+        config["tier_b_metadata"] = {
+            **tier_b_metadata,
+            "epoch": int(item["epoch"]),
+            "window_start_slot": start,
+            "window_end_slot_exclusive": end,
+            "cluster_size_slots": int(end - start),
+        }
     config_dir = data_root / "raw" / "j1" / "configs" / f"plan={plan_hash}"
     config_file = config_dir / f"{item['range_id']}.json"
     encoded = json_bytes(config)
@@ -427,13 +524,16 @@ def prepare_range_config(item: dict[str, Any], data_root: Path, plan_hash: str) 
 
 def run_one_range(
     item: dict[str, Any], *, plan_hash: str, unit_id: str, data_root: Path,
-    attempt: int, max_attempts: int,
+    attempt: int, max_attempts: int, max_present_blocks: int | None = None,
 ) -> dict[str, Any]:
     import pyarrow.parquet as pq
 
     final_dir = range_output_dir(data_root, plan_hash, item)
     if final_dir.exists():
-        manifest = verify_range_output(final_dir, plan_hash, item["range_id"], item["requested_slots"])
+        manifest = verify_range_output(
+            final_dir, plan_hash, item["range_id"], item["requested_slots"],
+            tier_b_metadata_from_item(item),
+        )
         return {"range_id": item["range_id"], "status": "already_complete", "manifest_sha256": sha256_file(final_dir / "j1_range_manifest.json"), "path": str(final_dir), "rows": manifest["parquet"]}
 
     config_file, config_sha = prepare_range_config(item, data_root, plan_hash)
@@ -443,11 +543,15 @@ def run_one_range(
     if stage_dir.exists():
         raise FileExistsError(f"unique staging output unexpectedly exists: {stage_dir}")
 
-    tool_path = data_root / "tools" / "faithful-cli"
+    data_tool_path = data_root / "tools" / "faithful-cli"
+    bundled_tool_path = PROJECT_ROOT / "pipeline" / "build" / "faithful-cli"
+    tool_path = data_tool_path if data_tool_path.is_file() else bundled_tool_path
     command = [
         sys.executable, str(RUN_PILOT), "--config", str(config_file),
         "--data-root", str(data_root), "--output-dir", str(stage_dir), "--tool-path", str(tool_path),
     ]
+    if max_present_blocks is not None:
+        command.extend(["--max-present-blocks", str(max_present_blocks)])
     completed = subprocess.run(command, cwd=PROJECT_ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
     if not stage_dir.exists():
         stage_dir.mkdir(parents=True, exist_ok=True)
@@ -505,6 +609,14 @@ def run_one_range(
         "window_ids": item["window_ids"],
         "sampling_probability": item["sampling_probability"],
         "sampling_cluster_id": item["sampling_cluster_id"],
+        "cluster_id": item.get("cluster_id"),
+        "epoch_inclusion_probability": item.get("epoch_inclusion_probability"),
+        "cluster_inclusion_probability": item.get("cluster_inclusion_probability"),
+        "is_buffer": item.get("is_buffer"),
+        "tier_b_metadata": tier_b_metadata_from_item(item),
+        "schema_version": child_manifest.get("schema_version"),
+        "parser_version": child_manifest.get("parser_version"),
+        "source_car_cid": (child_manifest.get("source") or {}).get("car_cid"),
         "source_config": item["source_config"],
         "source_config_sha256": item["source_config_sha256"],
         "runtime_config_sha256": config_sha,
@@ -519,13 +631,22 @@ def run_one_range(
     if final_dir.exists():
         raise FileExistsError(f"refusing to replace completed range output: {final_dir}")
     os.replace(stage_dir, final_dir)
-    verified = verify_range_output(final_dir, plan_hash, item["range_id"], item["requested_slots"])
+    verified = verify_range_output(
+        final_dir, plan_hash, item["range_id"], item["requested_slots"],
+        tier_b_metadata_from_item(item),
+    )
     return {"range_id": item["range_id"], "status": "done", "manifest_sha256": sha256_file(final_dir / "j1_range_manifest.json"), "path": str(final_dir), "rows": verified["parquet"]}
 
 
-def run_unit(plan_path: Path, task_id: int, data_root: Path, max_attempts: int) -> int:
+def run_unit(
+    plan_path: Path, task_id: int, data_root: Path, max_attempts: int,
+    test_stop_after_present_blocks_on_first_attempt: int | None = None,
+) -> int:
     if max_attempts < 1:
         raise ValueError("max_attempts must be at least one")
+    if (test_stop_after_present_blocks_on_first_attempt is not None
+            and test_stop_after_present_blocks_on_first_attempt < 1):
+        raise ValueError("test interruption limit must be positive")
     plan = read_json(plan_path)
     plan_hash = validate_plan(plan)
     if task_id < 0 or task_id >= len(plan["units"]):
@@ -542,7 +663,7 @@ def run_unit(plan_path: Path, task_id: int, data_root: Path, max_attempts: int) 
         if previous.get("status") == "done":
             results = [verify_range_output(
                 range_output_dir(data_root, plan_hash, item), plan_hash,
-                item["range_id"], item["requested_slots"]
+                item["range_id"], item["requested_slots"], tier_b_metadata_from_item(item)
             ) for item in unit["ranges"]]
             print(json.dumps({"status": "already_complete", "unit_id": unit["unit_id"], "verified_ranges": len(results)}, indent=2))
             return 0
@@ -569,7 +690,8 @@ def run_unit(plan_path: Path, task_id: int, data_root: Path, max_attempts: int) 
                 try:
                     result = run_one_range(
                         item, plan_hash=plan_hash, unit_id=unit["unit_id"],
-                        data_root=data_root, attempt=attempt, max_attempts=max_attempts
+                        data_root=data_root, attempt=attempt, max_attempts=max_attempts,
+                        max_present_blocks=(test_stop_after_present_blocks_on_first_attempt if attempt == 1 else None),
                     )
                 except Exception as error:
                     state.update({
@@ -630,6 +752,10 @@ def parse_args() -> argparse.Namespace:
     run_parser.add_argument("--task-id", type=int, required=True)
     run_parser.add_argument("--data-root", type=Path, required=True)
     run_parser.add_argument("--max-attempts", type=int, default=3)
+    run_parser.add_argument(
+        "--test-stop-after-present-blocks-on-first-attempt", type=int,
+        help="test-only interruption hook used to verify checkpoint/resume; omit for real collection",
+    )
     return parser.parse_args()
 
 
@@ -649,7 +775,10 @@ def main() -> int:
             print(",".join(str(value) for value in pending_ids(args.plan, args.data_root)))
             return 0
         if args.command == "run-unit":
-            return run_unit(args.plan.resolve(), args.task_id, args.data_root, args.max_attempts)
+            return run_unit(
+                args.plan.resolve(), args.task_id, args.data_root, args.max_attempts,
+                args.test_stop_after_present_blocks_on_first_attempt,
+            )
         raise AssertionError(args.command)
     except Exception as error:  # report a machine-readable failure to the Slurm log
         print(f"ERROR: {type(error).__name__}: {error}", file=sys.stderr)

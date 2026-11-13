@@ -40,6 +40,58 @@ from schemas import SCHEMA_VERSION, arrow_schemas
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 REGISTRY_PATH = PROJECT_ROOT / "programs" / "registry.json"
+PARSER_VERSION = "solmev-run-pilot/1.1.0"
+TIER_B_ROW_FIELDS = (
+    "cluster_id",
+    "sampling_probability",
+    "epoch_inclusion_probability",
+    "cluster_inclusion_probability",
+    "cohort_id",
+    "is_buffer",
+)
+
+
+def tier_b_row_metadata(
+    metadata: dict[str, Any] | None, *, epoch: int, start: int, end: int,
+) -> dict[str, Any]:
+    """Validate range-level Tier-B provenance and return row-level columns."""
+    if metadata is None:
+        return {name: None for name in TIER_B_ROW_FIELDS}
+    if int(metadata.get("epoch", -1)) != epoch:
+        raise ValueError("Tier-B metadata epoch does not match the range config")
+    if int(metadata.get("window_start_slot", -1)) != start or int(metadata.get("window_end_slot_exclusive", -1)) != end:
+        raise ValueError("Tier-B metadata slot boundaries do not match the range config")
+    if int(metadata.get("cluster_size_slots", -1)) != end - start:
+        raise ValueError("Tier-B range length does not match cluster_size_slots")
+    cohort_id = metadata.get("cohort_id")
+    if cohort_id not in {"tier-b-sampled", "tier-b-boundary-buffer"}:
+        raise ValueError(f"unsupported Tier-B cohort_id: {cohort_id!r}")
+    is_buffer = metadata.get("is_buffer")
+    if not isinstance(is_buffer, bool) or is_buffer != (cohort_id == "tier-b-boundary-buffer"):
+        raise ValueError("Tier-B is_buffer does not agree with cohort_id")
+    cluster_id = metadata.get("cluster_id")
+    if not isinstance(cluster_id, str) or not cluster_id:
+        raise ValueError("Tier-B cluster_id is required")
+    p_sample = metadata.get("sampling_probability")
+    p_epoch = metadata.get("epoch_inclusion_probability")
+    p_cluster = metadata.get("cluster_inclusion_probability")
+    if is_buffer:
+        if any(value is not None for value in (p_sample, p_epoch, p_cluster)):
+            raise ValueError("boundary buffers must not carry sample inclusion probabilities")
+    else:
+        values = (p_sample, p_epoch, p_cluster)
+        if any(not isinstance(value, (int, float)) or not 0 < float(value) <= 1 for value in values):
+            raise ValueError("sample windows require valid two-stage inclusion probabilities")
+        if abs(float(p_sample) - float(p_epoch) * float(p_cluster)) > 1e-12:
+            raise ValueError("overall sampling probability does not equal the two-stage product")
+    return {
+        "cluster_id": cluster_id,
+        "sampling_probability": p_sample,
+        "epoch_inclusion_probability": p_epoch,
+        "cluster_inclusion_probability": p_cluster,
+        "cohort_id": cohort_id,
+        "is_buffer": is_buffer,
+    }
 
 
 def manifest_relpath(path: Path, data_root: Path) -> str:
@@ -325,6 +377,9 @@ def run(args: argparse.Namespace) -> int:
     expected_window_slots = int(config.get("expected_window_slots", 2000))
     if end <= start or end - start != expected_window_slots:
         raise ValueError(f"configured slot window must contain exactly {expected_window_slots:,} slots")
+    row_tier_b_metadata = tier_b_row_metadata(
+        config.get("tier_b_metadata"), epoch=epoch, start=start, end=end,
+    )
     data_root = args.data_root.resolve() if args.data_root else PROJECT_ROOT / "data"
     raw_dir = data_root / "raw" / f"epoch={epoch}" / f"slot_range={start}-{end - 1}"
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
@@ -410,6 +465,7 @@ def run(args: argparse.Namespace) -> int:
                     "successful_transaction_count": None, "failed_transaction_count": None,
                     "raw_block_path": None, "raw_response_sha256": None,
                     "source_car_cid": config["car_cid"], "fetch_error": detail,
+                    **row_tier_b_metadata,
                 }])
                 processed_slots += 1
 
@@ -428,6 +484,8 @@ def run(args: argparse.Namespace) -> int:
                     registry_by_id=registry_by_id, seen_signatures=seen_signatures,
                 )
                 block_row["raw_response_sha256"] = response_sha
+                for row in (block_row, *tx_rows, *instruction_rows, *swap_rows, *errors):
+                    row.update(row_tier_b_metadata)
                 sinks["slots"].add([block_row])
                 sinks["transactions"].add(tx_rows)
                 sinks["instructions"].add(instruction_rows)
@@ -478,6 +536,7 @@ def run(args: argparse.Namespace) -> int:
                         "successful_transaction_count": 0, "failed_transaction_count": 0,
                         "raw_block_path": None, "raw_response_sha256": None,
                         "source_car_cid": config["car_cid"], "fetch_error": None,
+                        **row_tier_b_metadata,
                     }])
                     skipped_slots += 1
                     processed_slots += 1
@@ -538,6 +597,7 @@ def run(args: argparse.Namespace) -> int:
     status = "complete" if complete_window and fetch_errors == 0 and duplicate_free and block_range_consistent else "partial"
     qc = {
         "schema_version": SCHEMA_VERSION,
+        "parser_version": PARSER_VERSION,
         "status": status,
         "epoch": epoch,
         "slot_start_inclusive": start,
@@ -560,6 +620,7 @@ def run(args: argparse.Namespace) -> int:
         "car_header_and_root_valid": car_metadata["car_root_cid_matches"],
         "parquet_files_re_readable": True,
         "explorer_crosscheck": "pending",
+        "tier_b_metadata": row_tier_b_metadata,
         "errors_sample": errors_sample,
     }
     parquet_meta = {}
@@ -574,6 +635,7 @@ def run(args: argparse.Namespace) -> int:
     qc_path.write_text(json.dumps(qc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     manifest = {
         "schema_version": SCHEMA_VERSION,
+        "parser_version": PARSER_VERSION,
         "run_id": run_id,
         "status": status,
         "network": "mainnet-beta",
@@ -595,6 +657,7 @@ def run(args: argparse.Namespace) -> int:
             "pipeline_config_sha256": config_sha,
             "program_registry_sha256": registry_sha,
         },
+        "tier_b_metadata": row_tier_b_metadata,
         "checkpoint": {
             "path": manifest_relpath(checkpoint_path, data_root),
             "sha256": sha256_file(checkpoint_path) if checkpoint_path.exists() else None,
