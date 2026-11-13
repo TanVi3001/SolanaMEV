@@ -106,6 +106,27 @@ The QC remains `partial_waiting_for_tier_a_and_tier_b_block_parquet`; M2-06 stay
 - [Labeled quality-by-range CSV](m2-06-quality-by-range-20261113-client-bam-jito-crosscheck.csv), SHA-256 `102c615bb16ba9d715d3e25d99629ddf4315621c03741846df4240f90370124c`.
 - Inputs: [M2-04 aggregate cross-tab](../m2-04/m2-04-client-bam-signal-20261113.json) and [Jito e832 API cross-check](../../../validation/jito-client-label-e832-crosscheck-20261113.json).
 
+## BAM-status semantics and source-audit QC refresh — 2026-11-13
+
+The `bam-source-semantics` offline run also checks that the bounded M2-04 source audit records Jito's field definition, previous-epoch timing, configurable threshold, and the limits of alternate public sources. The source audit was checksum-recorded in the QC report.
+
+Jito describes `is_bam_connected` as a thresholded per-validator BAM-rate flag, currently documented at 0.90 but configurable, and written for the previous epoch after the next epoch begins. StakeNet PR #308's description gives 95% as an example and PR #314 aligns status-coverage metrics to the previous epoch. This confirms the measure is epoch-level and its historical threshold/configuration is not established by the saved panel. StakeMap provides historical stake snapshots, not BAM connection history; BAMservatory starts in June 2026 and consumes BAM/Jito APIs, so it does not provide an independent e854 treatment record.
+
+The QC remains partial and M2-06 remains **Chờ kiểm chứng**. No Tier-A/B block ranges or Parquets, nor a Dune export, were created by this offline verification.
+
+- [Labeled QC JSON](m2-06-data-quality-20261113-bam-source-semantics.json), SHA-256 `07d494e41b83c71954c5d145a0d3b41cf493f91165adb02a2c7fe63a5f68d592`.
+- [Labeled quality-by-range CSV](m2-06-quality-by-range-20261113-bam-source-semantics.csv), SHA-256 `102c615bb16ba9d715d3e25d99629ddf4315621c03741846df4240f90370124c`.
+- [M2-04 source audit](../../../validation/m2_04_bam_status-source-audit-20261113.md), SHA-256 `c03be00034fac430ad5a0620d30c080edb0866a6058e818b925a0652124f96cc`.
+
+Reproduce with the existing SIF, using local artifacts only:
+
+```powershell
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  python /repo/research/solana/pipeline/m2_06_qc.py --run-label bam-source-semantics
+```
+
 Reproduce with the existing SIF; this reads local artifacts only and does not contact RPC, download data, or submit Slurm work:
 
 ```powershell

@@ -180,6 +180,17 @@ def inspect_supplementary_source_probes() -> dict[str, Any]:
     ):
         raise ValueError("M2-04 targeted Jito cross-check no longer matches the saved evidence")
 
+    semantics_audit_path = REPO_ROOT / "research/solana/validation/m2_04_bam_status-source-audit-20261113.md"
+    semantics_audit_text = semantics_audit_path.read_text(encoding="utf-8").lower()
+    required_semantics = (
+        "current documented threshold is 0.90",
+        "previous epoch's statistics",
+        "do not prove the first on-chain write date",
+        "no independent public source located",
+    )
+    if any(marker not in semantics_audit_text for marker in required_semantics):
+        raise ValueError("M2-04 BAM-status source audit is missing required measurement limits")
+
     return {
         "m2_03_snapshot_object_catalog": {
             "status": "metadata_catalog_integrity_verified",
@@ -224,7 +235,7 @@ def inspect_supplementary_source_probes() -> dict[str, Any]:
                 }
                 for row in (epoch_832, epoch_854)
             },
-            "interpretation_limit": "Client type 6 is a software label, not the direct BAM connection bit; the first e832 label is one account in this saved panel and does not identify network-wide adoption.",
+            "interpretation_limit": "Client type is derived from gossip; is_bam_connected is an epoch-level thresholded BAM-rate flag with configurable threshold and previous-epoch write timing. The first e832 label is one account in this saved panel, not a network-wide adoption date.",
         },
         "m2_04_jito_e832_label_crosscheck": {
             "status": "one_row_client_label_crosscheck_integrity_verified",
@@ -238,7 +249,12 @@ def inspect_supplementary_source_probes() -> dict[str, Any]:
             "api_client_type_id": api_result["api_client_type_id"],
             "api_version": api_result["api_version"],
             "api_exposes_is_bam_connected": api_result["api_exposes_is_bam_connected"],
-            "interpretation_limit": "This one-row API check confirms the software label only; its response omits direct connection status and is not a representative sample.",
+            "interpretation_limit": "This one-row API check confirms the software label only; its response omits the thresholded BAM-rate flag and is not a representative sample.",
+        },
+        "m2_04_bam_status_measurement_semantics_audit": {
+            "status": "primary_source_semantics_and_alternate_source_audit_recorded",
+            "source_audit": record_source(semantics_audit_path),
+            "interpretation_limit": "Official sources define a configurable rate threshold and previous-epoch recording; available alternate public archives do not establish an independent e854 validator treatment history.",
         },
     }
 

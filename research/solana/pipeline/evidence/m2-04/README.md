@@ -139,6 +139,14 @@ A targeted, read-only GET to Jito's documented history endpoint for the selected
 
 M2-06 then checksum-verified this cross-tab and targeted API report alongside their source and implementation hashes. See the [labeled QC report](../m2-06/m2-06-data-quality-20261113-client-bam-jito-crosscheck.json), SHA-256 `b3310555d243bd6d88bb21600d3acdc3dce9ab93f3ef46303f18e32ba3ec7309`. This integrity check does not resolve the unknown direct status or establish an adoption date.
 
+## BAM status definition and alternate-source audit — 2026-11-13
+
+Jito's current field documentation says the `is_bam_connected` value is derived from a per-validator BAM connection rate using a configurable threshold (currently documented as 0.90); the keeper writes the previous epoch's rate-derived flag into that epoch's history entry after the epoch has started. The field is therefore an epoch-level thresholded measure, not an instantaneous connection event. Jito's docs derive client type separately from gossip version information. Public StakeNet PR history shows the keeper logic and coverage metrics changed during May–June 2026; it does not prove full historical backfill or the threshold used in earlier epochs. See the [bounded source audit](../../../validation/m2_04_bam_status-source-audit-20261113.md).
+
+The audit also checked two outside archives. StakeMap has per-validator stake history since e820 but does not publish BAM connection-rate history. BAMservatory publishes recent public BAM API snapshots starting 2026-06-20; it is useful for recent corroboration but begins after e854 and its own methodology says membership remains sourced from Jito's public APIs. Neither resolves the early treatment history. The 0/3,711 e854 cells remain unknown, and S-01 must approve any later replacement window before collection.
+
+M2-06 rechecked the source-audit limits and implementation/evidence integrity in [the `bam-source-semantics` QC report](../m2-06/m2-06-data-quality-20261113-bam-source-semantics.json), SHA-256 `07d494e41b83c71954c5d145a0d3b41cf493f91165adb02a2c7fe63a5f68d592`.
+
 Reproduce with the existing environment, using the saved local panel only:
 
 ```powershell
