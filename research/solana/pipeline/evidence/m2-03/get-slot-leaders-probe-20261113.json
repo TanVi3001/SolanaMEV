@@ -1,0 +1,216 @@
+{
+  "aggregate_method": "getBlockProduction",
+  "aggregate_provider_docs": "https://solana.com/docs/rpc/http/getblockproduction",
+  "checked_at_utc": "2026-11-13T15:40:57Z",
+  "historical_epochs": [
+    1020,
+    1024,
+    1037,
+    1053,
+    1064
+  ],
+  "provider_docs": "https://solana.com/docs/rpc/http/getslotleaders",
+  "read_only": true,
+  "requested_limit": 5,
+  "results": [
+    {
+      "current_epoch_control": {
+        "classification": "leaders_returned",
+        "epoch": 1085,
+        "epoch_start_slot": 468720000,
+        "http_status": 200,
+        "leader_count": 5,
+        "leaders": [
+          "bitHUmbKSQDTGoyoiW3BeqaGWdyV5sS3nYt5SduUHfb",
+          "bitHUmbKSQDTGoyoiW3BeqaGWdyV5sS3nYt5SduUHfb",
+          "bitHUmbKSQDTGoyoiW3BeqaGWdyV5sS3nYt5SduUHfb",
+          "bitHUmbKSQDTGoyoiW3BeqaGWdyV5sS3nYt5SduUHfb",
+          "Awes4Tr6TX8JDzEhCZY2QVNimT6iD1zWHzf1vNyGvpLM"
+        ],
+        "limit": 5,
+        "requested_start_slot": 468720000
+      },
+      "current_epoch_info": {
+        "classification": "result_returned",
+        "http_status": 200,
+        "result": {
+          "absoluteSlot": 468980015,
+          "blockHeight": 446995209,
+          "epoch": 1085,
+          "slotIndex": 260015,
+          "slotsInEpoch": 432000,
+          "transactionCount": 566524131978
+        }
+      },
+      "endpoint": "https://api.mainnet-beta.solana.com",
+      "historical_block_production": {
+        "classification": "transport_or_http_error",
+        "epoch": 1020,
+        "error": " {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 403,\"message\":\"Your IP or provider is blocked from this endpoint\"}, \"id\": 100 } \r\n",
+        "first_slot": 440640000,
+        "http_status": 403,
+        "last_slot": 441071999
+      },
+      "historical_slot_leaders": [
+        {
+          "classification": "historical_schedule_unavailable",
+          "epoch": 1020,
+          "http_status": 200,
+          "limit": 5,
+          "requested_start_slot": 440640000,
+          "rpc_error": {
+            "code": -32602,
+            "message": "Invalid slot range: leader schedule for epoch 1020 is unavailable"
+          }
+        },
+        {
+          "classification": "historical_schedule_unavailable",
+          "epoch": 1024,
+          "http_status": 200,
+          "limit": 5,
+          "requested_start_slot": 442368000,
+          "rpc_error": {
+            "code": -32602,
+            "message": "Invalid slot range: leader schedule for epoch 1024 is unavailable"
+          }
+        },
+        {
+          "classification": "historical_schedule_unavailable",
+          "epoch": 1037,
+          "http_status": 200,
+          "limit": 5,
+          "requested_start_slot": 447984000,
+          "rpc_error": {
+            "code": -32602,
+            "message": "Invalid slot range: leader schedule for epoch 1037 is unavailable"
+          }
+        },
+        {
+          "classification": "historical_schedule_unavailable",
+          "epoch": 1053,
+          "http_status": 200,
+          "limit": 5,
+          "requested_start_slot": 454896000,
+          "rpc_error": {
+            "code": -32602,
+            "message": "Invalid slot range: leader schedule for epoch 1053 is unavailable"
+          }
+        },
+        {
+          "classification": "historical_schedule_unavailable",
+          "epoch": 1064,
+          "http_status": 200,
+          "limit": 5,
+          "requested_start_slot": 459648000,
+          "rpc_error": {
+            "code": -32602,
+            "message": "Invalid slot range: leader schedule for epoch 1064 is unavailable"
+          }
+        }
+      ]
+    },
+    {
+      "current_epoch_control": {
+        "classification": "leaders_returned",
+        "epoch": 1085,
+        "epoch_start_slot": 468720000,
+        "http_status": 200,
+        "leader_count": 5,
+        "leaders": [
+          "bitHUmbKSQDTGoyoiW3BeqaGWdyV5sS3nYt5SduUHfb",
+          "bitHUmbKSQDTGoyoiW3BeqaGWdyV5sS3nYt5SduUHfb",
+          "bitHUmbKSQDTGoyoiW3BeqaGWdyV5sS3nYt5SduUHfb",
+          "bitHUmbKSQDTGoyoiW3BeqaGWdyV5sS3nYt5SduUHfb",
+          "Awes4Tr6TX8JDzEhCZY2QVNimT6iD1zWHzf1vNyGvpLM"
+        ],
+        "limit": 5,
+        "requested_start_slot": 468720000
+      },
+      "current_epoch_info": {
+        "classification": "result_returned",
+        "http_status": 200,
+        "result": {
+          "absoluteSlot": 468980029,
+          "blockHeight": 446995223,
+          "epoch": 1085,
+          "slotIndex": 260029,
+          "slotsInEpoch": 432000,
+          "transactionCount": 566524138683
+        }
+      },
+      "endpoint": "https://solana-rpc.publicnode.com",
+      "historical_block_production": {
+        "classification": "historical_range_not_retained",
+        "epoch": 1020,
+        "first_slot": 440640000,
+        "http_status": 200,
+        "last_slot": 441071999,
+        "rpc_error": {
+          "code": -32602,
+          "message": "firstSlot, 440640000, is too small; min 467931472"
+        }
+      },
+      "historical_slot_leaders": [
+        {
+          "classification": "historical_schedule_unavailable",
+          "epoch": 1020,
+          "http_status": 200,
+          "limit": 5,
+          "requested_start_slot": 440640000,
+          "rpc_error": {
+            "code": -32602,
+            "message": "Invalid slot range: leader schedule for epoch 1020 is unavailable"
+          }
+        },
+        {
+          "classification": "historical_schedule_unavailable",
+          "epoch": 1024,
+          "http_status": 200,
+          "limit": 5,
+          "requested_start_slot": 442368000,
+          "rpc_error": {
+            "code": -32602,
+            "message": "Invalid slot range: leader schedule for epoch 1024 is unavailable"
+          }
+        },
+        {
+          "classification": "historical_schedule_unavailable",
+          "epoch": 1037,
+          "http_status": 200,
+          "limit": 5,
+          "requested_start_slot": 447984000,
+          "rpc_error": {
+            "code": -32602,
+            "message": "Invalid slot range: leader schedule for epoch 1037 is unavailable"
+          }
+        },
+        {
+          "classification": "historical_schedule_unavailable",
+          "epoch": 1053,
+          "http_status": 200,
+          "limit": 5,
+          "requested_start_slot": 454896000,
+          "rpc_error": {
+            "code": -32602,
+            "message": "Invalid slot range: leader schedule for epoch 1053 is unavailable"
+          }
+        },
+        {
+          "classification": "historical_schedule_unavailable",
+          "epoch": 1064,
+          "http_status": 200,
+          "limit": 5,
+          "requested_start_slot": 459648000,
+          "rpc_error": {
+            "code": -32602,
+            "message": "Invalid slot range: leader schedule for epoch 1064 is unavailable"
+          }
+        }
+      ]
+    }
+  ],
+  "rpc_method": "getSlotLeaders",
+  "schema_version": "m2-03.get-slot-leaders-probe.v1",
+  "scope_note": "Five leader identities per epoch-start query; not a full schedule, data capture, or exhaustive provider search.",
+  "slots_per_epoch": 432000
+}

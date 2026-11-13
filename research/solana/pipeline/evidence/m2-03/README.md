@@ -177,3 +177,34 @@ All listed snapshots are marked NEARLINE and the smallest individual object is 8
 Reproduce directly from the hashed M2-02 manifest with the existing SIF: wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif python /repo/research/solana/pipeline/snapshot_index_probe.py --manifest /repo/research/solana/pipeline/evidence/m2-02/tier-b-sampling-manifest-20261113.json --report /repo/research/solana/pipeline/evidence/m2-03/snapshot-index-probe-tier-b-manifest-20261113.json --request-delay-seconds 0.25
 
 See [machine-readable sweep](snapshot-index-probe-tier-b-manifest-20261113.json), SHA-256 08b5334fdf6fc34a58b8c21369dc805c6f1f3e492762b82bc3f2f5f64fe0bee1. M2-03 and M2-02 remain waiting for verification: schedule coverage is incomplete, source reconstruction has not been run, and no Tier-B data was collected.
+
+## Historical RPC method cross-check — 2026-11-13
+
+A reproducible, read-only probe checked `getSlotLeaders` against the standard
+mainnet RPC and PublicNode. For each endpoint, a five-slot query at the start
+of current epoch 1085 returned five leaders, confirming that the method was
+available for the current schedule. The same five-slot query at the epoch
+starts for 1020, 1024, 1037, 1053, and 1064 returned JSON-RPC error
+`-32602: Invalid slot range: leader schedule for epoch … is unavailable` on
+both endpoints (10/10 historical requests). This is a bounded test of two
+public RPCs, not proof that every provider lacks archival schedules.
+
+The probe also requested `getBlockProduction` for e1020. The standard endpoint
+returned HTTP 403; PublicNode returned `firstSlot … is too small` and reported
+its minimum retained slot as 467,931,169. The aggregate method cannot replace
+the required slot-to-leader map even if a provider returns its per-identity
+counts.
+
+Reproduce with:
+
+```powershell
+python research\solana\pipeline\probe_slot_leaders_history.py `
+  --report research\solana\pipeline\evidence\m2-03\get-slot-leaders-probe-20261113.json
+```
+
+The report covers five historical epochs plus a current-epoch control and is
+versioned separately from the earlier `getLeaderSchedule` probes. Its SHA-256
+is `ec0b73e81f1649a6659858004454cc085b55dad330be35ba7b7bc0a823168e20`.
+The method contracts are documented for [`getSlotLeaders`](https://solana.com/docs/rpc/http/getslotleaders)
+and [`getBlockProduction`](https://solana.com/docs/rpc/http/getblockproduction).
+This does not supply any missing schedule or change M2-03's status.

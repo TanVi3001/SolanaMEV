@@ -235,3 +235,15 @@ The new metadata-only probe script, snapshot_index_probe.py, lists public bucket
 ## M2-03 Tier-B schedule-source availability
 
 The metadata sweep reads all 40 epochs directly from the pinned M2-02 sampling manifest. Seven have a published leader-schedule.json; 29 of the remaining 33 have at least one snapshot object; epochs 741, 744, 746, and 752 have neither a published schedule nor a snapshot object in the bucket listing. The 50 candidate snapshot objects across 36 epochs total 5,080,796,402,271 compressed bytes, including multiple snapshot candidates for some epochs. All are NEARLINE and exceed current local E: capacity individually. These are catalog sizes, not a planned transfer or local-storage measurement. No object bodies were downloaded, and M2-02 still has no Tier-B Parquet. Full counts, source generations, and checksums are in the [M2-03 evidence note](evidence/m2-03/README.md) and [manifest-linked probe report](evidence/m2-03/snapshot-index-probe-tier-b-manifest-20261113.json).
+
+## M2-03 historical RPC method cross-check
+
+A five-slot `getSlotLeaders` query worked at the current epoch control but
+returned “leader schedule … unavailable” for 1020, 1024, 1037, 1053, and 1064
+on both the standard mainnet RPC and PublicNode (10/10 historical requests).
+`getBlockProduction` did not provide an alternate e1020 result: one endpoint
+returned HTTP 403 and the other rejected the slot range as older than its
+retention floor. This is limited source-availability evidence; it does not
+replace a full slot-to-leader mapping or establish that no other archive can
+provide one. The reproducible probe and report are documented in the
+[M2-03 evidence note](evidence/m2-03/README.md).
