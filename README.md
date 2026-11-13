@@ -14,7 +14,7 @@ Snapshot theo task tracker ngày 13/11/2026; Notion là nguồn chuẩn cho tr�
 | M1-03 — CAR pilot | Pilot 2.000 slot đã chạy | 1.988 block, 12 slot không có block, 0 lỗi fetch/parse; decoder chưa bao phủ mọi DEX. |
 | M1-04 — Đối chiếu nguồn | Public RPC fallback | Dune view-only; chưa có kết quả SQL hoặc discrepancy Dune-specific. |
 | M1-05 — Tài nguyên | Đo local và dự toán M2 | Quota, SSH/VPN, Slurm, GPU/MIG UIT chưa xác minh; theo dõi tại S-05. |
-| M2 — Historical data | Đang làm theo gate | M2-03/05/01/02 have source and plan pilots; no Tier-A/B Parquet. S-01/S-05 remain open. See [M2 task overview](./tasks/M2/README.md). |
+| M2 — Historical data | Đang làm theo gate | M2-04 history is partial; M2-06 QC verifies only the M1 pilot and M2-03 leader outputs. No Tier-A/B block Parquet; S-01/S-05 remain open. See [M2 task overview](./tasks/M2/README.md). |
 | M3–M7 | Chưa triển khai | These folders are task frames, not completed results. |
 
 Nghiên cứu hiện ở giai đoạn feasibility. Repo chưa tuyên bố research gap đã xác nhận, detector có ground truth, nhãn mù đôi, hay causal effect.
@@ -62,7 +62,7 @@ Tóm tắt nội dung được quản lý trong Git. Các README cấp thư mụ
         │   └── evidence/                 # Program và transaction mẫu
         ├── pipeline/
         │   ├── README.md
-        │   ├── run_pilot.py, car_reader.py
+        │   ├── run_pilot.py, car_reader.py, bam_history.py, m2_06_qc.py
         │   ├── decoders.py, schemas.py
         │   ├── configs/
         │   │   └── m2-02/                   # 40 pinned candidate source configs
@@ -71,7 +71,9 @@ Tóm tắt nội dung được quản lý trong Git. Các README cấp thư mụ
         │   ├── j1_jobs.py, tier_b_sampling.py
         │   ├── plan_storage.py, plan_m2_resources.py
         │   ├── evidence/
-        │   │   └── m2-02/                   # Sampling/preflight report and limits
+        │   │   ├── m2-02/                   # Sampling/preflight report and limits
+        │   │   ├── m2-04/                   # BAM history aggregate and epoch coverage
+        │   │   └── m2-06/                   # QC report and quality-by-range table
         │   └── validation/                  # RPC/Dune comparison
         ├── learning/
         │   └── day02–day10/              # Bài thực hành và toy fixtures

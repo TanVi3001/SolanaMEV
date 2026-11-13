@@ -171,3 +171,31 @@ wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
 `tier_b_sampling.py` fixes a reproducible 40-epoch, two-stage sample for the requested 2025-02–2026-11 window. It ranks epochs and 64-slot clusters with SHA-256 and seed `20261113`, records each slot's inclusion probability, adds adjacent boundary clusters, validates public Old Faithful metadata/indexes, and compiles a bounded J1 plan. See the [M2-02 evidence note](evidence/m2-02/README.md) and [machine-readable report](evidence/m2-02/tier-b-sampling-manifest-20261113.json).
 
 The preflight passed for 40/40 selected epochs. The 10% rate applies within the 40 selected epochs; the realized rate across the full 349-epoch frame is 1.1461%. Boundary buffers are 2,955,840 slots and are excluded from the sample denominator. No CAR body, block response or Parquet was collected, and no Slurm job was submitted. S-01 treatment windows and S-05 UIT capacity remain unresolved, so this is a sampling/source plan and M2-02 remains waiting for verification.
+
+## M2-04 validator BAM and client history
+
+`bam_history.py` snapshots current and delinquent vote accounts, derives the Jito Validator History PDA for each account, and parses the epoch-indexed BAM connection byte separately from the client/version fields. It recorded epochs 736–1084 for 699 vote accounts in the finalized snapshot at current epoch 1085. The identity-level gzip CSV and account-response checkpoints stay under ignored `data/`; the committed evidence contains only aggregate per-epoch coverage and a checksum-pinned summary.
+
+The BAM byte is interpreted as 0 = not connected, 1 = connected, and 255/missing/unrecognized = unknown. Five public Kobe API spot checks agreed on client IDs/labels; that response did not contain the BAM field, so BAM status is sourced from the finalized on-chain account. Status coverage is 32.39% over the 243,951-cell frame and 30.42% within the 40 M2-02 sample epochs. There are no fully observed validators across the frame, and both 0→1 and 1→0 transitions occur. This panel is not the historical network universe and does not qualify M4 DiD cohorts. See the [M2-04 evidence note](evidence/m2-04/README.md), [aggregate report](evidence/m2-04/m2-04-summary-20261113.json), and [epoch coverage CSV](evidence/m2-04/m2-04-epoch-coverage-20261113.csv).
+
+To rebuild only the compact Git evidence from the saved local raw report, without RPC calls:
+
+```powershell
+python research\solana\pipeline\bam_history.py `
+  --evidence-from-report research\solana\data\raw\m2-04\run-20261113T120658Z\m2-04-history-report.json
+```
+
+## M2-06 data quality report
+
+`m2_06_qc.py` rechecks the saved M1-03 2,000-slot pilot Parquet hashes and metadata row counts, cross-references the existing raw-block/slot-index/RPC audit, and hashes/rechecks the six M2-03 leader Parquet outputs. It then reports the collection gate per M2 stage. The QC table contains one M1 pilot range as a baseline only; M2-03 provides three leader-schedule epochs (1,296,000 leader-slot rows) but no transaction data. M2-01 and M2-02 still have zero collected block ranges and zero Tier-A/Tier-B Parquet files, so swap/DEX coverage, epoch downtime, RPC fetch/error rates, and Dune comparison for the M2 sample remain unassessed.
+
+The resulting report is explicitly **partial** and keeps M2-06 at **Chờ kiểm chứng**. It does not relabel the M1 pilot as M2 data, infer Dune discrepancies, or treat leader assignment as block completeness. See the [M2-06 evidence note](evidence/m2-06/README.md), [machine-readable QC](evidence/m2-06/m2-06-data-quality-20261113.json), and [quality-by-range table](evidence/m2-06/m2-06-quality-by-range-20261113.csv).
+
+Reproduce the offline integrity/QC pass with the existing E-backed SIF (the command reads local artifacts and makes no RPC or Slurm calls):
+
+```powershell
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  python /repo/research/solana/pipeline/m2_06_qc.py
+```

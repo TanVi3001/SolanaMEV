@@ -1,0 +1,2 @@
+dataset_role,epoch,slot_start_inclusive,slot_end_inclusive,requested_slots,processed_slots,present_blocks,skipped_slots,fetch_errors,transactions,instructions,registered_pool_or_curve_candidates,decoded_swaps,unsupported,failed,unknown,out_of_scope,parse_or_qc_errors,duplicate_signatures,slot_index_matches,parquet_files_verified,external_rpc_samples_passed,dune_comparison
+M1-03 pilot baseline only; not M2 Tier A/B,1064,459648000,459649999,2000,2000,1988,12,0,2369349,7864175,524728,1319,522931,400,4,74,0,0,True,5,3,not available
