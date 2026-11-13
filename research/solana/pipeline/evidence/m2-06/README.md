@@ -89,3 +89,28 @@ wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
   /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
   python /repo/research/solana/pipeline/m2_06_qc.py --run-label source-index-and-jito-probe
 ```
+
+## Client-label cross-check QC refresh — 2026-11-13
+
+A further labeled, offline QC run preserves the prior reports and verifies the aggregate `client_type_id=6` cross-tab and the one-row e832 Jito API cross-check. It checks report sidecars, implementation hashes, source-summary and derived-input hashes, the observed aggregate counts, and the API result. No vote-account identity is present in the committed reports.
+
+| Check | Verified result | Limit |
+| --- | --- | --- |
+| M2-04 client/BAM cross-tab | 74,740 client-type-6 rows across 710 accounts; 43,548 connected, 820 not connected, 30,372 unknown | Client type is not a connection bit; e832 and e854 each have one such row with unknown direct status. |
+| Jito e832 API check | HTTP 200; one matching row; `BAM`, client ID 6, version `2.3.4` | The API response omits `is_bam_connected`; one row cannot identify network-wide adoption. |
+| M2 Tier-A/B block data | 0 collected ranges and 0 Tier-A/Tier-B Parquets | M2 range-level completeness, decode coverage, and Dune comparison remain unassessed. |
+
+The QC remains `partial_waiting_for_tier_a_and_tier_b_block_parquet`; M2-06 stays **Chờ kiểm chứng**. The slot-range CSV is unchanged and still contains only the M1 baseline row.
+
+- [Labeled QC JSON](m2-06-data-quality-20261113-client-bam-jito-crosscheck.json), SHA-256 `b3310555d243bd6d88bb21600d3acdc3dce9ab93f3ef46303f18e32ba3ec7309`.
+- [Labeled quality-by-range CSV](m2-06-quality-by-range-20261113-client-bam-jito-crosscheck.csv), SHA-256 `102c615bb16ba9d715d3e25d99629ddf4315621c03741846df4240f90370124c`.
+- Inputs: [M2-04 aggregate cross-tab](../m2-04/m2-04-client-bam-signal-20261113.json) and [Jito e832 API cross-check](../../../validation/jito-client-label-e832-crosscheck-20261113.json).
+
+Reproduce with the existing SIF; this reads local artifacts only and does not contact RPC, download data, or submit Slurm work:
+
+```powershell
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  python /repo/research/solana/pipeline/m2_06_qc.py --run-label client-bam-jito-crosscheck
+```

@@ -125,6 +125,61 @@ def inspect_supplementary_source_probes() -> dict[str, Any]:
     if "not a representative sample" not in jito_report.get("scope_note", "").lower():
         raise ValueError("S-01 Jito probe scope does not disclose its non-representative sample")
 
+    signal_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-04/m2-04-client-bam-signal-20261113.json"
+    signal_report = read_json(signal_path)
+    signal_integrity = verify_report_sidecar(signal_path)
+    signal_script = REPO_ROOT / "research/solana/validation/analyze_m2_04_client_bam_signal.py"
+    program_summary_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-04/m2-04-program-panel-summary-20261113.json"
+    if signal_report["analysis_implementation"]["sha256"] != sha256_file(signal_script):
+        raise ValueError("M2-04 client/BAM signal implementation hash mismatch")
+    if signal_report["source_panel_summary"]["sha256"] != sha256_file(program_summary_path):
+        raise ValueError("M2-04 client/BAM signal source-summary hash mismatch")
+    signal_input_path = REPO_ROOT / signal_report["input"]["path"]
+    if signal_report["input"]["sha256"] != sha256_file(signal_input_path):
+        raise ValueError("M2-04 client/BAM signal derived-input hash mismatch")
+    signal_summary = signal_report["summary"]
+    signal_client = signal_summary["client_type_6"]
+    cross_tab = signal_client["direct_bam_status_cross_tab"]
+    epoch_832 = next(row for row in signal_report["by_epoch"] if int(row["epoch"]) == 832)
+    epoch_854 = next(row for row in signal_report["by_epoch"] if int(row["epoch"]) == 854)
+    if (
+        signal_client["observed_rows"] != 74_740
+        or signal_client["unique_vote_accounts"] != 710
+        or signal_client["first_observed_epoch_in_panel"] != 832
+        or cross_tab != {"connected": 43_548, "not_connected": 820, "unknown": 30_372}
+        or epoch_832["bam_client_type_6_rows"] != 1
+        or epoch_832["bam_client_unknown_rows"] != 1
+        or epoch_854["bam_client_type_6_rows"] != 1
+        or epoch_854["bam_client_unknown_rows"] != 1
+    ):
+        raise ValueError("M2-04 client/BAM aggregate signal no longer matches the reviewed values")
+    if re.search(r'"vote_account"\s*:', json.dumps(signal_report)):
+        raise ValueError("M2-04 aggregate client/BAM signal unexpectedly contains account identifiers")
+
+    api_crosscheck_path = REPO_ROOT / "research/solana/validation/jito-client-label-e832-crosscheck-20261113.json"
+    api_crosscheck = read_json(api_crosscheck_path)
+    api_crosscheck_integrity = verify_report_sidecar(api_crosscheck_path)
+    api_crosscheck_script = REPO_ROOT / "research/solana/validation/probe_m2_04_earliest_bam_client_label.py"
+    if api_crosscheck["analysis_implementation"]["sha256"] != sha256_file(api_crosscheck_script):
+        raise ValueError("M2-04 targeted Jito cross-check implementation hash mismatch")
+    if api_crosscheck["input"]["sha256"] != sha256_file(signal_input_path):
+        raise ValueError("M2-04 targeted Jito cross-check input hash mismatch")
+    api_result = api_crosscheck["api_result"]
+    if (
+        api_crosscheck["input"]["selected_epoch"] != 832
+        or api_crosscheck["input"]["local_client_type_id"] != 6
+        or api_crosscheck["input"]["local_bam_status"] != "unknown"
+        or not api_crosscheck["input"]["vote_account_redacted"]
+        or api_result["http_status"] != 200
+        or api_result["matching_history_rows"] != 1
+        or api_result["api_client_type"] != "BAM"
+        or api_result["api_client_type_id"] != 6
+        or api_result["api_version"] != "2.3.4"
+        or api_result["api_exposes_is_bam_connected"]
+        or api_crosscheck["direct_bam_status_available_from_api"]
+    ):
+        raise ValueError("M2-04 targeted Jito cross-check no longer matches the saved evidence")
+
     return {
         "m2_03_snapshot_object_catalog": {
             "status": "metadata_catalog_integrity_verified",
@@ -152,6 +207,38 @@ def inspect_supplementary_source_probes() -> dict[str, Any]:
             "bam_eligibility_endpoint_samples": len(eligibility_rows),
             "treatment_start_identified": False,
             "interpretation_limit": "The history sample is a documentation example and the eligibility endpoint is not a census; no network-wide BAM treatment start is identified.",
+        },
+        "m2_04_client_label_vs_direct_bam_status": {
+            "status": "aggregate_signal_integrity_verified",
+            "integrity": signal_integrity,
+            "analysis_implementation": record_source(signal_script),
+            "source_panel_summary": record_source(program_summary_path),
+            "derived_input": record_source(signal_input_path),
+            "client_type_6_rows": signal_client["observed_rows"],
+            "accounts_with_client_type_6": signal_client["unique_vote_accounts"],
+            "client_type_6_direct_status_cross_tab": cross_tab,
+            "epoch_832_and_854_direct_status": {
+                str(row["epoch"]): {
+                    "client_type_6_rows": row["bam_client_type_6_rows"],
+                    "client_type_6_unknown_status_rows": row["bam_client_unknown_rows"],
+                }
+                for row in (epoch_832, epoch_854)
+            },
+            "interpretation_limit": "Client type 6 is a software label, not the direct BAM connection bit; the first e832 label is one account in this saved panel and does not identify network-wide adoption.",
+        },
+        "m2_04_jito_e832_label_crosscheck": {
+            "status": "one_row_client_label_crosscheck_integrity_verified",
+            "integrity": api_crosscheck_integrity,
+            "probe_implementation": record_source(api_crosscheck_script),
+            "selected_epoch": 832,
+            "local_direct_bam_status": "unknown",
+            "api_http_status": api_result["http_status"],
+            "matching_history_rows": api_result["matching_history_rows"],
+            "api_client_type": api_result["api_client_type"],
+            "api_client_type_id": api_result["api_client_type_id"],
+            "api_version": api_result["api_version"],
+            "api_exposes_is_bam_connected": api_result["api_exposes_is_bam_connected"],
+            "interpretation_limit": "This one-row API check confirms the software label only; its response omits direct connection status and is not a representative sample.",
         },
     }
 

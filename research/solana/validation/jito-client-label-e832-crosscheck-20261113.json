@@ -1,0 +1,38 @@
+{
+  "analysis_implementation": {
+    "path": "research/solana/validation/probe_m2_04_earliest_bam_client_label.py",
+    "sha256": "fd8e2d45b763a901bd225cb97e20af62d97211faeee396ae6c311a44074854b9"
+  },
+  "api_result": {
+    "api_client_type": "BAM",
+    "api_client_type_id": 6,
+    "api_exposes_is_bam_connected": false,
+    "api_version": "2.3.4",
+    "http_status": 200,
+    "matching_history_rows": 1
+  },
+  "checked_at_utc": "2026-11-13T15:18:22Z",
+  "client_type_id_matches": true,
+  "direct_bam_status_available_from_api": false,
+  "input": {
+    "local_bam_status": "unknown",
+    "local_client_type_id": 6,
+    "path": "research/solana/data/derived/m2-04/run-20261113T133819Z/validator_epoch_bam.csv.gz",
+    "selected_epoch": 832,
+    "sha256": "5e390ae32e19474f9ee856b7594e1f420c6a505a1f9c65cc4c05f51a8e01a2cd",
+    "vote_account_redacted": true
+  },
+  "interpretation_limit": "A matching BAM software label does not establish is_bam_connected or a treatment-start date; the saved direct BAM byte is unknown for this row.",
+  "request": {
+    "documentation": "https://www.jito.network/docs/stakenet/validator-history/developers/api/",
+    "endpoint": "https://kobe.mainnet.jito.network/api/v1/validator_history/{vote_account}?epoch=832",
+    "method": "GET"
+  },
+  "schema_version": "solanamev.m2_04.earliest_client_label_api_crosscheck.v1",
+  "scope_note": "One vote-account/epoch selected from the saved current ValidatorHistory program-account panel. The public key and request URL are intentionally not stored. This checks client-label consistency only; it is not representative, does not expose BAM connection status, and does not identify network-wide adoption.",
+  "source_panel_summary": {
+    "path": "research/solana/pipeline/evidence/m2-04/m2-04-program-panel-summary-20261113.json",
+    "sha256": "b7a95b98cb05e1418c1a5d90c2d47b217f423c8609806ea0105b188b941ab53c",
+    "sidecar_verified": true
+  }
+}

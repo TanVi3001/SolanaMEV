@@ -130,9 +130,14 @@ A new aggregate-only analysis compares `client_type_id=6` with the direct on-cha
 
 This finding does not establish BAM's first network-wide adoption or validate epoch 854 as the treatment boundary. Unknown status remains unknown; the panel also excludes validators whose history accounts are absent from the saved finalized snapshot. M2-04 remains **Chờ kiểm chứng** and the S-01 treatment window remains unresolved.
 
+A targeted, read-only GET to Jito's documented history endpoint for the selected e832 row returned one matching record with `client_type=BAM`, ID 6, version `2.3.4`; the response still did not include `is_bam_connected`. The vote account and request URL are omitted from the report. This confirms the software label only; the on-chain BAM status for this row remains unknown.
+
 - [Aggregate signal report](m2-04-client-bam-signal-20261113.json), SHA-256 `0e8ce28af148cd42ed92f252f91d9e70e484a060a35c3fb09a2ec943608fd5db`.
-- [Reproducible analysis script](../../validation/analyze_m2_04_client_bam_signal.py), SHA-256 `927f8b2cfc5d8ac139e499ec4ab22798de30b6cb6607ab9dd7d09da1aa0e18ac`.
+- [Reproducible analysis script](../../../validation/analyze_m2_04_client_bam_signal.py), SHA-256 `927f8b2cfc5d8ac139e499ec4ab22798de30b6cb6607ab9dd7d09da1aa0e18ac`.
+- [Jito e832 client-label cross-check](../../../validation/jito-client-label-e832-crosscheck-20261113.json), SHA-256 `3d197cfdf4c62e7f5b10b1e223ef7dc2edb7f513461428fd8d1ebbfa67f51151`; [reproducible one-row probe](../../../validation/probe_m2_04_earliest_bam_client_label.py).
 - Input gzip SHA-256 `5e390ae32e19474f9ee856b7594e1f420c6a505a1f9c65cc4c05f51a8e01a2cd`; the identity-level CSV remains in ignored local `research/solana/data/`.
+
+M2-06 then checksum-verified this cross-tab and targeted API report alongside their source and implementation hashes. See the [labeled QC report](../m2-06/m2-06-data-quality-20261113-client-bam-jito-crosscheck.json), SHA-256 `b3310555d243bd6d88bb21600d3acdc3dce9ab93f3ef46303f18e32ba3ec7309`. This integrity check does not resolve the unknown direct status or establish an adoption date.
 
 Reproduce with the existing environment, using the saved local panel only:
 
