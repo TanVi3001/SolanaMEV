@@ -1,0 +1,141 @@
+{
+  "checked_at_utc": "2026-11-13T14:44:34Z",
+  "conclusion": "The sampled public history records expose client_type/version but not is_bam_connected. The epoch-filtered bam_validators endpoint reports eligibility rows, not every connected validator. Neither result identifies the network-wide per-validator BAM treatment start.",
+  "probe_implementation": {
+    "path": "/repo/research/solana/validation/probe_jito_bam_api.py",
+    "python_version": "3.11.18",
+    "request_delay_seconds": 0.25,
+    "sha256": "364563db983a041383803acc96f527900e439bb600cf779bd30433a13497dd1c"
+  },
+  "results": [
+    {
+      "client_type": "BAM",
+      "client_type_id": 6,
+      "endpoint": "GET /validator_history/{vote_account}?epoch={epoch}",
+      "epoch": 854,
+      "history_record_fields": [
+        "activated_stake_lamports",
+        "block_data_updated_at_slot",
+        "blocks_produced",
+        "client_type",
+        "client_type_id",
+        "commission",
+        "epoch",
+        "epoch_credits",
+        "ip",
+        "is_superminority",
+        "merkle_root_upload_authority",
+        "mev_commission",
+        "mev_earned",
+        "priority_fee_commission",
+        "priority_fee_merkle_root_upload_authority",
+        "priority_fee_tips",
+        "rank",
+        "total_leader_slots",
+        "total_priority_fees",
+        "version",
+        "vote_account_last_update_slot"
+      ],
+      "http_status": 200,
+      "is_bam_connected_field_present": false,
+      "is_bam_connected_value": null,
+      "matching_history_rows": 1,
+      "request_url": "https://kobe.mainnet.jito.network/api/v1/validator_history/J1to1yufRnoWn81KYg1XkTWzmKjnYSnmE2VY8DGUJ9Qv?epoch=854",
+      "version": "2.3.10",
+      "vote_account_source": "https://www.jito.network/docs/stakenet/validator-history/developers/api/"
+    },
+    {
+      "client_type": "BAM",
+      "client_type_id": 6,
+      "endpoint": "GET /validator_history/{vote_account}?epoch={epoch}",
+      "epoch": 1064,
+      "history_record_fields": [
+        "activated_stake_lamports",
+        "block_data_updated_at_slot",
+        "blocks_produced",
+        "client_type",
+        "client_type_id",
+        "commission",
+        "epoch",
+        "epoch_credits",
+        "ip",
+        "is_superminority",
+        "merkle_root_upload_authority",
+        "mev_commission",
+        "mev_earned",
+        "priority_fee_commission",
+        "priority_fee_merkle_root_upload_authority",
+        "priority_fee_tips",
+        "rank",
+        "total_leader_slots",
+        "total_priority_fees",
+        "version",
+        "vote_account_last_update_slot"
+      ],
+      "http_status": 200,
+      "is_bam_connected_field_present": false,
+      "is_bam_connected_value": null,
+      "matching_history_rows": 1,
+      "request_url": "https://kobe.mainnet.jito.network/api/v1/validator_history/J1to1yufRnoWn81KYg1XkTWzmKjnYSnmE2VY8DGUJ9Qv?epoch=1064",
+      "version": "4.3.2",
+      "vote_account_source": "https://www.jito.network/docs/stakenet/validator-history/developers/api/"
+    },
+    {
+      "eligible_false_count": 0,
+      "eligible_true_count": 0,
+      "endpoint": "GET /bam_validators?epoch={epoch}",
+      "epoch": 854,
+      "http_status": 200,
+      "interpretation": "Jito BAM delegation-eligibility list; not a census of all connected validators or a treatment-start measure.",
+      "request_url": "https://kobe.mainnet.jito.network/api/v1/bam_validators?epoch=854",
+      "row_count": 0,
+      "row_fields": []
+    },
+    {
+      "eligible_false_count": 66,
+      "eligible_true_count": 49,
+      "endpoint": "GET /bam_validators?epoch={epoch}",
+      "epoch": 895,
+      "http_status": 200,
+      "interpretation": "Jito BAM delegation-eligibility list; not a census of all connected validators or a treatment-start measure.",
+      "request_url": "https://kobe.mainnet.jito.network/api/v1/bam_validators?epoch=895",
+      "row_count": 115,
+      "row_fields": [
+        "active_stake",
+        "epoch",
+        "identity_account",
+        "ineligibility_reason",
+        "is_eligible",
+        "score",
+        "timestamp",
+        "vote_account"
+      ]
+    },
+    {
+      "eligible_false_count": 231,
+      "eligible_true_count": 146,
+      "endpoint": "GET /bam_validators?epoch={epoch}",
+      "epoch": 1064,
+      "http_status": 200,
+      "interpretation": "Jito BAM delegation-eligibility list; not a census of all connected validators or a treatment-start measure.",
+      "request_url": "https://kobe.mainnet.jito.network/api/v1/bam_validators?epoch=1064",
+      "row_count": 377,
+      "row_fields": [
+        "active_stake",
+        "epoch",
+        "identity_account",
+        "ineligibility_reason",
+        "is_eligible",
+        "score",
+        "timestamp",
+        "vote_account"
+      ]
+    }
+  ],
+  "schema_version": "s01.jito-bam-api-probe.v1",
+  "scope_note": "Small API shape/coverage probe only. The history account is the example vote account from Jito's API docs; this is not a representative sample or an independent validator census.",
+  "source_documentation": {
+    "validator_history_api": "https://www.jito.network/docs/stakenet/validator-history/developers/api/",
+    "validator_history_fields": "https://www.jito.network/docs/stakenet/validator-history/data-fields/"
+  }
+}

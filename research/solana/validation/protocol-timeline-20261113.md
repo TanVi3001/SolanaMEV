@@ -53,3 +53,14 @@ The command makes two read-only finalized RPC calls (`getMultipleAccounts` and `
 - BAM coverage input: [`M2-04 epoch coverage`](../pipeline/evidence/m2-04/m2-04-epoch-coverage-20261113.csv), SHA-256 `9363a9a1625efc3986c9ec56ae2e2d0accb08fce5bc3b189363313722f61add5`.
 - BAM source/account coverage note: [`M2-04 evidence`](../pipeline/evidence/m2-04/README.md).
 - Project mapping and CAR candidate: [`M2-01 source preflight`](../pipeline/evidence/m2-01/README.md), candidate epoch 854. The mapping is not a treatment date.
+
+
+## Additional official Jito API schema probe — 2026-11-13
+
+The official [Validator History API documentation](https://www.jito.network/docs/stakenet/validator-history/developers/api/) documents an epoch-filtered per-vote-account history endpoint. A bounded live probe used the vote account shown in that documentation, not a random sample. Its e854 record returns client_type BAM and version 2.3.10; its e1064 record returns client_type BAM and version 4.3.2. Neither response contains an is_bam_connected field. These are client/version observations for one documented example account, not a representative validator sample and not direct connection status.
+
+The official [data-field documentation](https://www.jito.network/docs/stakenet/validator-history/data-fields/) describes is_bam_connected separately: it is derived from a per-validator BAM connection-rate signal and written to a history entry by the keeper. The epoch-filtered bam_validators endpoint was also checked: e854 returned 0 rows, e895 returned 115 (49 eligible, 66 ineligible), and e1064 returned 377 (146 eligible, 231 ineligible). This endpoint is a BAM delegation-eligibility list, not a census of all connected validators; zero rows at e854 does not prove no validator was connected.
+
+The probe therefore confirms a possible historical client-label source and a selected delegation-eligibility panel, but does not identify the network-wide per-validator BAM treatment start. S-01 remains waiting for an approved exposure definition and sufficient historical coverage. The machine-readable summary and exact request scope are in [jito-bam-api-probe-20261113.json](jito-bam-api-probe-20261113.json); the reproducible read-only probe is [probe_jito_bam_api.py](probe_jito_bam_api.py).
+
+Report SHA-256: 5735fbff16b0b76fcf90590eff0b9727f025815b70545f4d3a77c8c1274fa7ca. Reproduce with: python research/solana/validation/probe_jito_bam_api.py --report research/solana/validation/jito-bam-api-probe-20261113.json --delay-seconds 0.25
