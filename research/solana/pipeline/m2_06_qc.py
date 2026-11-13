@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Run reproducible, artifact-backed quality checks on available M2/M1 data.
 
-This is a bounded QC pass. It verifies the actual M2-03 leader Parquet and
-producer sample, the M1-03 2,000-slot pilot, both M2-04 BAM panels, and the
-M2-03 snapshot-object/S-01 Jito API probe reports. It then records which M2
-block-data gates remain unassessed because Tier-A/Tier-B block Parquet has not
-been collected.
+This bounded offline pass verifies the M1 baseline, one M2-01 boundary pilot,
+the M2-02 12-range pilot, M2-03 leader schedules, both M2-04 BAM panels, and
+the associated source probes. It distinguishes those bounded results from the
+uncollected full Tier-A/Tier-B samples and unavailable Dune comparison.
 """
 
 from __future__ import annotations
@@ -74,18 +73,23 @@ def verify_report_sidecar(path: Path) -> dict[str, Any]:
 
 
 def inspect_supplementary_source_probes() -> dict[str, Any]:
-    snapshot_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-03/snapshot-index-probe-tier-b-manifest-20261113.json"
-    snapshot_report = read_json(snapshot_path)
-    snapshot_integrity = verify_report_sidecar(snapshot_path)
+    historical_snapshot_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-03/snapshot-index-probe-tier-b-manifest-20261113.json"
+    historical_snapshot_report = read_json(historical_snapshot_path)
+    historical_snapshot_integrity = verify_report_sidecar(historical_snapshot_path)
+    current_snapshot_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-03/snapshot-index-probe-predecessor-20261114.json"
+    current_snapshot_report = read_json(current_snapshot_path)
     snapshot_script = REPO_ROOT / "research/solana/pipeline/snapshot_index_probe.py"
     snapshot_manifest = REPO_ROOT / "research/solana/pipeline/evidence/m2-02/tier-b-sampling-manifest-20261113.json"
-    if snapshot_report["probe_implementation"]["sha256"] != sha256_file(snapshot_script):
-        raise ValueError("M2-03 snapshot-index probe implementation hash mismatch")
-    if snapshot_report["input_manifest"]["sha256"] != sha256_file(snapshot_manifest):
+    current_script_hash = sha256_file(snapshot_script)
+    if current_snapshot_report["probe_implementation"]["sha256"] != current_script_hash:
+        raise ValueError("Latest M2-03 predecessor probe implementation hash mismatch")
+    if historical_snapshot_report["probe_implementation"]["sha256"] != "cd93a316d485d380d586a53a980c924c26b7a9f8d6c9a99c0fb0927d531cd448":
+        raise ValueError("Historical M2-03 Tier-B probe implementation hash changed")
+    if historical_snapshot_report["input_manifest"]["sha256"] != sha256_file(snapshot_manifest):
         raise ValueError("M2-03 snapshot-index probe input manifest hash mismatch")
 
-    requested_epochs = [int(epoch) for epoch in snapshot_report["requested_epochs"]]
-    snapshot_results = snapshot_report["results"]
+    requested_epochs = [int(epoch) for epoch in historical_snapshot_report["requested_epochs"]]
+    snapshot_results = historical_snapshot_report["results"]
     result_epochs = [int(row["epoch"]) for row in snapshot_results]
     if len(requested_epochs) != 40 or len(set(requested_epochs)) != 40:
         raise ValueError("M2-03 snapshot-index probe does not contain 40 unique selected epochs")
@@ -93,9 +97,25 @@ def inspect_supplementary_source_probes() -> dict[str, Any]:
         raise ValueError("M2-03 snapshot-index probe result epochs differ from the selected manifest")
     if any(int(row["http_status"]) != 200 for row in snapshot_results):
         raise ValueError("M2-03 snapshot-index probe contains a failed prefix listing")
-    scope_note = snapshot_report.get("scope_note", "")
+    scope_note = historical_snapshot_report.get("scope_note", "")
     if "no snapshot" not in scope_note.lower() or "bodies were downloaded" not in scope_note.lower():
         raise ValueError("M2-03 snapshot-index probe does not document metadata-only/no-body scope")
+
+    predecessor_epochs = [int(epoch) for epoch in current_snapshot_report["requested_epochs"]]
+    predecessor_results = current_snapshot_report["results"]
+    predecessor_scope = current_snapshot_report.get("scope_note", "").lower()
+    if (
+        predecessor_epochs != [1019, 1023]
+        or current_snapshot_report.get("input_manifest") is not None
+        or len(predecessor_results) != 2
+        or any(int(row["http_status"]) != 200 for row in predecessor_results)
+        or any(row["leader_schedule_object_present"] for row in predecessor_results)
+        or any(len(row["snapshot_objects"]) != 1 for row in predecessor_results)
+        or any(row["snapshot_objects"][0]["storage_class"] != "NEARLINE" for row in predecessor_results)
+        or "no snapshot" not in predecessor_scope
+        or "bodies were downloaded" not in predecessor_scope
+    ):
+        raise ValueError("M2-03 predecessor snapshot probe no longer matches its metadata-only report")
 
     schedule_epochs = {int(row["epoch"]) for row in snapshot_results if row["leader_schedule_object_present"]}
     snapshot_epochs = {int(row["epoch"]) for row in snapshot_results if row["snapshot_objects"]}
@@ -211,7 +231,7 @@ def inspect_supplementary_source_probes() -> dict[str, Any]:
     return {
         "m2_03_snapshot_object_catalog": {
             "status": "metadata_catalog_integrity_verified",
-            "integrity": snapshot_integrity,
+            "integrity": historical_snapshot_integrity,
             "probe_implementation": record_source(snapshot_script),
             "input_manifest": record_source(snapshot_manifest),
             "selected_epoch_count": len(requested_epochs),
@@ -224,6 +244,15 @@ def inspect_supplementary_source_probes() -> dict[str, Any]:
             "snapshot_object_count": len(snapshot_objects),
             "snapshot_catalog_compressed_bytes": snapshot_catalog_bytes,
             "object_bodies_downloaded": 0,
+            "predecessor_probe": {
+                "report": record_source(current_snapshot_path),
+                "requested_epochs": predecessor_epochs,
+                "prefixes_http_200": len(predecessor_results),
+                "published_schedules": sum(bool(row["leader_schedule_object_present"]) for row in predecessor_results),
+                "nearline_snapshots": sum(len(row["snapshot_objects"]) for row in predecessor_results),
+                "nearline_snapshot_bytes": sum(int(row["snapshot_objects"][0]["size_bytes"]) for row in predecessor_results),
+                "body_downloads": 0,
+            },
             "interpretation_limit": "Object metadata identifies possible snapshot inputs, not completed leader-schedule reconstruction or collected transaction data; catalog bytes are not transferred bytes.",
         },
         "s01_jito_bam_api_probe": {
@@ -377,70 +406,6 @@ def inspect_m2_03_leaders() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     return outputs, record_source(source_path)
 
 
-def inspect_stage_gates(
-    m1_pilot: dict[str, Any],
-    leaders: list[dict[str, Any]],
-    m2_04_current: dict[str, Any],
-    m2_04_program: dict[str, Any],
-    m2_03_crosscheck: dict[str, Any],
-) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    m2_01_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-01/source-preflight-20261113.json"
-    m2_01_gate_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-01/collection-gate-recheck-20261113.json"
-    m2_02_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-02/tier-b-sampling-manifest-20261113.json"
-    m2_05_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-05/smoke-rerun-20261113.json"
-    m2_01, m2_02, m2_05 = (read_json(p) for p in (m2_01_path, m2_02_path, m2_05_path))
-    m2_01_gate = read_json(m2_01_gate_path)
-    m2_01_gate_integrity = verify_report_sidecar(m2_01_gate_path)
-    m2_05_integrity = verify_report_sidecar(m2_05_path)
-    tier_a_preflight_passed = sum(
-        row["car_metadata_and_header_check"]["status"] == "passed"
-        and row["slot_index"]["status"] == "format_and_range_validated"
-        for row in m2_01["results"]
-    )
-    measured_min_car = min(
-        int(row["car_metadata_and_header_check"]["car_size_bytes_observed"])
-        for row in m2_01["results"]
-    )
-    reported_min_car = int(
-        m2_01_gate.get("candidate_car_sizes_bytes", {}).get(
-            str(m2_01_gate.get("smallest_candidate_epoch")), -1
-        )
-    )
-    if (
-        m2_01_gate.get("decision") != "NO_GO_FOR_FULL_EPOCH_LOCAL_INGEST"
-        or m2_01_gate.get("full_car_bodies_downloaded") is not False
-        or m2_01_gate.get("tier_a_block_ranges_collected") != 0
-        or m2_01_gate.get("tier_a_parquet_files_created") != 0
-        or reported_min_car != measured_min_car
-    ):
-        raise ValueError("M2-01 collection gate report disagrees with source preflight or collection state")
-    if (
-        m2_05.get("status") != "passed"
-        or m2_05.get("synthetic_only") is not True
-        or m2_05.get("external_rpc_calls") != 0
-        or m2_05.get("slurm_jobs_submitted") != 0
-        or m2_05.get("checks", {}).get("source_index_bounds_preserved") is not True
-    ):
-        raise ValueError("M2-05 synthetic rerun is incomplete or not control-flow-only")
-    tier_b_preflight = m2_02["source_preflight"]
-    stage_rows = [
-        {"stage": "M2-01 Tier A", "quality_state": "source_preflight_only_no_go_for_local_full_epoch", "evidence": f"{tier_a_preflight_passed}/{len(m2_01['results'])} draft CAR/index checks passed; E free {m2_01_gate['e_drive_free_bytes']:,} B; smallest CAR {measured_min_car:,} B ({m2_01_gate['smallest_candidate_car_to_free_space_ratio']}x free)", "block_data_ranges_collected": 0, "parquet_files": 0, "limitation": "S-01 and S-05 open; local free space is below every full CAR size; no full CAR bodies or approved treatment windows"},
-        {"stage": "M2-02 Tier B", "quality_state": "sample_and_source_preflight_only", "evidence": f"{tier_b_preflight['passed_epoch_count']}/{tier_b_preflight['candidate_epoch_count']} selected epoch source checks passed", "block_data_ranges_collected": 0, "parquet_files": 0, "limitation": "Sampling manifest only; no Tier-B block responses or Parquet"},
-        {"stage": "M2-03 leader schedule", "quality_state": "pilot_parquet_verified", "evidence": f"{len(leaders)} epochs; {sum(row['scheduled_slots'] for row in leaders):,} leader-slot rows; external producer sample {m2_03_crosscheck['matched_n']}/{m2_03_crosscheck['sampled_n']} identities; e1064 block-count delta {m2_03_crosscheck['epochs'][-1]['api_minus_old_faithful_in_epoch_block_slots']}", "block_data_ranges_collected": 0, "parquet_files": sum(len(row['artifacts']) for row in leaders), "limitation": "Leader assignment and archive presence only; e1020/e1024 missing and no transaction coverage"},
-        {"stage": "M2-04 validator history", "quality_state": "aggregate_coverage_verified", "evidence": f"{m2_04_current['panel']['total_n']} current accounts ({m2_04_current['coverage']['status_observed_rate']:.2%}) plus {m2_04_program['panel']['total_n']} program accounts ({m2_04_program['coverage']['status_observed_rate']:.2%}); e854 remains unknown across expanded panel", "block_data_ranges_collected": 0, "parquet_files": 0, "limitation": "History coverage is incomplete; no DiD cohorts are eligible"},
-        {"stage": "M2-05 J1 worker", "quality_state": "synthetic_control_flow_revalidated", "evidence": f"smoke status {m2_05['status']}; source bounds preserved; external RPC {m2_05['external_rpc_calls']}; Slurm {m2_05['slurm_jobs_submitted']}", "block_data_ranges_collected": 0, "parquet_files": 0, "limitation": "No real archive range or HPC run"},
-        {"stage": "M1-03 2,000-slot pilot", "quality_state": "pilot_qc_passed_baseline_only", "evidence": f"{m1_pilot['qc']['slot_count_processed']:,} slots; {m1_pilot['qc']['decoded_swap_count']:,} decoded CPMM swaps", "block_data_ranges_collected": 1, "parquet_files": len(m1_pilot["parquet_current_integrity_checks"]), "limitation": "M1 feasibility pilot, not a sampled Tier-A/Tier-B research epoch"},
-    ]
-    source_files = [record_source(path) for path in (m2_01_path, m2_01_gate_path, m2_02_path, m2_05_path)]
-    return stage_rows, {
-        "m2_01": m2_01,
-        "m2_01_collection_gate": {"report": m2_01_gate_integrity, "measurement": m2_01_gate},
-        "m2_02": m2_02,
-        "m2_05": {"report": m2_05_integrity, "smoke": m2_05},
-        "evidence_files": source_files,
-    }
-
-
 def verify_m2_04_panel(summary_path: Path) -> tuple[dict[str, Any], dict[str, Any]]:
     summary = read_json(summary_path)
     expected_summary_hash = summary_path.with_suffix(".sha256").read_text(encoding="ascii").split()[0]
@@ -504,6 +469,405 @@ def verify_m2_04_panel(summary_path: Path) -> tuple[dict[str, Any], dict[str, An
     return summary, checks
 
 
+def make_quality_row(
+    *, dataset_role: str, epoch: int, start: int, end_exclusive: int, requested: int,
+    processed: int, present: int, skipped: int, fetch_errors: int, transactions: int,
+    instructions: int, candidates: int, decoded_swaps: int, decode_status_counts: dict[str, int],
+    parse_errors: int, duplicate_signatures: int, index_matches: bool | None,
+    parquet_files: int, rpc_samples_passed: int, cohort_id: str, cluster_id: str = "",
+    is_buffer: bool | None = None, sampling_probability: float | None = None, range_id: str = "",
+    manifest_digest_matches: bool | None = True,
+) -> dict[str, Any]:
+    return {
+        "dataset_role": dataset_role, "epoch": epoch,
+        "slot_start_inclusive": start, "slot_end_inclusive": end_exclusive - 1,
+        "requested_slots": requested, "processed_slots": processed,
+        "present_blocks": present, "skipped_slots": skipped, "fetch_errors": fetch_errors,
+        "transactions": transactions, "instructions": instructions,
+        "registered_pool_or_curve_candidates": candidates, "decoded_swaps": decoded_swaps,
+        "unsupported": decode_status_counts.get("unsupported", 0),
+        "failed": decode_status_counts.get("failed", 0),
+        "unknown": decode_status_counts.get("unknown", 0),
+        "out_of_scope": decode_status_counts.get("out_of_scope", 0),
+        "parse_or_qc_errors": parse_errors, "duplicate_signatures": duplicate_signatures,
+        "slot_index_matches": index_matches, "parquet_files_verified": parquet_files,
+        "external_rpc_samples_passed": rpc_samples_passed,
+        "dune_comparison": "unavailable_view_only_no_export",
+        "cohort_id": cohort_id, "cluster_id": cluster_id, "is_buffer": is_buffer,
+        "sampling_probability": sampling_probability, "range_id": range_id,
+        "manifest_digest_matches": manifest_digest_matches,
+    }
+
+
+def verify_parquet_set(directory: Path, expected: dict[str, Any], *, append_extension: bool = False) -> list[dict[str, Any]]:
+    checks = []
+    for name, item in sorted(expected.items()):
+        filename = f"{name}.parquet" if append_extension else item.get("path", name)
+        path = directory / filename
+        check = verify_parquet(path, item["sha256"], int(item["rows"]))
+        check["expected_bytes"] = int(item["bytes"])
+        check["bytes_match"] = path.stat().st_size == int(item["bytes"])
+        if not check["sha256_match"] or not check["row_count_match"] or not check["bytes_match"]:
+            raise ValueError(f"M2 pilot Parquet integrity mismatch: {path.relative_to(REPO_ROOT)}")
+        checks.append(check)
+    return checks
+
+
+def inspect_m2_01_bounded_pilot() -> dict[str, Any]:
+    evidence_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-01/alpenglow-boundary-pilot-20261113.json"
+    evidence = read_json(evidence_path)
+    evidence_integrity = verify_report_sidecar(evidence_path)
+    bounded = evidence["bounded_real_collection"]
+    artifact = bounded["artifacts"]
+    run_dir = REPO_ROOT / artifact["run_directory"].rstrip("/\\")
+    raw_dir = REPO_ROOT / artifact["raw_range_directory"].rstrip("/\\")
+    manifest_path, qc_path, audit_path = (run_dir / name for name in ("manifest.json", "qc.json", "audit_report.json"))
+    if bounded["parquet"].get("all_row_counts_and_hashes_verified_by_audit") is not True:
+        raise ValueError("M2-01 bounded pilot report does not attest its five Parquet checks")
+    parquet_checks = verify_parquet_set(
+        run_dir,
+        {name: {"bytes": value["bytes"], "rows": value["rows"], "sha256": value["sha256"]}
+         for name, value in bounded["parquet"].items() if isinstance(value, dict)},
+        append_extension=True,
+    )
+    manifest = read_json(manifest_path)
+    qc = read_json(qc_path)
+    audit_report = read_json(audit_path)
+    actual_manifest_hash = sha256_file(manifest_path)
+    manifest_parquet_match = all(
+        name in manifest["parquet"]
+        and int(manifest["parquet"][name]["rows"]) == int(metadata["rows"])
+        and manifest["parquet"][name]["sha256"] == metadata["sha256"]
+        for name, metadata in bounded["parquet"].items() if isinstance(metadata, dict)
+    )
+    audit_parquet_match = all(
+        audit_report["parquet"][name]["sha256_matches"] is True
+        and audit_report["parquet"][name]["rows_metadata"] == audit_report["parquet"][name]["rows_scanned"] == audit_report["parquet"][name]["rows_manifest"]
+        for name in ("slots", "transactions", "instructions", "swaps", "errors")
+    )
+    if (
+        sha256_file(qc_path) != artifact["qc_sha256"]
+        or sha256_file(audit_path) != artifact["audit_report_sha256"]
+        or manifest.get("quality_control") != qc
+        or not manifest_parquet_match
+        or not audit_parquet_match
+    ):
+        raise ValueError("M2-01 bounded pilot QC/audit/manifest contents disagree")
+    quality = bounded["quality_control"]
+    if (
+        quality["pipeline_status"] != "complete"
+        or quality["structural_audit_passed"] is not True
+        or quality["requested_slots"] != 256
+        or quality["checkpoint_entries"] != 256
+        or quality["source_index_blocks_in_window"] != quality["faithful_cli_getBlocks"]
+        or quality["getBlocks_matches_source_index"] is not True
+        or quality["present_blocks_fetched"] != 244
+        or quality["skipped_slots_accounted_for_by_index"] != 12
+        or quality["fetch_errors"] != 0
+        or quality["duplicate_signatures"] != 0
+    ):
+        raise ValueError("M2-01 bounded pilot QC fields disagree with the reviewed evidence")
+    row = make_quality_row(
+        dataset_role="M2-01 Alpenglow bounded pilot (not full-epoch Tier A)",
+        epoch=int(bounded["epoch"]), start=int(bounded["window"]["start_inclusive"]),
+        end_exclusive=int(bounded["window"]["end_exclusive"]), requested=int(quality["requested_slots"]),
+        processed=int(quality["checkpoint_entries"]), present=int(quality["present_blocks_fetched"]),
+        skipped=int(quality["skipped_slots_accounted_for_by_index"]), fetch_errors=int(quality["fetch_errors"]),
+        transactions=int(quality["transactions"]), instructions=int(quality["instructions"]),
+        candidates=int(quality["registered_dex_instruction_candidates"]), decoded_swaps=int(quality["decoded_swaps"]),
+        decode_status_counts=quality["decode_status_counts"], parse_errors=int(quality["parse_or_qc_errors"]),
+        duplicate_signatures=int(quality["duplicate_signatures"]), index_matches=True,
+        parquet_files=len(parquet_checks), rpc_samples_passed=0,
+        cohort_id="tier-a-alpenglow-boundary-pilot", range_id="459652872-459653127",
+        manifest_digest_matches=actual_manifest_hash == artifact["manifest_sha256"],
+    )
+    return {
+        "evidence": evidence_integrity,
+        "run_directory": run_dir.relative_to(REPO_ROOT).as_posix(),
+        "raw_range_directory": raw_dir.relative_to(REPO_ROOT).as_posix(),
+        "manifest": record_source(manifest_path), "qc": record_source(qc_path),
+        "audit_report": record_source(audit_path), "source_scope": bounded["source"],
+        "manifest_hash_check": {
+            "reported_sha256": artifact["manifest_sha256"],
+            "actual_sha256": actual_manifest_hash,
+            "matches": actual_manifest_hash == artifact["manifest_sha256"],
+            "manifest_content_matches_parquet_and_qc": manifest_parquet_match and manifest.get("quality_control") == qc,
+            "note": "The prior M2-01 summary's manifest digest differs from the current file hash; the manifest content agrees with all five verified Parquet outputs and QC. Preserve this discrepancy for correction rather than treating the reported digest as valid.",
+        },
+        "quality_control": quality, "parquet_checks": parquet_checks,
+        "quality_row": row, "full_epoch_tier_a_complete": False,
+    }
+
+
+def inspect_m2_02_tier_b_pilot() -> dict[str, Any]:
+    solana_root = REPO_ROOT / "research/solana"
+    audit_path = solana_root / "pipeline/evidence/m2-02/tier-b-pilot-audit-20261114.json"
+    audit = read_json(audit_path)
+    provenance_checks = []
+    for path_key, hash_key in (
+        ("sampling_manifest_path", "sampling_manifest_sha256"),
+        ("source_windows_path", "source_windows_sha256"),
+        ("pilot_windows_path", "pilot_windows_sha256"),
+    ):
+        path = solana_root / audit["provenance"][path_key]
+        actual_hash = sha256_file(path)
+        if actual_hash != audit["provenance"][hash_key]:
+            raise ValueError(f"M2-02 pilot input checksum mismatch: {path.relative_to(REPO_ROOT)}")
+        provenance_checks.append({"path": path.relative_to(REPO_ROOT).as_posix(), "sha256": actual_hash, "matches": True})
+
+    job_plan_path = solana_root / audit["provenance"]["pilot_job_plan_path"]
+    job_plan = read_json(job_plan_path)
+    plan_id = audit["provenance"]["pilot_job_plan_sha256"]
+    if job_plan.get("plan_sha256") != plan_id:
+        raise ValueError("M2-02 pilot job-plan ID differs from the audit report")
+    provenance_checks.append({
+        "path": job_plan_path.relative_to(REPO_ROOT).as_posix(),
+        "file_sha256": sha256_file(job_plan_path),
+        "plan_sha256": plan_id,
+        "plan_id_matches": True,
+    })
+
+    rpc_path = solana_root / "pipeline/evidence/m2-02/tier-b-pilot-rpc-crosscheck-20261114.json"
+    rpc_report = read_json(rpc_path)
+    rpc_by_range = {row["range_id"]: row for row in rpc_report["checks"]}
+    if (
+        rpc_report["status"] != "complete" or rpc_report["sample_cluster_count"] != 4
+        or rpc_report["verified_block_count"] != 4 or rpc_report["mismatch_count"] != 0
+        or rpc_report["not_verified_count"] != 0 or len(rpc_by_range) != 4
+        or any(row["status"] != "verified" or not all(row["checks"].values()) for row in rpc_report["checks"])
+    ):
+        raise ValueError("M2-02 independent RPC spot-check does not match its 4/4 summary")
+
+    plan_hash = audit["provenance"]["pilot_job_plan_sha256"]
+    range_results, quality_rows = [], []
+    for item in audit["ranges"]:
+        relative_dir = Path(
+            f"research/solana/data/derived/j1_ranges/plan={plan_hash}/"
+            f"stratum={item['stratum']}/epoch={item['epoch']}/range={item['range_id']}"
+        )
+        range_dir = REPO_ROOT / relative_dir
+        j1_manifest_path, manifest_path, qc_path = (
+            range_dir / "j1_range_manifest.json", range_dir / "manifest.json", range_dir / "qc.json"
+        )
+        j1_manifest, qc = read_json(j1_manifest_path), read_json(qc_path)
+        source_config = solana_root / j1_manifest["source_config"]
+        if (
+            sha256_file(j1_manifest_path) != item["j1_range_manifest_sha256"]
+            or sha256_file(manifest_path) != j1_manifest["run_pilot_manifest_sha256"]
+            or sha256_file(qc_path) != j1_manifest["run_pilot_qc_sha256"]
+            or sha256_file(source_config) != j1_manifest["source_config_sha256"]
+        ):
+            raise ValueError(f"M2-02 manifest, QC, or source-config checksum mismatch: {relative_dir}")
+        if (
+            j1_manifest["status"] != "done" or int(j1_manifest["epoch"]) != int(item["epoch"])
+            or j1_manifest["range_id"] != item["range_id"]
+            or j1_manifest["plan_sha256"] != plan_hash
+            or int(j1_manifest["start_slot"]) != int(item["start_slot"])
+            or int(j1_manifest["end_slot_exclusive"]) != int(item["end_slot_exclusive"])
+            or qc["status"] != "complete" or int(qc["slot_count_requested"]) != int(item["requested_slots"])
+            or int(qc["slot_count_processed"]) != int(item["requested_slots"])
+            or int(qc["transaction_count"]) != int(item["transaction_rows"])
+            or int(qc["instruction_count"]) != int(item["instruction_rows"])
+            or int(qc["registered_pool_or_curve_instruction_count"]) != int(item["swap_candidate_rows"])
+            or int(qc["parse_or_qc_error_count"]) != int(item["error_rows"])
+            or qc["slots_index_getBlocks_match"] is not True or qc["car_header_and_root_valid"] is not True
+            or qc["parquet_files_re_readable"] is not True or qc["signature_unique"] is not True
+        ):
+            raise ValueError(f"M2-02 range summary, manifest, and QC disagree: {relative_dir}")
+        parquet_checks = verify_parquet_set(range_dir, item["parquet"])
+        slot_counts = item["slot_status_counts"]
+        actual_slot_counts = {
+            "present": int(qc["present_block_count"]), "skipped": int(qc["skipped_slot_count"]),
+            "fetch_error": int(qc["fetch_error_count"]),
+        }
+        if {key: value for key, value in actual_slot_counts.items() if value} != slot_counts:
+            raise ValueError(f"M2-02 slot status counts disagree: {relative_dir}")
+
+        rpc_row = rpc_by_range.get(item["range_id"])
+        row = make_quality_row(
+            dataset_role="M2-02 Tier-B boundary buffer pilot" if item["is_buffer"] else "M2-02 Tier-B sampled pilot",
+            epoch=int(item["epoch"]), start=int(item["start_slot"]), end_exclusive=int(item["end_slot_exclusive"]),
+            requested=int(item["requested_slots"]), processed=int(qc["slot_count_processed"]),
+            present=int(qc["present_block_count"]), skipped=int(qc["skipped_slot_count"]),
+            fetch_errors=int(qc["fetch_error_count"]), transactions=int(qc["transaction_count"]),
+            instructions=int(qc["instruction_count"]), candidates=int(qc["registered_pool_or_curve_instruction_count"]),
+            decoded_swaps=int(qc["decoded_swap_count"]), decode_status_counts=qc["decode_status_counts"],
+            parse_errors=int(qc["parse_or_qc_error_count"]), duplicate_signatures=int(qc["duplicate_signature_count"]),
+            index_matches=bool(qc["slots_index_getBlocks_match"]), parquet_files=len(parquet_checks),
+            rpc_samples_passed=int(rpc_row is not None and rpc_row["status"] == "verified"),
+            cohort_id=str(item["cohort_id"]), cluster_id=str(item["cluster_id"]),
+            is_buffer=bool(item["is_buffer"]), sampling_probability=item["sampling_probability"], range_id=str(item["range_id"]),
+            manifest_digest_matches=True,
+        )
+        range_results.append({
+            "range_id": item["range_id"], "epoch": int(item["epoch"]), "stratum": item["stratum"],
+            "cluster_id": item["cluster_id"], "cohort_id": item["cohort_id"], "is_buffer": bool(item["is_buffer"]),
+            "slot_range": {"start_inclusive": int(item["start_slot"]), "end_exclusive": int(item["end_slot_exclusive"])},
+            "requested_slots": int(item["requested_slots"]), "slot_status_counts": actual_slot_counts,
+            "quality": row,
+            "source_artifacts": {
+                "j1_range_manifest": record_source(j1_manifest_path), "run_manifest": record_source(manifest_path),
+                "qc": record_source(qc_path), "source_config": record_source(source_config), "parquet_checks": parquet_checks,
+            },
+        })
+        quality_rows.append(row)
+
+    coverage = audit["pilot_coverage"]
+    observed_totals = {
+        "range_count": len(range_results), "planned_slots": sum(row["requested_slots"] for row in quality_rows),
+        "processed_slots": sum(row["processed_slots"] for row in quality_rows),
+        "present_blocks": sum(row["present_blocks"] for row in quality_rows),
+        "skipped_slots": sum(row["skipped_slots"] for row in quality_rows),
+        "fetch_error_slots": sum(row["fetch_errors"] for row in quality_rows),
+        "transactions": sum(row["transactions"] for row in quality_rows),
+        "instructions": sum(row["instructions"] for row in quality_rows),
+        "swap_candidates": sum(row["registered_pool_or_curve_candidates"] for row in quality_rows),
+        "errors": sum(row["parse_or_qc_errors"] for row in quality_rows),
+        "sample_clusters": sum(not row["is_buffer"] for row in quality_rows),
+        "boundary_buffer_clusters": sum(bool(row["is_buffer"]) for row in quality_rows),
+        "parquet_files": sum(row["parquet_files_verified"] for row in quality_rows),
+    }
+    expected_totals = {
+        "range_count": 12, "planned_slots": int(coverage["planned_slots"]), "processed_slots": int(coverage["processed_slots"]),
+        "present_blocks": int(coverage["present_blocks"]), "skipped_slots": int(coverage["skipped_slots"]),
+        "fetch_error_slots": int(coverage["fetch_error_slots"]), "transactions": int(coverage["transactions"]),
+        "instructions": int(coverage["instructions"]), "swap_candidates": int(coverage["swap_candidates"]),
+        "errors": int(coverage["errors"]), "sample_clusters": int(coverage["sample_clusters"]),
+        "boundary_buffer_clusters": int(coverage["boundary_buffer_clusters"]), "parquet_files": 60,
+    }
+    if audit["status"] != "PASS" or audit["validation_errors"] or observed_totals != expected_totals:
+        raise ValueError(f"M2-02 Tier-B pilot ranges disagree with aggregate report: {observed_totals}")
+    return {
+        "audit_report": record_source(audit_path),
+        "provenance_checks": provenance_checks,
+        "rpc_crosscheck": {"report": record_source(rpc_path), "sample_cluster_count": rpc_report["sample_cluster_count"],
+                           "verified_block_count": rpc_report["verified_block_count"], "mismatch_count": rpc_report["mismatch_count"],
+                           "not_verified_count": rpc_report["not_verified_count"]},
+        "coverage": coverage, "observed_totals": observed_totals,
+        "unit_count": len(audit["units"]), "units_all_done": all(unit["status"] == "done" for unit in audit["units"]),
+        "full_40_epoch_tier_b_sample_complete": False, "ranges": range_results, "quality_rows": quality_rows,
+    }
+
+
+def inspect_m2_04_acceptance_audit() -> dict[str, Any]:
+    audit_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-04/m2-04-acceptance-audit-20261114.json"
+    audit = read_json(audit_path)
+    integrity = verify_report_sidecar(audit_path)
+    data_path = REPO_ROOT / audit["inputs"]["validator_epoch_table"]
+    source_report_path = REPO_ROOT / audit["inputs"]["source_report"]
+    if (
+        audit["decision"]["audit_status"] != "PASS"
+        or audit["checks"]["row_count_matches_source_report"] is not True
+        or audit["checks"]["uniform_accounts_per_epoch"] is not True
+        or audit["checks"]["status_counts_match_source_report"] is not True
+        or audit["checks"]["status_code_mapping_violations"] != 0
+        or audit["checks"]["confidence_mapping_violations"] != 0
+        or audit["checks"]["rows_missing_source"] != 0
+        or sha256_file(data_path) != audit["inputs"]["validator_epoch_table_sha256"]
+        or sha256_file(source_report_path) != audit["inputs"]["source_report_sha256"]
+        or audit["decision"]["m4_did_ready"] is not False
+    ):
+        raise ValueError("M2-04 acceptance report or its local source hashes are invalid")
+    return {"audit_report": integrity, "local_identity_table": record_source(data_path),
+            "local_source_report": record_source(source_report_path), "decision": audit["decision"],
+            "coverage": audit["bam_status"], "frame": audit["frame"]}
+
+
+def inspect_stage_gates(
+    m1_pilot: dict[str, Any], leaders: list[dict[str, Any]],
+    m2_04_current: dict[str, Any], m2_04_program: dict[str, Any],
+    m2_03_crosscheck: dict[str, Any], m2_01_pilot: dict[str, Any],
+    m2_02_pilot: dict[str, Any], m2_04_acceptance: dict[str, Any],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    m2_01_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-01/source-preflight-20261113.json"
+    m2_01_gate_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-01/capacity-recheck-20261114.json"
+    m2_01_collection_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-01/alpenglow-boundary-pilot-20261113.json"
+    m2_02_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-02/tier-b-sampling-manifest-20261113.json"
+    m2_02_audit_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-02/tier-b-pilot-audit-20261114.json"
+    m2_02_rpc_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-02/tier-b-pilot-rpc-crosscheck-20261114.json"
+    m2_05_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-05/smoke-rerun-20261113.json"
+    m2_01, m2_02, m2_05 = (read_json(path) for path in (m2_01_path, m2_02_path, m2_05_path))
+    m2_01_gate = read_json(m2_01_gate_path)
+    m2_05_integrity = verify_report_sidecar(m2_05_path)
+    tier_a_preflight_passed = sum(
+        row["car_metadata_and_header_check"]["status"] == "passed"
+        and row["slot_index"]["status"] == "format_and_range_validated"
+        for row in m2_01["results"]
+    )
+    measured_min_car = min(int(row["car_metadata_and_header_check"]["car_size_bytes_observed"]) for row in m2_01["results"])
+    reported_min_car = int(m2_01_gate["smallest_candidate_car"]["http_content_length_bytes_from_existing_preflight"])
+    if (
+        m2_01_gate["gates"]["full_epoch_local_ingest"] != "NO_GO"
+        or m2_01_gate["gates"]["data_transfer_or_hpc_job_submitted"] is not False
+        or reported_min_car != measured_min_car
+        or m2_01_pilot["full_epoch_tier_a_complete"] is not False
+    ):
+        raise ValueError("M2-01 capacity gate, source preflight, and bounded pilot evidence disagree")
+    if (
+        m2_05.get("status") != "passed" or m2_05.get("synthetic_only") is not True
+        or m2_05.get("external_rpc_calls") != 0 or m2_05.get("slurm_jobs_submitted") != 0
+        or m2_05.get("checks", {}).get("source_index_bounds_preserved") is not True
+        or m2_02_pilot["unit_count"] != 8 or not m2_02_pilot["units_all_done"]
+    ):
+        raise ValueError("M2-05 smoke or real local worker integration is incomplete")
+
+    tier_b_preflight = m2_02["source_preflight"]
+    tier_a_qc = m2_01_pilot["quality_control"]
+    tier_b = m2_02_pilot["observed_totals"]
+    stage_rows = [
+        {
+            "stage": "M2-01 Tier A",
+            "quality_state": "bounded_pilot_qc_passed_manifest_digest_warning_full_epoch_pending" if not m2_01_pilot["manifest_hash_check"]["matches"] else "bounded_pilot_qc_passed_full_epoch_pending",
+            "evidence": f"{tier_a_preflight_passed}/{len(m2_01['results'])} source preflights; one 256-slot pilot ({tier_a_qc['present_blocks_fetched']} blocks, {len(m2_01_pilot['parquet_checks'])} Parquets verified); recorded manifest SHA matches file={m2_01_pilot['manifest_hash_check']['matches']}; full-epoch local gate NO_GO",
+            "block_data_ranges_collected": 1, "parquet_files": len(m2_01_pilot["parquet_checks"]),
+            "limitation": "Bounded Alpenglow boundary slice only; zero full-epoch Tier-A ranges; S-01/S-05 open; the summary manifest SHA claim has a recorded mismatch",
+        },
+        {
+            "stage": "M2-02 Tier B", "quality_state": "bounded_12_range_pilot_qc_passed_full_sample_pending",
+            "evidence": f"{tier_b_preflight['passed_epoch_count']}/{tier_b_preflight['candidate_epoch_count']} source preflights; {tier_b['range_count']} pilot ranges / {tier_b['planned_slots']} positions, {tier_b['present_blocks']} present, {tier_b['skipped_slots']} source-index skips, 0 fetch errors; {tier_b['parquet_files']} Parquets verified; independent RPC {m2_02_pilot['rpc_crosscheck']['verified_block_count']}/4",
+            "block_data_ranges_collected": tier_b["range_count"], "parquet_files": tier_b["parquet_files"],
+            "limitation": "4 sample clusters plus 8 buffers; not the full 40-epoch / 73,185-window Tier-B dataset; S-01/S-05 open",
+        },
+        {
+            "stage": "M2-03 leader schedule", "quality_state": "pilot_parquet_verified",
+            "evidence": f"{len(leaders)} epochs; {sum(row['scheduled_slots'] for row in leaders):,} leader-slot rows; external producer sample {m2_03_crosscheck['matched_n']}/{m2_03_crosscheck['sampled_n']} identities; e1064 block-count delta {m2_03_crosscheck['epochs'][-1]['api_minus_old_faithful_in_epoch_block_slots']}",
+            "block_data_ranges_collected": 0, "parquet_files": sum(len(row["artifacts"]) for row in leaders),
+            "limitation": "Leader assignment/archive presence only; e1020/e1024 unresolved and no transaction/swap coverage",
+        },
+        {
+            "stage": "M2-04 validator history", "quality_state": "source_coverage_audit_passed_did_not_ready",
+            "evidence": f"{m2_04_acceptance['frame']['row_count']:,} validator-epoch rows; {m2_04_acceptance['coverage']['observed_n']:,} observed ({m2_04_acceptance['coverage']['observed_rate']:.2%}); acceptance audit PASS",
+            "block_data_ranges_collected": 0, "parquet_files": 0,
+            "limitation": "RQ2 lacks complete adoption history; no network-wide adoption date or eligible M4 DiD cohort",
+        },
+        {
+            "stage": "M2-05 J1 worker", "quality_state": "synthetic_smoke_and_real_local_integration_verified",
+            "evidence": f"synthetic smoke {m2_05['status']}; local worker completed {m2_02_pilot['unit_count']} units / {tier_b['range_count']} pilot ranges / {tier_b['parquet_files']} Parquets; no Slurm job",
+            "block_data_ranges_collected": 0, "parquet_files": 0,
+            "limitation": "Local bounded integration only; not HPC array execution or full approved Tier-B collection",
+        },
+        {
+            "stage": "M1-03 2,000-slot pilot", "quality_state": "pilot_qc_passed_baseline_only",
+            "evidence": f"{m1_pilot['qc']['slot_count_processed']:,} slots; {m1_pilot['qc']['decoded_swap_count']:,} decoded CPMM swaps",
+            "block_data_ranges_collected": 1, "parquet_files": len(m1_pilot["parquet_current_integrity_checks"]),
+            "limitation": "M1 feasibility pilot, not a sampled Tier-A/Tier-B research epoch",
+        },
+    ]
+    source_files = [record_source(path) for path in (
+        m2_01_path, m2_01_gate_path, m2_01_collection_path, m2_02_path, m2_02_audit_path, m2_02_rpc_path, m2_05_path
+    )]
+    return stage_rows, {
+        "m2_01": m2_01,
+        "m2_01_capacity_gate": {"report": record_source(m2_01_gate_path), "measurement": m2_01_gate},
+        "m2_01_bounded_pilot": m2_01_pilot,
+        "m2_02": m2_02,
+        "m2_02_tier_b_pilot": m2_02_pilot,
+        "m2_05": {"report": m2_05_integrity, "smoke": m2_05},
+        "m2_04_acceptance": m2_04_acceptance,
+        "evidence_files": source_files,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", default="research/solana/pipeline/evidence/m2-06")
@@ -522,6 +886,9 @@ def main() -> int:
     m2_04_program_path = evidence_m2_04 / "m2-04-program-panel-summary-20261113.json"
     m2_04_current, m2_04_current_checks = verify_m2_04_panel(m2_04_current_path)
     m2_04_program, m2_04_program_checks = verify_m2_04_panel(m2_04_program_path)
+    m2_01_pilot = inspect_m2_01_bounded_pilot()
+    m2_02_pilot = inspect_m2_02_tier_b_pilot()
+    m2_04_acceptance = inspect_m2_04_acceptance_audit()
 
     comparison_path = evidence_m2_04 / "m2-04-program-panel-comparison-20261113.json"
     comparison = read_json(comparison_path)
@@ -561,12 +928,35 @@ def main() -> int:
         "epochs": leader_crosscheck_epochs,
     }
 
-    stage_rows, remaining_sources = inspect_stage_gates(m1_pilot, leaders, m2_04_current, m2_04_program, leader_crosscheck_summary)
+    stage_rows, remaining_sources = inspect_stage_gates(
+        m1_pilot, leaders, m2_04_current, m2_04_program, leader_crosscheck_summary,
+        m2_01_pilot, m2_02_pilot, m2_04_acceptance,
+    )
+    quality_rows = [
+        make_quality_row(
+            dataset_role="M1-03 pilot baseline (not M2 Tier A/B)", epoch=int(pilot_qc["epoch"]),
+            start=int(pilot_qc["slot_start_inclusive"]), end_exclusive=int(pilot_qc["slot_end_inclusive"]) + 1,
+            requested=int(pilot_qc["slot_count_requested"]), processed=int(pilot_qc["slot_count_processed"]),
+            present=int(pilot_qc["present_block_count"]), skipped=int(pilot_qc["skipped_slot_count"]),
+            fetch_errors=int(pilot_qc["fetch_error_count"]), transactions=int(pilot_qc["transaction_count"]),
+            instructions=int(pilot_qc["instruction_count"]),
+            candidates=int(pilot_qc["registered_pool_or_curve_instruction_count"]),
+            decoded_swaps=int(pilot_qc["decoded_swap_count"]), decode_status_counts=pilot_qc["decode_status_counts"],
+            parse_errors=int(pilot_qc["parse_or_qc_error_count"]),
+            duplicate_signatures=int(pilot_qc["duplicate_signature_count"]),
+            index_matches=bool(pilot_qc["slots_index_getBlocks_match"]),
+            parquet_files=len(m1_pilot["parquet_current_integrity_checks"]),
+            rpc_samples_passed=int(m1_pilot["independent_rpc_sample"]["samples_checked"]),
+            cohort_id="m1-03-pipeline-baseline", range_id="459648000-459649999",
+        ),
+        m2_01_pilot["quality_row"],
+        *m2_02_pilot["quality_rows"],
+    ]
     report = {
-        "schema_version": "solanamev.m2_06.data_quality_report.v1",
+        "schema_version": "solanamev.m2_06.data_quality_report.v2",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-        "assessment": "partial_waiting_for_tier_a_and_tier_b_block_parquet",
-        "scope": "QC of the available M1 pilot and M2 leader/validator-history outputs; M2 Tier-A/Tier-B block-data QC is not yet possible because no block ranges have been collected.",
+        "assessment": "partial_bounded_pilots_qc_with_manifest_digest_warning_full_tier_a_b_and_dune_pending",
+        "scope": "Offline QC of the M1 baseline, one bounded M2-01 range, 12 bounded M2-02 ranges, M2-03 leader outputs, M2-04 validator history, and source probes. Full Tier-A/Tier-B samples and Dune comparison are not complete.",
         "quality_by_range": {
             "epoch": pilot_qc["epoch"],
             "slot_start_inclusive": pilot_qc["slot_start_inclusive"],
@@ -586,6 +976,13 @@ def main() -> int:
             "slots_index_getBlocks_match": pilot_qc["slots_index_getBlocks_match"],
             "data_role": "M1-03 pilot baseline only; not M2 Tier A/B",
         },
+        "quality_by_range_manifest": {
+            "row_count": len(quality_rows),
+            "rows": quality_rows,
+            "interpretation": "Includes one M1 pipeline baseline, one bounded M2-01 pilot, four M2-02 sampled clusters, and eight adjacent M2-02 buffers. The rows are not a full Tier-A/Tier-B dataset or network-coverage estimate.",
+        },
+        "m2_01_bounded_pilot_qc": m2_01_pilot,
+        "m2_02_tier_b_pilot_qc": m2_02_pilot,
         "m2_03_leader_schedule_qc": leaders,
         "m2_03_external_producer_crosscheck": leader_crosscheck_summary,
         "m2_04_validator_history_qc": {
@@ -608,15 +1005,24 @@ def main() -> int:
             },
             "panel_overlap_comparison": comparison["comparison"],
             "eligible_for_m4_did": False,
+            "source_coverage_acceptance_audit": m2_04_acceptance,
         },
         "stage_gate_table": stage_rows,
         "m2_block_data_qc": {
-            "tier_a_collected_ranges": 0,
-            "tier_a_parquet_files": 0,
-            "tier_b_collected_ranges": 0,
-            "tier_b_parquet_files": 0,
+            "tier_a_full_epoch_ranges": 0,
+            "tier_a_full_epoch_parquet_files": 0,
+            "tier_a_bounded_pilot_ranges": 1,
+            "tier_a_bounded_pilot_parquet_files": len(m2_01_pilot["parquet_checks"]),
+            "tier_b_full_sample_ranges": 0,
+            "tier_b_full_sample_parquet_files": 0,
+            "tier_b_bounded_pilot_ranges": m2_02_pilot["observed_totals"]["range_count"],
+            "tier_b_bounded_pilot_parquet_files": m2_02_pilot["observed_totals"]["parquet_files"],
+            "bounded_m2_pilot_ranges_qc_checked": 1 + m2_02_pilot["observed_totals"]["range_count"],
+            "bounded_m2_pilot_parquet_hash_row_counts_verified": len(m2_01_pilot["parquet_checks"]) + m2_02_pilot["observed_totals"]["parquet_files"],
+            "m2_01_manifest_digest_mismatches": int(not m2_01_pilot["manifest_hash_check"]["matches"]),
+            "dex_program_pool_coverage": "not_assessed; registered instruction candidates are not a pool/DEX coverage denominator",
             "dune_comparison_available": False,
-            "status": "not_assessable_until_Tier_A_or_Tier_B_block_Parquet_is_collected",
+            "status": "bounded_pilots_checked_one_manifest_digest_mismatch_full_sample_and_dune_pending",
         },
         "verification": {
             "m1_pilot": m1_pilot,
@@ -626,6 +1032,7 @@ def main() -> int:
             "m2_03_external_producer_crosscheck": leader_crosscheck_summary["source"],
             "m2_04_current_panel_checks": m2_04_current_checks,
             "m2_04_program_panel_checks": m2_04_program_checks,
+            "m2_04_acceptance_audit": m2_04_acceptance["audit_report"],
             "m2_04_panel_comparison": {
                 "report": record_source(comparison_path),
                 "recomputed_metrics_match_report": True,
@@ -634,10 +1041,13 @@ def main() -> int:
         },
         "interpretation_limits": [
             "M1's 2,000-slot sample is a pipeline feasibility pilot and is not an M2 Tier-A/Tier-B research sample.",
+            "M2-01 has one 256-slot boundary pilot and M2-02 has 12 pilot ranges; neither is the full Tier-A/Tier-B research dataset.",
+            "The M2-01 bounded-pilot summary's manifest SHA-256 does not match the saved manifest; the manifest's internal QC and all five Parquet hashes/row counts do match, and the discrepancy is preserved in this report.",
             "M2-03 leader schedule Parquet describes scheduled leaders and archive-slot presence, not transaction completeness or swap coverage.",
+            "The bounded M2 pilot decoder records candidate and decode counts, but DEX/pool coverage against a complete program universe is not measured.",
             "M2-04 current and ValidatorHistory program-account panels are not a complete historical validator universe; sparse/unset BAM status cannot establish adoption cohorts.",
             "Dune is view-only and no Dune query result/export exists; no Dune discrepancy is measured here.",
-            "S-01 treatment-window approval and S-05 HPC capacity remain open; no broad Tier-A/Tier-B ingestion was started.",
+            "S-01 treatment-window/design approval and S-05 HPC capacity remain open; no broad Tier-A/Tier-B ingestion or Slurm job was started.",
         ],
     }
 
@@ -659,29 +1069,25 @@ def main() -> int:
         "present_blocks", "skipped_slots", "fetch_errors", "transactions", "instructions", "registered_pool_or_curve_candidates",
         "decoded_swaps", "unsupported", "failed", "unknown", "out_of_scope", "parse_or_qc_errors", "duplicate_signatures",
         "slot_index_matches", "parquet_files_verified", "external_rpc_samples_passed", "dune_comparison",
+        "cohort_id", "cluster_id", "is_buffer", "sampling_probability", "range_id", "manifest_digest_matches",
     ]
-    row = {
-        "dataset_role": report["quality_by_range"]["data_role"],
-        "epoch": pilot_qc["epoch"], "slot_start_inclusive": pilot_qc["slot_start_inclusive"], "slot_end_inclusive": pilot_qc["slot_end_inclusive"],
-        "requested_slots": pilot_qc["slot_count_requested"], "processed_slots": pilot_qc["slot_count_processed"],
-        "present_blocks": pilot_qc["present_block_count"], "skipped_slots": pilot_qc["skipped_slot_count"], "fetch_errors": pilot_qc["fetch_error_count"],
-        "transactions": pilot_qc["transaction_count"], "instructions": pilot_qc["instruction_count"],
-        "registered_pool_or_curve_candidates": pilot_qc["registered_pool_or_curve_instruction_count"], "decoded_swaps": pilot_qc["decoded_swap_count"],
-        "unsupported": pilot_qc["decode_status_counts"].get("unsupported", 0), "failed": pilot_qc["decode_status_counts"].get("failed", 0),
-        "unknown": pilot_qc["decode_status_counts"].get("unknown", 0), "out_of_scope": pilot_qc["decode_status_counts"].get("out_of_scope", 0),
-        "parse_or_qc_errors": pilot_qc["parse_or_qc_error_count"], "duplicate_signatures": pilot_qc["duplicate_signature_count"],
-        "slot_index_matches": pilot_qc["slots_index_getBlocks_match"], "parquet_files_verified": len(m1_pilot["parquet_current_integrity_checks"]),
-        "external_rpc_samples_passed": m1_pilot["independent_rpc_sample"]["samples_checked"], "dune_comparison": "not available",
-    }
     csv_tmp = output_dir / (csv_name + ".tmp")
     with csv_tmp.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
-        writer.writerow(row)
+        writer.writerows(quality_rows)
     os.replace(csv_tmp, output_dir / csv_name)
     csv_hash = sha256_file(output_dir / csv_name)
     (output_dir / f"{csv_name}.sha256").write_text(f"{csv_hash}  {csv_name}\n", encoding="ascii")
-    print(json.dumps({"assessment": report["assessment"], "json": json_name, "json_sha256": json_hash, "csv": csv_name, "csv_sha256": csv_hash, "m2_03_verified_epochs": len(leaders), "m1_parquet_verified": len(m1_pilot["parquet_current_integrity_checks"]), "m2_tier_a_b_parquet": 0}, indent=2))
+    print(json.dumps({
+        "assessment": report["assessment"], "json": json_name, "json_sha256": json_hash,
+        "csv": csv_name, "csv_sha256": csv_hash, "quality_by_range_rows": len(quality_rows),
+        "m1_parquet_verified": len(m1_pilot["parquet_current_integrity_checks"]),
+        "m2_01_bounded_pilot_parquet_verified": len(m2_01_pilot["parquet_checks"]),
+        "m2_02_tier_b_pilot_parquet_verified": m2_02_pilot["observed_totals"]["parquet_files"],
+        "m2_01_manifest_digest_matches": m2_01_pilot["manifest_hash_check"]["matches"],
+        "m2_full_tier_a_b_parquet": 0,
+    }, indent=2))
     return 0
 
 

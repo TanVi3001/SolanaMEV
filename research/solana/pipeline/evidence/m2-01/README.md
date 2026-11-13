@@ -196,3 +196,12 @@ and gate decision. No local full-epoch ingest or HPC job is authorized: S-01
 still lacks an approved final treatment/window list, and S-05 has not verified
 UIT access, quota, scheduler or storage configuration. M2-01 remains **Chờ kiểm
 chứng**.
+
+## QC checksum note — 2026-11-14
+
+The offline M2-06 refresh rehashed the saved bounded-pilot outputs. All five Parquet files matched their recorded hashes, sizes, and row counts; the saved `qc.json` and `audit_report.json` also matched the evidence report. It found that the `manifest_sha256` string in `alpenglow-boundary-pilot-20261113.json` does not match the current `manifest.json` file:
+
+- Reported value: `963d28c5c962e4ddbb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1`
+- Recomputed file SHA-256: `963d28c5c962e4ddb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1`
+
+The `manifest.json` contents agree with the five Parquet records and QC. The original machine report is preserved; the discrepancy is recorded as a manifest-digest warning, not silently corrected. See the [post-pilot M2-06 QC report](../m2-06/m2-06-data-quality-20261113-post-pilot-refresh.json), SHA-256 `9c1e2d8565738b1fc426da5711863743926bb5b8cf1fb5ae32956498f5244230`.

@@ -168,3 +168,32 @@ wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
   /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
   python /repo/research/solana/pipeline/m2_06_qc.py --run-label m2-goal-checkpoint
 ```
+
+## Post-pilot QC refresh — 2026-11-14
+
+This newer offline run checks the two bounded real-data pilots and refreshes the per-range table. It preserves all earlier M2-06 reports. The table has 14 rows: one M1 baseline, one M2-01 range, and 12 M2-02 ranges (four sampled clusters and eight buffers).
+
+| Dataset | Requested positions | Present / skipped / fetch errors | Transactions | Instructions | Candidate instructions | Parquets checked |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| M1-03 baseline (not M2) | 2,000 | 1,988 / 12 / 0 | 2,369,349 | 7,864,175 | 524,728 | 5 |
+| M2-01 Alpenglow bounded pilot | 256 | 244 / 12 / 0 | 173,485 | 680,831 | 60,986 | 5 |
+| M2-02 Tier-B bounded pilot | 768 across 12 ranges | 761 / 7 / 0 | 1,112,578 | 3,748,850 | 307,797 | 60 |
+
+All 65 M2 pilot Parquet files matched their stored SHA-256, byte size, and metadata row count. M2-02's 12 range manifests and QC records agree with the independent audit; the 4 public-RPC block spot checks passed 4/4. This validates the bounded ranges only. The pilot is not the full six-epoch Tier-A dataset or the 40-epoch / 73,185-window Tier-B sample.
+
+The refresh found one recorded digest discrepancy in the M2-01 evidence: its summary reports manifest SHA-256 `963d28c5c962e4ddbb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1`, while rehashing the saved manifest gives `963d28c5c962e4ddb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1`. The manifest's internal QC and all five Parquet hashes/row counts agree; the report mismatch is retained as a warning and the original evidence is unchanged.
+
+M2-06 remains **Chờ kiểm chứng**. Full Tier-A and full Tier-B ranges are still 0; DEX/pool coverage against a complete program universe was not measured; Dune is view-only and no export exists. The quality table records supported decoder counts and limitations without treating candidate instructions as swaps or pilot ranges as network coverage.
+
+- [QC JSON](m2-06-data-quality-20261113-post-pilot-refresh.json), SHA-256 `9c1e2d8565738b1fc426da5711863743926bb5b8cf1fb5ae32956498f5244230`.
+- [Quality-by-range CSV](m2-06-quality-by-range-20261113-post-pilot-refresh.csv), SHA-256 `5b9d14a63af14bc85d84ddd5538387368e3c7f40fe0938f98b87f054315dfbff`.
+- The output filename uses the UTC generation date; the run was completed on the local date shown above.
+
+Reproduce with the existing E-backed SIF; this reads saved artifacts only and submits no Slurm job:
+
+```powershell
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  python /repo/research/solana/pipeline/m2_06_qc.py --run-label post-pilot-refresh
+```
