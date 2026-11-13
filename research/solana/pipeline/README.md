@@ -124,6 +124,14 @@ The detailed status, source availability, and limitations are in the
 S-01 has not locked the final event windows, and 1020/1024 are unavailable from
 the checked historical endpoints.
 
+A bounded external producer spot-check now compares first/midpoint/final pages
+of a public historical block API against the saved schedule for those three
+epochs: 849/849 sampled identities match. Provider and Old Faithful block
+counts agree for 1037/1053; at 1064 the provider reports 590 fewer block rows.
+The discrepancy is unresolved, and these produced-block rows cannot assign a
+leader to skipped slots. See
+[`evidence/m2-03/leader-crosscheck-20261113.json`](evidence/m2-03/leader-crosscheck-20261113.json).
+
 ## M2-05 J1 job array, checkpoint and manifest
 
 `j1_jobs.py` compiles a reviewed source-window manifest into deterministic

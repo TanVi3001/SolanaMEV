@@ -9,6 +9,14 @@ currently serves those schedule objects. Epochs 1020 and 1024 were probed and
 returned HTTP 404. These epochs are source-probe candidates from the draft, not
 final Tier A windows; S-01 must verify the protocol dates first.
 
+An additional read-only RPC source check on 2026-11-13 used the same valid
+`getLeaderSchedule(slot, {commitment: finalized})` parameters. The standard
+mainnet endpoint and the public PublicNode endpoint both returned `null` for
+the 1020/1024 effect-start slots (440,640,000 and 442,368,000). OnFinality
+returned HTTP 429 for both requests, so those responses are rate-limit errors,
+not evidence that the schedules are absent. This check did not retrieve or
+store a schedule.
+
 The schedule publisher is [Marinade's snapshot parser](https://github.com/marinade-finance/solana-snapshot-parser),
 pinned in the reports to commit `80676f563d29e43216ea15fe0eb69be65c36c4ce`.
 Its documentation says the schedule is rebuilt from `epoch_stakes(epoch)`,
@@ -86,6 +94,44 @@ The local pilot occupies 296,386,555 bytes of raw source/index files and
 13,346,568 bytes of Parquet. Git contains compact reports and code only; raw
 and Parquet bodies remain under the ignored `data/` directory.
 
+## External producer spot-check — 2026-11-13
+
+To check the saved assignment against actual produced blocks, the pipeline
+queried the public historical [`/api/blocks-live`](https://dashboards.validblocks.com/api-docs)
+endpoint at the first, midpoint, and final pages for each pilot epoch (page size
+100, nine requests total, one-second delay). It compared each returned
+`(slot, identity)` with that slot's saved schedule `node_pubkey`. This is a
+deterministic page sample, not a random sample. The API documents historical
+epoch block pages and notes that the service is rate-limited; its underlying
+ledger source is not independently certified here.
+
+| Epoch | Sampled producer rows | Producer identity matches | API total blocks | Old Faithful in-epoch block-index slots | Difference |
+|---:|---:|---:|---:|---:|---:|
+| 1037 | 292 | 292 | 431,792 | 431,792 | 0 |
+| 1053 | 293 | 293 | 431,893 | 431,893 | 0 |
+| 1064 | 264 | 264 | 430,364 | 430,954 | -590 |
+
+All **849/849** sampled produced-block identities match the saved schedule;
+there were no sampled slots missing from the schedule. The API's e1064 total is
+590 below the in-epoch Old Faithful slot-index count. The cause is unresolved;
+this is recorded as a source coverage/definition discrepancy, not attributed
+to missing leaders or a protocol effect. A producer sample validates only
+slots with returned blocks and does not supply the assigned leader for skipped
+slots.
+
+Reproduce with:
+
+```powershell
+python research\solana\pipeline\leader_schedule_crosscheck.py `
+  --epochs 1037 1053 1064 --delay-seconds 1.0
+```
+
+The script streams the local schedule JSON, so it does not load the 95 MB file
+into memory at once. It writes only a compact public-identity sample report.
+See [cross-check report](leader-crosscheck-20261113.json), SHA-256
+`2f99476f3d90158da563df4a4cebfbf930eea1762b9e01168858fdaa2fe87580` and
+[Solana's `getLeaderSchedule` contract](https://solana.com/docs/rpc/http/getleaderschedule).
+
 ## Current task status
 
 M2-03 is **awaiting final epoch selection and source coverage**, not complete.
@@ -98,4 +144,7 @@ the pilot does not yet join schedule rows to a transaction panel.
 
 The M2-03 task remains in progress until the final research windows are locked,
 all required epoch schedules have public evidence or explicit limitations, and
-the schedule/epoch outputs have been audited for every selected epoch.
+the schedule/epoch outputs have been audited for every selected epoch. The
+external spot-check strengthens identity validation for the three existing
+pilot schedules, but it does not close the missing 1020/1024 schedules or the
+full selected Tier B frame.
