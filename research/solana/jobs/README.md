@@ -11,10 +11,14 @@ same unit concurrently.
 ## Current readiness
 
 The planner and runner are implemented and have a synthetic local smoke report.
-No real M2 windows have been frozen or ingested. S-01 must resolve protocol
-dates and event windows before preparing the source manifest. S-05 must verify
-HPC access, storage/quota, Slurm limits, and Apptainer availability before any
-job is submitted. The submit script refuses to call `sbatch` unless
+No approved full M2 window set has been frozen or ingested. A bounded M2-02
+Tier-B pilot has passed through the local J1 worker over 12 manifest-derived
+ranges; see the [M2-02 report](../pipeline/evidence/m2-02/README.md) and
+[M2-05 evidence](../pipeline/evidence/m2-05/README.md). It did not use Slurm or
+verify HPC runtime. S-01 must resolve protocol dates and event windows before
+preparing the final source manifest. S-05 must verify HPC access, storage/quota,
+Slurm limits, and Apptainer availability before any job is submitted. The
+submit script refuses to call `sbatch` unless
 `SOLMEV_HPC_PROFILE_VERIFIED=1`; that flag must only be set after the S-05
 evidence has been reviewed. The static `0-47%8` directive is the example from
 the task brief; the submit wrapper overrides it with the actual pending IDs and

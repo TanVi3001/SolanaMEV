@@ -2,7 +2,7 @@
 
 ## Result
 
-**Implementation and offline control-flow smoke: passed. M2-05 acceptance: waiting for verification.**
+**Implementation, synthetic control-flow smoke, and bounded real-source local worker integration: passed. M2-05 acceptance: waiting for S-01/S-05 and HPC verification.**
 
 The planner and worker now support reviewed source windows, deterministic
 approximately 10,000-slot units, an array-index-to-unit mapping, source/config
@@ -63,8 +63,33 @@ It confirms 25,000 synthetic slots split into 10,000/10,000/5,000 units,
 source-index bounds preserved, idempotent planning, overlap rejection,
 checkpoint retry/failed/resume, independent-unit completion, Parquet metadata
 and checksum verification, atomic publish, and done-unit skipping. It again
-made zero RPC calls and submitted zero Slurm jobs; it does not satisfy the
-real-range or S-05 acceptance gates.
+made zero RPC calls and submitted zero Slurm jobs. This synthetic report alone
+does not verify real-source behavior or HPC runtime; real-source local worker
+evidence is recorded below.
+
+## Real local range integration — 2026-11-14
+
+The separately authorized bounded M2-02 Tier-B pilot then exercised the J1
+worker against Old Faithful data without submitting Slurm work. The local
+`j1_jobs.py run-unit` path processed 8 units and atomically published 12 real
+sample/buffer ranges (768 requested slot positions) with 60 Parquet files. All
+units finished `done`; the independent M2-02 audit re-read the checkpoints,
+range manifests, schema/provenance metadata, Parquet hashes and row counts.
+
+For the e741:c5 sample range, an intentional stop after two present blocks
+preserved the checkpoint. A later resume was interrupted by the user; the next
+attempt reused the checkpoint and finished the 64-slot range with 57 present
+blocks, 7 source-index-absent slots, and 0 fetch errors. It took three attempts
+in total. This validates real-data local resume and publication, while the
+synthetic smoke remains the evidence for independent-unit failure isolation,
+retry thresholds, and done-unit idempotence.
+
+See the [M2-02 evidence note](../m2-02/README.md),
+[independent pilot audit](../m2-02/tier-b-pilot-audit-20261114.json), and
+[resource report](../m2-02/tier-b-pilot-resource-usage-20261114.json). The raw
+responses and Parquet remain under ignored local `research/solana/data/`.
+No Slurm array job was submitted, so this does not verify UIT worker runtime,
+array limits, HPC quota, or scheduler behavior.
 
 ## Gates and remaining work
 
@@ -72,9 +97,9 @@ real-range or S-05 acceptance gates.
   not been frozen. The supplied template is not an ingestible research plan.
 - **S-05 open:** UIT SSH/VPN access, storage quota, Slurm array limits, scheduler
   resource requests and Apptainer/GPU profile have not been verified.
-- No real CAR range has been run through the array worker, and no Slurm job has
-  been submitted. The next evidence step is to resolve S-01, write/review the
-  versioned source-window manifest, then complete S-05 and run one real range
-  before expanding the array.
+- A real source range has passed through the local J1 worker, but no Slurm array
+  job has been submitted. Resolve S-01 and S-05 before submitting any HPC job;
+  the local pilot does not replace the reviewed final window manifest or the
+  cluster-capacity check.
 
 Accordingly, M2-05 is **Chờ kiểm chứng**, not complete.
