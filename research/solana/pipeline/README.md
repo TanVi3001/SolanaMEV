@@ -219,3 +219,6 @@ wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
   /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
   python /repo/research/solana/pipeline/m2_06_qc.py --run-label expanded-bam-panel
 ```
+## M2-03 historical snapshot source index
+
+The new metadata-only probe script, snapshot_index_probe.py, lists public bucket objects and records generation, size, storage class, and provider MD5 without downloading any object body. It confirms that e1020/e1024 have archived snapshots and stake/validator outputs but no published leader-schedule.json; e1037 has a schedule object. The pinned parser documents reconstruction from epoch_stakes(epoch), but the e1020/e1024 compressed snapshots exceed current free E: capacity and are marked NEARLINE. No reconstruction or large transfer was attempted. Continue only after S-01 locks the windows and S-05 confirms storage, scratch, and quota. See the [M2-03 evidence note](evidence/m2-03/README.md) and [machine-readable probe](evidence/m2-03/snapshot-index-probe-20261113.json).
