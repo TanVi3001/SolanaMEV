@@ -39,7 +39,7 @@ sampling unit:
       "epoch": 1064,
       "start_slot": 459648000,
       "end_slot_exclusive": 459658000,
-      "source_config": "pipeline/configs/pilot-epoch1064.json",
+      "source_config": "pipeline/configs/m2-01/epoch-1064.json",
       "sampling_probability": 0.25,
       "sampling_cluster_id": "validator-or-pool-cluster-id"
     }
@@ -90,7 +90,7 @@ export SOLMEV_HPC_PROFILE_VERIFIED=1
 export SOLMEV_PROJECT_ROOT=/shared/path/to/SolanaMEV-checkout
 export SOLMEV_DATA_ROOT=/approved/project/scratch/SolanaMEV
 export SOLMEV_SIF_PATH=/approved/images/solmev.sif
-export SOLMEV_J1_PLAN=research/solana/data/raw/j1/job-plan.json
+export SOLMEV_J1_PLAN=raw/j1/job-plan.json
 export SOLMEV_ARRAY_CONCURRENCY=8
 # Set optional account/partition/CPU/memory/time values only to verified site limits.
 research/solana/jobs/submit_j1.sh

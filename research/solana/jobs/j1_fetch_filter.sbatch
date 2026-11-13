@@ -12,7 +12,7 @@ fail() { printf 'ERROR: %s\n' "$*" >&2; exit 2; }
 [[ -n "${SOLMEV_DATA_ROOT:-}" ]] || fail "set SOLMEV_DATA_ROOT to the approved project data filesystem"
 [[ -d "$SOLMEV_DATA_ROOT" ]] || fail "SOLMEV_DATA_ROOT does not exist: $SOLMEV_DATA_ROOT"
 [[ -n "${SOLMEV_SIF_PATH:-}" && -f "$SOLMEV_SIF_PATH" ]] || fail "set SOLMEV_SIF_PATH to the existing, approved SolMEV SIF"
-[[ -n "${SOLMEV_J1_PLAN:-}" && -f "$SOLMEV_PROJECT_ROOT/$SOLMEV_J1_PLAN" ]] || fail "set SOLMEV_J1_PLAN to a plan path relative to SOLMEV_PROJECT_ROOT"
+[[ -n "${SOLMEV_J1_PLAN:-}" && -f "$SOLMEV_DATA_ROOT/$SOLMEV_J1_PLAN" ]] || fail "set SOLMEV_J1_PLAN to a plan path relative to SOLMEV_DATA_ROOT"
 [[ "${SLURM_ARRAY_TASK_ID:-}" =~ ^[0-9]+$ ]] || fail "this worker must be started as a Slurm array task"
 
 mkdir -p "$SOLMEV_DATA_ROOT"/{tmp,cache/uv,cache/apptainer,logs/j1}
@@ -39,7 +39,7 @@ apptainer exec --cleanenv \
   --env PYTHONDONTWRITEBYTECODE=1 \
   "$SIF_PATH" \
   /opt/venv/bin/python /work/solana/research/solana/pipeline/j1_jobs.py run-unit \
-    --plan "/work/solana/$SOLMEV_J1_PLAN" \
+    --plan "/data/$SOLMEV_J1_PLAN" \
     --task-id "$SLURM_ARRAY_TASK_ID" \
     --data-root /data \
     --max-attempts "${SOLMEV_MAX_ATTEMPTS:-3}"

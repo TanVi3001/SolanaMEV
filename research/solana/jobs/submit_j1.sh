@@ -8,7 +8,7 @@ fail() { printf 'ERROR: %s\n' "$*" >&2; exit 2; }
 [[ -n "${SOLMEV_DATA_ROOT:-}" ]] || fail "set SOLMEV_DATA_ROOT to the approved project data filesystem"
 [[ -d "$SOLMEV_DATA_ROOT" ]] || fail "SOLMEV_DATA_ROOT does not exist: $SOLMEV_DATA_ROOT"
 [[ -n "${SOLMEV_SIF_PATH:-}" && -f "$SOLMEV_SIF_PATH" ]] || fail "set SOLMEV_SIF_PATH to the existing, approved SolMEV SIF"
-[[ -n "${SOLMEV_J1_PLAN:-}" && -f "$SOLMEV_PROJECT_ROOT/$SOLMEV_J1_PLAN" ]] || fail "set SOLMEV_J1_PLAN to a plan path relative to SOLMEV_PROJECT_ROOT"
+[[ -n "${SOLMEV_J1_PLAN:-}" && -f "$SOLMEV_DATA_ROOT/$SOLMEV_J1_PLAN" ]] || fail "set SOLMEV_J1_PLAN to a plan path relative to SOLMEV_DATA_ROOT"
 command -v sbatch >/dev/null || fail "sbatch is unavailable in the verified HPC profile"
 command -v apptainer >/dev/null || fail "apptainer is unavailable in the verified HPC profile"
 
@@ -31,7 +31,7 @@ PENDING=$(apptainer exec --cleanenv \
   --bind "$DATA_ROOT:/data" \
   "$SIF_PATH" \
   /opt/venv/bin/python /work/solana/research/solana/pipeline/j1_jobs.py pending-ids \
-    --plan "/work/solana/$SOLMEV_J1_PLAN" --data-root /data)
+    --plan "/data/$SOLMEV_J1_PLAN" --data-root /data)
 [[ "$PENDING" =~ ^[0-9]+(,[0-9]+)*$ ]] || {
   [[ -z "$PENDING" ]] && { printf 'No pending J1 array units.\n'; exit 0; }
   fail "pending-id output is malformed: $PENDING"

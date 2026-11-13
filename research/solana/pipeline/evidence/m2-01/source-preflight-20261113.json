@@ -1,0 +1,329 @@
+{
+  "candidate_epoch_list": [
+    854,
+    1020,
+    1024,
+    1037,
+    1053,
+    1064
+  ],
+  "candidate_list_source": {
+    "path": "validation/m1-05-tier-a-car-sizes-20261113.json",
+    "role": "M1-05 draft cost/source inventory; not final M2 window approval",
+    "sha256": "4850aa777d5140177a98ee459a6df90f7b56f3a11b5ddb17fc42fcfb1c3f046c"
+  },
+  "checked_at_utc": "2026-11-13T11:04:42.884030+00:00",
+  "epoch_schedule_source": {
+    "first_normal_epoch": 0,
+    "first_normal_slot": 0,
+    "slots_per_epoch": 432000,
+    "source_path": "validation/m1-05-tier-a-car-sizes-20261113.json"
+  },
+  "final_research_windows_selected": false,
+  "full_epoch_cars_downloaded": false,
+  "interpretation": "Public CAR metadata/header and slot-index source preflight only. This does not establish protocol treatment dates, full CAR completeness, validator BAM adoption, or Tier-A scope; no epoch is marked collected.",
+  "requires_s01_scope_gate": true,
+  "requires_s05_capacity_gate_before_full_collection": true,
+  "results": [
+    {
+      "candidate_label_from_m1_05_or_todo": "Epoch containing 2025-09-25 in the M1-05 finalized-RPC date mapping; not a validator-level BAM treatment date.",
+      "car_metadata_and_header_check": {
+        "car_header_version": 1,
+        "car_root_cid_matches": true,
+        "car_size_bytes_observed": 603146347310,
+        "etag": null,
+        "full_sha256_recomputed": false,
+        "http_range_supported": true,
+        "last_modified": null,
+        "published_sha256_matches_reference": true,
+        "status": "passed"
+      },
+      "car_size_bytes_from_head_reference": 603146347310,
+      "car_url": "https://files.old-faithful.net/854/epoch-854.car",
+      "epoch": 854,
+      "full_car_body_downloaded": false,
+      "slot_index": {
+        "bytes": 4317640,
+        "copied_to_shared_j1_path": false,
+        "coverage_limit": "Index format/range verified; absence from this index is not distinguished between a skipped slot and an archive omission.",
+        "existing_index_reused_or_copied": true,
+        "path_relative_to_data_root": "raw/epoch=854/epoch-854.slots.txt",
+        "rows_in_epoch": 431763,
+        "rows_outside_epoch_boundary": [
+          368927999
+        ],
+        "rows_total": 431764,
+        "sha256": "85a0bac9150782a80712f2d50ff7378a33e2facdde5398bd05243712a1bb0b8e",
+        "slots_without_archive_index_entry": 237,
+        "status": "format_and_range_validated"
+      },
+      "slot_range": {
+        "end_exclusive": 369360000,
+        "slot_count": 432000,
+        "start_inclusive": 368928000
+      },
+      "source_config": {
+        "path": "pipeline/configs/m2-01/epoch-854.json",
+        "sha256": "7ccb0f7b914dd4adf71807d30ea937375ef89dd1c01ed5016d33f88f85cd8207"
+      },
+      "status": "preflight_passed_candidate_only"
+    },
+    {
+      "candidate_label_from_m1_05_or_todo": "Candidate listed in the Todo/M2 draft; exact protocol role and treatment date remain unverified.",
+      "car_metadata_and_header_check": {
+        "car_header_version": 1,
+        "car_root_cid_matches": true,
+        "car_size_bytes_observed": 1083582470456,
+        "etag": null,
+        "full_sha256_recomputed": false,
+        "http_range_supported": true,
+        "last_modified": null,
+        "published_sha256_matches_reference": true,
+        "status": "passed"
+      },
+      "car_size_bytes_from_head_reference": 1083582470456,
+      "car_url": "https://files.old-faithful.net/1020/epoch-1020.car",
+      "epoch": 1020,
+      "full_car_body_downloaded": false,
+      "slot_index": {
+        "bytes": 4315280,
+        "copied_to_shared_j1_path": false,
+        "coverage_limit": "Index format/range verified; absence from this index is not distinguished between a skipped slot and an archive omission.",
+        "existing_index_reused_or_copied": true,
+        "path_relative_to_data_root": "raw/epoch=1020/epoch-1020.slots.txt",
+        "rows_in_epoch": 431527,
+        "rows_outside_epoch_boundary": [
+          440639999
+        ],
+        "rows_total": 431528,
+        "sha256": "58c854a19d05a4a1166c4d749f5398e7bafdfd47364564b5ba652d23df76c405",
+        "slots_without_archive_index_entry": 473,
+        "status": "format_and_range_validated"
+      },
+      "slot_range": {
+        "end_exclusive": 441072000,
+        "slot_count": 432000,
+        "start_inclusive": 440640000
+      },
+      "source_config": {
+        "path": "pipeline/configs/m2-01/epoch-1020.json",
+        "sha256": "9e48ada03551e9906a4c838bd3511f3b86c48afdfae2a331183af8cbf59a9160"
+      },
+      "status": "preflight_passed_candidate_only"
+    },
+    {
+      "candidate_label_from_m1_05_or_todo": "Candidate listed in the Todo/M2 draft; exact protocol role and treatment date remain unverified.",
+      "car_metadata_and_header_check": {
+        "car_header_version": 1,
+        "car_root_cid_matches": true,
+        "car_size_bytes_observed": 919599891804,
+        "etag": "\"44163572661c8abd808a19c54ed2bfa7-6852\"",
+        "full_sha256_recomputed": false,
+        "http_range_supported": true,
+        "last_modified": "Tue, 20 Oct 2026 05:42:19 GMT",
+        "published_sha256_matches_reference": true,
+        "status": "passed"
+      },
+      "car_size_bytes_from_head_reference": 919599891804,
+      "car_url": "https://files.old-faithful.net/1024/epoch-1024.car",
+      "epoch": 1024,
+      "full_car_body_downloaded": false,
+      "slot_index": {
+        "bytes": 4316500,
+        "copied_to_shared_j1_path": false,
+        "coverage_limit": "Index format/range verified; absence from this index is not distinguished between a skipped slot and an archive omission.",
+        "existing_index_reused_or_copied": true,
+        "path_relative_to_data_root": "raw/epoch=1024/epoch-1024.slots.txt",
+        "rows_in_epoch": 431649,
+        "rows_outside_epoch_boundary": [
+          442367999
+        ],
+        "rows_total": 431650,
+        "sha256": "20154bbbb784ad4fa0d2beb749f44672b88ece14039df385703125c351e6a692",
+        "slots_without_archive_index_entry": 351,
+        "status": "format_and_range_validated"
+      },
+      "slot_range": {
+        "end_exclusive": 442800000,
+        "slot_count": 432000,
+        "start_inclusive": 442368000
+      },
+      "source_config": {
+        "path": "pipeline/configs/m2-01/epoch-1024.json",
+        "sha256": "deaf5e60c0b84cd07a33dbeae3ee3d154a06367b78359df9e178c12835e32126"
+      },
+      "status": "preflight_passed_candidate_only"
+    },
+    {
+      "candidate_label_from_m1_05_or_todo": "Candidate listed in the Todo/M2 draft; exact protocol role and treatment date remain unverified.",
+      "car_metadata_and_header_check": {
+        "car_header_version": 1,
+        "car_root_cid_matches": true,
+        "car_size_bytes_observed": 745801651345,
+        "etag": "\"cd625f1f2b32c40adab7923cca714f7b-5557\"",
+        "full_sha256_recomputed": false,
+        "http_range_supported": true,
+        "last_modified": "Tue, 20 Oct 2026 00:19:43 GMT",
+        "published_sha256_matches_reference": true,
+        "status": "passed"
+      },
+      "car_size_bytes_from_head_reference": 745801651345,
+      "car_url": "https://files.old-faithful.net/1037/epoch-1037.car",
+      "epoch": 1037,
+      "full_car_body_downloaded": false,
+      "slot_index": {
+        "bytes": 4317930,
+        "copied_to_shared_j1_path": false,
+        "coverage_limit": "Index format/range verified; absence from this index is not distinguished between a skipped slot and an archive omission.",
+        "existing_index_reused_or_copied": true,
+        "path_relative_to_data_root": "raw/epoch=1037/epoch-1037.slots.txt",
+        "rows_in_epoch": 431792,
+        "rows_outside_epoch_boundary": [
+          447983999
+        ],
+        "rows_total": 431793,
+        "sha256": "0a35c82041201c1e9ffab45a44c440eded684cbd9026126b330cc0678ed29c92",
+        "slots_without_archive_index_entry": 208,
+        "status": "format_and_range_validated"
+      },
+      "slot_range": {
+        "end_exclusive": 448416000,
+        "slot_count": 432000,
+        "start_inclusive": 447984000
+      },
+      "source_config": {
+        "path": "pipeline/configs/m2-01/epoch-1037.json",
+        "sha256": "496de94dc572d6b00e67135c2ae41df3b69cf40e706f674bc5bab24c7407d2ea"
+      },
+      "status": "preflight_passed_candidate_only"
+    },
+    {
+      "candidate_label_from_m1_05_or_todo": "Candidate listed in the Todo/M2 draft; exact protocol role and treatment date remain unverified.",
+      "car_metadata_and_header_check": {
+        "car_header_version": 1,
+        "car_root_cid_matches": true,
+        "car_size_bytes_observed": 627293342751,
+        "etag": "\"a82a008955910025d6e5fc43b6639cf0-4674\"",
+        "full_sha256_recomputed": false,
+        "http_range_supported": true,
+        "last_modified": "Mon, 19 Oct 2026 14:23:43 GMT",
+        "published_sha256_matches_reference": true,
+        "status": "passed"
+      },
+      "car_size_bytes_from_head_reference": 627293342751,
+      "car_url": "https://files.old-faithful.net/1053/epoch-1053.car",
+      "epoch": 1053,
+      "full_car_body_downloaded": false,
+      "slot_index": {
+        "bytes": 4318940,
+        "copied_to_shared_j1_path": false,
+        "coverage_limit": "Index format/range verified; absence from this index is not distinguished between a skipped slot and an archive omission.",
+        "existing_index_reused_or_copied": true,
+        "path_relative_to_data_root": "raw/epoch=1053/epoch-1053.slots.txt",
+        "rows_in_epoch": 431893,
+        "rows_outside_epoch_boundary": [
+          454895999
+        ],
+        "rows_total": 431894,
+        "sha256": "babe42682aa1d23d15994037af155fa50f4a0b3db10f6ee1f079343d8c67115e",
+        "slots_without_archive_index_entry": 107,
+        "status": "format_and_range_validated"
+      },
+      "slot_range": {
+        "end_exclusive": 455328000,
+        "slot_count": 432000,
+        "start_inclusive": 454896000
+      },
+      "source_config": {
+        "path": "pipeline/configs/m2-01/epoch-1053.json",
+        "sha256": "fc28172aa05d38a0b3bfa557d37a65ec0e7961c73b291f490d5cbdf5229fd8c8"
+      },
+      "status": "preflight_passed_candidate_only"
+    },
+    {
+      "candidate_label_from_m1_05_or_todo": "Candidate listed for Alpenglow in the Todo/M2 draft; activation and treatment timing remain unverified.",
+      "car_metadata_and_header_check": {
+        "car_header_version": 1,
+        "car_root_cid_matches": true,
+        "car_size_bytes_observed": 465879819491,
+        "etag": "\"64929332e657d3ab099691f6ffdd426b-3472\"",
+        "full_sha256_recomputed": false,
+        "http_range_supported": true,
+        "last_modified": "Thu, 22 Oct 2026 21:24:23 GMT",
+        "published_sha256_matches_reference": true,
+        "status": "passed"
+      },
+      "car_size_bytes_from_head_reference": 465879819491,
+      "car_url": "https://files.old-faithful.net/1064/epoch-1064.car",
+      "epoch": 1064,
+      "full_car_body_downloaded": false,
+      "slot_index": {
+        "bytes": 4309550,
+        "copied_to_shared_j1_path": false,
+        "coverage_limit": "Index format/range verified; absence from this index is not distinguished between a skipped slot and an archive omission.",
+        "existing_index_reused_or_copied": true,
+        "path_relative_to_data_root": "raw/epoch=1064/epoch-1064.slots.txt",
+        "rows_in_epoch": 430954,
+        "rows_outside_epoch_boundary": [
+          459647999
+        ],
+        "rows_total": 430955,
+        "sha256": "8ce76822263b3e85d344628fc13ddd644c42d3d888cdb2ad8dc8a808289f9841",
+        "slots_without_archive_index_entry": 1046,
+        "status": "format_and_range_validated"
+      },
+      "slot_range": {
+        "end_exclusive": 460080000,
+        "slot_count": 432000,
+        "start_inclusive": 459648000
+      },
+      "source_config": {
+        "path": "pipeline/configs/m2-01/epoch-1064.json",
+        "sha256": "b4ffee9b50a36431508c23203852bcb084ab9c70b7dfb61cb08f410088a74cfd"
+      },
+      "status": "preflight_passed_candidate_only"
+    }
+  ],
+  "schema_version": "m2-01.source-preflight.v1",
+  "source_configs": [
+    {
+      "epoch": 854,
+      "path": "pipeline/configs/m2-01/epoch-854.json",
+      "sha256": "7ccb0f7b914dd4adf71807d30ea937375ef89dd1c01ed5016d33f88f85cd8207"
+    },
+    {
+      "epoch": 1020,
+      "path": "pipeline/configs/m2-01/epoch-1020.json",
+      "sha256": "9e48ada03551e9906a4c838bd3511f3b86c48afdfae2a331183af8cbf59a9160"
+    },
+    {
+      "epoch": 1024,
+      "path": "pipeline/configs/m2-01/epoch-1024.json",
+      "sha256": "deaf5e60c0b84cd07a33dbeae3ee3d154a06367b78359df9e178c12835e32126"
+    },
+    {
+      "epoch": 1037,
+      "path": "pipeline/configs/m2-01/epoch-1037.json",
+      "sha256": "496de94dc572d6b00e67135c2ae41df3b69cf40e706f674bc5bab24c7407d2ea"
+    },
+    {
+      "epoch": 1053,
+      "path": "pipeline/configs/m2-01/epoch-1053.json",
+      "sha256": "fc28172aa05d38a0b3bfa557d37a65ec0e7961c73b291f490d5cbdf5229fd8c8"
+    },
+    {
+      "epoch": 1064,
+      "path": "pipeline/configs/m2-01/epoch-1064.json",
+      "sha256": "b4ffee9b50a36431508c23203852bcb084ab9c70b7dfb61cb08f410088a74cfd"
+    }
+  ],
+  "status": "candidate_sources_preflighted_not_collected",
+  "storage": {
+    "CAR_bodies_downloaded": 0,
+    "filesystem_path": "project data root (machine path omitted)",
+    "free_bytes_after": 33090543616,
+    "free_bytes_before": 33090543616,
+    "free_bytes_consumed": 0,
+    "minimum_free_space_guard_bytes": 1073741824
+  }
+}

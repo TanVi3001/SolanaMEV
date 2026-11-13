@@ -139,6 +139,21 @@ the output publisher, not real-source throughput or cluster behavior. The real
 source windows remain unapproved pending S-01, and UIT Slurm/storage/Apptainer
 remain unverified pending S-05. M2-05 is therefore waiting for verification.
 
+## M2-01 Tier-A source preflight
+
+`epoch_preflight.py` checked the six draft candidate epochs (854, 1020, 1024,
+1037, 1053, 1064) against Old Faithful CAR sidecars/header/range support and
+public slot indexes. All six preflights passed; CAR bodies were not downloaded.
+It generated per-epoch source configs and a checksummed provenance report in
+[`evidence/m2-01/`](evidence/m2-01/). The index is a block-presence index, so
+slots without an index row are not automatically labelled missing data.
+
+This is source readiness only. S-01 has not verified actual protocol feature
+activation/validator adoption or approved final windows; the M2-03 leader
+schedule source is unavailable for draft epochs 1020 and 1024; and S-05 has not
+verified enough HPC capacity for the multi-terabyte full-epoch collection.
+M2-01 remains waiting for verification, not collected.
+
 To independently rerun the local checksum, slot-coverage, signature-uniqueness and Parquet audit on the prepared WSL2 / Apptainer environment:
 
 ```powershell
