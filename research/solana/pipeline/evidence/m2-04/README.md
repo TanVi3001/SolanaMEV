@@ -2,7 +2,7 @@
 
 ## Result and scope
 
-**Historical source collected; coverage is insufficient for cohort assignment or M4 DiD.** On 2026-11-13, the collector captured the current and delinquent vote accounts returned by Solana mainnet-beta `getVoteAccounts` at finalized commitment, then queried the corresponding Jito Validator History PDAs at finalized commitment. The current-epoch boundary was 1085, so the exported history frame is epochs **736–1084** (349 complete epochs). This is a current-survivor panel, not the historical network universe; validators that exited before the snapshot are absent.
+**M2-04 source/coverage audit accepted; evidence is insufficient for RQ2 cohort assignment or M4 DiD.** On 2026-11-13, the collector captured the current and delinquent vote accounts returned by Solana mainnet-beta `getVoteAccounts` at finalized commitment, then queried the corresponding Jito Validator History PDAs at finalized commitment. The current-epoch boundary was 1085, so the exported history frame is epochs **736–1084** (349 complete epochs). This is a current-survivor panel, not the historical network universe; validators that exited before the snapshot are absent.
 
 The BAM signal is the on-chain `ValidatorHistoryEntry.is_bam_connected` byte: `0` means not connected, `1` means connected, and `255`/missing/unrecognized is retained as `unknown`. Client type and version are separate fields. The public Jito Kobe history endpoint was queried for five representative client IDs; all five client labels matched the on-chain IDs, and none of the five responses exposed `is_bam_connected`. A client label, Jito software version, JIP eligibility, or reward is not used as a substitute for BAM connection evidence.
 
@@ -155,3 +155,25 @@ wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
   /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
   python /repo/research/solana/validation/analyze_m2_04_client_bam_signal.py
 ```
+
+## M2-04 checklist decision and independent saved-table audit — 2026-11-14
+
+The exact Notion Definition of Done asks for (1) validator–epoch BAM data with evidence-based observed rates and (2) a source log/classification rule that explicitly marks RQ2 as insufficient for DiD when the history is incomplete. Both checklist items are met for this source-and-coverage audit. This acceptance is limited to documenting what the saved source can establish; it does **not** mean the historical network-wide adoption date or causal cohorts were established. M4 DiD remains not ready.
+
+An offline audit reread the saved gzip table and source report without making RPC calls. It checked required columns, row count, uniform epoch panel size, status totals against the source report, direct status-code mapping, confidence mapping, and nonempty row-level source attribution.
+
+| Check | Result |
+| --- | ---: |
+| Frame | 3,711 accounts × 349 epochs (736–1084) = 1,295,139 rows |
+| BAM status observed | 369,724 / 1,295,139 (28.55%) |
+| Status counts | 44,534 connected; 325,190 not connected; 925,415 unknown |
+| Classification/provenance violations | 0 |
+| RQ2 BAM DiD eligibility | Insufficient evidence; not ready |
+
+The machine-readable audit is [`m2-04-acceptance-audit-20261114.json`](m2-04-acceptance-audit-20261114.json), SHA-256 `ecf6286aafd37bab93fef020cc5be4100cf3cde2de2f0f6471a46cce00b3222f`. Reproduce it locally with the saved, ignored identity-level table:
+
+```powershell
+python research\solana\pipeline\audit_m2_04_saved_history.py
+```
+
+The script and aggregate audit are committed; the 5.1 MB identity-level gzip and raw account batches remain local under ignored `research/solana/data/`. A fresh clone needs those inputs before it can rerun the audit. No unknown status was converted to not-connected, no BAM adoption date was inferred from client labels or announcements, and no DiD analysis was run.

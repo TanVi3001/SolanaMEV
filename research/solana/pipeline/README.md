@@ -217,6 +217,8 @@ The expanded `validator-history-program-accounts` panel enumerated 3,711 initial
 
 An aggregate cross-tab of `client_type_id=6` against BAM status found 74,740 client-label rows across 710 accounts; 820 of those rows have status `not_connected`, and 30,372 are unknown. The earliest such client label in this panel is e832 for one account, with unknown BAM status; this is not a network-wide adoption date. A targeted Jito API request confirmed the e832 software label as BAM (ID 6, version 2.3.4) but also omitted `is_bam_connected`. Jito documents the BAM bit as an epoch-level thresholded connection-rate measure with a configurable threshold and previous-epoch write timing. See the [client/BAM signal report](evidence/m2-04/m2-04-client-bam-signal-20261113.json), [analysis script](../validation/analyze_m2_04_client_bam_signal.py), [targeted API cross-check](../validation/jito-client-label-e832-crosscheck-20261113.json), and [bounded status-source audit](../validation/m2_04_bam_status-source-audit-20261113.md).
 
+The 2026-11-14 offline saved-table audit passes the two M2-04 checklist items for source/coverage measurement and explicit classification limits. This closes M2-04 within that scope; it does **not** make RQ2 eligible for DiD. BAM coverage is 28.55%, epoch 854 is unknown for all 3,711 accounts, and no complete historical cohort or network-wide adoption date is established. See the [acceptance audit](evidence/m2-04/m2-04-acceptance-audit-20261114.json) and [reproducible audit script](audit_m2_04_saved_history.py).
+
 Reproduce or resume the expanded collection with:
 
 ```powershell

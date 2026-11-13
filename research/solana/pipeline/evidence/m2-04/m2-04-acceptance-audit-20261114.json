@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-13T20:05:58.589249+00:00",
+  "audit_mode": "offline_saved_artifacts_only_no_rpc",
+  "inputs": {
+    "validator_epoch_table": "research/solana/data/derived/m2-04/run-20261113T133819Z/validator_epoch_bam.csv.gz",
+    "validator_epoch_table_sha256": "5e390ae32e19474f9ee856b7594e1f420c6a505a1f9c65cc4c05f51a8e01a2cd",
+    "source_report": "research/solana/data/raw/m2-04/run-20261113T133819Z/m2-04-history-report.json",
+    "source_report_sha256": "dd4876aecda5fef5837958482efbb7f2478385c8288344cf5bf4185bc9155968"
+  },
+  "frame": {
+    "validator_accounts_per_epoch": 3711,
+    "epoch_count": 349,
+    "epoch_min": 736,
+    "epoch_max": 1084,
+    "row_count": 1295139,
+    "expected_row_count": 1295139
+  },
+  "bam_status": {
+    "connected_n": 44534,
+    "not_connected_n": 325190,
+    "unknown_n": 925415,
+    "observed_n": 369724,
+    "observed_rate": 0.2854705170641916,
+    "reason_counts": {
+      "(empty)": 369724,
+      "EPOCH_ENTRY_MISSING": 240292,
+      "ONCHAIN_FIELD_UNSET": 685123
+    }
+  },
+  "confidence_counts": {
+    "high": 369724,
+    "none": 925415
+  },
+  "source_counts": {
+    "Solana finalized Validator History program account": 1295139
+  },
+  "checks": {
+    "required_columns_present": true,
+    "row_count_matches_source_report": true,
+    "uniform_accounts_per_epoch": true,
+    "status_counts_match_source_report": true,
+    "status_code_mapping_violations": 0,
+    "confidence_mapping_violations": 0,
+    "rows_missing_source": 0
+  },
+  "decision": {
+    "audit_status": "PASS",
+    "m2_04_dod": "met_for_source_and_coverage_audit_with_explicit_data_limit",
+    "rq2_bam_did_eligibility": "insufficient_evidence",
+    "m4_did_ready": false,
+    "interpretation": "This confirms the saved validator-epoch measurements, source/confidence fields, classification rules, and observed coverage. It does not identify a network-wide adoption date or establish eligible causal cohorts. Unknown remains unknown."
+  }
+}
