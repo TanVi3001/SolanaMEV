@@ -7,6 +7,7 @@ import unittest
 from typing import Any
 
 from tier_b_pilot import build_pilot_source_plan
+from run_pilot import tier_b_row_metadata
 
 
 def synthetic_inputs() -> tuple[dict[str, Any], dict[str, Any]]:
@@ -157,6 +158,85 @@ class TierBPilotPlanTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "invalid selected sample window"):
             self.build(manifest, source_plan)
+
+
+class TierBRowMetadataTests(unittest.TestCase):
+    def metadata(self, *, is_buffer: bool = False) -> dict[str, Any]:
+        return {
+            "epoch": 741,
+            "window_start_slot": 320_112_256,
+            "window_end_slot_exclusive": 320_112_320,
+            "cluster_size_slots": 64,
+            "cohort_id": "tier-b-boundary-buffer" if is_buffer else "tier-b-sampled",
+            "cluster_id": "e741:c4",
+            "is_buffer": is_buffer,
+            "sampling_probability": None if is_buffer else 0.025,
+            "epoch_inclusion_probability": None if is_buffer else 0.25,
+            "cluster_inclusion_probability": None if is_buffer else 0.1,
+        }
+
+    def test_sample_metadata_is_preserved_as_row_columns(self) -> None:
+        actual = tier_b_row_metadata(
+            self.metadata(), epoch=741, start=320_112_256, end=320_112_320,
+        )
+
+        self.assertEqual(actual["cluster_id"], "e741:c4")
+        self.assertEqual(actual["sampling_probability"], 0.025)
+        self.assertEqual(actual["epoch_inclusion_probability"], 0.25)
+        self.assertEqual(actual["cluster_inclusion_probability"], 0.1)
+        self.assertEqual(actual["cohort_id"], "tier-b-sampled")
+        self.assertIs(actual["is_buffer"], False)
+
+    def test_buffer_metadata_keeps_sampling_weights_null(self) -> None:
+        actual = tier_b_row_metadata(
+            self.metadata(is_buffer=True), epoch=741,
+            start=320_112_256, end=320_112_320,
+        )
+
+        self.assertEqual(actual["cohort_id"], "tier-b-boundary-buffer")
+        self.assertIs(actual["is_buffer"], True)
+        self.assertIsNone(actual["sampling_probability"])
+        self.assertIsNone(actual["epoch_inclusion_probability"])
+        self.assertIsNone(actual["cluster_inclusion_probability"])
+
+    def test_non_tier_b_rows_receive_null_metadata(self) -> None:
+        actual = tier_b_row_metadata(
+            None, epoch=741, start=320_112_256, end=320_112_320,
+        )
+
+        self.assertTrue(all(value is None for value in actual.values()))
+
+    def test_buffer_with_sample_probability_is_rejected(self) -> None:
+        metadata = self.metadata(is_buffer=True)
+        metadata["sampling_probability"] = 0.025
+
+        with self.assertRaisesRegex(ValueError, "buffers must not carry sample inclusion probabilities"):
+            tier_b_row_metadata(metadata, epoch=741, start=320_112_256, end=320_112_320)
+
+    def test_mismatched_sample_probability_product_is_rejected(self) -> None:
+        metadata = self.metadata()
+        metadata["sampling_probability"] = 0.1
+
+        with self.assertRaisesRegex(ValueError, "does not equal the two-stage product"):
+            tier_b_row_metadata(metadata, epoch=741, start=320_112_256, end=320_112_320)
+
+    def test_cohort_and_buffer_flag_must_agree(self) -> None:
+        metadata = self.metadata(is_buffer=True)
+        metadata["is_buffer"] = False
+
+        with self.assertRaisesRegex(ValueError, "is_buffer does not agree with cohort_id"):
+            tier_b_row_metadata(metadata, epoch=741, start=320_112_256, end=320_112_320)
+
+    def test_window_epoch_and_cluster_boundaries_are_enforced(self) -> None:
+        metadata = self.metadata()
+
+        with self.assertRaisesRegex(ValueError, "epoch does not match"):
+            tier_b_row_metadata(metadata, epoch=742, start=320_112_256, end=320_112_320)
+        with self.assertRaisesRegex(ValueError, "slot boundaries do not match"):
+            tier_b_row_metadata(metadata, epoch=741, start=320_112_257, end=320_112_320)
+        metadata["window_end_slot_exclusive"] = 320_112_321
+        with self.assertRaisesRegex(ValueError, "cluster_size_slots"):
+            tier_b_row_metadata(metadata, epoch=741, start=320_112_256, end=320_112_321)
 
 
 if __name__ == "__main__":

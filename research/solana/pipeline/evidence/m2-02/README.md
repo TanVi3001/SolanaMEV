@@ -138,3 +138,7 @@ The existing pilot was rechecked locally without refreshing Old Faithful preflig
 - E: had **29.16 GiB** free when checked. This does not support the full planned collection: the existing M1-05 linear projection is about **3.275 TB** of raw-plus-Parquet data without buffers and **8.878 TB** with buffers. Those are projections, not M2 measurements or an HPC quota. M2 pilot peak CPU/RAM remains unmeasured.
 
 This revalidation does not resolve S-01 design approval or S-05 capacity/access, and it does not produce the full 40-epoch Parquet. Keep M2-02 **Chờ kiểm chứng**. Full collection requires approved scope and an assigned storage/compute environment; no HPC or Slurm job was run.
+
+### Row-metadata unit-test extension (2026-11-14)
+
+Seven additional unit tests now exercise `run_pilot.tier_b_row_metadata`: sampled and buffer row mapping, null metadata for non-Tier-B rows, and rejection of inconsistent probability products, buffer flags, epochs, slot boundaries, and cluster lengths. The complete M2-02 unit suite now passes **14/14** in the pinned image. These are code tests only and do not add research observations or change the pilot audit.
