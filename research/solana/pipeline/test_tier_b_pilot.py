@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import copy
+import json
 import unittest
+from decimal import Decimal
+from pathlib import Path
 from typing import Any
 
+from tier_b_sampling import build_sampled_epochs, make_windows
 from tier_b_pilot import build_pilot_source_plan
 from run_pilot import tier_b_row_metadata
 
@@ -237,6 +241,87 @@ class TierBRowMetadataTests(unittest.TestCase):
         metadata["window_end_slot_exclusive"] = 320_112_321
         with self.assertRaisesRegex(ValueError, "cluster_size_slots"):
             tier_b_row_metadata(metadata, epoch=741, start=320_112_256, end=320_112_321)
+
+
+class TierBFullDesignTests(unittest.TestCase):
+    def test_frozen_40_epoch_design_reproduces_from_seed_without_rpc(self) -> None:
+        manifest_path = (
+            Path(__file__).resolve().parent / "evidence" / "m2-02"
+            / "tier-b-sampling-manifest-20261113.json"
+        )
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        design = manifest["sampling_design"]
+        frame_start = int(design["first_full_eligible_epoch"])
+        frame_end = int(design["eligible_epoch_end_exclusive"])
+        epoch_frame = list(range(frame_start, frame_end))
+        slots_per_epoch = int(design["eligible_frame_slots"]) // len(epoch_frame)
+
+        sampled, strata = build_sampled_epochs(
+            epoch_frame=epoch_frame,
+            requested_epochs=int(design["requested_epoch_count"]),
+            strata_count=len(design["strata"]),
+            seed=int(design["seed"]),
+            slots_per_epoch=slots_per_epoch,
+            cluster_size=int(design["cluster_size_slots"]),
+            fraction=Decimal(str(design["cluster_fraction_within_selected_epoch"])),
+            buffer_clusters_per_edge=int(design["buffer_clusters_per_selected_run_edge"]),
+        )
+        repeated, repeated_strata = build_sampled_epochs(
+            epoch_frame=epoch_frame,
+            requested_epochs=int(design["requested_epoch_count"]),
+            strata_count=len(design["strata"]),
+            seed=int(design["seed"]),
+            slots_per_epoch=slots_per_epoch,
+            cluster_size=int(design["cluster_size_slots"]),
+            fraction=Decimal(str(design["cluster_fraction_within_selected_epoch"])),
+            buffer_clusters_per_edge=int(design["buffer_clusters_per_selected_run_edge"]),
+        )
+
+        self.assertEqual(sampled, repeated)
+        self.assertEqual(strata, repeated_strata)
+        self.assertEqual(strata, design["strata"])
+        self.assertEqual(len(sampled), 40)
+        expected_fields = (
+            "epoch", "stratum_id", "epoch_inclusion_probability",
+            "cluster_count_in_epoch", "selected_cluster_count",
+            "cluster_inclusion_probability_given_epoch",
+            "overall_slot_inclusion_probability", "sampled_slots",
+            "sampled_cluster_runs", "buffer_cluster_count", "buffer_slots",
+            "buffer_cluster_runs", "selected_cluster_id_sha256",
+        )
+        expected_by_epoch = {row["epoch"]: row for row in manifest["selected_epochs"]}
+        for row in sampled:
+            expected = expected_by_epoch[row["epoch"]]
+            for field in expected_fields:
+                self.assertEqual(row[field], expected[field], (row["epoch"], field))
+
+        self.assertEqual(sum(row["selected_cluster_count"] for row in sampled), 27_000)
+        self.assertEqual(sum(row["buffer_cluster_count"] for row in sampled), 46_185)
+        config_paths = {epoch: f"epoch-{epoch}.json" for epoch in epoch_frame}
+        windows = make_windows(
+            sampled,
+            config_paths,
+            slots_per_epoch=slots_per_epoch,
+            cluster_size=int(design["cluster_size_slots"]),
+        )
+        sample_windows = [row for row in windows if not row["is_buffer"]]
+        buffer_windows = [row for row in windows if row["is_buffer"]]
+        self.assertEqual(len(sample_windows), 27_000)
+        self.assertEqual(len(buffer_windows), 46_185)
+        self.assertEqual(len(windows), 73_185)
+        self.assertTrue(all(row["end_slot_exclusive"] - row["start_slot"] == 64 for row in windows))
+        self.assertTrue(all(row["sampling_probability"] is None for row in buffer_windows))
+        self.assertTrue(all(
+            abs(row["sampling_probability"] - row["epoch_inclusion_probability"]
+                * row["cluster_inclusion_probability"]) < 1e-12
+            for row in sample_windows
+        ))
+        ordered = sorted(windows, key=lambda row: (row["epoch"], row["start_slot"]))
+        self.assertTrue(all(
+            current["epoch"] != previous["epoch"]
+            or current["start_slot"] >= previous["end_slot_exclusive"]
+            for previous, current in zip(ordered, ordered[1:])
+        ))
 
 
 if __name__ == "__main__":

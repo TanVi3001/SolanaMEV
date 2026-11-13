@@ -142,3 +142,7 @@ This revalidation does not resolve S-01 design approval or S-05 capacity/access,
 ### Row-metadata unit-test extension (2026-11-14)
 
 Seven additional unit tests now exercise `run_pilot.tier_b_row_metadata`: sampled and buffer row mapping, null metadata for non-Tier-B rows, and rejection of inconsistent probability products, buffer flags, epochs, slot boundaries, and cluster lengths. The complete M2-02 unit suite now passes **14/14** in the pinned image. These are code tests only and do not add research observations or change the pilot audit.
+
+### Full sampling-design reproducibility test (2026-11-14)
+
+Added a no-RPC unit test that rebuilds the frozen design from the committed manifest inputs: the 349-epoch frame, seed `20261113`, four strata, 64-slot clusters, and 10% within-epoch fraction. It reproduces all 40 selected epochs, every selected/buffer cluster run, inclusion probability, and selected-cluster digest; then compiles and checks the 73,185 non-overlapping windows (27,000 sample clusters and 46,185 buffers). The complete suite now passes **15/15** in 1.553 seconds inside the pinned image.
