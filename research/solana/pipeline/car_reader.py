@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 USER_AGENT = "NCKH-BlockChain-SolanaMEV/0.1"
+MAX_SOURCE_INDEX_BYTES = 32 * 1024 * 1024
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -31,13 +32,30 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def http_bytes(url: str, *, method: str = "GET", headers: dict[str, str] | None = None, timeout: int = 90):
+def http_bytes(
+    url: str, *, method: str = "GET", headers: dict[str, str] | None = None,
+    timeout: int = 90, max_bytes: int | None = None,
+):
     req_headers = {"User-Agent": USER_AGENT}
     if headers:
         req_headers.update(headers)
     request = urllib.request.Request(url, headers=req_headers, method=method)
     with urllib.request.urlopen(request, timeout=timeout) as response:
-        return response.read(), response.status, dict(response.headers.items())
+        if max_bytes is None:
+            data = response.read()
+        else:
+            chunks = []
+            total = 0
+            while True:
+                chunk = response.read(min(1 << 20, max_bytes - total + 1))
+                if not chunk:
+                    break
+                total += len(chunk)
+                if total > max_bytes:
+                    raise ValueError(f"response exceeded the {max_bytes}-byte safety limit: {url}")
+                chunks.append(chunk)
+            data = b"".join(chunks)
+        return data, response.status, dict(response.headers.items())
 
 
 def _cbor_uint(data: bytes, pos: int, additional: int) -> tuple[int, int]:
@@ -178,9 +196,11 @@ def load_source_slots(config: dict[str, Any], raw_dir: Path) -> tuple[list[int],
     path = Path(configured_path).expanduser().resolve() if configured_path else raw_dir / f"epoch-{config['epoch']}.slots.txt"
     url = f"{config['source_base_url'].rstrip('/')}/{config['epoch']}.slots.txt"
     if path.is_file():
+        if path.stat().st_size > MAX_SOURCE_INDEX_BYTES:
+            raise ValueError(f"cached source slot index exceeded the {MAX_SOURCE_INDEX_BYTES}-byte safety limit")
         data = path.read_bytes()
     else:
-        data, status, _ = http_bytes(url, timeout=180)
+        data, status, _ = http_bytes(url, timeout=180, max_bytes=MAX_SOURCE_INDEX_BYTES)
         if status != 200:
             raise ValueError(f"slots index returned HTTP {status}")
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -198,8 +218,14 @@ def load_source_slots(config: dict[str, Any], raw_dir: Path) -> tuple[list[int],
     if slots != sorted(set(slots)):
         raise ValueError("source slots index must be sorted and unique")
     start, end = int(config["start_slot"]), int(config["end_slot_exclusive"])
-    if not slots or slots[0] > start or slots[-1] < end - 1:
-        raise ValueError("pilot range lies outside the epoch slot index")
+    index_start = int(config.get("source_index_start_slot", start))
+    index_end = int(config.get("source_index_end_slot_exclusive", end))
+    if index_end <= index_start or start < index_start or end > index_end:
+        raise ValueError("pilot range lies outside the configured source-index epoch range")
+    if not slots or not any(index_start <= slot < index_end for slot in slots):
+        raise ValueError("source slot index contains no block slots in the configured epoch range")
+    if slots[0] < index_start - 1 or slots[-1] > index_end:
+        raise ValueError("source slot index extends beyond the configured epoch boundary allowance")
     return slots, digest, path
 
 

@@ -5,7 +5,7 @@ Milestones and supplementary checks mirror the Notion task tracker. Status below
 | ID | Milestone | Status | Local page |
 |---|---|---|---|
 | M1 | M1 — Môi trường & pipeline dữ liệu | Hoàn thành | [Open](./M1/README.md) |
-| M2 | M2 — Thu thập dữ liệu lịch sử | Chưa làm | [Open](./M2/README.md) |
+| M2 | M2 — Thu thập dữ liệu lịch sử | Đang làm | [Open](./M2/README.md) |
 | M3 | M3 — Phát hiện MEV & gán nhãn | Chưa làm | [Open](./M3/README.md) |
 | M4 | M4 — Đánh giá tác động nhân quả giao thức | Chưa làm | [Open](./M4/README.md) |
 | M5 | M5 — Bot fingerprinting & GNN | Chưa làm | [Open](./M5/README.md) |

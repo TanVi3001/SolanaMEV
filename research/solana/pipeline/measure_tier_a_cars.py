@@ -45,7 +45,16 @@ def start_slot(epoch: int, schedule: dict[str, Any]) -> int:
 def epoch_boundary_time(epoch: int, schedule: dict[str, Any], rpc_url: str) -> tuple[str, int]:
     base = start_slot(epoch, schedule)
     for offset in range(65):
-        block_time = rpc(rpc_url, "getBlockTime", [base + offset])
+        try:
+            block_time = rpc(rpc_url, "getBlockTime", [base + offset])
+        except RuntimeError as error:
+            # Public Solana RPC may report skipped slots as -32009 instead of
+            # returning null. They are not epoch-boundary timestamps; advance
+            # to the next slot while preserving all other RPC failures.
+            message = str(error).lower()
+            if "skipped" not in message and "missing in long-term storage" not in message:
+                raise
+            continue
         if block_time is not None:
             stamp = dt.datetime.fromtimestamp(int(block_time), dt.timezone.utc).isoformat()
             return stamp, base + offset

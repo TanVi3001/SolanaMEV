@@ -4,7 +4,7 @@
 
 **M1: Hoàn thành theo phạm vi có fallback được chấp thuận.** Cả năm subtasks đã có bằng chứng; M1-04 dùng public RPC cho cùng cửa sổ 2.000 slot vì Dune view-only. Dune-specific discrepancy vẫn chưa đo, và không được ghi như kết quả Dune. Quota, SSH/VPN, Slurm, GPU/MIG và hiệu chỉnh 48–60 MIG-hour vẫn thuộc S-05.
 
-**M2: Đang triển khai theo gate.** M2-03 đã hoàn tất pilot leader schedule cho ba epoch; M2-01 đã xác minh metadata/header CAR và slot index cho sáu epoch ứng viên nhưng chưa thu full epoch; M2-05 có planner/job-array/checkpoint/manifest và synthetic smoke. Chưa chốt cửa sổ Tier A/B vì S-01 còn mở; chưa chạy CAR array hoặc submit HPC vì S-05 chưa được xác minh. Xem [M2-01 evidence](pipeline/evidence/m2-01/README.md), [M2-03 evidence](pipeline/evidence/m2-03/README.md), [M2-05 evidence](pipeline/evidence/m2-05/README.md) và [J1 job guide](jobs/README.md).
+**M2: Đang triển khai theo gate.** M2-03 có pilot leader schedule cho ba epoch; M2-05 có planner/job-array/checkpoint và synthetic smoke; M2-01 preflight nguồn 6/6 epoch Tier A; M2-02 có sampling manifest cho 40 epoch và source preflight 40/40. M2-02 hiện có 1,728,000 slot mẫu (10% trong 40 epoch được chọn; 1.1461% trên toàn bộ frame 349 epoch), 2,955,840 slot buffer, nhưng chưa tải CAR body hay tạo Parquet. S-01 chưa chốt cửa sổ treatment; S-05 chưa xác minh HPC. Xem [M2-01 evidence](pipeline/evidence/m2-01/README.md), [M2-02 evidence](pipeline/evidence/m2-02/README.md), [M2-03 evidence](pipeline/evidence/m2-03/README.md), [M2-05 evidence](pipeline/evidence/m2-05/README.md) và [J1 job guide](jobs/README.md).
 
 ## Tiến độ pipeline
 

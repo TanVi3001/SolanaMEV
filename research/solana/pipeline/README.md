@@ -165,3 +165,9 @@ wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
   --raw-dir /work/solana/data/raw/epoch=1064/slot_range=459648000-459649999 `
   --slot-index /work/solana/data/raw/epoch=1064/slot_range=459648000-459649999/epoch-1064.slots.txt
 ```
+
+## M2-02 Tier-B sampling plan
+
+`tier_b_sampling.py` fixes a reproducible 40-epoch, two-stage sample for the requested 2025-02–2026-11 window. It ranks epochs and 64-slot clusters with SHA-256 and seed `20261113`, records each slot's inclusion probability, adds adjacent boundary clusters, validates public Old Faithful metadata/indexes, and compiles a bounded J1 plan. See the [M2-02 evidence note](evidence/m2-02/README.md) and [machine-readable report](evidence/m2-02/tier-b-sampling-manifest-20261113.json).
+
+The preflight passed for 40/40 selected epochs. The 10% rate applies within the 40 selected epochs; the realized rate across the full 349-epoch frame is 1.1461%. Boundary buffers are 2,955,840 slots and are excluded from the sample denominator. No CAR body, block response or Parquet was collected, and no Slurm job was submitted. S-01 treatment windows and S-05 UIT capacity remain unresolved, so this is a sampling/source plan and M2-02 remains waiting for verification.

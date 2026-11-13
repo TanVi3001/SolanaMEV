@@ -101,6 +101,9 @@ def plan_ranges(source_plan_path: Path, output_path: Path, unit_slots: int, max_
     normalized: list[dict[str, Any]] = []
     window_ids: set[str] = set()
     overlap_index: dict[int, list[tuple[int, int, str]]] = {}
+    source_config_path_cache: dict[str, Path] = {}
+    source_config_cache: dict[Path, tuple[int, str]] = {}
+    source_config_relative_path_cache: dict[Path, str] = {}
     for index, window in enumerate(windows):
         if not isinstance(window, dict):
             raise ValueError(f"windows[{index}] must be an object")
@@ -115,11 +118,27 @@ def plan_ranges(source_plan_path: Path, output_path: Path, unit_slots: int, max_
             raise ValueError(f"invalid epoch/slot range in window {window_id}")
         cohort_id = str(window.get("cohort_id") or window.get("stratum") or "default")
         stratum = str(window.get("stratum") or cohort_id)
-        config_path = source_config_path(str(window["source_config"]))
-        config = read_json(config_path)
-        if int(config.get("epoch", -1)) != epoch:
-            raise ValueError(f"window {window_id} epoch does not match its source config")
-        config_sha = sha256_file(config_path)
+        config_value = str(window["source_config"])
+        config_path = source_config_path_cache.get(config_value)
+        if config_path is None:
+            config_path = source_config_path(config_value)
+            source_config_path_cache[config_value] = config_path
+        cached = source_config_cache.get(config_path)
+        if cached is None:
+            config = read_json(config_path)
+            config_epoch = int(config.get("epoch", -1))
+            if config_epoch != epoch:
+                raise ValueError(f"window {window_id} epoch does not match its source config")
+            config_sha = sha256_file(config_path)
+            source_config_cache[config_path] = (config_epoch, config_sha)
+        else:
+            config_epoch, config_sha = cached
+            if config_epoch != epoch:
+                raise ValueError(f"window {window_id} epoch does not match its source config")
+        relative_config = source_config_relative_path_cache.get(config_path)
+        if relative_config is None:
+            relative_config = relative_config_path(config_path)
+            source_config_relative_path_cache[config_path] = relative_config
         span = (start, end, window_id)
         overlap_index.setdefault(epoch, []).append(span)
         normalized.append({
@@ -130,7 +149,7 @@ def plan_ranges(source_plan_path: Path, output_path: Path, unit_slots: int, max_
             "start_slot": start,
             "end_slot_exclusive": end,
             "requested_slots": end - start,
-            "source_config": relative_config_path(config_path),
+            "source_config": relative_config,
             "source_config_sha256": config_sha,
             "sampling_probability": window.get("sampling_probability"),
             "sampling_cluster_id": window.get("sampling_cluster_id"),
@@ -387,6 +406,8 @@ def prepare_range_config(item: dict[str, Any], data_root: Path, plan_hash: str) 
         raise ValueError(f"source config epoch changed for range {item['range_id']}")
     start = int(item["start_slot"])
     end = int(item["end_slot_exclusive"])
+    config.setdefault("source_index_start_slot", int(config["start_slot"]))
+    config.setdefault("source_index_end_slot_exclusive", int(config["end_slot_exclusive"]))
     config["start_slot"] = start
     config["end_slot_exclusive"] = end
     config["expected_window_slots"] = end - start
