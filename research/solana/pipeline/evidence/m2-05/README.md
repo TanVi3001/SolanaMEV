@@ -47,6 +47,25 @@ files after recording the compact JSON result. The report is control-flow
 evidence only; it contains no Solana observations and does not establish runtime
 performance or HPC capacity.
 
+## Revalidation — 2026-11-13
+
+A fresh run first exposed a stale synthetic source config: it omitted
+`start_slot` and `end_slot_exclusive`, which the current range-config builder
+uses to retain the source index bounds. The worker correctly refused to proceed
+with that invalid fixture. The smoke harness was fixed to provide valid source
+bounds and now asserts that each generated range config preserves them; the J1
+production path was not changed. The follow-up run passed all control-flow
+checks with Python 3.11.18 and PyArrow 26.0.1 in the existing `solmev.sif`.
+
+The new [rerun report](smoke-rerun-20261113.json) has SHA-256
+`228e8c07df644d4f90ac780d55df81bae903b953b3436aec401d53716524b633`.
+It confirms 25,000 synthetic slots split into 10,000/10,000/5,000 units,
+source-index bounds preserved, idempotent planning, overlap rejection,
+checkpoint retry/failed/resume, independent-unit completion, Parquet metadata
+and checksum verification, atomic publish, and done-unit skipping. It again
+made zero RPC calls and submitted zero Slurm jobs; it does not satisfy the
+real-range or S-05 acceptance gates.
+
 ## Gates and remaining work
 
 - **S-01 open:** final protocol dates, eligible epochs and Tier A/B windows have

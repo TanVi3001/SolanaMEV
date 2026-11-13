@@ -57,6 +57,22 @@ apptainer exec --cleanenv \
 The script has a 1-GiB minimum free-space guard and a 32-MiB slot-index limit.
 Do not use this source preflight as permission to collect full epochs.
 
+## Full-collection gate recheck — 2026-11-13
+
+A fresh local capacity read reported 32,774,672,384 bytes free on E: (PowerShell
+`Get-PSDrive -Name E`). The smallest of the six candidate CARs is epoch 1064 at
+465,879,819,491 bytes, about 14.21 times that free space; the other five are
+larger. The earlier 6/6 result is only metadata/header/index preflight, and no
+CAR body, Tier-A range, or Tier-A Parquet was downloaded or created.
+
+The machine-readable recheck is
+[`collection-gate-recheck-20261113.json`](collection-gate-recheck-20261113.json).
+S-01 has not established the validator-level BAM treatment start or approved a
+final Tier-A manifest, and S-05 has not verified UIT quota/runtime. The result
+is therefore **NO-GO for full-epoch local ingest**; M2-01 remains
+**Chờ kiểm chứng**. Do not interpret a successful preflight as permission to
+start a full CAR transfer.
+
 ## Why M2-01 remains pending
 
 - **S-01 is still open.** The date-to-epoch mapping places 2025-09-25 in epoch

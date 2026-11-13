@@ -1,0 +1,24 @@
+{
+  "schema_version": "m2-01.collection-gate-recheck.v1",
+  "measured_at_utc": "2026-11-13T16:04:25Z",
+  "measurement_method": "PowerShell Get-PSDrive -Name E",
+  "e_drive_free_bytes": 32774672384,
+  "candidate_car_sizes_bytes": {
+    "854": 603146347310,
+    "1020": 1083582470456,
+    "1024": 919599891804,
+    "1037": 745801651345,
+    "1053": 627293342751,
+    "1064": 465879819491
+  },
+  "smallest_candidate_epoch": 1064,
+  "smallest_candidate_car_to_free_space_ratio": 14.21,
+  "six_epoch_metadata_preflight_passed": true,
+  "full_car_bodies_downloaded": false,
+  "tier_a_block_ranges_collected": 0,
+  "tier_a_parquet_files_created": 0,
+  "s01": "BAM per-validator treatment start remains unknown; no final Tier-A window manifest approved.",
+  "s05": "UIT account, storage quota, Slurm limits, and Apptainer/GPU profile remain unverified.",
+  "decision": "NO_GO_FOR_FULL_EPOCH_LOCAL_INGEST",
+  "interpretation": "Metadata/source preflight is not a collection authorization. Even the smallest candidate CAR exceeds current E: free space; full collection also requires S-01 scope and S-05 capacity gates."
+}

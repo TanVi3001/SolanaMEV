@@ -1,0 +1,51 @@
+{
+  "authentication": "none; no API key or authorization header sent",
+  "finished_at_utc": "2026-11-13T15:59:32.576316+00:00",
+  "interpretation": "Endpoint connectivity and response schema only. A response is not treated as a complete, independently validated schedule unless all assigned slots, including slots without blocks, are documented and verified.",
+  "probes": [
+    {
+      "error": "TimeoutError: timed out",
+      "error_type": "url_error",
+      "finished_at_utc": "2026-11-13T15:59:14.549205+00:00",
+      "started_at_utc": "2026-11-13T15:59:08.510279+00:00",
+      "url": "http://186.233.184.235:8080/status.json"
+    },
+    {
+      "error": "TimeoutError: timed out",
+      "error_type": "url_error",
+      "finished_at_utc": "2026-11-13T15:59:20.559947+00:00",
+      "started_at_utc": "2026-11-13T15:59:14.549237+00:00",
+      "url": "http://186.233.184.235:8080/perf/leaders.json?epoch=1020"
+    },
+    {
+      "error": "TimeoutError: timed out",
+      "error_type": "url_error",
+      "finished_at_utc": "2026-11-13T15:59:26.567458+00:00",
+      "started_at_utc": "2026-11-13T15:59:20.560048+00:00",
+      "url": "http://186.233.184.235:8080/perf/leaders.json?epoch=1024"
+    },
+    {
+      "error": "TimeoutError: timed out",
+      "error_type": "url_error",
+      "finished_at_utc": "2026-11-13T15:59:32.576275+00:00",
+      "started_at_utc": "2026-11-13T15:59:26.567499+00:00",
+      "url": "http://186.233.184.235:8080/perf/slots.json?from=440640000&to=440640010"
+    }
+  ],
+  "provider": "Pipe Network Solana mainnet",
+  "request_bounds": {
+    "epoch_queries": [
+      1020,
+      1024
+    ],
+    "max_body_bytes_per_response": 16384,
+    "request_count": 4,
+    "slot_range_query": [
+      440640000,
+      440640010
+    ],
+    "timeout_seconds_per_request": 6.0
+  },
+  "schema_version": "m2-03.pipe-leader-endpoint-probe.v1",
+  "started_at_utc": "2026-11-13T15:59:08.510251+00:00"
+}

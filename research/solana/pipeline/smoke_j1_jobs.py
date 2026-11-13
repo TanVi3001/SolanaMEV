@@ -49,7 +49,12 @@ def main() -> int:
             source_config = root / "source-config.json"
             source_plan = root / "source-windows.json"
             compiled_plan = root / "job-plan.json"
-            write_json(source_config, {"schema_version": "smoke-source-config.v1", "epoch": 77})
+            write_json(source_config, {
+                "schema_version": "smoke-source-config.v1",
+                "epoch": 77,
+                "start_slot": 77_000_000,
+                "end_slot_exclusive": 77_025_000,
+            })
             write_json(source_plan, {
                 "schema_version": "j1.source-windows.v1",
                 "plan_id": "offline-j1-smoke",
@@ -96,13 +101,19 @@ def main() -> int:
             if not overlap_rejected:
                 raise AssertionError("overlapping windows were not rejected")
 
-            failures_remaining = {plan["units"][0]["ranges"][0]["range_id"]: 1,
-                                  plan["units"][1]["ranges"][0]["range_id"]: 1}
+            observed_source_index_bounds: set[tuple[int, int]] = set()
 
             def synthetic_worker_run(command, **kwargs):
                 config_path = Path(command[command.index("--config") + 1])
                 runtime_config = json.loads(config_path.read_text(encoding="utf-8"))
                 range_start = int(runtime_config["start_slot"])
+                source_index_bounds = (
+                    int(runtime_config["source_index_start_slot"]),
+                    int(runtime_config["source_index_end_slot_exclusive"]),
+                )
+                if source_index_bounds != (77_000_000, 77_025_000):
+                    raise AssertionError("runtime config did not preserve the source index bounds")
+                observed_source_index_bounds.add(source_index_bounds)
                 remaining = failures_remaining.get(range_start, 0)
                 if remaining:
                     failures_remaining[range_start] = remaining - 1
@@ -161,7 +172,11 @@ def main() -> int:
 
             task2_rc = invoke(j1_jobs.run_unit, compiled_plan, 2, data_root, 3)
             if task2_rc != 0:
-                raise AssertionError("an independent array unit did not complete after another failed")
+                task2_state_path, _ = j1_jobs.state_paths(data_root, plan["plan_sha256"], plan["units"][2]["unit_id"])
+                raise AssertionError(
+                    "an independent array unit did not complete after another failed: "
+                    f"{j1_jobs.read_json(task2_state_path)}"
+                )
             task0_resume_rc = invoke(j1_jobs.run_unit, compiled_plan, 0, data_root, 3)
             task1_resume_rc = invoke(j1_jobs.run_unit, compiled_plan, 1, data_root, 3)
             if task0_resume_rc != 0 or task1_resume_rc != 0:
@@ -181,6 +196,8 @@ def main() -> int:
             staging_dirs = list((data_root / "derived" / "j1_ranges" / ".staging" / f"plan={plan['plan_sha256']}").glob("*.tmp"))
             if len(final_ranges) != 3 or len(staging_dirs) < 2:
                 raise AssertionError("atomic final range publication or failed-attempt staging preservation did not occur")
+            if observed_source_index_bounds != {(77_000_000, 77_025_000)}:
+                raise AssertionError("smoke did not verify preserved source index bounds")
 
             report = {
                 "schema_version": "m2-05.synthetic-smoke.v1",
@@ -203,6 +220,7 @@ def main() -> int:
                     "failed_staging_dirs_preserved_for_inspection": True,
                     "completed_unit_rerun_skipped": True,
                     "pending_ids_empty_after_completion": True,
+                    "source_index_bounds_preserved": True,
                 },
                 "attempt_counts": {
                     "unit0_after_retry": after_rerun["attempts"],

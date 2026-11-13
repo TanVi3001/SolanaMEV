@@ -258,3 +258,35 @@ the [stake-meta parser](https://github.com/marinade-finance/solana-snapshot-pars
 the [validator-meta parser](https://github.com/marinade-finance/solana-snapshot-parser/blob/80676f563d29e43216ea15fe0eb69be65c36c4ce/snapshot-parser-validator-cli/src/validator_meta.rs),
 and the [schedule parser](https://github.com/marinade-finance/solana-snapshot-parser/blob/80676f563d29e43216ea15fe0eb69be65c36c4ce/snapshot-parser-validator-cli/src/leader_schedule.rs).
 This is a schema/vintage feasibility probe, not schedule reconstruction.
+
+## Pipe public performance endpoint check — 2026-11-13
+
+Pipe's service documentation advertises no-key endpoints for leader and slot
+performance, describing produced and skipped slots by epoch/slot. This is a
+potential lead, but the documentation does not establish that the endpoint
+returns the assigned leader for every slot, including slots with no produced
+block. A bounded probe sent no API key and requested only the status file,
+epochs 1020/1024, and slots 440,640,000–440,640,010; all four requests timed out
+after six seconds. No response body or schema was observed. Therefore the
+service is not yet counted as a usable source and does not change M2-03 status.
+
+Reproduce with the existing E-backed SIF:
+
+```powershell
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain/research/solana:/work/solana `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  /opt/venv/bin/python /work/solana/pipeline/probe_pipe_leader_endpoint.py `
+  --epochs 1020 1024 --slot-start 440640000 --slot-end 440640010 `
+  --timeout-seconds 6 `
+  --report /work/solana/pipeline/evidence/m2-03/pipe-leader-endpoint-probe-20261113.json
+```
+
+The compact report is [here](pipe-leader-endpoint-probe-20261113.json),
+SHA-256 `aed46519567e23dfe4dbbfa95cf270da121441cf4fd6a34e45efca3af2cfa4f8`.
+The probe implementation is
+[`probe_pipe_leader_endpoint.py`](../../probe_pipe_leader_endpoint.py).
+Pipe's [service page](https://pipe.network/solana/services/perf-stats) lists
+the endpoint in its free tier; its [endpoint guide](https://pipe.network/dashboard/docs/solana)
+also documents the free tier's request/data limits. No paid plan or credential
+was used.

@@ -134,6 +134,15 @@ leader to skipped slots. See
 
 Alternative public RPC availability was also checked: unauthenticated Ankr and Alchemy docs-demo calls for e1020 returned HTTP 403 (no schedule result), while the earlier OnFinality call returned 429. These are access/rate-limit responses, not evidence that schedules are absent. The paid Trawl service is not treated as a free independent source. See the [probe report](evidence/m2-03/alternative-rpc-probe-20261113.json); M2-03 remains waiting for the final window list and a usable source for missing epochs.
 
+Pipe documents free/no-key leader and slot performance endpoints, so it was
+checked as an additional public lead. A bounded probe of service status,
+epochs 1020/1024, and an 11-slot range timed out on all four requests; no
+response schema or slot map was observed. The docs also do not establish a
+complete assigned-leader map for unproduced slots. See the
+[probe report](evidence/m2-03/pipe-leader-endpoint-probe-20261113.json) and
+[bounded source review](evidence/m2-03/alternative-schedule-source-review-20261113.md).
+M2-03 remains waiting for an accessible, complete source and the final window list.
+
 ## M2-05 J1 job array, checkpoint and manifest
 
 `j1_jobs.py` compiles a reviewed source-window manifest into deterministic
@@ -144,10 +153,13 @@ before publishing each `.tmp` range directory by atomic rename. See the [job
 runner guide](../jobs/README.md) and [M2-05 evidence note](evidence/m2-05/README.md).
 
 The offline smoke passed using only synthetic rows and a stub worker subprocess;
-it made no RPC calls and submitted no HPC jobs. It validates retry/resume and
-the output publisher, not real-source throughput or cluster behavior. The real
-source windows remain unapproved pending S-01, and UIT Slurm/storage/Apptainer
-remain unverified pending S-05. M2-05 is therefore waiting for verification.
+it made no RPC calls and submitted no HPC jobs. A fresh revalidation found and
+fixed a stale smoke fixture that omitted source index bounds; the rerun now
+asserts that those bounds survive range splitting. It validates retry/resume
+and the output publisher, not real-source throughput or cluster behavior. See
+the [rerun report](evidence/m2-05/smoke-rerun-20261113.json). The real source
+windows remain unapproved pending S-01, and UIT Slurm/storage/Apptainer remain
+unverified pending S-05. M2-05 is therefore waiting for verification.
 
 ## M2-01 Tier-A source preflight
 
@@ -163,6 +175,10 @@ activation/validator adoption or approved final windows; the M2-03 leader
 schedule source is unavailable for draft epochs 1020 and 1024; and S-05 has not
 verified enough HPC capacity for the multi-terabyte full-epoch collection.
 M2-01 remains waiting for verification, not collected.
+
+A fresh E: capacity check found 32,774,672,384 bytes free, versus
+465,879,819,491 bytes for the smallest candidate CAR (epoch 1064). No full CAR
+was downloaded; see the [collection gate recheck](evidence/m2-01/collection-gate-recheck-20261113.json).
 
 To independently rerun the local checksum, slot-coverage, signature-uniqueness and Parquet audit on the prepared WSL2 / Apptainer environment:
 
@@ -262,3 +278,13 @@ to node-identity join, and the pinned schedule parser reads the earlier
 exact schedule input; no full sidecar or snapshot was downloaded. See the
 [prefix report](evidence/m2-03/stake-sidecar-prefix-probe-20261113.json) and
 [source review](evidence/m2-03/alternative-schedule-source-review-20261113.md).
+
+## Latest M2 offline QC checkpoint — 2026-11-13
+
+The latest labeled QC run verifies the M2-01 capacity report, M2-02 40-epoch
+manifest, new M2-03 Pipe probe, M2-04 validator panels, and M2-05 synthetic
+smoke rerun. It still reports 0 Tier-A/Tier-B block ranges and Parquets, so
+M2-06 remains partial; the only slot-range row is the M1 baseline. See the
+[QC report](evidence/m2-06/m2-06-data-quality-20261113-m2-goal-checkpoint.json),
+[range table](evidence/m2-06/m2-06-quality-by-range-20261113-m2-goal-checkpoint.csv),
+and [evidence note](evidence/m2-06/README.md).

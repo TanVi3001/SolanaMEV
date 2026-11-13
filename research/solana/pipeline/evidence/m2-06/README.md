@@ -135,3 +135,36 @@ wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
   /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
   python /repo/research/solana/pipeline/m2_06_qc.py --run-label client-bam-jito-crosscheck
 ```
+
+## M2 goal-checkpoint QC — 2026-11-13
+
+The latest offline run rechecked the existing M1 pilot, three M2-03 leader
+epochs, both M2-04 panels and their overlap, the 40-epoch Tier-B manifest, the
+new M2-01 capacity gate, the Pipe endpoint probe, and the M2-05 smoke rerun.
+It verifies 5 M1 Parquets and 6 leader Parquets. The M2 stage table records:
+
+| Subtask | Latest QC evidence | Still unavailable |
+| --- | --- | --- |
+| M2-01 Tier A | 6/6 draft CAR/index preflights; E free 32,774,672,384 B; smallest CAR 465,879,819,491 B (14.21× free) | 0 full CAR bodies, 0 Tier-A ranges/Parquets; no local full-epoch ingest |
+| M2-02 Tier B | 40/40 selected source checks; seeded manifest integrity | 0 block responses/Parquets; no Dune export |
+| M2-03 leaders | 3 epochs / 1,296,000 schedule rows; 849/849 sampled producer identities match | e1020/e1024 unresolved; e1064 count delta −590; Pipe probe timed out 4/4 |
+| M2-04 BAM history | 699-account panel 32.39% status coverage; 3,711-account panel 28.55% | e854 remains unknown; no eligible DiD cohort |
+| M2-05 J1 | Synthetic revalidation passed; source index bounds asserted; 0 RPC / 0 Slurm | No real range or HPC job |
+| M2-06 block-data QC | M1 baseline row still verified | 0 Tier-A/B ranges; M2 missingness, DEX coverage and Dune differences are not assessable |
+
+The report remains
+`partial_waiting_for_tier_a_and_tier_b_block_parquet`; this QC does not imply
+M2 collection or acceptance. Its quality-by-range CSV has only the M1
+2,000-slot baseline row.
+
+- [QC JSON](m2-06-data-quality-20261113-m2-goal-checkpoint.json), SHA-256 `1e982859a51f2958cbdac875b731bedcb944c6c615f4ab805116de9176d6ac3a`.
+- [Quality-by-range CSV](m2-06-quality-by-range-20261113-m2-goal-checkpoint.csv), SHA-256 `102c615bb16ba9d715d3e25d99629ddf4315621c03741846df4240f90370124c`.
+
+Reproduce with the existing E-backed SIF; this reads local artifacts only:
+
+```powershell
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  python /repo/research/solana/pipeline/m2_06_qc.py --run-label m2-goal-checkpoint
+```

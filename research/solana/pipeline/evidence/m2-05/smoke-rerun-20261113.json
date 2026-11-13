@@ -1,0 +1,35 @@
+{
+  "attempt_counts": {
+    "unit0_after_retry": 2,
+    "unit1_after_failed_then_resume": 2
+  },
+  "checks": {
+    "attempt_limit_checkpoint_failed": true,
+    "completed_unit_rerun_skipped": true,
+    "cross_cohort_overlap_rejected": true,
+    "failed_staging_dirs_preserved_for_inspection": true,
+    "independent_unit_can_complete": true,
+    "pending_ids_empty_after_completion": true,
+    "plan_rerun_idempotent": true,
+    "real_range_publisher_atomic_rename_and_parquet_checks": true,
+    "retry_resumes_without_duplicate_final_range": true,
+    "source_index_bounds_preserved": true,
+    "transient_failure_checkpoint_retry": true,
+    "unit_size_10000": true
+  },
+  "external_rpc_calls": 0,
+  "finished_at_utc": "2026-11-13T15:57:58.403316+00:00",
+  "interpretation": "Control-flow smoke only; no Solana data, RPC response, HPC resource, or research result was produced.",
+  "plan_sha256": "c519e1bcccb382d9ec70dcfcd45d357e6a85fc489488bb9d18a35557914b1c11",
+  "runtime": {
+    "pyarrow": "26.0.1",
+    "python": "3.11.18"
+  },
+  "schema_version": "m2-05.synthetic-smoke.v1",
+  "scratch_cleanup": "TemporaryDirectory removed its own synthetic files after checks",
+  "slurm_jobs_submitted": 0,
+  "started_at_utc": "2026-11-13T15:57:54.821750+00:00",
+  "status": "passed",
+  "synthetic_only": true,
+  "synthetic_source_plan_sha256": "54339a54084d2d5110dccd06f31917dd0c2415b595b1d097089a70ba3ab24153"
+}

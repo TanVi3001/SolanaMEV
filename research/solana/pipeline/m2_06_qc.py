@@ -191,6 +191,23 @@ def inspect_supplementary_source_probes() -> dict[str, Any]:
     if any(marker not in semantics_audit_text for marker in required_semantics):
         raise ValueError("M2-04 BAM-status source audit is missing required measurement limits")
 
+    pipe_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-03/pipe-leader-endpoint-probe-20261113.json"
+    pipe_report = read_json(pipe_path)
+    pipe_integrity = verify_report_sidecar(pipe_path)
+    pipe_script = REPO_ROOT / "research/solana/pipeline/probe_pipe_leader_endpoint.py"
+    pipe_probes = pipe_report["probes"]
+    pipe_timeout_count = sum(
+        "TimeoutError" in str(row.get("error", "")) or row.get("error_type") == "timeout"
+        for row in pipe_probes
+    )
+    if (
+        pipe_report.get("authentication") != "none; no API key or authorization header sent"
+        or pipe_report.get("request_bounds", {}).get("request_count") != 4
+        or len(pipe_probes) != 4
+        or pipe_timeout_count != 4
+    ):
+        raise ValueError("M2-03 Pipe endpoint probe no longer matches its bounded unauthenticated timeout report")
+
     return {
         "m2_03_snapshot_object_catalog": {
             "status": "metadata_catalog_integrity_verified",
@@ -255,6 +272,16 @@ def inspect_supplementary_source_probes() -> dict[str, Any]:
             "status": "primary_source_semantics_and_alternate_source_audit_recorded",
             "source_audit": record_source(semantics_audit_path),
             "interpretation_limit": "Official sources define a configurable rate threshold and previous-epoch recording; available alternate public archives do not establish an independent e854 validator treatment history.",
+        },
+        "m2_03_pipe_public_endpoint_probe": {
+            "status": "bounded_probe_integrity_verified_endpoint_unavailable",
+            "integrity": pipe_integrity,
+            "probe_implementation": record_source(pipe_script),
+            "request_count": len(pipe_probes),
+            "timeout_count": pipe_timeout_count,
+            "authentication": pipe_report["authentication"],
+            "response_schema_observed": False,
+            "interpretation_limit": "Pipe documents a free/no-key performance API, but the probe returned no payload and the documentation does not establish a complete assigned-leader map for slots without blocks.",
         },
     }
 
@@ -358,25 +385,60 @@ def inspect_stage_gates(
     m2_03_crosscheck: dict[str, Any],
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     m2_01_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-01/source-preflight-20261113.json"
+    m2_01_gate_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-01/collection-gate-recheck-20261113.json"
     m2_02_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-02/tier-b-sampling-manifest-20261113.json"
-    m2_05_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-05/smoke-run-20261113.json"
+    m2_05_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-05/smoke-rerun-20261113.json"
     m2_01, m2_02, m2_05 = (read_json(p) for p in (m2_01_path, m2_02_path, m2_05_path))
+    m2_01_gate = read_json(m2_01_gate_path)
+    m2_01_gate_integrity = verify_report_sidecar(m2_01_gate_path)
+    m2_05_integrity = verify_report_sidecar(m2_05_path)
     tier_a_preflight_passed = sum(
         row["car_metadata_and_header_check"]["status"] == "passed"
         and row["slot_index"]["status"] == "format_and_range_validated"
         for row in m2_01["results"]
     )
+    measured_min_car = min(
+        int(row["car_metadata_and_header_check"]["car_size_bytes_observed"])
+        for row in m2_01["results"]
+    )
+    reported_min_car = int(
+        m2_01_gate.get("candidate_car_sizes_bytes", {}).get(
+            str(m2_01_gate.get("smallest_candidate_epoch")), -1
+        )
+    )
+    if (
+        m2_01_gate.get("decision") != "NO_GO_FOR_FULL_EPOCH_LOCAL_INGEST"
+        or m2_01_gate.get("full_car_bodies_downloaded") is not False
+        or m2_01_gate.get("tier_a_block_ranges_collected") != 0
+        or m2_01_gate.get("tier_a_parquet_files_created") != 0
+        or reported_min_car != measured_min_car
+    ):
+        raise ValueError("M2-01 collection gate report disagrees with source preflight or collection state")
+    if (
+        m2_05.get("status") != "passed"
+        or m2_05.get("synthetic_only") is not True
+        or m2_05.get("external_rpc_calls") != 0
+        or m2_05.get("slurm_jobs_submitted") != 0
+        or m2_05.get("checks", {}).get("source_index_bounds_preserved") is not True
+    ):
+        raise ValueError("M2-05 synthetic rerun is incomplete or not control-flow-only")
     tier_b_preflight = m2_02["source_preflight"]
     stage_rows = [
-        {"stage": "M2-01 Tier A", "quality_state": "source_preflight_only", "evidence": f"{tier_a_preflight_passed}/{len(m2_01['results'])} draft CAR/index checks passed", "block_data_ranges_collected": 0, "parquet_files": 0, "limitation": "S-01 and S-05 open; no full CAR bodies or approved treatment windows"},
+        {"stage": "M2-01 Tier A", "quality_state": "source_preflight_only_no_go_for_local_full_epoch", "evidence": f"{tier_a_preflight_passed}/{len(m2_01['results'])} draft CAR/index checks passed; E free {m2_01_gate['e_drive_free_bytes']:,} B; smallest CAR {measured_min_car:,} B ({m2_01_gate['smallest_candidate_car_to_free_space_ratio']}x free)", "block_data_ranges_collected": 0, "parquet_files": 0, "limitation": "S-01 and S-05 open; local free space is below every full CAR size; no full CAR bodies or approved treatment windows"},
         {"stage": "M2-02 Tier B", "quality_state": "sample_and_source_preflight_only", "evidence": f"{tier_b_preflight['passed_epoch_count']}/{tier_b_preflight['candidate_epoch_count']} selected epoch source checks passed", "block_data_ranges_collected": 0, "parquet_files": 0, "limitation": "Sampling manifest only; no Tier-B block responses or Parquet"},
         {"stage": "M2-03 leader schedule", "quality_state": "pilot_parquet_verified", "evidence": f"{len(leaders)} epochs; {sum(row['scheduled_slots'] for row in leaders):,} leader-slot rows; external producer sample {m2_03_crosscheck['matched_n']}/{m2_03_crosscheck['sampled_n']} identities; e1064 block-count delta {m2_03_crosscheck['epochs'][-1]['api_minus_old_faithful_in_epoch_block_slots']}", "block_data_ranges_collected": 0, "parquet_files": sum(len(row['artifacts']) for row in leaders), "limitation": "Leader assignment and archive presence only; e1020/e1024 missing and no transaction coverage"},
         {"stage": "M2-04 validator history", "quality_state": "aggregate_coverage_verified", "evidence": f"{m2_04_current['panel']['total_n']} current accounts ({m2_04_current['coverage']['status_observed_rate']:.2%}) plus {m2_04_program['panel']['total_n']} program accounts ({m2_04_program['coverage']['status_observed_rate']:.2%}); e854 remains unknown across expanded panel", "block_data_ranges_collected": 0, "parquet_files": 0, "limitation": "History coverage is incomplete; no DiD cohorts are eligible"},
-        {"stage": "M2-05 J1 worker", "quality_state": "synthetic_control_flow_only", "evidence": f"smoke status {m2_05['status']}; external RPC {m2_05['external_rpc_calls']}; Slurm {m2_05['slurm_jobs_submitted']}", "block_data_ranges_collected": 0, "parquet_files": 0, "limitation": "No real archive range or HPC run"},
+        {"stage": "M2-05 J1 worker", "quality_state": "synthetic_control_flow_revalidated", "evidence": f"smoke status {m2_05['status']}; source bounds preserved; external RPC {m2_05['external_rpc_calls']}; Slurm {m2_05['slurm_jobs_submitted']}", "block_data_ranges_collected": 0, "parquet_files": 0, "limitation": "No real archive range or HPC run"},
         {"stage": "M1-03 2,000-slot pilot", "quality_state": "pilot_qc_passed_baseline_only", "evidence": f"{m1_pilot['qc']['slot_count_processed']:,} slots; {m1_pilot['qc']['decoded_swap_count']:,} decoded CPMM swaps", "block_data_ranges_collected": 1, "parquet_files": len(m1_pilot["parquet_current_integrity_checks"]), "limitation": "M1 feasibility pilot, not a sampled Tier-A/Tier-B research epoch"},
     ]
-    source_files = [record_source(path) for path in (m2_01_path, m2_02_path, m2_05_path)]
-    return stage_rows, {"m2_01": m2_01, "m2_02": m2_02, "m2_05": m2_05, "evidence_files": source_files}
+    source_files = [record_source(path) for path in (m2_01_path, m2_01_gate_path, m2_02_path, m2_05_path)]
+    return stage_rows, {
+        "m2_01": m2_01,
+        "m2_01_collection_gate": {"report": m2_01_gate_integrity, "measurement": m2_01_gate},
+        "m2_02": m2_02,
+        "m2_05": {"report": m2_05_integrity, "smoke": m2_05},
+        "evidence_files": source_files,
+    }
 
 
 def verify_m2_04_panel(summary_path: Path) -> tuple[dict[str, Any], dict[str, Any]]:
