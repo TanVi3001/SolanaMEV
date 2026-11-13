@@ -1,34 +1,107 @@
 ﻿# SolanaMEV
 
-GitHub repository: [TanVi3001/SolanaMEV](https://github.com/TanVi3001/SolanaMEV).
+Mã nguồn, tài liệu nghiên cứu và bằng chứng tái lập cho project Solana MEV. Repo tổ chức theo milestone Notion và giữ rõ ranh giới giữa kết quả đã đo với kế hoạch/dự toán.
 
-## Repository map
+**GitHub:** [TanVi3001/SolanaMEV](https://github.com/TanVi3001/SolanaMEV) · **Private repository**
 
-- The task tree mirrors the Notion tracker: [task index](tasks/README.md), [M1 outputs](tasks/M1/README.md), and milestone folders M2–M7 plus supplementary checks S.
-- Project scope and research boundaries: [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
-- Repository working rules: [AGENTS.md](AGENTS.md).
-- Source and runtime implementation: research/solana/.
-- Large raw data, Parquet, local cache, and container images stay outside Git.
+## Tiến độ
 
-## Hướng nghiên cứu hiện tại
+Snapshot theo task tracker ngày 13/11/2026; Notion là nguồn chuẩn cho trạng thái mới nhất.
 
-Project chuyển trọng tâm sang nghiên cứu MEV trên Solana. Bản đánh giá proposal đã hoàn tất ngày 02/11/2026; chưa bắt đầu triển khai detector, causal study hay replay engine.
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| M1 — Môi trường và pipeline | Hoàn thành theo phạm vi đã ghi nhận | M1-01 đến M1-05 có trang kết quả và liên kết bằng chứng. |
+| M1-03 — CAR pilot | Pilot 2.000 slot đã chạy | 1.988 block, 12 slot không có block, 0 lỗi fetch/parse; decoder chưa bao phủ mọi DEX. |
+| M1-04 — Đối chiếu nguồn | Public RPC fallback | Dune view-only; chưa có kết quả SQL hoặc discrepancy Dune-specific. |
+| M1-05 — Tài nguyên | Đo local và dự toán M2 | Quota, SSH/VPN, Slurm, GPU/MIG UIT chưa xác minh; theo dõi tại S-05. |
+| M2–M7 | Chưa triển khai | Các thư mục là khung kế hoạch, không phải kết quả. |
 
-- Paper gốc được giữ trong thư mục Paper bên ngoài repository; không commit vào repo này.
-- Bản đánh giá proposal: [proposal assessment](research/solana/proposal-assessment-2026-11-02.md)
-- Bài thực hành đọc một transaction Solana: [day 02](research/solana/learning/day02/solana_day02_transaction_analysis.md)
-- Môi trường chạy Apptainer và hướng dẫn tái lập: [SolMEV environment](research/solana/environment/README.md)
+Nghiên cứu hiện ở giai đoạn feasibility. Repo chưa tuyên bố research gap đã xác nhận, detector có ground truth, nhãn mù đôi, hay causal effect.
 
-## Điểm xuất phát được đề xuất
+## Cây thư mục
 
-Bắt đầu bằng một feasibility gate khoảng hai tuần cho dữ liệu BAM và adoption theo validator/epoch. Trước khi mở rộng sang causal study, cần kiểm tra coverage lịch sử, thời điểm treatment, mapping leader sang block thực tế, chất lượng metadata, quyền sử dụng dữ liệu, khả năng tạo control group và cỡ mẫu/MDE.
+Tóm tắt nội dung được quản lý trong Git. Các README cấp thư mục chứa chi tiết chạy và đường dẫn bằng chứng.
 
-Proposal ban đầu gộp nhiều câu hỏi: đo sandwich/sniping, phân tích bot, ước lượng tác động protocol và mô phỏng mitigation. Bản đánh giá khuyến nghị thu hẹp trước; leader schedule không tự tạo ra phân bổ ngẫu nhiên và on-chain wallet cluster không chứng minh danh tính operator. Chưa có căn cứ để tuyên bố novelty hoặc kết luận causal effect.
+    SolanaMEV/
+    ├── README.md
+    ├── PROJECT_BRIEF.md                 # Mục tiêu, phạm vi và ranh giới nghiên cứu
+    ├── AGENTS.md                        # Quy ước làm việc
+    ├── .gitignore
+    ├── .gitattributes
+    ├── tasks/
+    │   ├── README.md                    # Snapshot milestone và task bổ sung
+    │   ├── M1/
+    │   │   ├── README.md                # Bảng overview output M1
+    │   │   ├── M1-01.md                 # Runtime Apptainer
+    │   │   ├── M1-02.md                 # Registry program ID
+    │   │   ├── M1-03.md                 # CAR reader và pilot
+    │   │   ├── M1-04.md                 # Đối chiếu RPC / Dune
+    │   │   └── M1-05.md                 # Đo tài nguyên local
+    │   ├── M2/README.md
+    │   ├── M3/README.md
+    │   ├── M4/README.md
+    │   ├── M5/README.md
+    │   ├── M6/README.md
+    │   ├── M7/README.md
+    │   └── S/README.md                  # Xác minh nguồn và hạ tầng
+    └── research/solana/
+        ├── README.md                    # Research handoff và tiến độ
+        ├── proposal-assessment-2026-11-02.md
+        ├── environment/
+        │   ├── README.md
+        │   ├── BUILD_STATUS.md
+        │   ├── pyproject.toml, uv.lock
+        │   ├── solmev.def, build.sh
+        │   ├── activate-solana-env.ps1
+        │   ├── activate-solana-wsl.sh
+        │   └── smoke scripts
+        ├── programs/
+        │   ├── README.md, registry.json
+        │   ├── verify_programs.py
+        │   └── evidence/                 # Program và transaction mẫu
+        ├── pipeline/
+        │   ├── README.md
+        │   ├── run_pilot.py, car_reader.py
+        │   ├── decoders.py, schemas.py
+        │   ├── configs/
+        │   ├── audit_pilot.py
+        │   ├── measure_storage.py, measure_tier_a_cars.py
+        │   ├── plan_storage.py, plan_m2_resources.py
+        │   └── validation/               # RPC/Dune comparison
+        ├── learning/
+        │   └── day02–day10/              # Bài thực hành và toy fixtures
+        ├── validation/
+        │   ├── explorer-ui-20261113/
+        │   ├── M1-03 và M1-04 reports
+        │   └── M1-05 measurements/projections
+        └── data/
+            ├── README.md
+            └── .gitignore                # raw/ và derived/ lớn lưu local
 
-## Ranh giới bằng chứng
+## Bắt đầu
 
-Bài thực hành day 02 đọc một giao dịch game Solana đã finalized. Nó không phải candidate MEV, nhãn sandwich hay ground truth. Không có reviewer độc lập hoặc nhãn mù đôi được ghi nhận cho hướng Solana.
+1. Đọc [PROJECT_BRIEF.md](PROJECT_BRIEF.md) và [đánh giá proposal](research/solana/proposal-assessment-2026-11-02.md).
+2. Xem [task index](tasks/README.md) và [output overview M1](tasks/M1/README.md).
+3. Chuẩn bị runtime theo [hướng dẫn môi trường](research/solana/environment/README.md).
+4. Đọc [pipeline README](research/solana/pipeline/README.md) trước khi chạy ingestion.
 
-## Repo Ethereum cũ
+Pilot hiện bao phủ epoch 1064, slot 459648000–459649999. CAR khoảng 466 GB được đọc theo HTTP range và checkpoint, không tải toàn bộ file. Hướng dẫn environment/pipeline ghi rõ lệnh và điều kiện tái lập.
 
-Repo Ethereum đã được lưu trên GitHub tại [TanVi3001/sandwich-verification](https://github.com/TanVi3001/sandwich-verification) trước khi xóa checkout cục bộ. Các file nghiên cứu Solana cần tiếp tục dùng nằm trong thư mục research/solana này. Paper gốc vẫn được giữ ở thư mục Paper bên ngoài.
+## Bằng chứng và giới hạn
+
+- M1-04 dùng finalized public RPC làm fallback; không được gọi đây là kết quả Dune.
+- Decoder hiện xử lý một phạm vi instruction Raydium CPMM. Candidate ở program khác hoặc thiếu dữ liệu được giữ là unsupported/unknown.
+- Giao dịch trong bài học chỉ là ví dụ đọc dữ liệu, không phải nhãn MEV hay ground truth.
+- Chưa có reviewer đôi độc lập; chưa kết luận victim loss, attacker profit, novelty hoặc causal effect.
+
+## Dữ liệu và file sinh ra
+
+Git giữ source, lockfile, recipe, tài liệu và bằng chứng nhỏ. CAR, Parquet, response JSON nén, SIF, cache, log và output run lớn bị ignore để lưu local theo [data README](research/solana/data/README.md). Không commit API key, paper gốc hoặc todo.docx; các tài liệu đó được giữ ngoài repo.
+
+## Liên kết nhanh
+
+- [M1 details](tasks/M1/README.md)
+- [Solana research handoff](research/solana/README.md)
+- [Program registry](research/solana/programs/README.md)
+- [Môi trường Apptainer](research/solana/environment/README.md)
+- [CAR pilot và schema đầu ra](research/solana/pipeline/README.md)
