@@ -193,6 +193,16 @@ python research\solana\pipeline\bam_history.py `
   --evidence-from-report research\solana\data\raw\m2-04\run-20261113T120658Z\m2-04-history-report.json
 ```
 
+The expanded `validator-history-program-accounts` panel enumerated 3,711 initialized Jito ValidatorHistory accounts in a finalized `getProgramAccounts` snapshot at context slot 468,945,945. All 3,711 account histories were fetched, and PDA mappings were checked against the vote-account keys. Its 349 x 3,711 frame has 28.55% observed BAM status; all 3,711 cells at epoch 854 remain unknown (3,048 unset and 663 missing). In the 40 M2-02 epochs, status coverage is 26.77%. A cross-check of 236,971 cells for 679 accounts shared with the old panel matched exactly for both status and client type. This reduces dependence on current-validator membership but does not reconstruct a complete historical validator universe or enable DiD. See the [expanded-panel summary](evidence/m2-04/m2-04-program-panel-summary-20261113.json) and [epoch coverage](evidence/m2-04/m2-04-program-panel-epoch-coverage-20261113.csv).
+
+Reproduce or resume the expanded collection with:
+
+```powershell
+python research\solana\pipeline\bam_history.py `
+  --panel-source validator-history-program-accounts `
+  --batch-size 20 --request-delay-seconds 0.75
+```
+
 ## M2-06 data quality report
 
 `m2_06_qc.py` rechecks the saved M1-03 2,000-slot pilot Parquet hashes and metadata row counts, cross-references the existing raw-block/slot-index/RPC audit, and hashes/rechecks the six M2-03 leader Parquet outputs. It then reports the collection gate per M2 stage. The QC table contains one M1 pilot range as a baseline only; M2-03 provides three leader-schedule epochs (1,296,000 leader-slot rows) but no transaction data. M2-01 and M2-02 still have zero collected block ranges and zero Tier-A/Tier-B Parquet files, so swap/DEX coverage, epoch downtime, RPC fetch/error rates, and Dune comparison for the M2 sample remain unassessed.

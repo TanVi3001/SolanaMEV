@@ -69,3 +69,49 @@ python research\solana\pipeline\bam_history.py `
 - Missing/unset epochs are unknown, not non-adoption. Account history has 32.39% status coverage over this frame.
 - Epoch 854 (BAM launch-announcement candidate) has no observed BAM status in the 699-account survivor panel; first observed status in this panel is epoch 964, not a networkwide adoption date.
 - The available output supports describing direct on-chain BAM history where observed, but it does not meet the Notion completion gate for reliable treated/control cohort construction. M2-04 remains **Chờ kiểm chứng**.
+
+
+## Expanded ValidatorHistory program-account panel — 2026-11-13
+
+To check the earlier current-survivor limitation, `bam_history.py` now also supports `--panel-source validator-history-program-accounts`. A finalized `getProgramAccounts` snapshot enumerated every initialized account returned for the Jito ValidatorHistory program with the expected 65,856-byte size. The returned 36-byte slice contains the vote account and account index; every vote-account-to-PDA mapping was independently derived and matched before its history was fetched. This expands the panel beyond current `getVoteAccounts`, but it is still not a complete historical validator universe: accounts never initialized or no longer present are not represented.
+
+| Measure | Result |
+|---|---:|
+| Finalized program-account snapshot | 3,711 unique vote accounts at context slot 468,945,945 |
+| History accounts fetched / missing | 3,711 / 0 |
+| Frame | 349 epochs x 3,711 accounts = 1,295,139 cells |
+| BAM status observed / unknown | 369,724 / 925,415 |
+| BAM status coverage | 28.55% |
+| M2-02 selected epochs | 40 x 3,711 = 148,440 cells |
+| Selected-epoch BAM status observed | 39,736 / 148,440 (26.77%): 4,856 connected, 34,880 not connected, 108,704 unknown |
+| First epoch with any observed BAM bit in this panel | 964 (not a networkwide adoption date) |
+| Fully observed validators across the 349-epoch frame | 0 / 3,711; no DiD cohorts ready |
+| Client API cross-checks | 6 / 6 client labels matched; API does not provide the BAM bit |
+
+At the candidate launch epoch 854, **0/3,711 BAM statuses are observed**: 3,048 history entries have the BAM byte unset and 663 validator-epoch entries are missing. Client type exists for 958 accounts at that epoch but is not evidence of BAM connection. At epoch 964, 3,056 statuses are observed (352 connected, 2,704 not connected, 655 unknown: 20 unset and 635 missing). Unknown is not treated as non-adoption.
+
+A cross-check against the earlier 699-account panel found 679 shared accounts with history and **236,971 shared validator-epoch cells**. BAM status and client type both matched in all 236,971 cells. The remaining 20 accounts in the earlier `getVoteAccounts` panel did not have a corresponding ValidatorHistory account and remain absent/unknown in this program-account panel.
+
+The wider denominator lowers the measured status coverage relative to the 699-account panel; it does not resolve sparse historical BAM status. M2-04 remains **Chờ kiểm chứng**, and M4-02 cohort construction is not ready. S-01 has not approved a treatment window.
+
+Artifacts for the expanded panel:
+
+- Compact summary [`m2-04-program-panel-summary-20261113.json`](m2-04-program-panel-summary-20261113.json), SHA-256 `b7a95b98cb05e1418c1a5d90c2d47b217f423c8609806ea0105b188b941ab53c`.
+- Epoch coverage [`m2-04-program-panel-epoch-coverage-20261113.csv`](m2-04-program-panel-epoch-coverage-20261113.csv), SHA-256 `1395ef2b842ea2341fb9589d7536cd4a43c77fabaf9af3ac68f76c6f8e102e0b`.
+- Local raw report SHA-256 `dd4876aecda5fef5837958482efbb7f2478385c8288344cf5bf4185bc9155968`; its sidecar matches and all 186 account-batch hashes match. Snapshot SHA-256 `13d4cb13f82207ea3baecadda9752c88fc18cf86523ff15eb3f62ea55f01204f`.
+- Local run `data/raw/m2-04/run-20261113T133819Z`; full derived gzip CSV contains 1,295,139 rows and has SHA-256 `5e390ae32e19474f9ee856b7594e1f420c6a505a1f9c65cc4c05f51a8e01a2cd`. Raw identity data and checkpoint files remain ignored by Git.
+
+Reproduce or resume on the same public finalized RPC source:
+
+```powershell
+python research\solana\pipeline\bam_history.py `
+  --panel-source validator-history-program-accounts `
+  --batch-size 20 --request-delay-seconds 0.75
+```
+
+```powershell
+python research\solana\pipeline\bam_history.py `
+  --panel-source validator-history-program-accounts `
+  --resume-dir research\solana\data\raw\m2-04\run-20261113T133819Z `
+  --batch-size 20 --request-delay-seconds 0.75
+```

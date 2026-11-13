@@ -5,8 +5,10 @@ This collector uses finalized Solana account state for the BAM connection bit.
 The public Kobe JSON endpoint is used only for a small client-field cross-check;
 its current response omits ``is_bam_connected``.
 
-The panel is explicitly the vote accounts returned by getVoteAccounts at the
-snapshot time. It is not a reconstructed historical Solana validator universe.
+The default panel is the vote accounts returned by getVoteAccounts at the
+snapshot time. An alternate program-account panel enumerates initialized Jito
+ValidatorHistory accounts from a finalized snapshot. Neither is a reconstructed
+complete historical Solana validator universe.
 """
 
 from __future__ import annotations
@@ -87,8 +89,9 @@ def export_project_evidence(report: dict[str, Any], report_path: Path, evidence_
 
     captured = datetime.fromisoformat(report["captured_at_utc"].replace("Z", "+00:00"))
     date_tag = captured.strftime("%Y%m%d")
-    csv_name = f"m2-04-epoch-coverage-{date_tag}.csv"
-    summary_name = f"m2-04-summary-{date_tag}.json"
+    panel_tag = "program-panel-" if report["panel"].get("panel_source") == "validator-history-program-accounts" else ""
+    csv_name = f"m2-04-{panel_tag}epoch-coverage-{date_tag}.csv"
+    summary_name = f"m2-04-{panel_tag}summary-{date_tag}.json"
     csv_fields = [
         "epoch", "panel_n", "bam_status_observed_n", "bam_status_observed_rate",
         "bam_connected_n", "bam_not_connected_n", "bam_unknown_n", "client_type_observed_n",
@@ -121,8 +124,8 @@ def export_project_evidence(report: dict[str, Any], report_path: Path, evidence_
             "crosscheck_api_response_exposes_bam_status": report["source"]["crosscheck_api_response_exposes_bam_status"],
         },
         "panel": {
-            key: report["panel"][key]
-            for key in ("current_n", "delinquent_n", "total_n", "vote_accounts_panel_sha256", "vote_accounts_snapshot_sha256")
+            key: report["panel"].get(key)
+            for key in ("panel_source", "current_n", "delinquent_n", "total_n", "vote_accounts_panel_sha256", "vote_accounts_snapshot_sha256")
         },
         "coverage": report["coverage"],
         "m2_02_selected_epoch_coverage": report["m2_02_selected_epoch_coverage"],
@@ -319,6 +322,68 @@ def read_batch(path: Path, expected_hash: str, expected_votes: list[str]) -> dic
         return None
 
 
+def build_program_account_panel(rpc_url: str, epoch_info: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Enumerate all initialized ValidatorHistory accounts at one finalized context."""
+    result = rpc_call(rpc_url, "getProgramAccounts", [
+        PROGRAM_ID,
+        {
+            "encoding": "base64",
+            "commitment": "finalized",
+            "withContext": True,
+            "filters": [{"dataSize": EXPECTED_ACCOUNT_SIZE}],
+            "dataSlice": {"offset": 12, "length": 36},
+        },
+    ])
+    context_slot = result.get("context", {}).get("slot")
+    if not isinstance(context_slot, int):
+        raise ValueError("getProgramAccounts did not return a finalized context slot")
+    panel: list[dict[str, Any]] = []
+    for item in result.get("value", []):
+        account = item.get("account", {})
+        if account.get("owner") != PROGRAM_ID:
+            raise ValueError(f"Unexpected program account owner for {item.get('pubkey')}: {account.get('owner')}")
+        data = account.get("data")
+        if not isinstance(data, list) or not data:
+            raise ValueError(f"Program account {item.get('pubkey')} omitted requested data slice")
+        sliced = base64.b64decode(data[0], validate=True)
+        if len(sliced) != 36:
+            raise ValueError(f"Program account {item.get('pubkey')} returned {len(sliced)} slice bytes; expected 36")
+        vote_account = b58encode(sliced[:32])
+        account_index = int.from_bytes(sliced[32:36], "little")
+        expected_pda, _bump = derive_history_pda(vote_account)
+        if item.get("pubkey") != expected_pda:
+            raise ValueError(f"Vote-account/PDA mapping mismatch: {item.get('pubkey')} != {expected_pda}")
+        panel.append({
+            "vote_account": vote_account,
+            "identity_account": None,
+            "stake_lamports": None,
+            "delinquent_at_snapshot": None,
+            "commission": None,
+            "validator_history_pda": expected_pda,
+            "account_index": account_index,
+        })
+    panel.sort(key=lambda row: row["vote_account"])
+    votes = [row["vote_account"] for row in panel]
+    if not panel or len(set(votes)) != len(votes):
+        raise ValueError("ValidatorHistory program snapshot is empty or contains duplicate vote accounts")
+    snapshot = {
+        "captured_at_utc": utc_now(),
+        "commitment": "finalized",
+        "panel_source": "validator-history-program-accounts",
+        "source_rpc_host": urllib.parse.urlparse(rpc_url).hostname,
+        "program_id": PROGRAM_ID,
+        "account_size_filter": EXPECTED_ACCOUNT_SIZE,
+        "returned_data_slice": {"offset": 12, "length": 36},
+        "program_accounts_context_slot": context_slot,
+        "epoch_info": epoch_info,
+        "current_count": None,
+        "delinquent_count": None,
+        "panel_count": len(panel),
+        "panel": panel,
+    }
+    return panel, snapshot
+
+
 def add_client_api_crosschecks(
     api_base: str,
     panel: list[dict[str, Any]],
@@ -375,41 +440,49 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
     derived_dir = Path(args.derived_root).resolve() / run_dir.name
     run_dir.mkdir(parents=True, exist_ok=True)
 
-    saved_snapshot = run_dir / "vote_accounts_snapshot.json"
+    panel_source = args.panel_source
+    saved_snapshot = run_dir / ("vote_accounts_snapshot.json" if panel_source == "vote-accounts" else "validator_history_program_snapshot.json")
     if args.resume_dir and saved_snapshot.is_file():
         panel_payload = json.loads(saved_snapshot.read_text(encoding="utf-8"))
+        if panel_payload.get("panel_source", "vote-accounts") != panel_source:
+            raise ValueError("Resume directory panel source does not match --panel-source")
         panel = panel_payload["panel"]
         epoch_info = panel_payload["epoch_info"]
         vote_current_count = panel_payload["current_count"]
         vote_delinquent_count = panel_payload["delinquent_count"]
     else:
         epoch_info = rpc_call(rpc_url, "getEpochInfo", [{"commitment": "finalized"}])
-        vote_snapshot = rpc_call(rpc_url, "getVoteAccounts", [{"commitment": "finalized"}])
-        panel = []
-        for delinquent, key in ((False, "current"), (True, "delinquent")):
-            for row in vote_snapshot.get(key, []):
-                panel.append({
-                    "vote_account": row["votePubkey"],
-                    "identity_account": row.get("nodePubkey"),
-                    "stake_lamports": int(row.get("activatedStake", 0)),
-                    "delinquent_at_snapshot": delinquent,
-                    "commission": row.get("commission"),
-                })
-        panel.sort(key=lambda item: item["vote_account"])
-        vote_current_count = len(vote_snapshot.get("current", []))
-        vote_delinquent_count = len(vote_snapshot.get("delinquent", []))
-        if not panel or len({row["vote_account"] for row in panel}) != len(panel):
-            raise ValueError("Vote-account snapshot is empty or contains duplicate vote accounts")
-        panel_payload = {
-            "captured_at_utc": utc_now(),
-            "commitment": "finalized",
-            "source_rpc_host": urllib.parse.urlparse(rpc_url).hostname,
-            "epoch_info": epoch_info,
-            "current_count": vote_current_count,
-            "delinquent_count": vote_delinquent_count,
-            "panel_count": len(panel),
-            "panel": panel,
-        }
+        if panel_source == "validator-history-program-accounts":
+            panel, panel_payload = build_program_account_panel(rpc_url, epoch_info)
+            vote_current_count = vote_delinquent_count = None
+        else:
+            vote_snapshot = rpc_call(rpc_url, "getVoteAccounts", [{"commitment": "finalized"}])
+            panel = []
+            for delinquent, key in ((False, "current"), (True, "delinquent")):
+                for row in vote_snapshot.get(key, []):
+                    panel.append({
+                        "vote_account": row["votePubkey"],
+                        "identity_account": row.get("nodePubkey"),
+                        "stake_lamports": int(row.get("activatedStake", 0)),
+                        "delinquent_at_snapshot": delinquent,
+                        "commission": row.get("commission"),
+                    })
+            panel.sort(key=lambda item: item["vote_account"])
+            vote_current_count = len(vote_snapshot.get("current", []))
+            vote_delinquent_count = len(vote_snapshot.get("delinquent", []))
+            if not panel or len({row["vote_account"] for row in panel}) != len(panel):
+                raise ValueError("Vote-account snapshot is empty or contains duplicate vote accounts")
+            panel_payload = {
+                "captured_at_utc": utc_now(),
+                "commitment": "finalized",
+                "panel_source": "vote-accounts",
+                "source_rpc_host": urllib.parse.urlparse(rpc_url).hostname,
+                "epoch_info": epoch_info,
+                "current_count": vote_current_count,
+                "delinquent_count": vote_delinquent_count,
+                "panel_count": len(panel),
+                "panel": panel,
+            }
         write_json(saved_snapshot, panel_payload)
     panel.sort(key=lambda item: item["vote_account"])
     if not panel or len({row["vote_account"] for row in panel}) != len(panel):
@@ -430,8 +503,16 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
         expected_votes = [row["vote_account"] for row in batch]
         checkpoint = read_batch(batch_path, panel_hash, expected_votes) if args.resume_dir else None
         if checkpoint is None:
-            addresses = [derive_history_pda(row["vote_account"])[0] for row in batch]
-            result = rpc_call(rpc_url, "getMultipleAccounts", [addresses, {"encoding": "base64", "commitment": "finalized"}])
+            addresses = [row.get("validator_history_pda") or derive_history_pda(row["vote_account"])[0] for row in batch]
+            for row, address in zip(batch, addresses, strict=True):
+                derived_pda, _bump = derive_history_pda(row["vote_account"])
+                if address != derived_pda:
+                    raise ValueError(f"Snapshot PDA mismatch for vote account {row['vote_account']}: {address} != {derived_pda}")
+            account_config: dict[str, Any] = {"encoding": "base64", "commitment": "finalized"}
+            roster_context = panel_payload.get("program_accounts_context_slot")
+            if panel_source == "validator-history-program-accounts" and isinstance(roster_context, int):
+                account_config["minContextSlot"] = roster_context
+            result = rpc_call(rpc_url, "getMultipleAccounts", [addresses, account_config])
             values = result.get("value", [])
             if len(values) != len(batch):
                 raise RuntimeError(f"getMultipleAccounts returned {len(values)} entries for batch size {len(batch)}")
@@ -440,11 +521,13 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
                 "vote_accounts_sha256": panel_hash,
                 "context_slot": result.get("context", {}).get("slot"),
                 "accounts": [
-                    {"vote_account": row["vote_account"], "identity_account": row["identity_account"], "delinquent_at_snapshot": row["delinquent_at_snapshot"], "validator_history_pda": address, "account": value}
+                    {"vote_account": row["vote_account"], "identity_account": row.get("identity_account"), "delinquent_at_snapshot": row.get("delinquent_at_snapshot"), "validator_history_pda": address, "account": value}
                     for row, address, value in zip(batch, addresses, values, strict=True)
                 ],
             }
             write_gzip(batch_path, canonical_json_bytes(checkpoint))
+            if args.request_delay_seconds > 0 and batch_index + 1 < len(batches):
+                time.sleep(args.request_delay_seconds)
         batch_file_hashes.append({
             "path": str(batch_path.relative_to(run_dir)),
             "sha256": sha256_bytes(batch_path.read_bytes()),
@@ -677,7 +760,12 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
             "cluster": "mainnet-beta",
             "epoch_start_inclusive": start_epoch,
             "epoch_end_exclusive": end_epoch_exclusive,
-            "panel_definition": "getVoteAccounts(current + delinquent) from one finalized public-RPC snapshot; current-survivor panel only",
+            "panel_definition": (
+                "all initialized accounts returned by finalized getProgramAccounts for the Jito ValidatorHistory program, filtered to the expected account size; this is not a complete historical validator universe"
+                if panel_source == "validator-history-program-accounts"
+                else "getVoteAccounts(current + delinquent) from one finalized public-RPC snapshot; current-survivor panel only"
+            ),
+            "panel_source": panel_source,
             "panel_is_not_historical_network_universe": True,
             "current_epoch_at_snapshot": epoch_info.get("epoch"),
             "epoch_info": epoch_info,
@@ -697,6 +785,8 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
             "current_n": vote_current_count,
             "delinquent_n": vote_delinquent_count,
             "total_n": len(panel),
+            "panel_source": panel_source,
+            "program_accounts_context_slot": panel_payload.get("program_accounts_context_slot"),
             "vote_accounts_panel_sha256": panel_hash,
             "vote_accounts_snapshot_sha256": snapshot_hash,
         },
@@ -707,7 +797,8 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
         "client_type_api_crosschecks": crosschecks,
         "artifacts": {
             "raw_run_directory": str(run_dir),
-            "raw_vote_accounts_snapshot": str(run_dir / "vote_accounts_snapshot.json"),
+            "raw_panel_snapshot": str(saved_snapshot),
+            "raw_vote_accounts_snapshot": str(saved_snapshot) if panel_source == "vote-accounts" else None,
             "raw_account_batch_checkpoints": batch_file_hashes,
             "derived_validator_epoch_bam": str(derived_path),
             "derived_validator_epoch_bam_sha256": derived_hash,
@@ -719,10 +810,18 @@ def collect(args: argparse.Namespace) -> dict[str, Any]:
             "unknown": "unset field (255), missing history account, missing epoch entry, or unrecognized code",
             "never_treated_candidate": "all target epochs have observed code 0 and no observed code 1; require complete panel history and an approved design window",
             "not_yet_treated_candidate": "first observed code 1 occurs after epoch t and every epoch from the design start through t is observed as code 0; this rule is descriptive until S-01/date scope is frozen",
-            "caveat": "An explicit later 0 after a prior 1 is a disconnection/off transition, not a never-treated control. Current-survivor panel and incomplete BAM coverage preclude declaring M4 cohorts ready.",
+            "caveat": (
+                "An explicit later 0 after a prior 1 is a disconnection/off transition, not a never-treated control. The program-account panel is not a complete historical validator universe, and incomplete BAM coverage precludes declaring M4 cohorts ready."
+                if panel_source == "validator-history-program-accounts"
+                else "An explicit later 0 after a prior 1 is a disconnection/off transition, not a never-treated control. The current-survivor panel and incomplete BAM coverage preclude declaring M4 cohorts ready."
+            ),
         },
         "limitations": [
-            "Panel includes only vote accounts present in current finalized getVoteAccounts snapshot; it excludes validators that exited before capture and therefore has survivor bias for historical inference.",
+            (
+                "Panel enumerates initialized ValidatorHistory accounts present in one finalized program-account snapshot. It can include validators absent from current getVoteAccounts, but it does not establish a complete historical validator universe and may omit accounts never initialized or no longer present."
+                if panel_source == "validator-history-program-accounts"
+                else "Panel includes only vote accounts present in current finalized getVoteAccounts snapshot; it excludes validators that exited before capture and therefore has survivor bias for historical inference."
+            ),
             "An unset BAM field is unknown, not evidence of non-adoption. Kobe API history currently returns client fields but omits is_bam_connected; the BAM bit is read from the finalized on-chain account.",
             "Raw client_type IDs are preserved; a Jito client version alone is not treated as BAM-connected status.",
             "S-01 protocol/treatment dates remain unverified and S-05 HPC quota remains unverified; this is a source/coverage collection, not an approved causal analysis or HPC run.",
@@ -747,6 +846,8 @@ def main() -> int:
     parser.add_argument("--start-epoch", type=int, default=DEFAULT_START_EPOCH)
     parser.add_argument("--end-epoch-exclusive", type=int, default=DEFAULT_END_EPOCH_EXCLUSIVE)
     parser.add_argument("--batch-size", type=int, default=20)
+    parser.add_argument("--panel-source", choices=("vote-accounts", "validator-history-program-accounts"), default="vote-accounts")
+    parser.add_argument("--request-delay-seconds", type=float, default=0.75, help="Pause between uncached getMultipleAccounts batches")
     parser.add_argument("--no-api-crosscheck", dest="api_crosscheck", action="store_false")
     parser.add_argument("--quiet-progress", dest="progress", action="store_false")
     args = parser.parse_args()
