@@ -2,7 +2,7 @@
 
 ## Status
 
-**Candidate-source preflight: 6/6 passed. Full Tier A collection: not started.**
+**Candidate-source preflight: 6/6 passed. One bounded real Alpenglow-window pilot was collected and audited; full Tier A collection is not complete.**
 
 The six draft candidate epochs from the M1-05/Todo inventory were checked
 without downloading their CAR bodies. For each epoch, the preflight rechecked
@@ -75,11 +75,11 @@ start a full CAR transfer.
 
 ## Why M2-01 remains pending
 
-- **S-01 is still open.** The date-to-epoch mapping places 2025-09-25 in epoch
-  854; it does not identify the actual BAM adoption date for every validator.
-  The roles of 1020/1024/1037/1053 and the Alpenglow activation window also
-  require the feature-gate/ledger evidence requested by S-01. No final window
-  manifest was produced.
+- **S-01 is still partially open.** Finalized feature-account evidence now
+  verifies the 350/300/250/200 ms effect epochs 1020/1024/1037/1053 and the
+  Alpenglow consensus boundary at slot 459,653,000. The 2025-09-25 date maps to
+  e854, but validator-level BAM adoption is still unknown; e854 is not a valid
+  treated window by itself. Final causal-window rules are not approved.
 - **Leader history is incomplete in the checked source.** The public
   leader-schedule source used by M2-03 did not publish epochs 1020/1024, and the
   standard historical `getLeaderSchedule` endpoint returned `null`. A second
@@ -92,3 +92,80 @@ start a full CAR transfer.
 
 Accordingly, M2-01 is **Chờ kiểm chứng**. The six configs are source configs,
 not approved event windows or evidence that an epoch has been collected.
+
+## Bounded Alpenglow collection and audit — 2026-11-13
+
+The six-epoch source preflight above was reused without rerunning the full
+preflight. Its 6/6 result establishes CAR metadata/header/range availability and
+slot-index checks only; it still does not establish full CAR-body integrity.
+S-01 now supports these draft full-epoch collection windows for verified
+milestones:
+
+| Milestone | Candidate epoch window `[start,end)` | Verified event boundary | Collection status |
+|---|---:|---:|---|
+| 350 ms slot time | e1020 `[440640000,441072000)` | slot 440640000 | Not collected |
+| 300 ms slot time | e1024 `[442368000,442800000)` | slot 442368000 | Not collected |
+| 250 ms slot time | e1037 `[447984000,448416000)` | slot 447984000 | Not collected |
+| 200 ms slot time | e1053 `[454896000,455328000)` | slot 454896000 | Not collected |
+| Alpenglow consensus | e1064 `[459648000,460080000)` | consensus from slot 459653000 | One bounded boundary pilot only |
+| BAM announcement candidate | e854 `[368928000,369360000)` | Validator treatment start unknown | Do not classify as treated |
+
+The verified effect epochs above are collection candidates, not finalized
+causal pre/post windows. The e854 date is an announcement-to-epoch mapping;
+S-01 has no validator-level BAM treatment start, so it must not be used as a
+network-wide treatment boundary.
+
+### Real bounded pilot
+
+The pilot covers slots `[459652872,459653128)`: 128 slots before and 128 slots
+from the Alpenglow consensus boundary. It used the existing `SolMEVBuilder`
+WSL2 distro, existing Apptainer SIF, and pinned `faithful-cli` v0.7.34. The
+pipeline read the official Old Faithful CAR and indexes through HTTP Range; it
+did not download the 465,879,819,491-byte epoch CAR body or recompute its full
+SHA-256.
+
+- 256/256 requested slots were checkpointed; official `slots.txt` and local
+  `faithful-cli getBlocks` both report 244 produced blocks and agree exactly.
+- All 244 block responses were fetched. The other 12 slots are accounted for
+  by the source index as skipped slots; there were 0 fetch errors.
+- Independent structural audit passed: all 244 compressed and decompressed
+  block-response hashes match the checkpoint; checkpoint coverage is exact;
+  all five Parquet files have matching manifest row counts, scanned row counts,
+  schema version, and SHA-256; 173,485 transaction signatures are unique.
+- Outputs: 256 slot rows, 173,485 transaction rows, 680,831 instruction rows,
+  60,986 registered DEX instruction candidates, 176 decoded swap rows, and 0
+  pipeline parse/QC errors. Decoder status remains a major coverage limit:
+  60,659 unsupported and 140 failed rows are not successful swap decodes.
+- Independent public-RPC transaction-sample checks were not performed for this
+  bounded run; explorer review remains pending. The structural audit does not
+  claim either check passed.
+
+Machine-readable report and hashes:
+[`alpenglow-boundary-pilot-20261113.json`](alpenglow-boundary-pilot-20261113.json).
+Reproducible config:
+[`../../configs/m2-01/alpenglow-boundary-256.json`](../../configs/m2-01/alpenglow-boundary-256.json).
+On this machine, the ignored raw range and Parquet run remain under
+`research/solana/data/` and are not committed to Git.
+
+### Acceptance and S-05 gate
+
+- **Real Tier-A data with an accurate window for each milestone:** partial
+  evidence only. One bounded slice around Alpenglow was collected; none of the
+  five verified full-epoch event windows is complete, and the BAM treatment
+  window remains unresolved.
+- **Completeness and provenance:** independently checked for the 256-slot
+  slice only; not satisfied for the complete M2-01 collection.
+- **Status:** keep **Chờ kiểm chứng**. Do not label M2-01 complete.
+
+The pilot used about 257 MB of raw/checkpoint plus derived output. E had
+32,515,784,704 bytes free afterward; the smallest full candidate CAR is
+465,879,819,491 bytes, so full-epoch materialization is not feasible there.
+M1-05 projects 8,188.364 decimal GB of raw plus Parquet with a provisional 25%
+margin for ten epoch-equivalents (six full Tier-A epochs plus four Tier-B
+equivalents). Linear scaling gives about 4,913.019 decimal GB for all six
+draft full epochs, or 4,094.182 decimal GB for the five verified-event epochs
+if e854 remains excluded. These are planning estimates, not HPC measurements
+or approved quotas. S-05 must verify VPN/SSH authorization, project allocation,
+usable scratch quota, Slurm limits, Apptainer permission, and Old Faithful
+network/staging policy before any HPC job is considered. No HPC job was
+submitted.

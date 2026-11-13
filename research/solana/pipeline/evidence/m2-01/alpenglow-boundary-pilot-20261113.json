@@ -1,0 +1,218 @@
+{
+  "schema_version": "solanamev.m2-01.bounded-window.v1",
+  "recorded_at_utc": "2026-11-13T16:50:00Z",
+  "status": "bounded_pilot_complete_m2-01_pending",
+  "source_preflight_reused": {
+    "path": "research/solana/pipeline/evidence/m2-01/source-preflight-20261113.json",
+    "sha256": "5088010a32d750530a0d7eeace568fd31c47538b64681c7f287530091142bca8",
+    "candidate_epochs": [854, 1020, 1024, 1037, 1053, 1064],
+    "passed": 6,
+    "total": 6,
+    "checks": [
+      "CAR sidecar metadata and Content-Length",
+      "HTTP Range support",
+      "CARv1 header and root CID",
+      "published SHA-256 against sidecar",
+      "slot-index format, sorted uniqueness, checksum, and epoch-boundary accounting"
+    ],
+    "full_car_bodies_downloaded": 0,
+    "full_car_sha256_recomputed": false,
+    "final_research_windows_selected": false
+  },
+  "s01_window_mapping": {
+    "source": "research/solana/validation/protocol-timeline-20261113.json",
+    "sha256": "555b3ed73040054de6d3e9738f01456e2e268c32152c6645e3f3059904bb7423",
+    "verified_candidate_full_epoch_windows": [
+      {
+        "milestone": "SIMD-0525 reduced slot time: 350 ms",
+        "effect_epoch": 1020,
+        "effect_slot": 440640000,
+        "start_inclusive": 440640000,
+        "end_exclusive": 441072000,
+        "collection_status": "not_collected"
+      },
+      {
+        "milestone": "SIMD-0525 reduced slot time: 300 ms",
+        "effect_epoch": 1024,
+        "effect_slot": 442368000,
+        "start_inclusive": 442368000,
+        "end_exclusive": 442800000,
+        "collection_status": "not_collected"
+      },
+      {
+        "milestone": "SIMD-0525 reduced slot time: 250 ms",
+        "effect_epoch": 1037,
+        "effect_slot": 447984000,
+        "start_inclusive": 447984000,
+        "end_exclusive": 448416000,
+        "collection_status": "not_collected"
+      },
+      {
+        "milestone": "SIMD-0525 reduced slot time: 200 ms",
+        "effect_epoch": 1053,
+        "effect_slot": 454896000,
+        "start_inclusive": 454896000,
+        "end_exclusive": 455328000,
+        "collection_status": "not_collected"
+      },
+      {
+        "milestone": "Alpenglow consensus activation",
+        "effect_epoch": 1064,
+        "genesis_block_slot": 459652999,
+        "consensus_start_slot": 459653000,
+        "start_inclusive": 459648000,
+        "end_exclusive": 460080000,
+        "collection_status": "bounded_boundary_pilot_only"
+      }
+    ],
+    "bam": {
+      "announcement_date": "2025-09-25",
+      "candidate_epoch": 854,
+      "candidate_start_inclusive": 368928000,
+      "candidate_end_exclusive": 369360000,
+      "validator_level_treatment_start": null,
+      "decision": "Do not use e854 as a treated window until historical validator adoption is independently evidenced."
+    },
+    "interpretation": "Full-epoch ranges above are the draft collection scope for verified protocol milestones; they are not finalized causal pre/post windows."
+  },
+  "bounded_real_collection": {
+    "run_id": "20261113T163855900320Z",
+    "started_at_utc": "2026-11-13T16:38:55Z",
+    "completed_at_utc": "2026-11-13T16:49:29Z",
+    "elapsed_seconds": 634,
+    "epoch": 1064,
+    "window": {
+      "start_inclusive": 459652872,
+      "end_exclusive": 459653128,
+      "slot_count": 256,
+      "pre_boundary_slots": 128,
+      "post_boundary_slots": 128,
+      "protocol_boundary_slot": 459653000
+    },
+    "config": {
+      "path": "research/solana/pipeline/configs/m2-01/alpenglow-boundary-256.json",
+      "sha256": "b9f78ee8274990d1c3f5b4fbfd0b17ff625a79703c3c270bd5b1583031efa0a3"
+    },
+    "source": {
+      "archive": "Old Faithful epoch 1064 CAR",
+      "car_cid": "bafyreiac5urygqw2fxcme5huqbqm2ndwc7uy6rkyf4uwxzuw6jnorawkeu",
+      "published_car_sha256": "c06e9014ae1c4ba04d85902ddcdbe9da1fb95223f8efd07bf988ab58960f2901",
+      "car_size_bytes": 465879819491,
+      "car_body_downloaded_in_full": false,
+      "full_car_sha256_recomputed": false,
+      "carv1_header_and_root_valid": true,
+      "http_range_supported": true,
+      "access_mode": "faithful-cli RPC over remote HTTP Range CAR/index reads"
+    },
+    "runtime": {
+      "environment": "existing SolMEVBuilder WSL2 distro and existing Apptainer SIF on E:",
+      "apptainer_sif_rebuilt": false,
+      "faithful_cli_downloaded": false,
+      "faithful_cli_version": "v0.7.34",
+      "python_version": "3.11.18",
+      "pyarrow_version": "26.0.1",
+      "temporary_directory": "research/solana/data/tmp",
+      "hpc_job_submitted": false
+    },
+    "quality_control": {
+      "pipeline_status": "complete",
+      "structural_audit_passed": true,
+      "requested_slots": 256,
+      "checkpoint_entries": 256,
+      "unique_checkpoint_slots": 256,
+      "source_index_blocks_in_window": 244,
+      "faithful_cli_getBlocks": 244,
+      "getBlocks_matches_source_index": true,
+      "present_blocks_fetched": 244,
+      "skipped_slots_accounted_for_by_index": 12,
+      "fetch_errors": 0,
+      "raw_gzip_hashes_matching_checkpoint": 244,
+      "raw_decompressed_hashes_matching_checkpoint": 244,
+      "transactions": 173485,
+      "unique_transaction_signatures": 173485,
+      "duplicate_signatures": 0,
+      "instructions": 680831,
+      "registered_dex_instruction_candidates": 60986,
+      "decoded_swaps": 176,
+      "decode_status_counts": {
+        "decoded": 176,
+        "failed": 140,
+        "out_of_scope": 11,
+        "unsupported": 60659
+      },
+      "parse_or_qc_errors": 0,
+      "public_rpc_transaction_sample_validation": "not_performed",
+      "explorer_crosscheck": "pending"
+    },
+    "parquet": {
+      "slots": {
+        "rows": 256,
+        "bytes": 19032,
+        "sha256": "3691e53bb29e5d093d40aa2e72f97ffc4d8a0d0c4120e8a96c78300952094ae3"
+      },
+      "transactions": {
+        "rows": 173485,
+        "bytes": 39537298,
+        "sha256": "d2b01fe12b731c52022e9df6fc264cfa2ad61a71d233eeadcc1e3a340f82df02"
+      },
+      "instructions": {
+        "rows": 680831,
+        "bytes": 56493526,
+        "sha256": "84693c117412983d7c11e4810fb73a67b3a9dad2b77584ead41089a9fc704ada"
+      },
+      "swaps": {
+        "rows": 60986,
+        "bytes": 10553927,
+        "sha256": "bf21939268b33e08ff28ce3162560318b7173f561a7d379c2242ffe91e0f2ea1"
+      },
+      "errors": {
+        "rows": 0,
+        "bytes": 1410,
+        "sha256": "fa94c6ee2b245bed7b3fb3ffd648e8bd43e55707607b692455c7c4e9ddd45c35"
+      },
+      "all_row_counts_and_hashes_verified_by_audit": true
+    },
+    "artifacts": {
+      "raw_range_directory": "research/solana/data/raw/epoch=1064/slot_range=459652872-459653127/",
+      "run_directory": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/",
+      "manifest_sha256": "963d28c5c962e4ddbb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1",
+      "qc_sha256": "5e3a5460a6078043c3a20b64593bf425d89ec99715d88be75d400c7d1e8dcce3",
+      "audit_report_sha256": "29c3f4b850e6e8f55c1ef263450d638f78a9ff03b567e385eb51ca73d7b833f8",
+      "raw_range_bytes_including_source_index": 150822787,
+      "derived_run_bytes": 106622152,
+      "raw_data_and_parquet_are_git_ignored": true
+    }
+  },
+  "local_capacity_and_hpc_gate": {
+    "e_free_bytes_after_run": 32515784704,
+    "smallest_candidate_car_bytes": 465879819491,
+    "smallest_car_to_current_free_space_ratio": 14.33,
+    "six_candidate_car_sum_bytes": 4445303523157,
+    "m1_05_projection_source": {
+      "path": "research/solana/validation/m1-05-m2-resource-estimate.json",
+      "sha256": "842f7cb5c67df2eec4c1ff41f79e68995eb63c985370f3be0e0c3e6cf9549d18",
+      "ten_epoch_equivalents_raw_plus_parquet_with_25_percent_margin_decimal_gb": 8188.364
+    },
+    "linear_planning_estimate_for_six_draft_full_epochs_decimal_gb": 4913.019,
+    "linear_planning_estimate_for_five_verified_event_epochs_decimal_gb": 4094.182,
+    "quota_is_measured_or_approved": false,
+    "hpc_decision": "The bounded local pilot fit. Full-epoch Tier-A collection does not fit locally; verify S-05 before any HPC submission.",
+    "s05_access_and_quota_checks_required": [
+      "UIT account, VPN/SSH authorization, and host/key policy",
+      "project allocation plus an approved scratch/project path and confirmed usable quota",
+      "Slurm account, partition, wall-time, CPU, memory, and concurrent-job limits",
+      "Apptainer permission and outbound access to Old Faithful HTTP Range endpoints, or an approved staging route",
+      "at least 4,913 decimal GB usable for the six-draft-epoch raw-plus-Parquet plan, or 4,095 decimal GB if e854 is excluded pending BAM adoption evidence; estimates are linearly scaled from M1-05, not measured HPC requirements"
+    ]
+  },
+  "m2_01_acceptance": {
+    "real_tier_a_dataset_and_accurate_window_for_each_milestone": "not_met; one 256-slot Alpenglow boundary pilot exists, not the five full verified event epochs, and the BAM adoption window remains unknown",
+    "completeness_and_provenance_report": "met_for_this_bounded_pilot_only; not_met_for_the_full_M2-01_collection",
+    "notion_status": "Chờ kiểm chứng"
+  },
+  "operational_notes": [
+    "The first run attempt stopped before block fetching because the narrow-window config lacked full-epoch source-index bounds. The config was corrected; the completed run above is the only run counted as collection evidence, and the failed log was preserved.",
+    "Do not infer swap ground truth from the 176 decoded rows; 60,659 registered instruction candidates remain unsupported and 140 have failed decode status.",
+    "Do not infer a BAM treated window from its announcement date or e854 candidate epoch."
+  ]
+}
