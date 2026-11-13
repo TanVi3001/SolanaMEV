@@ -98,6 +98,7 @@ Artifacts for the expanded panel:
 
 - Compact summary [`m2-04-program-panel-summary-20261113.json`](m2-04-program-panel-summary-20261113.json), SHA-256 `b7a95b98cb05e1418c1a5d90c2d47b217f423c8609806ea0105b188b941ab53c`.
 - Epoch coverage [`m2-04-program-panel-epoch-coverage-20261113.csv`](m2-04-program-panel-epoch-coverage-20261113.csv), SHA-256 `1395ef2b842ea2341fb9589d7536cd4a43c77fabaf9af3ac68f76c6f8e102e0b`.
+- Identity-free overlap comparison [`m2-04-program-panel-comparison-20261113.json`](m2-04-program-panel-comparison-20261113.json), SHA-256 `668c34bafe7e9fb0b81cdb22cbeae5bcff8d91da98f897612e34a31ddd575e1d`; the script uses a streaming merge join and records only aggregate match counts plus source hashes.
 - Local raw report SHA-256 `dd4876aecda5fef5837958482efbb7f2478385c8288344cf5bf4185bc9155968`; its sidecar matches and all 186 account-batch hashes match. Snapshot SHA-256 `13d4cb13f82207ea3baecadda9752c88fc18cf86523ff15eb3f62ea55f01204f`.
 - Local run `data/raw/m2-04/run-20261113T133819Z`; full derived gzip CSV contains 1,295,139 rows and has SHA-256 `5e390ae32e19474f9ee856b7594e1f420c6a505a1f9c65cc4c05f51a8e01a2cd`. Raw identity data and checkpoint files remain ignored by Git.
 

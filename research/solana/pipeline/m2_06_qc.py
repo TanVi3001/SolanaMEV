@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Run reproducible, artifact-backed quality checks on available M2/M1 data.
 
-This is a bounded QC pass. It verifies the actual M2-03 leader Parquet and the
-M1-03 2,000-slot pilot, then records which M2 block-data gates remain unassessed
-because Tier-A/Tier-B block Parquet has not been collected.
+This is a bounded QC pass. It verifies the actual M2-03 leader Parquet and
+producer sample, the M1-03 2,000-slot pilot, and both M2-04 BAM panels. It then
+records which M2 block-data gates remain unassessed because Tier-A/Tier-B block
+Parquet has not been collected.
 """
 
 from __future__ import annotations
@@ -13,9 +14,12 @@ import csv
 import hashlib
 import json
 import os
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+from compare_bam_panels import compare_panels
 
 
 def sha256_file(path: Path) -> str:
@@ -144,7 +148,13 @@ def inspect_m2_03_leaders() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     return outputs, record_source(source_path)
 
 
-def inspect_stage_gates(m1_pilot: dict[str, Any], leaders: list[dict[str, Any]], m2_04: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def inspect_stage_gates(
+    m1_pilot: dict[str, Any],
+    leaders: list[dict[str, Any]],
+    m2_04_current: dict[str, Any],
+    m2_04_program: dict[str, Any],
+    m2_03_crosscheck: dict[str, Any],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     m2_01_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-01/source-preflight-20261113.json"
     m2_02_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-02/tier-b-sampling-manifest-20261113.json"
     m2_05_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-05/smoke-run-20261113.json"
@@ -158,8 +168,8 @@ def inspect_stage_gates(m1_pilot: dict[str, Any], leaders: list[dict[str, Any]],
     stage_rows = [
         {"stage": "M2-01 Tier A", "quality_state": "source_preflight_only", "evidence": f"{tier_a_preflight_passed}/{len(m2_01['results'])} draft CAR/index checks passed", "block_data_ranges_collected": 0, "parquet_files": 0, "limitation": "S-01 and S-05 open; no full CAR bodies or approved treatment windows"},
         {"stage": "M2-02 Tier B", "quality_state": "sample_and_source_preflight_only", "evidence": f"{tier_b_preflight['passed_epoch_count']}/{tier_b_preflight['candidate_epoch_count']} selected epoch source checks passed", "block_data_ranges_collected": 0, "parquet_files": 0, "limitation": "Sampling manifest only; no Tier-B block responses or Parquet"},
-        {"stage": "M2-03 leader schedule", "quality_state": "pilot_parquet_verified", "evidence": f"{len(leaders)} epochs; {sum(row['scheduled_slots'] for row in leaders):,} leader-slot rows", "block_data_ranges_collected": 0, "parquet_files": sum(len(row['artifacts']) for row in leaders), "limitation": "Leader assignment and archive presence only; not block transaction coverage"},
-        {"stage": "M2-04 validator history", "quality_state": "aggregate_coverage_verified", "evidence": f"{m2_04['panel']['total_n']} current-survivor accounts × {m2_04['scope']['epoch_end_exclusive'] - m2_04['scope']['epoch_start_inclusive']} epochs; BAM status observed {m2_04['coverage']['status_observed_rate']:.2%}", "block_data_ranges_collected": 0, "parquet_files": 0, "limitation": "Historical panel is incomplete; no DiD cohorts are eligible"},
+        {"stage": "M2-03 leader schedule", "quality_state": "pilot_parquet_verified", "evidence": f"{len(leaders)} epochs; {sum(row['scheduled_slots'] for row in leaders):,} leader-slot rows; external producer sample {m2_03_crosscheck['matched_n']}/{m2_03_crosscheck['sampled_n']} identities; e1064 block-count delta {m2_03_crosscheck['epochs'][-1]['api_minus_old_faithful_in_epoch_block_slots']}", "block_data_ranges_collected": 0, "parquet_files": sum(len(row['artifacts']) for row in leaders), "limitation": "Leader assignment and archive presence only; e1020/e1024 missing and no transaction coverage"},
+        {"stage": "M2-04 validator history", "quality_state": "aggregate_coverage_verified", "evidence": f"{m2_04_current['panel']['total_n']} current accounts ({m2_04_current['coverage']['status_observed_rate']:.2%}) plus {m2_04_program['panel']['total_n']} program accounts ({m2_04_program['coverage']['status_observed_rate']:.2%}); e854 remains unknown across expanded panel", "block_data_ranges_collected": 0, "parquet_files": 0, "limitation": "History coverage is incomplete; no DiD cohorts are eligible"},
         {"stage": "M2-05 J1 worker", "quality_state": "synthetic_control_flow_only", "evidence": f"smoke status {m2_05['status']}; external RPC {m2_05['external_rpc_calls']}; Slurm {m2_05['slurm_jobs_submitted']}", "block_data_ranges_collected": 0, "parquet_files": 0, "limitation": "No real archive range or HPC run"},
         {"stage": "M1-03 2,000-slot pilot", "quality_state": "pilot_qc_passed_baseline_only", "evidence": f"{m1_pilot['qc']['slot_count_processed']:,} slots; {m1_pilot['qc']['decoded_swap_count']:,} decoded CPMM swaps", "block_data_ranges_collected": 1, "parquet_files": len(m1_pilot["parquet_current_integrity_checks"]), "limitation": "M1 feasibility pilot, not a sampled Tier-A/Tier-B research epoch"},
     ]
@@ -167,29 +177,126 @@ def inspect_stage_gates(m1_pilot: dict[str, Any], leaders: list[dict[str, Any]],
     return stage_rows, {"m2_01": m2_01, "m2_02": m2_02, "m2_05": m2_05, "evidence_files": source_files}
 
 
+def verify_m2_04_panel(summary_path: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+    summary = read_json(summary_path)
+    expected_summary_hash = summary_path.with_suffix(".sha256").read_text(encoding="ascii").split()[0]
+    if sha256_file(summary_path) != expected_summary_hash:
+        raise ValueError(f"M2-04 compact summary checksum mismatch: {summary_path}")
+
+    coverage_csv = summary_path.parent / summary["integrity"]["epoch_coverage_csv"]
+    if sha256_file(coverage_csv) != summary["integrity"]["epoch_coverage_csv_sha256"]:
+        raise ValueError(f"M2-04 epoch coverage CSV checksum mismatch: {coverage_csv}")
+    with coverage_csv.open(encoding="utf-8", newline="") as stream:
+        coverage_rows = list(csv.DictReader(stream))
+    epoch_rows = len(coverage_rows)
+    if epoch_rows != 349:
+        raise ValueError(f"M2-04 expected 349 epoch rows, found {epoch_rows}: {coverage_csv}")
+    expected_cells = summary["panel"]["total_n"] * epoch_rows
+    if summary["coverage"]["expected_panel_epoch_rows"] != expected_cells or summary["integrity"]["derived_validator_epoch_rows"] != expected_cells:
+        raise ValueError(f"M2-04 panel dimensions do not match the reported epoch-cell denominator: {summary_path}")
+    e854 = next((row for row in coverage_rows if int(row["epoch"]) == 854), None)
+    if e854 is None:
+        raise ValueError(f"M2-04 epoch 854 is absent from coverage CSV: {coverage_csv}")
+    first_observed = next((row for row in coverage_rows if int(row["bam_status_observed_n"]) > 0), None)
+
+    solana_root = REPO_ROOT / "research/solana"
+    raw_report_rel = Path(summary["integrity"]["raw_report_path_ignored_by_git"])
+    raw_report_path = solana_root / raw_report_rel
+    if sha256_file(raw_report_path) != summary["integrity"]["raw_report_sha256"]:
+        raise ValueError(f"M2-04 raw report checksum mismatch: {raw_report_path}")
+    raw_sidecar = raw_report_path.with_suffix(".sha256")
+    if raw_sidecar.read_text(encoding="ascii").split()[0] != sha256_file(raw_report_path):
+        raise ValueError(f"M2-04 raw report sidecar mismatch: {raw_report_path}")
+
+    raw_report = read_json(raw_report_path)
+    checkpoint_results = []
+    for checkpoint in raw_report["artifacts"]["raw_account_batch_checkpoints"]:
+        checkpoint_path = raw_report_path.parent / checkpoint["path"].replace("\\", "/")
+        checkpoint_results.append(sha256_file(checkpoint_path) == checkpoint["sha256"])
+    if not checkpoint_results or not all(checkpoint_results):
+        raise ValueError(f"M2-04 account-batch checkpoint checksum mismatch: {raw_report_path}")
+
+    run_id = raw_report_path.parent.name
+    derived_path = solana_root / "data/derived/m2-04" / run_id / "validator_epoch_bam.csv.gz"
+    derived_hash = sha256_file(derived_path)
+    if derived_hash != summary["integrity"]["derived_validator_epoch_file_sha256"]:
+        raise ValueError(f"M2-04 derived validator-epoch file checksum mismatch: {derived_path}")
+    if derived_path.stat().st_size <= 0:
+        raise ValueError(f"M2-04 derived validator-epoch file is empty: {derived_path}")
+
+    checks = {
+        "summary": record_source(summary_path),
+        "epoch_coverage_csv": record_source(coverage_csv),
+        "epoch_coverage_rows": epoch_rows,
+        "expected_validator_epoch_cells": expected_cells,
+        "epoch_854": {key: int(e854[key]) for key in ("panel_n", "bam_status_observed_n", "bam_connected_n", "bam_not_connected_n", "bam_unknown_n")},
+        "first_epoch_with_observed_bam_status": int(first_observed["epoch"]) if first_observed else None,
+        "raw_report": record_source(raw_report_path),
+        "account_batch_checkpoints_n": len(checkpoint_results),
+        "account_batch_checksums_all_match": all(checkpoint_results),
+        "derived_validator_epoch_file": record_source(derived_path),
+        "derived_rows_expected": summary["integrity"]["derived_validator_epoch_rows"],
+    }
+    return summary, checks
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", default="research/solana/pipeline/evidence/m2-06")
+    parser.add_argument("--run-label", help="Append a lowercase slug to output names instead of replacing an earlier same-day report")
     args = parser.parse_args()
+    if args.run_label and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", args.run_label):
+        raise SystemExit("--run-label must be a lowercase alphanumeric slug separated by single hyphens")
     global REPO_ROOT
     REPO_ROOT = Path(__file__).resolve().parents[3]
 
     m1_pilot, pilot_qc = inspect_m1_pilot()
     leaders, m2_03_source = inspect_m2_03_leaders()
-    m2_04_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-04/m2-04-summary-20261113.json"
-    m2_04 = read_json(m2_04_path)
-    expected_summary_hash = m2_04_path.with_suffix(".sha256").read_text(encoding="ascii").split()[0]
-    if sha256_file(m2_04_path) != expected_summary_hash:
-        raise ValueError("M2-04 compact summary checksum mismatch")
-    m2_04_csv = m2_04_path.parent / m2_04["integrity"]["epoch_coverage_csv"]
-    if sha256_file(m2_04_csv) != m2_04["integrity"]["epoch_coverage_csv_sha256"]:
-        raise ValueError("M2-04 epoch coverage CSV checksum mismatch")
-    with m2_04_csv.open(encoding="utf-8", newline="") as stream:
-        m2_04_epoch_rows = sum(1 for _ in csv.DictReader(stream))
-    if m2_04_epoch_rows != 349:
-        raise ValueError(f"M2-04 expected 349 epoch rows, found {m2_04_epoch_rows}")
+    evidence_m2_04 = REPO_ROOT / "research/solana/pipeline/evidence/m2-04"
+    m2_04_current_path = evidence_m2_04 / "m2-04-summary-20261113.json"
+    m2_04_program_path = evidence_m2_04 / "m2-04-program-panel-summary-20261113.json"
+    m2_04_current, m2_04_current_checks = verify_m2_04_panel(m2_04_current_path)
+    m2_04_program, m2_04_program_checks = verify_m2_04_panel(m2_04_program_path)
 
-    stage_rows, remaining_sources = inspect_stage_gates(m1_pilot, leaders, m2_04)
+    comparison_path = evidence_m2_04 / "m2-04-program-panel-comparison-20261113.json"
+    comparison = read_json(comparison_path)
+    expected_comparison_hash = comparison_path.with_suffix(".sha256").read_text(encoding="ascii").split()[0]
+    if sha256_file(comparison_path) != expected_comparison_hash:
+        raise ValueError("M2-04 panel comparison checksum mismatch")
+    current_raw_path = REPO_ROOT / "research/solana" / m2_04_current["integrity"]["raw_report_path_ignored_by_git"]
+    program_raw_path = REPO_ROOT / "research/solana" / m2_04_program["integrity"]["raw_report_path_ignored_by_git"]
+    current_derived_path = REPO_ROOT / "research/solana/data/derived/m2-04" / current_raw_path.parent.name / "validator_epoch_bam.csv.gz"
+    program_derived_path = REPO_ROOT / "research/solana/data/derived/m2-04" / program_raw_path.parent.name / "validator_epoch_bam.csv.gz"
+    actual_comparison = compare_panels(current_derived_path, program_derived_path)
+    if actual_comparison["sources"] != comparison["sources"] or actual_comparison["comparison"] != comparison["comparison"]:
+        raise ValueError("M2-04 saved panel comparison differs from the current identity-level CSVs")
+
+    leader_crosscheck_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-03/leader-crosscheck-20261113.json"
+    leader_crosscheck_sidecar = leader_crosscheck_path.with_suffix(".sha256")
+    leader_crosscheck = read_json(leader_crosscheck_path)
+    if sha256_file(leader_crosscheck_path) != leader_crosscheck_sidecar.read_text(encoding="ascii").split()[0]:
+        raise ValueError("M2-03 producer cross-check checksum mismatch")
+    leader_crosscheck_epochs = []
+    for epoch in leader_crosscheck["epochs"]:
+        sampled_rows = epoch["comparison_rows"]
+        leader_crosscheck_epochs.append({
+            "epoch": epoch["epoch"],
+            "sampled_producer_rows": len(sampled_rows),
+            "matched_identities": sum(bool(row.get("match")) for row in sampled_rows),
+            "identity_mismatches": sum(not bool(row.get("match")) for row in sampled_rows),
+            "api_total_blocks": epoch["block_count_crosscheck"]["api_total_blocks"],
+            "old_faithful_in_epoch_block_slots": epoch["block_count_crosscheck"]["inside_epoch_block_slots"],
+            "api_minus_old_faithful_in_epoch_block_slots": epoch["block_count_crosscheck"]["api_minus_old_faithful_in_epoch_block_slots"],
+        })
+    leader_crosscheck_summary = {
+        "source": record_source(leader_crosscheck_path),
+        "sampled_n": sum(row["sampled_producer_rows"] for row in leader_crosscheck_epochs),
+        "matched_n": sum(row["matched_identities"] for row in leader_crosscheck_epochs),
+        "mismatched_n": sum(row["identity_mismatches"] for row in leader_crosscheck_epochs),
+        "epochs": leader_crosscheck_epochs,
+    }
+
+    stage_rows, remaining_sources = inspect_stage_gates(m1_pilot, leaders, m2_04_current, m2_04_program, leader_crosscheck_summary)
     report = {
         "schema_version": "solanamev.m2_06.data_quality_report.v1",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
@@ -215,13 +322,26 @@ def main() -> int:
             "data_role": "M1-03 pilot baseline only; not M2 Tier A/B",
         },
         "m2_03_leader_schedule_qc": leaders,
+        "m2_03_external_producer_crosscheck": leader_crosscheck_summary,
         "m2_04_validator_history_qc": {
-            "panel_n": m2_04["panel"]["total_n"],
-            "epochs": m2_04["scope"]["epoch_end_exclusive"] - m2_04["scope"]["epoch_start_inclusive"],
-            "epoch_coverage_rows": m2_04_epoch_rows,
-            "bam_status_observed_rate": m2_04["coverage"]["status_observed_rate"],
-            "client_observed_rate": m2_04["coverage"]["client_observed_rate"],
-            "fully_observed_validator_n": m2_04["treatment_panel_summary"]["fully_observed_across_window_validator_n"],
+            "epochs": m2_04_current["scope"]["epoch_end_exclusive"] - m2_04_current["scope"]["epoch_start_inclusive"],
+            "current_vote_accounts_panel": {
+                "panel_n": m2_04_current["panel"]["total_n"],
+                "bam_status_observed_rate": m2_04_current["coverage"]["status_observed_rate"],
+                "client_observed_rate": m2_04_current["coverage"]["client_observed_rate"],
+                "fully_observed_validator_n": m2_04_current["treatment_panel_summary"]["fully_observed_across_window_validator_n"],
+                "epoch_854": m2_04_current_checks["epoch_854"],
+            },
+            "validator_history_program_panel": {
+                "panel_n": m2_04_program["panel"]["total_n"],
+                "bam_status_observed_rate": m2_04_program["coverage"]["status_observed_rate"],
+                "client_observed_rate": m2_04_program["coverage"]["client_observed_rate"],
+                "fully_observed_validator_n": m2_04_program["treatment_panel_summary"]["fully_observed_across_window_validator_n"],
+                "epoch_854": m2_04_program_checks["epoch_854"],
+                "first_epoch_with_observed_bam_status": m2_04_program_checks["first_epoch_with_observed_bam_status"],
+                "m2_02_selected_epoch_status_observed_rate": m2_04_program["m2_02_selected_epoch_coverage"]["bam_status_observed_rate"],
+            },
+            "panel_overlap_comparison": comparison["comparison"],
             "eligible_for_m4_did": False,
         },
         "stage_gate_table": stage_rows,
@@ -237,13 +357,19 @@ def main() -> int:
             "m1_pilot": m1_pilot,
             "m2_03_source_report": m2_03_source,
             "m2_01_m2_02_m2_05_sources": remaining_sources["evidence_files"],
-            "m2_04_summary": record_source(m2_04_path),
-            "m2_04_epoch_coverage_csv": record_source(m2_04_csv),
+            "m2_03_external_producer_crosscheck": leader_crosscheck_summary["source"],
+            "m2_04_current_panel_checks": m2_04_current_checks,
+            "m2_04_program_panel_checks": m2_04_program_checks,
+            "m2_04_panel_comparison": {
+                "report": record_source(comparison_path),
+                "recomputed_metrics_match_report": True,
+                "metrics": comparison["comparison"],
+            },
         },
         "interpretation_limits": [
             "M1's 2,000-slot sample is a pipeline feasibility pilot and is not an M2 Tier-A/Tier-B research sample.",
             "M2-03 leader schedule Parquet describes scheduled leaders and archive-slot presence, not transaction completeness or swap coverage.",
-            "M2-04 BAM coverage is a current-survivor validator panel and cannot establish complete historical adoption cohorts.",
+            "M2-04 current and ValidatorHistory program-account panels are not a complete historical validator universe; sparse/unset BAM status cannot establish adoption cohorts.",
             "Dune is view-only and no Dune query result/export exists; no Dune discrepancy is measured here.",
             "S-01 treatment-window approval and S-05 HPC capacity remain open; no broad Tier-A/Tier-B ingestion was started.",
         ],
@@ -252,8 +378,9 @@ def main() -> int:
     output_dir = (REPO_ROOT / args.output_dir).resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
     date_tag = datetime.now(timezone.utc).strftime("%Y%m%d")
-    json_name = f"m2-06-data-quality-{date_tag}.json"
-    csv_name = f"m2-06-quality-by-range-{date_tag}.csv"
+    label_suffix = f"-{args.run_label}" if args.run_label else ""
+    json_name = f"m2-06-data-quality-{date_tag}{label_suffix}.json"
+    csv_name = f"m2-06-quality-by-range-{date_tag}{label_suffix}.csv"
     json_bytes = (json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
     json_hash = hashlib.sha256(json_bytes).hexdigest()
     tmp_json = output_dir / (json_name + ".tmp")

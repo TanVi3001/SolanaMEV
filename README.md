@@ -14,7 +14,7 @@ Snapshot theo task tracker ngày 13/11/2026; Notion là nguồn chuẩn cho tr�
 | M1-03 — CAR pilot | Pilot 2.000 slot đã chạy | 1.988 block, 12 slot không có block, 0 lỗi fetch/parse; decoder chưa bao phủ mọi DEX. |
 | M1-04 — Đối chiếu nguồn | Public RPC fallback | Dune view-only; chưa có kết quả SQL hoặc discrepancy Dune-specific. |
 | M1-05 — Tài nguyên | Đo local và dự toán M2 | Quota, SSH/VPN, Slurm, GPU/MIG UIT chưa xác minh; theo dõi tại S-05. |
-| M2 — Historical data | Đang làm theo gate | M2-04 expanded the finalized BAM history panel to 3,711 ValidatorHistory accounts; epoch 854 still has 0 observed BAM statuses. M2-06 QC still covers only the M1 pilot and M2-03 leader outputs. No Tier-A/B block Parquet; S-01/S-05 remain open. See [M2 task overview](./tasks/M2/README.md). |
+| M2 — Historical data | Đang làm theo gate | M2-04 history expanded to 3,711 ValidatorHistory accounts; e854 still has 0 observed BAM statuses. Labeled M2-06 QC verifies the BAM-panel overlap and the existing M1/leader artifacts, but no Tier-A/B block Parquet or Dune export exists. S-01/S-05 remain open. See [M2 task overview](./tasks/M2/README.md). |
 | M3–M7 | Chưa triển khai | These folders are task frames, not completed results. |
 
 Nghiên cứu hiện ở giai đoạn feasibility. Repo chưa tuyên bố research gap đã xác nhận, detector có ground truth, nhãn mù đôi, hay causal effect.

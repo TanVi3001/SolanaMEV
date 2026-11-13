@@ -207,9 +207,9 @@ python research\solana\pipeline\bam_history.py `
 
 ## M2-06 data quality report
 
-`m2_06_qc.py` rechecks the saved M1-03 2,000-slot pilot Parquet hashes and metadata row counts, cross-references the existing raw-block/slot-index/RPC audit, and hashes/rechecks the six M2-03 leader Parquet outputs. It then reports the collection gate per M2 stage. The QC table contains one M1 pilot range as a baseline only; M2-03 provides three leader-schedule epochs (1,296,000 leader-slot rows) but no transaction data. M2-01 and M2-02 still have zero collected block ranges and zero Tier-A/Tier-B Parquet files, so swap/DEX coverage, epoch downtime, RPC fetch/error rates, and Dune comparison for the M2 sample remain unassessed.
+`m2_06_qc.py` rechecks the saved M1-03 2,000-slot pilot Parquets and audit, the six M2-03 leader Parquets, and the external producer spot-check. The expanded-history run also validates both M2-04 panels, all 221 account-batch checkpoints, and the exact streaming comparison of their shared validator-epoch cells. It then reports the collection gate per M2 stage. The QC table contains one M1 pilot range as a baseline only; M2-03 provides three leader-schedule epochs (1,296,000 leader-slot rows) but no transaction data. M2-01 and M2-02 still have zero collected block ranges and zero Tier-A/Tier-B Parquet files, so swap/DEX coverage, epoch downtime, RPC fetch/error rates, and Dune comparison for the M2 sample remain unassessed.
 
-The resulting report is explicitly **partial** and keeps M2-06 at **Chờ kiểm chứng**. It does not relabel the M1 pilot as M2 data, infer Dune discrepancies, or treat leader assignment as block completeness. See the [M2-06 evidence note](evidence/m2-06/README.md), [machine-readable QC](evidence/m2-06/m2-06-data-quality-20261113.json), and [quality-by-range table](evidence/m2-06/m2-06-quality-by-range-20261113.csv).
+The resulting report is explicitly **partial** and keeps M2-06 at **Chờ kiểm chứng**. It does not relabel the M1 pilot as M2 data, infer Dune discrepancies, or treat leader assignment as block completeness. See the [M2-06 evidence note](evidence/m2-06/README.md), [original QC](evidence/m2-06/m2-06-data-quality-20261113.json), and [expanded-panel QC](evidence/m2-06/m2-06-data-quality-20261113-expanded-bam-panel.json).
 
 Reproduce the offline integrity/QC pass with the existing E-backed SIF (the command reads local artifacts and makes no RPC or Slurm calls):
 
@@ -217,5 +217,5 @@ Reproduce the offline integrity/QC pass with the existing E-backed SIF (the comm
 wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
   --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo `
   /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
-  python /repo/research/solana/pipeline/m2_06_qc.py
+  python /repo/research/solana/pipeline/m2_06_qc.py --run-label expanded-bam-panel
 ```

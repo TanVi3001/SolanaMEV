@@ -14,8 +14,8 @@ The 400 `failed` rows join to failed transactions, so committed token movement i
 
 ## Other existing research artifacts
 
-- **M2-03 leader schedule:** three epochs (1037, 1053, 1064), 432,000 unique slot assignments per epoch and 1,296,000 total leader-slot rows. All six leader Parquet outputs passed SHA-256, byte-size, and metadata row-count verification. No schedule gaps were reported. The archive index reports 208, 107, and 1,046 scheduled slots without an archived block respectively, plus one out-of-range boundary row per epoch; this is leader/archive-index coverage, not transaction or swap coverage.
-- **M2-04 validator history:** 349 aggregate epoch rows for 699 current-snapshot vote accounts; BAM status is observed in 32.39% of the full validator–epoch frame and 30.42% of the 40 sampled epochs. Zero validators are fully observed over the frame, so no M4 DiD cohort is eligible. See the [M2-04 report](../m2-04/README.md).
+- **M2-03 leader schedule:** three epochs (1037, 1053, 1064), 432,000 unique slot assignments per epoch and 1,296,000 total leader-slot rows. All six leader Parquet outputs passed SHA-256, byte-size, and metadata row-count verification. The external producer sample matched 849/849 identities; e1064 provider block count is 590 below the in-epoch Old Faithful index count. No schedule gaps were reported in the pilot; the archive index has 208, 107, and 1,046 scheduled slots without an archived block respectively, plus one boundary row per epoch. This is schedule/archive-index coverage, not transaction or swap coverage.
+- **M2-04 validator history:** the original 699 current-snapshot panel remains at 32.39% BAM status coverage (30.42% across the 40 sampled epochs). The expanded finalized program-account panel contains 3,711 accounts × 349 epochs and has 28.55% coverage (26.77% in the 40 sample epochs); e854 is 0/3,711 observed. A fresh overlap QC confirms 236,971/236,971 shared BAM and client cells match. Neither panel has a fully observed validator; no M4 DiD cohort is eligible. See the [M2-04 report](../m2-04/README.md).
 - **M2-01 Tier A:** 6/6 draft CAR metadata/index preflights passed; 0 CAR bodies, 0 collected ranges, 0 Tier-A block Parquet.
 - **M2-02 Tier B:** 40/40 selected epoch source preflights passed; 0 block responses, 0 Tier-B Parquet.
 - **M2-05 J1 worker:** synthetic-only checkpoint/retry/publisher smoke passed; 0 RPC calls and 0 Slurm submissions.
@@ -45,3 +45,23 @@ The script re-hashes all five M1 pilot Parquet files and the six M2-03 leader Pa
 ## Acceptance state and remaining work
 
 The Notion output asks for a quality table and completeness/missing/failed/decode reporting by epoch/slot range. The available table and integrity checks are useful pilot evidence, but there are no M2 Tier-A/Tier-B transaction ranges to assess. Therefore M2-06 remains **Chờ kiểm chứng**. Re-run this QC after real Tier-A/Tier-B Parquet exists and the S-01 treatment windows and S-05 capacity gate are resolved; then add per-range coverage and compare against Dune only if an actual query result becomes available.
+
+
+## Expanded-panel QC refresh — 2026-11-13
+
+The new QC run keeps the earlier same-day report and quality table unchanged. Its `expanded-bam-panel` label writes separate artifacts and verifies the 5 M1 pilot Parquets, 6 M2-03 leader Parquets, the 849/849 external producer identity sample, both M2-04 panel summaries/coverage files/raw reports/derived gzip files, and all 35 + 186 account-batch checkpoint hashes. It recomputes the streaming panel comparison from the local identity-level gzip files and matches the committed comparison evidence exactly (679 shared accounts; 236,971 shared cells; 0 status or client mismatches).
+
+The QC remains **partial**: the only slot-range quality row is still the 2,000-slot M1 pilot baseline. M2-01 and M2-02 have 0 collected block ranges and 0 Tier-A/Tier-B Parquets; no Dune export exists. The broader BAM panel does not substitute for M2 block data or establish an adoption cohort.
+
+- [Expanded QC JSON](m2-06-data-quality-20261113-expanded-bam-panel.json), SHA-256 `8233e29c7961efe809d03c97e82376ebb4082179546bdf69d7763b0016397547`.
+- [Expanded quality-by-range CSV](m2-06-quality-by-range-20261113-expanded-bam-panel.csv), SHA-256 `102c615bb16ba9d715d3e25d99629ddf4315621c03741846df4240f90370124c`. It has the same one M1 baseline row as the earlier CSV; it does not claim Tier-A/B data.
+- [M2-04 identity-free panel comparison](../m2-04/m2-04-program-panel-comparison-20261113.json), SHA-256 `668c34bafe7e9fb0b81cdb22cbeae5bcff8d91da98f897612e34a31ddd575e1d`.
+
+Reproduce this labeled run in the existing SIF; it reads local E-backed artifacts only, submits no Slurm job, and does not overwrite the earlier report:
+
+```powershell
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  python /repo/research/solana/pipeline/m2_06_qc.py --run-label expanded-bam-panel
+```

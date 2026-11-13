@@ -1,0 +1,32 @@
+{
+  "captured_at_utc": "2026-11-13T14:00:23Z",
+  "comparison": {
+    "bam_status_different_n": 0,
+    "bam_status_equal_n": 236971,
+    "bam_status_match_rate": 1.0,
+    "client_type_different_n": 0,
+    "client_type_equal_n": 236971,
+    "client_type_match_rate": 1.0,
+    "common_validator_accounts_n": 679,
+    "common_validator_epoch_cells_n": 236971,
+    "new_only_cells_n": 1058168,
+    "old_only_cells_n": 6980
+  },
+  "interpretation": "Exact overlap agreement validates consistency only for accounts and epochs present in both saved panels; it does not establish complete historical-validator coverage or BAM adoption outside observed cells.",
+  "method": "Streaming merge join on strictly sorted unique (vote_account, epoch) keys; raw identities are not emitted.",
+  "schema_version": "solanamev.m2_04.panel_comparison.v1",
+  "sources": [
+    {
+      "panel": "getVoteAccounts current-survivor pilot",
+      "path": "research/solana/data/derived/m2-04/run-20261113T120658Z/validator_epoch_bam.csv.gz",
+      "rows": 243951,
+      "sha256": "406328c1064a21be3c299aecbbfb362b2685e951dd1d4df47f9d5456555ec994"
+    },
+    {
+      "panel": "finalized ValidatorHistory program-account snapshot",
+      "path": "research/solana/data/derived/m2-04/run-20261113T133819Z/validator_epoch_bam.csv.gz",
+      "rows": 1295139,
+      "sha256": "5e390ae32e19474f9ee856b7594e1f420c6a505a1f9c65cc4c05f51a8e01a2cd"
+    }
+  ]
+}
