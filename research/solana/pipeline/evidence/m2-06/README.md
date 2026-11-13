@@ -65,3 +65,27 @@ wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
   /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
   python /repo/research/solana/pipeline/m2_06_qc.py --run-label expanded-bam-panel
 ```
+
+## Source-index and Jito-probe QC refresh — 2026-11-13
+
+This labeled, offline refresh preserves the original and expanded-panel artifacts. In addition to the existing M1/M2 pilot integrity checks, it verifies the checksum sidecars, probe implementation hashes, and selected-epoch manifest hash for the two supplementary source reports.
+
+| Source check | Verified result | Limit |
+| --- | --- | --- |
+| M2-03 selected-epoch object catalog | 40/40 prefix listings returned HTTP 200; 7 epochs have a published schedule, 36 have snapshot objects (7 overlap), 29 are snapshot-only, and 4 have neither; 50 snapshot objects cataloged | Metadata only: zero object bodies downloaded. The 5,080,796,402,271 compressed bytes are cataloged object sizes, not bytes transferred or a one-object-per-epoch requirement; no leader reconstruction was run. |
+| S-01 Jito BAM API shape | 5/5 endpoint samples returned HTTP 200; both documentation-example history records omit `is_bam_connected`; three `bam_validators` samples are eligibility lists | Not a representative validator sample or census; the network-wide BAM treatment start remains unknown. |
+
+The source probes do not unblock broad Tier-A/Tier-B collection. M2-01 and M2-02 still have zero collected block ranges and zero Tier-A/Tier-B Parquets, and no Dune export exists. The generated QC therefore remains **partial**, and M2-06 remains **Chờ kiểm chứng**.
+
+- [Labeled QC JSON](m2-06-data-quality-20261113-source-index-and-jito-probe.json), SHA-256 `a643ea694571d2621bea54d91aea6da06d0716ff60b178aee429ee0737cc6a67`.
+- [Labeled quality-by-range CSV](m2-06-quality-by-range-20261113-source-index-and-jito-probe.csv), SHA-256 `102c615bb16ba9d715d3e25d99629ddf4315621c03741846df4240f90370124c`. The range table remains the single M1 pilot baseline row.
+- Inputs: [M2-03 40-epoch snapshot object catalog](../m2-03/snapshot-index-probe-tier-b-manifest-20261113.json) and [S-01 Jito API probe](../../validation/jito-bam-api-probe-20261113.json).
+
+Reproduce in the existing E-backed SIF. This reads saved local artifacts only, performs no RPC calls, downloads no object bodies, and submits no Slurm job:
+
+```powershell
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  python /repo/research/solana/pipeline/m2_06_qc.py --run-label source-index-and-jito-probe
+```

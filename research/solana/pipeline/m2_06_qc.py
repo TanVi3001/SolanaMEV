@@ -2,9 +2,10 @@
 """Run reproducible, artifact-backed quality checks on available M2/M1 data.
 
 This is a bounded QC pass. It verifies the actual M2-03 leader Parquet and
-producer sample, the M1-03 2,000-slot pilot, and both M2-04 BAM panels. It then
-records which M2 block-data gates remain unassessed because Tier-A/Tier-B block
-Parquet has not been collected.
+producer sample, the M1-03 2,000-slot pilot, both M2-04 BAM panels, and the
+M2-03 snapshot-object/S-01 Jito API probe reports. It then records which M2
+block-data gates remain unassessed because Tier-A/Tier-B block Parquet has not
+been collected.
 """
 
 from __future__ import annotations
@@ -55,6 +56,104 @@ def verify_parquet(path: Path, expected_hash: str, expected_rows: int) -> dict[s
 
 def record_source(path: Path) -> dict[str, Any]:
     return {"path": path.relative_to(REPO_ROOT).as_posix(), "sha256": sha256_file(path), "bytes": path.stat().st_size}
+
+
+def verify_report_sidecar(path: Path) -> dict[str, Any]:
+    appended_sidecar = path.with_name(path.name + ".sha256")
+    replaced_sidecar = path.with_suffix(".sha256")
+    sidecar = appended_sidecar if appended_sidecar.is_file() else replaced_sidecar
+    expected = sidecar.read_text(encoding="ascii").split()[0]
+    actual = sha256_file(path)
+    if actual != expected:
+        raise ValueError(f"Evidence report checksum mismatch: {path.relative_to(REPO_ROOT)}")
+    return {
+        "report": record_source(path),
+        "sidecar": record_source(sidecar),
+        "sha256_matches_sidecar": True,
+    }
+
+
+def inspect_supplementary_source_probes() -> dict[str, Any]:
+    snapshot_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-03/snapshot-index-probe-tier-b-manifest-20261113.json"
+    snapshot_report = read_json(snapshot_path)
+    snapshot_integrity = verify_report_sidecar(snapshot_path)
+    snapshot_script = REPO_ROOT / "research/solana/pipeline/snapshot_index_probe.py"
+    snapshot_manifest = REPO_ROOT / "research/solana/pipeline/evidence/m2-02/tier-b-sampling-manifest-20261113.json"
+    if snapshot_report["probe_implementation"]["sha256"] != sha256_file(snapshot_script):
+        raise ValueError("M2-03 snapshot-index probe implementation hash mismatch")
+    if snapshot_report["input_manifest"]["sha256"] != sha256_file(snapshot_manifest):
+        raise ValueError("M2-03 snapshot-index probe input manifest hash mismatch")
+
+    requested_epochs = [int(epoch) for epoch in snapshot_report["requested_epochs"]]
+    snapshot_results = snapshot_report["results"]
+    result_epochs = [int(row["epoch"]) for row in snapshot_results]
+    if len(requested_epochs) != 40 or len(set(requested_epochs)) != 40:
+        raise ValueError("M2-03 snapshot-index probe does not contain 40 unique selected epochs")
+    if set(result_epochs) != set(requested_epochs) or len(result_epochs) != len(requested_epochs):
+        raise ValueError("M2-03 snapshot-index probe result epochs differ from the selected manifest")
+    if any(int(row["http_status"]) != 200 for row in snapshot_results):
+        raise ValueError("M2-03 snapshot-index probe contains a failed prefix listing")
+    scope_note = snapshot_report.get("scope_note", "")
+    if "no snapshot" not in scope_note.lower() or "bodies were downloaded" not in scope_note.lower():
+        raise ValueError("M2-03 snapshot-index probe does not document metadata-only/no-body scope")
+
+    schedule_epochs = {int(row["epoch"]) for row in snapshot_results if row["leader_schedule_object_present"]}
+    snapshot_epochs = {int(row["epoch"]) for row in snapshot_results if row["snapshot_objects"]}
+    both_count = len(schedule_epochs & snapshot_epochs)
+    neither_count = len(set(requested_epochs) - schedule_epochs - snapshot_epochs)
+    snapshot_objects = [obj for row in snapshot_results for obj in row["snapshot_objects"]]
+    snapshot_catalog_bytes = sum(int(obj["size_bytes"]) for obj in snapshot_objects)
+    expected_counts = (len(schedule_epochs), len(snapshot_epochs), both_count, neither_count, len(snapshot_objects))
+    if expected_counts != (7, 36, 7, 4, 50):
+        raise ValueError(f"M2-03 snapshot-index probe catalog counts changed unexpectedly: {expected_counts}")
+
+    jito_path = REPO_ROOT / "research/solana/validation/jito-bam-api-probe-20261113.json"
+    jito_report = read_json(jito_path)
+    jito_integrity = verify_report_sidecar(jito_path)
+    jito_script = REPO_ROOT / "research/solana/validation/probe_jito_bam_api.py"
+    if jito_report["probe_implementation"]["sha256"] != sha256_file(jito_script):
+        raise ValueError("S-01 Jito BAM API probe implementation hash mismatch")
+    jito_results = jito_report["results"]
+    if len(jito_results) != 5 or any(int(row["http_status"]) != 200 for row in jito_results):
+        raise ValueError("S-01 Jito BAM API probe does not contain five successful endpoint samples")
+    history_rows = [row for row in jito_results if "validator_history" in row["endpoint"]]
+    eligibility_rows = [row for row in jito_results if "bam_validators" in row["endpoint"]]
+    if len(history_rows) != 2 or any(row["is_bam_connected_field_present"] for row in history_rows):
+        raise ValueError("S-01 Jito history probe no longer confirms the sampled field limitation")
+    if len(eligibility_rows) != 3 or any("not a census" not in row["interpretation"].lower() for row in eligibility_rows):
+        raise ValueError("S-01 Jito eligibility samples are missing their non-census limitation")
+    if "not a representative sample" not in jito_report.get("scope_note", "").lower():
+        raise ValueError("S-01 Jito probe scope does not disclose its non-representative sample")
+
+    return {
+        "m2_03_snapshot_object_catalog": {
+            "status": "metadata_catalog_integrity_verified",
+            "integrity": snapshot_integrity,
+            "probe_implementation": record_source(snapshot_script),
+            "input_manifest": record_source(snapshot_manifest),
+            "selected_epoch_count": len(requested_epochs),
+            "prefixes_http_200": len(snapshot_results),
+            "epochs_with_published_leader_schedule": len(schedule_epochs),
+            "epochs_with_snapshot_inputs": len(snapshot_epochs),
+            "epochs_with_schedule_and_snapshot": both_count,
+            "epochs_with_snapshot_only": len(snapshot_epochs - schedule_epochs),
+            "epochs_with_neither": neither_count,
+            "snapshot_object_count": len(snapshot_objects),
+            "snapshot_catalog_compressed_bytes": snapshot_catalog_bytes,
+            "object_bodies_downloaded": 0,
+            "interpretation_limit": "Object metadata identifies possible snapshot inputs, not completed leader-schedule reconstruction or collected transaction data; catalog bytes are not transferred bytes.",
+        },
+        "s01_jito_bam_api_probe": {
+            "status": "api_shape_probe_integrity_verified",
+            "integrity": jito_integrity,
+            "probe_implementation": record_source(jito_script),
+            "endpoint_samples_http_200": len(jito_results),
+            "validator_history_samples_without_is_bam_connected": len(history_rows),
+            "bam_eligibility_endpoint_samples": len(eligibility_rows),
+            "treatment_start_identified": False,
+            "interpretation_limit": "The history sample is a documentation example and the eligibility endpoint is not a census; no network-wide BAM treatment start is identified.",
+        },
+    }
 
 
 def inspect_m1_pilot() -> tuple[dict[str, Any], dict[str, Any]]:
@@ -252,6 +351,7 @@ def main() -> int:
 
     m1_pilot, pilot_qc = inspect_m1_pilot()
     leaders, m2_03_source = inspect_m2_03_leaders()
+    supplementary_source_probes = inspect_supplementary_source_probes()
     evidence_m2_04 = REPO_ROOT / "research/solana/pipeline/evidence/m2-04"
     m2_04_current_path = evidence_m2_04 / "m2-04-summary-20261113.json"
     m2_04_program_path = evidence_m2_04 / "m2-04-program-panel-summary-20261113.json"
@@ -356,6 +456,7 @@ def main() -> int:
         "verification": {
             "m1_pilot": m1_pilot,
             "m2_03_source_report": m2_03_source,
+            "supplementary_source_probes": supplementary_source_probes,
             "m2_01_m2_02_m2_05_sources": remaining_sources["evidence_files"],
             "m2_03_external_producer_crosscheck": leader_crosscheck_summary["source"],
             "m2_04_current_panel_checks": m2_04_current_checks,
