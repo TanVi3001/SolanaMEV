@@ -1,0 +1,59 @@
+{
+  "checked_at_utc": "2026-11-13T10:19:45Z",
+  "producer_commit": "80676f563d29e43216ea15fe0eb69be65c36c4ce",
+  "producer_repository": "https://github.com/marinade-finance/solana-snapshot-parser",
+  "results": [
+    {
+      "availability": "not_published_at_requested_path",
+      "epoch": 1020,
+      "http_status": 404,
+      "source_uri": "https://storage.googleapis.com/marinade-solana-snapshot-mainnet/1020/leader-schedule.json"
+    },
+    {
+      "availability": "not_published_at_requested_path",
+      "epoch": 1024,
+      "http_status": 404,
+      "source_uri": "https://storage.googleapis.com/marinade-solana-snapshot-mainnet/1024/leader-schedule.json"
+    },
+    {
+      "content_length": 94477761,
+      "content_type": "application/json",
+      "epoch": 1037,
+      "etag": "d5a3dd1d12944dc71baa2acc3333b82b",
+      "generation": "1789825562653867",
+      "http_status": 200,
+      "last_modified": "Sat, 19 Sep 2026 13:46:02 GMT",
+      "provider_hashes": {
+        "crc32c": "UeVJUw=="
+      },
+      "source_uri": "https://storage.googleapis.com/marinade-solana-snapshot-mainnet/1037/leader-schedule.json"
+    },
+    {
+      "content_length": 94480313,
+      "content_type": "application/json",
+      "epoch": 1053,
+      "etag": "8e2b5aab052c3cd126be2ddab63b55be",
+      "generation": "1791653767857078",
+      "http_status": 200,
+      "last_modified": "Sat, 10 Oct 2026 17:36:07 GMT",
+      "provider_hashes": {
+        "crc32c": "heH36g=="
+      },
+      "source_uri": "https://storage.googleapis.com/marinade-solana-snapshot-mainnet/1053/leader-schedule.json"
+    },
+    {
+      "content_length": 94482061,
+      "content_type": "application/json",
+      "epoch": 1064,
+      "etag": "fabb75029951d78249edc82c7323df8e",
+      "generation": "1792684695293945",
+      "http_status": 200,
+      "last_modified": "Thu, 22 Oct 2026 15:58:15 GMT",
+      "provider_hashes": {
+        "crc32c": "6psiEA=="
+      },
+      "source_uri": "https://storage.googleapis.com/marinade-solana-snapshot-mainnet/1064/leader-schedule.json"
+    }
+  ],
+  "schema_version": "m2-03.source-probe.v1"
+}

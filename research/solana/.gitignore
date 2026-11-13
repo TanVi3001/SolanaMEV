@@ -24,6 +24,8 @@ environment/build/
 # Keep small indexes, checkpoints, manifests, QC and comparison CSV/JSON; exclude per-run logs.
 data/raw/**/*.car
 data/raw/**/*.gz
+data/raw/leader-schedule/**/*.json
+data/raw/leader-schedule/**/*.txt
 data/**/*.log
 data/**/*.out
 data/**/*.err

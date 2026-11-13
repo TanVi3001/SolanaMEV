@@ -87,6 +87,43 @@ To reproduce the UI capture on a Windows machine with Chrome, run `../validation
 
 Official source references: [Old Faithful OF1 file layout](https://docs.old-faithful.net/references/of1-files), [Old Faithful `faithful-cli` RPC reference](https://docs.old-faithful.net/references/cli-arguments), and [yellowstone-faithful project](https://github.com/rpcpool/yellowstone-faithful).
 
+## M2-03 leader-schedule source pilot
+
+The historical `getLeaderSchedule` RPC probe is not sufficient for the older
+draft epochs: the standard mainnet endpoint returned `null` for epochs 1020
+and 1024. A separate public history source is available through Marinade's
+snapshot-parser output bucket. The project documents that schedule rows are
+reconstructed from `epoch_stakes(epoch)`, keyed by vote account with node
+identity and stake vintage included; see the [source-pilot report](evidence/m2-03/README.md).
+
+The pilot script `leader_schedule.py` downloads only the small JSON schedule
+objects and Old Faithful slot indexes, never CAR bodies. It validates GCS
+length/MD5, computes SHA-256, checks one schedule row per slot and stake-vintage
+fields, compares the assignments to archived block-slot presence, then writes
+`leader_schedule.parquet`, `leader_epoch.parquet`, and a local manifest. Full
+raw/Parquet outputs stay under ignored `data/`; compact source and run reports
+are kept in `evidence/m2-03/`.
+
+The current source probe is a feasibility pilot, not a finalized Tier A/B
+selection. Epochs 1037, 1053, and 1064 are source-available; 1020 and 1024 were
+not published at the checked bucket paths. S-01 must verify feature-gate and
+protocol dates before M2-01 can freeze the windows. The schedule indicates
+assignment only; archived block presence is tracked separately and does not
+establish BAM adoption.
+
+The epoch 1064 Old Faithful index includes one slot immediately before the
+schedule range. The exporter records it as a boundary overlap and excludes it
+from epoch counts; it does not label it as a schedule gap or silently discard
+the source row.
+
+The three-epoch source/export/QC pilot for 1037, 1053, and 1064 produced
+1,296,000 schedule rows and a compact checksum report at
+[`evidence/m2-03/pilot-run-20261113.json`](evidence/m2-03/pilot-run-20261113.json).
+The detailed status, source availability, and limitations are in the
+[M2-03 evidence note](evidence/m2-03/README.md). This remains a source pilot;
+S-01 has not locked the final event windows, and 1020/1024 are unavailable from
+the checked historical endpoints.
+
 To independently rerun the local checksum, slot-coverage, signature-uniqueness and Parquet audit on the prepared WSL2 / Apptainer environment:
 
 ```powershell

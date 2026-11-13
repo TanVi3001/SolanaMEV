@@ -1,0 +1,53 @@
+{
+  "checked_at_utc": "2026-11-13T10:25:21Z",
+  "producer_commit": "80676f563d29e43216ea15fe0eb69be65c36c4ce",
+  "producer_repository": "https://github.com/marinade-finance/solana-snapshot-parser",
+  "public_rpc": {
+    "endpoint": "https://api.mainnet-beta.solana.com",
+    "getEpochSchedule_probe": {
+      "http_status": 200,
+      "result": {
+        "firstNormalEpoch": 0,
+        "firstNormalSlot": 0,
+        "leaderScheduleSlotOffset": 432000,
+        "slotsPerEpoch": 432000,
+        "warmup": false
+      },
+      "result_is_null": false,
+      "result_type": "dict",
+      "rpc_error": null
+    },
+    "getEpochSchedule_result": {
+      "firstNormalEpoch": 0,
+      "firstNormalSlot": 0,
+      "leaderScheduleSlotOffset": 432000,
+      "slotsPerEpoch": 432000,
+      "warmup": false
+    },
+    "slot_selector_rule": "epoch * slotsPerEpoch because mainnet getEpochSchedule reports warmup=false"
+  },
+  "results": [
+    {
+      "content_length": 94482061,
+      "content_type": "application/json",
+      "epoch": 1064,
+      "etag": "fabb75029951d78249edc82c7323df8e",
+      "generation": "1792684695293945",
+      "http_status": 200,
+      "last_modified": "Thu, 22 Oct 2026 15:58:15 GMT",
+      "provider_hashes": {
+        "crc32c": "6psiEA==",
+        "md5": "+rt1AplR14JJ7cgscyPfjg=="
+      },
+      "public_rpc_getLeaderSchedule": {
+        "http_status": 200,
+        "result_is_null": true,
+        "result_type": "null",
+        "rpc_error": null,
+        "selected_slot": 459648000
+      },
+      "source_uri": "https://storage.googleapis.com/marinade-solana-snapshot-mainnet/1064/leader-schedule.json"
+    }
+  ],
+  "schema_version": "m2-03.source-probe.v1"
+}

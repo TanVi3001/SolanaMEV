@@ -1,0 +1,50 @@
+{
+  "checked_at_utc": "2026-11-13T10:31:50Z",
+  "expected_slots_per_epoch": 432000,
+  "requested_epochs": [
+    1064
+  ],
+  "results": [
+    {
+      "artifacts": {
+        "leader_epoch_parquet": {
+          "bytes": 57112,
+          "path": "/work/solana/data/derived/leader_schedule/epoch=1064/generation=1792684695293945/leader_epoch.parquet",
+          "rows": 657,
+          "sha256": "7d04915b42fddfb52e97efb6282bd1c9db920a629c140ff4dbbbcad2b383a657"
+        },
+        "leader_schedule_parquet": {
+          "bytes": 4386081,
+          "path": "/work/solana/data/derived/leader_schedule/epoch=1064/generation=1792684695293945/leader_schedule.parquet",
+          "rows": 432000,
+          "sha256": "9d4e3537b73c241549d6cbb673d895483ba44073e339ea04934de2e1b1f5e142"
+        }
+      },
+      "epoch": 1064,
+      "manifest": "/work/solana/data/derived/leader_schedule/epoch=1064/generation=1792684695293945/manifest.json",
+      "qc": {
+        "archive_slot_index_outside_schedule_count": 1,
+        "archive_slot_index_outside_schedule_sample": [
+          459647999
+        ],
+        "archived_block_slots_in_epoch": 430955,
+        "archived_block_slots_in_schedule": 430954,
+        "expected_slots": 432000,
+        "first_slot": 459648000,
+        "last_slot": 460079999,
+        "row_count": 432000,
+        "schedule_gap_count": 0,
+        "scheduled_leader_count": 657,
+        "scheduled_slots_with_archived_block": 430954,
+        "scheduled_slots_without_archived_block": 1046,
+        "unique_assigned_slots": 432000
+      },
+      "status": "PASS_WITH_REPORTED_BOUNDARY_OVERLAP"
+    }
+  ],
+  "schema_version": "m2-03.pilot-run.v1",
+  "scope": "source and conversion pilot only; not a finalized Tier A/B epoch selection",
+  "source_commit": "80676f563d29e43216ea15fe0eb69be65c36c4ce",
+  "source_license": "not specified in the GitHub repository metadata at retrieval time",
+  "source_repository": "https://github.com/marinade-finance/solana-snapshot-parser"
+}

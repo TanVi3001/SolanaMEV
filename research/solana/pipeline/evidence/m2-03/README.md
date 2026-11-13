@@ -1,0 +1,101 @@
+# M2-03 leader-schedule pilot evidence
+
+This directory contains compact, versioned source-availability and pilot-run
+reports. The full JSON schedules, Old Faithful slot-index files, and Parquet
+outputs are local-only under `research/solana/data/` and excluded from Git.
+
+The pilot epochs are 1037, 1053, and 1064 because the public snapshot bucket
+currently serves those schedule objects. Epochs 1020 and 1024 were probed and
+returned HTTP 404. These epochs are source-probe candidates from the draft, not
+final Tier A windows; S-01 must verify the protocol dates first.
+
+The schedule publisher is [Marinade's snapshot parser](https://github.com/marinade-finance/solana-snapshot-parser),
+pinned in the reports to commit `80676f563d29e43216ea15fe0eb69be65c36c4ce`.
+Its documentation says the schedule is rebuilt from `epoch_stakes(epoch)`,
+keyed by vote account, with a node identity and the stake vintage recorded.
+The repository has no license declaration in its GitHub metadata as checked
+on 2026-11-13; the project therefore keeps the large source files local and
+records the source/commit rather than redistributing them.
+
+For each fetched epoch the pipeline separately retrieves the Old Faithful
+`<epoch>.slots.txt` index, checks sorted unique slot coverage, and adds an
+`archived_block_observed` field. A slot assigned to a leader but absent from
+that index is counted as a scheduled slot without an archived block. This is
+not an assertion about BAM and does not download block bodies. The epoch 1064
+index contains one block slot immediately before the schedule's first slot;
+the pipeline records it as a boundary overlap and excludes it from epoch
+counts instead of silently dropping it or calling it a schedule gap.
+
+## Reproduce
+
+Run the script from the existing SolMEVBuilder WSL distribution inside the
+already-built SIF; this does not rebuild the container or CAR data:
+
+```powershell
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain/research/solana:/work/solana `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  /opt/venv/bin/python /work/solana/pipeline/leader_schedule.py probe `
+  --epochs 1020 1024 1037 1053 1064 `
+  --report /work/solana/pipeline/evidence/m2-03/source-probe-20261113.json
+```
+
+The fetch command is intentionally limited to the three source-available pilot
+epochs. After S-01 finalizes the windows and storage/HPC gates are reviewed, the
+same command can accept additional epochs:
+
+```powershell
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain/research/solana:/work/solana `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  /opt/venv/bin/python /work/solana/pipeline/leader_schedule.py fetch `
+  --epochs 1037 1053 1064 `
+  --data-root /work/solana/data `
+  --report /work/solana/pipeline/evidence/m2-03/pilot-run-20261113.json
+```
+
+The fetch command validates GCS object length and published MD5, computes
+SHA-256, writes downloads and Parquet atomically, records output checksums, and
+refuses to overwrite a conflicting completed version. It writes 432,000 rows
+per epoch and an aggregated leader–epoch Parquet table. It does not fetch the
+CAR or any block body.
+
+## Evidence files
+
+- `source-probe-20261113.json` — initial HEAD-only probe, retained as a run trace.
+- `source-probe-20261113T1022Z.json` — corrected probe with public RPC results,
+  GCS generation and transfer hashes for the five candidate epochs.
+- `sif-probe-20261113.json` — one-epoch probe through the existing Apptainer SIF.
+- `pilot-run-20261113-1064.json` — original 1064 conversion result.
+- `pilot-run-stage-20261113-1037-1053.json` — original 1037/1053 conversion result.
+- `pilot-run-20261113.json` — idempotent recheck of all three manifests and
+  Parquet row counts/checksums; it did not overwrite the outputs.
+
+The final pilot report covers three epochs and 1,296,000 assigned-slot rows.
+All have 432,000 unique schedule assignments and zero schedule gaps. The
+Old Faithful index lists 431,793, 431,894, and 430,955 slots for epochs 1037,
+1053, and 1064 respectively. Each index includes one slot immediately before
+the schedule boundary, so the in-epoch block-index counts are 431,792, 431,893,
+and 430,954. The corresponding scheduled slots absent from the in-epoch index
+are 208, 107, and 1,046. These are absence-from-archive counts, not transaction
+or BAM observations. All three source downloads passed the provider MD5 and
+local SHA-256 checks; each Parquet file passed its recorded byte/hash and row
+count recheck.
+
+The local pilot occupies 296,386,555 bytes of raw source/index files and
+13,346,568 bytes of Parquet. Git contains compact reports and code only; raw
+and Parquet bodies remain under the ignored `data/` directory.
+
+## Current task status
+
+M2-03 is **awaiting final epoch selection and source coverage**, not complete.
+The draft's epochs 1020 and 1024 returned `null` from public mainnet
+`getLeaderSchedule` and HTTP 404 from the checked Marinade bucket paths. The
+pilot output proves the source/export/QC path for epochs 1037, 1053, and 1064,
+but does not replace S-01's protocol-date verification or provide schedules for
+the final Tier A/B frame. A leader assignment is not a BAM/runtime label, and
+the pilot does not yet join schedule rows to a transaction panel.
+
+The M2-03 task remains in progress until the final research windows are locked,
+all required epoch schedules have public evidence or explicit limitations, and
+the schedule/epoch outputs have been audited for every selected epoch.

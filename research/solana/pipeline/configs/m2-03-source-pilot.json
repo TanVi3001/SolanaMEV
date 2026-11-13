@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Verify public historical leader-schedule source and export path before epoch windows are finalized",
+  "not_a_final_tier_a_or_tier_b_selection": true,
+  "availability_probe_epochs": [1020, 1024, 1037, 1053, 1064],
+  "pilot_fetch_epochs": [1037, 1053, 1064],
+  "expected_slots_per_epoch": 432000,
+  "leader_schedule_source_template": "https://storage.googleapis.com/marinade-solana-snapshot-mainnet/{epoch}/leader-schedule.json",
+  "leader_schedule_producer_repository": "https://github.com/marinade-finance/solana-snapshot-parser",
+  "leader_schedule_producer_commit": "80676f563d29e43216ea15fe0eb69be65c36c4ce",
+  "block_presence_source_template": "https://files.old-faithful.net/{epoch}/{epoch}.slots.txt",
+  "retention": {
+    "raw_and_parquet": "local only under research/solana/data; excluded from Git",
+    "small_evidence": "pipeline/evidence/m2-03"
+  },
+  "limits": [
+    "Public Solana RPC historical schedules returned null for epochs 1020 and 1024 in the observed probe.",
+    "The snapshot-parser project page does not specify a repository license; cite the producer and do not redistribute its raw data without checking terms.",
+    "A leader schedule is an assignment, not evidence of BAM or validator runtime adoption.",
+    "An Old Faithful slot index marks blocks present in that archive; it does not provide full block bodies or transaction data."
+  ]
+}
