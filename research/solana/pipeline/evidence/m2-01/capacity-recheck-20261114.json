@@ -1,0 +1,49 @@
+{
+  "schema_version": "m2-01.capacity-recheck.v1",
+  "measured_at_utc": "2026-11-13T19:57:30Z",
+  "measurement_method": "df -B1 /mnt/e from the existing SolMEVBuilder WSL distro",
+  "filesystem": {
+    "drive": "E:",
+    "total_bytes": 102171144192,
+    "used_bytes": 70862057472,
+    "free_bytes": 31309086720,
+    "free_gib": 29.1589
+  },
+  "reused_source_preflight": {
+    "path": "research/solana/pipeline/evidence/m2-01/source-preflight-20261113.json",
+    "sha256": "5088010a32d750530a0d7eeace568fd31c47538b64681c7f287530091142bca8",
+    "candidate_epochs": [854, 1020, 1024, 1037, 1053, 1064],
+    "metadata_preflight_pass_count": 6,
+    "metadata_preflight_total": 6,
+    "rerun": false
+  },
+  "smallest_candidate_car": {
+    "epoch": 1064,
+    "http_content_length_bytes_from_existing_preflight": 465879819491,
+    "car_body_downloaded_during_this_recheck": false,
+    "car_to_current_free_space_ratio": 14.88
+  },
+  "m1_05_projection_reference": {
+    "path": "research/solana/validation/m1-05-storage-measurement-20261113.json",
+    "basis": "linear extrapolation from a measured 2,000-slot M1-03 pilot with a provisional 25% planning margin",
+    "is_measured_m2_output": false,
+    "raw_plus_parquet_one_epoch_bytes": 818836448490,
+    "raw_plus_parquet_six_candidate_epochs_bytes": 4913018690940,
+    "parquet_only_one_epoch_bytes": 341667764280,
+    "parquet_only_six_candidate_epochs_bytes": 2050006585680,
+    "interpretation": "projection only; actual M2 output and scratch peak have not been measured"
+  },
+  "tier_a_pilot_already_exists": {
+    "epoch": 1064,
+    "scope_slots": 256,
+    "status": "bounded pilot, not full-epoch Tier A",
+    "evidence_path": "research/solana/pipeline/evidence/m2-01/README.md"
+  },
+  "gates": {
+    "s01": "No approved final Tier-A epoch/window manifest; BAM treatment start remains unknown at validator level.",
+    "s05": "UIT access, storage quota, Slurm limits, scratch and Apptainer/GPU profile remain unverified.",
+    "full_epoch_local_ingest": "NO_GO",
+    "data_transfer_or_hpc_job_submitted": false,
+    "reason": "Current E: free space is below the M1-05 projected raw+Parquet requirement even for one full epoch; the projection is not a measured M2 result. The prior 6/6 source metadata preflight and bounded 256-slot pilot remain reusable evidence."
+  }
+}

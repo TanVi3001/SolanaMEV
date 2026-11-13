@@ -169,3 +169,30 @@ or approved quotas. S-05 must verify VPN/SSH authorization, project allocation,
 usable scratch quota, Slurm limits, Apptainer permission, and Old Faithful
 network/staging policy before any HPC job is considered. No HPC job was
 submitted.
+
+## Current E: capacity recheck — 2026-11-14
+
+After the bounded M2-02 Tier-B pilot and its compact reports were written, a
+read-only `df -B1 /mnt/e` check in the existing `SolMEVBuilder` distro measured
+31,309,086,720 bytes (29.159 GiB) free on E:. The existing six-epoch source
+preflight was reused; it was not repeated, and no CAR body was downloaded.
+Epoch 1064 remains the smallest candidate CAR at 465,879,819,491 bytes, or
+14.88 times current free space. This CAR metadata is not the sole basis for the
+gate because the pipeline can use HTTP Range requests.
+
+The stronger local-output comparison is still an estimate: M1-05's measured
+2,000-slot pilot projects 818,836,448,490 bytes of compressed raw responses
+plus Parquet for one full epoch with its provisional 25% margin. The
+Parquet-only steady-state estimate is 341,667,764,280 bytes per epoch. For the
+six draft Tier-A epochs these scale to 4,913,018,690,940 and
+2,050,006,585,680 bytes respectively. These are planning projections, not
+measured Tier-A output or scratch peaks. Even one projected full epoch exceeds
+current E: capacity; do not reinterpret the previous 256-slot pilot as a full
+epoch.
+
+The [machine-readable capacity recheck](capacity-recheck-20261114.json) records
+the new free-space measurement, reused preflight checksum, projection inputs,
+and gate decision. No local full-epoch ingest or HPC job is authorized: S-01
+still lacks an approved final treatment/window list, and S-05 has not verified
+UIT access, quota, scheduler or storage configuration. M2-01 remains **Chờ kiểm
+chứng**.
