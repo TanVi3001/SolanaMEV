@@ -1,0 +1,9 @@
+﻿case_id,data_source,A_signature,V_signature,B_signature,A_slot,V_slot,B_slot,A_index,V_index,B_index,A_pool,V_pool,B_pool,A_direction,V_direction,B_direction,A_decode,V_decode,B_decode,block_complete,V_actor_type,structural_label,reason,economic_conclusion
+H01,toy,TOY_H01_A,TOY_H01_V,TOY_H01_B,510001,510001,510001,10,12,14,P1,P1,P1,X_to_Y,X_to_Y,Y_to_X,decoded,decoded,decoded,yes,unknown,candidate,same_slot_pool_order_directions,not_measured
+H02,toy,TOY_H02_A,TOY_H02_V,TOY_H02_B,510002,510002,510002,21,22,23,P1,P1,P1,X_to_Y,,Y_to_X,decoded,missing,decoded,yes,unknown,ambiguous,V_decode_missing,not_measured
+H03,toy,TOY_H03_A,TOY_H03_V,TOY_H03_B,510003,510003,510003,5,9,11,P1,P2,P1,X_to_Y,X_to_Y,Y_to_X,decoded,decoded,decoded,yes,unknown,out-of-scope,V_different_pool,not_measured
+H04,toy,TOY_H04_A,TOY_H04_V,TOY_H04_B,510004,510005,510005,20,3,8,P1,P1,P1,X_to_Y,X_to_Y,Y_to_X,decoded,decoded,decoded,yes,unknown,out-of-scope,cross_slot,not_measured
+H05,toy,TOY_H05_A,TOY_H05_V,TOY_H05_B,510006,510006,510006,8,10,13,P1,P1,P1,X_to_Y,Y_to_X,Y_to_X,decoded,decoded,decoded,yes,unknown,out-of-scope,V_opposite_direction_A,not_measured
+H06,toy,TOY_H06_A,TOY_H06_V,,510007,510007,,2,7,,P1,P1,,X_to_Y,X_to_Y,,decoded,decoded,,yes,unknown,out-of-scope,B_absent_in_complete_block,not_measured
+H07,toy,TOY_H07_A,TOY_H07_V,TOY_H07_B,510008,510008,510008,3,,20,P1,P1,P1,X_to_Y,X_to_Y,Y_to_X,decoded,decoded,decoded,no,unknown,ambiguous,V_tx_index_missing,not_measured
+H08,toy,TOY_H08_A,TOY_H08_V,TOY_H08_B,510009,510009,510009,31,34,37,P1,P1,P1,X_to_Y,X_to_Y,Y_to_X,decoded,decoded,decoded,yes,arbitrage_bot,candidate,structure_only_V_not_assumed_retail,not_measured

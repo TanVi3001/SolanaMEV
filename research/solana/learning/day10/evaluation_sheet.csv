@@ -1,0 +1,19 @@
+﻿case_id,dataset_source,slot,pool_id,a_index,v_index,b_index,bot_group,predicted_candidate,gold_structural_candidate,review_status,confusion_class,evidence_note,split
+E01,toy,TOY_SLOT_500,TOY_POOL_A,11,21,31,BOT_G1,1,1,adjudicated_toy,TP,Ba swap da decode; cung slot/pool; huong phu hop; lien he A/B duoc doi chieu trong toy reference,toy_only
+E02,toy,TOY_SLOT_500,TOY_POOL_A,12,22,32,BOT_G1,1,1,adjudicated_toy,TP,Ba swap phu hop va A/B co lien he theo bang chung minh hoa,toy_only
+E03,toy,TOY_SLOT_501,TOY_POOL_A,13,23,33,BOT_G1,1,1,adjudicated_toy,TP,Cung pool; A-V-B theo tx_index; huong va lien he A/B duoc xac minh toy,toy_only
+E04,toy,TOY_SLOT_501,TOY_POOL_A,14,24,34,BOT_G2,1,1,adjudicated_toy,TP,Ba leg du du lieu; pool va decimals nhat quan; lien he A/B phu hop,toy_only
+E05,toy,TOY_SLOT_501,TOY_POOL_A,15,25,35,BOT_G2,1,1,adjudicated_toy,TP,Thu tu va huong swap dung; toy reviewer xac nhan bang chung A/B,toy_only
+E06,toy,TOY_SLOT_502,TOY_POOL_A,16,26,36,BOT_G2,1,1,adjudicated_toy,TP,Ba swap CPI duoc decode trong toy reference; du dieu kien candidate,toy_only
+E07,toy,TOY_SLOT_502,TOY_POOL_A,17,27,37,BOT_G3,1,1,adjudicated_toy,TP,Du bo loc same-slot same-pool va bang chung lien he A/B,toy_only
+E08,toy,TOY_SLOT_502,TOY_POOL_A,18,28,38,BOT_G3,1,1,adjudicated_toy,TP,Candidate hop le trong du lieu toy; khong ket luan economic harm,toy_only
+E09,toy,TOY_SLOT_503,TOY_POOL_A,10,12,14,BOT_G4,1,0,adjudicated_toy,FP,Pool mismatch found on canonical account verification despite initial mapping,toy_only
+E10,toy,TOY_SLOT_503,TOY_POOL_A,15,17,19,BOT_G4,1,0,adjudicated_toy,FP,B swap direction was misdecoded in initial heuristic,toy_only
+E11,toy,TOY_SLOT_504,TOY_POOL_A,2,4,6,BOT_G5,0,1,adjudicated_toy,FN,Decoder missed swap inside CPI; toy reference confirms all candidate conditions,toy_only
+E12,toy,TOY_SLOT_504,TOY_POOL_A,11,13,17,BOT_G5,0,1,adjudicated_toy,FN,Heuristic gap threshold was too narrow; all structural conditions hold,toy_only
+E13,toy,TOY_SLOT_505,TOY_POOL_A,1,3,5,BOT_G6,0,1,adjudicated_toy,FN,Pool alias mapping caused false filtering; reference resolves same canonical pool,toy_only
+E14,toy,TOY_SLOT_505,TOY_POOL_A,4,8,9,BOT_G6,0,1,adjudicated_toy,FN,Token decimals normalization incorrectly excluded valid swap; reviewed reference valid,toy_only
+E15,toy,TOY_SLOT_506,TOY_POOL_B,1,3,5,BOT_G7,0,0,adjudicated_toy,TN,A and V refer to different canonical pools,toy_only
+E16,toy,TOY_SLOT_506,TOY_POOL_B,6,7,9,BOT_G7,0,0,adjudicated_toy,TN,B direction same as A rather than reversed,toy_only
+E17,toy,TOY_SLOT_507,TOY_POOL_C,3,5,8,BOT_G8,0,0,adjudicated_toy,TN,A B not linked on full toy reference despite superficial A-V-B pattern,toy_only
+E18,toy,TOY_SLOT_507,TOY_POOL_C,10,11,12,BOT_G8,0,0,adjudicated_toy,TN,V is not a decoded swap in the reviewed reference,toy_only

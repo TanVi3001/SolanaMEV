@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0.0",
+  "created_at_utc": "2026-11-12T22:59:33.788394+00:00",
+  "status": "completed",
+  "method": "Solana finalized RPC resolves target date to epoch; Old Faithful CAR size and metadata are read with HTTP HEAD and small sidecar GETs; CAR bodies are not downloaded.",
+  "epoch_schedule": {
+    "rpc_url": "https://api.mainnet-beta.solana.com",
+    "slots_per_epoch": 432000,
+    "first_normal_epoch": 0,
+    "first_normal_slot": 0,
+    "current_finalized_epoch": 1084
+  },
+  "target_date_mapping": {
+    "target_time_utc": "2025-09-25T00:00:00+00:00",
+    "epoch": 854,
+    "start_boundary_time_utc": "2025-09-24T10:06:17+00:00",
+    "start_observed_slot": 368928000,
+    "next_boundary_time_utc": "2025-09-26T09:36:39+00:00",
+    "next_boundary_observed_slot": 369360000,
+    "binary_search_probes": [
+      {
+        "epoch": 542,
+        "boundary_time_utc": "2023-12-05T12:49:55+00:00",
+        "observed_slot": 234144000
+      },
+      {
+        "epoch": 813,
+        "boundary_time_utc": "2025-07-05T04:57:35+00:00",
+        "observed_slot": 351216000
+      },
+      {
+        "epoch": 948,
+        "boundary_time_utc": "2026-03-29T00:12:03+00:00",
+        "observed_slot": 409536000
+      },
+      {
+        "epoch": 880,
+        "boundary_time_utc": "2025-11-15T03:40:03+00:00",
+        "observed_slot": 380160000
+      },
+      {
+        "epoch": 846,
+        "boundary_time_utc": "2025-09-08T13:17:52+00:00",
+        "observed_slot": 365472000
+      },
+      {
+        "epoch": 863,
+        "boundary_time_utc": "2025-10-12T05:34:34+00:00",
+        "observed_slot": 372816000
+      },
+      {
+        "epoch": 854,
+        "boundary_time_utc": "2025-09-24T10:06:17+00:00",
+        "observed_slot": 368928000
+      },
+      {
+        "epoch": 858,
+        "boundary_time_utc": "2025-10-02T07:55:40+00:00",
+        "observed_slot": 370656000
+      },
+      {
+        "epoch": 856,
+        "boundary_time_utc": "2025-09-28T09:03:11+00:00",
+        "observed_slot": 369792000
+      },
+      {
+        "epoch": 855,
+        "boundary_time_utc": "2025-09-26T09:36:39+00:00",
+        "observed_slot": 369360000
+      }
+    ]
+  },
+  "tier_a_epoch_list": [
+    854,
+    1020,
+    1024,
+    1037,
+    1053,
+    1064
+  ],
+  "car_measurements": [
+    {
+      "epoch": 854,
+      "car_url": "https://files.old-faithful.net/854/epoch-854.car",
+      "head_status": 200,
+      "content_length_bytes": 603146347310,
+      "content_length_decimal_GB": 603.146,
+      "content_length_GiB": 561.724,
+      "expected_size_bytes": null,
+      "size_matches_expected": null,
+      "accept_ranges": "bytes",
+      "etag": null,
+      "last_modified": null,
+      "cid": "bafyreidua6hog2novzhtmkgeuirqsbpkwae3d6rfde4z6f5wufllsm5s7i",
+      "published_sha256": "8b430e717a9cb87ec787ec66a65d3214362378555b95f4a7407f93136c8aa015",
+      "full_sha256_recomputed": false,
+      "error": null
+    },
+    {
+      "epoch": 1020,
+      "car_url": "https://files.old-faithful.net/1020/epoch-1020.car",
+      "head_status": 200,
+      "content_length_bytes": 1083582470456,
+      "content_length_decimal_GB": 1083.582,
+      "content_length_GiB": 1009.165,
+      "expected_size_bytes": null,
+      "size_matches_expected": null,
+      "accept_ranges": "bytes",
+      "etag": null,
+      "last_modified": null,
+      "cid": "bafyreig354hr3f2ifc7boscjhv24f22myiqkpetxzmwykfyjwi76kjn2my",
+      "published_sha256": "375082b866f028ada5fb30c8a6e1a93d02b1d761fe3c0ec5432cae1e22124b11",
+      "full_sha256_recomputed": false,
+      "error": null
+    },
+    {
+      "epoch": 1024,
+      "car_url": "https://files.old-faithful.net/1024/epoch-1024.car",
+      "head_status": 200,
+      "content_length_bytes": 919599891804,
+      "content_length_decimal_GB": 919.6,
+      "content_length_GiB": 856.444,
+      "expected_size_bytes": null,
+      "size_matches_expected": null,
+      "accept_ranges": "bytes",
+      "etag": "\"44163572661c8abd808a19c54ed2bfa7-6852\"",
+      "last_modified": "Tue, 20 Oct 2026 05:42:19 GMT",
+      "cid": "bafyreic6buik2zy3llufdwf2vex4t4lij3draebd62xvphnqbqfflm4prq",
+      "published_sha256": "a5dd6347967226de9b6e97da74ab96a031b00b1fe7b17d94303a56f39f4d987f",
+      "full_sha256_recomputed": false,
+      "error": null
+    },
+    {
+      "epoch": 1037,
+      "car_url": "https://files.old-faithful.net/1037/epoch-1037.car",
+      "head_status": 200,
+      "content_length_bytes": 745801651345,
+      "content_length_decimal_GB": 745.802,
+      "content_length_GiB": 694.582,
+      "expected_size_bytes": null,
+      "size_matches_expected": null,
+      "accept_ranges": "bytes",
+      "etag": "\"cd625f1f2b32c40adab7923cca714f7b-5557\"",
+      "last_modified": "Tue, 20 Oct 2026 00:19:43 GMT",
+      "cid": "bafyreig7o34qefbrfplsthihtcwuojoyhlxhvxzw4yguxnagckt6loljii",
+      "published_sha256": "df54e083be622e359fd952f42d9db4f2671cf6401702cff4e842d200ac7fb127",
+      "full_sha256_recomputed": false,
+      "error": null
+    },
+    {
+      "epoch": 1053,
+      "car_url": "https://files.old-faithful.net/1053/epoch-1053.car",
+      "head_status": 200,
+      "content_length_bytes": 627293342751,
+      "content_length_decimal_GB": 627.293,
+      "content_length_GiB": 584.212,
+      "expected_size_bytes": null,
+      "size_matches_expected": null,
+      "accept_ranges": "bytes",
+      "etag": "\"a82a008955910025d6e5fc43b6639cf0-4674\"",
+      "last_modified": "Mon, 19 Oct 2026 14:23:43 GMT",
+      "cid": "bafyreicewdndsvb2t2pu6l4pqv6p52vry6agoe4nb6zvnlbdv2blj3evze",
+      "published_sha256": "896b29d86b2c8a43656412eb50fe57a553fb77e80ea5f63a8a94437f09e93e3e",
+      "full_sha256_recomputed": false,
+      "error": null
+    },
+    {
+      "epoch": 1064,
+      "car_url": "https://files.old-faithful.net/1064/epoch-1064.car",
+      "head_status": 200,
+      "content_length_bytes": 465879819491,
+      "content_length_decimal_GB": 465.88,
+      "content_length_GiB": 433.884,
+      "expected_size_bytes": 465879819491,
+      "size_matches_expected": true,
+      "accept_ranges": "bytes",
+      "etag": "\"64929332e657d3ab099691f6ffdd426b-3472\"",
+      "last_modified": "Thu, 22 Oct 2026 21:24:23 GMT",
+      "cid": "bafyreiac5urygqw2fxcme5huqbqm2ndwc7uy6rkyf4uwxzuw6jnorawkeu",
+      "published_sha256": "c06e9014ae1c4ba04d85902ddcdbe9da1fb95223f8efd07bf988ab58960f2901",
+      "full_sha256_recomputed": false,
+      "error": null
+    }
+  ],
+  "integrity_boundary": {
+    "car_sizes_measured_by_content_length": true,
+    "published_sha256_sidecars_recorded": true,
+    "full_car_bodies_downloaded": false,
+    "full_sha256_recomputed": false
+  }
+}

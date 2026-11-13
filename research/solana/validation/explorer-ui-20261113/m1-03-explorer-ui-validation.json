@@ -1,0 +1,72 @@
+{
+    "schema_version":  "1.0.0",
+    "checked_at_utc":  "2026-11-12T22:27:30.3863368+00:00",
+    "provider":  "Solana Beach",
+    "source_csv":  "E:\\BlockChain\\NCKH_BlockChain\\research\\solana\\data\\derived\\epoch=1064\\slot_range=459648000-459649999\\run=20261112T213943766014Z\\explorer_review.csv",
+    "notes":  [
+                  "This UI capture validates visible signature, slot, status, fee, fee payer, and Raydium CPMM program fields only.",
+                  "Token transfer mints, decimals, and raw amounts are corroborated separately in rpc_validation.json; the explorer default view does not expose all of those fields."
+              ],
+    "checks":  [
+                   {
+                       "sample_id":  "sample1",
+                       "signature":  "2so33BiqLoAgVrPU6Qmduv4jPGJ2UXkeuuJQDNunci2WdhAKpuBbk3Y1apbSKykuFSisHFyxp4dfkzcRf7BavqrP",
+                       "explorer_url":  "https://solanabeach.io/transaction/2so33BiqLoAgVrPU6Qmduv4jPGJ2UXkeuuJQDNunci2WdhAKpuBbk3Y1apbSKykuFSisHFyxp4dfkzcRf7BavqrP",
+                       "page_title":  "Transaction detail | Solana Beach",
+                       "screenshot":  "sample1-solanabeach.png",
+                       "screenshot_sha256":  "ddf084c90e63d7a217527a970845182ce4034ee0a6ca7df4f858e522ec38b9b6",
+                       "signature_visible_in_page":  true,
+                       "local_slot":  459648003,
+                       "explorer_slot":  459648003,
+                       "slot_matches":  true,
+                       "explorer_status":  "Success",
+                       "explorer_fee_lamports":  5750,
+                       "local_fee_lamports":  5750,
+                       "fee_matches":  true,
+                       "fee_payer_visible":  true,
+                       "raydium_cpmm_program_visible":  true,
+                       "input_mint_visible":  false,
+                       "output_mint_visible":  true
+                   },
+                   {
+                       "sample_id":  "sample2",
+                       "signature":  "22vZM6NQjRBir9SC3sq9mir74J2iCwdhxLyQAhDdtGEwUfsVBDji9ULfxiU3Fi9viuJQF29NG51rcxc2gn22zWjH",
+                       "explorer_url":  "https://solanabeach.io/transaction/22vZM6NQjRBir9SC3sq9mir74J2iCwdhxLyQAhDdtGEwUfsVBDji9ULfxiU3Fi9viuJQF29NG51rcxc2gn22zWjH",
+                       "page_title":  "Transaction detail | Solana Beach",
+                       "screenshot":  "sample2-solanabeach.png",
+                       "screenshot_sha256":  "e8508f56e6d20bcbe1ecff9a8959f4a228bf25ae4c0c5ca4c020bace0f0417cf",
+                       "signature_visible_in_page":  true,
+                       "local_slot":  459649003,
+                       "explorer_slot":  459649003,
+                       "slot_matches":  true,
+                       "explorer_status":  "Success",
+                       "explorer_fee_lamports":  140700,
+                       "local_fee_lamports":  140700,
+                       "fee_matches":  true,
+                       "fee_payer_visible":  true,
+                       "raydium_cpmm_program_visible":  true,
+                       "input_mint_visible":  false,
+                       "output_mint_visible":  true
+                   },
+                   {
+                       "sample_id":  "sample3",
+                       "signature":  "5xPc3F1TnVpD3ozJ3S7aGzDhCjptcobKQJTRFgoALY8EyRbyBZswJCzvPFyqXBwmfKL77D8GqhmyCfBMrPd7YZ92",
+                       "explorer_url":  "https://solanabeach.io/transaction/5xPc3F1TnVpD3ozJ3S7aGzDhCjptcobKQJTRFgoALY8EyRbyBZswJCzvPFyqXBwmfKL77D8GqhmyCfBMrPd7YZ92",
+                       "page_title":  "Transaction detail | Solana Beach",
+                       "screenshot":  "sample3-solanabeach.png",
+                       "screenshot_sha256":  "db17a9e585b8ae47ff78f32f78c818a74b9ba4738446e992d741a480edab28e4",
+                       "signature_visible_in_page":  true,
+                       "local_slot":  459649998,
+                       "explorer_slot":  459649998,
+                       "slot_matches":  true,
+                       "explorer_status":  "Success",
+                       "explorer_fee_lamports":  198850,
+                       "local_fee_lamports":  198850,
+                       "fee_matches":  true,
+                       "fee_payer_visible":  true,
+                       "raydium_cpmm_program_visible":  true,
+                       "input_mint_visible":  false,
+                       "output_mint_visible":  true
+                   }
+               ]
+}

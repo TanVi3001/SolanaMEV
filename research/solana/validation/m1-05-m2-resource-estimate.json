@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "created_at_utc": "2026-11-13T05:16:01.018892+00:00",
+  "status": "planning_projection_from_one_audited_2000_slot_pilot",
+  "scope": {
+    "tier_a_full_epochs": 6,
+    "tier_b_epochs_sampled": 40,
+    "tier_b_fraction_per_epoch": "0.10",
+    "tier_b_epoch_equivalents": 4,
+    "total_epoch_equivalents": 10,
+    "slots_per_epoch": 432000,
+    "projected_slots": 4320000,
+    "pilot_equivalents": 2160
+  },
+  "measured_pilot": {
+    "epoch": 1064,
+    "slot_count": 2000,
+    "present_blocks": 1988,
+    "gzip_block_bytes": 1767291423,
+    "parquet_bytes": 1265436164,
+    "raw_plus_parquet_bytes": 3032727587,
+    "fetch_and_decode_elapsed_seconds": 4392.34,
+    "fetch_workers": 8,
+    "cached_replay_elapsed_seconds": 949.15,
+    "cached_replay_cpu_seconds": 612.29,
+    "cached_replay_peak_rss_bytes": 1101008896,
+    "cached_replay_peak_rss_gib": 1.0254,
+    "host_visible_ram_gib": 11.7,
+    "gpu_or_mig_measured": false
+  },
+  "observed_rates": {
+    "fetch_and_decode_slots_per_minute": 27.32,
+    "cached_replay_slots_per_minute": 126.429,
+    "pilot_raw_gzip_decimal_gb": 1.767291,
+    "pilot_parquet_decimal_gb": 1.265436
+  },
+  "m2_storage_projections": {
+    "raw_plus_parquet_single_copy_with_25pct_margin_bytes": 8188364484900,
+    "raw_plus_parquet_single_copy_with_25pct_margin_decimal_gb": 8188.364,
+    "raw_plus_parquet_with_one_backup_and_margin_bytes": 16376728969800,
+    "raw_plus_parquet_with_one_backup_and_margin_decimal_gb": 16376.729,
+    "parquet_only_after_audited_raw_cleanup_single_copy_with_margin_bytes": 3416677642800,
+    "parquet_only_after_audited_raw_cleanup_single_copy_with_margin_decimal_gb": 3416.678,
+    "parquet_only_after_audited_raw_cleanup_with_backup_and_margin_decimal_gb": 6833.355,
+    "raw_plus_parquet_with_local_tier_a_car_mirror_and_margin_decimal_gb": 13744.994,
+    "planning_margin_percent": 25,
+    "quota_verified": false
+  },
+  "m2_compute_projections": {
+    "fetch_and_decode_wall_seconds_one_sequential_lane": 9487454.089,
+    "fetch_and_decode_wall_hours_one_sequential_lane": 2635.404,
+    "fetch_and_decode_wall_days_one_sequential_lane": 109.808,
+    "cached_replay_wall_seconds_one_sequential_lane": 2050164.0,
+    "cached_replay_wall_hours_one_sequential_lane": 569.49,
+    "cached_replay_wall_days_one_sequential_lane": 23.729,
+    "aggregate_cpu_hours_for_cached_replay": 367.374,
+    "measured_peak_rss_gib_per_concurrent_pipeline": 1.0254,
+    "provisional_ram_reserve_gib_per_concurrent_pipeline": 2.0508,
+    "ram_reserve_factor": 2,
+    "gpu_mig_hours": null,
+    "gpu_mig_status": "Not estimated from the CPU-only data-processing pilot; UIT availability and any MIG-hour claim belong to S-05.",
+    "compute_margin": "No additional compute margin applied; serial wall-time scales linearly and is not an HPC performance forecast."
+  },
+  "formulas": {
+    "pilot_equivalents": "(total_epoch_equivalents * slots_per_epoch) / pilot_slot_count",
+    "linear_wall_time": "observed_pilot_wall_seconds * pilot_equivalents",
+    "aggregate_cpu_hours": "observed_pilot_cpu_seconds * pilot_equivalents / 3600",
+    "provisional_ram_reserve": "observed_peak_rss * 2; factor is a planning assumption, not measured headroom"
+  },
+  "limitations": [
+    "The only processing benchmark is one contiguous 2,000-slot epoch-1064 window.",
+    "M2 storage and runtime values are linear projections, not full-epoch or full-M2 measurements.",
+    "The 25% storage margin is a planning assumption; it is not an empirical confidence bound.",
+    "The cached replay benchmark used already-downloaded, checksum-verified responses and does not include network retrieval.",
+    "The fetch-and-decode wall-time projection includes the pilot's network retries and 8-worker settings; throughput may not scale linearly.",
+    "The 2x RAM reserve is a planning assumption. GPU/MIG performance, UIT quota, and Slurm limits are not verified here and are tracked in S-05.",
+    "Do not delete raw responses under the conditional Parquet-only plan until each shard is audited and the retention policy is approved."
+  ],
+  "input_files": {
+    "E:\\BlockChain\\NCKH_BlockChain\\research\\solana\\validation\\m1-05-storage-measurement-20261113.json": "62306dbee22247130db4d54f6ffeb39ac6d26133f4fc8c730e4bef4fe7706b5c",
+    "E:\\BlockChain\\NCKH_BlockChain\\research\\solana\\validation\\m1-05-resource-benchmark.json": "842f7cb5c67df2eec4c1ff41f79e68995eb63c985370f3be0e0c3e6cf9549d18",
+    "E:\\BlockChain\\NCKH_BlockChain\\research\\solana\\validation\\m1-05-tier-storage-scenarios.json": "cba92b0a1bb8d7465d95bf402dab53c0e034d119504fc1ca7de5adc99e48d210"
+  }
+}

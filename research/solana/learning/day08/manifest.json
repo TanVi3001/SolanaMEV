@@ -1,0 +1,71 @@
+{
+  "$comment": "DEMO only. Synthetic Solana-like rows; not ledger evidence or validated Raydium swaps.",
+  "dataset_name": "day08_solana_transaction_index_toy",
+  "schema_version": "0.1.0",
+  "created_date": "2026-11-09",
+  "chain": "solana",
+  "network": "mainnet (schema target only; rows are synthetic)",
+  "dataset_kind": "toy",
+  "source": {
+    "kind": "handcrafted_demo",
+    "rpc_reference": "Solana getBlock (when real data are used)",
+    "real_onchain_rows": 0
+  },
+  "files": [
+    {
+      "path": "toy_transactions.csv",
+      "format": "csv",
+      "row_count": 6,
+      "columns": [
+        "signature",
+        "slot",
+        "tx_index",
+        "program",
+        "decode_status"
+      ]
+    }
+  ],
+  "unit_of_observation": "one row per transaction signature in a block",
+  "indexing": {
+    "tx_index": "zero-based position in getBlock.transactions[] of the same block; must be extracted using full-block data",
+    "slot": "block slot"
+  },
+  "decoder_scope": {
+    "dex": "Raydium",
+    "pool_type": "CPMM",
+    "instruction_target": "swap_base_input",
+    "program_id": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+    "note": "A decoded label in toy data is illustrative only, not verified on-chain."
+  },
+  "statuses": [
+    "not_attempted",
+    "decoded",
+    "ambiguous",
+    "missing",
+    "out-of-scope"
+  ],
+  "quality_checks": {
+    "signature_unique": true,
+    "critical_fields": [
+      "signature",
+      "slot",
+      "tx_index",
+      "program",
+      "decode_status"
+    ],
+    "missing_policy": "report; never silently infer missing values",
+    "on_error": "do not use for attack conclusions until QC resolved"
+  },
+  "known_limitations": [
+    "Only 5 columns; cannot independently verify swap claims without raw instructions, pool, token flow, CPI and provenance.",
+    "One transaction can contain multiple swaps; such cases require a child swap_events table."
+  ],
+  "documentation": [
+    "schema.md",
+    "qc_report.md"
+  ],
+  "reference_urls": [
+    "https://solana.com/docs/rpc/json-structures",
+    "https://duckdb.org/docs/data/parquet"
+  ]
+}

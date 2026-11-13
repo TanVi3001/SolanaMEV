@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "measured_at_utc": "2026-11-12T21:55:29.378451+00:00",
+  "status": "completed_local_cached_pilot_replay",
+  "environment": {
+    "host": "Windows with WSL2 SolMEVBuilder",
+    "container": "research/solana/environment/build/solmev.sif",
+    "container_sha256": "97a5669c53f92e4b0897c2b9fcce547a05f4a724d26370759ad777195edaa834",
+    "compute": "CPU-only; GPU/MIG not measured",
+    "host_visible_ram_gib": 11.7
+  },
+  "run": {
+    "run_id": "20261112T213943766014Z",
+    "source_run_id": "20261112T190207668271Z",
+    "replay_type": "reprocess all previously saved and checksum-verified gzip block responses; no full CAR download",
+    "status": "complete",
+    "slot_range": {
+      "start_inclusive": 459648000,
+      "end_exclusive": 459650000,
+      "requested_slots": 2000,
+      "processed_slots": 2000,
+      "present_blocks": 1988,
+      "skipped_slots": 12,
+      "fetch_errors": 0
+    },
+    "counts": {
+      "transactions": 2369349,
+      "instructions": 7864175,
+      "registered_candidates": 524728,
+      "decoded_swaps": 1319,
+      "parse_or_qc_errors": 0,
+      "duplicate_signatures": 0
+    },
+    "resource_usage": {
+      "elapsed_seconds": 949.15,
+      "elapsed_display": "15:49.15",
+      "user_cpu_seconds": 575.99,
+      "system_cpu_seconds": 36.30,
+      "total_cpu_seconds": 612.29,
+      "cpu_percent": 64,
+      "maximum_resident_set_size_kib": 1075204,
+      "maximum_resident_set_size_bytes": 1101008896,
+      "maximum_resident_set_size_gib": 1.0254,
+      "swaps": 0,
+      "measurement_tool": "/usr/bin/time -v around apptainer exec"
+    },
+    "audit": {
+      "audit_passed": true,
+      "artifact": "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T213943766014Z/audit_report.json",
+      "raw_gzip_and_decompressed_hashes_match_checkpoint": true,
+      "all_parquet_counts_schemas_and_hashes_match_manifest": true,
+      "exact_slot_coverage_and_source_index_match": true,
+      "transaction_signatures_unique": true
+    },
+    "public_rpc_validation": {
+      "status": "three prior finalized-RPC sample checks apply to this replay",
+      "artifact": "rpc_validation.json",
+      "copied_from_run_id": "20261112T190207668271Z",
+      "all_three_slot_index_signature_samples_match_previous_run": true,
+      "fresh_rpc_requests_made_for_this_benchmark": false
+    }
+  },
+  "prior_aborted_attempt": {
+    "run_id": "20261112T213006408043Z",
+    "status": "aborted_invalid_partial_output",
+    "reason": "eager caching retained decompressed responses for the whole window; sampled process RSS reached 4762040 KiB while host free RAM was approximately 0.3 GiB",
+    "do_not_use_as_dataset": true
+  },
+  "implementation_change": {
+    "file": "research/solana/pipeline/run_pilot.py",
+    "change": "process each cached response immediately instead of retaining the decompressed 2,000-slot window in a list",
+    "verified_by_complete_replay_and_independent_audit": true
+  },
+  "limitations": [
+    "This is a local cached replay benchmark, not an HPC benchmark or a fresh CAR download.",
+    "The benchmark validates CPU and memory behavior on this one host and one 2,000-slot window only.",
+    "UIT HPC quota, scheduler allocation, GPU/MIG performance, other epoch windows, and full-epoch expansion remain unverified."
+  ]
+}

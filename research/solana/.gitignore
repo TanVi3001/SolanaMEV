@@ -1,0 +1,38 @@
+# Project-scoped caches; keep dependency files, scripts, manifests and reports.
+.cache/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage
+htmlcov/
+logs/
+
+# Local virtual environments and build products.
+**/.venv/
+environment/build/
+
+# Interrupted downloads and editor/temp files.
+**/*.tmp
+**/*.partial
+**/*.temp
+**/*.swp
+**/~$*
+
+# Raw and derived data bodies are reproducible but too large for normal Git history.
+# Keep small indexes, checkpoints, manifests, QC and comparison CSV/JSON; exclude per-run logs.
+data/raw/**/*.car
+data/raw/**/*.gz
+data/**/*.log
+data/**/*.out
+data/**/*.err
+data/raw/**/blocks/
+data/derived/**/*.parquet
+data/derived/**/public_rpc/rpc_batches/
+data/derived/**/public_rpc/rpc_blocks/
+data/derived/**/public_rpc_*_probe/
+data/derived/**/publicnode_probe/
+
+# Run-specific output directories may contain large temporary or regenerated artifacts.
+artifacts/runs/

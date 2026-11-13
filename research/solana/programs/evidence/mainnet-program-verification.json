@@ -1,0 +1,124 @@
+{
+  "cluster": "mainnet-beta",
+  "commitment": "finalized",
+  "rpc_endpoint_host": "api.mainnet-beta.solana.com",
+  "observed_at_utc": "2026-11-12T23:10:14.502057+00:00",
+  "context_slot": 468704228,
+  "registry_sha256": "0c44ba26f5b0cf0de032394831dc620429b7b23dbffe1e958fd7b158b133bea5",
+  "program_count": 14,
+  "all_present_and_executable": true,
+  "programs": [
+    {
+      "program_id": "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8",
+      "exists": true,
+      "executable": true,
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": 6392493637,
+      "program_account_data_bytes": 36
+    },
+    {
+      "program_id": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+      "exists": true,
+      "executable": true,
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": 50334585,
+      "program_account_data_bytes": 36
+    },
+    {
+      "program_id": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+      "exists": true,
+      "executable": true,
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": 1857389137,
+      "program_account_data_bytes": 36
+    },
+    {
+      "program_id": "5quBtoiQqxF9Jv6KYKctB59NT3gtJD2Y65kdnB1Uev3h",
+      "exists": true,
+      "executable": true,
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": 2997345471,
+      "program_account_data_bytes": 36
+    },
+    {
+      "program_id": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj",
+      "exists": true,
+      "executable": true,
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": 37580031,
+      "program_account_data_bytes": 36
+    },
+    {
+      "program_id": "routeUGWgWzqBWFcrCfv8tritsqukccJPu3q5GPP3xS",
+      "exists": true,
+      "executable": true,
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": 1329965468,
+      "program_account_data_bytes": 36
+    },
+    {
+      "program_id": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+      "exists": true,
+      "executable": true,
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": 79851581,
+      "program_account_data_bytes": 36
+    },
+    {
+      "program_id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+      "exists": true,
+      "executable": true,
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": 105028466,
+      "program_account_data_bytes": 36
+    },
+    {
+      "program_id": "Eo7WjKq67rjJQSZxS6z3YkapzY3eMj6Xy8X5EQVn5UaB",
+      "exists": true,
+      "executable": true,
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": 1315443,
+      "program_account_data_bytes": 36
+    },
+    {
+      "program_id": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+      "exists": true,
+      "executable": true,
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": 11823514,
+      "program_account_data_bytes": 36
+    },
+    {
+      "program_id": "dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN",
+      "exists": true,
+      "executable": true,
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": 5593470038,
+      "program_account_data_bytes": 36
+    },
+    {
+      "program_id": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "exists": true,
+      "executable": true,
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": 9910912471,
+      "program_account_data_bytes": 36
+    },
+    {
+      "program_id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "exists": true,
+      "executable": true,
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": 1260746836,
+      "program_account_data_bytes": 36
+    },
+    {
+      "program_id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+      "exists": true,
+      "executable": true,
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": 6983116527,
+      "program_account_data_bytes": 36
+    }
+  ]
+}

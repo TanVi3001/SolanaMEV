@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "measured_at_utc": "2026-11-12T21:23:58.470354+00:00",
+  "status": "measured_pilot_with_extrapolation",
+  "source": {
+    "config_path": "E:\\BlockChain\\NCKH_BlockChain\\research\\solana\\pipeline\\configs\\pilot-epoch1064.json",
+    "config_sha256": "bb4c0c0ffb53993ab42e909113c7d67f2eb1ef9230bf4077ffadf4c5c274f20c",
+    "epoch": 1064,
+    "slot_start_inclusive": 459648000,
+    "slot_end_exclusive": 459650000,
+    "pilot_slot_count": 2000,
+    "epoch_schedule": {
+      "rpc_url": "https://api.mainnet-beta.solana.com",
+      "slots_per_epoch": 432000,
+      "first_normal_epoch": 0,
+      "first_normal_slot": 0,
+      "epoch_start_slot": 459648000,
+      "epoch_end_slot_exclusive": 460080000,
+      "warmup": false
+    },
+    "car": {
+      "url": "https://files.old-faithful.net/1064/epoch-1064.car",
+      "http_status": 200,
+      "content_length_bytes": 465879819491,
+      "content_length_decimal_GB": 465.88,
+      "content_length_GiB": 433.884,
+      "config_size_bytes": 465879819491,
+      "size_matches_config": true,
+      "accept_ranges": "bytes",
+      "etag": "\"64929332e657d3ab099691f6ffdd426b-3472\"",
+      "last_modified": "Thu, 22 Oct 2026 21:24:23 GMT",
+      "cid": "bafyreiac5urygqw2fxcme5huqbqm2ndwc7uy6rkyf4uwxzuw6jnorawkeu",
+      "cid_matches_config": true,
+      "published_sha256": "c06e9014ae1c4ba04d85902ddcdbe9da1fb95223f8efd07bf988ab58960f2901",
+      "published_sha256_matches_config": true,
+      "sha256_recomputed_locally": false
+    }
+  },
+  "pilot": {
+    "run_id": "20261112T190207668271Z",
+    "manifest_created_at_utc": "2026-11-12T20:15:20.008127+00:00",
+    "raw_directory": {
+      "path": "E:\\BlockChain\\NCKH_BlockChain\\research\\solana\\data\\raw\\epoch=1064\\slot_range=459648000-459649999",
+      "file_count": 1992,
+      "bytes": 1773174706
+    },
+    "derived_run_directory": {
+      "path": "E:\\BlockChain\\NCKH_BlockChain\\research\\solana\\data\\derived\\epoch=1064\\slot_range=459648000-459649999\\run=20261112T190207668271Z",
+      "file_count": 12,
+      "bytes": 1265467951
+    },
+    "gzip_block_responses": {
+      "block_count": 1988,
+      "gzip_bytes": 1767291423,
+      "decompressed_json_bytes": 8886614570
+    },
+    "parquet_file_count": 5,
+    "parquet_bytes": 1265436164,
+    "run_duration": {
+      "started_at_utc": "2026-11-12T19:02:07.668271+00:00",
+      "completed_at_utc": "2026-11-12T20:15:20.008127+00:00",
+      "elapsed_seconds": 4392.339856,
+      "elapsed_minutes": 73.206,
+      "basis": "UTC run_id start and manifest creation time; avoids the local-time Z suffix in run.log"
+    },
+    "configured_fetch_workers": 8,
+    "peak_rss_bytes": null,
+    "cpu_time_seconds": null,
+    "resource_note": "The original pilot log did not record peak RSS or CPU time; these remain unmeasured."
+  },
+  "linear_planning_scenarios": {
+    "raw_gzip_block_responses": {
+      "observed_pilot_bytes": 1767291423,
+      "linear_estimate_per_epoch_bytes": 381734947368,
+      "linear_estimate_per_epoch_decimal_GB": 381.735,
+      "linear_estimate_per_epoch_GiB": 355.518,
+      "with_25_percent_planning_margin_bytes": 477168684210,
+      "with_25_percent_planning_margin_decimal_GB": 477.169
+    },
+    "parquet_outputs": {
+      "observed_pilot_bytes": 1265436164,
+      "linear_estimate_per_epoch_bytes": 273334211424,
+      "linear_estimate_per_epoch_decimal_GB": 273.334,
+      "linear_estimate_per_epoch_GiB": 254.562,
+      "with_25_percent_planning_margin_bytes": 341667764280,
+      "with_25_percent_planning_margin_decimal_GB": 341.668
+    },
+    "raw_plus_parquet_retained_without_local_CAR_copy": {
+      "observed_pilot_bytes": 3032727587,
+      "linear_estimate_per_epoch_bytes": 655069158792,
+      "linear_estimate_per_epoch_decimal_GB": 655.069,
+      "linear_estimate_per_epoch_GiB": 610.081,
+      "with_25_percent_planning_margin_bytes": 818836448490,
+      "with_25_percent_planning_margin_decimal_GB": 818.836
+    },
+    "raw_plus_parquet_and_local_CAR_copy": {
+      "projected_raw_plus_parquet_bytes": 655069158792,
+      "local_car_copy_bytes": 465879819491,
+      "total_per_epoch_bytes": 1120948978283,
+      "total_per_epoch_decimal_GB": 1120.949,
+      "with_25_percent_planning_margin_bytes": 1401186222854,
+      "with_25_percent_planning_margin_decimal_GB": 1401.186
+    },
+    "planning_margin_percent": 25,
+    "warning": "These scale a 2,000-slot window to a full epoch. Slot activity and serialized block size vary; this is a planning scenario, not a measured full-epoch output or quota request."
+  },
+  "integrity_boundary": {
+    "published_car_sha256_recorded": true,
+    "full_car_sha256_recomputed": false,
+    "car_size_measured_via_http_content_length": true,
+    "decompressed_json_is_pilot_getblock_response_size_not_full_car_expansion": true
+  }
+}

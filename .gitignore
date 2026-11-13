@@ -1,0 +1,47 @@
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+**/*.pem
+**/*.key
+**/*.p12
+**/credentials.*
+
+# Build, test and interpreter caches
+**/.cache/
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage
+htmlcov/
+**/environment/build/
+**/*.sif
+
+# Reproducible but large research data and temporary outputs
+**/*.car
+**/*.parquet
+**/*.json.gz
+**/*.tmp
+**/*.partial
+**/*.log
+**/*.out
+**/*.err
+/research/solana/data/raw/
+/research/solana/data/derived/
+/research/solana/artifacts/runs/
+
+# Local machine inventory may contain user paths; use the summarized report instead.
+/research/solana/validation/m1-05-local-storage-*.json
+/research/solana/validation/m1-05-windows-env-smoke-*.json
+/research/solana/validation/m1-05-wsl-env-smoke-*.json
+/research/solana/validation/m1-05-container-smoke-*.json
+/research/solana/validation/m1-05-hpc-access-probe-*.json
+/research/solana/validation/m1-05-*.log
+/research/solana/validation/m1-05-streamed-run-audit.stdout.json
+
+.DS_Store
+Thumbs.db
+desktop.ini

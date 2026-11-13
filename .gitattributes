@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.sif binary
+*.parquet binary
+*.car binary
+*.gz binary

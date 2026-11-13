@@ -1,0 +1,5 @@
+/raw/
+/derived/**/*.parquet
+/derived/**/*.json.gz
+/derived/**/*.car
+/derived/**/*.index

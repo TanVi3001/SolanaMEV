@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "checked_date": "2026-11-13",
+  "purpose": "Record direct explorer page availability checks for the three existing pilot samples; not transaction-content validation.",
+  "sample_ids": ["sample1", "sample2", "sample3"],
+  "requests": [
+    {
+      "provider": "Solana Explorer",
+      "url_template": "https://explorer.solana.com/tx/{signature}?cluster=mainnet-beta",
+      "status_by_sample": [429, 429, 429],
+      "signature_or_transaction_content_observed": false
+    },
+    {
+      "provider": "Solscan",
+      "url_template": "https://solscan.io/tx/{signature}",
+      "status_by_sample": [403, 403, 403],
+      "signature_or_transaction_content_observed": false
+    }
+  ],
+  "browser_automation": {
+    "status": "unavailable",
+    "detail": "Browser runtime failed to initialize because the required kernel asset path was unavailable."
+  },
+  "browser_rendered_follow_up": {
+    "provider": "Solana Beach",
+    "status": "completed",
+    "samples_checked": 3,
+    "matching_fields_all_samples": [
+      "full transaction signature",
+      "block slot",
+      "success status",
+      "transaction fee",
+      "fee payer",
+      "Raydium CPMM program ID"
+    ],
+    "artifact": "explorer-ui-20261113/m1-03-explorer-ui-validation.json",
+    "screenshots": "explorer-ui-20261113/sample1-solanabeach.png through sample3-solanabeach.png"
+  },
+  "result": "Initial direct HTTP and browser automation attempts were blocked, then a browser-rendered Solana Beach UI review completed for all three samples. Token transfer amounts and decimals remain corroborated separately by rpc_validation.json."
+}

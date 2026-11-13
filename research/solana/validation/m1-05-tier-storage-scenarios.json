@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.1.0",
+  "status": "planning_scenario_not_quota_confirmation",
+  "source_measurement": {
+    "path": "research\\solana\\validation\\m1-05-storage-measurement-20261113.json",
+    "sha256": "62306dbee22247130db4d54f6ffeb39ac6d26133f4fc8c730e4bef4fe7706b5c",
+    "measured_at_utc": "2026-11-12T22:48:07.450558+00:00",
+    "epoch": 1064,
+    "pilot_slots": 2000,
+    "slots_per_epoch": 432000,
+    "measured_epoch_1064_car_bytes": 465879819491,
+    "raw_gzip_bytes_per_epoch_linear_estimate": 381734947368,
+    "parquet_bytes_per_epoch_linear_estimate": 273334211424,
+    "raw_plus_parquet_bytes_per_epoch_linear_estimate": 655069158792
+  },
+  "todo_sampling_plan": {
+    "tier_a_epochs": [
+      {
+        "epoch": 854,
+        "label": "BAM epoch containing 2025-09-25"
+      },
+      {
+        "epoch": 1020,
+        "label": "epoch 1020"
+      },
+      {
+        "epoch": 1024,
+        "label": "epoch 1024"
+      },
+      {
+        "epoch": 1037,
+        "label": "epoch 1037"
+      },
+      {
+        "epoch": 1053,
+        "label": "epoch 1053"
+      },
+      {
+        "epoch": 1064,
+        "label": "epoch 1064"
+      }
+    ],
+    "tier_a_epoch_count": 6,
+    "tier_b_epoch_count_approx": 40,
+    "tier_b_sample_fraction": "0.10",
+    "tier_b_cluster_slots": 64,
+    "tier_b_clusters_per_epoch_ceil": 675,
+    "tier_b_sampled_slots_per_epoch": 43200,
+    "tier_b_total_sampled_slots": 1728000,
+    "tier_b_epoch_equivalents": 4.0,
+    "total_epoch_equivalents": 10.0
+  },
+  "storage_scenarios": {
+    "raw_gzip_plus_parquet_single_copy": {
+      "tier_a": {
+        "bytes": 3930414952752,
+        "decimal_GB": 3930.415,
+        "GiB": 3660.484
+      },
+      "tier_b": {
+        "bytes": 2620276635168,
+        "decimal_GB": 2620.277,
+        "GiB": 2440.323
+      },
+      "total_before_margin": {
+        "bytes": 6550691587920,
+        "decimal_GB": 6550.692,
+        "GiB": 6100.807
+      },
+      "planning_margin_percent": 25.0,
+      "total_with_margin": {
+        "bytes": 8188364484900,
+        "decimal_GB": 8188.364,
+        "GiB": 7626.009
+      }
+    },
+    "raw_gzip_plus_parquet_with_backup": {
+      "backup_copies": 1,
+      "physical_copies_including_primary": 2,
+      "total_with_margin": {
+        "bytes": 16376728969800,
+        "decimal_GB": 16376.729,
+        "GiB": 15252.017
+      }
+    },
+    "parquet_only_after_audited_raw_cleanup": {
+      "tier_a": {
+        "bytes": 1640005268544,
+        "decimal_GB": 1640.005,
+        "GiB": 1527.374
+      },
+      "tier_b": {
+        "bytes": 1093336845696,
+        "decimal_GB": 1093.337,
+        "GiB": 1018.249
+      },
+      "total_before_margin": {
+        "bytes": 2733342114240,
+        "decimal_GB": 2733.342,
+        "GiB": 2545.623
+      },
+      "planning_margin_percent": 25.0,
+      "primary_only_with_margin": {
+        "bytes": 3416677642800,
+        "decimal_GB": 3416.678,
+        "GiB": 3182.029
+      },
+      "same_with_backup_copies_and_margin": {
+        "bytes": 6833355285600,
+        "decimal_GB": 6833.355,
+        "GiB": 6364.058
+      },
+      "raw_bytes_removed_from_steady_state": {
+        "bytes": 3817349473680,
+        "decimal_GB": 3817.349,
+        "GiB": 3555.184
+      },
+      "retention_rule": "Do not remove raw responses until the shard passes independent audit, its manifest and checksums are archived, and the pinned CAR source is confirmed retrievable.",
+      "warning": "This is a conditional steady-state fallback, not peak scratch capacity. It is valid only if raw responses can be fetched again and the research protocol permits this retention policy."
+    },
+    "local_tier_a_car_mirror": {
+      "measurement_file": "research\\solana\\validation\\m1-05-tier-a-car-sizes-20261113.json",
+      "measurement_basis": "sum of successful HTTP HEAD Content-Length measurements for each listed Tier A epoch",
+      "tier_a_car_epoch_sizes": [
+        {
+          "epoch": 854,
+          "label": "BAM epoch containing 2025-09-25",
+          "bytes": 603146347310
+        },
+        {
+          "epoch": 1020,
+          "label": "epoch 1020",
+          "bytes": 1083582470456
+        },
+        {
+          "epoch": 1024,
+          "label": "epoch 1024",
+          "bytes": 919599891804
+        },
+        {
+          "epoch": 1037,
+          "label": "epoch 1037",
+          "bytes": 745801651345
+        },
+        {
+          "epoch": 1053,
+          "label": "epoch 1053",
+          "bytes": 627293342751
+        },
+        {
+          "epoch": 1064,
+          "label": "epoch 1064",
+          "bytes": 465879819491
+        }
+      ],
+      "tier_a_car_mirror_estimate": {
+        "bytes": 4445303523157,
+        "decimal_GB": 4445.304,
+        "GiB": 4140.012
+      },
+      "raw_parquet_and_mirror_with_margin": {
+        "bytes": 13744993888847,
+        "decimal_GB": 13744.994,
+        "GiB": 12801.023
+      },
+      "same_with_backup_copies_and_margin": {
+        "bytes": 27489987777693,
+        "decimal_GB": 27489.988,
+        "GiB": 25602.046
+      },
+      "warning": "CAR bodies were not downloaded; published SHA-256 sidecars were recorded but full CAR hashes were not recomputed locally."
+    }
+  },
+  "limitations": [
+    "Raw and Parquet full-epoch sizes are linear extrapolations from one contiguous 2,000-slot pilot.",
+    "The 25% margin is a planning assumption, not an empirical uncertainty interval.",
+    "Tier B cluster activity may differ from the pilot window.",
+    "Temporary files and filesystem overhead are excluded; the backup scenario counts explicit copies only.",
+    "UIT HPC quota, scheduler allocation, GPU/MIG runtime, and non-1064 CAR sizes remain unverified."
+  ]
+}
