@@ -290,3 +290,38 @@ Pipe's [service page](https://pipe.network/solana/services/perf-stats) lists
 the endpoint in its free tier; its [endpoint guide](https://pipe.network/dashboard/docs/solana)
 also documents the free tier's request/data limits. No paid plan or credential
 was used.
+
+## Predecessor-snapshot metadata check — 2026-11-14
+
+To test whether the missing schedules for e1020/e1024 could use a smaller
+adjacent-epoch source, I listed public bucket metadata for e1019/e1023, the
+immediately preceding epochs. Both listings returned HTTP 200; neither prefix
+contains a published `leader-schedule.json`. Each has one snapshot object in
+`NEARLINE`: e1019 is 110,136,239,359 bytes and e1023 is 110,340,259,467 bytes.
+E: had 31,309,230,080 bytes free at the check, so either snapshot is more than
+3.5 times current free space. No snapshot, stake, validator, or schedule body
+was downloaded.
+
+The prefixes also list `stakes.json` (667,751,476 and 661,922,186 bytes) and
+`validators.json` (about 1.77 MB each). These small exports are not accepted as
+a schedule substitute: the earlier [sidecar prefix audit](stake-sidecar-prefix-probe-20261113.json)
+did not establish the exact stake vintage or a vote-account-to-node-identity
+join required to reconstruct the assigned leader for every slot. This source
+check therefore does not resolve M2-03 or justify transferring the large
+snapshots.
+
+The [metadata-only report](snapshot-index-probe-predecessor-20261114.json) has
+SHA-256 `f50add13ae6bc6d5cd54287b0fc201849c3445744287959dd3df97fac23bb00b`.
+It records GCS object names, generations, published MD5 values, sizes, storage
+classes and update times; the report's source script hash is also recorded.
+Re-run with the existing E-backed SIF:
+
+```powershell
+wsl -d SolMEVBuilder -- bash -lc 'apptainer exec --cleanenv --bind /mnt/e/BlockChain/NCKH_BlockChain/research/solana:/work/solana --env PYTHONDONTWRITEBYTECODE=1 --env TMPDIR=/work/solana/data/tmp --env TMP=/work/solana/data/tmp --env TEMP=/work/solana/data/tmp /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif python3 /work/solana/pipeline/snapshot_index_probe.py --epochs 1019 1023 --report /work/solana/pipeline/evidence/m2-03/snapshot-index-probe-predecessor-20261114.json'
+```
+
+This is an evidence-limited source check, not an exhaustive search. S-01 still
+has no approved final epoch/window list and validator-level BAM adoption start;
+S-05 access, quota, Slurm, scratch and GPU/MIG remain unverified. Keep M2-03 at
+**Chờ kiểm chứng** and do not download or reconstruct the snapshots until the
+required design and capacity gates are satisfied.

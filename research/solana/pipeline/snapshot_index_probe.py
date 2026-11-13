@@ -21,6 +21,7 @@ BUCKET = "marinade-solana-snapshot-mainnet"
 API = f"https://storage.googleapis.com/storage/v1/b/{BUCKET}/o"
 USER_AGENT = "SolanaMEV-M2-snapshot-index/1.0"
 FIELDS = "nextPageToken,items(name,size,generation,md5Hash,storageClass,updated)"
+REPO_SCRIPT_PREFIX = Path("research/solana/pipeline")
 
 
 def utc_now() -> str:
@@ -175,7 +176,7 @@ def main() -> int:
         "requested_epochs": epochs,
         "input_manifest": input_manifest,
         "probe_implementation": {
-            "path": str(script_path),
+            "path": (REPO_SCRIPT_PREFIX / script_path.name).as_posix(),
             "sha256": sha256_file(script_path),
             "python_version": sys.version.split()[0],
             "request_delay_seconds": args.request_delay_seconds,

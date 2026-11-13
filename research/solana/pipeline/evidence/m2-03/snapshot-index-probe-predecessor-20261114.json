@@ -1,0 +1,194 @@
+{
+  "bucket": "marinade-solana-snapshot-mainnet",
+  "checked_at_utc": "2026-11-13T19:53:15Z",
+  "input_manifest": null,
+  "probe_implementation": {
+    "path": "research/solana/pipeline/snapshot_index_probe.py",
+    "python_version": "3.11.18",
+    "request_delay_seconds": 0.25,
+    "sha256": "a039f686c62d2c88cd84cc9752a3b00f05d3f463e5bea41c596e9e2a6fa728bc"
+  },
+  "requested_epochs": [
+    1019,
+    1023
+  ],
+  "results": [
+    {
+      "epoch": 1019,
+      "http_status": 200,
+      "leader_schedule_object_present": false,
+      "leader_schedule_objects": [],
+      "object_count": 5,
+      "objects": [
+        {
+          "generation": "1787301238219361",
+          "md5_base64": "/s2PJ6TyYRWyyJHlokPxZA==",
+          "name": "1019/build01/snapshot-440639999-BG1qBZ9AY7S17DkNseiCR2RLrrr29xjcXcHkvfq63AC7.tar.zst",
+          "size_bytes": 110136239359,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-21T08:33:58.229Z"
+        },
+        {
+          "generation": "1787300771592462",
+          "md5_base64": "6i3Sl92EF+eSeR0llh6prA==",
+          "name": "1019/jito-stake-meta.json",
+          "size_bytes": 357388248,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-21T08:26:11.597Z"
+        },
+        {
+          "generation": "1787300757465270",
+          "md5_base64": "xYnYTfmjPEmI3fCAwXMmvg==",
+          "name": "1019/past-validators.json",
+          "size_bytes": 1772231,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-21T08:25:57.494Z"
+        },
+        {
+          "generation": "1787300765909858",
+          "md5_base64": "0LYAyNCO/hxCVe9OmmHCnw==",
+          "name": "1019/stakes.json",
+          "size_bytes": 667751476,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-21T08:26:05.916Z"
+        },
+        {
+          "generation": "1787300758030596",
+          "md5_base64": "4ubJl2R0OfGfLv2Y7SMOGQ==",
+          "name": "1019/validators.json",
+          "size_bytes": 1772482,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-21T08:25:58.034Z"
+        }
+      ],
+      "prefix": "1019/",
+      "request_url": "https://storage.googleapis.com/storage/v1/b/marinade-solana-snapshot-mainnet/o?maxResults=1000&prefix=1019%2F&fields=nextPageToken%2Citems%28name%2Csize%2Cgeneration%2Cmd5Hash%2CstorageClass%2Cupdated%29",
+      "snapshot_objects": [
+        {
+          "generation": "1787301238219361",
+          "md5_base64": "/s2PJ6TyYRWyyJHlokPxZA==",
+          "name": "1019/build01/snapshot-440639999-BG1qBZ9AY7S17DkNseiCR2RLrrr29xjcXcHkvfq63AC7.tar.zst",
+          "size_bytes": 110136239359,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-21T08:33:58.229Z"
+        }
+      ],
+      "stake_and_validator_outputs": [
+        {
+          "generation": "1787300757465270",
+          "md5_base64": "xYnYTfmjPEmI3fCAwXMmvg==",
+          "name": "1019/past-validators.json",
+          "size_bytes": 1772231,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-21T08:25:57.494Z"
+        },
+        {
+          "generation": "1787300765909858",
+          "md5_base64": "0LYAyNCO/hxCVe9OmmHCnw==",
+          "name": "1019/stakes.json",
+          "size_bytes": 667751476,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-21T08:26:05.916Z"
+        },
+        {
+          "generation": "1787300758030596",
+          "md5_base64": "4ubJl2R0OfGfLv2Y7SMOGQ==",
+          "name": "1019/validators.json",
+          "size_bytes": 1772482,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-21T08:25:58.034Z"
+        }
+      ]
+    },
+    {
+      "epoch": 1023,
+      "http_status": 200,
+      "leader_schedule_object_present": false,
+      "leader_schedule_objects": [],
+      "object_count": 5,
+      "objects": [
+        {
+          "generation": "1787933557988233",
+          "md5_base64": "GP8ARcBPE98MO0ePZo3eSQ==",
+          "name": "1023/build01/snapshot-442367999-Dpo1knadqDWQitTwn1zqCnEhXGqJ1z4HXxvCVM1UFsfM.tar.zst",
+          "size_bytes": 110340259467,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-28T16:12:37.995Z"
+        },
+        {
+          "generation": "1787933280907383",
+          "md5_base64": "gcGg0bqmz1g/uEQN9JZyfw==",
+          "name": "1023/jito-stake-meta-2426260379.1775319386.json",
+          "size_bytes": 352973289,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-28T16:08:00.910Z"
+        },
+        {
+          "generation": "1787933265265758",
+          "md5_base64": "Yrfijj2nBbUtlT3HzrU1Ig==",
+          "name": "1023/past-validators.json",
+          "size_bytes": 1773741,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-28T16:07:45.270Z"
+        },
+        {
+          "generation": "1787933275290570",
+          "md5_base64": "sapSlvEXolT0dQtp6vSfFA==",
+          "name": "1023/stakes.json",
+          "size_bytes": 661922186,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-28T16:07:55.296Z"
+        },
+        {
+          "generation": "1787933265469016",
+          "md5_base64": "HHrlJs7dkfJU6bL5pzcxUQ==",
+          "name": "1023/validators.json",
+          "size_bytes": 1774050,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-28T16:07:45.472Z"
+        }
+      ],
+      "prefix": "1023/",
+      "request_url": "https://storage.googleapis.com/storage/v1/b/marinade-solana-snapshot-mainnet/o?maxResults=1000&prefix=1023%2F&fields=nextPageToken%2Citems%28name%2Csize%2Cgeneration%2Cmd5Hash%2CstorageClass%2Cupdated%29",
+      "snapshot_objects": [
+        {
+          "generation": "1787933557988233",
+          "md5_base64": "GP8ARcBPE98MO0ePZo3eSQ==",
+          "name": "1023/build01/snapshot-442367999-Dpo1knadqDWQitTwn1zqCnEhXGqJ1z4HXxvCVM1UFsfM.tar.zst",
+          "size_bytes": 110340259467,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-28T16:12:37.995Z"
+        }
+      ],
+      "stake_and_validator_outputs": [
+        {
+          "generation": "1787933265265758",
+          "md5_base64": "Yrfijj2nBbUtlT3HzrU1Ig==",
+          "name": "1023/past-validators.json",
+          "size_bytes": 1773741,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-28T16:07:45.270Z"
+        },
+        {
+          "generation": "1787933275290570",
+          "md5_base64": "sapSlvEXolT0dQtp6vSfFA==",
+          "name": "1023/stakes.json",
+          "size_bytes": 661922186,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-28T16:07:55.296Z"
+        },
+        {
+          "generation": "1787933265469016",
+          "md5_base64": "HHrlJs7dkfJU6bL5pzcxUQ==",
+          "name": "1023/validators.json",
+          "size_bytes": 1774050,
+          "storage_class": "NEARLINE",
+          "updated": "2026-08-28T16:07:45.472Z"
+        }
+      ]
+    }
+  ],
+  "schema_version": "m2-03.snapshot-index-probe.v1",
+  "scope_note": "Metadata-only object listing; no snapshot, stakes, validator, or schedule object bodies were downloaded.",
+  "source": "Google Cloud Storage JSON API object listing for the public Marinade snapshot bucket"
+}
