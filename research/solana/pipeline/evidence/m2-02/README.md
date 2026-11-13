@@ -50,7 +50,7 @@ The script reuses prior source checks only when the report, source configs, and 
 
 - **S-01:** the four strata are time quartiles, not verified protocol treatment windows. The partial start epoch is excluded. Do not treat this draft selection as a frozen causal design.
 - **S-05:** UIT SSH/VPN, quota, Slurm, storage, and GPU/MIG capacity remain unverified. No HPC work is authorized by this local source preflight.
-- There is no Tier-B Parquet, DEX/leader distribution comparison, or empirical estimate of rare-event coverage yet. Cluster sampling can miss cross-window activity; buffers are retained for later boundary checks but are not observations in the sampling denominator.
+- There is no complete 40-epoch Tier-B dataset or DEX/leader distribution comparison yet; the 12-range / 60-file pilot is only a pipeline check. Cluster sampling can miss cross-window activity; buffers are retained for later boundary checks but are not observations in the sampling denominator.
 - If the research requirement means 10% of every slot in the full 349-epoch frame, this plan does not satisfy that interpretation. It applies 10% within each of 40 sampled epochs and reports the resulting 1.1461% frame coverage explicitly.
 
 Accordingly, M2-02 is **Chờ kiểm chứng**, not complete.

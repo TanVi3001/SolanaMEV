@@ -1,6 +1,10 @@
 # M2-06 — Data-quality report by epoch and slot range
 
-## Result
+## Current status (2026-11-14)
+
+The latest post-erratum QC includes the bounded M2-01 slice and the M2-02 Tier-B pilot: 1 M2-01 range / 5 Parquets and 12 M2-02 ranges / 60 Parquets, in addition to the M1 baseline and existing leader/BAM artifacts. It verifies the M2-02 pilot's 768 requested positions (761 present, 7 skipped, 0 fetch errors) and confirms the full 40-epoch Tier-B sample is still incomplete. Full Tier-A/B coverage, complete-sample DEX/leader analysis, and Dune comparison remain pending; M2-06 stays **Chờ kiểm chứng**. See the [latest QC report](m2-06-data-quality-20261113-post-manifest-erratum.json) and [quality-by-range table](m2-06-quality-by-range-20261113-post-manifest-erratum.csv).
+
+## Pre-pilot QC snapshot (2026-11-13)
 
 **Partial; M2 block-data QC is waiting for Tier-A/Tier-B collection.** This pass checked the artifacts that exist and wrote a quality table without treating planning or leader-schedule data as transaction coverage. The M1-03 CAR pilot is included as a pipeline baseline only. M2-01 and M2-02 have no collected block ranges or Tier-A/Tier-B Parquet yet, so the requested M2 sample completeness, swap/DEX coverage, decode rates, and Dune comparison cannot be computed.
 
