@@ -308,3 +308,11 @@ wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
 ```
 
 Evidence: [sequential verification JSON](m2-06-sequential-verification-20261114.json), [Table 2 Markdown](m2-06-table2-pilot-20261114.md), [Table 2 CSV](m2-06-table2-pilot-20261114.csv), [per-range DEX decode CSV](m2-06-dex-decode-by-range-20261114.csv), and [per-range DEX decode Markdown](m2-06-dex-decode-by-range-20261114.md). The sequential report SHA-256 is `dea4721e331037e50d5a6b84f2ec062aeda51e7bb1c6dae7773fa7e08d9628c6`; Table 2 Markdown is `ad656d1358fd48b8b67116b0ddb27e4f58a9b24073966d9581bed961e8b53083`; DEX CSV is `63f61459bb9d7708dc1bfe8979fa801fa3e6029e4637534567d971810072dbaf`; DEX JSON is `05974604fe2201736efcef75edd73af2eec7ab655bf94d86814cdd47bbf596ab`. The reports and sidecars are committed; raw blocks and Parquets remain outside Git under the existing E: data store.
+
+## Sequential QC refresh with e1020 pilot — 2026-11-14
+
+Two additional offline QC passes include the newly double-validated e1020 128-slot engineering pilot as a separate M2-01 row. The quality table has 15 rows (one M1 baseline, two M2-01 pilots, four M2-02 sample ranges and eight buffers); all M2 QC hashes and row counts cover 14 ranges / 70 M2 Parquets. Table 2 has five role groups and the DEX decoder scans 14 ranges / 421,498 registered candidates. Run 1 and Run 2 produce identical quality CSV, Table 2 outputs, and DEX outputs.
+
+The e1020 result is not labelled Alpenglow and is not an approved causal window. On that range the decoder reports 52,715 candidates: 73 decoded, 52,629 unsupported, 11 failed, 0 unknown, and 2 out-of-scope; decoded rows have no missing pool or input/output mint. DEX/pool-universe coverage remains unassessed, full Tier-A/Tier-B data are absent, and no Dune export exists. M2-06 remains **Chờ kiểm chứng**.
+
+See [sequential validation report](m2-06-sequential-validation-20261114.md), SHA-256 `157ae6007e3f813ef34f9496bd9ba162799a57c031fdca3036d23df8e7496aa7`, and [machine-readable verification](m2-06-sequential-validation-20261114.json), SHA-256 `5a95c451ff12275c17d240353c373d12af4425da9a9f243429b6507cf6aa9752`. Run 1/Run 2 QC, Table 2, and DEX outputs are retained in separate evidence paths under this directory with SHA-256 sidecars. Raw block data and Parquets remain ignored under `research/solana/data/`.

@@ -23,6 +23,7 @@ REPO_ROOT = PROJECT_ROOT.parents[1]
 GROUP_ORDER = (
     "M1-03 pilot baseline (not M2 Tier A/B)",
     "M2-01 Alpenglow bounded pilot (not full-epoch Tier A)",
+    "M2-01 SIMD-0525 e1020 boundary pilot (not approved causal window)",
     "M2-02 Tier-B sampled pilot",
     "M2-02 Tier-B boundary buffer pilot",
 )
@@ -81,6 +82,7 @@ def load_decoder_provenance(qc_report_path: Path) -> tuple[dict[str, str], dict[
     m1_entries = report["verification"]["m1_pilot"]["evidence_files"]
     m1_manifest = next(item for item in m1_entries if item["path"].endswith("/manifest.json"))
     m201_manifest = report["m2_01_bounded_pilot_qc"]["manifest"]
+    m201_boundary_manifest = report["m2_01_boundary_pilot_qc"]["manifest"]
     m202_ranges = report["m2_02_tier_b_pilot_qc"]["ranges"]
     m202_sample_manifests = [item["source_artifacts"]["run_manifest"] for item in m202_ranges if not item["is_buffer"]]
     m202_buffer_manifests = [item["source_artifacts"]["run_manifest"] for item in m202_ranges if item["is_buffer"]]
@@ -126,8 +128,9 @@ def load_decoder_provenance(qc_report_path: Path) -> tuple[dict[str, str], dict[
     groups = {
         GROUP_ORDER[0]: inspect([m1_manifest]),
         GROUP_ORDER[1]: inspect([m201_manifest]),
-        GROUP_ORDER[2]: inspect(m202_sample_manifests),
-        GROUP_ORDER[3]: inspect(m202_buffer_manifests),
+        GROUP_ORDER[2]: inspect([m201_boundary_manifest]),
+        GROUP_ORDER[3]: inspect(m202_sample_manifests),
+        GROUP_ORDER[4]: inspect(m202_buffer_manifests),
     }
     return {role: item["display"] for role, item in groups.items()}, groups, semantic_hash
 
@@ -315,7 +318,7 @@ def main() -> int:
         "decoder_provenance": decoder_report,
         "rows": rows,
         "limits": [
-            "The table contains only one M1 baseline, one bounded M2-01 pilot, four M2-02 sample clusters, and eight M2-02 buffers.",
+            "The table contains one M1 baseline, two bounded M2-01 pilots, four M2-02 sample clusters, and eight M2-02 buffers.",
             "Block presence is measured only within requested ranges; it is not network coverage.",
             "Decoded/candidate is decoder yield, not DEX/pool-universe coverage.",
             "No Dune query result/export is available; no Dune comparison is claimed.",

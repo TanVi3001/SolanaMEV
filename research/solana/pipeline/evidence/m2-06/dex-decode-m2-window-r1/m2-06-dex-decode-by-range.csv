@@ -1,0 +1,144 @@
+dataset_role,epoch,range_id,cluster_id,cohort_id,is_buffer,sampling_probability,protocol,product,program_role,program_ids_observed,candidate_instructions,decoded,unsupported,failed,unknown,out_of_scope,decoded_candidate_percent,decoded_distinct_pools,decoded_pool_missing,decoded_input_mint_missing,decoded_output_mint_missing,decoded_input_amount_missing,decoded_output_amount_missing,decode_outcomes_reconcile
+M2-01 Alpenglow bounded pilot (not full-epoch Tier A),1064,459652872-459653127,,tier-a-alpenglow-boundary-pilot,False,,Meteora,DAMM v1 / Dynamic AMM,pool_venue,1,54,0,54,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 Alpenglow bounded pilot (not full-epoch Tier A),1064,459652872-459653127,,tier-a-alpenglow-boundary-pilot,False,,Meteora,DAMM v2 / cp_amm,pool_venue,1,2496,0,2496,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 Alpenglow bounded pilot (not full-epoch Tier A),1064,459652872-459653127,,tier-a-alpenglow-boundary-pilot,False,,Meteora,DLMM / lb_clmm,pool_venue,1,6679,0,6679,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 Alpenglow bounded pilot (not full-epoch Tier A),1064,459652872-459653127,,tier-a-alpenglow-boundary-pilot,False,,Meteora,Dynamic Bonding Curve (DBC),launchpad_curve,1,52,0,52,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 Alpenglow bounded pilot (not full-epoch Tier A),1064,459652872-459653127,,tier-a-alpenglow-boundary-pilot,False,,Orca,Whirlpools,pool_venue,1,2723,0,2723,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 Alpenglow bounded pilot (not full-epoch Tier A),1064,459652872-459653127,,tier-a-alpenglow-boundary-pilot,False,,Pump.fun,Bonding curve program,launchpad_curve,1,17692,0,17692,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 Alpenglow bounded pilot (not full-epoch Tier A),1064,459652872-459653127,,tier-a-alpenglow-boundary-pilot,False,,Pump.fun,PumpSwap AMM,pool_venue,1,28981,0,28981,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 Alpenglow bounded pilot (not full-epoch Tier A),1064,459652872-459653127,,tier-a-alpenglow-boundary-pilot,False,,Raydium,AMM v4,pool_venue,1,215,0,215,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 Alpenglow bounded pilot (not full-epoch Tier A),1064,459652872-459653127,,tier-a-alpenglow-boundary-pilot,False,,Raydium,CLMM,pool_venue,1,1761,0,1761,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 Alpenglow bounded pilot (not full-epoch Tier A),1064,459652872-459653127,,tier-a-alpenglow-boundary-pilot,False,,Raydium,CPMM,pool_venue,1,327,176,0,140,0,11,53.82263,50,0,0,0,0,0,True
+M2-01 Alpenglow bounded pilot (not full-epoch Tier A),1064,459652872-459653127,,tier-a-alpenglow-boundary-pilot,False,,Raydium,LaunchLab,launchpad_curve,1,6,0,6,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 SIMD-0525 e1020 boundary pilot (not approved causal window),1020,440640000-440640127,,tier-a-simd-0525-e1020-engineering-pilot,False,,Meteora,DAMM v1 / Dynamic AMM,pool_venue,1,233,0,233,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 SIMD-0525 e1020 boundary pilot (not approved causal window),1020,440640000-440640127,,tier-a-simd-0525-e1020-engineering-pilot,False,,Meteora,DAMM v2 / cp_amm,pool_venue,1,1884,0,1884,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 SIMD-0525 e1020 boundary pilot (not approved causal window),1020,440640000-440640127,,tier-a-simd-0525-e1020-engineering-pilot,False,,Meteora,DLMM / lb_clmm,pool_venue,1,13977,0,13977,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 SIMD-0525 e1020 boundary pilot (not approved causal window),1020,440640000-440640127,,tier-a-simd-0525-e1020-engineering-pilot,False,,Meteora,Dynamic Bonding Curve (DBC),launchpad_curve,1,621,0,621,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 SIMD-0525 e1020 boundary pilot (not approved causal window),1020,440640000-440640127,,tier-a-simd-0525-e1020-engineering-pilot,False,,Orca,Whirlpools,pool_venue,1,4057,0,4057,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 SIMD-0525 e1020 boundary pilot (not approved causal window),1020,440640000-440640127,,tier-a-simd-0525-e1020-engineering-pilot,False,,Pump.fun,Bonding curve program,launchpad_curve,1,3620,0,3620,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 SIMD-0525 e1020 boundary pilot (not approved causal window),1020,440640000-440640127,,tier-a-simd-0525-e1020-engineering-pilot,False,,Pump.fun,PumpSwap AMM,pool_venue,1,25746,0,25746,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 SIMD-0525 e1020 boundary pilot (not approved causal window),1020,440640000-440640127,,tier-a-simd-0525-e1020-engineering-pilot,False,,Raydium,AMM v4,pool_venue,1,563,0,563,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 SIMD-0525 e1020 boundary pilot (not approved causal window),1020,440640000-440640127,,tier-a-simd-0525-e1020-engineering-pilot,False,,Raydium,CLMM,pool_venue,1,1928,0,1928,0,0,0,0.0,0,0,0,0,0,0,True
+M2-01 SIMD-0525 e1020 boundary pilot (not approved causal window),1020,440640000-440640127,,tier-a-simd-0525-e1020-engineering-pilot,False,,Raydium,CPMM,pool_venue,1,86,73,0,11,0,2,84.883721,49,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-314790c42c186fda,e1000:c14,tier-b-boundary-buffer,True,,Meteora,DAMM v1 / Dynamic AMM,pool_venue,1,9,0,9,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-314790c42c186fda,e1000:c14,tier-b-boundary-buffer,True,,Meteora,DAMM v2 / cp_amm,pool_venue,1,6343,0,6343,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-314790c42c186fda,e1000:c14,tier-b-boundary-buffer,True,,Meteora,DLMM / lb_clmm,pool_venue,1,1644,0,1644,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-314790c42c186fda,e1000:c14,tier-b-boundary-buffer,True,,Meteora,Dynamic Bonding Curve (DBC),launchpad_curve,1,693,0,693,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-314790c42c186fda,e1000:c14,tier-b-boundary-buffer,True,,Orca,Whirlpools,pool_venue,1,192,0,192,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-314790c42c186fda,e1000:c14,tier-b-boundary-buffer,True,,Pump.fun,Bonding curve program,launchpad_curve,1,14988,0,14988,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-314790c42c186fda,e1000:c14,tier-b-boundary-buffer,True,,Pump.fun,PumpSwap AMM,pool_venue,1,8008,0,8008,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-314790c42c186fda,e1000:c14,tier-b-boundary-buffer,True,,Raydium,AMM v4,pool_venue,1,97,0,97,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-314790c42c186fda,e1000:c14,tier-b-boundary-buffer,True,,Raydium,CLMM,pool_venue,1,254,0,254,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-314790c42c186fda,e1000:c14,tier-b-boundary-buffer,True,,Raydium,CPMM,pool_venue,1,88,31,0,48,0,9,35.227273,18,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-d310518406025826,e1000:c16,tier-b-boundary-buffer,True,,Meteora,DAMM v1 / Dynamic AMM,pool_venue,1,18,0,18,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-d310518406025826,e1000:c16,tier-b-boundary-buffer,True,,Meteora,DAMM v2 / cp_amm,pool_venue,1,6224,0,6224,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-d310518406025826,e1000:c16,tier-b-boundary-buffer,True,,Meteora,DLMM / lb_clmm,pool_venue,1,1790,0,1790,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-d310518406025826,e1000:c16,tier-b-boundary-buffer,True,,Meteora,Dynamic Bonding Curve (DBC),launchpad_curve,1,1052,0,1052,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-d310518406025826,e1000:c16,tier-b-boundary-buffer,True,,Orca,Whirlpools,pool_venue,1,366,0,366,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-d310518406025826,e1000:c16,tier-b-boundary-buffer,True,,Pump.fun,Bonding curve program,launchpad_curve,1,6558,0,6558,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-d310518406025826,e1000:c16,tier-b-boundary-buffer,True,,Pump.fun,PumpSwap AMM,pool_venue,1,9450,0,9450,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-d310518406025826,e1000:c16,tier-b-boundary-buffer,True,,Raydium,AMM v4,pool_venue,1,73,0,73,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-d310518406025826,e1000:c16,tier-b-boundary-buffer,True,,Raydium,CLMM,pool_venue,1,392,0,392,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,1000,r-d310518406025826,e1000:c16,tier-b-boundary-buffer,True,,Raydium,CPMM,pool_venue,1,77,27,0,42,0,8,35.064935,20,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,741,r-0532870b9e4dc290,e741:c6,tier-b-boundary-buffer,True,,Meteora,DAMM v1 / Dynamic AMM,pool_venue,1,338,0,338,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,741,r-0532870b9e4dc290,e741:c6,tier-b-boundary-buffer,True,,Meteora,DLMM / lb_clmm,pool_venue,1,17563,0,17563,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,741,r-0532870b9e4dc290,e741:c6,tier-b-boundary-buffer,True,,Orca,Whirlpools,pool_venue,1,1167,0,1167,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,741,r-0532870b9e4dc290,e741:c6,tier-b-boundary-buffer,True,,Pump.fun,Bonding curve program,launchpad_curve,1,2063,0,2063,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,741,r-0532870b9e4dc290,e741:c6,tier-b-boundary-buffer,True,,Raydium,AMM v4,pool_venue,1,15208,0,15208,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,741,r-0532870b9e4dc290,e741:c6,tier-b-boundary-buffer,True,,Raydium,CLMM,pool_venue,1,1874,0,1874,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,741,r-0532870b9e4dc290,e741:c6,tier-b-boundary-buffer,True,,Raydium,CPMM,pool_venue,1,237,159,0,78,0,0,67.088608,54,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,741,r-0532870b9e4dc290,e741:c6,tier-b-boundary-buffer,True,,Raydium,Stable AMM,pool_venue,1,9,0,9,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,741,r-6eb63b1ce0c92e9a,e741:c4,tier-b-boundary-buffer,True,,Meteora,DAMM v1 / Dynamic AMM,pool_venue,1,1082,0,1082,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,741,r-6eb63b1ce0c92e9a,e741:c4,tier-b-boundary-buffer,True,,Meteora,DLMM / lb_clmm,pool_venue,1,16333,0,16333,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,741,r-6eb63b1ce0c92e9a,e741:c4,tier-b-boundary-buffer,True,,Orca,Whirlpools,pool_venue,1,1457,0,1457,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,741,r-6eb63b1ce0c92e9a,e741:c4,tier-b-boundary-buffer,True,,Pump.fun,Bonding curve program,launchpad_curve,1,2834,0,2834,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,741,r-6eb63b1ce0c92e9a,e741:c4,tier-b-boundary-buffer,True,,Raydium,AMM v4,pool_venue,1,14498,0,14498,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,741,r-6eb63b1ce0c92e9a,e741:c4,tier-b-boundary-buffer,True,,Raydium,CLMM,pool_venue,1,1688,0,1688,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,741,r-6eb63b1ce0c92e9a,e741:c4,tier-b-boundary-buffer,True,,Raydium,CPMM,pool_venue,1,223,218,0,3,1,1,97.757848,51,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,741,r-6eb63b1ce0c92e9a,e741:c4,tier-b-boundary-buffer,True,,Raydium,Stable AMM,pool_venue,1,4,0,4,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-4449455a751181e9,e835:c10,tier-b-boundary-buffer,True,,Meteora,DAMM v1 / Dynamic AMM,pool_venue,1,53,0,53,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-4449455a751181e9,e835:c10,tier-b-boundary-buffer,True,,Meteora,DAMM v2 / cp_amm,pool_venue,1,212,0,212,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-4449455a751181e9,e835:c10,tier-b-boundary-buffer,True,,Meteora,DLMM / lb_clmm,pool_venue,1,2263,0,2263,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-4449455a751181e9,e835:c10,tier-b-boundary-buffer,True,,Meteora,Dynamic Bonding Curve (DBC),launchpad_curve,1,30,0,30,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-4449455a751181e9,e835:c10,tier-b-boundary-buffer,True,,Orca,Whirlpools,pool_venue,1,1207,0,1207,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-4449455a751181e9,e835:c10,tier-b-boundary-buffer,True,,Pump.fun,Bonding curve program,launchpad_curve,1,1145,0,1145,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-4449455a751181e9,e835:c10,tier-b-boundary-buffer,True,,Pump.fun,PumpSwap AMM,pool_venue,1,11412,0,11412,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-4449455a751181e9,e835:c10,tier-b-boundary-buffer,True,,Raydium,AMM v4,pool_venue,1,319,0,319,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-4449455a751181e9,e835:c10,tier-b-boundary-buffer,True,,Raydium,CLMM,pool_venue,1,2015,0,2015,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-4449455a751181e9,e835:c10,tier-b-boundary-buffer,True,,Raydium,CPMM,pool_venue,1,221,135,0,64,3,19,61.085973,71,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-4449455a751181e9,e835:c10,tier-b-boundary-buffer,True,,Raydium,LaunchLab,launchpad_curve,1,76,0,76,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-4449455a751181e9,e835:c10,tier-b-boundary-buffer,True,,Raydium,Stable AMM,pool_venue,1,10,0,10,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-b8350721271e73ba,e835:c8,tier-b-boundary-buffer,True,,Meteora,DAMM v1 / Dynamic AMM,pool_venue,1,33,0,33,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-b8350721271e73ba,e835:c8,tier-b-boundary-buffer,True,,Meteora,DAMM v2 / cp_amm,pool_venue,1,160,0,160,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-b8350721271e73ba,e835:c8,tier-b-boundary-buffer,True,,Meteora,DLMM / lb_clmm,pool_venue,1,1424,0,1424,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-b8350721271e73ba,e835:c8,tier-b-boundary-buffer,True,,Meteora,Dynamic Bonding Curve (DBC),launchpad_curve,1,50,0,50,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-b8350721271e73ba,e835:c8,tier-b-boundary-buffer,True,,Orca,Whirlpools,pool_venue,1,366,0,366,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-b8350721271e73ba,e835:c8,tier-b-boundary-buffer,True,,Pump.fun,Bonding curve program,launchpad_curve,1,1618,0,1618,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-b8350721271e73ba,e835:c8,tier-b-boundary-buffer,True,,Pump.fun,PumpSwap AMM,pool_venue,1,11043,0,11043,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-b8350721271e73ba,e835:c8,tier-b-boundary-buffer,True,,Raydium,AMM v4,pool_venue,1,256,0,256,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-b8350721271e73ba,e835:c8,tier-b-boundary-buffer,True,,Raydium,CLMM,pool_venue,1,1829,0,1829,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-b8350721271e73ba,e835:c8,tier-b-boundary-buffer,True,,Raydium,CPMM,pool_venue,1,188,148,0,21,0,19,78.723404,90,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-b8350721271e73ba,e835:c8,tier-b-boundary-buffer,True,,Raydium,LaunchLab,launchpad_curve,1,76,0,76,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,835,r-b8350721271e73ba,e835:c8,tier-b-boundary-buffer,True,,Raydium,Stable AMM,pool_venue,1,13,0,13,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-529782743282a759,e911:c48,tier-b-boundary-buffer,True,,Meteora,DAMM v1 / Dynamic AMM,pool_venue,1,29,0,29,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-529782743282a759,e911:c48,tier-b-boundary-buffer,True,,Meteora,DAMM v2 / cp_amm,pool_venue,1,5055,0,5055,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-529782743282a759,e911:c48,tier-b-boundary-buffer,True,,Meteora,DLMM / lb_clmm,pool_venue,1,1833,0,1833,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-529782743282a759,e911:c48,tier-b-boundary-buffer,True,,Meteora,Dynamic Bonding Curve (DBC),launchpad_curve,1,505,0,505,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-529782743282a759,e911:c48,tier-b-boundary-buffer,True,,Orca,Whirlpools,pool_venue,1,309,0,309,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-529782743282a759,e911:c48,tier-b-boundary-buffer,True,,Pump.fun,Bonding curve program,launchpad_curve,1,1384,0,1384,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-529782743282a759,e911:c48,tier-b-boundary-buffer,True,,Pump.fun,PumpSwap AMM,pool_venue,1,8976,0,8976,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-529782743282a759,e911:c48,tier-b-boundary-buffer,True,,Raydium,AMM v4,pool_venue,1,201,0,201,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-529782743282a759,e911:c48,tier-b-boundary-buffer,True,,Raydium,CLMM,pool_venue,1,752,0,752,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-529782743282a759,e911:c48,tier-b-boundary-buffer,True,,Raydium,CPMM,pool_venue,1,71,60,0,3,0,8,84.507042,34,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-e6efa54ba455af48,e911:c46,tier-b-boundary-buffer,True,,Meteora,DAMM v1 / Dynamic AMM,pool_venue,1,51,0,51,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-e6efa54ba455af48,e911:c46,tier-b-boundary-buffer,True,,Meteora,DAMM v2 / cp_amm,pool_venue,1,4797,0,4797,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-e6efa54ba455af48,e911:c46,tier-b-boundary-buffer,True,,Meteora,DLMM / lb_clmm,pool_venue,1,1245,0,1245,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-e6efa54ba455af48,e911:c46,tier-b-boundary-buffer,True,,Meteora,Dynamic Bonding Curve (DBC),launchpad_curve,1,581,0,581,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-e6efa54ba455af48,e911:c46,tier-b-boundary-buffer,True,,Orca,Whirlpools,pool_venue,1,401,0,401,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-e6efa54ba455af48,e911:c46,tier-b-boundary-buffer,True,,Pump.fun,Bonding curve program,launchpad_curve,1,2340,0,2340,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-e6efa54ba455af48,e911:c46,tier-b-boundary-buffer,True,,Pump.fun,PumpSwap AMM,pool_venue,1,9999,0,9999,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-e6efa54ba455af48,e911:c46,tier-b-boundary-buffer,True,,Raydium,AMM v4,pool_venue,1,246,0,246,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-e6efa54ba455af48,e911:c46,tier-b-boundary-buffer,True,,Raydium,CLMM,pool_venue,1,734,0,734,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-e6efa54ba455af48,e911:c46,tier-b-boundary-buffer,True,,Raydium,CPMM,pool_venue,1,92,82,0,7,0,3,89.130435,42,0,0,0,0,0,True
+M2-02 Tier-B boundary buffer pilot,911,r-e6efa54ba455af48,e911:c46,tier-b-boundary-buffer,True,,Raydium,LaunchLab,launchpad_curve,1,45,0,45,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,1000,r-3fa8be6ac445af7d,e1000:c15,tier-b-sampled,False,0.011363636363636364,Meteora,DAMM v1 / Dynamic AMM,pool_venue,1,14,0,14,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,1000,r-3fa8be6ac445af7d,e1000:c15,tier-b-sampled,False,0.011363636363636364,Meteora,DAMM v2 / cp_amm,pool_venue,1,6548,0,6548,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,1000,r-3fa8be6ac445af7d,e1000:c15,tier-b-sampled,False,0.011363636363636364,Meteora,DLMM / lb_clmm,pool_venue,1,2352,0,2352,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,1000,r-3fa8be6ac445af7d,e1000:c15,tier-b-sampled,False,0.011363636363636364,Meteora,Dynamic Bonding Curve (DBC),launchpad_curve,1,1157,0,1157,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,1000,r-3fa8be6ac445af7d,e1000:c15,tier-b-sampled,False,0.011363636363636364,Orca,Whirlpools,pool_venue,1,517,0,517,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,1000,r-3fa8be6ac445af7d,e1000:c15,tier-b-sampled,False,0.011363636363636364,Pump.fun,Bonding curve program,launchpad_curve,1,6782,0,6782,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,1000,r-3fa8be6ac445af7d,e1000:c15,tier-b-sampled,False,0.011363636363636364,Pump.fun,PumpSwap AMM,pool_venue,1,8723,0,8723,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,1000,r-3fa8be6ac445af7d,e1000:c15,tier-b-sampled,False,0.011363636363636364,Raydium,AMM v4,pool_venue,1,82,0,82,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,1000,r-3fa8be6ac445af7d,e1000:c15,tier-b-sampled,False,0.011363636363636364,Raydium,CLMM,pool_venue,1,814,0,814,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,1000,r-3fa8be6ac445af7d,e1000:c15,tier-b-sampled,False,0.011363636363636364,Raydium,CPMM,pool_venue,1,70,29,0,26,0,15,41.428571,18,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,741,r-26ceeeb3a9ce2bd2,e741:c5,tier-b-sampled,False,0.01149425287356322,Meteora,DAMM v1 / Dynamic AMM,pool_venue,1,729,0,729,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,741,r-26ceeeb3a9ce2bd2,e741:c5,tier-b-sampled,False,0.01149425287356322,Meteora,DLMM / lb_clmm,pool_venue,1,14579,0,14579,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,741,r-26ceeeb3a9ce2bd2,e741:c5,tier-b-sampled,False,0.01149425287356322,Orca,Whirlpools,pool_venue,1,1622,0,1622,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,741,r-26ceeeb3a9ce2bd2,e741:c5,tier-b-sampled,False,0.01149425287356322,Pump.fun,Bonding curve program,launchpad_curve,1,2865,0,2865,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,741,r-26ceeeb3a9ce2bd2,e741:c5,tier-b-sampled,False,0.01149425287356322,Raydium,AMM v4,pool_venue,1,13185,0,13185,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,741,r-26ceeeb3a9ce2bd2,e741:c5,tier-b-sampled,False,0.01149425287356322,Raydium,CLMM,pool_venue,1,1498,0,1498,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,741,r-26ceeeb3a9ce2bd2,e741:c5,tier-b-sampled,False,0.01149425287356322,Raydium,CPMM,pool_venue,1,201,178,0,19,0,4,88.557214,53,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,741,r-26ceeeb3a9ce2bd2,e741:c5,tier-b-sampled,False,0.01149425287356322,Raydium,Stable AMM,pool_venue,1,7,0,7,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,835,r-3c1d3c9450a33629,e835:c9,tier-b-sampled,False,0.01149425287356322,Meteora,DAMM v1 / Dynamic AMM,pool_venue,1,42,0,42,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,835,r-3c1d3c9450a33629,e835:c9,tier-b-sampled,False,0.01149425287356322,Meteora,DAMM v2 / cp_amm,pool_venue,1,224,0,224,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,835,r-3c1d3c9450a33629,e835:c9,tier-b-sampled,False,0.01149425287356322,Meteora,DLMM / lb_clmm,pool_venue,1,1323,0,1323,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,835,r-3c1d3c9450a33629,e835:c9,tier-b-sampled,False,0.01149425287356322,Meteora,Dynamic Bonding Curve (DBC),launchpad_curve,1,57,0,57,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,835,r-3c1d3c9450a33629,e835:c9,tier-b-sampled,False,0.01149425287356322,Orca,Whirlpools,pool_venue,1,263,0,263,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,835,r-3c1d3c9450a33629,e835:c9,tier-b-sampled,False,0.01149425287356322,Pump.fun,Bonding curve program,launchpad_curve,1,1122,0,1122,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,835,r-3c1d3c9450a33629,e835:c9,tier-b-sampled,False,0.01149425287356322,Pump.fun,PumpSwap AMM,pool_venue,1,11040,0,11040,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,835,r-3c1d3c9450a33629,e835:c9,tier-b-sampled,False,0.01149425287356322,Raydium,AMM v4,pool_venue,1,310,0,310,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,835,r-3c1d3c9450a33629,e835:c9,tier-b-sampled,False,0.01149425287356322,Raydium,CLMM,pool_venue,1,1662,0,1662,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,835,r-3c1d3c9450a33629,e835:c9,tier-b-sampled,False,0.01149425287356322,Raydium,CPMM,pool_venue,1,446,158,0,182,77,29,35.426009,72,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,835,r-3c1d3c9450a33629,e835:c9,tier-b-sampled,False,0.01149425287356322,Raydium,LaunchLab,launchpad_curve,1,80,0,80,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,835,r-3c1d3c9450a33629,e835:c9,tier-b-sampled,False,0.01149425287356322,Raydium,Stable AMM,pool_venue,1,14,0,14,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,911,r-91445573e488786a,e911:c47,tier-b-sampled,False,0.01149425287356322,Meteora,DAMM v1 / Dynamic AMM,pool_venue,1,35,0,35,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,911,r-91445573e488786a,e911:c47,tier-b-sampled,False,0.01149425287356322,Meteora,DAMM v2 / cp_amm,pool_venue,1,4942,0,4942,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,911,r-91445573e488786a,e911:c47,tier-b-sampled,False,0.01149425287356322,Meteora,DLMM / lb_clmm,pool_venue,1,932,0,932,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,911,r-91445573e488786a,e911:c47,tier-b-sampled,False,0.01149425287356322,Meteora,Dynamic Bonding Curve (DBC),launchpad_curve,1,606,0,606,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,911,r-91445573e488786a,e911:c47,tier-b-sampled,False,0.01149425287356322,Orca,Whirlpools,pool_venue,1,270,0,270,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,911,r-91445573e488786a,e911:c47,tier-b-sampled,False,0.01149425287356322,Pump.fun,Bonding curve program,launchpad_curve,1,1702,0,1702,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,911,r-91445573e488786a,e911:c47,tier-b-sampled,False,0.01149425287356322,Pump.fun,PumpSwap AMM,pool_venue,1,9328,0,9328,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,911,r-91445573e488786a,e911:c47,tier-b-sampled,False,0.01149425287356322,Raydium,AMM v4,pool_venue,1,224,0,224,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,911,r-91445573e488786a,e911:c47,tier-b-sampled,False,0.01149425287356322,Raydium,CLMM,pool_venue,1,733,0,733,0,0,0,0.0,0,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,911,r-91445573e488786a,e911:c47,tier-b-sampled,False,0.01149425287356322,Raydium,CPMM,pool_venue,1,78,49,0,19,0,10,62.820513,33,0,0,0,0,0,True
+M2-02 Tier-B sampled pilot,911,r-91445573e488786a,e911:c47,tier-b-sampled,False,0.01149425287356322,Raydium,LaunchLab,launchpad_curve,1,60,0,60,0,0,0,0.0,0,0,0,0,0,0,True

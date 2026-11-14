@@ -43,13 +43,14 @@ class Table2Tests(unittest.TestCase):
             qc_row(GROUP_ORDER[0]),
             qc_row(GROUP_ORDER[1]),
             qc_row(GROUP_ORDER[2]),
-            qc_row(GROUP_ORDER[3], buffer=True),
+            qc_row(GROUP_ORDER[3]),
+            qc_row(GROUP_ORDER[4], buffer=True),
         ]
         result = aggregate_quality_rows(rows, TEST_DECODER_VERSIONS)
         self.assertEqual([row["dataset_role"] for row in result], list(GROUP_ORDER))
-        self.assertEqual(result[2]["range_count"], 1)
         self.assertEqual(result[3]["range_count"], 1)
-        self.assertIn("boundary buffer", result[3]["dataset_role"])
+        self.assertEqual(result[4]["range_count"], 1)
+        self.assertIn("boundary buffer", result[4]["dataset_role"])
 
     def test_decode_outcomes_must_reconcile_to_registered_candidates(self) -> None:
         row = qc_row(GROUP_ORDER[0])

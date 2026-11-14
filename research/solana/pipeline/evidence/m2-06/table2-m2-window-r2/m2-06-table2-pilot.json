@@ -1,0 +1,318 @@
+{
+  "assessment": "bounded_pilot_summary_only_full_m2_and_dune_pending",
+  "decoder_provenance": {
+    "M1-03 pilot baseline (not M2 Tier A/B)": {
+      "display": "faithful-cli v0.7.34; manifest schema 1.0.0",
+      "faithful_cli_version": "v0.7.34",
+      "manifest_count": 1,
+      "manifests": [
+        {
+          "faithful_cli_version": "v0.7.34",
+          "parser_version": "not_recorded",
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T213943766014Z/manifest.json",
+          "schema_version": "1.0.0",
+          "sha256": "e19afdf1e8bc13ea05435517e6947f1c0a5335c5d4d5a84d7f4d17707218be87"
+        }
+      ],
+      "parser_version": "not_recorded",
+      "schema_version": "1.0.0"
+    },
+    "M2-01 Alpenglow bounded pilot (not full-epoch Tier A)": {
+      "display": "faithful-cli v0.7.34; manifest schema 1.0.0",
+      "faithful_cli_version": "v0.7.34",
+      "manifest_count": 1,
+      "manifests": [
+        {
+          "faithful_cli_version": "v0.7.34",
+          "parser_version": "not_recorded",
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/manifest.json",
+          "schema_version": "1.0.0",
+          "sha256": "963d28c5c962e4ddb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1"
+        }
+      ],
+      "parser_version": "not_recorded",
+      "schema_version": "1.0.0"
+    },
+    "M2-01 SIMD-0525 e1020 boundary pilot (not approved causal window)": {
+      "display": "faithful-cli v0.7.34; solmev-run-pilot/1.1.0; schema 1.1.0",
+      "faithful_cli_version": "v0.7.34",
+      "manifest_count": 1,
+      "manifests": [
+        {
+          "faithful_cli_version": "v0.7.34",
+          "parser_version": "solmev-run-pilot/1.1.0",
+          "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r1-resume4-20261114/manifest.json",
+          "schema_version": "1.1.0",
+          "sha256": "968c89c67290bdd4a94132373abb948e1578d46be3f6111819a59bd7697093da"
+        }
+      ],
+      "parser_version": "solmev-run-pilot/1.1.0",
+      "schema_version": "1.1.0"
+    },
+    "M2-02 Tier-B boundary buffer pilot": {
+      "display": "faithful-cli v0.7.34; solmev-run-pilot/1.1.0; schema 1.1.0",
+      "faithful_cli_version": "v0.7.34",
+      "manifest_count": 8,
+      "manifests": [
+        {
+          "faithful_cli_version": "v0.7.34",
+          "parser_version": "solmev-run-pilot/1.1.0",
+          "path": "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q1/epoch=741/range=r-6eb63b1ce0c92e9a/manifest.json",
+          "schema_version": "1.1.0",
+          "sha256": "f3477bfb66a64b31c5d6ddf3e2b437098a2a3b0d63de63a38208154da4bbb7b5"
+        },
+        {
+          "faithful_cli_version": "v0.7.34",
+          "parser_version": "solmev-run-pilot/1.1.0",
+          "path": "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q1/epoch=741/range=r-0532870b9e4dc290/manifest.json",
+          "schema_version": "1.1.0",
+          "sha256": "1445ef81b91f475bb786b447cfcd9e8ee3e74ddc70369adc9202638da4b659ca"
+        },
+        {
+          "faithful_cli_version": "v0.7.34",
+          "parser_version": "solmev-run-pilot/1.1.0",
+          "path": "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q2/epoch=835/range=r-b8350721271e73ba/manifest.json",
+          "schema_version": "1.1.0",
+          "sha256": "aabd282641ff5b7da63d45031cb031f93c6a2b36844e97f313b82b2ed2109ed2"
+        },
+        {
+          "faithful_cli_version": "v0.7.34",
+          "parser_version": "solmev-run-pilot/1.1.0",
+          "path": "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q2/epoch=835/range=r-4449455a751181e9/manifest.json",
+          "schema_version": "1.1.0",
+          "sha256": "13b9e95a545dd6f9b17379ba56f3e90573f7defb4e6904f6cb3cb4da98d216e8"
+        },
+        {
+          "faithful_cli_version": "v0.7.34",
+          "parser_version": "solmev-run-pilot/1.1.0",
+          "path": "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q3/epoch=911/range=r-e6efa54ba455af48/manifest.json",
+          "schema_version": "1.1.0",
+          "sha256": "cbf00c2fd3aedc69d2bbebcde29b8376e88843147bb4b20b7e2eca66f8e6f97b"
+        },
+        {
+          "faithful_cli_version": "v0.7.34",
+          "parser_version": "solmev-run-pilot/1.1.0",
+          "path": "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q3/epoch=911/range=r-529782743282a759/manifest.json",
+          "schema_version": "1.1.0",
+          "sha256": "f4bbb4dc4230ad3d5986900d01b3699d4e8393359fa0ec6a6d89b512e1ce8ddc"
+        },
+        {
+          "faithful_cli_version": "v0.7.34",
+          "parser_version": "solmev-run-pilot/1.1.0",
+          "path": "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q4/epoch=1000/range=r-314790c42c186fda/manifest.json",
+          "schema_version": "1.1.0",
+          "sha256": "296bc636330889c0398d805149093d6490d099c0c67b7797c0191081697e4579"
+        },
+        {
+          "faithful_cli_version": "v0.7.34",
+          "parser_version": "solmev-run-pilot/1.1.0",
+          "path": "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q4/epoch=1000/range=r-d310518406025826/manifest.json",
+          "schema_version": "1.1.0",
+          "sha256": "b7fc5c49dff322b203a158adecc4f763ad66728384cd1b147666246e8e2c8170"
+        }
+      ],
+      "parser_version": "solmev-run-pilot/1.1.0",
+      "schema_version": "1.1.0"
+    },
+    "M2-02 Tier-B sampled pilot": {
+      "display": "faithful-cli v0.7.34; solmev-run-pilot/1.1.0; schema 1.1.0",
+      "faithful_cli_version": "v0.7.34",
+      "manifest_count": 4,
+      "manifests": [
+        {
+          "faithful_cli_version": "v0.7.34",
+          "parser_version": "solmev-run-pilot/1.1.0",
+          "path": "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q1/epoch=741/range=r-26ceeeb3a9ce2bd2/manifest.json",
+          "schema_version": "1.1.0",
+          "sha256": "64ee2d8cb4ef64e2e8c5e26b052964849a590acca452cce1cadd501e73d9ed04"
+        },
+        {
+          "faithful_cli_version": "v0.7.34",
+          "parser_version": "solmev-run-pilot/1.1.0",
+          "path": "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q2/epoch=835/range=r-3c1d3c9450a33629/manifest.json",
+          "schema_version": "1.1.0",
+          "sha256": "a8106e1cc4c9ea615a1d5ba2370749392b9d26f486d9278eb79ed16a61aa86e9"
+        },
+        {
+          "faithful_cli_version": "v0.7.34",
+          "parser_version": "solmev-run-pilot/1.1.0",
+          "path": "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q3/epoch=911/range=r-91445573e488786a/manifest.json",
+          "schema_version": "1.1.0",
+          "sha256": "ea13e22016bb2edf96326acf5b13ffa64e76a2ceda3d09ac522d2a64423ab05f"
+        },
+        {
+          "faithful_cli_version": "v0.7.34",
+          "parser_version": "solmev-run-pilot/1.1.0",
+          "path": "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q4/epoch=1000/range=r-3fa8be6ac445af7d/manifest.json",
+          "schema_version": "1.1.0",
+          "sha256": "215051c70fe7ecdfb9b403edb2f2a3a8fc63c9cfa31fad3aacd5fe0bae886da9"
+        }
+      ],
+      "parser_version": "solmev-run-pilot/1.1.0",
+      "schema_version": "1.1.0"
+    }
+  },
+  "limits": [
+    "The table contains one M1 baseline, two bounded M2-01 pilots, four M2-02 sample clusters, and eight M2-02 buffers.",
+    "Block presence is measured only within requested ranges; it is not network coverage.",
+    "Decoded/candidate is decoder yield, not DEX/pool-universe coverage.",
+    "No Dune query result/export is available; no Dune comparison is claimed.",
+    "Full Tier-A/Tier-B ranges and Parquet remain absent, so this is not the final paper Table 2."
+  ],
+  "rows": [
+    {
+      "block_presence_percent_within_requested_ranges": 99.4,
+      "dataset_role": "M1-03 pilot baseline (not M2 Tier A/B)",
+      "decode_outcomes_reconcile_to_candidate_count": true,
+      "decoded_over_registered_candidates_percent": 0.251368,
+      "decoded_swaps": 1319,
+      "decoder_provenance": "faithful-cli v0.7.34; manifest schema 1.0.0",
+      "dex_pool_universe_coverage": "not_assessed_no_complete_program_pool_denominator",
+      "dune_comparison": "unavailable_view_only_no_export",
+      "duplicate_signatures": 0,
+      "external_rpc_samples_passed": 3,
+      "failed": 400,
+      "fetch_errors": 0,
+      "instructions": 7864175,
+      "out_of_scope": 74,
+      "parquet_files_verified": 5,
+      "parquet_integrity": "pass",
+      "parse_or_qc_errors": 0,
+      "present_blocks": 1988,
+      "processed_slots": 2000,
+      "range_count": 1,
+      "registered_pool_or_curve_candidates": 524728,
+      "requested_slots": 2000,
+      "scope": "bounded pilot only; not full M2 sample or network coverage",
+      "skipped_slots": 12,
+      "slot_index_matches": true,
+      "transactions": 2369349,
+      "unknown": 4,
+      "unsupported": 522931
+    },
+    {
+      "block_presence_percent_within_requested_ranges": 95.3125,
+      "dataset_role": "M2-01 Alpenglow bounded pilot (not full-epoch Tier A)",
+      "decode_outcomes_reconcile_to_candidate_count": true,
+      "decoded_over_registered_candidates_percent": 0.288591,
+      "decoded_swaps": 176,
+      "decoder_provenance": "faithful-cli v0.7.34; manifest schema 1.0.0",
+      "dex_pool_universe_coverage": "not_assessed_no_complete_program_pool_denominator",
+      "dune_comparison": "unavailable_view_only_no_export",
+      "duplicate_signatures": 0,
+      "external_rpc_samples_passed": 0,
+      "failed": 140,
+      "fetch_errors": 0,
+      "instructions": 680831,
+      "out_of_scope": 11,
+      "parquet_files_verified": 5,
+      "parquet_integrity": "original_digest_discrepancy_erratum_verified",
+      "parse_or_qc_errors": 0,
+      "present_blocks": 244,
+      "processed_slots": 256,
+      "range_count": 1,
+      "registered_pool_or_curve_candidates": 60986,
+      "requested_slots": 256,
+      "scope": "bounded pilot only; not full M2 sample or network coverage",
+      "skipped_slots": 12,
+      "slot_index_matches": true,
+      "transactions": 173485,
+      "unknown": 0,
+      "unsupported": 60659
+    },
+    {
+      "block_presence_percent_within_requested_ranges": 100.0,
+      "dataset_role": "M2-01 SIMD-0525 e1020 boundary pilot (not approved causal window)",
+      "decode_outcomes_reconcile_to_candidate_count": true,
+      "decoded_over_registered_candidates_percent": 0.138481,
+      "decoded_swaps": 73,
+      "decoder_provenance": "faithful-cli v0.7.34; solmev-run-pilot/1.1.0; schema 1.1.0",
+      "dex_pool_universe_coverage": "not_assessed_no_complete_program_pool_denominator",
+      "dune_comparison": "unavailable_view_only_no_export",
+      "duplicate_signatures": 0,
+      "external_rpc_samples_passed": 3,
+      "failed": 11,
+      "fetch_errors": 0,
+      "instructions": 869898,
+      "out_of_scope": 2,
+      "parquet_files_verified": 5,
+      "parquet_integrity": "pass",
+      "parse_or_qc_errors": 0,
+      "present_blocks": 128,
+      "processed_slots": 128,
+      "range_count": 1,
+      "registered_pool_or_curve_candidates": 52715,
+      "requested_slots": 128,
+      "scope": "bounded pilot only; not full M2 sample or network coverage",
+      "skipped_slots": 0,
+      "slot_index_matches": true,
+      "transactions": 187917,
+      "unknown": 0,
+      "unsupported": 52629
+    },
+    {
+      "block_presence_percent_within_requested_ranges": 97.265625,
+      "dataset_role": "M2-02 Tier-B sampled pilot",
+      "decode_outcomes_reconcile_to_candidate_count": true,
+      "decoded_over_registered_candidates_percent": 0.425759,
+      "decoded_swaps": 414,
+      "decoder_provenance": "faithful-cli v0.7.34; solmev-run-pilot/1.1.0; schema 1.1.0",
+      "dex_pool_universe_coverage": "not_assessed_no_complete_program_pool_denominator",
+      "dune_comparison": "unavailable_view_only_no_export",
+      "duplicate_signatures": 0,
+      "external_rpc_samples_passed": 4,
+      "failed": 246,
+      "fetch_errors": 0,
+      "instructions": 1194810,
+      "out_of_scope": 58,
+      "parquet_files_verified": 20,
+      "parquet_integrity": "pass",
+      "parse_or_qc_errors": 0,
+      "present_blocks": 249,
+      "processed_slots": 256,
+      "range_count": 4,
+      "registered_pool_or_curve_candidates": 97238,
+      "requested_slots": 256,
+      "scope": "bounded pilot only; not full M2 sample or network coverage",
+      "skipped_slots": 7,
+      "slot_index_matches": true,
+      "transactions": 355532,
+      "unknown": 77,
+      "unsupported": 96443
+    },
+    {
+      "block_presence_percent_within_requested_ranges": 100.0,
+      "dataset_role": "M2-02 Tier-B boundary buffer pilot",
+      "decode_outcomes_reconcile_to_candidate_count": true,
+      "decoded_over_registered_candidates_percent": 0.408437,
+      "decoded_swaps": 860,
+      "decoder_provenance": "faithful-cli v0.7.34; solmev-run-pilot/1.1.0; schema 1.1.0",
+      "dex_pool_universe_coverage": "not_assessed_no_complete_program_pool_denominator",
+      "dune_comparison": "unavailable_view_only_no_export",
+      "duplicate_signatures": 0,
+      "external_rpc_samples_passed": 0,
+      "failed": 266,
+      "fetch_errors": 0,
+      "instructions": 2554040,
+      "out_of_scope": 67,
+      "parquet_files_verified": 40,
+      "parquet_integrity": "pass",
+      "parse_or_qc_errors": 0,
+      "present_blocks": 512,
+      "processed_slots": 512,
+      "range_count": 8,
+      "registered_pool_or_curve_candidates": 210559,
+      "requested_slots": 512,
+      "scope": "bounded pilot only; not full M2 sample or network coverage",
+      "skipped_slots": 0,
+      "slot_index_matches": true,
+      "transactions": 757046,
+      "unknown": 4,
+      "unsupported": 209362
+    }
+  ],
+  "schema_version": "solanamev.m2_06.table2_pilot.v1",
+  "source_qc_report_semantic_sha256_without_generated_at_utc": "0e7e3e44c38563b5b2d68bc052c2f2fbe358adcb4285734850e8b612cb4ebed6",
+  "source_quality_by_range_rows": 15,
+  "source_quality_by_range_sha256": "6d9498b70ae158be88d339d1e25064b7fb2d9d4b3377ba39bda8d9910e5d8f8e"
+}

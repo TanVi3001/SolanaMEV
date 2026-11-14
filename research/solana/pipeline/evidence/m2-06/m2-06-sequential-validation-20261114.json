@@ -1,0 +1,81 @@
+{
+  "schema_version": "solanamev.m2_06.sequential_validation.v1",
+  "assessment": "bounded_pilot_qc_and_table2_repeatable_full_tier_a_b_and_dune_pending",
+  "recorded_date": "2026-11-14",
+  "runs": {
+    "run1": {
+      "qc_json": "m2-06-data-quality-20261114-m2-window-r1.json",
+      "qc_sha256": "975baf2e73f67f077efee245a12a3bd286db59dc3d9501bfd9ec8b7485eb29b8",
+      "quality_by_range_csv": "m2-06-quality-by-range-20261114-m2-window-r1.csv",
+      "quality_by_range_sha256": "6d9498b70ae158be88d339d1e25064b7fb2d9d4b3377ba39bda8d9910e5d8f8e",
+      "quality_by_range_rows": 15,
+      "m2_ranges": 14,
+      "m2_parquet_files_verified": 70,
+      "table2_directory": "table2-m2-window-r1",
+      "dex_decode_directory": "dex-decode-m2-window-r1"
+    },
+    "run2": {
+      "qc_json": "m2-06-data-quality-20261114-m2-window-r2.json",
+      "qc_sha256": "9acdb7753deaedcf4ee966d1e25064b7fb2d9d4b3377ba39bda8d9910e5d8f8e",
+      "quality_by_range_csv": "m2-06-quality-by-range-20261114-m2-window-r2.csv",
+      "quality_by_range_sha256": "6d9498b70ae158be88d339d1e25064b7fb2d9d4b3377ba39bda8d9910e5d8f8e",
+      "quality_by_range_rows": 15,
+      "m2_ranges": 14,
+      "m2_parquet_files_verified": 70,
+      "table2_directory": "table2-m2-window-r2",
+      "dex_decode_directory": "dex-decode-m2-window-r2"
+    }
+  },
+  "repeatability": {
+    "quality_by_range_csv_identical": true,
+    "table2_output_hashes_identical": true,
+    "table2_group_count": 5,
+    "table2_csv_sha256": "f98527ea49f6f6206fbb1e0af4a45ea1ab78b93ca857dc2e1eb4cf6877f6bdee",
+    "table2_markdown_sha256": "5a227a3813e283de9bb8a0a0887ccc8597f252210bafae1ae41a3d9f91743b01",
+    "table2_json_sha256": "3a67b8960c8f380b85332362150cffd0a900e9cf039699ec111ddeb2ba194bb8",
+    "dex_decode_output_hashes_identical": true,
+    "dex_decode_range_count": 14,
+    "dex_decode_protocol_product_rows": 143,
+    "dex_decode_candidate_instructions": 421498,
+    "dex_decode_csv_sha256": "917c5f92c7a6bf3ac61d784425ad38b6c07accf7f493c2b8d4e5394e28c581f4",
+    "dex_decode_markdown_sha256": "c6eac711e14a90b13260948da919aa4d7d17c13d3c48957c727108c2b841cbb6",
+    "dex_decode_json_sha256": "03503a86357aa206aa533c2399784be6c6f18c4cfcc8c6904f3344d0c4b33eba"
+  },
+  "m2_01_e1020_pilot": {
+    "range_inclusive": [440640000, 440640127],
+    "candidate_instructions": 52715,
+    "decoded": 73,
+    "unsupported": 52629,
+    "failed": 11,
+    "unknown": 0,
+    "out_of_scope": 2,
+    "decoded_pool_missing": 0,
+    "decoded_input_mint_missing": 0,
+    "decoded_output_mint_missing": 0,
+    "window_approval": "PROPOSED_NOT_APPROVED"
+  },
+  "unit_tests": {
+    "run1": {"passed": 43, "failed": 0, "duration_seconds": 3.219, "exit_code": 0},
+    "run2": {"passed": 43, "failed": 0, "duration_seconds": 2.920, "exit_code": 0},
+    "environment": "existing SolMEVBuilder WSL2 distro and pinned Apptainer SIF; temporary files on E:"
+  },
+  "regression_checks": {
+    "m2_04": "rechecked by both offline M2-06 QC runs; existing completed source-panel evidence retained",
+    "m2_05": "rechecked by both offline M2-06 QC runs; local-only smoke evidence retained; no HPC/Slurm run"
+  },
+  "acceptance": {
+    "saved_pilot_qc_and_outputs_repeatable": true,
+    "full_tier_a_ranges": 0,
+    "full_tier_b_ranges": 0,
+    "complete_dex_pool_universe_denominator": false,
+    "dune_query_export_available": false,
+    "m2_06_status": "BLOCKED_KEEP_CHỜ_KIỂM_CHỨNG"
+  },
+  "blockers": [
+    "Complete approved M2-01 Tier-A collection and completeness report are absent.",
+    "Complete 40-epoch M2-02 Tier-B Parquet is absent.",
+    "The observed DEX candidate denominator is not a complete DEX/pool universe.",
+    "No Dune query result/export is available; public RPC is not labelled as Dune comparison.",
+    "S-01 scope approval and S-05 HPC access/quota remain unverified."
+  ]
+}

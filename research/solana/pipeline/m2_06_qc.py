@@ -634,6 +634,116 @@ def inspect_m2_01_bounded_pilot() -> dict[str, Any]:
     }
 
 
+def inspect_m2_01_boundary_pilot() -> dict[str, Any]:
+    evidence_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-01/m2-01-boundary-pilot-verification-e1020-20261114.json"
+    evidence = read_json(evidence_path)
+    integrity = verify_report_sidecar(evidence_path)
+    acceptance = evidence.get("acceptance", {})
+    scope = evidence.get("scope", {})
+    if (
+        evidence.get("schema_version") != "solanamev.m2_01.boundary_pilot_verification.v1"
+        or acceptance.get("bounded_window_pilot_pass") is not True
+        or acceptance.get("full_tier_a_acceptance") != "BLOCKED"
+        or scope.get("epoch") != 1020
+        or scope.get("slot_range_inclusive") != [440640000, 440640127]
+    ):
+        raise ValueError("M2-01 e1020 boundary-pilot verification scope or acceptance is invalid")
+
+    run_checks = []
+    for run_name in ("run1", "run2"):
+        run = evidence["runs"][run_name]
+        if (
+            run.get("status") != "complete"
+            or run.get("manifest_quality_control_matches_saved_qc") is not True
+            or run.get("checkpoint", {}).get("matches_manifest") is not True
+            or run.get("qc", {}).get("present_block_count") != 128
+            or run.get("qc", {}).get("fetch_error_count") != 0
+            or run.get("qc", {}).get("skipped_slot_count") != 0
+            or run.get("qc", {}).get("duplicate_signature_count") != 0
+        ):
+            raise ValueError(f"M2-01 e1020 {run_name} status/QC/checkpoint is incomplete")
+        parquet_records = run["parquet"]
+        slots_record = parquet_records["slots"]
+        run_dir = (REPO_ROOT / slots_record["path"]).resolve().parent
+        manifest_path, qc_path = run_dir / "manifest.json", run_dir / "qc.json"
+        manifest, qc = read_json(manifest_path), read_json(qc_path)
+        if (
+            sha256_file(manifest_path) != run.get("manifest_sha256")
+            or sha256_file(qc_path) != run.get("qc_sha256")
+            or manifest.get("quality_control") != qc
+        ):
+            raise ValueError(f"M2-01 e1020 {run_name} saved manifest/QC differs from verification report")
+        parquet_checks = verify_parquet_set(
+            run_dir,
+            {name: {"bytes": row["bytes"], "rows": row["rows"], "sha256": row["sha256"]}
+             for name, row in parquet_records.items()},
+            append_extension=True,
+        )
+        checkpoint_path = REPO_ROOT / "research/solana" / run["checkpoint"]["path"]
+        if sha256_file(checkpoint_path) != run["checkpoint"]["sha256"]:
+            raise ValueError(f"M2-01 e1020 {run_name} shared checkpoint checksum mismatch")
+        run_checks.append({
+            "run": run_name,
+            "run_id": run["run_id"],
+            "run_directory": run_dir.relative_to(REPO_ROOT).as_posix(),
+            "manifest": record_source(manifest_path),
+            "qc": record_source(qc_path),
+            "checkpoint": run["checkpoint"],
+            "parquet_checks": parquet_checks,
+            "semantic_parquet_comparison": evidence["parquet_comparison"],
+        })
+
+    rpc = evidence["independent_public_rpc_check"]
+    rpc_path = REPO_ROOT / rpc["path"]
+    rpc_payload = read_json(rpc_path)
+    rpc_integrity = verify_report_sidecar(rpc_path)
+    if (
+        rpc_integrity["report"]["sha256"] != rpc.get("sha256")
+        or rpc_payload.get("status") != "complete"
+        or rpc_payload.get("scope", {}).get("epoch") != 1020
+        or rpc_payload.get("summary", {}).get("verified_blocks") != 3
+        or rpc_payload.get("summary", {}).get("mismatched_blocks") != 0
+    ):
+        raise ValueError("M2-01 e1020 independent public-RPC spot-check is not reconciled")
+
+    qc = evidence["runs"]["run1"]["qc"]
+    row = make_quality_row(
+        dataset_role="M2-01 SIMD-0525 e1020 boundary pilot (not approved causal window)",
+        epoch=1020,
+        start=440640000,
+        end_exclusive=440640128,
+        requested=int(qc["slot_count_requested"]),
+        processed=int(qc["slot_count_processed"]),
+        present=int(qc["present_block_count"]),
+        skipped=int(qc["skipped_slot_count"]),
+        fetch_errors=int(qc["fetch_error_count"]),
+        transactions=int(qc["transaction_count"]),
+        instructions=int(qc["instruction_count"]),
+        candidates=int(qc["registered_pool_or_curve_instruction_count"]),
+        decoded_swaps=int(qc["decoded_swap_count"]),
+        decode_status_counts=qc["decode_status_counts"],
+        parse_errors=int(qc["parse_or_qc_error_count"]),
+        duplicate_signatures=int(qc["duplicate_signature_count"]),
+        index_matches=bool(qc["slots_index_getBlocks_match"]),
+        parquet_files=5,
+        rpc_samples_passed=int(rpc_payload["summary"]["verified_blocks"]),
+        cohort_id="tier-a-simd-0525-e1020-engineering-pilot",
+        range_id="440640000-440640127",
+        manifest_digest_matches=True,
+    )
+    row["effective_manifest_digest_matches"] = True
+    row["manifest_digest_erratum_verified"] = False
+    return {
+        "evidence": integrity,
+        "independent_public_rpc": {"integrity": rpc_integrity, "summary": rpc_payload["summary"]},
+        "runs": run_checks,
+        "manifest": run_checks[0]["manifest"],
+        "quality_row": row,
+        "full_epoch_tier_a_complete": False,
+        "range_approval": "S-01 proposal only; not a finalized causal window",
+    }
+
+
 def inspect_m2_02_tier_b_pilot() -> dict[str, Any]:
     solana_root = REPO_ROOT / "research/solana"
     audit_path = solana_root / "pipeline/evidence/m2-02/tier-b-pilot-audit-20261114.json"
@@ -812,7 +922,7 @@ def inspect_stage_gates(
     m1_pilot: dict[str, Any], leaders: list[dict[str, Any]],
     m2_04_current: dict[str, Any], m2_04_program: dict[str, Any],
     m2_03_crosscheck: dict[str, Any], m2_01_pilot: dict[str, Any],
-    m2_02_pilot: dict[str, Any], m2_04_acceptance: dict[str, Any],
+    m2_01_boundary_pilot: dict[str, Any], m2_02_pilot: dict[str, Any], m2_04_acceptance: dict[str, Any],
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     m2_01_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-01/source-preflight-20261113.json"
     m2_01_gate_path = REPO_ROOT / "research/solana/pipeline/evidence/m2-01/capacity-recheck-20261114.json"
@@ -848,14 +958,15 @@ def inspect_stage_gates(
 
     tier_b_preflight = m2_02["source_preflight"]
     tier_a_qc = m2_01_pilot["quality_control"]
+    tier_a_boundary_qc = m2_01_boundary_pilot["quality_row"]
     tier_b = m2_02_pilot["observed_totals"]
     stage_rows = [
         {
             "stage": "M2-01 Tier A",
             "quality_state": "bounded_pilot_qc_passed_manifest_digest_warning_full_epoch_pending" if not m2_01_pilot["manifest_hash_check"]["matches"] else "bounded_pilot_qc_passed_full_epoch_pending",
-            "evidence": f"{tier_a_preflight_passed}/{len(m2_01['results'])} source preflights; one 256-slot pilot ({tier_a_qc['present_blocks_fetched']} blocks, {len(m2_01_pilot['parquet_checks'])} Parquets verified); recorded manifest SHA matches file={m2_01_pilot['manifest_hash_check']['matches']}; full-epoch local gate NO_GO",
-            "block_data_ranges_collected": 1, "parquet_files": len(m2_01_pilot["parquet_checks"]),
-            "limitation": "Bounded Alpenglow boundary slice only; zero full-epoch Tier-A ranges; S-01/S-05 open; the summary manifest SHA claim has a recorded mismatch",
+            "evidence": f"{tier_a_preflight_passed}/{len(m2_01['results'])} source preflights; a 256-slot Alpenglow pilot ({tier_a_qc['present_blocks_fetched']} blocks) and a 128-slot e1020 engineering pilot ({tier_a_boundary_qc['present_blocks']} blocks); 10 Parquet files verified across both ranges; full-epoch local gate NO_GO",
+            "block_data_ranges_collected": 2, "parquet_files": len(m2_01_pilot["parquet_checks"]) + len(m2_01_boundary_pilot["runs"][0]["parquet_checks"]),
+            "limitation": "Two bounded engineering/pilot ranges only; e1020 proposal is not an approved causal window; zero full-epoch Tier-A ranges; S-01/S-05 open; the earlier summary manifest SHA discrepancy is reconciled by its separate erratum",
         },
         {
             "stage": "M2-02 Tier B", "quality_state": "bounded_12_range_pilot_qc_passed_full_sample_pending",
@@ -963,9 +1074,10 @@ def main() -> int:
         "epochs": leader_crosscheck_epochs,
     }
 
+    m2_01_boundary_pilot = inspect_m2_01_boundary_pilot()
     stage_rows, remaining_sources = inspect_stage_gates(
         m1_pilot, leaders, m2_04_current, m2_04_program, leader_crosscheck_summary,
-        m2_01_pilot, m2_02_pilot, m2_04_acceptance,
+        m2_01_pilot, m2_01_boundary_pilot, m2_02_pilot, m2_04_acceptance,
     )
     quality_rows = [
         make_quality_row(
@@ -985,6 +1097,7 @@ def main() -> int:
             cohort_id="m1-03-pipeline-baseline", range_id="459648000-459649999",
         ),
         m2_01_pilot["quality_row"],
+        m2_01_boundary_pilot["quality_row"],
         *m2_02_pilot["quality_rows"],
     ]
     for quality_row in quality_rows:
@@ -1020,6 +1133,7 @@ def main() -> int:
             "interpretation": "Includes one M1 pipeline baseline, one bounded M2-01 pilot, four M2-02 sampled clusters, and eight adjacent M2-02 buffers. The rows are not a full Tier-A/Tier-B dataset or network-coverage estimate.",
         },
         "m2_01_bounded_pilot_qc": m2_01_pilot,
+        "m2_01_boundary_pilot_qc": m2_01_boundary_pilot,
         "m2_02_tier_b_pilot_qc": m2_02_pilot,
         "m2_03_leader_schedule_qc": leaders,
         "m2_03_external_producer_crosscheck": leader_crosscheck_summary,
@@ -1049,14 +1163,14 @@ def main() -> int:
         "m2_block_data_qc": {
             "tier_a_full_epoch_ranges": 0,
             "tier_a_full_epoch_parquet_files": 0,
-            "tier_a_bounded_pilot_ranges": 1,
-            "tier_a_bounded_pilot_parquet_files": len(m2_01_pilot["parquet_checks"]),
+            "tier_a_bounded_pilot_ranges": 2,
+            "tier_a_bounded_pilot_parquet_files": len(m2_01_pilot["parquet_checks"]) + len(m2_01_boundary_pilot["runs"][0]["parquet_checks"]),
             "tier_b_full_sample_ranges": 0,
             "tier_b_full_sample_parquet_files": 0,
             "tier_b_bounded_pilot_ranges": m2_02_pilot["observed_totals"]["range_count"],
             "tier_b_bounded_pilot_parquet_files": m2_02_pilot["observed_totals"]["parquet_files"],
-            "bounded_m2_pilot_ranges_qc_checked": 1 + m2_02_pilot["observed_totals"]["range_count"],
-            "bounded_m2_pilot_parquet_hash_row_counts_verified": len(m2_01_pilot["parquet_checks"]) + m2_02_pilot["observed_totals"]["parquet_files"],
+            "bounded_m2_pilot_ranges_qc_checked": 2 + m2_02_pilot["observed_totals"]["range_count"],
+            "bounded_m2_pilot_parquet_hash_row_counts_verified": len(m2_01_pilot["parquet_checks"]) + len(m2_01_boundary_pilot["runs"][0]["parquet_checks"]) + m2_02_pilot["observed_totals"]["parquet_files"],
             "m2_01_manifest_digest_mismatches": int(not m2_01_pilot["manifest_hash_check"]["matches"]),
             "m2_01_manifest_digest_errata_verified": int(m2_01_pilot["manifest_hash_check"]["erratum_verified"]),
             "m2_01_unresolved_manifest_digest_mismatches": int(not m2_01_pilot["manifest_hash_check"]["effective_corrected_digest_matches"]),
@@ -1081,7 +1195,7 @@ def main() -> int:
         },
         "interpretation_limits": [
             "M1's 2,000-slot sample is a pipeline feasibility pilot and is not an M2 Tier-A/Tier-B research sample.",
-            "M2-01 has one 256-slot boundary pilot and M2-02 has 12 pilot ranges; neither is the full Tier-A/Tier-B research dataset.",
+            "M2-01 has one 256-slot Alpenglow pilot and one 128-slot e1020 engineering pilot; M2-02 has 12 pilot ranges. These are not the full Tier-A/Tier-B research dataset, and the e1020 window is not S-01 approved.",
             "The original M2-01 bounded-pilot summary's manifest SHA-256 mismatch is preserved and reconciled by a separate checksummed erratum; the saved manifest, QC, audit report, and all five Parquet hashes/row counts agree.",
             "M2-03 leader schedule Parquet describes scheduled leaders and archive-slot presence, not transaction completeness or swap coverage.",
             "The bounded M2 pilot decoder records candidate and decode counts, but DEX/pool coverage against a complete program universe is not measured.",
@@ -1125,6 +1239,7 @@ def main() -> int:
         "csv": csv_name, "csv_sha256": csv_hash, "quality_by_range_rows": len(quality_rows),
         "m1_parquet_verified": len(m1_pilot["parquet_current_integrity_checks"]),
         "m2_01_bounded_pilot_parquet_verified": len(m2_01_pilot["parquet_checks"]),
+        "m2_01_boundary_pilot_parquet_verified": len(m2_01_boundary_pilot["runs"][0]["parquet_checks"]),
         "m2_02_tier_b_pilot_parquet_verified": m2_02_pilot["observed_totals"]["parquet_files"],
         "m2_01_manifest_digest_matches": m2_01_pilot["manifest_hash_check"]["matches"],
         "m2_01_manifest_digest_erratum_verified": m2_01_pilot["manifest_hash_check"]["erratum_verified"],

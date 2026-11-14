@@ -239,6 +239,20 @@ def collect_range_specs(
         "parquet_check": _swap_check(m201["parquet_checks"]),
     })
 
+    m201_boundary = report["m2_01_boundary_pilot_qc"]
+    q201_boundary = m201_boundary["quality_row"]
+    specs.append({
+        "dataset_role": q201_boundary["dataset_role"],
+        "epoch": int(q201_boundary["epoch"]),
+        "range_id": q201_boundary["range_id"],
+        "cluster_id": q201_boundary.get("cluster_id") or "",
+        "cohort_id": q201_boundary.get("cohort_id") or "",
+        "is_buffer": False,
+        "sampling_probability": q201_boundary.get("sampling_probability"),
+        "expected_candidates": int(q201_boundary["registered_pool_or_curve_candidates"]),
+        "parquet_check": _swap_check(m201_boundary["runs"][0]["parquet_checks"]),
+    })
+
     for item in report["m2_02_tier_b_pilot_qc"]["ranges"]:
         quality = item["quality"]
         specs.append({
@@ -253,8 +267,8 @@ def collect_range_specs(
             "parquet_check": _swap_check(item["source_artifacts"]["parquet_checks"]),
         })
 
-    if len(specs) != 13:
-        raise ValueError(f"expected 13 bounded M2 ranges (1 Tier-A + 12 Tier-B), found {len(specs)}")
+    if len(specs) != 14:
+        raise ValueError(f"expected 14 bounded M2 ranges (2 Tier-A pilots + 12 Tier-B), found {len(specs)}")
     for spec in specs:
         key = (spec["dataset_role"], spec["range_id"])
         quality_row = quality_rows.get(key)
@@ -463,7 +477,7 @@ def main() -> int:
         ],
         "source_quality_by_range_rows": source_checks["quality_by_range_rows"],
         "scope": {
-            "m2_01_bounded_tier_a_ranges": 1,
+            "m2_01_bounded_tier_a_ranges": 2,
             "m2_02_tier_b_sample_ranges": sum(not item["is_buffer"] for item in specs if item["dataset_role"].startswith("M2-02")),
             "m2_02_tier_b_boundary_buffer_ranges": sum(item["is_buffer"] for item in specs),
             "ranges_scanned": len(specs),
@@ -475,7 +489,7 @@ def main() -> int:
             "The denominator is registered DEX/curve candidate instructions in the saved bounded ranges, not all swaps or all DEX instructions on Solana.",
             "No complete DEX program or pool universe is available; observed program and decoded-pool counts are not coverage percentages.",
             "Boundary buffers are reported separately and are not part of the Tier-B sample denominator.",
-            "Full Tier-A and full 40-epoch Tier-B Parquets remain absent.",
+            "Full Tier-A and full 40-epoch Tier-B Parquets remain absent; the two M2-01 ranges are bounded pilots only.",
             "Dune is view-only with no query export; public RPC spot checks are not reported as a Dune comparison.",
         ],
         "source_parquet_checks": parquet_checks,
