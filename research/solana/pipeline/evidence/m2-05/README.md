@@ -128,3 +128,20 @@ SHA-256 `19a2eb16c046950bfc92a40a4e6e33ead59d1ac545101fa98f3bef7f13497f70`;
 [J1 worker](../../j1_jobs.py), [Slurm array wrapper](../../../jobs/j1_fetch_filter.sbatch),
 and [submit guard](../../../jobs/submit_j1.sh). The post-erratum M2-06 QC
 rechecked these source reports in [commit c034a38](https://github.com/TanVi3001/SolanaMEV/commit/c034a38).
+
+## Regression check — 2026-11-14
+
+The local J1 smoke was rerun once against the existing SIF after M2-05's
+Notion acceptance. All 12 synthetic control-flow checks passed, including
+idempotent planning, retry/resume, failed-unit isolation, atomic publication,
+and completed-unit skip. It made zero RPC calls and submitted zero Slurm jobs.
+Scratch was set to `research/solana/data/tmp` on E:; the smoke's temporary
+`j1-smoke-*` directory was cleaned by the script, and no such directory
+remained. E: had 31,307,341,824 bytes free before the run.
+
+Command: `wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv --env TMPDIR=/work/solana/data/tmp --env TMP=/work/solana/data/tmp --env TEMP=/work/solana/data/tmp --bind /mnt/e/BlockChain/NCKH_BlockChain/research/solana:/work/solana /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif /opt/venv/bin/python /work/solana/pipeline/smoke_j1_jobs.py --scratch-root /work/solana/data/tmp --report /work/solana/pipeline/evidence/m2-05/m2-05-sequential-smoke-20261114.json`
+
+The new [regression report](m2-05-sequential-smoke-20261114.json) is 1,408
+bytes, SHA-256 `9de63204552afba94241f6500b811ea017e9d947262ecb4f4ad67da7acb06505`.
+This confirms the existing local implementation remains healthy; it does not
+change the completed local-scope acceptance or verify UIT Slurm/HPC access.
