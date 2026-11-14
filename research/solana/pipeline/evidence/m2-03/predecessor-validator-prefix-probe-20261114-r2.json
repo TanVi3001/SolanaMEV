@@ -1,0 +1,79 @@
+{
+  "checked_at_utc": "2026-11-14T12:40:47Z",
+  "epochs": [
+    1019,
+    1023
+  ],
+  "interpretation": "A prefix may expose schema and vintage markers, but this is not a full-file integrity check or proof that the sidecar contains the exact epoch_stakes(E) vote-account state used by Agave for leader scheduling.",
+  "max_bytes_per_object": 8192,
+  "object_names": [
+    "validators.json"
+  ],
+  "probe_implementation": {
+    "path": "inspect_stake_sidecar_prefix.py",
+    "sha256": "a79a515cb6b25923bcc1fbf5015e8b710324949ccb58498db863b21fcae6af5e"
+  },
+  "results": [
+    {
+      "bytes_read_max": 8192,
+      "bytes_received": 8192,
+      "classification": "range_prefix_inspected",
+      "content_length": "8192",
+      "content_range": "bytes 0-8191/1772482",
+      "epoch": 1019,
+      "etag": "\"e2e6c997647439f19f2efd98ed230e19\"",
+      "first_record_complete_in_prefix": true,
+      "first_record_field_names": [
+        "commission",
+        "credits",
+        "jito_priority_fee_commission",
+        "jito_priority_fee_lamports",
+        "mev_commission",
+        "stake",
+        "vote_account"
+      ],
+      "generation": "1787300758030596",
+      "http_status": 206,
+      "object_name": "validators.json",
+      "record_array": "validator_metas",
+      "requested_range": "bytes=0-8191",
+      "scope_note": "Only the first bounded byte range was read. No complete object was downloaded or stored.",
+      "source_uri": "https://storage.googleapis.com/marinade-solana-snapshot-mainnet/1019/validators.json",
+      "storage_class": "NEARLINE",
+      "stored_content_length": "1772482",
+      "top_level_epoch": 1019,
+      "top_level_slot": 440639999
+    },
+    {
+      "bytes_read_max": 8192,
+      "bytes_received": 8192,
+      "classification": "range_prefix_inspected",
+      "content_length": "8192",
+      "content_range": "bytes 0-8191/1774050",
+      "epoch": 1023,
+      "etag": "\"1c7ae526cedd91f254e9b2f9a7373151\"",
+      "first_record_complete_in_prefix": true,
+      "first_record_field_names": [
+        "commission",
+        "credits",
+        "jito_priority_fee_commission",
+        "jito_priority_fee_lamports",
+        "mev_commission",
+        "stake",
+        "vote_account"
+      ],
+      "generation": "1787933265469016",
+      "http_status": 206,
+      "object_name": "validators.json",
+      "record_array": "validator_metas",
+      "requested_range": "bytes=0-8191",
+      "scope_note": "Only the first bounded byte range was read. No complete object was downloaded or stored.",
+      "source_uri": "https://storage.googleapis.com/marinade-solana-snapshot-mainnet/1023/validators.json",
+      "storage_class": "NEARLINE",
+      "stored_content_length": "1774050",
+      "top_level_epoch": 1023,
+      "top_level_slot": 442367999
+    }
+  ],
+  "schema_version": "m2-03.stake-sidecar-prefix-probe.v1"
+}

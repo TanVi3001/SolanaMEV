@@ -390,6 +390,74 @@ PowerShell independent check passed twice; its report hash is
 `4d37e27a12ee9d0d299b91f5bdb2280244b353bde114b2c3cebac4d8ac77bb38`. This is a bounded source review, not an exhaustive
 survey; M2-03 remains **BLOCKED / Chờ kiểm chứng**.
 
+## Predecessor validator-sidecar feasibility check (2026-11-14)
+
+To see whether small sidecars could replace the unavailable e1020/e1024 schedule
+objects, two 8,192-byte HTTP Range prefixes were read from e1019/e1023
+`validators.json`. Run 1 and Run 2 returned identical epoch, generation, ETag,
+object size, and complete first-record field lists. A separate GCS JSON object
+index report independently matched the generation, total size, and MD5/ETag for both
+objects. The recorded object sizes are 1,772,482 bytes (e1019) and 1,774,050
+bytes (e1023); no full sidecar or snapshot was downloaded.
+
+| Predecessor sidecar | Target schedule | Fields in complete sampled record | Independent object check |
+| --- | ---: | --- | --- |
+| e1019 `validators.json` | e1020 | `vote_account`, `stake`; no direct node identity field | generation and size match GCS index |
+| e1023 `validators.json` | e1024 | `vote_account`, `stake`; no direct node identity field | generation and size match GCS index |
+
+The pinned [leader-schedule implementation](https://github.com/marinade-finance/solana-snapshot-parser/blob/80676f563d29e43216ea15fe0eb69be65c36c4ce/snapshot-parser-validator-cli/src/leader_schedule.rs)
+creates each slot assignment from `epoch_stakes(E)` and carries both the vote
+account and node identity from the same schedule row. The pinned
+[parser README](https://github.com/marinade-finance/solana-snapshot-parser/blob/80676f563d29e43216ea15fe0eb69be65c36c4ce/README.md)
+states that `epoch_stakes(E)` is captured at the first slot of E−1. The
+[stake-sidecar producer](https://github.com/marinade-finance/solana-snapshot-parser/blob/80676f563d29e43216ea15fe0eb69be65c36c4ce/snapshot-parser/src/stake_meta.rs)
+serializes `validator` as the stake delegation's voter pubkey, not the node
+identity. The pinned Buildkite workflow creates `past-validators.json` by
+copying the previous epoch's `validators.json`; it is not a separate schedule
+source.
+
+This is bounded prefix and schema evidence, not a completeness claim about the
+whole sidecar. It does not produce the exact slot-to-node mapping for e1020/e1024
+and does not pass either M2-03 DoD. No leader was imputed for a skipped slot.
+The compact [cross-check report](predecessor-validator-prefix-crosscheck-20261114.md)
+contains the output table, independent comparisons, checksums, and reproduction commands;
+its SHA-256 is `7652db67081db112b625eca4d658e6099ec2cb1694ae1b84c9928f2006fdd1b4`.
+S-05 remains unverified; E: had 29,500,366,848 bytes free at this check, versus
+about 110 GB per predecessor snapshot. The full snapshots remain outside local
+capacity and were not fetched.
+
+Reproduce on the same repository checkout:
+
+```powershell
+python research\solana\pipeline\inspect_stake_sidecar_prefix.py `
+  --epochs 1019 1023 --objects validators.json --timeout-seconds 20 `
+  --report research\solana\pipeline\evidence\m2-03\predecessor-validator-prefix-probe-20261114-r1.json
+
+python research\solana\pipeline\inspect_stake_sidecar_prefix.py `
+  --epochs 1019 1023 --objects validators.json --timeout-seconds 20 `
+  --report research\solana\pipeline\evidence\m2-03\predecessor-validator-prefix-probe-20261114-r2.json
+
+python research\solana\pipeline\verify_predecessor_validator_prefix.py `
+  --run1 research\solana\pipeline\evidence\m2-03\predecessor-validator-prefix-probe-20261114-r1.json `
+  --run2 research\solana\pipeline\evidence\m2-03\predecessor-validator-prefix-probe-20261114-r2.json `
+  --index-report research\solana\pipeline\evidence\m2-03\snapshot-index-probe-predecessor-20261114.json `
+  --output research\solana\pipeline\evidence\m2-03\predecessor-validator-prefix-crosscheck-20261114.json
+
+python -m unittest discover -s research\solana\pipeline\tests `
+  -p 'test_m2_03_predecessor_validator_prefix.py' -v
+```
+
+Evidence files: Run 1 SHA-256 `ef4c2346066c84e19c934e959a1fc3f0656a647bed4b6997b57537fb63d39117`,
+Run 2 SHA-256 `af24c6369b58109445213aad186da9026f5ae59fc34dce98879d12e1b72ab26d`,
+and cross-check JSON SHA-256 `8beb247b027b61841719a47ebaef86869df579ca87cfe24f60e14a12134a8335`.
+The probe implementation SHA-256 is `a79a515cb6b25923bcc1fbf5015e8b710324949ccb58498db863b21fcae6af5e`.
+The offline verifier tests passed 6/6, including negative checks for wrong
+range, identity-field presence, generation mismatch, MD5/ETag mismatch, and probe-script hash mismatch. The checksum sidecar for the earlier
+predecessor GCS index report was added after its digest matched the value
+already recorded here. M2-03 stays **Chờ kiểm chứng**: a vintage-correct,
+complete assigned-leader source for the required frame and resolution of e1064
+−590 are still outstanding.
+
 ## e1064 full-range block-presence attempt (2026-11-14)
 
 A new metadata-only 10,000-slot chunked `getBlocks` attempt did not receive its first response before manual cancellation after more than 150 seconds. No chunk, report, or checkpoint was produced, and no second run or full-range independent check was started. The −590 difference between Old Faithful and ValidBlocks remains unresolved. The utility and exact scope/limitations are documented in [the attempt report](e1064-block-presence-attempt-20261114.md); this is not a completed data result.

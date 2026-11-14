@@ -31,6 +31,11 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def write_utf8_lf(path: Path, text: str) -> None:
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
+
+
 def inspect_prefix(epoch: int, object_name: str, timeout: float) -> dict[str, Any]:
     url = BUCKET_URL.format(epoch=epoch, object_name=object_name)
     request = urllib.request.Request(
@@ -111,6 +116,10 @@ def main() -> int:
             for epoch in args.epochs
             for object_name in args.objects
         ],
+        "probe_implementation": {
+            "path": Path(__file__).name,
+            "sha256": sha256_file(Path(__file__)),
+        },
         "interpretation": (
             "A prefix may expose schema and vintage markers, but this is not a full-file integrity check or proof that "
             "the sidecar contains the exact epoch_stakes(E) vote-account state used by Agave for leader scheduling."
@@ -118,10 +127,11 @@ def main() -> int:
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.report.with_suffix(args.report.suffix + ".tmp")
-    temporary.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    write_utf8_lf(temporary, json.dumps(report, indent=2, sort_keys=True) + "\n")
     temporary.replace(args.report)
     digest = sha256_file(args.report)
-    args.report.with_suffix(args.report.suffix + ".sha256").write_text(f"{digest}  {args.report.name}\n", encoding="ascii")
+    with args.report.with_suffix(args.report.suffix + ".sha256").open("w", encoding="ascii", newline="\n") as handle:
+        handle.write(f"{digest}  {args.report.name}\n")
     print(json.dumps({"report": str(args.report), "sha256": digest, "epochs": len(args.epochs), "bytes_per_object_max": MAX_BYTES}, indent=2))
     return 0
 

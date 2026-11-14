@@ -1,0 +1,83 @@
+{
+  "blocker": "A complete, vintage-correct slot-to-leader source for required epochs is still missing.",
+  "checked_at_utc": "2026-11-14T12:40:58Z",
+  "dod_status": "NOT_MET",
+  "independent_checks": {
+    "full_object_bodies_requested": false,
+    "gcs_json_index_generation_and_size_match_http_range": true,
+    "gcs_json_index_md5_matches_http_etag": true,
+    "run_1_checksum_sidecar_match": true,
+    "run_1_run_2_semantic_observations_match": true,
+    "run_2_checksum_sidecar_match": true,
+    "total_bytes_received_across_two_runs": 32768
+  },
+  "inputs": {
+    "gcs_index": {
+      "path": "research/solana/pipeline/evidence/m2-03/snapshot-index-probe-predecessor-20261114.json",
+      "sha256": "f50add13ae6bc6d5cd54287b0fc201849c3445744287959dd3df97fac23bb00b"
+    },
+    "probe_script": {
+      "path": "research/solana/pipeline/inspect_stake_sidecar_prefix.py",
+      "sha256": "a79a515cb6b25923bcc1fbf5015e8b710324949ccb58498db863b21fcae6af5e"
+    },
+    "run_1": {
+      "path": "research/solana/pipeline/evidence/m2-03/predecessor-validator-prefix-probe-20261114-r1.json",
+      "sha256": "ef4c2346066c84e19c934e959a1fc3f0656a647bed4b6997b57537fb63d39117"
+    },
+    "run_2": {
+      "path": "research/solana/pipeline/evidence/m2-03/predecessor-validator-prefix-probe-20261114-r2.json",
+      "sha256": "af24c6369b58109445213aad186da9026f5ae59fc34dce98879d12e1b72ab26d"
+    }
+  },
+  "interpretation": "The complete first validator_metas records in the e1019/e1023 prefixes expose vote_account and stake, but not a direct node identity. This bounded prefix/schema evidence is not a leader schedule and does not certify every record in either full file. It does not support reconstructing the exact assigned slot-to-node mapping for e1020/e1024.",
+  "m2_03_status": "Chờ kiểm chứng",
+  "observations": [
+    {
+      "epoch": 1019,
+      "first_record_fields": [
+        "commission",
+        "credits",
+        "jito_priority_fee_commission",
+        "jito_priority_fee_lamports",
+        "mev_commission",
+        "stake",
+        "vote_account"
+      ],
+      "gcs_index_md5_base64": "4ubJl2R0OfGfLv2Y7SMOGQ==",
+      "generation": "1787300758030596",
+      "has_direct_node_identity_field_in_sampled_record": false,
+      "has_vote_account_and_stake": true,
+      "http_etag_md5_matches_gcs_index": true,
+      "independent_index_generation_and_size_match": true,
+      "object_name": "validators.json",
+      "object_size_bytes": 1772482,
+      "range_bytes_per_run": 8192,
+      "storage_class": "NEARLINE",
+      "target_schedule_epoch": 1020
+    },
+    {
+      "epoch": 1023,
+      "first_record_fields": [
+        "commission",
+        "credits",
+        "jito_priority_fee_commission",
+        "jito_priority_fee_lamports",
+        "mev_commission",
+        "stake",
+        "vote_account"
+      ],
+      "gcs_index_md5_base64": "HHrlJs7dkfJU6bL5pzcxUQ==",
+      "generation": "1787933265469016",
+      "has_direct_node_identity_field_in_sampled_record": false,
+      "has_vote_account_and_stake": true,
+      "http_etag_md5_matches_gcs_index": true,
+      "independent_index_generation_and_size_match": true,
+      "object_name": "validators.json",
+      "object_size_bytes": 1774050,
+      "range_bytes_per_run": 8192,
+      "storage_class": "NEARLINE",
+      "target_schedule_epoch": 1024
+    }
+  ],
+  "schema_version": "m2-03.predecessor-validator-prefix-crosscheck.v1"
+}
