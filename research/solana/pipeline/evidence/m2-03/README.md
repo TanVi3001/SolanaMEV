@@ -469,3 +469,60 @@ A manual PowerShell check and a scripted capture queried only the e1064 epoch ca
 The local Old Faithful index contains 430,954 in-epoch block-slot rows and one preceding boundary row (the full file has 430,955 unique rows). The count delta remains **−590 and unexplained**. Only 500 of 430,364 reported provider rows were returned on page 1 (861 pages reported); no full pagination was done. The counts do not establish skipped slots or identify which source accounts for the difference.
 
 The [cross-check report](validblocks-e1064-count-scope-20261114.md) includes both run summaries, response and index hashes, scope, QC and reproduction instructions (SHA-256 `d4c646fc64dce149be8e441bd3d2eb4c698fca485aa32414ef9443a69221e0c6`). The machine-readable [JSON comparison](validblocks-e1064-recheck-crosscheck-20261114.json) has SHA-256 `96d9d0596ee105c730ef48a45b7b5525d4b562f7d583767475ee447d73e085d4`; the scripted capture JSON SHA-256 is `731816bf35518c925b470546745fb148cc303bde0570f35a935b48fbbecb38a8`. The probe script SHA-256 is `e93d5f1be68aba3225c730b7ab48869b6eefb8aca69d99da7b54d1084274bf94`. Focused tests passed **11/11**. No RPC, CAR, block body, snapshot, or HPC was used. M2-03 remains **Chờ kiểm chứng**; e1020/e1024 assigned-leader maps and the e1064 discrepancy are still open.
+
+## e1064 full ValidBlocks pagination and independent check — 2026-11-14
+
+The subsequent checkpointed capture completed all **861/861** ValidBlocks pages and recorded **430,364 rows / unique slots**. There were no duplicate slot occurrences or conflicting producer identities. The full response set is in the local SQLite checkpoint (87,007,232 bytes; ignored), not Git. The independent report and difference CSV are compact tracked outputs with SHA-256 sidecars.
+
+| Check | Result |
+|---|---|
+| Run 1 capture | PASS: 861 pages; provider total 430,364; all page receipts, decoded body hashes, normalized rows, totals, ranges, and transfer metadata reconciled. |
+| Run 2 | PASS: deterministic offline replay of saved responses; no second API crawl. Semantic sections and difference CSV match Run 1. |
+| Independent check | PASS: separate stdlib verifier replayed every compressed payload and reconstructed the Old Faithful set difference; input and output sidecars verified. |
+| Old Faithful comparison | PASS as a set/count comparison: 430,954 in-epoch indexed block slots; 430,364 intersection; 590 Old Faithful-only; 0 ValidBlocks-only; delta −590. |
+| Interpretation | **Unresolved**: 590 slots form 125 contiguous runs. The largest is `[459740523, 459740841]` (319 slots); the other 271 slots occupy 124 runs from 459653236 to 459739954. This distribution does not identify skipped slots versus archive/provider omission. |
+| Public RPC probe | **BLOCKED_NO_RPC_RESPONSE**: one finalized `getBlocks` range covering the 590 slots (87,606 slots inclusive) returned a transport `URLError` on three attempts; no HTTP status/body was received. This is not evidence that RPC lacks the data. |
+
+The 797 gzip pages transferred 48,888,893 wire bytes for 152,857,221 decoded JSON bytes (68.0166% fewer bytes); the 64 legacy pages used identity encoding. The independent result is [portable-check JSON](validblocks-e1064-full-pagination-independent-check-portable-20261114.json), SHA-256 `0f2a1acb98d8438a88043e571bc039c6517ae6207deb7083f69a06bb95fa3a9e`. Run 1 JSON SHA-256: `1538874efa0c1d19b2f5a90069fa8f1326685d7028db6b0e7855a5c4b2810bc6`; difference CSV SHA-256: `cebecf3abf048eabc69314280f0256108c0897d8ac0dc11fd528b039b5180455`. The captured public-RPC attempt is recorded in [its report](validblocks-e1064-public-rpc-attempt-20261114.json).
+
+### Reproduce after cloning
+
+The verifier no longer requires the ignored pre-migration SQLite copy or machine-local Run 2 files. To repeat the full source comparison, fetch only the 4.31 MB Old Faithful slot index (not a CAR), then let the checkpointed ValidBlocks script fetch its paginated API rows. The scripts refuse to overwrite existing outputs; use new paths if these files already exist.
+
+```powershell
+$index = 'research/solana/data/raw/epoch=1064/epoch-1064.slots.txt'
+New-Item -ItemType Directory -Path (Split-Path $index) -Force | Out-Null
+Invoke-WebRequest -Uri 'https://files.old-faithful.net/1064/1064.slots.txt' -OutFile $index
+
+$database = 'research/solana/data/tmp/validblocks-e1064-pages.sqlite3'
+$freshReport = 'research/solana/data/tmp/validblocks-e1064-replay.json'
+$freshCsv = 'research/solana/data/tmp/validblocks-e1064-replay-diff.csv'
+python research/solana/pipeline/compare_validblocks_e1064_pages.py `
+  --database $database --index $index --report $freshReport `
+  --difference-csv $freshCsv --delay-seconds 1 --min-free-bytes 10737418240
+
+python research/solana/pipeline/verify_validblocks_e1064_pagination.py `
+  --database $database --index $index `
+  --run1-report research/solana/pipeline/evidence/m2-03/validblocks-e1064-full-pagination-20261114.json `
+  --run1-difference-csv research/solana/pipeline/evidence/m2-03/validblocks-e1064-full-pagination-diff-20261114.csv `
+  --run2-report $freshReport --run2-difference-csv $freshCsv `
+  --allow-wire-drift `
+  --output research/solana/data/tmp/validblocks-e1064-independent-check.json
+```
+
+The API recrawl may fail or return different page content; the verifier checks every decoded page hash and row against the committed capture and reports semantic drift instead of silently accepting it. `--allow-wire-drift` permits only transport-level gzip/identity or wire-size differences; decoded-body hashes, rows, and the reconstructed CSV must still match. The fresh report/CSV and SQLite checkpoint remain local/ignored. `--prior-database` is optional and only checks the original migration preservation evidence; it is not needed after clone.
+
+M2-03 remains **Chờ kiểm chứng** and the milestone remains **2/6 complete**. The pagination closes the provider row-coverage audit for e1064; it does not supply e1020/e1024 assigned leaders, explain the 590-row source difference, establish skipped-slot causes, or satisfy the full leader-schedule DoD.
+
+### Clone-portability regression recheck — 2026-11-14
+
+The independent verifier was hardened for a fresh clone: local migration backup and Run 2 files are optional, input/output paths are configurable, and a recreated SQLite image is checked by replaying decoded bodies rather than requiring its machine-specific file hash. Transport differences require the explicit `--allow-wire-drift` option; response-body hashes, normalized rows, and the set-difference CSV remain exact checks. Run 2 here is the saved-response offline replay, not another API crawl.
+
+| Check | Result |
+|---|---|
+| Pagination, verifier, and bounded RPC-probe tests | PASS: 19/19 |
+| e1064 chunk planner / slot-summary tests | PASS: 5/5 |
+| Python compile and `git diff --check` | PASS |
+| Current offline verifier replay | PASS: 861/861 pages, 430,364 rows, Run 1/Run 2 semantic and CSV match, prior pages 1–64 preserved; no network calls |
+
+The new replay report is [validblocks-e1064-full-pagination-independent-check-repro-v2-20261114.json](validblocks-e1064-full-pagination-independent-check-repro-v2-20261114.json), SHA-256 `9e4c66a3aa05d5b455630c766c346aaaf44136ee973ea3fdf1de07489c430f12`; the report includes the exact captured checkpoint hash comparison and confirms the 590-slot cause remains unknown. The test commands and code/report checksums are in [validation summary](validblocks-e1064-local-validation-summary-20261114.json). This improves replayability only; it does not close either M2-03 DoD gap.

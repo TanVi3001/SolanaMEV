@@ -25,6 +25,74 @@ def payload(page: int, slots: list[int]) -> dict[str, object]:
 
 
 class ValidBlocksPaginationTests(unittest.TestCase):
+    def test_gzip_http_response_is_bounded_and_records_wire_metadata(self) -> None:
+        body = json.dumps(payload(1, [audit.START_SLOT]), separators=(",", ":")).encode("utf-8")
+        wire_body = gzip.compress(body, mtime=0)
+        request_headers: dict[str, str] = {}
+
+        class Response:
+            status = 200
+            headers = {"Content-Encoding": "gzip"}
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_: object) -> None:
+                return None
+
+            def read(self, limit: int) -> bytes:
+                return wire_body[:limit]
+
+        def fake_open(request, *, timeout):
+            request_headers.update(dict(request.header_items()))
+            self.assertGreater(timeout, 0)
+            return Response()
+
+        with patch.object(audit.urllib.request, "urlopen", side_effect=fake_open):
+            result = audit.fetch_page(1, retries=0)
+        decoded_payload, decoded_body, _, wire_bytes, encoding = result
+        self.assertEqual(request_headers.get("Accept-encoding"), "gzip")
+        self.assertEqual(decoded_payload, payload(1, [audit.START_SLOT]))
+        self.assertEqual(decoded_body, body)
+        self.assertEqual(wire_bytes, len(wire_body))
+        self.assertEqual(encoding, "gzip")
+
+    def test_gzip_expansion_is_limited_and_bad_encoding_fails_closed(self) -> None:
+        compressed_bomb = gzip.compress(b"x" * (audit.MAX_RESPONSE_BYTES + 1), mtime=0)
+        with self.assertRaisesRegex(audit.AuditError, "decoded response exceeded"):
+            audit.decode_response_body(compressed_bomb, "gzip")
+        with self.assertRaisesRegex(audit.AuditError, "could not be decoded"):
+            audit.decode_response_body(b"not-gzip", "gzip")
+        with self.assertRaisesRegex(audit.AuditError, "unsupported Content-Encoding"):
+            audit.decode_response_body(b"{}", "br")
+
+    def test_legacy_checkpoint_schema_migrates_without_losing_rows(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "old.sqlite3"
+            connection = sqlite3.connect(path)
+            connection.execute(
+                """CREATE TABLE pages (
+                    page INTEGER PRIMARY KEY, url TEXT NOT NULL, fetched_at_utc TEXT NOT NULL,
+                    response_bytes INTEGER NOT NULL, response_sha256 TEXT NOT NULL, payload_gzip BLOB NOT NULL,
+                    row_count INTEGER NOT NULL, total_blocks INTEGER NOT NULL, total_blocks_all INTEGER NOT NULL,
+                    total_pages INTEGER NOT NULL, first_slot INTEGER, last_slot INTEGER
+                )"""
+            )
+            connection.execute(
+                "INSERT INTO pages VALUES(1,'https://example.test','2026-01-01T00:00:00Z',2,'h',?,0,1,1,1,NULL,NULL)",
+                (gzip.compress(b"{}", mtime=0),),
+            )
+            connection.commit()
+            connection.close()
+
+            migrated = audit.open_database(path)
+            columns = {row[1] for row in migrated.execute("PRAGMA table_info(pages)")}
+            row = migrated.execute("SELECT wire_response_bytes,content_encoding FROM pages WHERE page=1").fetchone()
+            self.assertIn("wire_response_bytes", columns)
+            self.assertIn("content_encoding", columns)
+            self.assertEqual(row, (2, "identity"))
+            migrated.close()
+
     def test_valid_page_normalizes_slot_and_identity(self) -> None:
         result = audit.validate_payload(payload(1, [audit.START_SLOT]), 1)
         self.assertEqual(result["rows"], [(audit.START_SLOT, f"node-{audit.START_SLOT}")])
@@ -102,7 +170,7 @@ class ValidBlocksPaginationTests(unittest.TestCase):
 
             def fake_fetch(page: int, **_: object):
                 body = json.dumps(pages[page], separators=(",", ":")).encode("utf-8")
-                return pages[page], body, f"https://example.test?page={page}"
+                return pages[page], body, f"https://example.test?page={page}", len(body), "identity"
 
             with patch.object(audit, "fetch_page", side_effect=fake_fetch):
                 first = audit.collect_pages(connection, delay_seconds=0)

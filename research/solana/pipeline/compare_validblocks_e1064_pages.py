@@ -18,6 +18,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -76,26 +77,31 @@ def fetch_page(
     *,
     timeout: float = DEFAULT_TIMEOUT_SECONDS,
     retries: int = 5,
-) -> tuple[dict[str, Any], bytes, str]:
+) -> tuple[dict[str, Any], bytes, str, int, str]:
     query = urllib.parse.urlencode({"epoch": EPOCH, "page": page, "limit": REQUESTED_LIMIT})
     url = f"{API_URL}?{query}"
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": USER_AGENT, "Accept": "application/json", "Accept-Encoding": "gzip"},
+    )
     for attempt in range(retries + 1):
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
-                body = response.read(MAX_RESPONSE_BYTES + 1)
+                wire_body = response.read(MAX_RESPONSE_BYTES + 1)
+                content_encoding = (response.headers.get("Content-Encoding") or "identity").strip().lower()
                 status = int(response.status)
             if status != 200:
                 raise AuditError(f"page {page}: HTTP {status}")
-            if len(body) > MAX_RESPONSE_BYTES:
-                raise AuditError(f"page {page}: response exceeded {MAX_RESPONSE_BYTES} bytes")
+            if len(wire_body) > MAX_RESPONSE_BYTES:
+                raise AuditError(f"page {page}: wire response exceeded {MAX_RESPONSE_BYTES} bytes")
+            body = decode_response_body(wire_body, content_encoding)
             try:
                 payload = json.loads(body)
             except (UnicodeDecodeError, json.JSONDecodeError):
                 raise AuditError(f"page {page}: response was not valid JSON") from None
             if not isinstance(payload, dict):
                 raise AuditError(f"page {page}: response root was not an object")
-            return payload, body, url
+            return payload, body, url, len(wire_body), content_encoding
         except urllib.error.HTTPError as error:
             retryable = error.code == 429 or 500 <= error.code <= 599
             if not retryable or attempt >= retries:
@@ -107,6 +113,31 @@ def fetch_page(
                 raise AuditError(f"page {page}: {error.__class__.__name__} after {attempt + 1} attempt(s)") from None
             time.sleep(min(2**attempt, 30.0))
     raise AuditError(f"page {page}: retry loop ended unexpectedly")
+
+
+def decode_response_body(wire_body: bytes, content_encoding: str) -> bytes:
+    """Decode bounded JSON response bytes without allowing gzip expansion past the cap."""
+    encoding = content_encoding.strip().lower() or "identity"
+    if encoding in {"identity", "none"}:
+        decoded = wire_body
+    elif encoding in {"gzip", "x-gzip"}:
+        try:
+            decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
+            decoded = decoder.decompress(wire_body, MAX_RESPONSE_BYTES + 1)
+            if len(decoded) > MAX_RESPONSE_BYTES or decoder.unconsumed_tail:
+                raise AuditError(f"decoded response exceeded {MAX_RESPONSE_BYTES} bytes")
+            decoded += decoder.flush(MAX_RESPONSE_BYTES + 1 - len(decoded))
+            if len(decoded) > MAX_RESPONSE_BYTES:
+                raise AuditError(f"decoded response exceeded {MAX_RESPONSE_BYTES} bytes")
+            if not decoder.eof or decoder.unused_data:
+                raise AuditError("gzip response is truncated or has trailing data")
+        except zlib.error:
+            raise AuditError("gzip response could not be decoded") from None
+    else:
+        raise AuditError(f"unsupported Content-Encoding: {encoding}")
+    if len(decoded) > MAX_RESPONSE_BYTES:
+        raise AuditError(f"decoded response exceeded {MAX_RESPONSE_BYTES} bytes")
+    return decoded
 
 
 def validate_payload(payload: dict[str, Any], page: int) -> dict[str, Any]:
@@ -173,7 +204,9 @@ def open_database(path: Path) -> sqlite3.Connection:
             total_blocks_all INTEGER NOT NULL,
             total_pages INTEGER NOT NULL,
             first_slot INTEGER,
-            last_slot INTEGER
+            last_slot INTEGER,
+            wire_response_bytes INTEGER NOT NULL DEFAULT 0,
+            content_encoding TEXT NOT NULL DEFAULT 'identity'
         );
         CREATE TABLE IF NOT EXISTS block_rows (
             page INTEGER NOT NULL REFERENCES pages(page),
@@ -185,6 +218,15 @@ def open_database(path: Path) -> sqlite3.Connection:
         CREATE INDEX IF NOT EXISTS block_rows_slot_idx ON block_rows(slot);
         """
     )
+    columns = {str(row[1]) for row in connection.execute("PRAGMA table_info(pages)")}
+    if "wire_response_bytes" not in columns:
+        connection.execute("ALTER TABLE pages ADD COLUMN wire_response_bytes INTEGER NOT NULL DEFAULT 0")
+    if "content_encoding" not in columns:
+        connection.execute("ALTER TABLE pages ADD COLUMN content_encoding TEXT NOT NULL DEFAULT 'identity'")
+    # Legacy rows were fetched without compression negotiation and stored as parseable JSON bytes.
+    connection.execute(
+        "UPDATE pages SET wire_response_bytes=response_bytes WHERE wire_response_bytes=0 AND content_encoding='identity'"
+    )
     connection.commit()
     return connection
 
@@ -193,8 +235,21 @@ def metadata(connection: sqlite3.Connection) -> dict[str, str]:
     return {key: value for key, value in connection.execute("SELECT key, value FROM meta")}
 
 
-def save_page(connection: sqlite3.Connection, payload: dict[str, Any], body: bytes, url: str, page: int) -> dict[str, Any]:
+def save_page(
+    connection: sqlite3.Connection,
+    payload: dict[str, Any],
+    body: bytes,
+    url: str,
+    page: int,
+    *,
+    wire_response_bytes: int | None = None,
+    content_encoding: str = "identity",
+) -> dict[str, Any]:
     checked = validate_payload(payload, page)
+    if wire_response_bytes is None:
+        wire_response_bytes = len(body)
+    if wire_response_bytes < 0 or content_encoding not in {"identity", "gzip", "x-gzip", "none"}:
+        raise AuditError(f"page {page}: invalid transfer metadata")
     now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     digest = sha256_bytes(body)
     compressed = gzip.compress(body, compresslevel=6, mtime=0)
@@ -214,10 +269,11 @@ def save_page(connection: sqlite3.Connection, payload: dict[str, Any], body: byt
                 connection.execute("INSERT OR IGNORE INTO meta(key,value) VALUES(?,?)", (key, value))
             connection.execute(
                 """INSERT INTO pages(page,url,fetched_at_utc,response_bytes,response_sha256,payload_gzip,
-                   row_count,total_blocks,total_blocks_all,total_pages,first_slot,last_slot)
-                   VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
+                   row_count,total_blocks,total_blocks_all,total_pages,first_slot,last_slot,wire_response_bytes,content_encoding)
+                   VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                 (page, url, now, len(body), digest, compressed, checked["row_count"], checked["total_blocks"],
-                 checked["total_blocks_all"], checked["total_pages"], checked["first_slot"], checked["last_slot"]),
+                 checked["total_blocks_all"], checked["total_pages"], checked["first_slot"], checked["last_slot"],
+                 wire_response_bytes, content_encoding),
             )
             connection.executemany(
                 "INSERT INTO block_rows(page,ordinal,slot,identity) VALUES(?,?,?,?)",
@@ -241,9 +297,9 @@ def collect_pages(
     done = {int(row[0]) for row in connection.execute("SELECT page FROM pages")}
     requested_this_invocation = 0
     if 1 not in done:
-        payload, body, url = fetch_page(1, timeout=timeout)
+        payload, body, url, wire_bytes, encoding = fetch_page(1, timeout=timeout)
         requested_this_invocation += 1
-        first = save_page(connection, payload, body, url, 1)
+        first = save_page(connection, payload, body, url, 1, wire_response_bytes=wire_bytes, content_encoding=encoding)
         done.add(1)
         print(f"checkpointed page 1/{first['total_pages']} ({first['rows']} rows)", flush=True)
     config = metadata(connection)
@@ -257,9 +313,9 @@ def collect_pages(
     for index, page in enumerate(missing):
         if delay_seconds > 0:
             time.sleep(delay_seconds)
-        payload, body, url = fetch_page(page, timeout=timeout)
+        payload, body, url, wire_bytes, encoding = fetch_page(page, timeout=timeout)
         requested_this_invocation += 1
-        receipt = save_page(connection, payload, body, url, page)
+        receipt = save_page(connection, payload, body, url, page, wire_response_bytes=wire_bytes, content_encoding=encoding)
         if index == 0 or (index + 1) % 25 == 0 or page == end_page:
             print(f"checkpointed page {page}/{total_pages} ({receipt['rows']} rows; {len(done) + index + 1}/{total_pages} stored)", flush=True)
     stored = int(connection.execute("SELECT COUNT(*) FROM pages").fetchone()[0])
@@ -322,10 +378,11 @@ def analyze_database(connection: sqlite3.Connection, index_path: Path) -> dict[s
     first_total = int(config["total_blocks"])
     first_total_all = int(config["total_blocks_all"])
     for row in connection.execute(
-        "SELECT page,url,response_bytes,response_sha256,payload_gzip,row_count,total_blocks,total_blocks_all,total_pages,first_slot,last_slot "
+        "SELECT page,url,response_bytes,response_sha256,payload_gzip,row_count,total_blocks,total_blocks_all,total_pages,first_slot,last_slot,wire_response_bytes,content_encoding "
         "FROM pages ORDER BY page"
     ):
-        page, url, response_bytes, response_hash, compressed, row_count, total, total_all, pages, first_slot, last_slot = row
+        (page, url, response_bytes, response_hash, compressed, row_count, total, total_all, pages,
+         first_slot, last_slot, wire_response_bytes, content_encoding) = row
         try:
             body = gzip.decompress(compressed)
             payload = json.loads(body)
@@ -333,6 +390,8 @@ def analyze_database(connection: sqlite3.Connection, index_path: Path) -> dict[s
             raise AuditError(f"checkpoint page {page}: compressed source body is corrupt") from None
         if len(body) != response_bytes or sha256_bytes(body) != response_hash:
             raise AuditError(f"checkpoint page {page}: response size/hash mismatch")
+        if int(wire_response_bytes) < 1 or content_encoding not in {"identity", "gzip", "x-gzip", "none"}:
+            raise AuditError(f"checkpoint page {page}: missing or invalid transfer metadata")
         checked = validate_payload(payload, int(page))
         stored_rows = list(connection.execute(
             "SELECT ordinal,slot,identity FROM block_rows WHERE page=? ORDER BY ordinal", (page,)
@@ -353,7 +412,8 @@ def analyze_database(connection: sqlite3.Connection, index_path: Path) -> dict[s
             normalized.update(f"{slot}\t{identity}\n".encode("utf-8"))
         receipts.append({
             "page": int(page), "rows": int(row_count), "response_bytes": int(response_bytes),
-            "response_sha256": response_hash, "first_slot": first_slot, "last_slot": last_slot,
+            "response_sha256": response_hash, "wire_response_bytes": int(wire_response_bytes),
+            "content_encoding": content_encoding, "first_slot": first_slot, "last_slot": last_slot,
         })
     if metadata_conflicts:
         raise AuditError(f"pagination metadata changed across pages: {metadata_conflicts[:10]}")
@@ -403,6 +463,11 @@ def analyze_database(connection: sqlite3.Connection, index_path: Path) -> dict[s
             "reported_total_blocks": expected_total,
             "reported_total_blocks_all": first_total_all,
             "response_rows_across_pages": page_rows_total,
+            "requested_accept_encoding": "gzip",
+            "transfer_encodings_seen": sorted({receipt["content_encoding"] for receipt in receipts}),
+            "total_wire_response_bytes": sum(receipt["wire_response_bytes"] for receipt in receipts),
+            "total_decoded_json_bytes": sum(receipt["response_bytes"] for receipt in receipts),
+            "response_hash_semantics": "response_bytes and response_sha256 cover decoded JSON bytes; wire_response_bytes records transferred body size",
             "unique_returned_slots": len(api_slots),
             "duplicate_row_occurrences": duplicate_rows,
             "identity_conflicting_duplicate_slots": identity_conflicts,
@@ -429,6 +494,7 @@ def analyze_database(connection: sqlite3.Connection, index_path: Path) -> dict[s
         "quality": {
             "all_pages_contiguous": True,
             "response_body_hashes_and_row_replays_match": True,
+            "wire_transfer_metadata_present_for_all_pages": all(receipt["wire_response_bytes"] > 0 for receipt in receipts),
             "page_metadata_consistent": True,
             "fetched_rows_match_provider_total": page_rows_total == expected_total,
             "provider_slots_unique": duplicate_rows == 0,
@@ -437,7 +503,7 @@ def analyze_database(connection: sqlite3.Connection, index_path: Path) -> dict[s
             "identity_sampled_crosscheck_from_prior_evidence": "849/849 matched; not repeated in this count audit",
         },
         "execution": {
-            "run_1": "all API pages fetched sequentially and checkpointed in SQLite; raw page payloads retained locally as gzip blobs",
+            "run_1": "all API pages fetched sequentially with gzip requested, transfer encoding/bytes recorded, and decoded JSON checkpointed in SQLite as gzip blobs",
             "run_2": "deterministic offline replay of every saved response, checksum, page row and summary; no second API crawl",
             "independent_check": "complete ValidBlocks slot set compared against local Old Faithful epoch slot index",
             "hpc_used": False,

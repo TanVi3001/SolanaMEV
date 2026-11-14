@@ -1,0 +1,37 @@
+{
+  "attempt": {
+    "command": "python research/solana/pipeline/probe_validblocks_e1064_missing_slots_rpc.py",
+    "configured_attempts": 3,
+    "http_status": null,
+    "observed_exception": "URLError after 3 attempt(s)",
+    "response_bytes": 0,
+    "response_saved": false,
+    "script_exit_code": 1,
+    "timeout_seconds_per_attempt": 60
+  },
+  "checked_at_utc": "2026-11-14T16:09:12Z",
+  "effect_on_classification": {
+    "classification": "No Solana RPC result was received; no Old Faithful-only slot is classified by this attempt.",
+    "rpc_absent_slots": null,
+    "rpc_confirmed_slots": null
+  },
+  "epoch": 1064,
+  "schema_version": "solanamev.m2_03.e1064_public_rpc_attempt.v1",
+  "scope_limits": [
+    "No CAR, transaction bodies, credentials, or HPC were used.",
+    "The error does not distinguish DNS, transport, proxy, or provider-side availability; no root cause is inferred.",
+    "This is a public RPC attempt, not a Dune comparison."
+  ],
+  "source": {
+    "commitment": "finalized",
+    "documented_max_span": 500000,
+    "end_slot_inclusive": 459740841,
+    "endpoint": "https://api.mainnet-beta.solana.com",
+    "method": "getBlocks",
+    "name": "Solana mainnet public JSON-RPC",
+    "request_body_sha256": "232fe6ae129825307e4f0728aac23f9d6388eec491e320cb849aeb4e344cf59b",
+    "requested_span_inclusive": 87606,
+    "start_slot_inclusive": 459653236
+  },
+  "status": "BLOCKED_NO_RPC_RESPONSE"
+}

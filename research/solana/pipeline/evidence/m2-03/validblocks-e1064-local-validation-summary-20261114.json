@@ -1,0 +1,64 @@
+{
+  "schema_version": "solanamev.m2_03.local_validation_summary.v1",
+  "date": "2026-11-14",
+  "scope": "M2-03 e1064 ValidBlocks pagination evidence only",
+  "execution_limits": {
+    "new_collection": false,
+    "rpc_calls": 0,
+    "car_or_snapshot_downloads": 0,
+    "hpc_jobs": 0,
+    "independent_replay_network_calls": 0
+  },
+  "run_1": {
+    "status": "PASS",
+    "method": "Previously completed checkpointed pagination capture",
+    "pages": 861,
+    "rows": 430364,
+    "unique_slots": 430364,
+    "duplicate_slot_occurrences": 0,
+    "identity_conflicts": 0,
+    "report": "validblocks-e1064-full-pagination-20261114.json",
+    "report_sha256": "1538874efa0c1d19b2f5a90069fa8f1326685d7028db6b0e7855a5c4b2810bc6",
+    "difference_csv": "validblocks-e1064-full-pagination-diff-20261114.csv",
+    "difference_csv_sha256": "cebecf3abf048eabc69314280f0256108c0897d8ac0dc11fd528b039b5180455"
+  },
+  "run_2": {
+    "status": "PASS",
+    "method": "Offline deterministic replay of saved response payloads; not a second API crawl",
+    "semantic_sections_match_run_1": true,
+    "difference_csv_matches_run_1": true,
+    "report_sha256": "6804b70ac3bfa6b175e718436d1a85b10d671c502d904cf823802a672ca54e25"
+  },
+  "independent_check": {
+    "status": "PASS",
+    "method": "Separate stdlib verifier replayed saved compressed bodies and independently reconstructed the Old Faithful slot-set difference",
+    "report": "validblocks-e1064-full-pagination-independent-check-repro-v2-20261114.json",
+    "report_sha256": "9e4c66a3aa05d5b455630c766c346aaaf44136ee973ea3fdf1de07489c430f12",
+    "pages": 861,
+    "rows": 430364,
+    "old_faithful_only_slots": 590,
+    "validblocks_only_slots": 0,
+    "captured_checkpoint_hash_matches": true,
+    "run_1_run_2_semantic_match": true,
+    "prior_checkpoint_pages_1_to_64_preserved": true,
+    "classification_of_590_slot_difference": "unresolved; not identified as skipped slots"
+  },
+  "checks": {
+    "command_1": "python -m unittest discover -s research/solana/pipeline -p 'test_*validblocks*.py' -v",
+    "command_1_result": "PASS: 19 tests",
+    "command_2": "python -m unittest discover -s research/solana/pipeline -p 'test_m2_03_block_presence_e1064.py' -v",
+    "command_2_result": "PASS: 5 tests",
+    "python_compile": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "code_sha256": {
+    "research/solana/pipeline/verify_validblocks_e1064_pagination.py": "a6a9a464b97f63448b7520f608d110ff8a7e5b62e20217fa948a928bf595e7c4",
+    "research/solana/pipeline/test_verify_validblocks_e1064_pagination.py": "9876931c4d631ec8b5568fa18d9cb99a2cd3dcc006f1288c3bcbb57847565b4a"
+  },
+  "task_status": "Chờ kiểm chứng",
+  "remaining_gaps": [
+    "Vintage-correct, complete assigned-leader mappings for e1020 and e1024",
+    "Explanation or independent full-frame reconciliation of the e1064 590-slot source difference",
+    "Approved final frame and full leader-schedule acceptance evidence"
+  ]
+}
