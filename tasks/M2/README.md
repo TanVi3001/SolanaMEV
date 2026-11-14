@@ -34,3 +34,7 @@ Two runs passed 22/22 unit tests, 12/12 synthetic checkpoint/resume checks, and 
 M2-02 remains Chờ kiểm chứng: full 40-epoch Parquet is absent, S-01 sampling-window approval and S-05 compute/storage access are unverified, and full-sample DEX/leader coverage and design effects are unmeasured. No CAR was downloaded and no RPC/HPC job was started by these reruns. E: free space was 31,094,857,728 bytes before and 31,094,804,480 after.
 
 Evidence: `research/solana/pipeline/evidence/m2-02/m2-02-sequential-recheck-20261114.json`, SHA-256 `c51f120b5243159096f31ae5614286d61f7fcbe08f2df1111c00bc502960e91b`. Details and reproduction command are in `research/solana/pipeline/evidence/m2-02/README.md`.
+
+## M2-04 sequential regression note (2026-11-14)
+
+Regression only; the completed source/coverage checklist remains complete in Notion. The saved audit passed twice and matched its committed semantic report; independent M2-06 QC matched the 28.55% observed rate, e854 0/3,711 observed, and 236,971 shared cells with zero status/client mismatches. The conclusion remains limited: RQ2 BAM is insufficient for DiD and M4 is not ready. [Regression evidence](../../research/solana/pipeline/evidence/m2-04/m2-04-regression-20261114.json), SHA-256 `711c3b2de38f756326986c663d9ee5ab9f71da348bb2d499f2721551fd26e069`.

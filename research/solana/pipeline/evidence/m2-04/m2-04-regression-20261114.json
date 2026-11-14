@@ -1,0 +1,67 @@
+{
+    "schema_version":  "solanamev.m2_04.regression.v1",
+    "task_id":  "M2-04",
+    "created_at_utc":  "2026-11-14T03:30:49.6267143Z",
+    "scope":  "Regression check of the previously accepted offline source/coverage audit; no RPC or collector run.",
+    "commands":  [
+                     "apptainer exec --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo --pwd /repo/research/solana --env TMPDIR=/repo/research/solana/data/tmp /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif python /repo/research/solana/pipeline/audit_m2_04_saved_history.py --output /repo/research/solana/data/tmp/m2-04-regression-r1-20261114.json",
+                     "Repeat the same command with output /repo/research/solana/data/tmp/m2-04-regression-r2-20261114.json"
+                 ],
+    "runs":  [
+                 {
+                     "run":  1,
+                     "rows":  1295139,
+                     "status":  "PASS",
+                     "output_sha256":  "d94db80c6decc2a8d3cc7ba8a64a4a4e233f57cb6b1a91b97568de4751fc19b1"
+                 },
+                 {
+                     "run":  2,
+                     "rows":  1295139,
+                     "status":  "PASS",
+                     "output_sha256":  "0fc481e1d6b1796709b68b52f264cd99d235263aafc8763e6814a723a1ddb65b"
+                 }
+             ],
+    "rerun_comparison":  {
+                             "committed_acceptance_audit_sha256":  "ecf6286aafd37bab93fef020cc5be4100cf3cde2de2f0f6471a46cce00b3222f",
+                             "matches_committed_acceptance_audit":  true,
+                             "rows_missing_source":  0,
+                             "semantic_reports_equal_after_omitting_only_generated_at_utc":  true,
+                             "status_code_mapping_violations":  0,
+                             "confidence_mapping_violations":  0
+                         },
+    "results":  {
+                    "epoch_max":  1084,
+                    "not_connected":  325190,
+                    "connected":  44534,
+                    "epochs":  349,
+                    "epoch_min":  736,
+                    "bam_unknown":  925415,
+                    "bam_observed":  369724,
+                    "validator_accounts_per_epoch":  3711,
+                    "bam_observed_rate":  0.2854705170641916,
+                    "row_count":  1295139
+                },
+    "inputs":  {
+                   "validator_epoch_table_sha256":  "5e390ae32e19474f9ee856b7594e1f420c6a505a1f9c65cc4c05f51a8e01a2cd",
+                   "source_report_sha256":  "dd4876aecda5fef5837958482efbb7f2478385c8288344cf5bf4185bc9155968"
+               },
+    "independent_crosscheck":  {
+                                   "overlap_status_mismatches":  0,
+                                   "report_sha256":  "1e982859a51f2958cbdac875b731bedcb944c6c615f4ab805116de9176d6ac3a",
+                                   "overlap_cells":  236971,
+                                   "report":  "research/solana/pipeline/evidence/m2-06/m2-06-data-quality-20261113-m2-goal-checkpoint.json",
+                                   "overlap_client_mismatches":  0,
+                                   "e854_observed":  0,
+                                   "program_panel_observed_rate":  0.2854705170641916,
+                                   "e854_unknown":  3711,
+                                   "program_panel_accounts":  3711,
+                                   "matches_m2_06_aggregate_crosscheck":  true
+                               },
+    "decision":  {
+                     "scope_limit":  "PASS only for the source/coverage checklist accepted in Notion; no network-wide BAM adoption date or causal cohorts inferred.",
+                     "notion_status":  "Complete",
+                     "m4_did_ready":  false,
+                     "rq2_bam_did_eligibility":  "insufficient_evidence",
+                     "regression_status":  "PASS"
+                 }
+}
