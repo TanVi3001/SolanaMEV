@@ -1,0 +1,228 @@
+{
+  "alpenglow": {
+    "bounded_engineering_pilot": {
+      "already_collected": true,
+      "end_slot_exclusive": 459653128,
+      "slot_count": 256,
+      "source_report": "research/solana/pipeline/evidence/m2-01/alpenglow-boundary-pilot-20261113.json",
+      "start_slot_inclusive": 459652872
+    },
+    "candidate_full_epoch_pair": {
+      "post": {
+        "end_slot_exclusive": 460080000,
+        "epoch": 1064,
+        "slot_count": 432000,
+        "start_slot_inclusive": 459648000
+      },
+      "pre": {
+        "end_slot_exclusive": 459648000,
+        "epoch": 1063,
+        "slot_count": 432000,
+        "start_slot_inclusive": 459216000
+      }
+    },
+    "causal_window_status": "PROPOSED_NOT_APPROVED",
+    "consensus_handoff_slot": 459653000,
+    "consensus_handoff_status": "VERIFIED_FROM_FINALIZED_GET_AG_GENESIS_CERT_AND_PUBLISHED_HANDOFF",
+    "feature_gate_slot": 459648000,
+    "feature_gate_status": "VERIFIED_FROM_FINALIZED_FEATURE_ACCOUNT",
+    "interpretation_limit": "The handoff slot is verified; the paired epochs and local boundary pilot are not a causal design approval.",
+    "milestone": "Alpenglow consensus handoff"
+  },
+  "approval_owner": "Research group / S-01 review",
+  "bam": {
+    "announcement_date": "2025-09-25",
+    "candidate_epoch_from_date_mapping": 854,
+    "candidate_epoch_observed_status_count": 0,
+    "decision": "Exclude e854 as a BAM treated/control boundary until independent historical per-validator evidence establishes adoption timing.",
+    "treatment_start_status": "UNKNOWN_NOT_VERIFIED",
+    "window_proposed": false
+  },
+  "collection_state": "Proposal only; no new full-epoch collection is authorized or represented by this manifest.",
+  "decisions_required_before_freezing_windows": [
+    "Approve or revise the adjacent pre/effect full-epoch pairs for each slot-time milestone.",
+    "Decide whether the Alpenglow primary comparison is the adjacent-epoch pair, the verified handoff boundary, or both as separate estimands.",
+    "Approve the sampling frame, outcome horizon, exclusions, and overlap rules before Tier-A collection.",
+    "Obtain S-05 storage/compute/access evidence before any full-epoch CAR/Parquet collection.",
+    "Keep BAM adoption separate from the 2025-09-25 announcement; do not mark e854 treated from the current panel."
+  ],
+  "evidence_date": "2026-11-14",
+  "proposal_status": "PROPOSED_NOT_APPROVED",
+  "schema_version": "solanamev.s01.research_window_proposal.v1",
+  "slot_time_milestones": [
+    {
+      "activation_slot": 440208000,
+      "bounded_engineering_pilot": [
+        {
+          "end_slot_exclusive": 440640000,
+          "epoch": 1019,
+          "side": "pre",
+          "slot_count": 128,
+          "start_slot_inclusive": 440639872
+        },
+        {
+          "end_slot_exclusive": 440640128,
+          "epoch": 1020,
+          "side": "post",
+          "slot_count": 128,
+          "start_slot_inclusive": 440640000
+        }
+      ],
+      "candidate_full_epoch_pair": {
+        "post": {
+          "end_slot_exclusive": 441072000,
+          "epoch": 1020,
+          "slot_count": 432000,
+          "start_slot_inclusive": 440640000
+        },
+        "pre": {
+          "end_slot_exclusive": 440640000,
+          "epoch": 1019,
+          "slot_count": 432000,
+          "start_slot_inclusive": 440208000
+        }
+      },
+      "causal_window_status": "PROPOSED_NOT_APPROVED",
+      "effect_epoch": 1020,
+      "gate_status": "VERIFIED_FROM_FINALIZED_FEATURE_ACCOUNT",
+      "interpretation_limit": "The feature gate/effect boundary is verified; paired epoch windows are a design proposal and do not establish a causal effect.",
+      "milestone": "SIMD-0525 slot-time reduction to 350ms",
+      "runtime_effect_start_slot": 440640000,
+      "slot_time_ms_after_effect": 350
+    },
+    {
+      "activation_slot": 441936000,
+      "bounded_engineering_pilot": [
+        {
+          "end_slot_exclusive": 442368000,
+          "epoch": 1023,
+          "side": "pre",
+          "slot_count": 128,
+          "start_slot_inclusive": 442367872
+        },
+        {
+          "end_slot_exclusive": 442368128,
+          "epoch": 1024,
+          "side": "post",
+          "slot_count": 128,
+          "start_slot_inclusive": 442368000
+        }
+      ],
+      "candidate_full_epoch_pair": {
+        "post": {
+          "end_slot_exclusive": 442800000,
+          "epoch": 1024,
+          "slot_count": 432000,
+          "start_slot_inclusive": 442368000
+        },
+        "pre": {
+          "end_slot_exclusive": 442368000,
+          "epoch": 1023,
+          "slot_count": 432000,
+          "start_slot_inclusive": 441936000
+        }
+      },
+      "causal_window_status": "PROPOSED_NOT_APPROVED",
+      "effect_epoch": 1024,
+      "gate_status": "VERIFIED_FROM_FINALIZED_FEATURE_ACCOUNT",
+      "interpretation_limit": "The feature gate/effect boundary is verified; paired epoch windows are a design proposal and do not establish a causal effect.",
+      "milestone": "SIMD-0525 slot-time reduction to 300ms",
+      "runtime_effect_start_slot": 442368000,
+      "slot_time_ms_after_effect": 300
+    },
+    {
+      "activation_slot": 447552000,
+      "bounded_engineering_pilot": [
+        {
+          "end_slot_exclusive": 447984000,
+          "epoch": 1036,
+          "side": "pre",
+          "slot_count": 128,
+          "start_slot_inclusive": 447983872
+        },
+        {
+          "end_slot_exclusive": 447984128,
+          "epoch": 1037,
+          "side": "post",
+          "slot_count": 128,
+          "start_slot_inclusive": 447984000
+        }
+      ],
+      "candidate_full_epoch_pair": {
+        "post": {
+          "end_slot_exclusive": 448416000,
+          "epoch": 1037,
+          "slot_count": 432000,
+          "start_slot_inclusive": 447984000
+        },
+        "pre": {
+          "end_slot_exclusive": 447984000,
+          "epoch": 1036,
+          "slot_count": 432000,
+          "start_slot_inclusive": 447552000
+        }
+      },
+      "causal_window_status": "PROPOSED_NOT_APPROVED",
+      "effect_epoch": 1037,
+      "gate_status": "VERIFIED_FROM_FINALIZED_FEATURE_ACCOUNT",
+      "interpretation_limit": "The feature gate/effect boundary is verified; paired epoch windows are a design proposal and do not establish a causal effect.",
+      "milestone": "SIMD-0525 slot-time reduction to 250ms",
+      "runtime_effect_start_slot": 447984000,
+      "slot_time_ms_after_effect": 250
+    },
+    {
+      "activation_slot": 454464000,
+      "bounded_engineering_pilot": [
+        {
+          "end_slot_exclusive": 454896000,
+          "epoch": 1052,
+          "side": "pre",
+          "slot_count": 128,
+          "start_slot_inclusive": 454895872
+        },
+        {
+          "end_slot_exclusive": 454896128,
+          "epoch": 1053,
+          "side": "post",
+          "slot_count": 128,
+          "start_slot_inclusive": 454896000
+        }
+      ],
+      "candidate_full_epoch_pair": {
+        "post": {
+          "end_slot_exclusive": 455328000,
+          "epoch": 1053,
+          "slot_count": 432000,
+          "start_slot_inclusive": 454896000
+        },
+        "pre": {
+          "end_slot_exclusive": 454896000,
+          "epoch": 1052,
+          "slot_count": 432000,
+          "start_slot_inclusive": 454464000
+        }
+      },
+      "causal_window_status": "PROPOSED_NOT_APPROVED",
+      "effect_epoch": 1053,
+      "gate_status": "VERIFIED_FROM_FINALIZED_FEATURE_ACCOUNT",
+      "interpretation_limit": "The feature gate/effect boundary is verified; paired epoch windows are a design proposal and do not establish a causal effect.",
+      "milestone": "SIMD-0525 slot-time reduction to 200ms",
+      "runtime_effect_start_slot": 454896000,
+      "slot_time_ms_after_effect": 200
+    }
+  ],
+  "source_evidence": {
+    "epoch_schedule": {
+      "first_normal_epoch": 0,
+      "first_normal_slot": 0,
+      "path": "research/solana/validation/m1-05-tier-a-car-sizes-20261113.json",
+      "sha256": "4850aa777d5140177a98ee459a6df90f7b56f3a11b5ddb17fc42fcfb1c3f046c",
+      "slots_per_epoch": 432000
+    },
+    "protocol_timeline": {
+      "path": "research/solana/validation/protocol-timeline-20261113.json",
+      "role": "Finalized feature-account slots and Alpenglow handoff evidence",
+      "sha256": "555b3ed73040054de6d3e9738f01456e2e268c32152c6645e3f3059904bb7423"
+    }
+  }
+}

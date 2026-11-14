@@ -1,0 +1,29 @@
+{
+    "run_1":  {
+                  "SlotTimeMilestones":  4,
+                  "ProposalStatus":  "PROPOSED_NOT_APPROVED",
+                  "Errors":  [
+
+                             ],
+                  "BamWindowProposed":  false,
+                  "ErrorCount":  0
+              },
+    "schema_version":  "solanamev.s01.window_proposal_verification.v1",
+    "run_2":  {
+                  "SlotTimeMilestones":  4,
+                  "ProposalStatus":  "PROPOSED_NOT_APPROVED",
+                  "Errors":  [
+
+                             ],
+                  "BamWindowProposed":  false,
+                  "ErrorCount":  0
+              },
+    "manifest_sha256":  "e2a4f99c81c08d874ba3ac55b9fd609c5c77e50b6e7f1640c555a34161e25df5",
+    "status":  "PASS_PROPOSAL_ONLY_NOT_APPROVED",
+    "date":  "2026-11-14",
+    "independent_check":  {
+                              "Method":  "PowerShell independently calculates epoch starts and validates each 128-slot side, gate/handoff distinction, and BAM exclusion",
+                              "Passed":  true
+                          },
+    "markdown_sha256":  "82916828e0dfa7b9b1de97d0121b575fe8c15ea4aa9d959dac82f5a20bbfb293"
+}
