@@ -1,0 +1,131 @@
+{
+  "checked_at_utc": "2026-11-14T13:05:40Z",
+  "checks": {
+    "all_validator_rows_have_vote_account_and_stake": true,
+    "download_bytes_per_run": 3546532,
+    "download_bytes_two_runs": 7093064,
+    "no_duplicate_vote_accounts": true,
+    "object_generation_size_md5_match_independent_index": true,
+    "raw_payloads_saved": false,
+    "run1_run2_observations_identical": true
+  },
+  "implementation": {
+    "path": "research/solana/pipeline/inspect_validator_sidecar_full.py",
+    "sha256": "17a14896d313bbd7774afd5f282c6876a308cb2045224a41ec0bbc6ed39c2e1f"
+  },
+  "independent_index": {
+    "path": "research/solana/pipeline/evidence/m2-03/snapshot-index-probe-predecessor-20261114.json",
+    "sha256": "f50add13ae6bc6d5cd54287b0fc201849c3445744287959dd3df97fac23bb00b"
+  },
+  "mapping_feasibility": {
+    "all_rows_have_direct_identity_candidate": false,
+    "dod_status": "NOT_MET",
+    "explicit_root_vintage_or_schedule_metadata_present": false,
+    "reason": "A bounded sidecar schema audit is not an assigned slot-to-node schedule and does not certify the exact epoch_stakes vintage.",
+    "required_inputs_appear_sufficient_for_schedule_reconstruction": false,
+    "schedule_reconstructed": false
+  },
+  "observations": [
+    {
+      "content_range": "bytes 0-1772481/1772482",
+      "direct_identity_candidate_rows_complete": false,
+      "duplicate_vote_account_rows": 0,
+      "epoch": 1019,
+      "etag_md5_matches_index": true,
+      "generation_and_size_match_index": true,
+      "http_status": 206,
+      "index_md5_base64": "4ubJl2R0OfGfLv2Y7SMOGQ==",
+      "indexed_storage_class": "NEARLINE",
+      "object_md5_hex": "e2e6c997647439f19f2efd98ed230e19",
+      "object_name": "1019/validators.json",
+      "object_sha256": "bc8a508458401cc84c9e5463ace4f4c7c9b034d6aa2df1eb6ccdec1e88bda2a9",
+      "object_size_bytes": 1772482,
+      "raw_payload_saved": false,
+      "requested_range_bytes": 1772482,
+      "response_generation": "1787300758030596",
+      "response_stored_size_bytes": 1772482,
+      "root_fields": [
+        "capitalization",
+        "epoch",
+        "epoch_duration_in_years",
+        "slot",
+        "validator_metas",
+        "validator_rate",
+        "validator_rewards"
+      ],
+      "root_slot": 440639999,
+      "rows_with_direct_identity_candidate": 0,
+      "rows_with_stake": 6845,
+      "rows_with_vote_account": 6845,
+      "target_schedule_epoch": 1020,
+      "unique_vote_accounts": 6845,
+      "validator_meta_field_union": [
+        "commission",
+        "credits",
+        "jito_priority_fee_commission",
+        "jito_priority_fee_lamports",
+        "mev_commission",
+        "stake",
+        "vote_account"
+      ],
+      "validator_meta_rows": 6845,
+      "vintage_or_schedule_root_metadata": {}
+    },
+    {
+      "content_range": "bytes 0-1774049/1774050",
+      "direct_identity_candidate_rows_complete": false,
+      "duplicate_vote_account_rows": 0,
+      "epoch": 1023,
+      "etag_md5_matches_index": true,
+      "generation_and_size_match_index": true,
+      "http_status": 206,
+      "index_md5_base64": "HHrlJs7dkfJU6bL5pzcxUQ==",
+      "indexed_storage_class": "NEARLINE",
+      "object_md5_hex": "1c7ae526cedd91f254e9b2f9a7373151",
+      "object_name": "1023/validators.json",
+      "object_sha256": "6b970e52f3ce299a61bd98b6fbcca2c479ea0e7cf50ac7d5e96c37d6c5923e89",
+      "object_size_bytes": 1774050,
+      "raw_payload_saved": false,
+      "requested_range_bytes": 1774050,
+      "response_generation": "1787933265469016",
+      "response_stored_size_bytes": 1774050,
+      "root_fields": [
+        "capitalization",
+        "epoch",
+        "epoch_duration_in_years",
+        "slot",
+        "validator_metas",
+        "validator_rate",
+        "validator_rewards"
+      ],
+      "root_slot": 442367999,
+      "rows_with_direct_identity_candidate": 0,
+      "rows_with_stake": 6851,
+      "rows_with_vote_account": 6851,
+      "target_schedule_epoch": 1024,
+      "unique_vote_accounts": 6851,
+      "validator_meta_field_union": [
+        "commission",
+        "credits",
+        "jito_priority_fee_commission",
+        "jito_priority_fee_lamports",
+        "mev_commission",
+        "stake",
+        "vote_account"
+      ],
+      "validator_meta_rows": 6851,
+      "vintage_or_schedule_root_metadata": {}
+    }
+  ],
+  "runs": {
+    "run_1": {
+      "path": "research/solana/pipeline/evidence/m2-03/validator-sidecar-full-probe-20261114-r1.json",
+      "sha256": "91987e15637da00ecbebf1c403fd5944511c56d45cdb2c7deea3ce695b176d24"
+    },
+    "run_2": {
+      "path": "research/solana/pipeline/evidence/m2-03/validator-sidecar-full-probe-20261114-r2.json",
+      "sha256": "b0ec645dc393b84d38ae1bdba7c1fa93c1c86dd318ad42eeb5dcad035ea66629"
+    }
+  },
+  "schema_version": "m2-03.validator-sidecar-full-audit-crosscheck.v1"
+}

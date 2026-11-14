@@ -1,0 +1,112 @@
+{
+  "schema_version": "solanamev.m2_03.validblocks_e1064_recheck.v1",
+  "epoch": 1064,
+  "epoch_range": {
+    "start_slot": 459648000,
+    "end_slot_exclusive": 460080000
+  },
+  "run_1_manual_powershell": {
+    "capture_time_utc": null,
+    "capture_time_note": "Timestamp was not retained with the manual check output.",
+    "blocks_epochs": {
+      "http_status": 200,
+      "response_bytes": 16747,
+      "response_sha256": "0fe54328bf8daea3b92a88e7486faa5c3c879e085cee37729a4611bd72ce4f2d",
+      "e1064_row": {
+        "epoch": 1064,
+        "total_blocks": 430364,
+        "start_slot": 459648000,
+        "last_slot": 460079999,
+        "sealed": true,
+        "live": false
+      }
+    },
+    "blocks_live_page_1": {
+      "http_status": 200,
+      "response_bytes": 177632,
+      "response_sha256": "0e3a9d147e53d3cfa55719d698ebb892b05dee1bb50fd862b55a78c9735a1a1a",
+      "epoch": 1064,
+      "page": 1,
+      "requested_limit": 5000,
+      "returned_rows": 500,
+      "total_blocks": 430364,
+      "total_blocks_all": 430364,
+      "total_pages": 861,
+      "first_slot": 460079999,
+      "last_slot": 460079497
+    }
+  },
+  "run_2_scripted_capture": {
+    "report_path": "research/solana/pipeline/evidence/m2-03/validblocks-e1064-count-scope-20261114.json",
+    "report_sha256": "731816bf35518c925b470546745fb148cc303bde0570f35a935b48fbbecb38a8",
+    "captured_at_utc": "2026-11-14T13:28:15Z",
+    "blocks_epochs": {
+      "response_bytes": 16747,
+      "response_sha256": "d2a215e0bffaec5ca3035c637797981c5e55d8ee407826fed5cbb8c9b11037d0",
+      "e1064_row": {
+        "epoch": 1064,
+        "total_blocks": 430364,
+        "start_slot": 459648000,
+        "last_slot": 460079999,
+        "sealed": true,
+        "live": false
+      }
+    },
+    "blocks_live_page_1": {
+      "response_bytes": 177632,
+      "response_sha256": "0e3a9d147e53d3cfa55719d698ebb892b05dee1bb50fd862b55a78c9735a1a1a",
+      "epoch": 1064,
+      "page": 1,
+      "requested_limit": 5000,
+      "returned_rows": 500,
+      "total_blocks": 430364,
+      "total_blocks_all": 430364,
+      "total_pages": 861,
+      "first_slot": 460079999,
+      "last_slot": 460079497
+    }
+  },
+  "independent_old_faithful_index": {
+    "path": "research/solana/data/raw/epoch=1064/epoch-1064.slots.txt",
+    "sha256": "8ce76822263b3e85d344628fc13ddd644c42d3d888cdb2ad8dc8a808289f9841",
+    "bytes": 4309550,
+    "rows": 430955,
+    "unique_slots": 430955,
+    "duplicate_rows": 0,
+    "in_epoch_block_slots": 430954,
+    "outside_epoch_boundary_rows": 1,
+    "min_slot": 459647999,
+    "max_slot": 460079999
+  },
+  "checks": {
+    "catalog_vs_live_total_within_each_capture": "PASS",
+    "manual_vs_scripted_live_page_sha256": "PASS",
+    "manual_vs_scripted_catalog_sha256": "FAIL_DIFFERENT_PAYLOADS",
+    "manual_vs_scripted_e1064_catalog_row_values": "PASS",
+    "validblocks_minus_old_faithful_in_epoch": -590,
+    "discrepancy_explained": false,
+    "full_validblocks_pagination_reconciled": false
+  },
+  "interpretation": "The evidence supports a repeated provider count of 430364 and an independently indexed Old Faithful in-epoch count of 430954. It does not determine whether the difference is due to provider coverage, archive index semantics, or another cause; it does not classify the 590 rows as skipped slots.",
+  "scope_limits": [
+    "Manual raw response bodies were not retained; the manual full-catalog response hash differed from the scripted capture, while the e1064 row values matched.",
+    "Only blocks-live page 1 was queried; the API reported 861 total pages.",
+    "The Old Faithful raw slot index remains local-only and is excluded from Git.",
+    "No Solana RPC, CAR, block body, snapshot, or HPC was used."
+  ],
+  "source_documentation": {
+    "validblocks_api": "https://dashboards.validblocks.com/api-docs",
+    "old_faithful_files": "https://docs.old-faithful.net/references/of1-files"
+  },
+  "implementation": {
+    "script_path": "research/solana/pipeline/probe_validblocks_e1064_scope.py",
+    "script_sha256": "e93d5f1be68aba3225c730b7ab48869b6eefb8aca69d99da7b54d1084274bf94",
+    "test_path": "research/solana/pipeline/tests/test_validblocks_e1064_scope.py",
+    "test_sha256": "0492703b67de1217af62ee8efbca812efdca4f9911cdc695e5a58f296f7855b6"
+  },
+  "focused_test_run": {
+    "command": "python -m unittest test_validblocks_e1064_scope test_validator_sidecar_full -v",
+    "result": "PASS",
+    "tests_run": 11
+  }
+}

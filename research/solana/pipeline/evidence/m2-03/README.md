@@ -461,3 +461,11 @@ complete assigned-leader source for the required frame and resolution of e1064
 ## e1064 full-range block-presence attempt (2026-11-14)
 
 A new metadata-only 10,000-slot chunked `getBlocks` attempt did not receive its first response before manual cancellation after more than 150 seconds. No chunk, report, or checkpoint was produced, and no second run or full-range independent check was started. The −590 difference between Old Faithful and ValidBlocks remains unresolved. The utility and exact scope/limitations are documented in [the attempt report](e1064-block-presence-attempt-20261114.md); this is not a completed data result.
+
+## e1064 ValidBlocks count-scope recheck (2026-11-14)
+
+A manual PowerShell check and a scripted capture queried only the e1064 epoch catalog and page 1 of the ValidBlocks block list. Both reported 430,364 blocks. The `/blocks-live` response was byte-identical across the two checks; `/blocks-epochs` response hashes differed, although the e1064 row's bounds/count/sealed/live values matched. Do not treat the catalog payloads as byte-identical.
+
+The local Old Faithful index contains 430,954 in-epoch block-slot rows and one preceding boundary row (the full file has 430,955 unique rows). The count delta remains **−590 and unexplained**. Only 500 of 430,364 reported provider rows were returned on page 1 (861 pages reported); no full pagination was done. The counts do not establish skipped slots or identify which source accounts for the difference.
+
+The [cross-check report](validblocks-e1064-count-scope-20261114.md) includes both run summaries, response and index hashes, scope, QC and reproduction instructions (SHA-256 `d4c646fc64dce149be8e441bd3d2eb4c698fca485aa32414ef9443a69221e0c6`). The machine-readable [JSON comparison](validblocks-e1064-recheck-crosscheck-20261114.json) has SHA-256 `96d9d0596ee105c730ef48a45b7b5525d4b562f7d583767475ee447d73e085d4`; the scripted capture JSON SHA-256 is `731816bf35518c925b470546745fb148cc303bde0570f35a935b48fbbecb38a8`. The probe script SHA-256 is `e93d5f1be68aba3225c730b7ab48869b6eefb8aca69d99da7b54d1084274bf94`. Focused tests passed **11/11**. No RPC, CAR, block body, snapshot, or HPC was used. M2-03 remains **Chờ kiểm chứng**; e1020/e1024 assigned-leader maps and the e1064 discrepancy are still open.

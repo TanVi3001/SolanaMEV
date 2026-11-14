@@ -1,0 +1,73 @@
+{
+  "captured_at_utc": "2026-11-14T13:28:15Z",
+  "comparison": {
+    "blocks_epochs_matches_blocks_live": true,
+    "discrepancy_explained": false,
+    "interpretation": "This is a count difference between ValidBlocks stored block metadata and the Old Faithful in-epoch slot index. It does not establish 590 skipped slots, chain omissions, or a causal event.",
+    "validblocks_minus_old_faithful_in_epoch": -590
+  },
+  "epoch_range": {
+    "end_slot_exclusive": 460080000,
+    "epoch": 1064,
+    "start_slot": 459648000
+  },
+  "old_faithful_index": {
+    "bytes": 4309550,
+    "duplicate_rows": 0,
+    "in_epoch_block_slots": 430954,
+    "max_slot": 460079999,
+    "min_slot": 459647999,
+    "outside_epoch_boundary_rows": 1,
+    "path": "research/solana/data/raw/epoch=1064/epoch-1064.slots.txt",
+    "rows": 430955,
+    "sha256": "8ce76822263b3e85d344628fc13ddd644c42d3d888cdb2ad8dc8a808289f9841",
+    "unique_slots": 430955
+  },
+  "requests": {
+    "blocks_epochs": {
+      "http_status": 200,
+      "response_bytes": 16747,
+      "response_sha256": "d2a215e0bffaec5ca3035c637797981c5e55d8ee407826fed5cbb8c9b11037d0",
+      "url": "https://dashboards.validblocks.com/api/blocks-epochs"
+    },
+    "blocks_live_page_1": {
+      "http_status": 200,
+      "response_bytes": 177632,
+      "response_sha256": "0e3a9d147e53d3cfa55719d698ebb892b05dee1bb50fd862b55a78c9735a1a1a",
+      "url": "https://dashboards.validblocks.com/api/blocks-live?epoch=1064&page=1&limit=5000"
+    }
+  },
+  "run_label": "bounded scripted capture",
+  "schema_version": "solanamev.m2_03.validblocks_e1064_scope.v1",
+  "scope_limits": [
+    "Only the epoch catalog and one blocks-live page were requested; no full API pagination was performed.",
+    "No Solana RPC, CAR, block body, snapshot, or HPC was used.",
+    "No raw API response body was saved; byte counts and SHA-256 digests are recorded.",
+    "The Old Faithful index is local-only and remains excluded from Git."
+  ],
+  "source_documentation": {
+    "old_faithful_files": "https://docs.old-faithful.net/references/of1-files",
+    "validblocks_api": "https://dashboards.validblocks.com/api-docs"
+  },
+  "validblocks_blocks_live": {
+    "epoch": 1064,
+    "first_slot": 460079999,
+    "implied_page_size_from_total_pages": 500,
+    "last_slot": 460079497,
+    "page": 1,
+    "requested_limit": 5000,
+    "response_rows_below_requested_limit": true,
+    "returned_rows": 500,
+    "total_blocks": 430364,
+    "total_blocks_all": 430364,
+    "total_pages": 861
+  },
+  "validblocks_epoch_catalog": {
+    "epoch": 1064,
+    "last_slot": 460079999,
+    "live": false,
+    "sealed": true,
+    "start_slot": 459648000,
+    "total_blocks": 430364
+  }
+}
