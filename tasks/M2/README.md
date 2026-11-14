@@ -4,6 +4,8 @@
 
 This page mirrors the M2 task order in Notion. “Chờ kiểm chứng” means a local artifact exists but a research or infrastructure gate is still open; it is not a completion claim.
 
+**Latest acceptance checkpoint (2026-11-14, repository HEAD `9abf1e6`):** M2 remains **2/6 complete**. The latest M2-06 sequential evidence supersedes older overview counts below: 14 bounded M2 ranges, 70 Parquets, and 421,498 registered candidate instructions across 143 protocol/product groups. These are still pilot/QC results, not full Tier-A/B coverage. See the [M2 status audit](../../research/solana/pipeline/evidence/m2-acceptance/M2_STATUS_AUDIT_20261114.md) and [final GO/NO-GO](../../research/solana/pipeline/evidence/m2-acceptance/M2_FINAL_GO_NO_GO_20261114.md).
+
 | ID | Subtask | Status | Verified output | Notion |
 |---|---|---|---|
 | M2-03 | Lấy leader schedule mỗi epoch | Chờ kiểm chứng | Source/export pilot for epochs 1037, 1053, 1064; 1,296,000 schedule rows. External provider sample: 849/849 producer identities match; e1064 provider block total is 590 below Old Faithful slot-index count. Epochs 1020/1024 and final window selection remain unresolved. [Evidence](../../research/solana/pipeline/evidence/m2-03/README.md) | [Open](https://app.notion.com/p/41696678cf8c81ebb0ebdf35235b094f) |
@@ -46,3 +48,9 @@ The saved-artifact QC was run twice and the reports are semantically identical e
 The added DEX decoder scan verifies 368,783 registered candidate instruction rows across 13 ranges and 133 range/product groups. Only Raydium CPMM produced decoded rows in these pilots. CPMM decode yield was 176/327 (53.822630%) for M2-01, 414/795 (52.075472%) for M2-02 sample clusters, and 860/1,197 (71.846282%) for buffers. These are decoder yields on observed registered candidates, not DEX/pool-universe coverage. The decoded CPMM rows had no missing pool, mint, or amount fields. Unsupported candidates from other observed products are not evidence of no swaps.
 
 M2-06 remains **Chờ kiểm chứng**: full Tier-A ranges/Parquets and the full 40-epoch Tier-B sample remain at zero; the DEX/pool denominator is incomplete; Dune is view-only with no export. Public RPC spot checks are not called Dune results. The unit suite passed 33/33 twice, and Table 2 and DEX outputs were byte-identical across the two runs. See the [M2-06 sequential evidence](../../research/solana/pipeline/evidence/m2-06/m2-06-sequential-verification-20261114.json) and [evidence note](../../research/solana/pipeline/evidence/m2-06/README.md).
+
+## Latest M2 acceptance addendum (2026-11-14)
+
+The later local M2-06 validation reports 14 bounded M2 ranges, 70 M2 Parquets, 421,498 registered candidate instructions, and 143 protocol/product groups; both output runs were byte-identical and the 43-test suite passed twice. Full Tier-A/Tier-B data, complete DEX/pool denominator, and a Dune export are still absent. The local and GitHub branch were at `9abf1e603c5317f49fc697b4b330084a15c619c8` before this addendum; Notion's parent output still pointed at an older checkpoint. The M2 status remains 2/6, and no M2 status was changed.
+
+The targeted e1064 metadata-only full-range RPC attempt did not return its first 10,000-slot chunk before manual cancellation. It created no dataset or completed chunk, so the `−590` ValidBlocks/Old Faithful discrepancy remains unresolved. See the [attempt report](../../research/solana/pipeline/evidence/m2-03/e1064-block-presence-attempt-20261114.md).

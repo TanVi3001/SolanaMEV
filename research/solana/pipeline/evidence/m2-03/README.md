@@ -389,3 +389,7 @@ and its checksummed JSON (SHA-256
 PowerShell independent check passed twice; its report hash is
 `4d37e27a12ee9d0d299b91f5bdb2280244b353bde114b2c3cebac4d8ac77bb38`. This is a bounded source review, not an exhaustive
 survey; M2-03 remains **BLOCKED / Chờ kiểm chứng**.
+
+## e1064 full-range block-presence attempt (2026-11-14)
+
+A new metadata-only 10,000-slot chunked `getBlocks` attempt did not receive its first response before manual cancellation after more than 150 seconds. No chunk, report, or checkpoint was produced, and no second run or full-range independent check was started. The −590 difference between Old Faithful and ValidBlocks remains unresolved. The utility and exact scope/limitations are documented in [the attempt report](e1064-block-presence-attempt-20261114.md); this is not a completed data result.

@@ -1,0 +1,65 @@
+{
+  "schema_version": "solanamev.m2.final_go_no_go.v1",
+  "as_of_date": "2026-11-14",
+  "repository": "TanVi3001/SolanaMEV",
+  "base_head": "9abf1e603c5317f49fc697b4b330084a15c619c8",
+  "m2_status": "IN_PROGRESS",
+  "completed_subtasks": 2,
+  "total_subtasks": 6,
+  "go_for_m3": false,
+  "notion_status_transitions_made": false,
+  "subtasks": {
+    "M2-01": {"notion_status": "Chờ kiểm chứng", "classification": "BLOCKED", "bounded_pilot_pass": true, "full_tier_a_complete": false},
+    "M2-02": {"notion_status": "Chờ kiểm chứng", "classification": "BLOCKED", "bounded_pilot_pass": true, "full_tier_b_complete": false},
+    "M2-03": {"notion_status": "Chờ kiểm chứng", "classification": "BLOCKED", "verified_full_mapping": false, "e1064_delta_unresolved": -590},
+    "M2-04": {"notion_status": "Hoàn thành", "classification": "VERIFIED_COMPLETE", "accepted_scope_complete": true},
+    "M2-05": {"notion_status": "Hoàn thành", "classification": "VERIFIED_COMPLETE", "accepted_scope_complete": true},
+    "M2-06": {"notion_status": "Chờ kiểm chứng", "classification": "BLOCKED", "bounded_qc_pass": true, "full_scope_qc_complete": false}
+  },
+  "resource_gate": {
+    "e_free_bytes_at_review": 29507321856,
+    "one_full_epoch_raw_plus_parquet_estimate_bytes": 818836448490,
+    "hpc_quota_access_verified": false
+  },
+  "alpenglow_vote_nonvote_pilot": {
+    "requested_slots_each_side": 128,
+    "pre": {
+      "produced_blocks": 124,
+      "raw_transactions": 120969,
+      "raw_transactions_per_produced_block": 975.55645161,
+      "vote_transactions": 80585,
+      "vote_transactions_per_produced_block": 649.87903226,
+      "nonvote_transactions": 40384,
+      "nonvote_transactions_per_produced_block": 325.67741935,
+      "nonvote_failure_rate_percent": 23.07844691
+    },
+    "post": {
+      "produced_blocks": 120,
+      "raw_transactions": 52516,
+      "raw_transactions_per_produced_block": 437.63333333,
+      "vote_transactions": 0,
+      "nonvote_transactions": 52516,
+      "nonvote_transactions_per_produced_block": 437.63333333,
+      "nonvote_failure_rate_percent": 39.14045243
+    },
+    "legacy_vote_discriminants_recognized": [2, 6, 8, 9, 12, 13, 14, 15],
+    "only_discriminant_observed_in_pilot": 14,
+    "interpretation": "Descriptive bounded feasibility result; not a causal or population estimate."
+  },
+  "e1064_full_range_rpc_attempt": {
+    "range_start_inclusive": 459648000,
+    "range_end_exclusive": 460080000,
+    "planned_chunk_size": 10000,
+    "completed_chunks": 0,
+    "run1_status": "INCOMPLETE_MANUALLY_CANCELLED_BEFORE_FIRST_RESPONSE",
+    "run2_status": "NOT_RUN",
+    "independent_full_range_check": "NOT_RUN",
+    "raw_rpc_slot_lists_persisted": false
+  },
+  "files": [
+    "M2_STATUS_AUDIT_20261114.md",
+    "M2_FINAL_GO_NO_GO_20261114.md",
+    "M2_FINAL_GO_NO_GO_20261114.json",
+    "../m2-03/e1064-block-presence-attempt-20261114.md"
+  ]
+}
