@@ -1,0 +1,183 @@
+{
+  "schema_version": "solanamev.m2_01.tier_a_draft_alternatives.v1",
+  "created_at": "2026-11-14",
+  "status": "DRAFT_NOT_APPROVED",
+  "purpose": "Planning alternatives for research-group review. This file is not executable and does not select a study scope.",
+  "selected_option": null,
+  "full_epoch_collection_authorized": false,
+  "full_car_download_authorized": false,
+  "hpc_job_authorized_or_submitted": false,
+  "decision_gates": {
+    "s01_status": "Chờ kiểm chứng",
+    "window_and_estimand_approved": false,
+    "bam_validator_adoption": "UNKNOWN",
+    "s05_access_and_quota_verified": false
+  },
+  "epoch_schedule": {
+    "slots_per_normal_epoch": 432000,
+    "first_normal_epoch": 0,
+    "first_normal_slot": 0,
+    "range_convention": "start_inclusive_end_exclusive"
+  },
+  "cost_basis": {
+    "source_path": "research/solana/validation/m1-05-storage-measurement-20261113.json",
+    "source_sha256": "62306dbee22247130db4d54f6ffeb39ac6d26133f4fc8c730e4bef4fe7706b5c",
+    "method": "Linear extrapolation from a measured 2,000-slot M1 pilot with provisional 25% margin.",
+    "per_epoch_raw_plus_parquet_with_margin_bytes": 818836448490,
+    "per_epoch_parquet_only_with_margin_bytes": 341667764280,
+    "is_measured_full_epoch_output": false,
+    "limitations": [
+      "Not an observed M2 full-epoch size or scratch peak.",
+      "Does not include a local full-CAR copy; current source supports HTTP Range.",
+      "Activity, serialized block size, and compression vary by epoch."
+    ]
+  },
+  "current_local_capacity": {
+    "measured_at": "2026-11-14",
+    "filesystem": "E:",
+    "free_bytes": 30578343936,
+    "smallest_preflighted_car_bytes": 465879819491,
+    "per_epoch_projection_to_free_ratio": 26.78,
+    "local_full_epoch_retention": "NO_GO"
+  },
+  "verified_milestones_and_candidate_windows": [
+    {
+      "id": "slot_time_350ms",
+      "gate": {"epoch": 1019, "slot": 440208000},
+      "effect": {"epoch": 1020, "slot": 440640000},
+      "pre": {"epoch": 1019, "start": 440208000, "end": 440640000, "nominal_slots": 432000, "source_preflight": "NOT_CHECKED"},
+      "post": {"epoch": 1020, "start": 440640000, "end": 441072000, "nominal_slots": 432000, "source_preflight": "METADATA_HEADER_INDEX_ONLY", "indexed_block_slots": 431527, "slots_without_index_entry": 473, "full_epoch_collected": false},
+      "existing_pilot": {"start": 440640000, "end": 440640128, "slots": 128, "side": "post_only", "run1_run2_verified": true}
+    },
+    {
+      "id": "slot_time_300ms",
+      "gate": {"epoch": 1023, "slot": 441936000},
+      "effect": {"epoch": 1024, "slot": 442368000},
+      "pre": {"epoch": 1023, "start": 441936000, "end": 442368000, "nominal_slots": 432000, "source_preflight": "NOT_CHECKED"},
+      "post": {"epoch": 1024, "start": 442368000, "end": 442800000, "nominal_slots": 432000, "source_preflight": "METADATA_HEADER_INDEX_ONLY", "indexed_block_slots": 431649, "slots_without_index_entry": 351, "full_epoch_collected": false},
+      "existing_pilot": null
+    },
+    {
+      "id": "slot_time_250ms",
+      "gate": {"epoch": 1036, "slot": 447552000},
+      "effect": {"epoch": 1037, "slot": 447984000},
+      "pre": {"epoch": 1036, "start": 447552000, "end": 447984000, "nominal_slots": 432000, "source_preflight": "NOT_CHECKED"},
+      "post": {"epoch": 1037, "start": 447984000, "end": 448416000, "nominal_slots": 432000, "source_preflight": "METADATA_HEADER_INDEX_ONLY", "indexed_block_slots": 431792, "slots_without_index_entry": 208, "full_epoch_collected": false},
+      "existing_pilot": null
+    },
+    {
+      "id": "slot_time_200ms",
+      "gate": {"epoch": 1052, "slot": 454464000},
+      "effect": {"epoch": 1053, "slot": 454896000},
+      "pre": {"epoch": 1052, "start": 454464000, "end": 454896000, "nominal_slots": 432000, "source_preflight": "NOT_CHECKED"},
+      "post": {"epoch": 1053, "start": 454896000, "end": 455328000, "nominal_slots": 432000, "source_preflight": "METADATA_HEADER_INDEX_ONLY", "indexed_block_slots": 431893, "slots_without_index_entry": 107, "full_epoch_collected": false},
+      "existing_pilot": null
+    },
+    {
+      "id": "alpenglow_consensus_handoff",
+      "gate": {"epoch": 1064, "slot": 459648000},
+      "consensus_handoff_slot": 459653000,
+      "pre_epoch": {"epoch": 1063, "start": 459216000, "end": 459648000, "nominal_slots": 432000, "source_preflight": "NOT_CHECKED"},
+      "transition_epoch": {"epoch": 1064, "start": 459648000, "end": 460080000, "nominal_slots": 432000, "source_preflight": "METADATA_HEADER_INDEX_ONLY", "indexed_block_slots": 430954, "slots_without_index_entry": 1046, "full_epoch_collected": false, "note": "Includes 5,000 slots between gate and consensus handoff; not a pure post-handoff epoch."},
+      "existing_handoff_pilot": {"start": 459652872, "end": 459653128, "slots": 256, "pre_slots": 128, "post_slots": 128, "present_blocks": 244, "index_accounted_skips": 12, "fetch_errors": 0, "already_collected": true}
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "FIVE_VERIFIED_EFFECT_EPOCHS",
+      "selected": false,
+      "epochs": [1020, 1024, 1037, 1053, 1064],
+      "nominal_slots": 2160000,
+      "indexed_block_slots_known": 2157815,
+      "unindexed_slots_not_classified_as_skips": 2185,
+      "coverage_note": "Only the effect/transition epochs; no pre/post pairs. e1064 is mixed around handoff.",
+      "projected_raw_plus_parquet_with_margin_bytes": 4094182242450,
+      "projected_raw_plus_parquet_decimal_gb": 4094.182,
+      "projected_parquet_only_with_margin_bytes": 1708338821400,
+      "projected_parquet_only_decimal_gb": 1708.339,
+      "status": "DRAFT_NOT_APPROVED_NOT_COLLECTED"
+    },
+    {
+      "id": "FOUR_SLOT_TIME_ADJACENT_PAIRS",
+      "selected": false,
+      "epochs": [1019, 1020, 1023, 1024, 1036, 1037, 1052, 1053],
+      "nominal_slots": 3456000,
+      "pre_epochs_source_preflighted": false,
+      "known_indexed_block_slots_in_effect_epochs": 1726861,
+      "coverage_note": "All four pre epochs need source metadata/index preflight after approval; no pre-epoch block-coverage count is asserted.",
+      "projected_raw_plus_parquet_with_margin_bytes": 6550691587920,
+      "projected_raw_plus_parquet_decimal_gb": 6550.692,
+      "projected_parquet_only_with_margin_bytes": 2733342114240,
+      "projected_parquet_only_decimal_gb": 2733.342,
+      "status": "DRAFT_NOT_APPROVED_NOT_COLLECTED"
+    },
+    {
+      "id": "ALPENGLOW_ADJACENT_EPOCH_PAIR",
+      "selected": false,
+      "epochs": [1063, 1064],
+      "nominal_slots": 864000,
+      "pre_epoch_source_preflighted": false,
+      "known_indexed_block_slots": 430954,
+      "coverage_note": "e1064 contains 5,000 pre-handoff slots following the feature gate.",
+      "projected_raw_plus_parquet_with_margin_bytes": 1637672896980,
+      "projected_raw_plus_parquet_decimal_gb": 1637.673,
+      "projected_parquet_only_with_margin_bytes": 683335528560,
+      "projected_parquet_only_decimal_gb": 683.336,
+      "status": "DRAFT_NOT_APPROVED_NOT_COLLECTED"
+    },
+    {
+      "id": "COMBINED_ADJACENT_PAIRS",
+      "selected": false,
+      "epochs": [1019, 1020, 1023, 1024, 1036, 1037, 1052, 1053, 1063, 1064],
+      "nominal_slots": 4320000,
+      "pre_epochs_source_preflighted": false,
+      "known_indexed_block_slots_in_effect_epochs": 2157815,
+      "coverage_note": "Five pre epochs need metadata/index preflight after approval. These are alternatives, not an approved joint sample.",
+      "projected_raw_plus_parquet_with_margin_bytes": 8188364484900,
+      "projected_raw_plus_parquet_decimal_gb": 8188.364,
+      "projected_parquet_only_with_margin_bytes": 3416677642800,
+      "projected_parquet_only_decimal_gb": 3416.678,
+      "status": "DRAFT_NOT_APPROVED_NOT_COLLECTED"
+    },
+    {
+      "id": "ALPENGLOW_HANDOFF_256_EXISTING_PILOT",
+      "selected": false,
+      "tier_a_full_epoch": false,
+      "epoch": 1064,
+      "start": 459652872,
+      "end": 459653128,
+      "nominal_slots": 256,
+      "present_blocks": 244,
+      "index_accounted_skips": 12,
+      "additional_collection_planned": false,
+      "measured_raw_range_including_index_bytes": 150822787,
+      "measured_derived_run_bytes": 106622152,
+      "measured_combined_bytes_for_recorded_run": 257444939,
+      "coverage_note": "Existing pilot can be reused. A wider boundary window needs a group-approved width and new estimate.",
+      "status": "EXISTING_BOUNDED_PILOT_ONLY"
+    }
+  ],
+  "bam_candidate": {
+    "epoch": 854,
+    "start": 368928000,
+    "end": 369360000,
+    "source_preflight": "METADATA_HEADER_INDEX_ONLY",
+    "panel_bam_connected": 0,
+    "panel_bam_disconnected": 0,
+    "panel_bam_unknown": 699,
+    "validator_adoption_start": "UNKNOWN",
+    "assignment": "DO_NOT_ASSIGN_TREATED_OR_CONTROL_WITHOUT_INDEPENDENT_ADOPTION_EVIDENCE_AND_APPROVAL"
+  },
+  "interpretation_limits": [
+    "Nominal slot coverage is not produced-block coverage.",
+    "A slot without an index entry is not automatically a skipped slot.",
+    "Pre-epoch CAR sizes and index coverage are not in the current source preflight; no mirror-size estimate is asserted for them.",
+    "All full-epoch storage numbers are planning projections, not measured M2 output or HPC quota."
+  ],
+  "source_checksums": [
+    {"path": "research/solana/validation/protocol-timeline-20261113.json", "sha256": "555b3ed73040054de6d3e9738f01456e2e268c32152c6645e3f3059904bb7423"},
+    {"path": "research/solana/validation/research-window-proposal-20261114.json", "sha256": "e2a4f99c81c08d874ba3ac55b9fd609c5c77e50b6e7f1640c555a34161e25df5"},
+    {"path": "research/solana/pipeline/evidence/m2-01/source-preflight-20261113.json", "sha256": "5088010a32d750530a0d7eeace568fd31c47538b64681c7f287530091142bca8"},
+    {"path": "research/solana/validation/m1-05-storage-measurement-20261113.json", "sha256": "62306dbee22247130db4d54f6ffeb39ac6d26133f4fc8c730e4bef4fe7706b5c"}
+  ]
+}

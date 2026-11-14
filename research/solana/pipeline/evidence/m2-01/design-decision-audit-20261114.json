@@ -1,0 +1,108 @@
+{
+  "schema_version": "solanamev.m2_01.design_decision_audit.v1",
+  "reviewed_at": "2026-11-14",
+  "repository_head_reviewed": "55ff8d5dab8878614f8bb6de0811c490db9325d0",
+  "github_main_matched_reviewed_head": true,
+  "notion": {
+    "m2_01_page": "https://app.notion.com/p/41696678cf8c81a1b6aafe6454935450",
+    "m2_01_status": "Chờ kiểm chứng",
+    "m2_01_dod_preserved": true,
+    "s01_page": "https://app.notion.com/p/41696678cf8c81009aa6e46365d04491",
+    "s01_status": "Chờ kiểm chứng",
+    "bam_adoption": "UNKNOWN"
+  },
+  "dod_audit": [
+    {
+      "criterion": "Có dataset Tier-A thật và mô tả chính xác cửa sổ cho mỗi mốc.",
+      "accepted_technical_evidence": [
+        "Finalized-mainnet evidence verifies four slot-time effect slots and the Alpenglow gate/handoff.",
+        "Six source metadata/header/index preflights passed.",
+        "An e1020 128-slot post-side pilot and an Alpenglow 256-slot handoff pilot have repeated-run evidence."
+      ],
+      "missing_research_decisions": [
+        "No final pre/post window or estimand is approved.",
+        "BAM validator treatment start is unknown; e854 cannot be assigned treated/control."
+      ],
+      "capacity_blocker": "No full-epoch Tier-A data collected. M1-05 projection is 818836448490 bytes raw+Parquet per epoch with 25% margin; E: free at review was 30578343936 bytes. S-05 access/quota is unverified.",
+      "status": "NOT_MET"
+    },
+    {
+      "criterion": "Có completeness/provenance report và gắn cờ khoảng thiếu.",
+      "accepted_technical_evidence": [
+        "Bounded-pilot manifests, QC, checkpoint, Parquet rows and hashes reconcile.",
+        "Public-RPC spot-checks passed 3/3 for each bounded pilot."
+      ],
+      "missing_research_decisions": [
+        "The final sample frame and rules for missing, skipped and failed data are not approved."
+      ],
+      "capacity_blocker": "No whole-window completeness report can be produced before approved Tier-A windows are collected; local full-epoch retention is NO_GO.",
+      "status": "NOT_MET_FOR_FULL_TIER_A"
+    }
+  ],
+  "existing_pilot_review": {
+    "e1020": {
+      "scope": {"epoch": 1020, "start_inclusive": 440640000, "end_exclusive": 440640128, "slots": 128, "side": "post_only"},
+      "runs": 2,
+      "both_complete": true,
+      "blocks_per_run": 128,
+      "transactions_per_run": 187917,
+      "instructions_per_run": 869898,
+      "registered_dex_candidates_per_run": 52715,
+      "decoded_swaps_per_run": 73,
+      "fetch_qc_errors_per_run": 0,
+      "duplicate_signatures_per_run": 0,
+      "parquet_semantic_equality": "All five Parquets have equal rows and schemas; 0 mismatched row fingerprints.",
+      "parquet_byte_identity": "Only errors.parquet was byte-identical; four files had differing binary hashes despite row-level equality.",
+      "public_rpc_spot_check": {"verified": 3, "sampled": 3, "mismatches": 0, "independence_limit": "Different read path from Old Faithful, same public network; not a second RPC provider."},
+      "full_car_body_downloaded_or_hash_recomputed": false,
+      "conclusion": "Sufficient evidence for this bounded engineering slice; no rerun needed. Not a pre/post design or full Tier-A evidence."
+    },
+    "alpenglow": {
+      "scope": {"epoch": 1064, "start_inclusive": 459652872, "end_exclusive": 459653128, "slots": 256, "pre_slots": 128, "post_slots": 128},
+      "runs": 2,
+      "both_complete": true,
+      "present_blocks_per_run": 244,
+      "index_accounted_skips_per_run": 12,
+      "fetch_qc_errors_per_run": 0,
+      "transactions_per_run": 173485,
+      "instructions_per_run": 680831,
+      "decoded_swaps_per_run": 176,
+      "all_five_parquets_byte_identical_between_runs": true,
+      "public_rpc_spot_check": {"verified": 3, "sampled": 3, "mismatches": 0},
+      "limitations": [
+        "Explorer review pending.",
+        "Full CAR body and full-CAR SHA-256 were not downloaded/recomputed.",
+        "Decoder has unsupported/failed candidates; decoded rows are not ground truth."
+      ],
+      "conclusion": "Sufficient evidence for this bounded engineering slice; no rerun needed. Does not satisfy full Tier-A DoD."
+    }
+  },
+  "capacity": {
+    "e_free_bytes_at_review": 30578343936,
+    "projected_raw_plus_parquet_per_epoch_with_margin_bytes": 818836448490,
+    "projection_basis": "Linear extrapolation from a measured M1 2,000-slot pilot; not a measured M2 full epoch.",
+    "local_full_epoch_status": "NO_GO",
+    "full_car_downloaded_for_this_review": false,
+    "hpc_used": false
+  },
+  "reviewed_source_checksums": [
+    {"path": "research/solana/validation/protocol-timeline-20261113.json", "sha256": "555b3ed73040054de6d3e9738f01456e2e268c32152c6645e3f3059904bb7423"},
+    {"path": "research/solana/validation/research-window-proposal-20261114.json", "sha256": "e2a4f99c81c08d874ba3ac55b9fd609c5c77e50b6e7f1640c555a34161e25df5"},
+    {"path": "research/solana/validation/m1-05-storage-measurement-20261113.json", "sha256": "62306dbee22247130db4d54f6ffeb39ac6d26133f4fc8c730e4bef4fe7706b5c"},
+    {"path": "research/solana/pipeline/evidence/m2-01/source-preflight-20261113.json", "sha256": "5088010a32d750530a0d7eeace568fd31c47538b64681c7f287530091142bca8"},
+    {"path": "research/solana/pipeline/evidence/m2-01/alpenglow-boundary-pilot-20261113.json", "sha256": "802548846081c03a9989502b0264b2edb6020a5300f5619a03f0690917156c98"},
+    {"path": "research/solana/pipeline/evidence/m2-01/m2-01-rerun-verification-20261114.json", "sha256": "8df3deff0e9a002481afac7b6e09cb879f961bfa9a961e142960d1e57b981880"},
+    {"path": "research/solana/pipeline/evidence/m2-01/m2-01-boundary-pilot-verification-e1020-20261114.json", "sha256": "ea295c9f7500165933d8a53607563890548c328bd39a7f30d6e726db19bd1495"},
+    {"path": "research/solana/pipeline/evidence/m2-01/m2-01-rpc-spotcheck-e1020-20261114.json", "sha256": "8e12086779e94781b7afa1ffba98ec272dfbbb19df2e661e8a1313dd1d409bd2"},
+    {"path": "research/solana/pipeline/evidence/m2-01/m2-01-rpc-spotcheck-retry-20261114.json", "sha256": "0f02aa899e648f77fe4cef12bd344f2a357a3ce8235e2bc88221b0b0c98720a1"}
+  ],
+  "work_performed": {
+    "preflight_rerun": false,
+    "pilot_or_test_rerun": false,
+    "new_data_collected": false,
+    "full_epoch_or_full_car_downloaded": false,
+    "hpc_used": false,
+    "other_task_changed": false
+  },
+  "overall_m2_01_status": "Chờ kiểm chứng"
+}
