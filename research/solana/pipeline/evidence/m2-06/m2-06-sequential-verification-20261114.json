@@ -1,0 +1,154 @@
+{
+  "schema_version": "solanamev.m2_06.sequential_verification.v1",
+  "date": "2026-11-14",
+  "task": "M2-06 QC dữ liệu theo epoch/slot range",
+  "result": "PARTIAL_BLOCKED",
+  "notion_status": "Chờ kiểm chứng",
+  "parent_m2_status": "Đang làm",
+  "acceptance": {
+    "table_2_for_available_pilots": "PASS: CSV, JSON, Markdown and SHA-256 sidecars created.",
+    "quality_manifest_per_range": "PASS for currently saved pilots: 14 QC rows (1 M1 baseline, 1 M2-01, 4 M2-02 sample, 8 M2-02 buffers); all 13 M2 ranges reconciled to candidate Parquets.",
+    "traceability_and_missingness": "PASS for saved pilot artifacts: 65 M2 Parquets verified by hash, byte size and metadata row count; decoder outcomes reconcile by range.",
+    "dex_decode_coverage": "PASS for registered DEX/curve instruction candidates in the 13 bounded M2 ranges; per-range and protocol/product tables produced.",
+    "full_tier_a_tier_b_completeness": "BLOCKED: zero full-epoch Tier-A ranges/Parquets and zero full-sample Tier-B ranges/Parquets.",
+    "dune_comparison": "BLOCKED: Dune is view-only and has no query export. Public RPC spot checks are not reported as Dune.",
+    "status_reason": "Keep Chờ kiểm chứng; full M2 data, a complete DEX/pool denominator and a Dune export remain unavailable."
+  },
+  "runs": {
+    "qc_run_1": {
+      "report": "m2-06-data-quality-20261114-sequential-r1.json",
+      "report_sha256": "73df88f641e5cecd2dc44be7f4b1356d93065780bf48415aa9ad559ac998e755",
+      "range_csv_sha256": "6567883a70f9c207faa2fcd8d7ee4f17a2c496b8732e9d64dfd4f328629a66bf"
+    },
+    "qc_run_2": {
+      "report": "m2-06-data-quality-20261114-sequential-r2.json",
+      "report_sha256": "75080fbb3abe6553d46b3da06dea16be69069da83ea06fcc03fbc7ddd1a35a28",
+      "range_csv_sha256": "6567883a70f9c207faa2fcd8d7ee4f17a2c496b8732e9d64dfd4f328629a66bf"
+    },
+    "qc_reports_equal_except_generated_at_utc": true,
+    "table2_csv_sha256_both_runs": "e86c8ae784e0c1ae1db7b782166add5b4b1078c0bedd15df3ed276f97f82d2d2",
+    "table2_markdown_sha256_both_runs": "ad656d1358fd48b8b67116b0ddb27e4f58a9b24073966d9581bed961e8b53083",
+    "table2_json_sha256_both_runs": "9109b89c82e90d10f8c731dc4876213c53648261b6ef83394454d813aab4b937",
+    "dex_csv_sha256_both_runs": "63f61459bb9d7708dc1bfe8979fa801fa3e6029e4637534567d971810072dbaf",
+    "dex_markdown_sha256_both_runs": "f598c0a45e3c5a4cd86edef259e7118aef8548ac4bbd1abee191ee76c97156e7",
+    "dex_json_sha256_both_runs": "05974604fe2201736efcef75edd73af2eec7ab655bf94d86814cdd47bbf596ab",
+    "unit_tests": {
+      "command": "python -m unittest test_m2_06_dex_decode test_m2_06_table2 test_tier_b_pilot test_leader_schedule",
+      "runtime": "Existing SolMEVBuilder Apptainer SIF; no rebuild",
+      "run_1": {"passed": 33, "failed": 0},
+      "run_2": {"passed": 33, "failed": 0}
+    }
+  },
+  "independent_check": {
+    "method": "Separate PowerShell aggregation of the range CSVs and checksum verification; did not call the Table 2 or DEX aggregation functions.",
+    "quality_range_rows": 14,
+    "table2_aggregate_rows": 4,
+    "m2_ranges_scanned": 13,
+    "dex_range_protocol_product_rows": 133,
+    "candidate_instruction_rows_reconciled": 368783,
+    "range_qc_comparisons": "13/13 match candidate and all five decode outcome counts",
+    "table2_m2_role_comparisons": "3/3 match candidate and all decode outcome totals",
+    "decode_outcome_reconciliation_errors": 0,
+    "all_rerun_output_checksums_match": true,
+    "verified_m2_parquet_files": 65,
+    "full_tier_a_ranges_and_parquets": 0,
+    "full_tier_b_ranges_and_parquets": 0,
+    "m2_01_manifest_digest_erratum": "verified_erratum; unresolved mismatches=0",
+    "dune_comparison_available": false,
+    "complete_dex_pool_universe": "not assessed; no complete denominator is available"
+  },
+  "dex_decode_by_role": [
+    {
+      "dataset_role": "M2-01 Alpenglow bounded pilot (not full-epoch Tier A)",
+      "ranges": 1,
+      "candidate_instructions": 60986,
+      "decoded": 176,
+      "unsupported": 60659,
+      "failed": 140,
+      "unknown": 0,
+      "out_of_scope": 11,
+      "overall_registered_candidate_yield_percent": 0.288591
+    },
+    {
+      "dataset_role": "M2-02 Tier-B sampled pilot",
+      "ranges": 4,
+      "candidate_instructions": 97238,
+      "decoded": 414,
+      "unsupported": 96443,
+      "failed": 246,
+      "unknown": 77,
+      "out_of_scope": 58,
+      "overall_registered_candidate_yield_percent": 0.425759
+    },
+    {
+      "dataset_role": "M2-02 Tier-B boundary buffer pilot",
+      "ranges": 8,
+      "candidate_instructions": 210559,
+      "decoded": 860,
+      "unsupported": 209362,
+      "failed": 266,
+      "unknown": 4,
+      "out_of_scope": 67,
+      "overall_registered_candidate_yield_percent": 0.408437
+    }
+  ],
+  "raydium_cpmm_decode_by_role": [
+    {
+      "dataset_role": "M2-01 Alpenglow bounded pilot (not full-epoch Tier A)",
+      "ranges": 1,
+      "candidate_instructions": 327,
+      "decoded": 176,
+      "failed": 140,
+      "unknown": 0,
+      "out_of_scope": 11,
+      "decoded_candidate_percent": 53.82263,
+      "decoded_rows_missing_pool_input_mint_output_mint_or_amount": 0
+    },
+    {
+      "dataset_role": "M2-02 Tier-B sampled pilot",
+      "ranges": 4,
+      "candidate_instructions": 795,
+      "decoded": 414,
+      "failed": 246,
+      "unknown": 77,
+      "out_of_scope": 58,
+      "decoded_candidate_percent": 52.075472,
+      "decoded_rows_missing_pool_input_mint_output_mint_or_amount": 0
+    },
+    {
+      "dataset_role": "M2-02 Tier-B boundary buffer pilot",
+      "ranges": 8,
+      "candidate_instructions": 1197,
+      "decoded": 860,
+      "failed": 266,
+      "unknown": 4,
+      "out_of_scope": 67,
+      "decoded_candidate_percent": 71.846282,
+      "decoded_rows_missing_pool_input_mint_output_mint_or_amount": 0
+    }
+  ],
+  "only_observed_protocol_product_with_decoded_rows": "Raydium / CPMM",
+  "limitations": [
+    "Decoder yield is per registered candidate instruction in these bounded samples, not network-wide DEX coverage or share of all swaps.",
+    "M2-02 buffer ranges are shown separately and are not part of the sample denominator.",
+    "Meteora, Orca, Pump.fun, and non-CPMM Raydium products appear in the saved candidates as unsupported by the current decoder; this is not evidence that those products had no swaps.",
+    "No full Tier-A/Tier-B completeness estimate, full DEX/pool denominator, Dune result, or global adoption claim is established."
+  ],
+  "resource_safety": {
+    "source_data": "Existing local E: Parquets only",
+    "full_car_or_snapshot_downloaded": false,
+    "rpc_calls_during_m2_06_qc_table2_and_dex_reruns": 0,
+    "hpc_jobs": 0,
+    "existing_sif_rebuilt": false,
+    "temporary_and_evidence_storage": "E:"
+  },
+  "artifacts": {
+    "quality_by_range_csv_sha256": "6567883a70f9c207faa2fcd8d7ee4f17a2c496b8732e9d64dfd4f328629a66bf",
+    "table2_csv_sha256": "e86c8ae784e0c1ae1db7b782166add5b4b1078c0bedd15df3ed276f97f82d2d2",
+    "table2_markdown_sha256": "ad656d1358fd48b8b67116b0ddb27e4f58a9b24073966d9581bed961e8b53083",
+    "table2_json_sha256": "9109b89c82e90d10f8c731dc4876213c53648261b6ef83394454d813aab4b937",
+    "dex_csv_sha256": "63f61459bb9d7708dc1bfe8979fa801fa3e6029e4637534567d971810072dbaf",
+    "dex_markdown_sha256": "f598c0a45e3c5a4cd86edef259e7118aef8548ac4bbd1abee191ee76c97156e7",
+    "dex_json_sha256": "05974604fe2201736efcef75edd73af2eec7ab655bf94d86814cdd47bbf596ab"
+  }
+}

@@ -235,3 +235,76 @@ wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
   /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
   python /repo/research/solana/pipeline/m2_06_qc.py --run-label post-manifest-erratum
 ```
+
+## Sequential Table 2 and decoder QC (2026-11-14)
+
+The final saved-artifact QC was run twice. Both reports describe the same 14 quality ranges; their content is semantically identical after excluding only `generated_at_utc`. The range CSV SHA-256 is identical across both runs. The new Table 2 separates the M1-03 baseline, the bounded M2-01 pilot, the M2-02 sample clusters, and the M2-02 boundary buffers. It records slot missingness, transaction/instruction/candidate counts, decoder outcomes, provenance, and Parquet integrity without interpreting range presence as network coverage.
+
+| Available dataset role | Ranges | Slots requested | Candidates | Decoded | Unsupported / failed / unknown / out-of-scope | Parquets verified |
+|---|---:|---:|---:|---:|---:|---:|
+| M1-03 baseline (not M2) | 1 | 2,000 | 524,728 | 1,319 | 522,931 / 400 / 4 / 74 | 5 |
+| M2-01 bounded Tier-A pilot | 1 | 256 | 60,986 | 176 | 60,659 / 140 / 0 / 11 | 5 |
+| M2-02 sampled pilot | 4 | 256 | 97,238 | 414 | 96,443 / 246 / 77 / 58 | 20 |
+| M2-02 boundary buffers | 8 | 512 | 210,559 | 860 | 209,362 / 266 / 4 / 67 | 40 |
+
+All 65 M2 Parquet outputs matched saved hash, byte-size, and metadata row-count checks. The 13 M2 `swaps.parquet` files were separately scanned and reconciled to 368,783 registered candidate instruction rows; the outcome counts reconcile in every range. This yields a DEX/product detail table with 133 range/product groups. The observed Raydium CPMM results are:
+
+| M2 scope | CPMM candidate instructions | Decoded | Failed / unknown / out-of-scope | Decoded / CPMM candidates |
+|---|---:|---:|---:|---:|
+| M2-01 bounded pilot | 327 | 176 | 140 / 0 / 11 | 53.822630% |
+| M2-02 sampled pilot | 795 | 414 | 246 / 77 / 58 | 52.075472% |
+| M2-02 boundary buffers | 1,197 | 860 | 266 / 4 / 67 | 71.846282% |
+
+The saved decoded CPMM rows have zero missing pool, input/output mint, and input/output amount fields. In these ranges, Raydium CPMM is the only protocol/product with decoded rows. Meteora, Orca, Pump.fun, and non-CPMM Raydium candidates are classified as unsupported by the current decoder; that does not mean they had no swaps. The percentages above are decoder yield within observed registered candidate instructions, not protocol-wide coverage. No complete DEX/pool denominator is available. M2-02 buffers remain separate from sample clusters.
+
+M2-06 stays **Chờ kiểm chứng**. The full Tier-A epoch ranges and full 40-epoch Tier-B sample still have zero ranges/Parquets. Dune is view-only with no query export. Public-RPC spot checks are kept distinct from Dune and were not repeated by these offline scans. No CAR/snapshot was downloaded, no RPC was called, no HPC job ran, and the existing SIF was not rebuilt.
+
+The unit suite passed twice (**33/33 each run**) in the existing `SolMEVBuilder` SIF. The DEX scanner passed twice; the CSV, Markdown, and JSON outputs were byte-identical. An independent PowerShell reaggregation matched all 13 per-range status totals, all three M2 role totals in Table 2, and every output checksum.
+
+Reproduce the unit tests from the pipeline directory:
+
+```powershell
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo `
+  --pwd /repo/research/solana/pipeline `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  python -m unittest test_m2_06_dex_decode test_m2_06_table2 test_tier_b_pilot test_leader_schedule
+```
+
+The input QC is regenerated twice with separate output directories so neither report replaces another:
+
+```powershell
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  python /repo/research/solana/pipeline/m2_06_qc.py `
+  --output-dir research/solana/data/tmp/m2-06-qc-run1 --run-label seq-r1-20261114
+
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  python /repo/research/solana/pipeline/m2_06_qc.py `
+  --output-dir research/solana/data/tmp/m2-06-qc-run2 --run-label seq-r2-20261114
+```
+
+Reproduce the final Table 2 and DEX scan using the two saved QC outputs (repeat the commands with the `run2` input paths and `run10` / `run6` output directories for the second pass):
+
+```powershell
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  python /repo/research/solana/pipeline/m2_06_table2.py `
+  --input /repo/research/solana/data/tmp/m2-06-qc-run1/m2-06-quality-by-range-20261114-seq-r1-20261114.csv `
+  --qc-report /repo/research/solana/data/tmp/m2-06-qc-run1/m2-06-data-quality-20261114-seq-r1-20261114.json `
+  --output-dir /repo/research/solana/data/tmp/m2-06-table2-run9
+
+wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv `
+  --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo `
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif `
+  python /repo/research/solana/pipeline/m2_06_dex_decode.py `
+  --qc-report /repo/research/solana/data/tmp/m2-06-qc-run1/m2-06-data-quality-20261114-seq-r1-20261114.json `
+  --quality-by-range /repo/research/solana/data/tmp/m2-06-qc-run1/m2-06-quality-by-range-20261114-seq-r1-20261114.csv `
+  --output-dir /repo/research/solana/data/tmp/m2-06-dex-run5
+```
+
+Evidence: [sequential verification JSON](m2-06-sequential-verification-20261114.json), [Table 2 Markdown](m2-06-table2-pilot-20261114.md), [Table 2 CSV](m2-06-table2-pilot-20261114.csv), [per-range DEX decode CSV](m2-06-dex-decode-by-range-20261114.csv), and [per-range DEX decode Markdown](m2-06-dex-decode-by-range-20261114.md). The sequential report SHA-256 is `dea4721e331037e50d5a6b84f2ec062aeda51e7bb1c6dae7773fa7e08d9628c6`; Table 2 Markdown is `ad656d1358fd48b8b67116b0ddb27e4f58a9b24073966d9581bed961e8b53083`; DEX CSV is `63f61459bb9d7708dc1bfe8979fa801fa3e6029e4637534567d971810072dbaf`; DEX JSON is `05974604fe2201736efcef75edd73af2eec7ab655bf94d86814cdd47bbf596ab`. The reports and sidecars are committed; raw blocks and Parquets remain outside Git under the existing E: data store.
