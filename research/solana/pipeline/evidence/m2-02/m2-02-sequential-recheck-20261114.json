@@ -1,0 +1,643 @@
+{
+  "acceptance": {
+    "blockers": [
+      "Only the bounded 12-range / 768-slot engineering pilot exists; Parquet for the frozen 40 selected epochs is absent.",
+      "S-01 has not approved final sampling/treatment windows.",
+      "S-05 UIT access, quota, Slurm and GPU/MIG remain unverified; no HPC job was submitted.",
+      "DEX/leader coverage, cluster design effects, and rare-event sensitivity remain unmeasured on a full Tier-B sample."
+    ],
+    "existing_bounded_pilot_parquet_and_coverage_valid": true,
+    "frozen_seed_manifest_unchanged": true,
+    "full_40_epoch_tier_b_dataset_complete": false,
+    "independent_public_rpc_pilot_sample_pass": true,
+    "notion_status": "Chờ kiểm chứng",
+    "overall_m2_02_status": "BLOCKED",
+    "repeated_j1_unit_checkpoint_and_output_verification_pass": true,
+    "sampling_weights_and_buffer_denominator_valid": true,
+    "synthetic_resume_idempotency_smoke_pass": true
+  },
+  "commands": [
+    "python -m unittest discover -s /work/solana/pipeline -p 'test_*.py' -v (twice)",
+    "python /work/solana/pipeline/smoke_j1_jobs.py --scratch-root /work/solana/data/tmp --report /work/solana/pipeline/evidence/m2-02/m2-02-sequential-smoke-r1-20261114.json (repeat as r2)",
+    "j1_jobs.run_unit(plan, task_id, data_root, max_attempts=3) for all eight frozen J1 units (twice; existing checkpoints must already be done)",
+    "tier_b_pilot.write_pilot_source_plan(...) twice against the unchanged seed and source plan"
+  ],
+  "completed_real_j1_output_idempotency_runs": [
+    {
+      "already_complete_units": 8,
+      "command": "j1_jobs.run_unit(plan, task_id, data_root, max_attempts=3) for every frozen unit",
+      "fingerprint_set_sha256": "a8ae50addd7aa31bd46bad146483d6925bb90c90590d364971769026070143ed",
+      "range_manifest_fingerprints_unchanged": true,
+      "run": 1,
+      "unit_count": 8,
+      "units": [
+        {
+          "status": "already_complete",
+          "task_id": 0,
+          "unit_id": "u00000-5012bd71b0",
+          "verified_ranges": 2
+        },
+        {
+          "status": "already_complete",
+          "task_id": 1,
+          "unit_id": "u00001-1451568c7c",
+          "verified_ranges": 2
+        },
+        {
+          "status": "already_complete",
+          "task_id": 2,
+          "unit_id": "u00002-07f1b9eaaa",
+          "verified_ranges": 2
+        },
+        {
+          "status": "already_complete",
+          "task_id": 3,
+          "unit_id": "u00003-a235ac4cfb",
+          "verified_ranges": 2
+        },
+        {
+          "status": "already_complete",
+          "task_id": 4,
+          "unit_id": "u00004-35bb63e368",
+          "verified_ranges": 1
+        },
+        {
+          "status": "already_complete",
+          "task_id": 5,
+          "unit_id": "u00005-a18aecade2",
+          "verified_ranges": 1
+        },
+        {
+          "status": "already_complete",
+          "task_id": 6,
+          "unit_id": "u00006-792898a5d8",
+          "verified_ranges": 1
+        },
+        {
+          "status": "already_complete",
+          "task_id": 7,
+          "unit_id": "u00007-9ce9455ffc",
+          "verified_ranges": 1
+        }
+      ],
+      "verified_range_count": 12
+    },
+    {
+      "already_complete_units": 8,
+      "command": "j1_jobs.run_unit(plan, task_id, data_root, max_attempts=3) for every frozen unit",
+      "fingerprint_set_sha256": "a8ae50addd7aa31bd46bad146483d6925bb90c90590d364971769026070143ed",
+      "range_manifest_fingerprints_unchanged": true,
+      "run": 2,
+      "unit_count": 8,
+      "units": [
+        {
+          "status": "already_complete",
+          "task_id": 0,
+          "unit_id": "u00000-5012bd71b0",
+          "verified_ranges": 2
+        },
+        {
+          "status": "already_complete",
+          "task_id": 1,
+          "unit_id": "u00001-1451568c7c",
+          "verified_ranges": 2
+        },
+        {
+          "status": "already_complete",
+          "task_id": 2,
+          "unit_id": "u00002-07f1b9eaaa",
+          "verified_ranges": 2
+        },
+        {
+          "status": "already_complete",
+          "task_id": 3,
+          "unit_id": "u00003-a235ac4cfb",
+          "verified_ranges": 2
+        },
+        {
+          "status": "already_complete",
+          "task_id": 4,
+          "unit_id": "u00004-35bb63e368",
+          "verified_ranges": 1
+        },
+        {
+          "status": "already_complete",
+          "task_id": 5,
+          "unit_id": "u00005-a18aecade2",
+          "verified_ranges": 1
+        },
+        {
+          "status": "already_complete",
+          "task_id": 6,
+          "unit_id": "u00006-792898a5d8",
+          "verified_ranges": 1
+        },
+        {
+          "status": "already_complete",
+          "task_id": 7,
+          "unit_id": "u00007-9ce9455ffc",
+          "verified_ranges": 1
+        }
+      ],
+      "verified_range_count": 12
+    }
+  ],
+  "created_at_utc": "2026-11-14T03:24:52Z",
+  "existing_real_pilot_audit_revalidation": {
+    "coverage": {
+      "boundary_buffer_clusters": 8,
+      "buffer_slots_excluded_from_sample_denominator": 512,
+      "coverage_fraction": 1.0,
+      "duplicate_signatures_across_ranges": 0,
+      "errors": 0,
+      "fetch_error_slots": 0,
+      "instructions": 3748850,
+      "planned_slots": 768,
+      "present_blocks": 761,
+      "processed_slots": 768,
+      "sample_clusters": 4,
+      "sample_slots": 256,
+      "skipped_slots": 7,
+      "swap_candidates": 307797,
+      "transactions": 1112578,
+      "unique_signatures": 1112578
+    },
+    "pilot_status": "Chờ kiểm chứng",
+    "report": {
+      "bytes": 35453,
+      "path": "pipeline/evidence/m2-02/tier-b-pilot-audit-revalidation-20261114.json",
+      "sha256": "9c6ac3caef0e8199036e0f7c3091771109d76c1cd6912c7aec450ef3a04d8f27"
+    },
+    "status": "PASS"
+  },
+  "frozen_design_and_preprocessing": {
+    "deterministic_plan_rebuild_runs": [
+      {
+        "buffer_cluster_count": 8,
+        "buffer_slots": 512,
+        "kind": "pipeline_validation_only_not_an_independent_statistical_sample",
+        "output": "/repo/research/solana/data/raw/m2-02/tier-b-pilot-source-windows-20261114.json",
+        "run": 1,
+        "sample_cluster_count": 4,
+        "sample_slots": 256,
+        "selection": [
+          {
+            "cluster_id": "e741:c4",
+            "cohort_id": "tier-b-boundary-buffer",
+            "end_slot_exclusive": 320112320,
+            "epoch": 741,
+            "is_buffer": true,
+            "start_slot": 320112256,
+            "stratum": "tier-b-time-q1"
+          },
+          {
+            "cluster_id": "e741:c5",
+            "cohort_id": "tier-b-sampled",
+            "end_slot_exclusive": 320112384,
+            "epoch": 741,
+            "is_buffer": false,
+            "start_slot": 320112320,
+            "stratum": "tier-b-time-q1"
+          },
+          {
+            "cluster_id": "e741:c6",
+            "cohort_id": "tier-b-boundary-buffer",
+            "end_slot_exclusive": 320112448,
+            "epoch": 741,
+            "is_buffer": true,
+            "start_slot": 320112384,
+            "stratum": "tier-b-time-q1"
+          },
+          {
+            "cluster_id": "e835:c8",
+            "cohort_id": "tier-b-boundary-buffer",
+            "end_slot_exclusive": 360720576,
+            "epoch": 835,
+            "is_buffer": true,
+            "start_slot": 360720512,
+            "stratum": "tier-b-time-q2"
+          },
+          {
+            "cluster_id": "e835:c9",
+            "cohort_id": "tier-b-sampled",
+            "end_slot_exclusive": 360720640,
+            "epoch": 835,
+            "is_buffer": false,
+            "start_slot": 360720576,
+            "stratum": "tier-b-time-q2"
+          },
+          {
+            "cluster_id": "e835:c10",
+            "cohort_id": "tier-b-boundary-buffer",
+            "end_slot_exclusive": 360720704,
+            "epoch": 835,
+            "is_buffer": true,
+            "start_slot": 360720640,
+            "stratum": "tier-b-time-q2"
+          },
+          {
+            "cluster_id": "e911:c46",
+            "cohort_id": "tier-b-boundary-buffer",
+            "end_slot_exclusive": 393555008,
+            "epoch": 911,
+            "is_buffer": true,
+            "start_slot": 393554944,
+            "stratum": "tier-b-time-q3"
+          },
+          {
+            "cluster_id": "e911:c47",
+            "cohort_id": "tier-b-sampled",
+            "end_slot_exclusive": 393555072,
+            "epoch": 911,
+            "is_buffer": false,
+            "start_slot": 393555008,
+            "stratum": "tier-b-time-q3"
+          },
+          {
+            "cluster_id": "e911:c48",
+            "cohort_id": "tier-b-boundary-buffer",
+            "end_slot_exclusive": 393555136,
+            "epoch": 911,
+            "is_buffer": true,
+            "start_slot": 393555072,
+            "stratum": "tier-b-time-q3"
+          },
+          {
+            "cluster_id": "e1000:c14",
+            "cohort_id": "tier-b-boundary-buffer",
+            "end_slot_exclusive": 432000960,
+            "epoch": 1000,
+            "is_buffer": true,
+            "start_slot": 432000896,
+            "stratum": "tier-b-time-q4"
+          },
+          {
+            "cluster_id": "e1000:c15",
+            "cohort_id": "tier-b-sampled",
+            "end_slot_exclusive": 432001024,
+            "epoch": 1000,
+            "is_buffer": false,
+            "start_slot": 432000960,
+            "stratum": "tier-b-time-q4"
+          },
+          {
+            "cluster_id": "e1000:c16",
+            "cohort_id": "tier-b-boundary-buffer",
+            "end_slot_exclusive": 432001088,
+            "epoch": 1000,
+            "is_buffer": true,
+            "start_slot": 432001024,
+            "stratum": "tier-b-time-q4"
+          }
+        ],
+        "sha256": "b8d18afdc3e4036fa578b088a588d5a570aaeaba2986d604b61757e0fffddfdb",
+        "status": "already_exists",
+        "strata_count": 4,
+        "total_requested_slots": 768,
+        "window_count": 12
+      },
+      {
+        "buffer_cluster_count": 8,
+        "buffer_slots": 512,
+        "kind": "pipeline_validation_only_not_an_independent_statistical_sample",
+        "output": "/repo/research/solana/data/raw/m2-02/tier-b-pilot-source-windows-20261114.json",
+        "run": 2,
+        "sample_cluster_count": 4,
+        "sample_slots": 256,
+        "selection": [
+          {
+            "cluster_id": "e741:c4",
+            "cohort_id": "tier-b-boundary-buffer",
+            "end_slot_exclusive": 320112320,
+            "epoch": 741,
+            "is_buffer": true,
+            "start_slot": 320112256,
+            "stratum": "tier-b-time-q1"
+          },
+          {
+            "cluster_id": "e741:c5",
+            "cohort_id": "tier-b-sampled",
+            "end_slot_exclusive": 320112384,
+            "epoch": 741,
+            "is_buffer": false,
+            "start_slot": 320112320,
+            "stratum": "tier-b-time-q1"
+          },
+          {
+            "cluster_id": "e741:c6",
+            "cohort_id": "tier-b-boundary-buffer",
+            "end_slot_exclusive": 320112448,
+            "epoch": 741,
+            "is_buffer": true,
+            "start_slot": 320112384,
+            "stratum": "tier-b-time-q1"
+          },
+          {
+            "cluster_id": "e835:c8",
+            "cohort_id": "tier-b-boundary-buffer",
+            "end_slot_exclusive": 360720576,
+            "epoch": 835,
+            "is_buffer": true,
+            "start_slot": 360720512,
+            "stratum": "tier-b-time-q2"
+          },
+          {
+            "cluster_id": "e835:c9",
+            "cohort_id": "tier-b-sampled",
+            "end_slot_exclusive": 360720640,
+            "epoch": 835,
+            "is_buffer": false,
+            "start_slot": 360720576,
+            "stratum": "tier-b-time-q2"
+          },
+          {
+            "cluster_id": "e835:c10",
+            "cohort_id": "tier-b-boundary-buffer",
+            "end_slot_exclusive": 360720704,
+            "epoch": 835,
+            "is_buffer": true,
+            "start_slot": 360720640,
+            "stratum": "tier-b-time-q2"
+          },
+          {
+            "cluster_id": "e911:c46",
+            "cohort_id": "tier-b-boundary-buffer",
+            "end_slot_exclusive": 393555008,
+            "epoch": 911,
+            "is_buffer": true,
+            "start_slot": 393554944,
+            "stratum": "tier-b-time-q3"
+          },
+          {
+            "cluster_id": "e911:c47",
+            "cohort_id": "tier-b-sampled",
+            "end_slot_exclusive": 393555072,
+            "epoch": 911,
+            "is_buffer": false,
+            "start_slot": 393555008,
+            "stratum": "tier-b-time-q3"
+          },
+          {
+            "cluster_id": "e911:c48",
+            "cohort_id": "tier-b-boundary-buffer",
+            "end_slot_exclusive": 393555136,
+            "epoch": 911,
+            "is_buffer": true,
+            "start_slot": 393555072,
+            "stratum": "tier-b-time-q3"
+          },
+          {
+            "cluster_id": "e1000:c14",
+            "cohort_id": "tier-b-boundary-buffer",
+            "end_slot_exclusive": 432000960,
+            "epoch": 1000,
+            "is_buffer": true,
+            "start_slot": 432000896,
+            "stratum": "tier-b-time-q4"
+          },
+          {
+            "cluster_id": "e1000:c15",
+            "cohort_id": "tier-b-sampled",
+            "end_slot_exclusive": 432001024,
+            "epoch": 1000,
+            "is_buffer": false,
+            "start_slot": 432000960,
+            "stratum": "tier-b-time-q4"
+          },
+          {
+            "cluster_id": "e1000:c16",
+            "cohort_id": "tier-b-boundary-buffer",
+            "end_slot_exclusive": 432001088,
+            "epoch": 1000,
+            "is_buffer": true,
+            "start_slot": 432001024,
+            "stratum": "tier-b-time-q4"
+          }
+        ],
+        "sha256": "b8d18afdc3e4036fa578b088a588d5a570aaeaba2986d604b61757e0fffddfdb",
+        "status": "already_exists",
+        "strata_count": 4,
+        "total_requested_slots": 768,
+        "window_count": 12
+      }
+    ],
+    "frozen_sampling_manifest": {
+      "bytes": 10996376,
+      "expected_sha256": "365e3abc630f050cb4479fc4fdd1541c89ec193aba93316953e40061cc65024f",
+      "path": "pipeline/evidence/m2-02/tier-b-sampling-manifest-20261113.json",
+      "sha256": "365e3abc630f050cb4479fc4fdd1541c89ec193aba93316953e40061cc65024f"
+    },
+    "job_plan": {
+      "bytes": 10344,
+      "path": "data/raw/m2-02/tier-b-pilot-job-plan-20261114.json",
+      "sha256": "b000dba6fa8c1865d8ce3632be6d037e54e038bccf017eb78240ff532e11e4eb"
+    },
+    "pilot_sample_buffer_check": {
+      "buffer_clusters": 8,
+      "buffer_probabilities_are_null": true,
+      "buffer_slots_excluded_from_sample_denominator": 512,
+      "j1_range_count": 12,
+      "j1_requested_slots": 768,
+      "j1_unit_count": 8,
+      "sample_clusters": 4,
+      "sample_probability_equals_epoch_probability_times_cluster_probability": true,
+      "sample_slots": 256,
+      "source_window_count_in_full_plan": 73185,
+      "window_count": 12
+    },
+    "pilot_windows_plan": {
+      "bytes": 10665,
+      "path": "data/raw/m2-02/tier-b-pilot-source-windows-20261114.json",
+      "sha256": "b8d18afdc3e4036fa578b088a588d5a570aaeaba2986d604b61757e0fffddfdb"
+    },
+    "sampling_design": {
+      "clusters_per_epoch": 6750,
+      "eligible_full_epoch_count": 349,
+      "fraction_across_full_349_epoch_frame": 0.011461318051575931,
+      "fraction_within_selected_40_epochs": 0.1,
+      "full_frame_slots": 150768000,
+      "interpretation": "10% applies within the 40 selected epochs; this realizes 1.1461% across the full 349-epoch frame.",
+      "sample_slots_in_selected_epochs": 1728000,
+      "seed": 20261113,
+      "selected_clusters_per_epoch": 675,
+      "selected_epoch_count": 40,
+      "strata": [
+        {
+          "epoch_inclusion_probability": 0.11494252873563218,
+          "frame_epoch_count": 87,
+          "frame_first_epoch": 736,
+          "frame_last_epoch": 822,
+          "sampled_epoch_count": 10,
+          "selection": "lowest SHA-256 ranks without replacement within the chronological quartile",
+          "stratum_id": "tier-b-time-q1"
+        },
+        {
+          "epoch_inclusion_probability": 0.11494252873563218,
+          "frame_epoch_count": 87,
+          "frame_first_epoch": 823,
+          "frame_last_epoch": 909,
+          "sampled_epoch_count": 10,
+          "selection": "lowest SHA-256 ranks without replacement within the chronological quartile",
+          "stratum_id": "tier-b-time-q2"
+        },
+        {
+          "epoch_inclusion_probability": 0.11494252873563218,
+          "frame_epoch_count": 87,
+          "frame_first_epoch": 910,
+          "frame_last_epoch": 996,
+          "sampled_epoch_count": 10,
+          "selection": "lowest SHA-256 ranks without replacement within the chronological quartile",
+          "stratum_id": "tier-b-time-q3"
+        },
+        {
+          "epoch_inclusion_probability": 0.11363636363636363,
+          "frame_epoch_count": 88,
+          "frame_first_epoch": 997,
+          "frame_last_epoch": 1084,
+          "sampled_epoch_count": 10,
+          "selection": "lowest SHA-256 ranks without replacement within the chronological quartile",
+          "stratum_id": "tier-b-time-q4"
+        }
+      ]
+    },
+    "source_windows_plan": {
+      "bytes": 21877404,
+      "path": "data/raw/m2-02/tier-b-source-windows.json",
+      "sha256": "b14de7a0fbab358ef23d091a902609f7a51f7e0c2e0f991c8205b78c8ac39a62"
+    }
+  },
+  "independent_raw_chain_crosscheck": {
+    "endpoint_host": "api.mainnet-beta.solana.com",
+    "is_dune_comparison": false,
+    "mismatch_count": 0,
+    "not_verified_count": 0,
+    "report": {
+      "bytes": 5029,
+      "path": "pipeline/evidence/m2-02/tier-b-pilot-rpc-crosscheck-20261114.json",
+      "sha256": "e552bea54e05d51fd2fead14a1dd32df12f95a4537cf0ef404581f917095d283"
+    },
+    "status": "complete",
+    "verified_blocks": 4
+  },
+  "project": "TanVi3001/SolanaMEV",
+  "resource_guard": {
+    "checks_before_runs": [
+      {
+        "before": "plan rebuild Run 1",
+        "free_bytes": 31094820864,
+        "minimum_free_bytes": 5000000000,
+        "pass": true
+      },
+      {
+        "before": "plan rebuild Run 2",
+        "free_bytes": 31094820864,
+        "minimum_free_bytes": 5000000000,
+        "pass": true
+      },
+      {
+        "before": "saved audit and RPC evidence check",
+        "free_bytes": 31094820864,
+        "minimum_free_bytes": 5000000000,
+        "pass": true
+      },
+      {
+        "before": "unit tests Run 1",
+        "free_bytes": 31094820864,
+        "minimum_free_bytes": 5000000000,
+        "pass": true
+      },
+      {
+        "before": "unit tests Run 2",
+        "free_bytes": 31094820864,
+        "minimum_free_bytes": 5000000000,
+        "pass": true
+      },
+      {
+        "before": "J1 synthetic checkpoint/resume smoke Run 1",
+        "free_bytes": 31094816768,
+        "minimum_free_bytes": 5000000000,
+        "pass": true
+      },
+      {
+        "before": "J1 synthetic checkpoint/resume smoke Run 2",
+        "free_bytes": 31094812672,
+        "minimum_free_bytes": 5000000000,
+        "pass": true
+      },
+      {
+        "before": "completed J1 unit idempotency Run 1",
+        "free_bytes": 31094804480,
+        "minimum_free_bytes": 5000000000,
+        "pass": true
+      },
+      {
+        "before": "completed J1 unit idempotency Run 2",
+        "free_bytes": 31094804480,
+        "minimum_free_bytes": 5000000000,
+        "pass": true
+      }
+    ],
+    "filesystem": "E: through WSL /mnt/e",
+    "free_bytes_after": 31094804480,
+    "full_epoch_car_downloaded": false,
+    "hpc_used": false,
+    "minimum_free_bytes_before_each_run": 5000000000,
+    "new_rpc_calls": 0,
+    "slurm_jobs_submitted": 0
+  },
+  "schema_version": "solanamev.m2_02.sequential_double_validation.v1",
+  "synthetic_checkpoint_resume_smoke_runs": [
+    {
+      "checks_passed": 12,
+      "checks_total": 12,
+      "report": {
+        "bytes": 1408,
+        "path": "pipeline/evidence/m2-02/m2-02-sequential-smoke-r1-20261114.json",
+        "sha256": "093380233a94ab0c4d4aa8186e8ddb61392deff34e456c695aa53361b3998b69"
+      },
+      "rpc_calls": 0,
+      "run": 1,
+      "slurm_jobs": 0,
+      "status": "passed",
+      "synthetic_only": true
+    },
+    {
+      "checks_passed": 12,
+      "checks_total": 12,
+      "report": {
+        "bytes": 1408,
+        "path": "pipeline/evidence/m2-02/m2-02-sequential-smoke-r2-20261114.json",
+        "sha256": "524e834333020722b1012e1129987b13ec482c9e81c988ed7f3ba5d93559e223"
+      },
+      "rpc_calls": 0,
+      "run": 2,
+      "slurm_jobs": 0,
+      "status": "passed",
+      "synthetic_only": true
+    }
+  ],
+  "unit_test_runs": [
+    {
+      "command": "python -m unittest discover -s /work/solana/pipeline -p 'test_*.py' -v",
+      "elapsed_seconds": 5.755,
+      "output_tail": "\n----------------------------------------------------------------------\nRan 22 tests in 1.604s\n\nOK",
+      "return_code": 0,
+      "run": 1,
+      "status": "PASS",
+      "tests_failed": 0,
+      "tests_passed": 22,
+      "tests_run": 22
+    },
+    {
+      "command": "python -m unittest discover -s /work/solana/pipeline -p 'test_*.py' -v",
+      "elapsed_seconds": 3.158,
+      "output_tail": "\n----------------------------------------------------------------------\nRan 22 tests in 1.775s\n\nOK",
+      "return_code": 0,
+      "run": 2,
+      "status": "PASS",
+      "tests_failed": 0,
+      "tests_passed": 22,
+      "tests_run": 22
+    }
+  ]
+}

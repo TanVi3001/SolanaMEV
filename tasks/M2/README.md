@@ -24,3 +24,13 @@ This page mirrors the M2 task order in Notion. “Chờ kiểm chứng” means 
 ## Open gates
 
 S-01 has not established validator-level BAM adoption dates or approved treatment windows, so the time quartiles are only a draft sampling stratum. S-05 has not verified UIT SSH/VPN, quota, Slurm, storage or GPU/MIG. M2-04 history is incomplete and cannot provide valid M4 cohorts. M2-06's latest QC includes the bounded M2-01/02 pilots, but full Tier-A/Tier-B coverage and a Dune result are absent. Keep the milestone **Đang làm** until those gates and the actual deliverables are addressed.
+
+## M2-02 sequential double-validation (2026-11-14)
+
+The frozen sampling plan was unchanged (seed 20261113; 40 of 349 eligible epochs). The 10% fraction applies within the selected 40 epochs; the corresponding realized coverage is 1.1461318% across the full frame. The bounded local pilot remains 4 sample clusters plus 8 buffers (768 slots, 12 ranges). Buffer slots are excluded from the sample denominator.
+
+Two runs passed 22/22 unit tests, 12/12 synthetic checkpoint/resume checks, and idempotent verification of all 8 completed J1 units / 12 ranges. Parquet SHA-256, byte sizes, row counts, provenance/QC manifests and Tier-B metadata were checked; unchanged range-manifest fingerprints confirm the reruns did not duplicate or rewrite outputs. Existing pilot audit passed 768/768 positions with zero fetch/QC errors and zero duplicate signatures. Independent raw Solana RPC spot-check passed 4/4; this is not a Dune comparison.
+
+M2-02 remains Chờ kiểm chứng: full 40-epoch Parquet is absent, S-01 sampling-window approval and S-05 compute/storage access are unverified, and full-sample DEX/leader coverage and design effects are unmeasured. No CAR was downloaded and no RPC/HPC job was started by these reruns. E: free space was 31,094,857,728 bytes before and 31,094,804,480 after.
+
+Evidence: `research/solana/pipeline/evidence/m2-02/m2-02-sequential-recheck-20261114.json`, SHA-256 `c51f120b5243159096f31ae5614286d61f7fcbe08f2df1111c00bc502960e91b`. Details and reproduction command are in `research/solana/pipeline/evidence/m2-02/README.md`.

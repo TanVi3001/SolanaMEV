@@ -146,3 +146,32 @@ Seven additional unit tests now exercise `run_pilot.tier_b_row_metadata`: sample
 ### Full sampling-design reproducibility test (2026-11-14)
 
 Added a no-RPC unit test that rebuilds the frozen design from the committed manifest inputs: the 349-epoch frame, seed `20261113`, four strata, 64-slot clusters, and 10% within-epoch fraction. It reproduces all 40 selected epochs, every selected/buffer cluster run, inclusion probability, and selected-cluster digest; then compiles and checks the 73,185 non-overlapping windows (27,000 sample clusters and 46,185 buffers). The complete suite now passes **15/15** in 1.553 seconds inside the pinned image.
+
+## Sequential double-validation (2026-11-14)
+
+The frozen M2-02 design and existing local pilot were checked twice without rebuilding the SIF, downloading CAR, fetching more blocks, calling RPC, or submitting HPC/Slurm work. All test scratch and temporary files were directed to `research/solana/data/tmp` on E:; E: had 31,094,857,728 bytes free before the checks and 31,094,804,480 bytes after.
+
+- The frozen 40-epoch manifest remains seed `20261113`, 40 of 349 eligible epochs, four strata, and 675 of 6,750 clusters per selected epoch. **10% is the cluster fraction within the selected 40 epochs; the same design covers 1.1461318% of the complete 349-epoch frame.** The report validates the corresponding inclusion-probability products and keeps buffer inclusion probabilities null.
+- The unchanged local pilot plan contains 4 sample clusters (256 slots) plus 8 adjacent buffers (512 slots), 768 slot positions total, 12 unique ranges and 8 completed J1 units. Buffer slots are excluded from the sample denominator.
+- Run 1 and Run 2 each passed the complete unit suite (**22/22**), the synthetic checkpoint/resume smoke (**12/12**), and all 8 already-completed J1 unit checks covering 12 ranges. Completed-unit calls returned `already_complete`; range-manifest fingerprints stayed identical across both runs. Each range verification checked provenance/QC manifests, worker logs, every Parquet SHA-256, byte size, row count, and Tier-B metadata.
+- Both deterministic plan rebuilds returned the existing frozen plan unchanged. Pilot audit and coverage remain PASS: 768/768 positions, 12 ranges, 761 present blocks, 7 source-index skips, 0 fetch/QC errors, and 0 duplicate signatures across ranges.
+- Independent raw-chain RPC evidence remains 4/4 sampled blocks matched. This is a public RPC check, **not a Dune comparison**.
+- The full 40-epoch Tier-B Parquet is still absent. S-01 approval and S-05 compute/storage access remain unverified, and full-sample DEX/leader coverage, design effects and rare-event sensitivity are not measured. Therefore M2-02 remains **Chờ kiểm chứng**.
+
+Reproduction command from WSL2 (using the existing pinned image):
+
+```bash
+apptainer exec --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo \
+  --pwd /repo/research/solana \
+  --env TMPDIR=/repo/research/solana/data/tmp \
+  --env TMP=/repo/research/solana/data/tmp \
+  --env TEMP=/repo/research/solana/data/tmp \
+  /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif \
+  python /repo/research/solana/pipeline/verify_m2_02_sequential.py
+```
+
+Evidence:
+
+- [`m2-02-sequential-recheck-20261114.json`](m2-02-sequential-recheck-20261114.json), SHA-256 `c51f120b5243159096f31ae5614286d61f7fcbe08f2df1111c00bc502960e91b`.
+- Run 1 synthetic smoke, SHA-256 `093380233a94ab0c4d4aa8186e8ddb61392deff34e456c695aa53361b3998b69`; Run 2, SHA-256 `524e834333020722b1012e1129987b13ec482c9e81c988ed7f3ba5d93559e223`.
+- The JSON checksum sidecar was independently recomputed with Windows `Get-FileHash`; it matches the report SHA-256. Raw pilot Parquet and block data remain local and are not committed.
