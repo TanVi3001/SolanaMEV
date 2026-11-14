@@ -1,0 +1,75 @@
+{
+  "schema_version": "solanamev.m2_03.sequential_audit.v1",
+  "date": "2026-11-14",
+  "notion_status": "Chờ kiểm chứng",
+  "acceptance": "BLOCKED",
+  "scope": "Local-only recheck of the three committed leader-schedule pilots; metadata/RPC probe for epochs 1020, 1024, 1037, 1053, 1064; public producer spot-check. No snapshot or CAR body downloaded.",
+  "pipeline_runs": {
+    "command_template": "wsl -d SolMEVBuilder -u root -- apptainer exec --cleanenv --bind /mnt/e/BlockChain/NCKH_BlockChain/research/solana:/work/solana /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif /opt/venv/bin/python /work/solana/pipeline/leader_schedule.py fetch --epochs 1037 1053 1064 --data-root /work/solana/data --report /work/solana/pipeline/evidence/m2-03/m2-03-sequential-fetch-rN-20261114.json",
+    "run_1": {
+      "exit_code": 0,
+      "report": "m2-03-sequential-fetch-r1-20261114.json",
+      "report_sha256": "17e07039336ef6dcde88eeaf7e613748d28192923a07acf79508e5661a1f2b41",
+      "idempotent_recheck": true,
+      "epochs": ["1037:already_complete", "1053:already_complete", "1064:already_complete"],
+      "schedule_rows": 1296000
+    },
+    "run_2": {
+      "exit_code": 0,
+      "report": "m2-03-sequential-fetch-r2-20261114.json",
+      "report_sha256": "1bdcee9d6ab2813cfce69b6e92e639108c241c16057f2678614a42a8ee3a5a79",
+      "idempotent_recheck": true,
+      "epochs": ["1037:already_complete", "1053:already_complete", "1064:already_complete"],
+      "schedule_rows": 1296000
+    },
+    "same_epoch_statuses_and_artifact_hashes": true
+  },
+  "unit_tests": {
+    "command": "python -m unittest discover -s /work/solana/pipeline -p 'test_*.py' -v",
+    "runtime": "SolMEVBuilder WSL2 + existing Apptainer 1.5.5 SIF",
+    "new_test_file": "research/solana/pipeline/test_leader_schedule.py",
+    "new_test_file_sha256": "21e1cb25556d74780d2c5e48d24b06e891975c424612e3d75fd22515b9942345",
+    "run_1": {"result": "PASS", "passed": 22, "failed": 0, "duration_seconds": 1.984},
+    "run_2": {"result": "PASS", "passed": 22, "failed": 0, "duration_seconds": 2.080}
+  },
+  "source_probe": {
+    "report": "m2-03-source-probe-sequential-20261114.json",
+    "sha256": "9a74cb19003f379669052c988b278cf25ee73ac738fb6b0b98b8d7e09f6db191",
+    "epochs_1020_1024": {
+      "bucket_http_status": 404,
+      "mainnet_getLeaderSchedule": "null",
+      "interpretation": "No schedule at the requested public path and no historical schedule returned by this RPC call; this does not prove no other source exists."
+    },
+    "epochs_1037_1053_1064": {
+      "bucket_http_status": 200,
+      "mainnet_getLeaderSchedule": "null",
+      "interpretation": "The committed bucket schedule objects remain the usable source for these pilots."
+    }
+  },
+  "independent_producer_check": {
+    "provider": "Valid Blocks public historical blocks API",
+    "report": "leader-crosscheck-sequential-20261114.json",
+    "sha256": "85ce1f8a979bd3ab760ed26a532a7689a3af6531fa032ce5cf134d57b7e8fc0a",
+    "requests": 9,
+    "sampled_produced_blocks": 849,
+    "leader_identity_matches": 849,
+    "leader_identity_mismatches": 0,
+    "epoch_1064_api_minus_old_faithful_in_epoch_block_slots": -590,
+    "discrepancy_resolved": false,
+    "limitation": "Deterministic page sample of produced blocks only; provider ledger source is not independently certified and skipped-slot assignments are not checked."
+  },
+  "resource_and_safety": {
+    "minimum_e_free_bytes_before_runs": 31307419648,
+    "snapshot_bodies_downloaded": 0,
+    "car_bodies_downloaded": 0,
+    "hpc_or_slurm_jobs": 0,
+    "completed_outputs_overwritten": 0
+  },
+  "blockers": [
+    "No usable schedule source was found for epochs 1020 and 1024; reconstruction inputs are large snapshots beyond the current local free-space budget.",
+    "The independent e1064 provider block count remains 590 below the Old Faithful in-epoch slot-index count; the cause is unresolved.",
+    "The final protocol research-window list and S-01 approval are not established; S-05 HPC access/quota is unverified and HPC use is disallowed by the task constraints.",
+    "Only three pilot epochs are mapped; full required epoch/frame coverage is not demonstrated."
+  ],
+  "decision": "Keep M2-03 Chờ kiểm chứng. The available pilot path passed two idempotent local rechecks and the unit suite passed twice, but missing epochs, the unresolved e1064 count discrepancy, and unapproved final windows prevent the task DoD from passing."
+}

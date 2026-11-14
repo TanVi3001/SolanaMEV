@@ -325,3 +325,50 @@ has no approved final epoch/window list and validator-level BAM adoption start;
 S-05 access, quota, Slurm, scratch and GPU/MIG remain unverified. Keep M2-03 at
 **Chờ kiểm chứng** and do not download or reconstruct the snapshots until the
 required design and capacity gates are satisfied.
+
+## Sequential recheck and acceptance — 2026-11-14
+
+The three committed schedule pilots were rechecked twice in the existing
+SolMEVBuilder WSL2 / Apptainer SIF. Each run verified the source generation,
+local schedule and Old Faithful index hashes, Parquet hashes, byte counts, and
+row counts. Both runs returned `already_complete` for e1037, e1053, and e1064;
+each epoch still has 432,000 assigned-slot rows. Run 1 and Run 2 reported the
+same epoch statuses and artifact hashes. No schedule or index body was
+downloaded and no completed artifact was overwritten.
+
+A fresh metadata/RPC probe again found no published schedule object for e1020
+or e1024 (HTTP 404); the public mainnet `getLeaderSchedule` calls returned
+`null` for those historical slots. The same RPC returned `null` for the three
+pilot epochs, while their pinned bucket objects remained available. The
+[official RPC documentation](https://solana.com/docs/rpc/http/getleaderschedule)
+defines the method but does not establish historical archive retention. This
+probe is availability evidence only; `null` is not proof that no other archive
+source exists.
+
+The independent Valid Blocks producer check made nine requests and sampled 849
+produced blocks. All 849 leader identities matched the saved schedule, with
+zero identity mismatches. The e1064 provider count remains 590 below the
+Old Faithful in-epoch slot-index count. The provider's ledger source and count
+definition are not independently certified, so this discrepancy remains
+unresolved.
+
+The new offline validation tests cover contiguous assignments, duplicate and
+missing slots, wrong epoch/stake vintage, vote-to-node consistency, non-object
+rows, and boundary-overlap reporting. The full pipeline unit suite passed
+**22/22 twice** in the pinned SIF (1.984 s and 2.080 s). The real local
+recheck command was also run twice and passed its idempotent artifact checks.
+
+No full CAR or snapshot, HPC/Slurm job, or new epoch schedule was collected.
+E: had at least 31,307,419,648 bytes free before these runs. The e1019/e1023
+snapshot metadata recorded above remains about 110 GB per object; the e1020/e1024
+candidate snapshots are likewise beyond local capacity. M2-03 is therefore
+**BLOCKED / Chờ kiểm chứng**: only three pilot epochs are mapped, the e1064
+count discrepancy is unresolved, and final windows plus S-01/S-05 gates are
+not closed.
+
+Machine-readable acceptance report:
+[`m2-03-sequential-audit-20261114.json`](m2-03-sequential-audit-20261114.json),
+SHA-256 `cd38c8023db8520e51610fd08086d1d5fb945a6686b742dabf60f55a8c6f0372`.
+It links both pipeline runs, the source probe, independent producer check, test
+results, and their checksums. New offline tests are in
+[`test_leader_schedule.py`](../../test_leader_schedule.py).

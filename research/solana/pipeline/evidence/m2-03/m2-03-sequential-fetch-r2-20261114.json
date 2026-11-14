@@ -1,0 +1,220 @@
+{
+  "checked_at_utc": "2026-11-14T02:37:16Z",
+  "expected_slots_per_epoch": 432000,
+  "idempotent_recheck": true,
+  "implementation": {
+    "pyarrow_version": "26.0.1",
+    "python_version": "3.11.18",
+    "script": "research/solana/pipeline/leader_schedule.py",
+    "script_sha256": "e1791b8522c0a285f696e8ce65b5e3eb7b9c2da65009abc8e037da22b2e9f6b3"
+  },
+  "overall_status": "PILOT_VALIDATED_NOT_TASK_COMPLETE",
+  "requested_epochs": [
+    1037,
+    1053,
+    1064
+  ],
+  "results": [
+    {
+      "artifacts": {
+        "leader_epoch_parquet": {
+          "bytes": 57304,
+          "path": "/work/solana/data/derived/leader_schedule/epoch=1037/generation=1789825562653867/leader_epoch.parquet",
+          "rows": 665,
+          "sha256": "6c55d123c4b14e532ae8c92a2887bbaa71d37f6295d26e46ece42c032325c41e"
+        },
+        "leader_schedule_parquet": {
+          "bytes": 4395366,
+          "path": "/work/solana/data/derived/leader_schedule/epoch=1037/generation=1789825562653867/leader_schedule.parquet",
+          "rows": 432000,
+          "sha256": "3b92e7f30f2a13c128a404b6c29465e8d395ed22376de1c35cdf4a378481daac"
+        }
+      },
+      "block_slot_index": {
+        "bytes": 4317930,
+        "first_slot": 447983999,
+        "last_slot": 448415999,
+        "sha256": "0a35c82041201c1e9ffab45a44c440eded684cbd9026126b330cc0678ed29c92",
+        "unique_archived_block_slots": 431793,
+        "uri": "https://files.old-faithful.net/1037/1037.slots.txt"
+      },
+      "epoch": 1037,
+      "manifest": "/work/solana/data/derived/leader_schedule/epoch=1037/generation=1789825562653867/manifest.json",
+      "qc": {
+        "archive_slot_index_outside_schedule_count": 1,
+        "archive_slot_index_outside_schedule_sample": [
+          447983999
+        ],
+        "archived_block_slots_in_epoch": 431793,
+        "archived_block_slots_in_schedule": 431792,
+        "expected_slots": 432000,
+        "first_slot": 447984000,
+        "last_slot": 448415999,
+        "row_count": 432000,
+        "schedule_gap_count": 0,
+        "scheduled_leader_count": 665,
+        "scheduled_slots_with_archived_block": 431792,
+        "scheduled_slots_without_archived_block": 208,
+        "unique_assigned_slots": 432000
+      },
+      "retrieved_at_utc": "2026-11-13T10:32:57Z",
+      "source": {
+        "bytes": 94477761,
+        "content_length": 94477761,
+        "content_type": "application/json",
+        "etag": "d5a3dd1d12944dc71baa2acc3333b82b",
+        "generation": "1789825562653867",
+        "http_status": 200,
+        "last_modified": "Sat, 19 Sep 2026 13:46:02 GMT",
+        "md5_base64_verified": "1aPdHRKUTccbqirMMzO4Kw==",
+        "producer_commit": "80676f563d29e43216ea15fe0eb69be65c36c4ce",
+        "producer_contract": "rows are reconstructed from epoch_stakes(epoch); vintage captured in epoch-1",
+        "producer_license": "not specified in GitHub repository metadata at retrieval time",
+        "producer_repository": "https://github.com/marinade-finance/solana-snapshot-parser",
+        "provider_hashes": {
+          "crc32c": "UeVJUw==",
+          "md5": "1aPdHRKUTccbqirMMzO4Kw=="
+        },
+        "sha256": "5329b6ac24e85e5fc4620f9a896a00e4349e849b84e21c437bc803ed40e59c22",
+        "uri": "https://storage.googleapis.com/marinade-solana-snapshot-mainnet/1037/leader-schedule.json"
+      },
+      "status": "already_complete"
+    },
+    {
+      "artifacts": {
+        "leader_epoch_parquet": {
+          "bytes": 57434,
+          "path": "/work/solana/data/derived/leader_schedule/epoch=1053/generation=1791653767857078/leader_epoch.parquet",
+          "rows": 664,
+          "sha256": "e9a7730a7987def8d6b225bb3212c1a3c61178defaabfa3b636e198f84a27ffb"
+        },
+        "leader_schedule_parquet": {
+          "bytes": 4393271,
+          "path": "/work/solana/data/derived/leader_schedule/epoch=1053/generation=1791653767857078/leader_schedule.parquet",
+          "rows": 432000,
+          "sha256": "6d81e5cdda88c11edd10c9921c230a665d7f886852534a65b1ef8b9c4699c364"
+        }
+      },
+      "block_slot_index": {
+        "bytes": 4318940,
+        "first_slot": 454895999,
+        "last_slot": 455327999,
+        "sha256": "babe42682aa1d23d15994037af155fa50f4a0b3db10f6ee1f079343d8c67115e",
+        "unique_archived_block_slots": 431894,
+        "uri": "https://files.old-faithful.net/1053/1053.slots.txt"
+      },
+      "epoch": 1053,
+      "manifest": "/work/solana/data/derived/leader_schedule/epoch=1053/generation=1791653767857078/manifest.json",
+      "qc": {
+        "archive_slot_index_outside_schedule_count": 1,
+        "archive_slot_index_outside_schedule_sample": [
+          454895999
+        ],
+        "archived_block_slots_in_epoch": 431894,
+        "archived_block_slots_in_schedule": 431893,
+        "expected_slots": 432000,
+        "first_slot": 454896000,
+        "last_slot": 455327999,
+        "row_count": 432000,
+        "schedule_gap_count": 0,
+        "scheduled_leader_count": 664,
+        "scheduled_slots_with_archived_block": 431893,
+        "scheduled_slots_without_archived_block": 107,
+        "unique_assigned_slots": 432000
+      },
+      "retrieved_at_utc": "2026-11-13T10:33:28Z",
+      "source": {
+        "bytes": 94480313,
+        "content_length": 94480313,
+        "content_type": "application/json",
+        "etag": "8e2b5aab052c3cd126be2ddab63b55be",
+        "generation": "1791653767857078",
+        "http_status": 200,
+        "last_modified": "Sat, 10 Oct 2026 17:36:07 GMT",
+        "md5_base64_verified": "jitaqwUsPNEmvi3atjtVvg==",
+        "producer_commit": "80676f563d29e43216ea15fe0eb69be65c36c4ce",
+        "producer_contract": "rows are reconstructed from epoch_stakes(epoch); vintage captured in epoch-1",
+        "producer_license": "not specified in GitHub repository metadata at retrieval time",
+        "producer_repository": "https://github.com/marinade-finance/solana-snapshot-parser",
+        "provider_hashes": {
+          "crc32c": "heH36g==",
+          "md5": "jitaqwUsPNEmvi3atjtVvg=="
+        },
+        "sha256": "24bd6f0a8b7059be6e509f2f97d787657d55d14acfdc037eedbff889c7242189",
+        "uri": "https://storage.googleapis.com/marinade-solana-snapshot-mainnet/1053/leader-schedule.json"
+      },
+      "status": "already_complete"
+    },
+    {
+      "artifacts": {
+        "leader_epoch_parquet": {
+          "bytes": 57112,
+          "path": "/work/solana/data/derived/leader_schedule/epoch=1064/generation=1792684695293945/leader_epoch.parquet",
+          "rows": 657,
+          "sha256": "7d04915b42fddfb52e97efb6282bd1c9db920a629c140ff4dbbbcad2b383a657"
+        },
+        "leader_schedule_parquet": {
+          "bytes": 4386081,
+          "path": "/work/solana/data/derived/leader_schedule/epoch=1064/generation=1792684695293945/leader_schedule.parquet",
+          "rows": 432000,
+          "sha256": "9d4e3537b73c241549d6cbb673d895483ba44073e339ea04934de2e1b1f5e142"
+        }
+      },
+      "block_slot_index": {
+        "bytes": 4309550,
+        "first_slot": 459647999,
+        "last_slot": 460079999,
+        "sha256": "8ce76822263b3e85d344628fc13ddd644c42d3d888cdb2ad8dc8a808289f9841",
+        "unique_archived_block_slots": 430955,
+        "uri": "https://files.old-faithful.net/1064/1064.slots.txt"
+      },
+      "epoch": 1064,
+      "manifest": "/work/solana/data/derived/leader_schedule/epoch=1064/generation=1792684695293945/manifest.json",
+      "qc": {
+        "archive_slot_index_outside_schedule_count": 1,
+        "archive_slot_index_outside_schedule_sample": [
+          459647999
+        ],
+        "archived_block_slots_in_epoch": 430955,
+        "archived_block_slots_in_schedule": 430954,
+        "expected_slots": 432000,
+        "first_slot": 459648000,
+        "last_slot": 460079999,
+        "row_count": 432000,
+        "schedule_gap_count": 0,
+        "scheduled_leader_count": 657,
+        "scheduled_slots_with_archived_block": 430954,
+        "scheduled_slots_without_archived_block": 1046,
+        "unique_assigned_slots": 432000
+      },
+      "retrieved_at_utc": "2026-11-13T10:31:50Z",
+      "source": {
+        "bytes": 94482061,
+        "content_length": 94482061,
+        "content_type": "application/json",
+        "etag": "fabb75029951d78249edc82c7323df8e",
+        "generation": "1792684695293945",
+        "http_status": 200,
+        "last_modified": "Thu, 22 Oct 2026 15:58:15 GMT",
+        "md5_base64_verified": "+rt1AplR14JJ7cgscyPfjg==",
+        "producer_commit": "80676f563d29e43216ea15fe0eb69be65c36c4ce",
+        "producer_contract": "rows are reconstructed from epoch_stakes(epoch); vintage captured in epoch-1",
+        "producer_license": "not specified in GitHub repository metadata at retrieval time",
+        "producer_repository": "https://github.com/marinade-finance/solana-snapshot-parser",
+        "provider_hashes": {
+          "crc32c": "6psiEA==",
+          "md5": "+rt1AplR14JJ7cgscyPfjg=="
+        },
+        "sha256": "26bf0cf054a51a9911011959e84447e0a3109764e785b1ac0b6ec716366660c0",
+        "uri": "https://storage.googleapis.com/marinade-solana-snapshot-mainnet/1064/leader-schedule.json"
+      },
+      "status": "already_complete"
+    }
+  ],
+  "schema_version": "m2-03.pilot-run.v1",
+  "scope": "source and conversion pilot only; not a finalized Tier A/B epoch selection",
+  "source_commit": "80676f563d29e43216ea15fe0eb69be65c36c4ce",
+  "source_license": "not specified in the GitHub repository metadata at retrieval time",
+  "source_repository": "https://github.com/marinade-finance/solana-snapshot-parser",
+  "verification": "each completed item is re-used only after local raw/index SHA-256, Parquet SHA-256, file sizes, and Parquet row counts verify"
+}
