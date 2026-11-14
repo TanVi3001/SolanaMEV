@@ -1,0 +1,413 @@
+{
+  "schema_version": "solanamev.s01.window_design_independent_check.v1",
+  "run_reports": [
+    {
+      "path": "research/solana/validation/evidence/s01-window-design-r1-final-20261114.json",
+      "file_sha256": "8b4ba6089036819bfa0f58366ba5f201e66bde4624084aa1bde65ee1aa90e4b0",
+      "checks": [
+        {
+          "check": "r1_label",
+          "pass": true
+        },
+        {
+          "check": "r1_status_remains_unapproved",
+          "pass": true
+        },
+        {
+          "check": "r1_all_source_hashes_recomputed",
+          "pass": true,
+          "sources": [
+            {
+              "path": "research/solana/validation/protocol-timeline-20261113.json",
+              "exists": true,
+              "expected": "555b3ed73040054de6d3e9738f01456e2e268c32152c6645e3f3059904bb7423",
+              "recorded": "555b3ed73040054de6d3e9738f01456e2e268c32152c6645e3f3059904bb7423",
+              "recomputed": "555b3ed73040054de6d3e9738f01456e2e268c32152c6645e3f3059904bb7423",
+              "pass": true
+            },
+            {
+              "path": "research/solana/validation/protocol-timeline-20261113.md",
+              "exists": true,
+              "expected": null,
+              "recorded": "e53cbe7ae0ac3698c00c6677d83cfc926910a95f511f6d55998ad2477ffbaf05",
+              "recomputed": "e53cbe7ae0ac3698c00c6677d83cfc926910a95f511f6d55998ad2477ffbaf05",
+              "pass": true
+            },
+            {
+              "path": "research/solana/validation/research-window-proposal-20261114.json",
+              "exists": true,
+              "expected": "e2a4f99c81c08d874ba3ac55b9fd609c5c77e50b6e7f1640c555a34161e25df5",
+              "recorded": "e2a4f99c81c08d874ba3ac55b9fd609c5c77e50b6e7f1640c555a34161e25df5",
+              "recomputed": "e2a4f99c81c08d874ba3ac55b9fd609c5c77e50b6e7f1640c555a34161e25df5",
+              "pass": true
+            },
+            {
+              "path": "research/solana/pipeline/evidence/m2-04/m2-04-epoch-coverage-20261113.csv",
+              "exists": true,
+              "expected": "9363a9a1625efc3986c9ec56ae2e2d0accb08fce5bc3b189363313722f61add5",
+              "recorded": "9363a9a1625efc3986c9ec56ae2e2d0accb08fce5bc3b189363313722f61add5",
+              "recomputed": "9363a9a1625efc3986c9ec56ae2e2d0accb08fce5bc3b189363313722f61add5",
+              "pass": true
+            },
+            {
+              "path": "research/solana/pipeline/evidence/m2-03/m2-03-public-source-review-20261114.json",
+              "exists": true,
+              "expected": null,
+              "recorded": "c35ccc3a17bb455e69271d2fd5490aa039b604d8321f256a3d6b215a35784ad8",
+              "recomputed": "c35ccc3a17bb455e69271d2fd5490aa039b604d8321f256a3d6b215a35784ad8",
+              "pass": true
+            },
+            {
+              "path": "research/solana/pipeline/evidence/m2-01/alpenglow-boundary-pilot-20261113.json",
+              "exists": true,
+              "expected": "802548846081c03a9989502b0264b2edb6020a5300f5619a03f0690917156c98",
+              "recorded": "802548846081c03a9989502b0264b2edb6020a5300f5619a03f0690917156c98",
+              "recomputed": "802548846081c03a9989502b0264b2edb6020a5300f5619a03f0690917156c98",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "check": "r1_feature_epoch_slot_source_confidence_table",
+          "pass": true
+        },
+        {
+          "check": "r1_e854_unknown_rechecked_from_csv",
+          "pass": true,
+          "row": {
+            "epoch": "854",
+            "panel_n": "699",
+            "bam_status_observed_n": "0",
+            "bam_status_observed_rate": "0.0",
+            "bam_connected_n": "0",
+            "bam_not_connected_n": "0",
+            "bam_unknown_n": "699",
+            "client_type_observed_n": "552"
+          }
+        },
+        {
+          "check": "r1_alpenglow_pilot_verified_from_source",
+          "pass": true,
+          "window": {
+            "start_inclusive": 459652872,
+            "end_exclusive": 459653128,
+            "slot_count": 256,
+            "pre_boundary_slots": 128,
+            "post_boundary_slots": 128,
+            "protocol_boundary_slot": 459653000
+          }
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 350ms::pre_is_432000",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 350ms::post_is_432000",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 350ms::epochs_adjacent",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 350ms::effect_slot_at_post_start",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 350ms::not_approved",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 300ms::pre_is_432000",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 300ms::post_is_432000",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 300ms::epochs_adjacent",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 300ms::effect_slot_at_post_start",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 300ms::not_approved",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 250ms::pre_is_432000",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 250ms::post_is_432000",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 250ms::epochs_adjacent",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 250ms::effect_slot_at_post_start",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 250ms::not_approved",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 200ms::pre_is_432000",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 200ms::post_is_432000",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 200ms::epochs_adjacent",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 200ms::effect_slot_at_post_start",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 200ms::not_approved",
+          "pass": true
+        },
+        {
+          "check": "Alpenglow_gate_handoff_distinct",
+          "pass": true
+        },
+        {
+          "check": "BAM_treatment_unknown",
+          "pass": true
+        },
+        {
+          "check": "estimand_not_approved",
+          "pass": true
+        },
+        {
+          "check": "M2_03_leader_gaps_explicit",
+          "pass": true
+        }
+      ],
+      "all_pass": true
+    },
+    {
+      "path": "research/solana/validation/evidence/s01-window-design-r2-final-20261114.json",
+      "file_sha256": "95c932161af085bbae6c3cc70f5811999f0e04d735e465eab5bf3d021212a28d",
+      "checks": [
+        {
+          "check": "r2_label",
+          "pass": true
+        },
+        {
+          "check": "r2_status_remains_unapproved",
+          "pass": true
+        },
+        {
+          "check": "r2_all_source_hashes_recomputed",
+          "pass": true,
+          "sources": [
+            {
+              "path": "research/solana/validation/protocol-timeline-20261113.json",
+              "exists": true,
+              "expected": "555b3ed73040054de6d3e9738f01456e2e268c32152c6645e3f3059904bb7423",
+              "recorded": "555b3ed73040054de6d3e9738f01456e2e268c32152c6645e3f3059904bb7423",
+              "recomputed": "555b3ed73040054de6d3e9738f01456e2e268c32152c6645e3f3059904bb7423",
+              "pass": true
+            },
+            {
+              "path": "research/solana/validation/protocol-timeline-20261113.md",
+              "exists": true,
+              "expected": null,
+              "recorded": "e53cbe7ae0ac3698c00c6677d83cfc926910a95f511f6d55998ad2477ffbaf05",
+              "recomputed": "e53cbe7ae0ac3698c00c6677d83cfc926910a95f511f6d55998ad2477ffbaf05",
+              "pass": true
+            },
+            {
+              "path": "research/solana/validation/research-window-proposal-20261114.json",
+              "exists": true,
+              "expected": "e2a4f99c81c08d874ba3ac55b9fd609c5c77e50b6e7f1640c555a34161e25df5",
+              "recorded": "e2a4f99c81c08d874ba3ac55b9fd609c5c77e50b6e7f1640c555a34161e25df5",
+              "recomputed": "e2a4f99c81c08d874ba3ac55b9fd609c5c77e50b6e7f1640c555a34161e25df5",
+              "pass": true
+            },
+            {
+              "path": "research/solana/pipeline/evidence/m2-04/m2-04-epoch-coverage-20261113.csv",
+              "exists": true,
+              "expected": "9363a9a1625efc3986c9ec56ae2e2d0accb08fce5bc3b189363313722f61add5",
+              "recorded": "9363a9a1625efc3986c9ec56ae2e2d0accb08fce5bc3b189363313722f61add5",
+              "recomputed": "9363a9a1625efc3986c9ec56ae2e2d0accb08fce5bc3b189363313722f61add5",
+              "pass": true
+            },
+            {
+              "path": "research/solana/pipeline/evidence/m2-03/m2-03-public-source-review-20261114.json",
+              "exists": true,
+              "expected": null,
+              "recorded": "c35ccc3a17bb455e69271d2fd5490aa039b604d8321f256a3d6b215a35784ad8",
+              "recomputed": "c35ccc3a17bb455e69271d2fd5490aa039b604d8321f256a3d6b215a35784ad8",
+              "pass": true
+            },
+            {
+              "path": "research/solana/pipeline/evidence/m2-01/alpenglow-boundary-pilot-20261113.json",
+              "exists": true,
+              "expected": "802548846081c03a9989502b0264b2edb6020a5300f5619a03f0690917156c98",
+              "recorded": "802548846081c03a9989502b0264b2edb6020a5300f5619a03f0690917156c98",
+              "recomputed": "802548846081c03a9989502b0264b2edb6020a5300f5619a03f0690917156c98",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "check": "r2_feature_epoch_slot_source_confidence_table",
+          "pass": true
+        },
+        {
+          "check": "r2_e854_unknown_rechecked_from_csv",
+          "pass": true,
+          "row": {
+            "epoch": "854",
+            "panel_n": "699",
+            "bam_status_observed_n": "0",
+            "bam_status_observed_rate": "0.0",
+            "bam_connected_n": "0",
+            "bam_not_connected_n": "0",
+            "bam_unknown_n": "699",
+            "client_type_observed_n": "552"
+          }
+        },
+        {
+          "check": "r2_alpenglow_pilot_verified_from_source",
+          "pass": true,
+          "window": {
+            "start_inclusive": 459652872,
+            "end_exclusive": 459653128,
+            "slot_count": 256,
+            "pre_boundary_slots": 128,
+            "post_boundary_slots": 128,
+            "protocol_boundary_slot": 459653000
+          }
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 350ms::pre_is_432000",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 350ms::post_is_432000",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 350ms::epochs_adjacent",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 350ms::effect_slot_at_post_start",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 350ms::not_approved",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 300ms::pre_is_432000",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 300ms::post_is_432000",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 300ms::epochs_adjacent",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 300ms::effect_slot_at_post_start",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 300ms::not_approved",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 250ms::pre_is_432000",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 250ms::post_is_432000",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 250ms::epochs_adjacent",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 250ms::effect_slot_at_post_start",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 250ms::not_approved",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 200ms::pre_is_432000",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 200ms::post_is_432000",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 200ms::epochs_adjacent",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 200ms::effect_slot_at_post_start",
+          "pass": true
+        },
+        {
+          "check": "SIMD-0525 slot-time reduction to 200ms::not_approved",
+          "pass": true
+        },
+        {
+          "check": "Alpenglow_gate_handoff_distinct",
+          "pass": true
+        },
+        {
+          "check": "BAM_treatment_unknown",
+          "pass": true
+        },
+        {
+          "check": "estimand_not_approved",
+          "pass": true
+        },
+        {
+          "check": "M2_03_leader_gaps_explicit",
+          "pass": true
+        }
+      ],
+      "all_pass": true
+    }
+  ],
+  "repeatability": {
+    "verified_protocol_milestones": true,
+    "alpenglow": true,
+    "bam": true,
+    "estimand_review": true,
+    "exclusion_rules": true,
+    "m2_03_dependency": true,
+    "acceptance": true,
+    "blockers": true
+  },
+  "independent_decision": "PASS_PROPOSAL_ARITHMETIC_AND_PROVENANCE_BLOCKED_ON_RESEARCH_APPROVAL",
+  "definition_of_done": {
+    "protocol_table_and_provenance": "PASS",
+    "verified_boundaries_bam_unknown_and_pilot": "PASS",
+    "research_design_decisions_and_approval": "BLOCKED"
+  },
+  "notion_status_change": false,
+  "all_checks_pass": true
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "solanamev.m2_03.historical_source_audit_config.v1",
+  "network": "solana-mainnet-beta",
+  "commitment": "finalized",
+  "rpc_url": "https://api.mainnet-beta.solana.com",
+  "validblocks_base_url": "https://dashboard.validblocks.com/api",
+  "epochs": {
+    "1020": 440640000,
+    "1024": 442368000,
+    "1037": 447984000,
+    "1064": 459648000
+  },
+  "slots_per_epoch": 432000,
+  "inter_request_delay_seconds": 0.5,
+  "getblocks_sample_width_slots": 128,
+  "rpc_timeout_seconds": 60,
+  "validblocks_timeout_seconds": 30,
+  "scope": "Read-only source check; three deterministic 128-slot windows in e1064; do not persist raw full-epoch RPC responses, CARs, snapshots, or Parquet."
+}

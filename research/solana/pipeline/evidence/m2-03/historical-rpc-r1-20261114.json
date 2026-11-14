@@ -1,0 +1,228 @@
+{
+  "schema_version": "solanamev.m2_03.historical_rpc_probe.v1",
+  "run_label": "r1",
+  "captured_at_utc": "2026-11-14T06:23:25.104476+00:00",
+  "scope": "Read-only public RPC/source-scope check; no CAR/snapshot/body downloads; no raw full-epoch response persisted.",
+  "rpc_source": {
+    "url": "https://api.mainnet-beta.solana.com",
+    "network": "Solana mainnet-beta",
+    "commitment": "finalized"
+  },
+  "probe_parameters": {
+    "inter_request_delay_seconds": 0.5,
+    "request_timeout_seconds": 60,
+    "validblocks_timeout_seconds": 30,
+    "getBlocks_range": {
+      "start_inclusive": 459648000,
+      "end_inclusive": 460079999,
+      "slot_count": 432000
+    },
+    "slot_leader_sample_per_epoch": 16
+  },
+  "epoch_starts": {
+    "1020": 440640000,
+    "1024": 442368000,
+    "1037": 447984000,
+    "1064": 459648000
+  },
+  "getLeaderSchedule": [
+    {
+      "epoch": 1020,
+      "method": "getLeaderSchedule",
+      "params": [
+        440640000,
+        {
+          "commitment": "finalized"
+        }
+      ],
+      "status": "NULL",
+      "identity_count": 0,
+      "assigned_indices": 0
+    },
+    {
+      "epoch": 1024,
+      "method": "getLeaderSchedule",
+      "params": [
+        442368000,
+        {
+          "commitment": "finalized"
+        }
+      ],
+      "status": "NULL",
+      "identity_count": 0,
+      "assigned_indices": 0
+    },
+    {
+      "epoch": 1037,
+      "method": "getLeaderSchedule",
+      "params": [
+        447984000,
+        {
+          "commitment": "finalized"
+        }
+      ],
+      "status": "NULL",
+      "identity_count": 0,
+      "assigned_indices": 0
+    },
+    {
+      "epoch": 1064,
+      "method": "getLeaderSchedule",
+      "params": [
+        459648000,
+        {
+          "commitment": "finalized"
+        }
+      ],
+      "status": "NULL",
+      "identity_count": 0,
+      "assigned_indices": 0
+    }
+  ],
+  "getSlotLeaders": [
+    {
+      "epoch": 1020,
+      "method": "getSlotLeaders",
+      "params": [
+        440640000,
+        16
+      ],
+      "http_status": 200,
+      "status": "RPC_ERROR",
+      "code": -32602,
+      "message": "Invalid slot range: leader schedule for epoch 1020 is unavailable",
+      "error_data_sha256": null
+    },
+    {
+      "epoch": 1024,
+      "method": "getSlotLeaders",
+      "params": [
+        442368000,
+        16
+      ],
+      "http_status": 200,
+      "status": "RPC_ERROR",
+      "code": -32602,
+      "message": "Invalid slot range: leader schedule for epoch 1024 is unavailable",
+      "error_data_sha256": null
+    },
+    {
+      "epoch": 1037,
+      "method": "getSlotLeaders",
+      "params": [
+        447984000,
+        16
+      ],
+      "http_status": 200,
+      "status": "RPC_ERROR",
+      "code": -32602,
+      "message": "Invalid slot range: leader schedule for epoch 1037 is unavailable",
+      "error_data_sha256": null
+    },
+    {
+      "epoch": 1064,
+      "method": "getSlotLeaders",
+      "params": [
+        459648000,
+        16
+      ],
+      "http_status": 200,
+      "status": "RPC_ERROR",
+      "code": -32602,
+      "message": "Invalid slot range: leader schedule for epoch 1064 is unavailable",
+      "error_data_sha256": null
+    }
+  ],
+  "getBlocks_e1064": {
+    "method": "getBlocks",
+    "params": [
+      459648000,
+      460079999,
+      {
+        "commitment": "finalized"
+      }
+    ],
+    "range_semantics": "inclusive",
+    "status": "REQUEST_FAILED",
+    "http_status": null,
+    "request_error": "TimeoutError: The read operation timed out"
+  },
+  "getBlockProduction_e1064": {
+    "method": "getBlockProduction",
+    "params": [
+      {
+        "commitment": "finalized",
+        "range": {
+          "firstSlot": 459648000,
+          "lastSlot": 460079999
+        }
+      }
+    ],
+    "status": "REQUEST_FAILED",
+    "http_status": 403,
+    "http_error": "Forbidden",
+    "body_sha256": "eb17c2e783a6d9f5b4b7c86d45fc1f82ad16afe409a2dbdc67de6a0b51a0c7c3"
+  },
+  "old_faithful_slot_index_e1064": {
+    "status": "OK",
+    "path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/raw/epoch=1064/epoch-1064.slots.txt",
+    "file_sha256": "8ce76822263b3e85d344628fc13ddd644c42d3d888cdb2ad8dc8a808289f9841",
+    "raw_rows": 430955,
+    "raw_unique_rows": 430955,
+    "in_epoch_slot_count": 430954,
+    "in_epoch_duplicate_count": 0,
+    "out_of_epoch_rows": 1,
+    "out_of_epoch_slots_sample": [
+      459647999
+    ],
+    "in_epoch_slot_set_sha256": "e6436650090220bbcc5870aebcaba3420ed6e06eda41eb0bc3604d3e5225325f",
+    "in_epoch_min_slot": 459648000,
+    "in_epoch_max_slot": 460079999
+  },
+  "validblocks_blocks_live_e1064": {
+    "endpoint": "https://dashboard.validblocks.com/api/blocks-live?epoch=1064&page=1&limit=1",
+    "http_status": 200,
+    "status": "OK",
+    "epoch": 1064,
+    "totalBlocks": 430364,
+    "totalBlocksAll": 430364,
+    "page": 1,
+    "totalPages": 430364,
+    "limit_requested": 1,
+    "page_row_count": 1,
+    "first_returned_slot": 460079999,
+    "isLive": false,
+    "summary_sha256": "71ddb047c144d548c6d85e37ada13e8a9856699dae59a9fbe48909b78fee1088"
+  },
+  "additional_source_check": {
+    "source": "Alchemy public docs-demo endpoint",
+    "url": "https://solana-mainnet.g.alchemy.com/v2/docs-demo",
+    "method": "getLeaderSchedule at slot 440640000",
+    "result": "HTTP 403 Forbidden; endpoint inaccessible without authorized provider access",
+    "interpretation": "Access failure, not evidence that the leader schedule is absent."
+  },
+  "source_semantics": {
+    "solana_getBlocks": "Solana RPC docs define this as confirmed block slots in an inclusive range; absence from the result is not an assigned-leader mapping and is not labelled a skipped slot here.",
+    "validblocks_blocks_live": "Provider docs describe a per-block list and expose totalBlocks and totalBlocksAll; the endpoint does not itself provide assigned leaders for slots without blocks.",
+    "getBlockProduction": "Aggregate counts by validator; not a slot-to-leader mapping."
+  },
+  "source_documentation": {
+    "getBlocks": "https://solana.com/docs/rpc/http/getblocks",
+    "getLeaderSchedule": "https://solana.com/docs/rpc/http/getleaderschedule",
+    "getSlotLeaders": "https://solana.com/docs/rpc/http/getslotleaders",
+    "getBlockProduction": "https://solana.com/docs/rpc/http/getblockproduction",
+    "validblocks_api": "https://dashboard.validblocks.com/api-docs"
+  },
+  "reproduction": {
+    "command_template": "python research/solana/pipeline/probe_m2_03_historical_rpc.py --run-label r1 --output research/solana/pipeline/evidence/m2-03/historical-rpc-r1-20261114.json --delay-seconds 0.5",
+    "old_faithful_index_path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/raw/epoch=1064/epoch-1064.slots.txt",
+    "old_faithful_index_sha256": "8ce76822263b3e85d344628fc13ddd644c42d3d888cdb2ad8dc8a808289f9841"
+  },
+  "safety": {
+    "full_car_bodies_downloaded": 0,
+    "snapshot_bodies_downloaded": 0,
+    "full_getBlocks_response_saved": false,
+    "hpc_or_slurm_jobs": 0,
+    "existing_files_overwritten": 0
+  }
+}

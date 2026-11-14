@@ -1,0 +1,505 @@
+{
+  "schema_version": "solanamev.s01.window_design_audit.v1",
+  "run_label": "r2",
+  "recorded_at_utc": "2026-11-14T06:21:18.945839+00:00",
+  "proposal_status": "PROPOSED_NOT_APPROVED",
+  "s01_notion_status": "Chờ kiểm chứng",
+  "m2_03_notion_status": "Chờ kiểm chứng",
+  "approval": {
+    "research_design_self_approved": false,
+    "approval_owner": "Research group / S-01 review"
+  },
+  "source_evidence": {
+    "protocol_timeline": {
+      "path": "research/solana/validation/protocol-timeline-20261113.json",
+      "sha256": "555b3ed73040054de6d3e9738f01456e2e268c32152c6645e3f3059904bb7423",
+      "rpc_context_slot": 468940202
+    },
+    "prior_window_proposal": {
+      "path": "research/solana/validation/research-window-proposal-20261114.json",
+      "sha256": "e2a4f99c81c08d874ba3ac55b9fd609c5c77e50b6e7f1640c555a34161e25df5"
+    },
+    "protocol_timeline_markdown": {
+      "path": "research/solana/validation/protocol-timeline-20261113.md",
+      "sha256": "e53cbe7ae0ac3698c00c6677d83cfc926910a95f511f6d55998ad2477ffbaf05"
+    },
+    "m2_04_epoch_coverage": {
+      "path": "research/solana/pipeline/evidence/m2-04/m2-04-epoch-coverage-20261113.csv",
+      "sha256": "9363a9a1625efc3986c9ec56ae2e2d0accb08fce5bc3b189363313722f61add5"
+    },
+    "m2_03_public_source_review": {
+      "path": "research/solana/pipeline/evidence/m2-03/m2-03-public-source-review-20261114.json",
+      "sha256": "c35ccc3a17bb455e69271d2fd5490aa039b604d8321f256a3d6b215a35784ad8"
+    },
+    "hash_checks": [
+      {
+        "path": "research/solana/validation/protocol-timeline-20261113.json",
+        "exists": true,
+        "expected_sha256": "555b3ed73040054de6d3e9738f01456e2e268c32152c6645e3f3059904bb7423",
+        "actual_sha256": "555b3ed73040054de6d3e9738f01456e2e268c32152c6645e3f3059904bb7423",
+        "matches": true
+      },
+      {
+        "path": "research/solana/validation/protocol-timeline-20261113.md",
+        "exists": true,
+        "expected_sha256": null,
+        "actual_sha256": "e53cbe7ae0ac3698c00c6677d83cfc926910a95f511f6d55998ad2477ffbaf05",
+        "matches": true
+      },
+      {
+        "path": "research/solana/validation/research-window-proposal-20261114.json",
+        "exists": true,
+        "expected_sha256": "e2a4f99c81c08d874ba3ac55b9fd609c5c77e50b6e7f1640c555a34161e25df5",
+        "actual_sha256": "e2a4f99c81c08d874ba3ac55b9fd609c5c77e50b6e7f1640c555a34161e25df5",
+        "matches": true
+      },
+      {
+        "path": "research/solana/pipeline/evidence/m2-04/m2-04-epoch-coverage-20261113.csv",
+        "exists": true,
+        "expected_sha256": "9363a9a1625efc3986c9ec56ae2e2d0accb08fce5bc3b189363313722f61add5",
+        "actual_sha256": "9363a9a1625efc3986c9ec56ae2e2d0accb08fce5bc3b189363313722f61add5",
+        "matches": true
+      },
+      {
+        "path": "research/solana/pipeline/evidence/m2-03/m2-03-public-source-review-20261114.json",
+        "exists": true,
+        "expected_sha256": null,
+        "actual_sha256": "c35ccc3a17bb455e69271d2fd5490aa039b604d8321f256a3d6b215a35784ad8",
+        "matches": true
+      }
+    ]
+  },
+  "verified_protocol_milestones": [
+    {
+      "milestone": "SIMD-0525 slot-time reduction to 350ms",
+      "target_slot_time_ms": 350,
+      "gate_slot": 440208000,
+      "runtime_effect_start_slot": 440640000,
+      "pre_epoch": {
+        "epoch": 1019,
+        "start_slot_inclusive": 440208000,
+        "end_slot_exclusive": 440640000,
+        "slot_count": 432000
+      },
+      "post_epoch": {
+        "epoch": 1020,
+        "start_slot_inclusive": 440640000,
+        "end_slot_exclusive": 441072000,
+        "slot_count": 432000
+      },
+      "pre_pilot": {
+        "end_slot_exclusive": 440640000,
+        "epoch": 1019,
+        "side": "pre",
+        "slot_count": 128,
+        "start_slot_inclusive": 440639872
+      },
+      "post_pilot": {
+        "end_slot_exclusive": 440640128,
+        "epoch": 1020,
+        "side": "post",
+        "slot_count": 128,
+        "start_slot_inclusive": 440640000
+      },
+      "window_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "milestone": "SIMD-0525 slot-time reduction to 300ms",
+      "target_slot_time_ms": 300,
+      "gate_slot": 441936000,
+      "runtime_effect_start_slot": 442368000,
+      "pre_epoch": {
+        "epoch": 1023,
+        "start_slot_inclusive": 441936000,
+        "end_slot_exclusive": 442368000,
+        "slot_count": 432000
+      },
+      "post_epoch": {
+        "epoch": 1024,
+        "start_slot_inclusive": 442368000,
+        "end_slot_exclusive": 442800000,
+        "slot_count": 432000
+      },
+      "pre_pilot": {
+        "end_slot_exclusive": 442368000,
+        "epoch": 1023,
+        "side": "pre",
+        "slot_count": 128,
+        "start_slot_inclusive": 442367872
+      },
+      "post_pilot": {
+        "end_slot_exclusive": 442368128,
+        "epoch": 1024,
+        "side": "post",
+        "slot_count": 128,
+        "start_slot_inclusive": 442368000
+      },
+      "window_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "milestone": "SIMD-0525 slot-time reduction to 250ms",
+      "target_slot_time_ms": 250,
+      "gate_slot": 447552000,
+      "runtime_effect_start_slot": 447984000,
+      "pre_epoch": {
+        "epoch": 1036,
+        "start_slot_inclusive": 447552000,
+        "end_slot_exclusive": 447984000,
+        "slot_count": 432000
+      },
+      "post_epoch": {
+        "epoch": 1037,
+        "start_slot_inclusive": 447984000,
+        "end_slot_exclusive": 448416000,
+        "slot_count": 432000
+      },
+      "pre_pilot": {
+        "end_slot_exclusive": 447984000,
+        "epoch": 1036,
+        "side": "pre",
+        "slot_count": 128,
+        "start_slot_inclusive": 447983872
+      },
+      "post_pilot": {
+        "end_slot_exclusive": 447984128,
+        "epoch": 1037,
+        "side": "post",
+        "slot_count": 128,
+        "start_slot_inclusive": 447984000
+      },
+      "window_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "milestone": "SIMD-0525 slot-time reduction to 200ms",
+      "target_slot_time_ms": 200,
+      "gate_slot": 454464000,
+      "runtime_effect_start_slot": 454896000,
+      "pre_epoch": {
+        "epoch": 1052,
+        "start_slot_inclusive": 454464000,
+        "end_slot_exclusive": 454896000,
+        "slot_count": 432000
+      },
+      "post_epoch": {
+        "epoch": 1053,
+        "start_slot_inclusive": 454896000,
+        "end_slot_exclusive": 455328000,
+        "slot_count": 432000
+      },
+      "pre_pilot": {
+        "end_slot_exclusive": 454896000,
+        "epoch": 1052,
+        "side": "pre",
+        "slot_count": 128,
+        "start_slot_inclusive": 454895872
+      },
+      "post_pilot": {
+        "end_slot_exclusive": 454896128,
+        "epoch": 1053,
+        "side": "post",
+        "slot_count": 128,
+        "start_slot_inclusive": 454896000
+      },
+      "window_status": "PROPOSED_NOT_APPROVED"
+    }
+  ],
+  "alpenglow": {
+    "gate_slot": 459648000,
+    "consensus_handoff_slot": 459653000,
+    "gate_to_handoff_slots": 5000,
+    "candidate_full_epoch_pair": {
+      "pre": {
+        "end_slot_exclusive": 459648000,
+        "epoch": 1063,
+        "slot_count": 432000,
+        "start_slot_inclusive": 459216000
+      },
+      "post": {
+        "end_slot_exclusive": 460080000,
+        "epoch": 1064,
+        "slot_count": 432000,
+        "start_slot_inclusive": 459648000
+      }
+    },
+    "existing_pilot": {
+      "already_collected": true,
+      "end_slot_exclusive": 459653128,
+      "slot_count": 256,
+      "source_report": "research/solana/pipeline/evidence/m2-01/alpenglow-boundary-pilot-20261113.json",
+      "start_slot_inclusive": 459652872
+    },
+    "causal_window_status": "PROPOSED_NOT_APPROVED"
+  },
+  "bam": {
+    "announcement_date": "2025-09-25",
+    "candidate_epoch": 854,
+    "observed_status_count": 0,
+    "treatment_start_status": "UNKNOWN_NOT_VERIFIED",
+    "window_proposed": false,
+    "e854_coverage_rows_in_local_csv": 1,
+    "e854_coverage_row": {
+      "epoch": "854",
+      "panel_n": "699",
+      "bam_status_observed_n": "0",
+      "bam_status_observed_rate": "0.0",
+      "bam_connected_n": "0",
+      "bam_not_connected_n": "0",
+      "bam_unknown_n": "699",
+      "client_type_observed_n": "552"
+    },
+    "decision": "Keep treatment start unknown; e854 is excluded as an adoption boundary."
+  },
+  "estimand_review": {
+    "status": "NOT_APPROVED_AND_NOT_FULLY_SPECIFIED",
+    "slot_time_steps": {
+      "candidate_contrast": "Step-specific descriptive contrast between each adjacent pre/effect epoch pair; do not pool the four global slot-time changes as one treatment.",
+      "primary_outcome": "UNSPECIFIED: event label and numerator/denominator are not yet frozen for this window manifest.",
+      "unit_and_horizon": "UNSPECIFIED: slot-level versus transaction-level outcome and observation horizon require research-group decision.",
+      "causal_claim": "Not supported by this proposal; adjacent epochs are candidates only and secular/time-varying confounding is unresolved."
+    },
+    "alpenglow": {
+      "candidate_design_a": "Adjacent full-epoch pair e1063/e1064.",
+      "candidate_design_b": "Within-e1064 contrast at consensus handoff slot 459653000, keeping the 5000-slot gate-to-handoff interval distinct.",
+      "decision": "UNRESOLVED: choose one primary estimand or preregister both as separate estimands; do not combine implicitly."
+    },
+    "decisions_required": [
+      "Freeze primary outcome and labeling rule before inspecting event-window outcomes.",
+      "Choose observational unit, outcome horizon, denominator, and treatment/control interpretation.",
+      "Approve whether slot-time transitions are separate step-specific contrasts and address sequential/global confounding.",
+      "Choose the Alpenglow adjacent-epoch contrast, handoff discontinuity, or separately preregister both.",
+      "Approve sampling frame, overlap handling, missingness rules, and exclusions before full collection."
+    ]
+  },
+  "exclusion_rules": [
+    {
+      "rule": "BAM e854",
+      "decision": "Exclude from treated/control assignment; launch announcement is not verified validator-level treatment; unknown is not untreated.",
+      "evidence": "S-01 proposal and M2-04 epoch-coverage panel; treatment start UNKNOWN_NOT_VERIFIED."
+    },
+    {
+      "rule": "Alpenglow gate-to-handoff",
+      "decision": "Do not classify slots [459648000,459653000) as post-consensus treatment; feature gate and consensus handoff are distinct."
+    },
+    {
+      "rule": "Skipped / absent blocks",
+      "decision": "Retain slot coverage state; do not inherit the previous leader or silently drop absent slots. Separate assigned-leader mapping from produced-block observations."
+    },
+    {
+      "rule": "128-slot boundary pilots",
+      "decision": "Use only as engineering/source pilots; exclude from primary full-epoch causal estimate unless explicitly approved."
+    },
+    {
+      "rule": "Incomplete leader schedule",
+      "decision": "Do not impute an absent historical schedule; window is not analysis-ready until slot-to-leader coverage is verified."
+    }
+  ],
+  "m2_03_dependency": {
+    "epochs_without_verified_full_schedule": [
+      1020,
+      1024
+    ],
+    "public_source_review_decision": "BLOCKED_KEEP_NOTION_CHỜ_KIỂM_CHỨNG",
+    "e1064_provider_vs_old_faithful_delta": -590,
+    "window_freeze_blocked_by_leader_coverage": true
+  },
+  "assertions": [
+    {
+      "check": "four_slot_time_milestones_present",
+      "pass": true,
+      "observed": 4
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 350ms::epoch_start_matches_effect_slot",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 350ms::pre_epoch_is_full_and_adjacent",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 350ms::post_epoch_is_full",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 350ms::gate_precedes_effect",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 350ms::pre_pilot_is_128_slots_before_boundary",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 350ms::post_pilot_is_128_slots_after_boundary",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 350ms::causal_window_not_approved",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 300ms::epoch_start_matches_effect_slot",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 300ms::pre_epoch_is_full_and_adjacent",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 300ms::post_epoch_is_full",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 300ms::gate_precedes_effect",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 300ms::pre_pilot_is_128_slots_before_boundary",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 300ms::post_pilot_is_128_slots_after_boundary",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 300ms::causal_window_not_approved",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 250ms::epoch_start_matches_effect_slot",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 250ms::pre_epoch_is_full_and_adjacent",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 250ms::post_epoch_is_full",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 250ms::gate_precedes_effect",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 250ms::pre_pilot_is_128_slots_before_boundary",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 250ms::post_pilot_is_128_slots_after_boundary",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 250ms::causal_window_not_approved",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 200ms::epoch_start_matches_effect_slot",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 200ms::pre_epoch_is_full_and_adjacent",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 200ms::post_epoch_is_full",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 200ms::gate_precedes_effect",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 200ms::pre_pilot_is_128_slots_before_boundary",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 200ms::post_pilot_is_128_slots_after_boundary",
+      "pass": true
+    },
+    {
+      "check": "SIMD-0525 slot-time reduction to 200ms::causal_window_not_approved",
+      "pass": true
+    },
+    {
+      "check": "Alpenglow::alpenglow_gate_matches_effect_epoch",
+      "pass": true
+    },
+    {
+      "check": "Alpenglow::alpenglow_handoff_is_distinct_from_gate",
+      "pass": true
+    },
+    {
+      "check": "Alpenglow::handoff_follows_feature_gate_by_recorded_5000_slots",
+      "pass": true
+    },
+    {
+      "check": "Alpenglow::pre_epoch_ends_at_gate",
+      "pass": true
+    },
+    {
+      "check": "Alpenglow::post_epoch_starts_at_gate",
+      "pass": true
+    },
+    {
+      "check": "Alpenglow::pilot_straddles_consensus_handoff",
+      "pass": true
+    },
+    {
+      "check": "Alpenglow::alpenglow_pair_unapproved",
+      "pass": true
+    },
+    {
+      "check": "BAM::bam_start_remains_unknown",
+      "pass": true
+    },
+    {
+      "check": "BAM::bam_window_not_proposed",
+      "pass": true
+    },
+    {
+      "check": "BAM::e854_excluded_as_treatment_boundary",
+      "pass": true
+    },
+    {
+      "check": "BAM::announcement_date_not_used_as_adoption_date",
+      "pass": true
+    },
+    {
+      "check": "feature_epoch_slot_source_confidence_table_present",
+      "pass": true,
+      "feature_account_count": 5
+    },
+    {
+      "check": "e854_bam_unknown_matches_coverage_csv",
+      "pass": true,
+      "row": {
+        "epoch": "854",
+        "panel_n": "699",
+        "bam_status_observed_n": "0",
+        "bam_status_observed_rate": "0.0",
+        "bam_connected_n": "0",
+        "bam_not_connected_n": "0",
+        "bam_unknown_n": "699",
+        "client_type_observed_n": "552"
+      }
+    }
+  ],
+  "acceptance": {
+    "feature_epoch_slot_source_confidence_table_present": true,
+    "announcement_not_misused_as_bam_treatment": true,
+    "window_arithmetic_and_source_integrity_pass": true,
+    "estimand_and_exclusion_audit_recorded": true,
+    "research_design_approved": false,
+    "s01_dod": "BLOCKED_APPROVAL_AND_ESTIMAND_DECISIONS_PENDING"
+  },
+  "blockers": [
+    "Research group has not approved the estimand, primary outcome, unit/horizon, or window choice.",
+    "BAM validator-level adoption start remains unknown; e854 cannot define treatment/control.",
+    "M2-03 lacks complete verified leader schedules for e1020/e1024; full window readiness is not established."
+  ],
+  "reproduction": {
+    "command_template": "python research/solana/validation/audit_research_window_design.py --run-label r1 --output research/solana/validation/evidence/s01-window-design-r1.json",
+    "inputs_read_only": true,
+    "no_network_access": true
+  }
+}

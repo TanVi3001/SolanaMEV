@@ -1,0 +1,328 @@
+{
+  "schema_version": "solanamev.m2_03.historical_rpc_independent_check.v1",
+  "inputs": {
+    "run1": {
+      "path": "research/solana/pipeline/evidence/m2-03/historical-rpc-sample128-r1-20261114.json",
+      "sha256": "541379f34a0a7ea18a4d944f9c492044e16b9395df2e5ce92c8e1f5002e48239"
+    },
+    "run2": {
+      "path": "research/solana/pipeline/evidence/m2-03/historical-rpc-sample128-r2-20261114.json",
+      "sha256": "7dccf1344c770307946a8d3d146b2c15b99f0000e2de3ffa4dc54036efff248d"
+    },
+    "old_faithful_index": {
+      "path": "research/solana/data/raw/epoch=1064/epoch-1064.slots.txt",
+      "sha256": "8ce76822263b3e85d344628fc13ddd644c42d3d888cdb2ad8dc8a808289f9841",
+      "raw_rows": 430955,
+      "raw_unique_rows": 430955,
+      "in_epoch_count": 430954,
+      "in_epoch_set_sha256": "e6436650090220bbcc5870aebcaba3420ed6e06eda41eb0bc3604d3e5225325f",
+      "out_of_epoch_rows": 1
+    },
+    "prior_sequential_audit": {
+      "sampled_produced_blocks": 849,
+      "leader_identity_matches": 849,
+      "leader_identity_mismatches": 0,
+      "e1064_count_delta_api_minus_old_faithful_in_epoch_block_slots": -590,
+      "discrepancy_resolved": false,
+      "prior_audit_sha256": "cd38c8023db8520e51610fd08086d1d5fb945a6686b742dabf60f55a8c6f0372"
+    }
+  },
+  "run_summaries": [
+    {
+      "label": "r1",
+      "run_label_matches": true,
+      "getBlocks_status": "SAMPLED_OK",
+      "getBlocks_coverage_kind": "three_disjoint_stratified_slot_windows; not full epoch coverage",
+      "getBlocks_sample_count": 3,
+      "getBlocks_total_requested_slots": 384,
+      "samples": [
+        {
+          "start_inclusive": 459648000,
+          "end_inclusive": 459648127,
+          "requested_slot_count": 128,
+          "rpc_count": 128,
+          "rpc_hash": "f3a9c5f0c48e15b9b986c8f4e66b7b2d91a6f23cc82050d76d24871626247bc7",
+          "old_count_recorded": 128,
+          "old_hash_recorded": "f3a9c5f0c48e15b9b986c8f4e66b7b2d91a6f23cc82050d76d24871626247bc7",
+          "reported_equal": true
+        },
+        {
+          "start_inclusive": 459863936,
+          "end_inclusive": 459864063,
+          "requested_slot_count": 128,
+          "rpc_count": 128,
+          "rpc_hash": "6bb9ed6f71328ff4b459b98343b2b62a0e39cc99645621c2bd4330439b0e6222",
+          "old_count_recorded": 128,
+          "old_hash_recorded": "6bb9ed6f71328ff4b459b98343b2b62a0e39cc99645621c2bd4330439b0e6222",
+          "reported_equal": true
+        },
+        {
+          "start_inclusive": 460079872,
+          "end_inclusive": 460079999,
+          "requested_slot_count": 128,
+          "rpc_count": 125,
+          "rpc_hash": "f4c838d3e4fa0a5fae57d26ef2444c1f241f93b338cf9b41f9c7b48608010aaf",
+          "old_count_recorded": 125,
+          "old_hash_recorded": "f4c838d3e4fa0a5fae57d26ef2444c1f241f93b338cf9b41f9c7b48608010aaf",
+          "reported_equal": true
+        }
+      ],
+      "old_faithful_count_recorded": 430954,
+      "old_faithful_hash_recorded": "e6436650090220bbcc5870aebcaba3420ed6e06eda41eb0bc3604d3e5225325f",
+      "getLeaderSchedule_status": {
+        "1020": "NULL",
+        "1024": "NULL",
+        "1037": "NULL",
+        "1064": "NULL"
+      },
+      "getSlotLeaders_status": {
+        "1020": "RPC_ERROR",
+        "1024": "RPC_ERROR",
+        "1037": "RPC_ERROR",
+        "1064": "RPC_ERROR"
+      },
+      "validblocks": {
+        "totalBlocks": 430364,
+        "totalBlocksAll": 430364,
+        "summary_sha256": "71ddb047c144d548c6d85e37ada13e8a9856699dae59a9fbe48909b78fee1088"
+      }
+    },
+    {
+      "label": "r2",
+      "run_label_matches": true,
+      "getBlocks_status": "SAMPLED_OK",
+      "getBlocks_coverage_kind": "three_disjoint_stratified_slot_windows; not full epoch coverage",
+      "getBlocks_sample_count": 3,
+      "getBlocks_total_requested_slots": 384,
+      "samples": [
+        {
+          "start_inclusive": 459648000,
+          "end_inclusive": 459648127,
+          "requested_slot_count": 128,
+          "rpc_count": 128,
+          "rpc_hash": "f3a9c5f0c48e15b9b986c8f4e66b7b2d91a6f23cc82050d76d24871626247bc7",
+          "old_count_recorded": 128,
+          "old_hash_recorded": "f3a9c5f0c48e15b9b986c8f4e66b7b2d91a6f23cc82050d76d24871626247bc7",
+          "reported_equal": true
+        },
+        {
+          "start_inclusive": 459863936,
+          "end_inclusive": 459864063,
+          "requested_slot_count": 128,
+          "rpc_count": 128,
+          "rpc_hash": "6bb9ed6f71328ff4b459b98343b2b62a0e39cc99645621c2bd4330439b0e6222",
+          "old_count_recorded": 128,
+          "old_hash_recorded": "6bb9ed6f71328ff4b459b98343b2b62a0e39cc99645621c2bd4330439b0e6222",
+          "reported_equal": true
+        },
+        {
+          "start_inclusive": 460079872,
+          "end_inclusive": 460079999,
+          "requested_slot_count": 128,
+          "rpc_count": 125,
+          "rpc_hash": "f4c838d3e4fa0a5fae57d26ef2444c1f241f93b338cf9b41f9c7b48608010aaf",
+          "old_count_recorded": 125,
+          "old_hash_recorded": "f4c838d3e4fa0a5fae57d26ef2444c1f241f93b338cf9b41f9c7b48608010aaf",
+          "reported_equal": true
+        }
+      ],
+      "old_faithful_count_recorded": 430954,
+      "old_faithful_hash_recorded": "e6436650090220bbcc5870aebcaba3420ed6e06eda41eb0bc3604d3e5225325f",
+      "getLeaderSchedule_status": {
+        "1020": "NULL",
+        "1024": "NULL",
+        "1037": "NULL",
+        "1064": "NULL"
+      },
+      "getSlotLeaders_status": {
+        "1020": "RPC_ERROR",
+        "1024": "RPC_ERROR",
+        "1037": "RPC_ERROR",
+        "1064": "RPC_ERROR"
+      },
+      "validblocks": {
+        "totalBlocks": 430364,
+        "totalBlocksAll": 430364,
+        "summary_sha256": "71ddb047c144d548c6d85e37ada13e8a9856699dae59a9fbe48909b78fee1088"
+      }
+    }
+  ],
+  "independent_sample_check": {
+    "run1": {
+      "status_is_sampled_ok": true,
+      "is_not_full_epoch_claim": true,
+      "three_samples_present": true,
+      "samples": [
+        {
+          "range": [
+            459648000,
+            459648127
+          ],
+          "local_count": 128,
+          "recorded_local_count": 128,
+          "rpc_count": 128,
+          "rpc_hash": "f3a9c5f0c48e15b9b986c8f4e66b7b2d91a6f23cc82050d76d24871626247bc7",
+          "recomputed_local_hash": "f3a9c5f0c48e15b9b986c8f4e66b7b2d91a6f23cc82050d76d24871626247bc7",
+          "reported_local_hash": "f3a9c5f0c48e15b9b986c8f4e66b7b2d91a6f23cc82050d76d24871626247bc7",
+          "pass": true
+        },
+        {
+          "range": [
+            459863936,
+            459864063
+          ],
+          "local_count": 128,
+          "recorded_local_count": 128,
+          "rpc_count": 128,
+          "rpc_hash": "6bb9ed6f71328ff4b459b98343b2b62a0e39cc99645621c2bd4330439b0e6222",
+          "recomputed_local_hash": "6bb9ed6f71328ff4b459b98343b2b62a0e39cc99645621c2bd4330439b0e6222",
+          "reported_local_hash": "6bb9ed6f71328ff4b459b98343b2b62a0e39cc99645621c2bd4330439b0e6222",
+          "pass": true
+        },
+        {
+          "range": [
+            460079872,
+            460079999
+          ],
+          "local_count": 125,
+          "recorded_local_count": 125,
+          "rpc_count": 125,
+          "rpc_hash": "f4c838d3e4fa0a5fae57d26ef2444c1f241f93b338cf9b41f9c7b48608010aaf",
+          "recomputed_local_hash": "f4c838d3e4fa0a5fae57d26ef2444c1f241f93b338cf9b41f9c7b48608010aaf",
+          "reported_local_hash": "f4c838d3e4fa0a5fae57d26ef2444c1f241f93b338cf9b41f9c7b48608010aaf",
+          "pass": true
+        }
+      ],
+      "all_pass": true
+    },
+    "run2": {
+      "status_is_sampled_ok": true,
+      "is_not_full_epoch_claim": true,
+      "three_samples_present": true,
+      "samples": [
+        {
+          "range": [
+            459648000,
+            459648127
+          ],
+          "local_count": 128,
+          "recorded_local_count": 128,
+          "rpc_count": 128,
+          "rpc_hash": "f3a9c5f0c48e15b9b986c8f4e66b7b2d91a6f23cc82050d76d24871626247bc7",
+          "recomputed_local_hash": "f3a9c5f0c48e15b9b986c8f4e66b7b2d91a6f23cc82050d76d24871626247bc7",
+          "reported_local_hash": "f3a9c5f0c48e15b9b986c8f4e66b7b2d91a6f23cc82050d76d24871626247bc7",
+          "pass": true
+        },
+        {
+          "range": [
+            459863936,
+            459864063
+          ],
+          "local_count": 128,
+          "recorded_local_count": 128,
+          "rpc_count": 128,
+          "rpc_hash": "6bb9ed6f71328ff4b459b98343b2b62a0e39cc99645621c2bd4330439b0e6222",
+          "recomputed_local_hash": "6bb9ed6f71328ff4b459b98343b2b62a0e39cc99645621c2bd4330439b0e6222",
+          "reported_local_hash": "6bb9ed6f71328ff4b459b98343b2b62a0e39cc99645621c2bd4330439b0e6222",
+          "pass": true
+        },
+        {
+          "range": [
+            460079872,
+            460079999
+          ],
+          "local_count": 125,
+          "recorded_local_count": 125,
+          "rpc_count": 125,
+          "rpc_hash": "f4c838d3e4fa0a5fae57d26ef2444c1f241f93b338cf9b41f9c7b48608010aaf",
+          "recomputed_local_hash": "f4c838d3e4fa0a5fae57d26ef2444c1f241f93b338cf9b41f9c7b48608010aaf",
+          "reported_local_hash": "f4c838d3e4fa0a5fae57d26ef2444c1f241f93b338cf9b41f9c7b48608010aaf",
+          "pass": true
+        }
+      ],
+      "all_pass": true
+    }
+  },
+  "independent_local_set_check": {
+    "method": "Re-read the committed Old Faithful slot index and recompute three disjoint 128-slot range sets; compare their counts and SHA-256 values with two separate official getBlocks responses.",
+    "exact_sample_slot_sets_equal": true,
+    "full_epoch_slot_set_compared": false
+  },
+  "e1064_discrepancy": {
+    "old_faithful_confirmed_block_slots": 430954,
+    "validblocks_totalBlocks": 430364,
+    "delta_validblocks_minus_old_faithful": -590,
+    "prior_validblocks_sample": {
+      "sampled_produced_blocks": 849,
+      "leader_identity_matches": 849,
+      "leader_identity_mismatches": 0,
+      "e1064_count_delta_api_minus_old_faithful_in_epoch_block_slots": -590,
+      "discrepancy_resolved": false,
+      "prior_audit_sha256": "cd38c8023db8520e51610fd08086d1d5fb945a6686b742dabf60f55a8c6f0372"
+    },
+    "getBlocks_sampled_confirmed_block_rows": 381,
+    "interpretation": "The ValidBlocks aggregate count is 590 below the independently stored Old Faithful in-epoch block-slot count. Three small getBlocks ranges cross-check their local slot sets, but do not establish full-epoch equality. This aggregate delta is a difference between produced-block slot counts, not a measure of assigned leaders or skipped slots; the precise ValidBlocks omission/API scope remains unresolved. Do not infer which 590 slots or a root cause from aggregate counts.",
+    "resolved": false
+  },
+  "leader_schedule_availability_from_probed_rpc": {
+    "1020": {
+      "getLeaderSchedule_status": "NULL",
+      "getSlotLeaders_status": "RPC_ERROR",
+      "available_from_this_rpc": false
+    },
+    "1024": {
+      "getLeaderSchedule_status": "NULL",
+      "getSlotLeaders_status": "RPC_ERROR",
+      "available_from_this_rpc": false
+    },
+    "1037": {
+      "getLeaderSchedule_status": "NULL",
+      "getSlotLeaders_status": "RPC_ERROR",
+      "available_from_this_rpc": false
+    },
+    "1064": {
+      "getLeaderSchedule_status": "NULL",
+      "getSlotLeaders_status": "RPC_ERROR",
+      "available_from_this_rpc": false
+    }
+  },
+  "checks": [
+    {
+      "check": "run1_samples_match_independently_recomputed_local_ranges",
+      "pass": true
+    },
+    {
+      "check": "run2_samples_match_independently_recomputed_local_ranges",
+      "pass": true
+    },
+    {
+      "check": "two_rpc_runs_same_sampled_ranges_and_digests",
+      "pass": true
+    },
+    {
+      "check": "r1_and_r2_validblocks_aggregate_stable",
+      "pass": true
+    },
+    {
+      "check": "validblocks_count_delta_reproduced_as_minus_590",
+      "pass": true
+    },
+    {
+      "check": "prior_producer_identity_sample_reproduced",
+      "pass": true
+    },
+    {
+      "check": "required_rpc_schedule_gaps_are_explicit_not_imputed",
+      "pass": true
+    }
+  ],
+  "all_independent_checks_pass": true,
+  "m2_03_dod": "BLOCKED: full schedule mapping for e1020/e1024 and complete source reconciliation remain unproven",
+  "notion_status_change": false,
+  "safety": {
+    "full_car_downloaded": false,
+    "snapshot_downloaded": false,
+    "hpc_jobs": 0,
+    "raw_rpc_response_saved": false
+  }
+}

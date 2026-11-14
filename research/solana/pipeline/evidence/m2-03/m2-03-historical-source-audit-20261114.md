@@ -1,0 +1,33 @@
+# M2-03 historical-source audit — 2026-11-14
+
+**Outcome: BLOCKED; Notion status remains `Chờ kiểm chứng`.** The existing leader-schedule parser and three saved pilot schedules remain reusable, but no checkable full schedule was found for e1020/e1024. The e1064 provider count difference is still unresolved.
+
+## Validation runs
+
+| Stage | Artifact / command | Result |
+| --- | --- | --- |
+| Full-range probe attempt | `historical-rpc-r1-20261114.json` | One `getBlocks` request for all 432,000 slots timed out at 60 seconds. SHA-256 `4dd9d5d7bc072852bc8440191c50473916a1423cbccb0701bae5558346d25944`. |
+| Smaller-range probe attempt | `historical-rpc-chunk50k-r1-20261114.json` | One 50,000-slot segment completed; the next timed out. No full-epoch conclusion was recorded. SHA-256 `49e931a4db20b176f0dc2dda053d6a163cb71b8124a9aa889599a33d480f2d0d`. |
+| Run 1 | `python research/solana/pipeline/probe_m2_03_historical_rpc.py --run-label r1 --config research/solana/pipeline/configs/m2-03-historical-source-audit.json --output research/solana/pipeline/evidence/m2-03/historical-rpc-configured-r1-20261114.json` | Three disjoint windows returned confirmed-block counts 128, 128, and 125; each exact slot set matches the local Old Faithful index. SHA-256 `ec691415a0825ef4db7e19c4572edb0610bf0919eed076fc3afc05e907ffe6b9`. |
+| Run 2 | Same command with `--run-label r2` and `historical-rpc-configured-r2-20261114.json` output | Same window counts and slot-set digests. SHA-256 `b0709e88d55b6171f198fc7135056db5f84fd4e1394661c039dc8cb392b47b87`. |
+| Independent check | `python research/solana/pipeline/verify_m2_03_historical_rpc_probe.py --r1 research/solana/pipeline/evidence/m2-03/historical-rpc-configured-r1-20261114.json --r2 research/solana/pipeline/evidence/m2-03/historical-rpc-configured-r2-20261114.json --old-faithful-index research/solana/data/raw/epoch=1064/epoch-1064.slots.txt --prior-sequential-audit research/solana/pipeline/evidence/m2-03/m2-03-sequential-audit-20261114.json --output research/solana/pipeline/evidence/m2-03/historical-rpc-independent-configured-canonical-20261114.json` | Recomputed the local slot-index hash and each sampled range independently; verified the run configuration hash, repeated API aggregates, and prior 849/849 producer-identity sample. Checks pass, with full-epoch coverage explicitly false. SHA-256 `d85b965045d41b35fd6181f2479a5c295f1e964f3067e9ea1004890873a6cfce`. |
+
+Pinned config `research/solana/pipeline/configs/m2-03-historical-source-audit.json` SHA-256: `e208a707c8329f55e0231b97cb4f143e9b943e046a2968ad0309a14693b82c41`. The Old Faithful input index SHA-256 is `8ce76822263b3e85d344628fc13ddd644c42d3d888cdb2ad8dc8a808289f9841`; 430,954 unique block slots lie in e1064. The three sampled ranges are `[459648000,459648127]`, `[459863936,459864063]`, and `[460079872,460079999]`, for 384 requested slots and 381 confirmed-block rows. Three slots in the last range had no confirmed block returned; this is not treated as a leader assignment or as a cause-labelled skip. The bounded source-review JSON is `research/solana/pipeline/evidence/m2-03/m2-03-public-source-review-20261114.json`, SHA-256 `c35ccc3a17bb455e69271d2fd5490aa039b604d8321f256a3d6b215a35784ad8`; the previous sequential audit is `cd38c8023db8520e51610fd08086d1d5fb945a6686b742dabf60f55a8c6f0372`.
+
+## Schedule source results
+
+- Mainnet `getLeaderSchedule` returned `null` for e1020 and e1024 (also e1037 and e1064) at finalized commitment. `getSlotLeaders` returned RPC error `-32602`, “leader schedule for epoch … is unavailable,” for the same historical requests. These are endpoint availability results, not proof that no archive source exists.
+- Prior metadata review found no published Marinade schedule object for e1020/e1024. Reconstruction requires the correct historical stake vintage and vote-account-to-node identity join; the identified snapshots are about 110 GB each and were not downloaded. No schedule was fabricated or imputed.
+- The existing parser at `research/solana/pipeline/leader_schedule.py` remains the reproducible parser/export path for the saved e1037/e1053/e1064 schedule artifacts (1,296,000 assignments total). The previous producer cross-check JSON SHA-256 is `85ce1f8a979bd3ab760ed26a532a7689a3af6531fa032ce5cf134d57b7e8fc0a`. It does not fill e1020/e1024.
+- The public ValidBlocks `/api/blocks-live` endpoint describes a paginated per-block list for a selected epoch and exposes aggregate fields; it does not provide assigned leaders for slots without blocks. Its e1064 response reports `totalBlocks=totalBlocksAll=430,364`, against 430,954 in-epoch Old Faithful block slots: delta **−590**. Existing deterministic page samples match their saved schedule identities at 849/849, but do not reconcile the aggregate difference.
+- The public mainnet `getBlockProduction` request returned HTTP 403. No zero or production count is inferred from that access failure.
+
+The full `getBlocks` API range is documented as inclusive; the end slot may be at most 500,000 slots above the start, so the 432,000-slot request was within the documented limit but timed out in this public endpoint. The final runs therefore verify only the three small windows. They do not establish full-epoch equality or identify which 590 rows differ.
+
+Official method references: [getBlocks](https://solana.com/docs/rpc/http/getblocks) returns confirmed block slots for an inclusive range; [getLeaderSchedule](https://solana.com/docs/rpc/http/getleaderschedule) returns the schedule for the epoch containing a supplied slot and documents `null` when that epoch is unavailable; [getSlotLeaders](https://solana.com/docs/rpc/http/getslotleaders) returns leaders for a contiguous range of 1–5,000 slots. [ValidBlocks API docs](https://dashboard.validblocks.com/api-docs) describe `/api/blocks-live` as a paginated per-block list for the current or selected epoch. These produced-block sources do not substitute for an assigned-leader schedule.
+
+## Acceptance and blockers
+
+The independent checks pass for the bounded samples and their provenance. M2-03's Notion DoD is **not met**: e1020/e1024 still lack a verified slot-to-leader mapping and a complete mismatch/missing-slot report, and the e1064 provider scope discrepancy remains unresolved. Keep `Chờ kiểm chứng`.
+
+No CAR/snapshot body, raw RPC response, or leader schedule dataset was added to Git. No HPC job ran. The next unblock is a small, checkable source containing the historical stake inputs needed to reconstruct e1020/e1024, or an archive/provider that returns those complete schedules; separately obtain a provider definition or full comparable block-slot set that resolves the −590 count difference.
