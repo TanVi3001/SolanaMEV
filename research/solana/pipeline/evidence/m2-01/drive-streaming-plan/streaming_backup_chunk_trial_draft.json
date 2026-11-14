@@ -1,0 +1,134 @@
+{
+  "schema_version": "solanamev.m2_01.drive_chunk_trial_draft.v1",
+  "status": "DRAFT_NOT_EXECUTED",
+  "created_at_local_date": "2026-11-14",
+  "purpose": "Describe a resumable backup rehearsal for one already collected small pilot range; do not collect, upload, or modify source artifacts.",
+  "safety": {
+    "new_collection_authorized": false,
+    "new_collection_started": false,
+    "drive_upload_authorized": false,
+    "drive_upload_started": false,
+    "hpc_used": false,
+    "data_deleted": false,
+    "notion_updated": false
+  },
+  "research_design": {
+    "reference": "Research Design Approval v1",
+    "role": "record of technical window/estimand choices; not an administrative approval blocker",
+    "this_trial_is_research_window": false,
+    "note": "This is an engineering transfer rehearsal using an existing pilot range, not a Tier-A window selection."
+  },
+  "chunk": {
+    "chunk_id": "m2-01-e1064-existing-pilot-459652872-459653128",
+    "epoch": 1064,
+    "slot_start_inclusive": 459652872,
+    "slot_end_exclusive": 459653128,
+    "requested_slots": 256,
+    "data_status": "already_collected_existing_pilot",
+    "source_run_id": "20261114T025552976041Z",
+    "source_run_relative_path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r2-20261114",
+    "source_run_directory_bytes": 106097531,
+    "source_manifest_sha256": "47c1b06df94ce93df4ee7482ab8d237abe8771123b2b1515da81cfec4c0f5ab5",
+    "source_qc_sha256": "6fef6a8c2c83e37b795898c3346866a0508fc480671516598d37396113759158",
+    "shared_raw_checkpoint": {
+      "relative_path": "research/solana/data/raw/epoch=1064/slot_range=459652872-459653127/checkpoint.jsonl",
+      "sha256": "ddb7766d87812ac5258a67d971e9b8d98ca387a844d1269b92e2cd20918a7c03",
+      "upload_in_this_rehearsal": false,
+      "note": "Keep raw CAR referenced remotely; this rehearsal targets derived pilot outputs and their provenance."
+    }
+  },
+  "source_reference": {
+    "provider": "Old Faithful",
+    "car_url": "https://files.old-faithful.net/1064/epoch-1064.car",
+    "car_cid": "bafyreiac5urygqw2fxcme5huqbqm2ndwc7uy6rkyf4uwxzuw6jnorawkeu",
+    "published_car_sha256": "c06e9014ae1c4ba04d85902ddcdbe9da1fb95223f8efd07bf988ab58960f2901",
+    "car_size_bytes": 465879819491,
+    "http_range_supported_in_source_preflight_and_pilot": true,
+    "whole_car_downloaded": false,
+    "whole_car_sha256_recomputed_locally": false
+  },
+  "qc_snapshot": {
+    "status": "complete_for_bounded_pilot_only",
+    "requested_slots": 256,
+    "processed_slots": 256,
+    "produced_blocks": 244,
+    "indexed_skipped_slots": 12,
+    "fetch_errors": 0,
+    "transactions": 173485,
+    "instructions": 680831,
+    "duplicate_signatures": 0,
+    "parquet_outputs": 5,
+    "evidence_reference": "research/solana/pipeline/evidence/m2-01/m2-01-rerun-verification-20261114.json"
+  },
+  "artifacts_to_upload_if_separately_authorized": [
+    {
+      "name": "errors.parquet",
+      "bytes": 2059,
+      "rows": 0,
+      "sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069"
+    },
+    {
+      "name": "instructions.parquet",
+      "bytes": 56245950,
+      "rows": 680831,
+      "sha256": "5918b4ef9c6bc85c3a1d83e4a98f2e3c8318b309d1787638cdabc279f2889378"
+    },
+    {
+      "name": "slots.parquet",
+      "bytes": 20418,
+      "rows": 256,
+      "sha256": "1a8ef6c47f1c70aafbb641b3ece0f3425548e4c6370e068eaccc6103cedfd11c"
+    },
+    {
+      "name": "swaps.parquet",
+      "bytes": 10545851,
+      "rows": 60986,
+      "sha256": "d036b0e3e8c1e6a5a74a161113df1d6f7af6d483c8c4f2a3f18f00756b2c459b"
+    },
+    {
+      "name": "transactions.parquet",
+      "bytes": 39271520,
+      "rows": 173485,
+      "sha256": "7a995cd049e85f17d632e0fda527f9e646da4b4453d51f92dbbbd929a1790110"
+    },
+    {
+      "name": "manifest.json",
+      "bytes": null,
+      "rows": null,
+      "sha256": "47c1b06df94ce93df4ee7482ab8d237abe8771123b2b1515da81cfec4c0f5ab5"
+    },
+    {
+      "name": "qc.json",
+      "bytes": null,
+      "rows": null,
+      "sha256": "6fef6a8c2c83e37b795898c3346866a0508fc480671516598d37396113759158"
+    }
+  ],
+  "transfer_plan": {
+    "drive_api": "v3",
+    "upload_type": "resumable",
+    "resumable_chunk_bytes": 8388608,
+    "chunk_size_alignment_bytes": 262144,
+    "deterministic_folder_template": "SolanaMEV/M2-01/design-v1/epoch={epoch}/range={slot_start}-{slot_end_exclusive}",
+    "target_drive_folder_id": null,
+    "account_identity_verified": false,
+    "upload_permission_verified": false,
+    "quota_verified": false,
+    "local_state_relative_path": "research/solana/data/tmp/drive-upload-state/{chunk_id}.json",
+    "remote_verify": [
+      "compare returned file ID and byte size",
+      "compare Drive SHA-256 metadata when available, otherwise Drive MD5 against locally computed MD5",
+      "save local SHA-256 sidecar in the chunk folder",
+      "for this small rehearsal only, stream each remote file back and recompute SHA-256",
+      "reopen restored Parquet files and compare schema and row counts to manifest"
+    ],
+    "resume_and_idempotency": "Persist upload session state outside Git; resume incomplete sessions; use deterministic names and skip only on matching size/hash; stop on conflicting content.",
+    "cleanup": "No cleanup is part of this draft. Do not remove local data before remote integrity and restore checks pass and retention is explicitly settled."
+  },
+  "expected_remote_dataset_bytes_from_source_run": 106097531,
+  "limitations": [
+    "The source run and its Parquet files are local ignored artifacts, not included in a fresh Git clone.",
+    "This draft does not prove Drive access, quota, upload throughput, API behavior in the connected account, or restore behavior.",
+    "The 256-slot source is a bounded pilot; it does not satisfy either full M2-01 DoD."
+  ]
+}

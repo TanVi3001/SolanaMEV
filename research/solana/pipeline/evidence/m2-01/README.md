@@ -260,3 +260,9 @@ A separate 128-slot engineering pilot was collected for e1020 `[440640000,440640
 This e1020 range is **not** Alpenglow and is **not** an approved causal window; it is a bounded engineering pilot adjacent to the proposed SIMD-0525 350 ms boundary. The 1.08 TB CAR body was not downloaded or fully rehashed. M2-01 still lacks the approved full Tier-A scope and completeness report; S-01 and S-05 remain open.
 
 See [e1020 pilot report](m2-01-e1020-boundary-pilot-20261114.md), [double-run verification](m2-01-boundary-pilot-verification-e1020-20261114.json) (SHA-256 `ea295c9f7500165933d8a53607563890548c328bd39a7f30d6e726db19bd1495`), and [public-RPC spot-check](m2-01-rpc-spotcheck-e1020-20261114.json) (SHA-256 `8e12086779e94781b7afa1ffba98ec272dfbbb19df2e661e8a1313dd1d409bd2`).
+
+## Local chunk and Google Drive feasibility recheck — 2026-11-14
+
+A read-only audit confirmed the M1-05 2,000-slot storage/CPU/RAM measurements and remeasured free space (E: 29,498,458,112 bytes). One bounded 2,000-slot envelope fits the conservative local staging gate; full Tier-A retention does not. A metadata-only Google Drive lookup returned 404 for the configured folder through the currently connected Drive identity, so permission and quota remain unverified. A sibling general backup utility is not an M2 uploader because it excludes CAR/Parquet and the research raw/derived directories. The full-window finalizer is also still missing.
+
+No collection, full CAR access, RPC, HPC, upload, deletion, or status change was performed. The original two M2-01 DoDs remain unmet and the Notion status remains `Chờ kiểm chứng`. See the [GO/NO-GO and retention plan](drive-streaming-plan/README.md) and [machine-readable recheck](drive-streaming-plan/capacity-drive-recheck-20261114.json).

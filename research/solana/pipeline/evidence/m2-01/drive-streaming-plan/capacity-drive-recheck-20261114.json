@@ -1,0 +1,81 @@
+{
+  "schema_version": "solanamev.m2_01.capacity_drive_recheck.v1",
+  "checked_at_utc": "2026-11-14T14:00:57Z",
+  "scope": {
+    "read_only_audit": true,
+    "new_collection_started": false,
+    "full_car_downloaded": false,
+    "drive_upload_started": false,
+    "drive_delete_performed": false,
+    "hpc_used": false,
+    "notion_status_changed": false
+  },
+  "local_storage_free_bytes": {
+    "C": 3235594240,
+    "D": 22800986112,
+    "E": 29498458112
+  },
+  "measured_2000_slot_m1_05_pilot": {
+    "requested_slots": 2000,
+    "present_blocks": 1988,
+    "compressed_raw_response_bytes": 1767291423,
+    "five_parquet_bytes": 1265436164,
+    "raw_plus_parquet_bytes": 3032727587,
+    "fetch_decode_wall_seconds": 4392.34,
+    "cached_replay_wall_seconds": 949.15,
+    "cached_replay_cpu_seconds": 612.29,
+    "cached_replay_peak_rss_bytes": 1101008896,
+    "cached_replay_peak_rss_gib": 1.0254
+  },
+  "planning_estimates_not_measurements": {
+    "planning_margin_percent": 25,
+    "one_2000_slot_range_envelope_bytes": 3790909484,
+    "ram_reserve_gib_per_single_concurrent_lane": 2.0508,
+    "temporary_parquet_stage_peak_measured": false,
+    "six_epoch_parquet_only_with_margin_bytes": 2050006585680,
+    "six_epoch_raw_responses_plus_parquet_with_margin_bytes": 4913018690940,
+    "six_candidate_epoch_remote_car_content_length_sum_bytes": 4445303523157,
+    "six_epoch_range_count_at_2000_slots_per_range": 1296,
+    "planned_drive_objects_at_8_per_range": 10368
+  },
+  "local_scratch_gate": {
+    "formula": "2 * one_2000_slot_range_envelope + 10 GiB fixed reserve",
+    "required_free_bytes": 18319237208,
+    "current_e_free_bytes": 29498458112,
+    "planning_gate_passes": true,
+    "interpretation": "This planning threshold supports staging one bounded range with headroom; it is not a measured peak and does not establish full-epoch capacity."
+  },
+  "pipeline_capabilities": {
+    "http_range_source_and_per_range_checkpoint_retry_idempotency": "present and exercised in bounded pilots",
+    "per_range_qc_manifest_and_atomic_publish": "present",
+    "full_window_completeness_aggregator": "not present",
+    "m2_specific_drive_uploader_and_durable_upload_journal": "not present",
+    "separate_backup_workspace_usable_for_m2_data": "no; its current filters exclude CAR, Parquet, and the research raw/derived directories"
+  },
+  "drive_access_check": {
+    "connected_drive_metadata_lookup": "HTTP 404",
+    "interpretation": "The currently connected Drive identity cannot read the configured folder ID. This does not prove the folder is deleted or that the local OAuth client is the same identity.",
+    "upload_permission_verified": false,
+    "storage_quota_verified": false,
+    "upload_bandwidth_measured": false,
+    "no_drive_write_performed": true
+  },
+  "research_design_input": {
+    "no_additional_administrative_gate_created": true,
+    "technical_choices_synchronized_to_executable_source_plan": false,
+    "observed_gap": "The M2-01 alternatives manifest still has selected_option=null, and the available S-01 decision audit leaves the primary window/estimand unresolved. A dedicated Research Design Approval v1 artifact was not located in the repository or in scoped Notion/Drive title searches.",
+    "interpretation": "Do not infer the contents of an unavailable record. If the group has already made these technical choices in another location, synchronize that exact version/hash into the source plan; this is configuration traceability, not a new approval procedure."
+  },
+  "m2_01_original_dod": {
+    "real_tier_a_dataset_for_exact_windows": "NOT MET",
+    "full_completeness_and_provenance_report": "NOT MET",
+    "notion_status": "Chờ kiểm chứng"
+  },
+  "next_conditions": [
+    "Record the exact selected technical windows and outcome definition from the group's existing design record in the machine-readable M2-01 source plan.",
+    "Verify the intended Drive account and folder permission, then confirm available quota against the selected retention scenario.",
+    "Implement an M2-specific resumable uploader, durable local journal, remote checksum verification, and a recovery/restore check.",
+    "Implement a full-window finalizer that verifies no gaps/overlaps and reconciles every range's produced/skipped/error counts, row counts, schema, and provenance.",
+    "Only after the above and a documented retention policy, consider a bounded already-collected pilot backup; this audit did not execute it."
+  ]
+}
