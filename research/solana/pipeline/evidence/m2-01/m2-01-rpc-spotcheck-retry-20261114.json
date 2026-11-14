@@ -1,0 +1,129 @@
+{
+  "artifacts": {
+    "local_slots_sha256": "1a8ef6c47f1c70aafbb641b3ece0f3425548e4c6370e068eaccc6103cedfd11c",
+    "local_transactions_sha256": "7a995cd049e85f17d632e0fda527f9e646da4b4453d51f92dbbbd929a1790110",
+    "output_path": "pipeline/evidence/m2-01/m2-01-rpc-spotcheck-retry-20261114.json"
+  },
+  "checks": [
+    {
+      "checks": {
+        "all_transaction_fee_and_status": true,
+        "blockHeight": true,
+        "blockTime": true,
+        "ordered_signatures": true,
+        "parentSlot": true,
+        "transaction_count": true
+      },
+      "http_status": 200,
+      "local_transaction_count": 985,
+      "metadata_checks": {
+        "blockHeight": true,
+        "blockTime": true,
+        "parentSlot": true
+      },
+      "mismatch_examples": [],
+      "response_body_bytes": 3076238,
+      "response_body_sha256": "a8ecd896ae582f4ab4644ec91455010a50640ea3e909b85d2c0745fa3ecc3a80",
+      "rpc_transaction_count": 985,
+      "signature_order_match": true,
+      "slot": 459652888,
+      "status": "verified",
+      "transaction_fee_status_mismatch_count": 0,
+      "transactions_missing_meta": 0
+    },
+    {
+      "checks": {
+        "all_transaction_fee_and_status": true,
+        "blockHeight": true,
+        "blockTime": true,
+        "ordered_signatures": true,
+        "parentSlot": true,
+        "transaction_count": true
+      },
+      "http_status": 200,
+      "local_transaction_count": 997,
+      "metadata_checks": {
+        "blockHeight": true,
+        "blockTime": true,
+        "parentSlot": true
+      },
+      "mismatch_examples": [],
+      "response_body_bytes": 2709482,
+      "response_body_sha256": "95b9642b56e54544dad3f54323a74833ef6cdc567c805d90ea33304c9f4a1a5c",
+      "rpc_transaction_count": 997,
+      "signature_order_match": true,
+      "slot": 459652937,
+      "status": "verified",
+      "transaction_fee_status_mismatch_count": 0,
+      "transactions_missing_meta": 0
+    },
+    {
+      "checks": {
+        "all_transaction_fee_and_status": true,
+        "blockHeight": true,
+        "blockTime": true,
+        "ordered_signatures": true,
+        "parentSlot": true,
+        "transaction_count": true
+      },
+      "http_status": 200,
+      "local_transaction_count": 499,
+      "metadata_checks": {
+        "blockHeight": true,
+        "blockTime": true,
+        "parentSlot": true
+      },
+      "mismatch_examples": [],
+      "response_body_bytes": 3574620,
+      "response_body_sha256": "7d29cc4bc2c4de65ff6ed850520b760c4854435e1d936f1592d2bf8955ccd0de",
+      "rpc_transaction_count": 499,
+      "signature_order_match": true,
+      "slot": 459653025,
+      "status": "verified",
+      "transaction_fee_status_mismatch_count": 0,
+      "transactions_missing_meta": 0
+    }
+  ],
+  "created_at_utc": "2026-11-14T03:11:42Z",
+  "limitations": [
+    "Only the deterministic sample is checked; this does not validate every block or the full epoch.",
+    "The public shared RPC may prune history, rate-limit, or omit a metadata field; those outcomes are not counted as a pass.",
+    "A successful public-RPC spot-check does not establish Dune coverage or complete Tier-A acceptance."
+  ],
+  "schema_version": "solanamev.m2_01.rpc_spotcheck.v1",
+  "scope": {
+    "epoch": 1064,
+    "run_directory": "data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r2-20261114",
+    "sample_count": 3,
+    "seed": 20261114,
+    "selection": "uniform sample without replacement from the present slots in the local slots.parquet",
+    "slot_range": [
+      459652872,
+      459653128
+    ]
+  },
+  "source": {
+    "commitment": "finalized",
+    "endpoint_host": "api.mainnet-beta.solana.com",
+    "independent_of_local_car_reader": true,
+    "max_supported_transaction_version": 1,
+    "method": "getBlock",
+    "name": "Solana Labs public mainnet JSON-RPC",
+    "note": "This is a bounded raw-chain spot-check, not a Dune comparison or a second independent RPC provider.",
+    "transaction_details": "full"
+  },
+  "status": "complete",
+  "summary": {
+    "checks_per_block": [
+      "transaction count",
+      "ordered signatures",
+      "all transaction fee/status",
+      "block time",
+      "parent slot",
+      "block height when RPC provides it"
+    ],
+    "mismatched_blocks": 0,
+    "not_verified_blocks": 0,
+    "verified_blocks": 3
+  }
+}

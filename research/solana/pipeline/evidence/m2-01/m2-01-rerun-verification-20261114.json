@@ -1,0 +1,594 @@
+{
+  "acceptance": {
+    "all_saved_manifests_qc_and_checkpoints_reconciled": true,
+    "blocking_reasons": [
+      "Only a 256-slot boundary pilot exists; full approved Tier-A milestone windows lack real data and completeness reports.",
+      "S-01 final causal treatment/window approval is unresolved.",
+      "S-05 UIT access, storage quota, Slurm and GPU/MIG remain unverified; no HPC job was run.",
+      "Current E: free space is far below the measured/projected requirement for full epoch materialization; no full CAR was downloaded.",
+      "A public Solana RPC sample passed, but explorer UI review remains pending."
+    ],
+    "full_tier_a_acceptance": "BLOCKED",
+    "independent_public_rpc_spotcheck_pass": true,
+    "m2_01_bounded_pilot_rerun_pass": true,
+    "run1_run2_byte_identical_for_all_five_parquets": true,
+    "run1_run2_semantically_equal_for_all_five_parquets": true
+  },
+  "commands": [
+    "python /work/solana/pipeline/run_pilot.py --config /work/solana/pipeline/configs/m2-01/alpenglow-boundary-256.json --data-root /work/solana/data --output-dir /work/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r1-20261114 --tool-path /work/solana/pipeline/build/faithful-cli",
+    "python /work/solana/pipeline/run_pilot.py --config /work/solana/pipeline/configs/m2-01/alpenglow-boundary-256.json --data-root /work/solana/data --output-dir /work/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r2-20261114 --tool-path /work/solana/pipeline/build/faithful-cli",
+    "python -m unittest discover -s /work/solana/pipeline -p 'test_*.py' -v",
+    "python /repo/research/solana/pipeline/verify_m2_01_pilot_reruns.py --baseline research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z --run1 research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r1-20261114 --run2 research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r2-20261114 --rpc-spotcheck research/solana/pipeline/evidence/m2-01/m2-01-rpc-spotcheck-retry-20261114.json --output research/solana/pipeline/evidence/m2-01/m2-01-rerun-verification-20261114.json",
+    "python /work/solana/pipeline/m2_01_rpc_spotcheck.py --run-dir data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r2-20261114 --output pipeline/evidence/m2-01/m2-01-rpc-spotcheck-retry-20261114.json --sample-count 3 --seed 20261114"
+  ],
+  "independent_public_rpc_check": {
+    "endpoint_host": "api.mainnet-beta.solana.com",
+    "mismatched_blocks": 0,
+    "not_verified_blocks": 0,
+    "pass": true,
+    "path": "research/solana/pipeline/evidence/m2-01/m2-01-rpc-spotcheck-retry-20261114.json",
+    "sample_count": 3,
+    "seed": 20261114,
+    "sha256": "0f02aa899e648f77fe4cef12bd344f2a357a3ce8235e2bc88221b0b0c98720a1",
+    "sidecar_matches": true,
+    "slots": [
+      459652888,
+      459652937,
+      459653025
+    ],
+    "status": "complete",
+    "verified_blocks": 3
+  },
+  "parquet_comparison": {
+    "errors": {
+      "baseline_run1_common_columns_data_equal": true,
+      "baseline_run1_keyed_comparison": {
+        "common_column_count": 8,
+        "common_columns_data_equal": true,
+        "differing_common_columns": [],
+        "left_only_columns": [],
+        "right_only_columns": [
+          "cluster_id",
+          "sampling_probability",
+          "epoch_inclusion_probability",
+          "cluster_inclusion_probability",
+          "cohort_id",
+          "is_buffer"
+        ],
+        "sorting_keys": [
+          "signature",
+          "stage",
+          "error_code",
+          "detail"
+        ]
+      },
+      "baseline_run1_rows_equal": true,
+      "run1_run2_byte_identical": true,
+      "run1_run2_data_equal": true,
+      "run1_run2_keyed_comparison": {
+        "common_column_count": 14,
+        "common_columns_data_equal": true,
+        "differing_common_columns": [],
+        "left_only_columns": [],
+        "right_only_columns": [],
+        "sorting_keys": [
+          "signature",
+          "stage",
+          "error_code",
+          "detail"
+        ]
+      },
+      "run1_run2_rows_equal": true
+    },
+    "instructions": {
+      "baseline_run1_common_columns_data_equal": true,
+      "baseline_run1_keyed_comparison": {
+        "common_column_count": 14,
+        "common_columns_data_equal": true,
+        "differing_common_columns": [],
+        "left_only_columns": [],
+        "right_only_columns": [
+          "cluster_id",
+          "sampling_probability",
+          "epoch_inclusion_probability",
+          "cluster_inclusion_probability",
+          "cohort_id",
+          "is_buffer"
+        ],
+        "sorting_keys": [
+          "signature",
+          "instruction_level",
+          "outer_instruction_index",
+          "inner_instruction_index"
+        ]
+      },
+      "baseline_run1_rows_equal": true,
+      "run1_run2_byte_identical": true,
+      "run1_run2_data_equal": true,
+      "run1_run2_keyed_comparison": {
+        "common_column_count": 20,
+        "common_columns_data_equal": true,
+        "differing_common_columns": [],
+        "left_only_columns": [],
+        "right_only_columns": [],
+        "sorting_keys": [
+          "signature",
+          "instruction_level",
+          "outer_instruction_index",
+          "inner_instruction_index"
+        ]
+      },
+      "run1_run2_rows_equal": true
+    },
+    "slots": {
+      "baseline_run1_common_columns_data_equal": true,
+      "baseline_run1_keyed_comparison": {
+        "common_column_count": 13,
+        "common_columns_data_equal": true,
+        "differing_common_columns": [],
+        "left_only_columns": [],
+        "right_only_columns": [
+          "cluster_id",
+          "sampling_probability",
+          "epoch_inclusion_probability",
+          "cluster_inclusion_probability",
+          "cohort_id",
+          "is_buffer"
+        ],
+        "sorting_keys": [
+          "slot"
+        ]
+      },
+      "baseline_run1_rows_equal": true,
+      "run1_run2_byte_identical": true,
+      "run1_run2_data_equal": true,
+      "run1_run2_keyed_comparison": {
+        "common_column_count": 19,
+        "common_columns_data_equal": true,
+        "differing_common_columns": [],
+        "left_only_columns": [],
+        "right_only_columns": [],
+        "sorting_keys": [
+          "slot"
+        ]
+      },
+      "run1_run2_rows_equal": true
+    },
+    "swaps": {
+      "baseline_run1_common_columns_data_equal": true,
+      "baseline_run1_keyed_comparison": {
+        "common_column_count": 33,
+        "common_columns_data_equal": true,
+        "differing_common_columns": [],
+        "left_only_columns": [],
+        "right_only_columns": [
+          "cluster_id",
+          "sampling_probability",
+          "epoch_inclusion_probability",
+          "cluster_inclusion_probability",
+          "cohort_id",
+          "is_buffer"
+        ],
+        "sorting_keys": [
+          "signature",
+          "instruction_level",
+          "outer_instruction_index",
+          "inner_instruction_index",
+          "program_id"
+        ]
+      },
+      "baseline_run1_rows_equal": true,
+      "run1_run2_byte_identical": true,
+      "run1_run2_data_equal": true,
+      "run1_run2_keyed_comparison": {
+        "common_column_count": 39,
+        "common_columns_data_equal": true,
+        "differing_common_columns": [],
+        "left_only_columns": [],
+        "right_only_columns": [],
+        "sorting_keys": [
+          "signature",
+          "instruction_level",
+          "outer_instruction_index",
+          "inner_instruction_index",
+          "program_id"
+        ]
+      },
+      "run1_run2_rows_equal": true
+    },
+    "transactions": {
+      "baseline_run1_common_columns_data_equal": true,
+      "baseline_run1_keyed_comparison": {
+        "common_column_count": 22,
+        "common_columns_data_equal": true,
+        "differing_common_columns": [],
+        "left_only_columns": [],
+        "right_only_columns": [
+          "cluster_id",
+          "sampling_probability",
+          "epoch_inclusion_probability",
+          "cluster_inclusion_probability",
+          "cohort_id",
+          "is_buffer"
+        ],
+        "sorting_keys": [
+          "signature"
+        ]
+      },
+      "baseline_run1_rows_equal": true,
+      "run1_run2_byte_identical": true,
+      "run1_run2_data_equal": true,
+      "run1_run2_keyed_comparison": {
+        "common_column_count": 28,
+        "common_columns_data_equal": true,
+        "differing_common_columns": [],
+        "left_only_columns": [],
+        "right_only_columns": [],
+        "sorting_keys": [
+          "signature"
+        ]
+      },
+      "run1_run2_rows_equal": true
+    }
+  },
+  "purpose": "Double-run idempotency and independent integrity check for the bounded Alpenglow pilot; baseline refers to the previously saved pilot output.",
+  "recorded_at_utc": "2026-11-14T03:13:07Z",
+  "runs": {
+    "baseline": {
+      "artifact_directory_bytes": 106622152,
+      "artifact_file_count": 11,
+      "checkpoint": {
+        "matches_manifest": true,
+        "path": "data/raw/epoch=1064/slot_range=459652872-459653127/checkpoint.jsonl",
+        "sha256": "ddb7766d87812ac5258a67d971e9b8d98ca387a844d1269b92e2cd20918a7c03"
+      },
+      "manifest_quality_control_matches_saved_qc": true,
+      "manifest_sha256": "963d28c5c962e4ddb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1",
+      "parquet": {
+        "errors": {
+          "bytes": 1410,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.0.0",
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/errors.parquet",
+          "rows": 0,
+          "sha256": "fa94c6ee2b245bed7b3fb3ffd648e8bd43e55707607b692455c7c4e9ddd45c35"
+        },
+        "instructions": {
+          "bytes": 56493526,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.0.0",
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/instructions.parquet",
+          "rows": 680831,
+          "sha256": "84693c117412983d7c11e4810fb73a67b3a9dad2b77584ead41089a9fc704ada"
+        },
+        "slots": {
+          "bytes": 19032,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.0.0",
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/slots.parquet",
+          "rows": 256,
+          "sha256": "3691e53bb29e5d093d40aa2e72f97ffc4d8a0d0c4120e8a96c78300952094ae3"
+        },
+        "swaps": {
+          "bytes": 10553927,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.0.0",
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/swaps.parquet",
+          "rows": 60986,
+          "sha256": "bf21939268b33e08ff28ce3162560318b7173f561a7d379c2242ffe91e0f2ea1"
+        },
+        "transactions": {
+          "bytes": 39537298,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.0.0",
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/transactions.parquet",
+          "rows": 173485,
+          "sha256": "d2b01fe12b731c52022e9df6fc264cfa2ad61a71d233eeadcc1e3a340f82df02"
+        }
+      },
+      "qc": {
+        "car_header_and_root_valid": true,
+        "decode_status_counts": {
+          "decoded": 176,
+          "failed": 140,
+          "out_of_scope": 11,
+          "unsupported": 60659
+        },
+        "decoded_swap_count": 176,
+        "duplicate_signature_count": 0,
+        "epoch": 1064,
+        "errors_sample": [],
+        "explorer_crosscheck": "pending",
+        "fetch_error_count": 0,
+        "instruction_count": 680831,
+        "parquet_files_re_readable": true,
+        "parse_or_qc_error_count": 0,
+        "present_block_count": 244,
+        "registered_pool_or_curve_instruction_count": 60986,
+        "schema_version": "1.0.0",
+        "signature_unique": true,
+        "skipped_slot_count": 12,
+        "slot_count_processed": 256,
+        "slot_count_requested": 256,
+        "slot_end_inclusive": 459653127,
+        "slot_start_inclusive": 459652872,
+        "slots_index_getBlocks_error": null,
+        "slots_index_getBlocks_match": true,
+        "status": "complete",
+        "transaction_count": 173485
+      },
+      "qc_sha256": "5e3a5460a6078043c3a20b64593bf425d89ec99715d88be75d400c7d1e8dcce3",
+      "run_id": "20261113T163855900320Z",
+      "slot_range": {
+        "end_inclusive": 459653127,
+        "slot_count": 256,
+        "start_inclusive": 459652872
+      },
+      "source": {
+        "car_cid": "bafyreiac5urygqw2fxcme5huqbqm2ndwc7uy6rkyf4uwxzuw6jnorawkeu",
+        "full_car_sha256_recomputed": false,
+        "header_root_matches": true,
+        "published_sha256": "c06e9014ae1c4ba04d85902ddcdbe9da1fb95223f8efd07bf988ab58960f2901",
+        "slot_index_block_count": 244
+      },
+      "status": "complete"
+    },
+    "run1": {
+      "artifact_directory_bytes": 106097531,
+      "artifact_file_count": 8,
+      "checkpoint": {
+        "matches_manifest": true,
+        "path": "data/raw/epoch=1064/slot_range=459652872-459653127/checkpoint.jsonl",
+        "sha256": "ddb7766d87812ac5258a67d971e9b8d98ca387a844d1269b92e2cd20918a7c03"
+      },
+      "manifest_quality_control_matches_saved_qc": true,
+      "manifest_sha256": "0127b94cb07398e06ac486ae1a6b064d4b004c5b188176badc0047fa66ef8259",
+      "parquet": {
+        "errors": {
+          "bytes": 2059,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r1-20261114/errors.parquet",
+          "rows": 0,
+          "sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069"
+        },
+        "instructions": {
+          "bytes": 56245950,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r1-20261114/instructions.parquet",
+          "rows": 680831,
+          "sha256": "5918b4ef9c6bc85c3a1d83e4a98f2e3c8318b309d1787638cdabc279f2889378"
+        },
+        "slots": {
+          "bytes": 20418,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r1-20261114/slots.parquet",
+          "rows": 256,
+          "sha256": "1a8ef6c47f1c70aafbb641b3ece0f3425548e4c6370e068eaccc6103cedfd11c"
+        },
+        "swaps": {
+          "bytes": 10545851,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r1-20261114/swaps.parquet",
+          "rows": 60986,
+          "sha256": "d036b0e3e8c1e6a5a74a161113df1d6f7af6d483c8c4f2a3f18f00756b2c459b"
+        },
+        "transactions": {
+          "bytes": 39271520,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r1-20261114/transactions.parquet",
+          "rows": 173485,
+          "sha256": "7a995cd049e85f17d632e0fda527f9e646da4b4453d51f92dbbbd929a1790110"
+        }
+      },
+      "qc": {
+        "car_header_and_root_valid": true,
+        "decode_status_counts": {
+          "decoded": 176,
+          "failed": 140,
+          "out_of_scope": 11,
+          "unsupported": 60659
+        },
+        "decoded_swap_count": 176,
+        "duplicate_signature_count": 0,
+        "epoch": 1064,
+        "errors_sample": [],
+        "explorer_crosscheck": "pending",
+        "fetch_error_count": 0,
+        "instruction_count": 680831,
+        "parquet_files_re_readable": true,
+        "parse_or_qc_error_count": 0,
+        "parser_version": "solmev-run-pilot/1.1.0",
+        "present_block_count": 244,
+        "registered_pool_or_curve_instruction_count": 60986,
+        "schema_version": "1.1.0",
+        "signature_unique": true,
+        "skipped_slot_count": 12,
+        "slot_count_processed": 256,
+        "slot_count_requested": 256,
+        "slot_end_inclusive": 459653127,
+        "slot_start_inclusive": 459652872,
+        "slots_index_getBlocks_error": null,
+        "slots_index_getBlocks_match": true,
+        "status": "complete",
+        "tier_b_metadata": {
+          "cluster_id": null,
+          "cluster_inclusion_probability": null,
+          "cohort_id": null,
+          "epoch_inclusion_probability": null,
+          "is_buffer": null,
+          "sampling_probability": null
+        },
+        "transaction_count": 173485
+      },
+      "qc_sha256": "6fef6a8c2c83e37b795898c3346866a0508fc480671516598d37396113759158",
+      "run_id": "20261114T025230900823Z",
+      "slot_range": {
+        "end_inclusive": 459653127,
+        "slot_count": 256,
+        "start_inclusive": 459652872
+      },
+      "source": {
+        "car_cid": "bafyreiac5urygqw2fxcme5huqbqm2ndwc7uy6rkyf4uwxzuw6jnorawkeu",
+        "full_car_sha256_recomputed": false,
+        "header_root_matches": true,
+        "published_sha256": "c06e9014ae1c4ba04d85902ddcdbe9da1fb95223f8efd07bf988ab58960f2901",
+        "slot_index_block_count": 244
+      },
+      "status": "complete"
+    },
+    "run2": {
+      "artifact_directory_bytes": 106097531,
+      "artifact_file_count": 8,
+      "checkpoint": {
+        "matches_manifest": true,
+        "path": "data/raw/epoch=1064/slot_range=459652872-459653127/checkpoint.jsonl",
+        "sha256": "ddb7766d87812ac5258a67d971e9b8d98ca387a844d1269b92e2cd20918a7c03"
+      },
+      "manifest_quality_control_matches_saved_qc": true,
+      "manifest_sha256": "47c1b06df94ce93df4ee7482ab8d237abe8771123b2b1515da81cfec4c0f5ab5",
+      "parquet": {
+        "errors": {
+          "bytes": 2059,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r2-20261114/errors.parquet",
+          "rows": 0,
+          "sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069"
+        },
+        "instructions": {
+          "bytes": 56245950,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r2-20261114/instructions.parquet",
+          "rows": 680831,
+          "sha256": "5918b4ef9c6bc85c3a1d83e4a98f2e3c8318b309d1787638cdabc279f2889378"
+        },
+        "slots": {
+          "bytes": 20418,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r2-20261114/slots.parquet",
+          "rows": 256,
+          "sha256": "1a8ef6c47f1c70aafbb641b3ece0f3425548e4c6370e068eaccc6103cedfd11c"
+        },
+        "swaps": {
+          "bytes": 10545851,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r2-20261114/swaps.parquet",
+          "rows": 60986,
+          "sha256": "d036b0e3e8c1e6a5a74a161113df1d6f7af6d483c8c4f2a3f18f00756b2c459b"
+        },
+        "transactions": {
+          "bytes": 39271520,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r2-20261114/transactions.parquet",
+          "rows": 173485,
+          "sha256": "7a995cd049e85f17d632e0fda527f9e646da4b4453d51f92dbbbd929a1790110"
+        }
+      },
+      "qc": {
+        "car_header_and_root_valid": true,
+        "decode_status_counts": {
+          "decoded": 176,
+          "failed": 140,
+          "out_of_scope": 11,
+          "unsupported": 60659
+        },
+        "decoded_swap_count": 176,
+        "duplicate_signature_count": 0,
+        "epoch": 1064,
+        "errors_sample": [],
+        "explorer_crosscheck": "pending",
+        "fetch_error_count": 0,
+        "instruction_count": 680831,
+        "parquet_files_re_readable": true,
+        "parse_or_qc_error_count": 0,
+        "parser_version": "solmev-run-pilot/1.1.0",
+        "present_block_count": 244,
+        "registered_pool_or_curve_instruction_count": 60986,
+        "schema_version": "1.1.0",
+        "signature_unique": true,
+        "skipped_slot_count": 12,
+        "slot_count_processed": 256,
+        "slot_count_requested": 256,
+        "slot_end_inclusive": 459653127,
+        "slot_start_inclusive": 459652872,
+        "slots_index_getBlocks_error": null,
+        "slots_index_getBlocks_match": true,
+        "status": "complete",
+        "tier_b_metadata": {
+          "cluster_id": null,
+          "cluster_inclusion_probability": null,
+          "cohort_id": null,
+          "epoch_inclusion_probability": null,
+          "is_buffer": null,
+          "sampling_probability": null
+        },
+        "transaction_count": 173485
+      },
+      "qc_sha256": "6fef6a8c2c83e37b795898c3346866a0508fc480671516598d37396113759158",
+      "run_id": "20261114T025552976041Z",
+      "slot_range": {
+        "end_inclusive": 459653127,
+        "slot_count": 256,
+        "start_inclusive": 459652872
+      },
+      "source": {
+        "car_cid": "bafyreiac5urygqw2fxcme5huqbqm2ndwc7uy6rkyf4uwxzuw6jnorawkeu",
+        "full_car_sha256_recomputed": false,
+        "header_root_matches": true,
+        "published_sha256": "c06e9014ae1c4ba04d85902ddcdbe9da1fb95223f8efd07bf988ab58960f2901",
+        "slot_index_block_count": 244
+      },
+      "status": "complete"
+    }
+  },
+  "schema_version": "solanamev.m2_01.pilot_rerun_verification.v1",
+  "storage_check": {
+    "filesystem_anchor": "E: (WSL mount /mnt/e)",
+    "free_bytes_when_audit_written": 31094919168,
+    "full_car_downloaded": false,
+    "run1_artifact_bytes": 106097531,
+    "run2_artifact_bytes": 106097531
+  },
+  "unit_test_runs": [
+    {
+      "command": "python -m unittest discover -s /work/solana/pipeline -p 'test_*.py' -v",
+      "duration_seconds": 2.144,
+      "failed": 0,
+      "passed": 22,
+      "run": "Run 1",
+      "status": "PASS"
+    },
+    {
+      "command": "python -m unittest discover -s /work/solana/pipeline -p 'test_*.py' -v",
+      "duration_seconds": 1.617,
+      "failed": 0,
+      "passed": 22,
+      "run": "Run 2",
+      "status": "PASS"
+    }
+  ]
+}

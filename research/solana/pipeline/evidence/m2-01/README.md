@@ -213,3 +213,42 @@ The source report remains unchanged. A separate erratum independently recomputed
 - [Erratum JSON](alpenglow-boundary-pilot-manifest-erratum-20261114.json), SHA-256 `89641adbeb64d2da276e7284715ddc14851522afb6a791b7a36ed953ea8bc8ba`.
 - Reproduce with the E-backed SIF: `python /repo/research/solana/pipeline/record_m2_01_manifest_erratum.py`.
 - The erratum only resolves the checksum record. It does not change the 256-slot pilot into a full-epoch Tier-A dataset; S-01/S-05 and full collection remain open.
+
+## Sequential double validation — 2026-11-14
+
+The existing six-epoch preflight and bounded pilot were reviewed first; the preflight was not repeated. The same 256-slot Alpenglow boundary pilot was then run twice into separate E:-backed output directories, reusing the saved raw checkpoint and pinned `faithful-cli`/Apptainer image. No complete CAR body was downloaded.
+
+| Check | Run 1 | Run 2 |
+| --- | --- | --- |
+| Pilot range | e1064 `[459652872,459653128)` | Same |
+| Requested slots / present blocks / indexed skips / fetch errors | 256 / 244 / 12 / 0 | 256 / 244 / 12 / 0 |
+| Transactions / instructions / DEX candidates / decoded swaps | 173,485 / 680,831 / 60,986 / 176 | Same |
+| Parse/QC errors | 0 | 0 |
+| Unit tests | 22 passed, 0 failed (2.144 s) | 22 passed, 0 failed (1.617 s) |
+| Derived run directory size | 106,097,531 bytes | 106,097,531 bytes |
+
+The independent verifier re-read each manifest and QC, rehashed each Parquet and the shared raw checkpoint, checked Parquet metadata row counts, then compared records after sorting by stable keys (`slot`, `signature`, and instruction coordinates). All five Parquets were byte-identical between Run 1 and Run 2; all five also matched the prior pilot's common columns after key alignment. The saved prior pilot uses schema 1.0.0 and the reruns use 1.1.0 with six Tier-B metadata columns, so the verifier records that schema difference explicitly. This comparison confirms repeatability for the bounded pilot; it does not validate a full Tier-A epoch.
+
+At the final audit, E: had 31,094,919,168 bytes free. Both pilot outputs and compact reports fit within the available space. The epoch 1064 CAR is 465,879,819,491 bytes, but its body was not downloaded.
+
+A separate public Solana JSON-RPC spot-check fetched three deterministic present blocks (seed `20261114`; slots 459652888, 459652937 and 459653025). All 3/3 matched transaction count and ordered signatures, fee and execution status for every transaction in each sampled block, and block time, parent slot and block height. The first attempt used `maxSupportedTransactionVersion=0` and was rejected because these recent blocks contain version-1 transactions; that failed response is preserved. The checker was corrected to support version 1 and the same seeded sample then passed 3/3. This is a raw-chain RPC comparison, not an explorer UI review, Dune comparison, or full-window validation.
+
+### M2-01 acceptance decision
+
+- **Bounded pilot double validation:** PASS. The two reruns, five Parquets, manifests, QC, checkpoint hash, row counts, and repeatable pipeline tests reconcile.
+- **Full M2-01 Tier-A acceptance:** BLOCKED / keep **Chờ kiểm chứng**. Only a 256-slot pilot exists; the complete approved Tier-A milestone windows and completeness reports are still missing. S-01 has not approved final causal windows; S-05 has not verified UIT access/quota/Slurm/GPU/MIG. No HPC job was run.
+- The six-epoch preflight establishes source metadata, CAR header/root, range support, and slot-index checks. It does not prove full CAR-body integrity or full-epoch completeness.
+
+### Reproduction
+
+Run these commands inside the existing `SolMEVBuilder` distro and pinned SIF. The first two commands were executed as separate runs with their respective output paths; TMP is bound to E:.
+
+```powershell
+wsl.exe -d SolMEVBuilder -u root -- apptainer exec --cleanenv --env TMPDIR=/work/solana/data/tmp --env TMP=/work/solana/data/tmp --env TEMP=/work/solana/data/tmp --bind /mnt/e/BlockChain/NCKH_BlockChain/research/solana:/work/solana /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif /opt/venv/bin/python /work/solana/pipeline/run_pilot.py --config /work/solana/pipeline/configs/m2-01/alpenglow-boundary-256.json --data-root /work/solana/data --output-dir /work/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r1-20261114 --tool-path /work/solana/pipeline/build/faithful-cli
+wsl.exe -d SolMEVBuilder -u root -- apptainer exec --cleanenv --env TMPDIR=/work/solana/data/tmp --env TMP=/work/solana/data/tmp --env TEMP=/work/solana/data/tmp --bind /mnt/e/BlockChain/NCKH_BlockChain/research/solana:/work/solana /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif /opt/venv/bin/python /work/solana/pipeline/run_pilot.py --config /work/solana/pipeline/configs/m2-01/alpenglow-boundary-256.json --data-root /work/solana/data --output-dir /work/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r2-20261114 --tool-path /work/solana/pipeline/build/faithful-cli
+wsl.exe -d SolMEVBuilder -u root -- apptainer exec --cleanenv --env TMPDIR=/work/solana/data/tmp --env TMP=/work/solana/data/tmp --env TEMP=/work/solana/data/tmp --bind /mnt/e/BlockChain/NCKH_BlockChain/research/solana:/work/solana /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif /opt/venv/bin/python -m unittest discover -s /work/solana/pipeline -p 'test_*.py' -v
+wsl.exe -d SolMEVBuilder -u root -- apptainer exec --cleanenv --env TMPDIR=/work/solana/data/tmp --env TMP=/work/solana/data/tmp --env TEMP=/work/solana/data/tmp --bind /mnt/e/BlockChain/NCKH_BlockChain/research/solana:/work/solana /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif /opt/venv/bin/python /work/solana/pipeline/m2_01_rpc_spotcheck.py --run-dir data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r2-20261114 --output pipeline/evidence/m2-01/m2-01-rpc-spotcheck-retry-20261114.json --sample-count 3 --seed 20261114
+wsl.exe -d SolMEVBuilder -u root -- apptainer exec --cleanenv --env TMPDIR=/repo/research/solana/data/tmp --env TMP=/repo/research/solana/data/tmp --env TEMP=/repo/research/solana/data/tmp --bind /mnt/e/BlockChain/NCKH_BlockChain:/repo /mnt/e/BlockChain/NCKH_BlockChain/research/solana/environment/build/solmev.sif /opt/venv/bin/python /repo/research/solana/pipeline/verify_m2_01_pilot_reruns.py --baseline research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z --run1 research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r1-20261114 --run2 research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r2-20261114 --rpc-spotcheck research/solana/pipeline/evidence/m2-01/m2-01-rpc-spotcheck-retry-20261114.json --output research/solana/pipeline/evidence/m2-01/m2-01-rerun-verification-20261114.json
+```
+
+Machine-readable comparison: [`m2-01-rerun-verification-20261114.json`](m2-01-rerun-verification-20261114.json), SHA-256 `8df3deff0e9a002481afac7b6e09cb879f961bfa9a961e142960d1e57b981880`. It records both test runs, per-run QC/manifests/checkpoint hashes, all Parquet hashes/row counts, keyed comparisons, the independent RPC report, storage measurement, and the remaining full Tier-A blockers. The successful RPC report is [`m2-01-rpc-spotcheck-retry-20261114.json`](m2-01-rpc-spotcheck-retry-20261114.json), SHA-256 `0f02aa899e648f77fe4cef12bd344f2a357a3ce8235e2bc88221b0b0c98720a1`; the initial version-0 rejection is preserved in [`m2-01-rpc-spotcheck-20261114.json`](m2-01-rpc-spotcheck-20261114.json), SHA-256 `e564e98c177be1e31f6a4415174afc4e0e5dd5d428365ae28e90ed73d269ab0d`.

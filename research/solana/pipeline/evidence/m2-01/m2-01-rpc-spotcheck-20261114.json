@@ -1,0 +1,83 @@
+{
+  "artifacts": {
+    "local_slots_sha256": "1a8ef6c47f1c70aafbb641b3ece0f3425548e4c6370e068eaccc6103cedfd11c",
+    "local_transactions_sha256": "7a995cd049e85f17d632e0fda527f9e646da4b4453d51f92dbbbd929a1790110",
+    "output_path": "pipeline/evidence/m2-01/m2-01-rpc-spotcheck-20261114.json"
+  },
+  "checks": [
+    {
+      "http_status": 200,
+      "reason": {
+        "code": -32015,
+        "message": "Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \"maxSupportedTransactionVersion\": 1"
+      },
+      "response_body_bytes": 255,
+      "response_body_sha256": "5c059dd7eae31f9f017bc06e84b58acb361e0b0ff4f138fc92f3760613d26e4c",
+      "slot": 459652888,
+      "status": "not_verified"
+    },
+    {
+      "http_status": 200,
+      "reason": {
+        "code": -32015,
+        "message": "Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \"maxSupportedTransactionVersion\": 1"
+      },
+      "response_body_bytes": 255,
+      "response_body_sha256": "d5608eb46dd1c891c0fa84dd485dc527f97f1ecfd70afd67427637fd6544c26f",
+      "slot": 459652937,
+      "status": "not_verified"
+    },
+    {
+      "http_status": 200,
+      "reason": {
+        "code": -32015,
+        "message": "Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \"maxSupportedTransactionVersion\": 1"
+      },
+      "response_body_bytes": 255,
+      "response_body_sha256": "0b350f05be051bcb88d7adc9600a63a38de2145c34a4390232ffd3d88509dacd",
+      "slot": 459653025,
+      "status": "not_verified"
+    }
+  ],
+  "created_at_utc": "2026-11-14T03:10:41Z",
+  "limitations": [
+    "Only the deterministic sample is checked; this does not validate every block or the full epoch.",
+    "The public shared RPC may prune history, rate-limit, or omit a metadata field; those outcomes are not counted as a pass.",
+    "A successful public-RPC spot-check does not establish Dune coverage or complete Tier-A acceptance."
+  ],
+  "schema_version": "solanamev.m2_01.rpc_spotcheck.v1",
+  "scope": {
+    "epoch": 1064,
+    "run_directory": "data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r2-20261114",
+    "sample_count": 3,
+    "seed": 20261114,
+    "selection": "uniform sample without replacement from the present slots in the local slots.parquet",
+    "slot_range": [
+      459652872,
+      459653128
+    ]
+  },
+  "source": {
+    "commitment": "finalized",
+    "endpoint_host": "api.mainnet-beta.solana.com",
+    "independent_of_local_car_reader": true,
+    "method": "getBlock",
+    "name": "Solana Labs public mainnet JSON-RPC",
+    "note": "This is a bounded raw-chain spot-check, not a Dune comparison or a second independent RPC provider.",
+    "transaction_details": "full"
+  },
+  "status": "partial_not_verified",
+  "summary": {
+    "checks_per_block": [
+      "transaction count",
+      "ordered signatures",
+      "all transaction fee/status",
+      "block time",
+      "parent slot",
+      "block height when RPC provides it"
+    ],
+    "mismatched_blocks": 0,
+    "not_verified_blocks": 3,
+    "verified_blocks": 0
+  }
+}
