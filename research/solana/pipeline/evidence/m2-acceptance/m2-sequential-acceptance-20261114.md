@@ -1,7 +1,7 @@
 # M2 sequential acceptance review — 2026-11-14
 
-Repository: [TanVi3001/SolanaMEV](https://github.com/TanVi3001/SolanaMEV)  
-Branch: `main`  
+Repository: [TanVi3001/SolanaMEV](https://github.com/TanVi3001/SolanaMEV)
+Branch: `main`
 Acceptance rule: status is based on each subtask's recorded DoD. A repeatable pilot does not substitute for a complete research frame.
 
 ## Result
