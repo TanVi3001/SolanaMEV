@@ -412,8 +412,11 @@ def run(args: argparse.Namespace) -> int:
     checkpoints = load_checkpoint(checkpoint_path, slots_sha)
     port = choose_port(config.get("rpc_host", "127.0.0.1"))
     schemas = arrow_schemas(pa)
+    parquet_row_group_rows = int(config.get("parquet_row_group_rows", 50000))
+    if parquet_row_group_rows < 1:
+        raise ValueError("parquet_row_group_rows must be positive")
     sinks = {
-        name: ParquetSink(output_dir / f"{name}.parquet", schema)
+        name: ParquetSink(output_dir / f"{name}.parquet", schema, row_group_rows=parquet_row_group_rows)
         for name, schema in schemas.items()
     }
     seen_signatures: set[str] = set()
@@ -558,7 +561,9 @@ def run(args: argparse.Namespace) -> int:
                     consume_block(slot, response_raw, cached["raw_response_sha256"], raw_path)
 
             workers = max(1, int(config.get("fetch_workers", 8)))
-            batch_size = max(workers, workers * 2)
+            batch_size = int(config.get("fetch_batch_size_slots", max(workers, workers * 2)))
+            if batch_size < 1:
+                raise ValueError("fetch_batch_size_slots must be positive")
             for offset in range(0, len(pending_slots), batch_size):
                 batch = pending_slots[offset : offset + batch_size]
                 with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as executor:

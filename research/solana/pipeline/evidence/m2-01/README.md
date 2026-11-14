@@ -252,3 +252,11 @@ wsl.exe -d SolMEVBuilder -u root -- apptainer exec --cleanenv --env TMPDIR=/repo
 ```
 
 Machine-readable comparison: [`m2-01-rerun-verification-20261114.json`](m2-01-rerun-verification-20261114.json), SHA-256 `8df3deff0e9a002481afac7b6e09cb879f961bfa9a961e142960d1e57b981880`. It records both test runs, per-run QC/manifests/checkpoint hashes, all Parquet hashes/row counts, keyed comparisons, the independent RPC report, storage measurement, and the remaining full Tier-A blockers. The successful RPC report is [`m2-01-rpc-spotcheck-retry-20261114.json`](m2-01-rpc-spotcheck-retry-20261114.json), SHA-256 `0f02aa899e648f77fe4cef12bd344f2a357a3ce8235e2bc88221b0b0c98720a1`; the initial version-0 rejection is preserved in [`m2-01-rpc-spotcheck-20261114.json`](m2-01-rpc-spotcheck-20261114.json), SHA-256 `e564e98c177be1e31f6a4415174afc4e0e5dd5d428365ae28e90ed73d269ab0d`.
+
+## e1020 SIMD-0525 boundary pilot — 2026-11-14
+
+A separate 128-slot engineering pilot was collected for e1020 `[440640000,440640128)` using the pinned `faithful-cli` v0.7.34 and a locally range-assembled slot-to-blocktime index. Run 1 and Run 2 each produced 128/128 present blocks, 187,917 transactions, 869,898 instructions, 52,715 registered DEX/curve candidates, 73 decoded swaps, and zero fetch/QC errors or duplicate signatures. All five Parquets passed manifest hash/row-count checks and were semantically equal across runs. A seeded public RPC spot-check passed 3/3 blocks.
+
+This e1020 range is **not** Alpenglow and is **not** an approved causal window; it is a bounded engineering pilot adjacent to the proposed SIMD-0525 350 ms boundary. The 1.08 TB CAR body was not downloaded or fully rehashed. M2-01 still lacks the approved full Tier-A scope and completeness report; S-01 and S-05 remain open.
+
+See [e1020 pilot report](m2-01-e1020-boundary-pilot-20261114.md), [double-run verification](m2-01-boundary-pilot-verification-e1020-20261114.json) (SHA-256 `ea295c9f7500165933d8a53607563890548c328bd39a7f30d6e726db19bd1495`), and [public-RPC spot-check](m2-01-rpc-spotcheck-e1020-20261114.json) (SHA-256 `8e12086779e94781b7afa1ffba98ec272dfbbb19df2e661e8a1313dd1d409bd2`).

@@ -234,12 +234,19 @@ def epoch_rpc_config(config: dict[str, Any], target: Path) -> Path:
     cid = config["car_cid"]
     base = config["source_base_url"].rstrip("/")
     index_root = f"{base}/epoch-{epoch}-{cid}-mainnet-"
+    blocktime_index_uri = index_root + "slot-to-blocktime.index"
+    cached_blocktime_index = config.get("slot_to_blocktime_index_path")
+    if cached_blocktime_index:
+        cached_path = Path(cached_blocktime_index).expanduser().resolve()
+        if not cached_path.is_file():
+            raise FileNotFoundError(f"cached slot-to-blocktime index does not exist: {cached_path}")
+        blocktime_index_uri = cached_path.as_posix()
     entries = {
         "cid_to_offset_and_size": index_root + "cid-to-offset-and-size.index",
         "slot_to_cid": index_root + "slot-to-cid.index",
         "sig_to_cid": index_root + "sig-to-cid.index",
         "sig_exists": index_root + "sig-exists.index",
-        "slot_to_blocktime": index_root + "slot-to-blocktime.index",
+        "slot_to_blocktime": blocktime_index_uri,
         "blocks": f"{base}/{epoch}.slots.txt",
     }
     lines = [

@@ -12,7 +12,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 
@@ -98,51 +97,65 @@ def audit_run(run_dir: Path) -> dict[str, Any]:
     }
 
 
+def _row_fingerprints(path: Path, columns: list[str], sort_keys: list[str]) -> list[tuple[bytes, bytes]]:
+    parquet = pq.ParquetFile(path)
+    fingerprints: list[tuple[bytes, bytes]] = []
+    for batch in parquet.iter_batches(batch_size=4096, columns=columns):
+        for row in batch.to_pylist():
+            key = json.dumps(
+                {column: row[column] for column in sort_keys},
+                ensure_ascii=False,
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode("utf-8")
+            canonical_row = json.dumps(
+                row, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            ).encode("utf-8")
+            fingerprints.append((hashlib.sha256(key).digest(), hashlib.sha256(canonical_row).digest()))
+    fingerprints.sort()
+    return fingerprints
+
+
 def table_comparison(left_dir: Path, right_dir: Path, name: str) -> dict[str, Any]:
-    left = pq.read_table(left_dir / f"{name}.parquet").replace_schema_metadata(None)
-    right = pq.read_table(right_dir / f"{name}.parquet").replace_schema_metadata(None)
-    common = [column for column in left.column_names if column in right.column_names]
-    left_only = [column for column in left.column_names if column not in right.column_names]
-    right_only = [column for column in right.column_names if column not in left.column_names]
+    left_path, right_path = left_dir / f"{name}.parquet", right_dir / f"{name}.parquet"
+    left_columns = pq.ParquetFile(left_path).schema_arrow.names
+    right_columns = pq.ParquetFile(right_path).schema_arrow.names
+    common = [column for column in left_columns if column in right_columns]
+    left_only = [column for column in left_columns if column not in right_columns]
+    right_only = [column for column in right_columns if column not in left_columns]
     sort_keys = [key for key in SORT_KEYS[name] if key in common]
     if not sort_keys:
         raise ValueError(f"No shared key columns are available to compare {name}")
-    left_order = pc.sort_indices(left, sort_keys=[(key, "ascending") for key in sort_keys])
-    right_order = pc.sort_indices(right, sort_keys=[(key, "ascending") for key in sort_keys])
-    left, right = left.take(left_order), right.take(right_order)
-    common_equal = left.num_rows == right.num_rows
-    differing_fields: list[dict[str, Any]] = []
-    if not common_equal:
-        differing_fields.append({"row_count_mismatch": {"left": left.num_rows, "right": right.num_rows}})
-    else:
-        for column in common:
-            left_values = left[column].to_pylist()
-            right_values = right[column].to_pylist()
-            mismatch_count = 0
-            examples: list[dict[str, Any]] = []
-            for row_index, (left_value, right_value) in enumerate(zip(left_values, right_values, strict=True)):
-                if left_value != right_value:
-                    mismatch_count += 1
-                    if len(examples) < 3:
-                        examples.append({
-                            "row_index": row_index,
-                            "left": repr(left_value)[:240],
-                            "right": repr(right_value)[:240],
-                        })
-            if mismatch_count:
-                differing_fields.append({
-                    "column": column,
-                    "mismatch_rows": mismatch_count,
-                    "examples": examples,
+    left_rows = _row_fingerprints(left_path, common, sort_keys)
+    right_rows = _row_fingerprints(right_path, common, sort_keys)
+    mismatch_examples: list[dict[str, Any]] = []
+    mismatch_count = abs(len(left_rows) - len(right_rows))
+    for index, (left_row, right_row) in enumerate(zip(left_rows, right_rows)):
+        if left_row != right_row:
+            mismatch_count += 1
+            if len(mismatch_examples) < 3:
+                mismatch_examples.append({
+                    "sorted_row_index": index,
+                    "left_key_sha256": left_row[0].hex(),
+                    "right_key_sha256": right_row[0].hex(),
+                    "left_row_sha256": left_row[1].hex(),
+                    "right_row_sha256": right_row[1].hex(),
                 })
-        common_equal = not differing_fields
+    schemas_match = not left_only and not right_only and left_columns == right_columns
     return {
         "sorting_keys": sort_keys,
+        "comparison_method": "stream rows in 4096-row batches; compare sorted SHA-256(key,row) fingerprints; avoids materializing full Parquet tables",
         "common_column_count": len(common),
         "left_only_columns": left_only,
         "right_only_columns": right_only,
-        "common_columns_data_equal": common_equal,
-        "differing_common_columns": differing_fields,
+        "left_rows": len(left_rows),
+        "right_rows": len(right_rows),
+        "left_duplicate_key_count": sum(left_rows[index - 1][0] == left_rows[index][0] for index in range(1, len(left_rows))),
+        "right_duplicate_key_count": sum(right_rows[index - 1][0] == right_rows[index][0] for index in range(1, len(right_rows))),
+        "schemas_match": schemas_match,
+        "mismatched_fingerprint_rows": mismatch_count,
+        "common_columns_data_equal": schemas_match and mismatch_count == 0,
+        "differing_common_columns": mismatch_examples,
     }
 
 

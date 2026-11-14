@@ -1,0 +1,402 @@
+{
+  "acceptance": {
+    "all_five_parquets_semantically_equal": true,
+    "all_manifest_qc_checkpoint_and_parquet_checksums_reconciled": true,
+    "both_runs_complete": true,
+    "bounded_window_pilot_pass": true,
+    "full_tier_a_acceptance": "BLOCKED",
+    "independent_public_rpc_spotcheck_pass": true,
+    "same_car_source_and_config": true,
+    "same_epoch_and_slot_range": true,
+    "signatures_unique_in_both_runs": true
+  },
+  "independent_public_rpc_check": {
+    "endpoint_host": "api.mainnet-beta.solana.com",
+    "mismatched_blocks": 0,
+    "not_verified_blocks": 0,
+    "path": "research/solana/pipeline/evidence/m2-01/m2-01-rpc-spotcheck-e1020-20261114.json",
+    "provider_independence": "Different client/read path from Old Faithful; same public Solana network, not a second RPC provider.",
+    "sample_count": 3,
+    "seed": 20261114,
+    "sha256": "8e12086779e94781b7afa1ffba98ec272dfbbb19df2e661e8a1313dd1d409bd2",
+    "slots": [
+      440640016,
+      440640061,
+      440640123
+    ],
+    "status": "complete",
+    "verified_blocks": 3
+  },
+  "parquet_comparison": {
+    "errors": {
+      "byte_identical": true,
+      "common_column_count": 14,
+      "common_columns_data_equal": true,
+      "comparison_method": "stream rows in 4096-row batches; compare sorted SHA-256(key,row) fingerprints; avoids materializing full Parquet tables",
+      "differing_common_columns": [],
+      "left_duplicate_key_count": 0,
+      "left_only_columns": [],
+      "left_rows": 0,
+      "mismatched_fingerprint_rows": 0,
+      "right_duplicate_key_count": 0,
+      "right_only_columns": [],
+      "right_rows": 0,
+      "rows_run1": 0,
+      "rows_run2": 0,
+      "run1_sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069",
+      "run2_sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069",
+      "schemas_match": true,
+      "sorting_keys": [
+        "signature",
+        "stage",
+        "error_code",
+        "detail"
+      ]
+    },
+    "instructions": {
+      "byte_identical": false,
+      "common_column_count": 20,
+      "common_columns_data_equal": true,
+      "comparison_method": "stream rows in 4096-row batches; compare sorted SHA-256(key,row) fingerprints; avoids materializing full Parquet tables",
+      "differing_common_columns": [],
+      "left_duplicate_key_count": 0,
+      "left_only_columns": [],
+      "left_rows": 869898,
+      "mismatched_fingerprint_rows": 0,
+      "right_duplicate_key_count": 0,
+      "right_only_columns": [],
+      "right_rows": 869898,
+      "rows_run1": 869898,
+      "rows_run2": 869898,
+      "run1_sha256": "e44884909e74438b7c3397bbab83caca18a2408f3f634dd826f2e9090fda0196",
+      "run2_sha256": "81d1e169a1eebd3d86217cceabb32316e889b12f9424b6554128c3f497179e8d",
+      "schemas_match": true,
+      "sorting_keys": [
+        "signature",
+        "instruction_level",
+        "outer_instruction_index",
+        "inner_instruction_index"
+      ]
+    },
+    "slots": {
+      "byte_identical": false,
+      "common_column_count": 19,
+      "common_columns_data_equal": true,
+      "comparison_method": "stream rows in 4096-row batches; compare sorted SHA-256(key,row) fingerprints; avoids materializing full Parquet tables",
+      "differing_common_columns": [],
+      "left_duplicate_key_count": 0,
+      "left_only_columns": [],
+      "left_rows": 128,
+      "mismatched_fingerprint_rows": 0,
+      "right_duplicate_key_count": 0,
+      "right_only_columns": [],
+      "right_rows": 128,
+      "rows_run1": 128,
+      "rows_run2": 128,
+      "run1_sha256": "f056b3175c38660e0c49873950300ef996bfd93193311c848d8cfc774ff3c821",
+      "run2_sha256": "61735c1f46e5ae68ebec0a7d854febc8bc4560a1a4aeab4bf9bdeec4adb99b9c",
+      "schemas_match": true,
+      "sorting_keys": [
+        "slot"
+      ]
+    },
+    "swaps": {
+      "byte_identical": false,
+      "common_column_count": 39,
+      "common_columns_data_equal": true,
+      "comparison_method": "stream rows in 4096-row batches; compare sorted SHA-256(key,row) fingerprints; avoids materializing full Parquet tables",
+      "differing_common_columns": [],
+      "left_duplicate_key_count": 0,
+      "left_only_columns": [],
+      "left_rows": 52715,
+      "mismatched_fingerprint_rows": 0,
+      "right_duplicate_key_count": 0,
+      "right_only_columns": [],
+      "right_rows": 52715,
+      "rows_run1": 52715,
+      "rows_run2": 52715,
+      "run1_sha256": "76c177b456211b3c2ae751ba24ea77e216a8e307e578ac1f4309149d0de7995d",
+      "run2_sha256": "0251cff440378271328f651d2930cd5b1abbae427ab7be716dc51c2c4336291d",
+      "schemas_match": true,
+      "sorting_keys": [
+        "signature",
+        "instruction_level",
+        "outer_instruction_index",
+        "inner_instruction_index",
+        "program_id"
+      ]
+    },
+    "transactions": {
+      "byte_identical": false,
+      "common_column_count": 28,
+      "common_columns_data_equal": true,
+      "comparison_method": "stream rows in 4096-row batches; compare sorted SHA-256(key,row) fingerprints; avoids materializing full Parquet tables",
+      "differing_common_columns": [],
+      "left_duplicate_key_count": 0,
+      "left_only_columns": [],
+      "left_rows": 187917,
+      "mismatched_fingerprint_rows": 0,
+      "right_duplicate_key_count": 0,
+      "right_only_columns": [],
+      "right_rows": 187917,
+      "rows_run1": 187917,
+      "rows_run2": 187917,
+      "run1_sha256": "5afed570726d46f8480fa66460aed053f0a946e38f3e5fbe58ce863582cb40bc",
+      "run2_sha256": "22ddc35e225b75c35cb08961e3ad59055d604624aa9360ffb324d7963223e5fd",
+      "schemas_match": true,
+      "sorting_keys": [
+        "signature"
+      ]
+    }
+  },
+  "recorded_at_utc": "2026-11-14T05:32:05Z",
+  "remaining_dod": [
+    "S-01 still needs final evidence-backed approval of treatment start and data windows.",
+    "M2-01 requires the full approved Tier-A scope and completeness report; this single 128-slot run is only a pilot.",
+    "S-05 HPC access, quota and scheduler/GPU checks remain unverified; no HPC job was run.",
+    "Explorer cross-check and full independent-provider validation remain pending."
+  ],
+  "runs": {
+    "run1": {
+      "artifact_directory_bytes": 131715092,
+      "artifact_file_count": 8,
+      "checkpoint": {
+        "matches_manifest": true,
+        "path": "data/raw/epoch=1020/slot_range=440640000-440640127/checkpoint.jsonl",
+        "sha256": "511911890a60aaf3fc52e8051b8b6bb93c10de7f955e5309000f17103a69d592"
+      },
+      "manifest_quality_control_matches_saved_qc": true,
+      "manifest_sha256": "968c89c67290bdd4a94132373abb948e1578d46be3f6111819a59bd7697093da",
+      "parquet": {
+        "errors": {
+          "bytes": 2059,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r1-resume4-20261114/errors.parquet",
+          "rows": 0,
+          "sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069"
+        },
+        "instructions": {
+          "bytes": 75673980,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r1-resume4-20261114/instructions.parquet",
+          "rows": 869898,
+          "sha256": "e44884909e74438b7c3397bbab83caca18a2408f3f634dd826f2e9090fda0196"
+        },
+        "slots": {
+          "bytes": 14064,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r1-resume4-20261114/slots.parquet",
+          "rows": 128,
+          "sha256": "f056b3175c38660e0c49873950300ef996bfd93193311c848d8cfc774ff3c821"
+        },
+        "swaps": {
+          "bytes": 9826448,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r1-resume4-20261114/swaps.parquet",
+          "rows": 52715,
+          "sha256": "76c177b456211b3c2ae751ba24ea77e216a8e307e578ac1f4309149d0de7995d"
+        },
+        "transactions": {
+          "bytes": 46187269,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r1-resume4-20261114/transactions.parquet",
+          "rows": 187917,
+          "sha256": "5afed570726d46f8480fa66460aed053f0a946e38f3e5fbe58ce863582cb40bc"
+        }
+      },
+      "qc": {
+        "car_header_and_root_valid": true,
+        "decode_status_counts": {
+          "decoded": 73,
+          "failed": 11,
+          "out_of_scope": 2,
+          "unsupported": 52629
+        },
+        "decoded_swap_count": 73,
+        "duplicate_signature_count": 0,
+        "epoch": 1020,
+        "errors_sample": [],
+        "explorer_crosscheck": "pending",
+        "fetch_error_count": 0,
+        "instruction_count": 869898,
+        "parquet_files_re_readable": true,
+        "parse_or_qc_error_count": 0,
+        "parser_version": "solmev-run-pilot/1.1.0",
+        "present_block_count": 128,
+        "registered_pool_or_curve_instruction_count": 52715,
+        "schema_version": "1.1.0",
+        "signature_unique": true,
+        "skipped_slot_count": 0,
+        "slot_count_processed": 128,
+        "slot_count_requested": 128,
+        "slot_end_inclusive": 440640127,
+        "slot_start_inclusive": 440640000,
+        "slots_index_getBlocks_error": null,
+        "slots_index_getBlocks_match": true,
+        "status": "complete",
+        "tier_b_metadata": {
+          "cluster_id": null,
+          "cluster_inclusion_probability": null,
+          "cohort_id": null,
+          "epoch_inclusion_probability": null,
+          "is_buffer": null,
+          "sampling_probability": null
+        },
+        "transaction_count": 187917
+      },
+      "qc_sha256": "e4c68a47063f3a445720011c368f4e18d796cbdd166a9c02d12acb6bcf6ed10c",
+      "run_id": "20261114T051103913751Z",
+      "slot_range": {
+        "end_inclusive": 440640127,
+        "slot_count": 128,
+        "start_inclusive": 440640000
+      },
+      "source": {
+        "car_cid": "bafyreig354hr3f2ifc7boscjhv24f22myiqkpetxzmwykfyjwi76kjn2my",
+        "full_car_sha256_recomputed": false,
+        "header_root_matches": true,
+        "published_sha256": "375082b866f028ada5fb30c8a6e1a93d02b1d761fe3c0ec5432cae1e22124b11",
+        "slot_index_block_count": 128
+      },
+      "status": "complete"
+    },
+    "run2": {
+      "artifact_directory_bytes": 131597742,
+      "artifact_file_count": 8,
+      "checkpoint": {
+        "matches_manifest": true,
+        "path": "data/raw/epoch=1020/slot_range=440640000-440640127/checkpoint.jsonl",
+        "sha256": "511911890a60aaf3fc52e8051b8b6bb93c10de7f955e5309000f17103a69d592"
+      },
+      "manifest_quality_control_matches_saved_qc": true,
+      "manifest_sha256": "2f5c83d5a643aff5dbc12c4c33d69051ba5d2098e9f00287d2e29e31ecccb0f7",
+      "parquet": {
+        "errors": {
+          "bytes": 2059,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r2-resume4-20261114/errors.parquet",
+          "rows": 0,
+          "sha256": "ab90376b2e020731fcefddd3e921dd5b920d160c13a652a7cf2e51dd83a9e069"
+        },
+        "instructions": {
+          "bytes": 75727102,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r2-resume4-20261114/instructions.parquet",
+          "rows": 869898,
+          "sha256": "81d1e169a1eebd3d86217cceabb32316e889b12f9424b6554128c3f497179e8d"
+        },
+        "slots": {
+          "bytes": 14019,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r2-resume4-20261114/slots.parquet",
+          "rows": 128,
+          "sha256": "61735c1f46e5ae68ebec0a7d854febc8bc4560a1a4aeab4bf9bdeec4adb99b9c"
+        },
+        "swaps": {
+          "bytes": 9840480,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r2-resume4-20261114/swaps.parquet",
+          "rows": 52715,
+          "sha256": "0251cff440378271328f651d2930cd5b1abbae427ab7be716dc51c2c4336291d"
+        },
+        "transactions": {
+          "bytes": 46002810,
+          "manifest_rows_match": true,
+          "manifest_sha256_matches": true,
+          "metadata_schema_version": "1.1.0",
+          "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r2-resume4-20261114/transactions.parquet",
+          "rows": 187917,
+          "sha256": "22ddc35e225b75c35cb08961e3ad59055d604624aa9360ffb324d7963223e5fd"
+        }
+      },
+      "qc": {
+        "car_header_and_root_valid": true,
+        "decode_status_counts": {
+          "decoded": 73,
+          "failed": 11,
+          "out_of_scope": 2,
+          "unsupported": 52629
+        },
+        "decoded_swap_count": 73,
+        "duplicate_signature_count": 0,
+        "epoch": 1020,
+        "errors_sample": [],
+        "explorer_crosscheck": "pending",
+        "fetch_error_count": 0,
+        "instruction_count": 869898,
+        "parquet_files_re_readable": true,
+        "parse_or_qc_error_count": 0,
+        "parser_version": "solmev-run-pilot/1.1.0",
+        "present_block_count": 128,
+        "registered_pool_or_curve_instruction_count": 52715,
+        "schema_version": "1.1.0",
+        "signature_unique": true,
+        "skipped_slot_count": 0,
+        "slot_count_processed": 128,
+        "slot_count_requested": 128,
+        "slot_end_inclusive": 440640127,
+        "slot_start_inclusive": 440640000,
+        "slots_index_getBlocks_error": null,
+        "slots_index_getBlocks_match": true,
+        "status": "complete",
+        "tier_b_metadata": {
+          "cluster_id": null,
+          "cluster_inclusion_probability": null,
+          "cohort_id": null,
+          "epoch_inclusion_probability": null,
+          "is_buffer": null,
+          "sampling_probability": null
+        },
+        "transaction_count": 187917
+      },
+      "qc_sha256": "e4c68a47063f3a445720011c368f4e18d796cbdd166a9c02d12acb6bcf6ed10c",
+      "run_id": "20261114T052052696292Z",
+      "slot_range": {
+        "end_inclusive": 440640127,
+        "slot_count": 128,
+        "start_inclusive": 440640000
+      },
+      "source": {
+        "car_cid": "bafyreig354hr3f2ifc7boscjhv24f22myiqkpetxzmwykfyjwi76kjn2my",
+        "full_car_sha256_recomputed": false,
+        "header_root_matches": true,
+        "published_sha256": "375082b866f028ada5fb30c8a6e1a93d02b1d761fe3c0ec5432cae1e22124b11",
+        "slot_index_block_count": 128
+      },
+      "status": "complete"
+    }
+  },
+  "schema_version": "solanamev.m2_01.boundary_pilot_verification.v1",
+  "scope": {
+    "epoch": 1020,
+    "purpose": "Double-validation of one 128-slot exploratory range; does not complete the approved Tier-A collection.",
+    "range_approval": "S-01 window proposal remains unapproved; no causal treatment claim is made.",
+    "slot_range_inclusive": [
+      440640000,
+      440640127
+    ]
+  },
+  "storage": {
+    "filesystem": "E:",
+    "free_bytes_at_verification": 30581182464,
+    "full_car_downloaded": false
+  }
+}

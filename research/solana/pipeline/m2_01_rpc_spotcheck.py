@@ -152,9 +152,14 @@ def compare_block(
 
 
 def run_spotcheck(run_dir: Path, output: Path, endpoint: str, sample_count: int, seed: int, timeout: int) -> dict[str, Any]:
+    manifest_path = run_dir / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    epoch = int(manifest["epoch"])
     slots_path = run_dir / "slots.parquet"
     transactions_path = run_dir / "transactions.parquet"
-    slot_rows = pq.read_table(slots_path, columns=["slot", "block_status", "block_time_unix", "parent_slot", "block_height"]).to_pylist()
+    slot_rows = pq.read_table(slots_path, columns=["epoch", "slot", "block_status", "block_time_unix", "parent_slot", "block_height"]).to_pylist()
+    if any(int(row["epoch"]) != epoch for row in slot_rows):
+        raise ValueError("slots.parquet epoch values do not match manifest.json")
     present_rows = sorted((row for row in slot_rows if row["block_status"] == "present"), key=lambda row: int(row["slot"]))
     if sample_count < 1 or sample_count > 4:
         raise ValueError("sample_count must be in [1, 4] to keep this an explicitly bounded spot-check")
@@ -192,7 +197,7 @@ def run_spotcheck(run_dir: Path, output: Path, endpoint: str, sample_count: int,
         },
         "scope": {
             "run_directory": run_dir.relative_to(PROJECT_ROOT).as_posix(),
-            "epoch": 1064,
+            "epoch": epoch,
             "slot_range": [min(int(row["slot"]) for row in slot_rows), max(int(row["slot"]) for row in slot_rows) + 1],
             "sample_count": sample_count,
             "seed": seed,

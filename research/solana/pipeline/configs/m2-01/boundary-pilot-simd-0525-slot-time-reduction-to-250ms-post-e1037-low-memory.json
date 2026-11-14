@@ -1,0 +1,37 @@
+{
+  "car_cid": "bafyreig7o34qefbrfplsthihtcwuojoyhlxhvxzw4yguxnagckt6loljii",
+  "car_sha256": "df54e083be622e359fd952f42d9db4f2671cf6401702cff4e842d200ac7fb127",
+  "car_size_bytes": 745801651345,
+  "end_slot_exclusive": 447984128,
+  "epoch": 1037,
+  "expected_window_slots": 128,
+  "faithful_cli": {
+    "sha256": "d2e2a4b59a88f48c486b5961a4f3e82f111fe008a647344e109a6746d5d81c01",
+    "url": "https://github.com/rpcpool/yellowstone-faithful/releases/download/v0.7.34/faithful-cli_linux_amd64",
+    "version": "v0.7.34"
+  },
+  "fetch_batch_size_slots": 2,
+  "fetch_workers": 2,
+  "max_cache_megabytes": 128,
+  "max_supported_transaction_version": 0,
+  "network": "mainnet",
+  "parquet_row_group_rows": 5000,
+  "research_window": {
+    "event": "SIMD-0525 slot-time reduction to 250ms",
+    "event_epoch": 1037,
+    "side": "post",
+    "status": "engineering_pilot_proposal_not_approved_causal_window",
+    "window_id": "simd-0525-slot-time-reduction-to-250ms-post-e1037"
+  },
+  "retry_attempts": 2,
+  "retry_base_seconds": 1.5,
+  "rpc_host": "127.0.0.1",
+  "rpc_request_timeout_seconds": 120,
+  "rpc_start_timeout_seconds": 180,
+  "schema_version": "1.0.0",
+  "source_base_url": "https://files.old-faithful.net/1037",
+  "source_index_end_slot_exclusive": 448416000,
+  "source_index_start_slot": 447984000,
+  "source_slots_index_path": "/work/solana/data/raw/epoch=1037/epoch-1037.slots.txt",
+  "start_slot": 447984000
+}
