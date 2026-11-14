@@ -1,0 +1,103 @@
+{
+  "schema_version": "solanamev.m2.sequential_acceptance.v1",
+  "recorded_date": "2026-11-14",
+  "repository": "TanVi3001/SolanaMEV",
+  "branch": "main",
+  "overall": {
+    "completed_subtasks": 2,
+    "total_subtasks": 6,
+    "notion_parent_status": "Dang lam",
+    "notion_status_fields_changed": false,
+    "complete": false
+  },
+  "tasks": [
+    {
+      "id": "M2-01",
+      "dod_result": "BLOCKED",
+      "notion_status": "Cho kiem chung",
+      "run1": "128/128 blocks; 187917 transactions; 869898 instructions; 52715 registered candidates; zero skipped/fetch/QC errors",
+      "run2": "Same range and counts; manifest, QC, checkpoint, and Parquet metadata reconciled",
+      "independent_check": "All five Parquets semantically equal by streamed stable-key row fingerprints; public RPC 3/3 blocks; full unit suite passed twice",
+      "evidence": [
+        "research/solana/pipeline/evidence/m2-01/m2-01-boundary-pilot-verification-e1020-20261114.json",
+        "research/solana/pipeline/evidence/m2-01/m2-01-rpc-spotcheck-e1020-20261114.json"
+      ],
+      "evidence_commit": "5ecbdc4947408dc5db3a1dc675b707c4cb729895",
+      "blockers": ["Only a 128-slot engineering pilot, not complete approved Tier A", "S-01 window approval pending", "S-05 access/quota unverified", "Full CAR body SHA and explorer/second-provider checks pending"]
+    },
+    {
+      "id": "M2-02",
+      "dod_result": "BLOCKED",
+      "notion_status": "Cho kiem chung",
+      "run1": "Eight frozen J1 units rechecked; 12 ranges/768 requested slots; 761 present, 7 skipped, 0 fetch errors; 60 Parquets verified",
+      "run2": "Same unit fingerprints and range manifests; seed 20261113 unchanged",
+      "independent_check": "Public RPC 4/4; sampling weights, sample/buffer separation, and checksums revalidated",
+      "evidence": ["research/solana/pipeline/evidence/m2-02/m2-02-sequential-recheck-20261114.json"],
+      "evidence_commit": "f68c8b8",
+      "blockers": ["Full Parquet for 40 selected epochs/73185 ranges absent", "Full-frame coverage and rare-event sensitivity unmeasured", "S-01 and S-05 gates pending"]
+    },
+    {
+      "id": "M2-03",
+      "dod_result": "BLOCKED",
+      "notion_status": "Cho kiem chung",
+      "run1": "Idempotent audit of e1037/e1053/e1064; 1296000 schedule rows; 22/22 tests",
+      "run2": "Same three epochs and artifact hashes; 22/22 tests",
+      "independent_check": "Valid Blocks identity sample 849/849; e1064 count delta remains -590",
+      "evidence": ["research/solana/pipeline/evidence/m2-03/m2-03-public-source-review-20261114.md", "research/solana/pipeline/evidence/m2-03/m2-03-sequential-audit-20261114.json"],
+      "evidence_commit": "fd3792e",
+      "blockers": ["No verified full historical schedule for e1020/e1024", "e1064 590-block discrepancy unexplained", "Skipped-slot assignments not independently checked"]
+    },
+    {
+      "id": "M2-04",
+      "dod_result": "PASS",
+      "notion_status": "Hoan thanh",
+      "run1": "Existing accepted source/coverage audit retained; regression checked by M2-06 QC run 1",
+      "run2": "Regression checked by M2-06 QC run 2",
+      "independent_check": "Saved overlap audit: 236971/236971 shared cells match",
+      "evidence": ["research/solana/pipeline/evidence/m2-04/m2-04-acceptance-audit-20261114.json", "research/solana/pipeline/evidence/m2-04/m2-04-regression-20261114.json"],
+      "evidence_commit": "69255ae",
+      "blockers": []
+    },
+    {
+      "id": "M2-05",
+      "dod_result": "PASS",
+      "notion_status": "Hoan thanh",
+      "run1": "Existing local synthetic checkpoint/retry smoke retained; regression checked by M2-06 QC run 1",
+      "run2": "Regression checked by M2-06 QC run 2",
+      "independent_check": "Saved smoke evidence and checksums revalidated; no HPC/Slurm execution claimed",
+      "evidence": ["research/solana/pipeline/evidence/m2-05/m2-05-sequential-smoke-20261114.json"],
+      "evidence_commit": "f3be62f",
+      "blockers": []
+    },
+    {
+      "id": "M2-06",
+      "dod_result": "BLOCKED",
+      "notion_status": "Cho kiem chung",
+      "run1": "14 M2 ranges, 70 M2 Parquets; 15 quality rows; Table 2 has 5 groups; DEX scan covers 421498 registered candidates/143 rows",
+      "run2": "Quality CSV, Table 2, and DEX outputs have identical hashes to run 1",
+      "independent_check": "59 SHA sidecars verified; full 43-test suite passed twice; M2-04 and M2-05 regression evidence checked",
+      "evidence": ["research/solana/pipeline/evidence/m2-06/m2-06-sequential-validation-20261114.md", "research/solana/pipeline/evidence/m2-06/m2-06-sequential-validation-20261114.json"],
+      "evidence_commit": "8d112c44a830890504a0f6f347e8608c9e736977",
+      "blockers": ["Full Tier-A and full 40-epoch Tier-B data absent", "DEX/pool universe denominator incomplete", "No Dune export", "S-01 approval and S-05 access/quota unverified"]
+    }
+  ],
+  "s01_gate": {
+    "proposal_status": "PROPOSED_NOT_APPROVED",
+    "verified_slot_time_effect_epochs": [1020, 1024, 1037, 1053],
+    "verified_alpenglow_handoff_slot": 459653000,
+    "bam_validator_treatment_start": "unknown",
+    "causal_windows_approved": false
+  },
+  "resources": {
+    "e_free_bytes_at_final_check": 30579482624,
+    "full_car_bodies_downloaded": 0,
+    "full_snapshot_bodies_downloaded": 0,
+    "hpc_or_slurm_jobs_submitted": 0,
+    "files_deleted_or_moved": 0,
+    "raw_and_parquet_data_committed": false
+  },
+  "commits": {
+    "m2_01": "5ecbdc4947408dc5db3a1dc675b707c4cb729895",
+    "m2_06": "8d112c44a830890504a0f6f347e8608c9e736977"
+  }
+}
