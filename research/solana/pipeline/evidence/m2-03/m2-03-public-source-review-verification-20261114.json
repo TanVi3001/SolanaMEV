@@ -1,0 +1,51 @@
+{
+    "run_1":  {
+                  "Evidence":  [
+                                   {
+                                       "Expected":  "cd38c8023db8520e51610fd08086d1d5fb945a6686b742dabf60f55a8c6f0372",
+                                       "Path":  "m2-03-sequential-audit-20261114.json",
+                                       "Match":  true,
+                                       "Actual":  "cd38c8023db8520e51610fd08086d1d5fb945a6686b742dabf60f55a8c6f0372"
+                                   },
+                                   {
+                                       "Expected":  "85ce1f8a979bd3ab760ed26a532a7689a3af6531fa032ce5cf134d57b7e8fc0a",
+                                       "Path":  "leader-crosscheck-sequential-20261114.json",
+                                       "Match":  true,
+                                       "Actual":  "85ce1f8a979bd3ab760ed26a532a7689a3af6531fa032ce5cf134d57b7e8fc0a"
+                                   }
+                               ],
+                  "CarBodiesDownloaded":  0,
+                  "AllEvidenceHashesMatch":  true,
+                  "SnapshotBodiesDownloaded":  0,
+                  "E1064CountDelta":  -590
+              },
+    "schema_version":  "solanamev.m2_03.public_source_review_verification.v1",
+    "run_2":  {
+                  "Evidence":  [
+                                   {
+                                       "Expected":  "cd38c8023db8520e51610fd08086d1d5fb945a6686b742dabf60f55a8c6f0372",
+                                       "Path":  "m2-03-sequential-audit-20261114.json",
+                                       "Match":  true,
+                                       "Actual":  "cd38c8023db8520e51610fd08086d1d5fb945a6686b742dabf60f55a8c6f0372"
+                                   },
+                                   {
+                                       "Expected":  "85ce1f8a979bd3ab760ed26a532a7689a3af6531fa032ce5cf134d57b7e8fc0a",
+                                       "Path":  "leader-crosscheck-sequential-20261114.json",
+                                       "Match":  true,
+                                       "Actual":  "85ce1f8a979bd3ab760ed26a532a7689a3af6531fa032ce5cf134d57b7e8fc0a"
+                                   }
+                               ],
+                  "CarBodiesDownloaded":  0,
+                  "AllEvidenceHashesMatch":  true,
+                  "SnapshotBodiesDownloaded":  0,
+                  "E1064CountDelta":  -590
+              },
+    "independent_check":  {
+                              "Method":  "PowerShell SHA-256 of linked evidence plus direct field checks; independent from the source review authoring",
+                              "Passed":  true
+                          },
+    "status":  "PASS_BOUNDED_SOURCE_REVIEW_BLOCKER_REMAINS",
+    "date":  "2026-11-14",
+    "report_sha256":  "c35ccc3a17bb455e69271d2fd5490aa039b604d8321f256a3d6b215a35784ad8",
+    "markdown_sha256":  "b5cb9f47788dc862a7a707b3b3bf70223b3185b10d367f14271ad5d8db7b8a18"
+}

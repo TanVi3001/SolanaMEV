@@ -1,0 +1,73 @@
+{
+  "schema_version": "solanamev.m2_03.public_source_review.v1",
+  "review_date": "2026-11-14",
+  "scope": "Bounded review of free/public sources for a complete historical slot-to-assigned-leader map for epochs 1020 and 1024; no full snapshot or CAR body downloaded.",
+  "reviewed_sources": [
+    {
+      "name": "Solana official getLeaderSchedule RPC",
+      "url": "https://solana.com/docs/rpc/http",
+      "source_role": "Official API definition for an epoch leader schedule",
+      "historical_probe": "Existing finalized mainnet probes for the target effect slots returned null; see m2-03-sequential-audit-20261114.json.",
+      "full_target_epoch_map_available": false,
+      "interpretation": "The official method describes the live RPC method; it does not promise archival schedules. A null response is endpoint capability evidence, not proof that all public sources lack the schedule."
+    },
+    {
+      "name": "Marinade solana-snapshot-parser",
+      "url": "https://github.com/marinade-finance/solana-snapshot-parser/tree/80676f563d29e43216ea15fe0eb69be65c36c4ce",
+      "source_role": "Reconstructs one row per slot from epoch_stakes(epoch), including vote and node identities and stake vintage",
+      "target_epoch_schedule_objects": "No published leader-schedule objects at the checked e1020/e1024 paths; target snapshots are metadata-only and marked NEARLINE.",
+      "local_reconstruction_feasible": false,
+      "limitation": "The relevant compressed snapshot objects are approximately 110 GB each, exceed current E: free capacity, and were not downloaded. Smaller stakes/validator sidecars were not validated as sufficient inputs."
+    },
+    {
+      "name": "Valid Blocks historical block API",
+      "url": "https://dashboards.validblocks.com/api-docs",
+      "source_role": "Independent sampled identity check for produced blocks only",
+      "result": "849/849 sampled produced-block leader identities match the saved schedules for e1037/e1053/e1064.",
+      "e1064_count_delta_api_minus_old_faithful": -590,
+      "full_assigned_schedule_available": false,
+      "limitation": "Produced-block rows do not identify the assigned leader for skipped slots; the underlying provider ledger was not independently certified and the 590-row discrepancy remains unresolved."
+    },
+    {
+      "name": "Pipe public leader/slot endpoints",
+      "url": "https://pipe.network/dashboard/docs/solana",
+      "source_role": "Potential free historical produced/skipped-slot and leader view",
+      "result": "The existing bounded probe timed out on all four requests and observed no response schema or complete assigned-leader map.",
+      "full_assigned_schedule_available": false,
+      "limitation": "Timeout is not evidence that the data is absent; this source is not usable for this audit without a successful response."
+    },
+    {
+      "name": "Old Faithful archive",
+      "url": "https://docs.old-faithful.net/references/of1-files",
+      "source_role": "Historical block CAR and slot-presence index",
+      "result": "Provides the block-presence index used for independent slot coverage, not the assigned leader for every skipped slot.",
+      "full_assigned_schedule_available": false
+    }
+  ],
+  "existing_evidence": {
+    "sequential_audit": {
+      "path": "research/solana/pipeline/evidence/m2-03/m2-03-sequential-audit-20261114.json",
+      "sha256": "cd38c8023db8520e51610fd08086d1d5fb945a6686b742dabf60f55a8c6f0372"
+    },
+    "pilot_schedule_and_crosscheck": {
+      "path": "research/solana/pipeline/evidence/m2-03/leader-crosscheck-sequential-20261114.json",
+      "sha256": "85ce1f8a979bd3ab760ed26a532a7689a3af6531fa032ce5cf134d57b7e8fc0a"
+    },
+    "pipe_probe": {
+      "path": "research/solana/pipeline/evidence/m2-03/pipe-leader-endpoint-probe-20261113.json"
+    }
+  },
+  "decision": "BLOCKED_KEEP_NOTION_CHỜ_KIỂM_CHỨNG",
+  "blockers": [
+    "No independently verified full schedule source for e1020/e1024 was found in the bounded free-source review.",
+    "The only identified reconstruction path needs NEARLINE snapshots of roughly 110 GB each; this exceeds current local free space and full snapshots are disallowed by the task constraints.",
+    "The e1064 provider-vs-archive block count delta of -590 remains unexplained.",
+    "The final S-01 window proposal still requires research-group approval."
+  ],
+  "safety": {
+    "snapshot_bodies_downloaded": 0,
+    "car_bodies_downloaded": 0,
+    "hpc_jobs_submitted": 0,
+    "existing_results_overwritten": 0
+  }
+}

@@ -372,3 +372,20 @@ SHA-256 `cd38c8023db8520e51610fd08086d1d5fb945a6686b742dabf60f55a8c6f0372`.
 It links both pipeline runs, the source probe, independent producer check, test
 results, and their checksums. New offline tests are in
 [`test_leader_schedule.py`](../../test_leader_schedule.py).
+
+## Bounded public-source review — 2026-11-14
+
+A follow-up review of the official Solana RPC reference, the pinned Marinade
+snapshot parser, Old Faithful, Valid Blocks, and the already-probed Pipe endpoint
+found no accessible small source that supplies a complete assigned-leader map
+for e1020/e1024. Marinade's parser can rebuild the map from `epoch_stakes`, but
+the available snapshots are NEARLINE and roughly 110 GB each; neither was
+downloaded. The 849/849 produced-block identity sample remains a useful
+independent check, not a schedule for skipped slots, and the e1064 −590 count
+discrepancy remains unresolved. See
+[`m2-03-public-source-review-20261114.md`](m2-03-public-source-review-20261114.md)
+and its checksummed JSON (SHA-256
+`c35ccc3a17bb455e69271d2fd5490aa039b604d8321f256a3d6b215a35784ad8`). The
+PowerShell independent check passed twice; its report hash is
+`4d37e27a12ee9d0d299b91f5bdb2280244b353bde114b2c3cebac4d8ac77bb38`. This is a bounded source review, not an exhaustive
+survey; M2-03 remains **BLOCKED / Chờ kiểm chứng**.
