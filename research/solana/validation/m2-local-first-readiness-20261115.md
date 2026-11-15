@@ -1,6 +1,6 @@
 # M2 LOCAL-FIRST execution readiness
 
-**Date:** 2026-11-15  
+**Date:** 2026-11-15
 **Purpose:** Set the execution mode for M2 without changing research scope, Definition of Done, or Notion task status. M2 is data collection and QC; this plan does not authorize GNN training, causal estimation, counterfactual replay, HPC jobs, or full collection.
 
 ## Readiness levels
