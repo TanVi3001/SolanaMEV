@@ -104,6 +104,13 @@ def tier_b_metadata_from_item(item: dict[str, Any]) -> dict[str, Any] | None:
     return {name: item.get(name) for name in TIER_B_ROW_METADATA_FIELDS}
 
 
+def validate_local_range_settings(fetch_workers: int, fetch_batch_size_slots: int) -> None:
+    if fetch_workers != 1:
+        raise ValueError("LOCAL_BOUNDED run-range requires exactly one fetch worker")
+    if fetch_batch_size_slots not in {2, 3, 4}:
+        raise ValueError("LOCAL_BOUNDED fetch batch must be between 2 and 4 slots")
+
+
 def verify_tier_b_parquet(path: Path, expected: dict[str, Any]) -> None:
     import pyarrow.parquet as pq
 
@@ -399,6 +406,7 @@ def range_output_dir(data_root: Path, plan_hash: str, item: dict[str, Any]) -> P
 def verify_range_output(
     path: Path, plan_hash: str, range_id: str, expected_slots: int | None = None,
     expected_tier_b_metadata: dict[str, Any] | None = None,
+    expected_execution: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     import pyarrow.parquet as pq
 
@@ -408,6 +416,8 @@ def verify_range_output(
     manifest = read_json(manifest_path)
     if manifest.get("status") != "done" or manifest.get("plan_sha256") != plan_hash or manifest.get("range_id") != range_id:
         raise ValueError(f"completed range manifest identity/status mismatch: {manifest_path}")
+    if expected_execution is not None and manifest.get("execution") != expected_execution:
+        raise ValueError(f"range execution settings mismatch: {manifest_path}")
     child_manifest = path / "manifest.json"
     if not child_manifest.is_file() or sha256_file(child_manifest) != manifest.get("run_pilot_manifest_sha256"):
         raise ValueError(f"run_pilot manifest missing or checksum mismatch: {child_manifest}")
@@ -485,7 +495,11 @@ def verify_range_output(
     return manifest
 
 
-def prepare_range_config(item: dict[str, Any], data_root: Path, plan_hash: str) -> tuple[Path, str]:
+def prepare_range_config(
+    item: dict[str, Any], data_root: Path, plan_hash: str, *,
+    fetch_workers: int | None = None,
+    fetch_batch_size_slots: int | None = None,
+) -> tuple[Path, str]:
     config_path = source_config_path(item["source_config"])
     if sha256_file(config_path) != item["source_config_sha256"]:
         raise ValueError(f"pinned source config changed after planning: {config_path}")
@@ -511,6 +525,14 @@ def prepare_range_config(item: dict[str, Any], data_root: Path, plan_hash: str) 
             "window_end_slot_exclusive": end,
             "cluster_size_slots": int(end - start),
         }
+    if fetch_workers is not None:
+        if fetch_workers < 1:
+            raise ValueError("fetch_workers must be positive")
+        config["fetch_workers"] = fetch_workers
+    if fetch_batch_size_slots is not None:
+        if fetch_batch_size_slots < 1:
+            raise ValueError("fetch_batch_size_slots must be positive")
+        config["fetch_batch_size_slots"] = fetch_batch_size_slots
     config_dir = data_root / "raw" / "j1" / "configs" / f"plan={plan_hash}"
     config_file = config_dir / f"{item['range_id']}.json"
     encoded = json_bytes(config)
@@ -525,18 +547,40 @@ def prepare_range_config(item: dict[str, Any], data_root: Path, plan_hash: str) 
 def run_one_range(
     item: dict[str, Any], *, plan_hash: str, unit_id: str, data_root: Path,
     attempt: int, max_attempts: int, max_present_blocks: int | None = None,
+    fetch_workers: int | None = None,
+    fetch_batch_size_slots: int | None = None,
 ) -> dict[str, Any]:
     import pyarrow.parquet as pq
 
     final_dir = range_output_dir(data_root, plan_hash, item)
     if final_dir.exists():
+        expected_execution = None
+        if fetch_workers is not None and fetch_batch_size_slots is not None:
+            expected_execution = {
+                "fetch_workers": fetch_workers,
+                "fetch_batch_size_slots": fetch_batch_size_slots,
+            }
         manifest = verify_range_output(
             final_dir, plan_hash, item["range_id"], item["requested_slots"],
-            tier_b_metadata_from_item(item),
+            tier_b_metadata_from_item(item), expected_execution,
         )
-        return {"range_id": item["range_id"], "status": "already_complete", "manifest_sha256": sha256_file(final_dir / "j1_range_manifest.json"), "path": str(final_dir), "rows": manifest["parquet"]}
+        return {
+            "range_id": item["range_id"], "status": "already_complete",
+            "manifest_sha256": sha256_file(final_dir / "j1_range_manifest.json"),
+            "runtime_config_sha256": manifest.get("runtime_config_sha256"),
+            "path": str(final_dir), "rows": manifest["parquet"],
+        }
 
-    config_file, config_sha = prepare_range_config(item, data_root, plan_hash)
+    config_file, config_sha = prepare_range_config(
+        item, data_root, plan_hash,
+        fetch_workers=fetch_workers,
+        fetch_batch_size_slots=fetch_batch_size_slots,
+    )
+    runtime_config = read_json(config_file)
+    effective_workers = max(1, int(runtime_config.get("fetch_workers", 8)))
+    effective_batch_size = int(runtime_config.get(
+        "fetch_batch_size_slots", max(effective_workers, effective_workers * 2)
+    ))
     stage_parent = data_root / "derived" / "j1_ranges" / ".staging" / f"plan={plan_hash}"
     stage_parent.mkdir(parents=True, exist_ok=True)
     stage_dir = stage_parent / f"{item['range_id']}.attempt={attempt}.{os.getpid()}.{uuid.uuid4().hex[:8]}.tmp"
@@ -620,6 +664,10 @@ def run_one_range(
         "source_config": item["source_config"],
         "source_config_sha256": item["source_config_sha256"],
         "runtime_config_sha256": config_sha,
+        "execution": {
+            "fetch_workers": effective_workers,
+            "fetch_batch_size_slots": effective_batch_size,
+        },
         "run_pilot_manifest_sha256": sha256_file(child_manifest_path),
         "run_pilot_qc_sha256": sha256_file(child_qc_path),
         "worker_log_sha256": sha256_file(log_path),
@@ -633,9 +681,152 @@ def run_one_range(
     os.replace(stage_dir, final_dir)
     verified = verify_range_output(
         final_dir, plan_hash, item["range_id"], item["requested_slots"],
-        tier_b_metadata_from_item(item),
+        tier_b_metadata_from_item(item), {
+            "fetch_workers": effective_workers,
+            "fetch_batch_size_slots": effective_batch_size,
+        },
     )
-    return {"range_id": item["range_id"], "status": "done", "manifest_sha256": sha256_file(final_dir / "j1_range_manifest.json"), "path": str(final_dir), "rows": verified["parquet"]}
+    return {
+        "range_id": item["range_id"], "status": "done",
+        "manifest_sha256": sha256_file(final_dir / "j1_range_manifest.json"),
+        "runtime_config_sha256": config_sha,
+        "path": str(final_dir), "rows": verified["parquet"],
+    }
+
+
+def find_plan_range(plan: dict[str, Any], range_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    matches = [
+        (unit, item)
+        for unit in plan["units"]
+        for item in unit["ranges"]
+        if item["range_id"] == range_id
+    ]
+    if len(matches) != 1:
+        raise ValueError(f"expected exactly one planned range {range_id!r}; found {len(matches)}")
+    return matches[0]
+
+
+def run_range(
+    plan_path: Path, range_id: str, data_root: Path, max_attempts: int,
+    fetch_batch_size_slots: int = 4,
+) -> int:
+    """Run one frozen 64-slot Tier-B sample range with a durable range checkpoint."""
+    fetch_workers = 1
+    validate_local_range_settings(fetch_workers, fetch_batch_size_slots)
+    if max_attempts < 1:
+        raise ValueError("max_attempts must be at least one")
+
+    plan = read_json(plan_path)
+    plan_hash = validate_plan(plan)
+    unit, item = find_plan_range(plan, range_id)
+    if item.get("cohort_id") != "tier-b-sampled" or item.get("is_buffer") is not False:
+        raise ValueError("run-range only accepts a sampled Tier-B range, not a buffer or other cohort")
+    if int(item.get("requested_slots", -1)) != 64:
+        raise ValueError("run-range is limited to one frozen 64-slot sample range")
+
+    data_root = data_root.resolve()
+    range_unit_id = f"range-{safe_path_part(range_id)}"
+    range_state_path, range_lock_path = state_paths(data_root, plan_hash, range_unit_id)
+    parent_state_path, parent_lock_path = state_paths(data_root, plan_hash, unit["unit_id"])
+    final_dir = range_output_dir(data_root, plan_hash, item)
+
+    # Serialize against the parent J1 unit so a range run cannot race a unit run.
+    with file_lock(parent_lock_path):
+        with file_lock(range_lock_path):
+            previous = read_json(range_state_path) if range_state_path.exists() else {}
+            if previous and (
+                previous.get("schema_version") != "j1.range-checkpoint.v1"
+                or previous.get("plan_sha256") != plan_hash
+                or previous.get("range_id") != range_id
+            ):
+                raise ValueError(f"range checkpoint identity mismatch: {range_state_path}")
+
+            parent_state = read_json(parent_state_path) if parent_state_path.exists() else {}
+            if parent_state.get("status") == "running":
+                raise RuntimeError(f"parent J1 unit checkpoint is still marked running: {parent_state_path}")
+
+            if final_dir.exists():
+                result = run_one_range(
+                    item, plan_hash=plan_hash, unit_id=range_unit_id,
+                    data_root=data_root, attempt=max(1, int(previous.get("attempts", 0))),
+                    max_attempts=max_attempts, fetch_workers=fetch_workers,
+                    fetch_batch_size_slots=fetch_batch_size_slots,
+                )
+                if previous and previous.get("runtime_config_sha256") not in (None, result.get("runtime_config_sha256")):
+                    raise ValueError("completed range checkpoint runtime config does not match its output")
+                if parent_state.get("status") == "done" and result.get("status") != "already_complete":
+                    raise ValueError("parent unit is marked done but range output is not already complete")
+                if previous:
+                    previous.update({
+                        "status": "done",
+                        "result": result,
+                        "completed_at_utc": previous.get("completed_at_utc") or utc_now(),
+                        "updated_at_utc": utc_now(),
+                    })
+                    atomic_json(range_state_path, previous)
+                print(json.dumps({"status": "already_complete", **result}, ensure_ascii=False, indent=2))
+                return 0
+
+            if parent_state.get("status") == "done":
+                raise ValueError(f"parent J1 unit is done but range output is missing: {final_dir}")
+            if previous.get("status") == "done":
+                raise ValueError(f"range checkpoint is done but output is missing: {final_dir}")
+
+            config_file, config_sha = prepare_range_config(
+                item, data_root, plan_hash,
+                fetch_workers=fetch_workers,
+                fetch_batch_size_slots=fetch_batch_size_slots,
+            )
+            if previous.get("runtime_config_sha256") not in (None, config_sha):
+                raise ValueError(f"range checkpoint runtime config changed: {range_state_path}")
+
+            attempt = int(previous.get("attempts", 0)) + 1
+            if attempt > max_attempts:
+                raise RuntimeError(f"range attempt budget exhausted ({max_attempts}): {range_state_path}")
+            state: dict[str, Any] = {
+                "schema_version": "j1.range-checkpoint.v1",
+                "plan_sha256": plan_hash,
+                "parent_unit_id": unit["unit_id"],
+                "range_id": range_id,
+                "source_config_sha256": item["source_config_sha256"],
+                "runtime_config_sha256": config_sha,
+                "fetch_workers": fetch_workers,
+                "fetch_batch_size_slots": fetch_batch_size_slots,
+                "requested_slots": int(item["requested_slots"]),
+                "status": "running",
+                "attempts": attempt,
+                "max_attempts": max_attempts,
+                "started_at_utc": previous.get("started_at_utc") or utc_now(),
+                "last_attempt_started_at_utc": utc_now(),
+                "updated_at_utc": utc_now(),
+            }
+            atomic_json(range_state_path, state)
+            try:
+                result = run_one_range(
+                    item, plan_hash=plan_hash, unit_id=range_unit_id,
+                    data_root=data_root, attempt=attempt, max_attempts=max_attempts,
+                    fetch_workers=fetch_workers,
+                    fetch_batch_size_slots=fetch_batch_size_slots,
+                )
+            except Exception as error:
+                state.update({
+                    "status": "failed" if attempt >= max_attempts else "retry",
+                    "failure": {"type": type(error).__name__, "message": str(error)},
+                    "updated_at_utc": utc_now(),
+                })
+                atomic_json(range_state_path, state)
+                print(json.dumps(state, ensure_ascii=False, indent=2), file=sys.stderr)
+                return 2
+
+            state.update({
+                "status": "done",
+                "result": result,
+                "completed_at_utc": utc_now(),
+                "updated_at_utc": utc_now(),
+            })
+            atomic_json(range_state_path, state)
+            print(json.dumps(state, ensure_ascii=False, indent=2))
+            return 0
 
 
 def run_unit(
@@ -756,6 +947,14 @@ def parse_args() -> argparse.Namespace:
         "--test-stop-after-present-blocks-on-first-attempt", type=int,
         help="test-only interruption hook used to verify checkpoint/resume; omit for real collection",
     )
+    range_parser = subparsers.add_parser(
+        "run-range", help="run/resume exactly one frozen 64-slot Tier-B sampled range locally"
+    )
+    range_parser.add_argument("--plan", type=Path, required=True)
+    range_parser.add_argument("--range-id", required=True)
+    range_parser.add_argument("--data-root", type=Path, required=True)
+    range_parser.add_argument("--max-attempts", type=int, default=3)
+    range_parser.add_argument("--fetch-batch-size-slots", type=int, choices=(2, 3, 4), default=4)
     return parser.parse_args()
 
 
@@ -778,6 +977,11 @@ def main() -> int:
             return run_unit(
                 args.plan.resolve(), args.task_id, args.data_root, args.max_attempts,
                 args.test_stop_after_present_blocks_on_first_attempt,
+            )
+        if args.command == "run-range":
+            return run_range(
+                args.plan.resolve(), args.range_id, args.data_root,
+                args.max_attempts, args.fetch_batch_size_slots,
             )
         raise AssertionError(args.command)
     except Exception as error:  # report a machine-readable failure to the Slurm log

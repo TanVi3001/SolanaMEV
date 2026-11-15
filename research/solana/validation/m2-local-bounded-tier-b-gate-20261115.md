@@ -67,8 +67,8 @@ Even removing both package caches would yield only about 1.90 GiB free on C: at 
 - The helper can be applied to a future command from the repository root with `. .\research\solana\environment\activate-solana-env.ps1`; it is process-scoped.
 - Lock check used: `uv lock --check --python 3.11 --offline` from `research/solana/environment`.
 - No `uv sync`, package download, focused test, WSL startup, or SIF rebuild was run.
-- `run_pilot.py` defaults its fetch batch to twice the worker count. `j1_jobs.py::prepare_range_config` preserves the frozen source config and `run_one_range` has no runtime override. A later bounded run must add or use a deterministic runtime-only override (`fetch_workers=1`, `fetch_batch_size_slots=2..4`) while keeping the sampled range and source-config checksum intact, and record the resulting runtime-config hash.
-- Before a future retry: recover C: headroom and RAM, verify a usable pinned dependency runtime without a large rebuild, add/verify the worker/batch override, then repeat only the resource gates. Do not refetch or overwrite a completed range; use J1's existing completion verification for idempotency.
+- At the initial preflight, `run_pilot.py` defaulted to twice the worker count and J1 had no runtime override. The follow-up below adds an isolated one-range command that fixes the worker count and allows only batch sizes 2–4 while retaining the frozen source-config hash.
+- Before a future run: recover C: headroom and RAM, verify a usable pinned dependency runtime without a large rebuild, then repeat only the resource gates. Do not refetch or overwrite a completed range; use the existing completion verification for idempotency.
 
 ## M2 impact
 
@@ -93,3 +93,29 @@ Pop-Location
 ```
 
 The environment helper is process-scoped; open a new process and source it there before any future project temp/cache writes.
+
+## Follow-up: one-range runner preparation
+
+Fresh read-only checks after the code validation found C: at 268,304,384 B (0.250 GiB), E: at 29,309,345,792 B (27.297 GiB), and free RAM at 2,046,296,064 B (1.905 GiB). A preceding follow-up RAM sample was 1.795 GiB. Both RAM samples are below the 2.05 GiB minimum. `vmmemWSL` was about 1,522.6 MiB in the process sample. No separate ingest process was found. C: and RAM still fail the conditional-run gates; ingest remains stopped.
+
+`research/solana/pipeline/j1_jobs.py` now has a focused `run-range` command. It accepts only one planned, non-buffer Tier-B sampled range of exactly 64 slots; fixes workers at 1; restricts batch size to 2–4 (default 4); writes a range-specific atomic checkpoint; locks the parent J1 unit to prevent concurrency; preserves the source-config hash; records the runtime-config hash and effective worker/batch values; and reuses the existing staged atomic Parquet publication and output verifier. Resume rejects changed runtime config, and a completed output is verified without refetch or overwrite.
+
+Validation performed with process-scoped E: temp/cache and system Python 3.11.9:
+
+- `py_compile` for `j1_jobs.py` and its focused test module: **PASS**.
+- `python -m unittest research.solana.pipeline.tests.test_j1_local_range_runtime -v`: **4/4 PASS** (limit validation, unique manifest lookup, immutable/idempotent runtime config, and mocked checkpoint/retry/idempotency flow).
+- `python j1_jobs.py run-range --help`: **PASS**.
+- Full pinned pipeline dependencies remain absent on Windows. The focused tests cover the stdlib orchestration path; they do not verify RPC, CAR decode, Parquet production, or the full pinned pipeline runtime.
+
+No collection, RPC request, CAR download, Parquet output, or pipeline QC was performed. The tested command shape for a later run is:
+
+```powershell
+python .\research\solana\pipeline\j1_jobs.py run-range `
+  --plan .\research\solana\data\raw\m2-02\tier-b-job-plan.json `
+  --range-id r-455441b9302193db `
+  --data-root .\research\solana\data `
+  --max-attempts 3 `
+  --fetch-batch-size-slots 4
+```
+
+This command was **not** run. It remains gated on C: recovery, at least 2.05 GiB free RAM, and verification of the pinned dependency runtime.
