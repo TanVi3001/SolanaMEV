@@ -6,7 +6,7 @@
 
 ## Source and evidence boundary
 
-The proposal available in the workspace and the Drive-readable copy both state the same study title and RQ1–RQ3. The local file is ../Paper/Solana_paper/14 - SolanaMEV.pdf (SHA-256 0f2da64542d7f505b890a40c2c5e0dfe924a248cc7448832391ff4321768789e, 330,572 bytes). The connected Drive copy is named 14 - SolanaMEV.pdf (188,809 bytes). Their sizes differ, so they are not claimed to be byte-identical. The exact filename 14 - SolanaMEV(3).pdf was not found in the project workspace; if that suffix identifies a later substantive revision, its content still needs a version-level comparison before the sheet is finalized.
+The proposal available in the workspace and the Drive-readable copy both state the same study title and RQ1–RQ3. The local file is ../Paper/Solana_paper/14 - SolanaMEV.pdf (SHA-256 0f2da64542d7f505b890a40c2c5e0dfe924a248cc7448832391ff4321768789e, 330,572 bytes). The connected Drive copy is named 14 - SolanaMEV.pdf (188,809 bytes). Their sizes differ, so they are not claimed to be byte-identical. The exact filename 14 - SolanaMEV(3).pdf was not found in the project workspace, and an exact-name connected Drive search returned only the un-suffixed 14 - SolanaMEV.pdf. If the (3) suffix identifies a later substantive revision, its contents still need version-level comparison before the sheet can be finalized.
 
 ../todo.docx is the task source (SHA-256 3e6d475ab6fd42c94f40111d0c9d7cf8c3a849030be4f9a27878e302ef45143c). Its requirements retained here include the 40-epoch 10% clustered Tier-B sample, all three RQ families, the Alpenglow epoch 1056–1072 event study, and RQ3 replay data. Neither source is stored in Git.
 

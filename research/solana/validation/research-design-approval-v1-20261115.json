@@ -30,8 +30,8 @@
     },
     {
       "name": "14 - SolanaMEV(3).pdf exact filename",
-      "status": "NOT_FOUND_IN_PROJECT_WORKSPACE",
-      "note": "Available PDF copies contain the same title and RQ1-RQ3 core; compare if this suffix denotes a different revision."
+      "status": "NOT_FOUND_IN_WORKSPACE_OR_EXACT_NAME_DRIVE_SEARCH",
+      "note": "An exact-name connected Drive search returned only 14 - SolanaMEV.pdf; compare if the (3) suffix denotes a different revision."
     },
     {
       "name": "todo.docx",
