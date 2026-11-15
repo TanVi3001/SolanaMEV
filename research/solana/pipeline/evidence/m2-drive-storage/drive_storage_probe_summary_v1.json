@@ -1,0 +1,22 @@
+{
+  "schema_version": "solanamev.m2.drive-probe-summary.v1",
+  "status": "PASS_HISTORICAL_SYNTHETIC_PROBE",
+  "scope": "One 183-byte synthetic JSON artifact only; no research dataset, CAR, or Parquet.",
+  "checked_on": "2026-11-15",
+  "oauth_identity_match_at_probe_time": true,
+  "destination_relationship_at_probe_time": "M2-Dataset child folder under SolanaMEV-Backup",
+  "historical_quota_available_bytes": 5489619526472,
+  "payload_name": "drive_probe_payload_v1.json",
+  "payload_bytes": 183,
+  "payload_sha256": "d5aea485258c635bdaef3d1ec96741a0789426ffb76dafae31b0c35669b38548",
+  "remote_readback_sha256_matches": true,
+  "provider_md5_matches": true,
+  "internal_drive_ids_included": false,
+  "current_oauth_authorized_for_reuse": false,
+  "security_status": "HOLD_REVOKE_AND_REAUTHORIZE_BEFORE_ANY_NEW_DRIVE_CALL",
+  "notes": [
+    "Quota and identity are historical measurements, not a current authorization or quota check.",
+    "The local original probe result is preserved unmodified and excluded from the public commit because it contains internal Drive identifiers.",
+    "The prior probe may have refreshed the old OAuth token after credential material appeared in an assistant tool output."
+  ]
+}

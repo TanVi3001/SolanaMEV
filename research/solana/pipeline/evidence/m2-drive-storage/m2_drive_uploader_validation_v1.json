@@ -1,0 +1,63 @@
+{
+  "schema_version": "solanamev.m2.drive-uploader-validation.v1",
+  "checked_on": "2026-11-15",
+  "status": "LOCAL_MOCK_PASS_LIVE_DRIVE_BLOCKED",
+  "oauth_incident": {
+    "credential_material_was_emitted_to_prior_tool_output": true,
+    "secret_values_repeated_in_this_evidence": false,
+    "credential_files_tracked_by_git": false,
+    "local_backup_logs_scanned": 16,
+    "local_log_marker_hits": 0,
+    "post_disclosure_remote_action": "One 183-byte synthetic probe upload and read-back; no research data, CAR, or Parquet.",
+    "old_oauth_used_in_this_turn": false,
+    "revocation_performed": false,
+    "fresh_grant_verified": false,
+    "conversation_tool_trace_can_be_purged_by_project": false
+  },
+  "focused_tests": {
+    "runtime": "Python 3.11",
+    "command": "py -3.11 -B -m unittest discover -s research/solana/pipeline -p test_m2_drive_uploader.py -v",
+    "tests_run": 16,
+    "passed": 16,
+    "failed": 0,
+    "network_or_real_credentials_used": false,
+    "result": "PASS"
+  },
+  "local_uploader_checks": {
+    "sqlite_resume": "PASS",
+    "bounded_retry": "PASS",
+    "idempotency_and_duplicate_conflict": "PASS",
+    "sha256_and_readback_logic": "PASS_WITH_MOCK",
+    "retention_gate": "PASS",
+    "oauth_confirmation_gate": "PASS",
+    "drive_folder_account_and_quota_gate": "PASS_WITH_MOCK",
+    "live_drive_integration": "BLOCKED_UNTIL_FRESH_OAUTH_CONFIRMATION"
+  },
+  "epoch_741_range": {
+    "range_id": "r-455441b9302193db",
+    "slot_start_inclusive": 320113280,
+    "slot_end_exclusive": 320113344,
+    "ingest_run": false,
+    "resource_gates": {
+      "c_free_gib": 0.23,
+      "c_gate": "FAIL",
+      "e_free_gib": 27.29,
+      "e_gate": "PASS",
+      "free_ram_gib": 1.15,
+      "ram_gate": "FAIL",
+      "process_temp_for_test": "E:\\BlockChain\\NCKH_BlockChain\\research\\solana\\.cache\\tmp\\windows",
+      "temp_in_fresh_resource_check": "C:\\TEMP",
+      "temp_gate": "FAIL",
+      "active_ingest_process_found": false,
+      "active_ingest_gate": "PASS"
+    },
+    "status": "NO_GO"
+  },
+  "project_mutations": {
+    "notion_changed": false,
+    "scheduler_changed": false,
+    "dataset_or_checkpoint_changed": false,
+    "local_data_deleted": false,
+    "backup_policy_changed": false
+  }
+}

@@ -1,0 +1,1 @@
+{"kind":"non_research_storage_probe","payload":"solana-m2-drive-probe","purpose":"verify separate M2 Drive folder write and read-back","schema_version":"solanamev.m2_drive_probe.v1"}
