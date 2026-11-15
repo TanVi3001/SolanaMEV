@@ -19,7 +19,7 @@ from typing import Any
 EPOCH = 1064
 START_SLOT = 459_648_000
 END_SLOT_EXCLUSIVE = 460_080_000
-SCHEMA_VERSION = "solanamev.m2_03.validblocks_e1064_independent_check.v1"
+SCHEMA_VERSION = "solanamev.m2_03.validblocks_e1064_independent_check.v2"
 PAGE_SEMANTIC_FIELDS = ("page", "rows", "response_bytes", "response_sha256", "first_slot", "last_slot")
 PAGE_TRANSFER_FIELDS = ("wire_response_bytes", "content_encoding")
 
@@ -197,6 +197,16 @@ def main(argv: list[str] | None = None) -> int:
     total_wire_bytes = 0
     row_total = 0
     duplicate_page_rows = 0
+    normalized_slot_identity = hashlib.sha256()
+    previous_page_last_slot: int | None = None
+    page_boundary_pairs_checked = 0
+    page_row_count_distribution: Counter[int] = Counter()
+    requested_limit = int(source_report.get("requested_limit", 0))
+    if requested_limit < 0:
+        raise VerificationError("Run 1 requested page limit is invalid")
+    effective_page_size = int(source_report.get("effective_page_size_inferred", 0))
+    if effective_page_size < 1:
+        raise VerificationError("Run 1 lacks a valid inferred provider page size")
 
     with closing(sqlite3.connect(database)) as connection:
         pages = list(connection.execute(
@@ -234,6 +244,14 @@ def main(argv: list[str] | None = None) -> int:
                 if not START_SLOT <= slot < END_SLOT_EXCLUSIVE or not identity:
                     raise VerificationError(f"page {page}: out-of-range slot or empty identity")
                 normalized.append((slot, identity))
+            page_slots = [slot for slot, _ in normalized]
+            page_row_count_distribution[len(normalized)] += 1
+            if len(normalized) > effective_page_size:
+                raise VerificationError(f"page {page}: row count exceeds the inferred provider page size")
+            if len(normalized) == 0:
+                raise VerificationError(f"page {page}: empty page inside the reported page range")
+            if any(left <= right for left, right in zip(page_slots, page_slots[1:])):
+                raise VerificationError(f"page {page}: block slots are not strictly descending")
             if normalized:
                 if (first_slot, last_slot) != (normalized[0][0], normalized[-1][0]):
                     raise VerificationError(f"page {page}: stored first/last slot does not match payload")
@@ -245,11 +263,21 @@ def main(argv: list[str] | None = None) -> int:
             expected_page_rows = [(ordinal, slot, identity) for ordinal, (slot, identity) in enumerate(normalized)]
             if stored_rows != expected_page_rows:
                 raise VerificationError(f"page {page}: normalized SQLite rows differ from saved response")
+            page_duplicate_count = sum(1 for slot, _ in normalized if slot in api_slots)
+            if page_duplicate_count:
+                duplicate_page_rows += page_duplicate_count
+                raise VerificationError(
+                    f"page {page}: contains {page_duplicate_count} duplicate slot occurrence(s) across pages"
+                )
+            if previous_page_last_slot is not None:
+                if previous_page_last_slot <= normalized[0][0]:
+                    raise VerificationError(f"page boundary before page {page} is not strictly descending")
+                page_boundary_pairs_checked += 1
+            previous_page_last_slot = normalized[-1][0]
             for slot, identity in normalized:
-                if slot in api_slots:
-                    duplicate_page_rows += 1
                 api_slots.add(slot)
                 identities.setdefault(slot, set()).add(identity)
+                normalized_slot_identity.update(f"{slot}\t{identity}\n".encode("utf-8"))
             row_total += len(normalized)
             total_decoded_bytes += int(response_bytes)
             total_wire_bytes += int(wire_bytes)
@@ -263,6 +291,24 @@ def main(argv: list[str] | None = None) -> int:
             })
     if row_total != expected_rows:
         raise VerificationError("independent database replay does not match Run 1 provider row total")
+    if len(api_slots) != expected_rows:
+        raise VerificationError("provider row total does not equal the unique slot count")
+    if source_report.get("response_rows_across_pages") != row_total:
+        raise VerificationError("Run 1 aggregate response row count differs from independent page sum")
+    if source_report.get("unique_returned_slots") != len(api_slots):
+        raise VerificationError("Run 1 unique slot count differs from independent replay")
+    if source_report.get("normalized_slot_identity_sha256") != normalized_slot_identity.hexdigest():
+        raise VerificationError("Run 1 normalized slot/identity digest differs from independent replay")
+    if page_boundary_pairs_checked != page_total - 1:
+        raise VerificationError("not all adjacent page boundaries were independently checked")
+    if effective_page_size != (expected_rows + page_total - 1) // page_total:
+        raise VerificationError("Run 1 inferred provider page size is inconsistent with totalBlocks and totalPages")
+    if any(receipt["rows"] != effective_page_size for receipt in page_receipts[:-1]):
+        raise VerificationError("non-final pages do not match the inferred provider page size")
+    if not 1 <= page_receipts[-1]["rows"] <= effective_page_size:
+        raise VerificationError("final page row count is inconsistent with inferred provider page size")
+    if (expected_rows + effective_page_size - 1) // effective_page_size != page_total:
+        raise VerificationError("reported totalPages is inconsistent with inferred provider page size")
     captured_receipts = source_report["page_receipts"]
     if semantic_page_receipts(page_receipts) != semantic_page_receipts(captured_receipts):
         raise VerificationError("independent database replay does not match Run 1 decoded response hashes/rows")
@@ -361,6 +407,12 @@ def main(argv: list[str] | None = None) -> int:
             "provider_unique_slots": len(api_slots),
             "duplicate_slot_occurrences": duplicate_page_rows,
             "identity_conflicting_slots": sum(1 for values in identities.values() if len(values) > 1),
+            "page_slots_strictly_descending": True,
+            "page_boundaries_strictly_descending": True,
+            "page_boundary_pairs_checked": page_boundary_pairs_checked,
+            "page_row_count_distribution": dict(sorted(page_row_count_distribution.items())),
+            "requested_limit": requested_limit or None,
+            "effective_page_size_inferred": effective_page_size,
             "final_page_rows": int(page_receipts[-1]["rows"]),
             "transfer_encoding_page_counts": dict(sorted(transfer_encodings.items())),
             "wire_response_bytes": total_wire_bytes,

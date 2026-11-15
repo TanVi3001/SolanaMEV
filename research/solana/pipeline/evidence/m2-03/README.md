@@ -526,3 +526,49 @@ The independent verifier was hardened for a fresh clone: local migration backup 
 | Current offline verifier replay | PASS: 861/861 pages, 430,364 rows, Run 1/Run 2 semantic and CSV match, prior pages 1–64 preserved; no network calls |
 
 The new replay report is [validblocks-e1064-full-pagination-independent-check-repro-v2-20261114.json](validblocks-e1064-full-pagination-independent-check-repro-v2-20261114.json), SHA-256 `9e4c66a3aa05d5b455630c766c346aaaf44136ee973ea3fdf1de07489c430f12`; the report includes the exact captured checkpoint hash comparison and confirms the 590-slot cause remains unknown. The test commands and code/report checksums are in [validation summary](validblocks-e1064-local-validation-summary-20261114.json). This improves replayability only; it does not close either M2-03 DoD gap.
+
+## e1064 pagination order and boundary audit — 2026-11-15
+
+The ValidBlocks pagination capture and independent verifier were hardened and
+rerun against a byte-identical scratch copy of the saved SQLite checkpoint. The
+original checkpoint SHA-256 remained unchanged at
+`c0d3423f664816d3f80c36c96aca3138fe04ff11bd246dce28df1b825b0748e2`.
+
+| Check | Result |
+|---|---|
+| Focused M2-03 tests in the existing pinned SIF | PASS: 33/33, including pagination ordering, page boundaries, duplicate/missing page rejection, block-count consistency, and null leader identity rejection |
+| Complete saved ValidBlocks page list | PASS: 861/861 contiguous pages; 430,364 rows and unique slots |
+| Page ordering and boundaries | PASS: all pages strictly descending; all 860 adjacent page boundaries strictly descending |
+| Page-size semantics | PASS: request parameter 5,000; observed/inferred provider page size 500; 860 full pages and final page 364 |
+| Duplicate slots / conflicting producer identities | PASS: 0 / 0 |
+| Run 1 vs offline Run 2 | PASS: semantic sections and difference CSV match; no API recrawl |
+| Independent page/slot-set replay | PASS: captured checkpoint hash matches; reconstructed difference CSV matches |
+| Original checkpoint preservation | PASS: pre/post hashes are identical |
+
+Old Faithful contains 430,954 in-epoch indexed block slots. The intersection is
+430,364, with 590 Old Faithful-only slots and no ValidBlocks-only slots; the
+delta remains **−590**. Because page numbers, response hashes, row counts, slot
+order, and boundaries all reconcile, this is not explained by missing or
+duplicated pagination pages. The exact cause remains unknown: no independent
+RPC response classified those slots as produced or skipped, and a source/API
+scope or definition difference has not been resolved.
+
+The `leader_schedule.py` validator now rejects null/non-string vote or node
+identity values instead of converting JSON null to the literal string `"None"`.
+Its regression suite confirms this invariant; no preceding-validator fill is
+performed. This closes that code-level DoD safeguard only, not the complete
+slot-to-leader mapping requirement.
+
+See the [acceptance report](validblocks-e1064-pagination-order-audit-20261115.md),
+[machine-readable run record](m2-03-pagination-order-audit-20261115.json), SHA-256
+`d9a2ccd992d30c44349550a73a9283f80ca5bcd4aece25da0a57afd469a9f42b`, and
+[independent pagination report](validblocks-e1064-independent-check-pagination-order-20261115.json)
+(SHA-256 `74347a72a3f4077fa1fe6a7c87a84f5cdc2304f3ebb422977e4b223736f727a5`).
+The compact run record includes code, input, test-log, and replay checksums.
+The SQLite checkpoint and raw slot index remain local/ignored; no CAR,
+snapshot, RPC, or HPC job was used.
+
+**Notion recommendation: keep `Chờ kiểm chứng`.** The final selected frame is
+not fully mapped, e1020/e1024 assigned-leader schedules remain missing, and
+the 590-slot source difference is unresolved. Neither the task status nor its
+Definition of Done was changed.

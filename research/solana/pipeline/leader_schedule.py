@@ -246,11 +246,15 @@ def validate_source_rows(path: Path, epoch: int, expected_slots: int, observed_s
             if len(schema_errors) < 5:
                 schema_errors.append(f"row {row_number}: missing={sorted(missing)} extra={sorted(extra)}")
             continue
+        if not isinstance(row["vote_pubkey"], str) or not isinstance(row["node_pubkey"], str):
+            if len(schema_errors) < 5:
+                schema_errors.append(f"row {row_number}: vote/node leader identity must be a non-null string")
+            continue
         try:
             row_epoch = int(row["epoch"])
             slot = int(row["slot"])
-            vote = str(row["vote_pubkey"])
-            node = str(row["node_pubkey"])
+            vote = row["vote_pubkey"]
+            node = row["node_pubkey"]
             vintage_key = int(row["vintage_epoch_stakes_key"])
             captured_epoch = int(row["vintage_captured_at_epoch"])
         except (TypeError, ValueError):

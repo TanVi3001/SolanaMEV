@@ -84,6 +84,13 @@ class LeaderScheduleValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "expected 4 schedule rows"):
             self.validate(rows)
 
+    def test_null_leader_identity_is_rejected(self):
+        rows = valid_rows()
+        rows[1]["node_pubkey"] = None
+
+        with self.assertRaisesRegex(ValueError, "non-null string"):
+            self.validate(rows)
+
     def test_non_object_row_is_rejected(self):
         with tempfile.TemporaryDirectory(prefix="m2-03-leader-qc-") as tmp:
             path = Path(tmp) / "schedule.json"

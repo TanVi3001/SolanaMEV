@@ -1,0 +1,144 @@
+{
+  "schema_version": "solanamev.m2_03.pagination_order_audit.v1",
+  "date": "2026-11-15",
+  "task": "M2-03",
+  "scope": "Audit the existing e1064 ValidBlocks pagination checkpoint and compare its returned slot set with the existing Old Faithful epoch index.",
+  "notion": {
+    "page": "https://app.notion.com/p/41696678cf8c81ebb0ebdf35235b094f",
+    "read_at": "2026-11-14T23:45:17.285Z",
+    "status": "Chờ kiểm chứng",
+    "dod_1": {
+      "text": "Có mapping slot-leader kiểm tra được và số lượng slot chưa khớp.",
+      "assessment": "PARTIAL_NOT_PASS",
+      "evidence": "The three existing pilot schedules remain validated; full selected-frame leader coverage is absent, e1020/e1024 assigned-leader schedules remain unavailable, and the e1064 source-set difference is unexplained."
+    },
+    "dod_2": {
+      "text": "Không để null leader bị mặc nhiên gán cho validator liền trước.",
+      "assessment": "PASS_CODE_INVARIANT",
+      "evidence": "The schedule validator now rejects non-string/null vote or node identities; the dedicated regression test passes. No forward-fill or previous-validator substitution is used."
+    },
+    "recommended_status": "Chờ kiểm chứng",
+    "status_changed": false
+  },
+  "execution_limits": {
+    "notion_page_reads": 1,
+    "public_data_source_requests": 0,
+    "rpc_calls": 0,
+    "car_or_snapshot_downloads": 0,
+    "hpc_jobs": 0,
+    "source_checkpoint_overwritten": false
+  },
+  "environment": {
+    "wsl_distribution": "SolMEVBuilder",
+    "apptainer_version": "1.5.5",
+    "python_version": "3.11.18",
+    "sif_path": "research/solana/environment/build/solmev.sif",
+    "sif_sha256": "97a5669c53f92e4b0897c2b9fcce547a05f4a724d26370759ad777195edaa834"
+  },
+  "run_1": {
+    "status": "PASS",
+    "method": "Previously completed checkpointed capture; every saved response is replayed offline in this audit.",
+    "pages": 861,
+    "rows": 430364,
+    "unique_slots": 430364,
+    "duplicates": 0,
+    "identity_conflicts": 0,
+    "historical_report": "validblocks-e1064-full-pagination-20261114.json",
+    "historical_report_sha256": "1538874efa0c1d19b2f5a90069fa8f1326685d7028db6b0e7855a5c4b2810bc6",
+    "historical_difference_csv_sha256": "cebecf3abf048eabc69314280f0256108c0897d8ac0dc11fd528b039b5180455"
+  },
+  "run_2": {
+    "status": "PASS",
+    "method": "Two deterministic offline replays from a byte-identical scratch copy of the local checkpoint; no API recrawl.",
+    "replay_1_report_sha256": "4ed888b4d40eaa31c9fbb7aca3203892da5a2807022dcc42d9c8d8af410908d5",
+    "replay_2_report_sha256": "bbd20a2371b09c59ba2162520cd4b15bf40e5b2e08ad612904ef129eb17abb0b",
+    "replay_1_csv_sha256": "cebecf3abf048eabc69314280f0256108c0897d8ac0dc11fd528b039b5180455",
+    "replay_2_csv_sha256": "cebecf3abf048eabc69314280f0256108c0897d8ac0dc11fd528b039b5180455",
+    "historical_run1_semantic_match": true,
+    "difference_csv_matches": true,
+    "pages": 861,
+    "rows": 430364,
+    "unique_slots": 430364,
+    "count_delta": -590
+  },
+  "independent_check": {
+    "status": "PASS",
+    "method": "Independent stdlib verifier replayed each compressed page, recomputed normalized slot/identity digest and set difference, and checked hashes/checksum sidecars.",
+    "report": "validblocks-e1064-independent-check-pagination-order-20261115.json",
+    "report_sha256": "74347a72a3f4077fa1fe6a7c87a84f5cdc2304f3ebb422977e4b223736f727a5",
+    "report_checksum_sidecar": "validblocks-e1064-independent-check-pagination-order-20261115.json.sha256",
+    "captured_checkpoint_sha256_matches": true,
+    "run1_run2_semantic_match": true,
+    "run1_run2_difference_csv_identical": true,
+    "independently_reconstructed_difference_csv_matches": true,
+    "no_network_calls": true
+  },
+  "pagination": {
+    "total_pages": 861,
+    "page_numbers_contiguous": true,
+    "requested_limit": 5000,
+    "effective_page_size_inferred": 500,
+    "page_row_count_distribution": {
+      "500": 860,
+      "364": 1
+    },
+    "within_page_slots_strictly_descending": true,
+    "adjacent_page_boundaries_checked": 860,
+    "page_boundaries_strictly_descending": true,
+    "response_body_hashes_and_normalized_rows_match": true,
+    "provider_totals_consistent_across_pages": true,
+    "row_sum_equals_totalBlocks": true,
+    "unique_slot_count_equals_totalBlocks": true,
+    "duplicate_slots": 0,
+    "identity_conflicts": 0,
+    "reported_totalBlocks": 430364,
+    "reported_totalBlocksAll": 430364
+  },
+  "old_faithful_comparison": {
+    "index_path": "research/solana/data/raw/epoch=1064/epoch-1064.slots.txt",
+    "index_sha256": "8ce76822263b3e85d344628fc13ddd644c42d3d888cdb2ad8dc8a808289f9841",
+    "indexed_block_slots_in_epoch": 430954,
+    "intersection_slots": 430364,
+    "validblocks_only_slots": 0,
+    "old_faithful_only_slots": 590,
+    "validblocks_minus_old_faithful": -590,
+    "missing_slots_contiguous_run_count": 125,
+    "largest_missing_run_inclusive": [459740523, 459740841],
+    "largest_missing_run_slots": 319,
+    "cause": "UNRESOLVED_SOURCE_OR_DEFINITION_DIFFERENCE; pagination defect not supported by the saved page evidence; no evidence classifies these slots as skipped."
+  },
+  "checkpoint_integrity": {
+    "original_checkpoint_path": "research/solana/data/tmp/validblocks-e1064-pages.sqlite3",
+    "original_sha256_before": "c0d3423f664816d3f80c36c96aca3138fe04ff11bd246dce28df1b825b0748e2",
+    "original_sha256_after": "c0d3423f664816d3f80c36c96aca3138fe04ff11bd246dce28df1b825b0748e2",
+    "audit_copy_sha256": "c0d3423f664816d3f80c36c96aca3138fe04ff11bd246dce28df1b825b0748e2",
+    "unchanged": true
+  },
+  "tests": {
+    "status": "PASS",
+    "passed": 33,
+    "failed": 0,
+    "by_suite": {
+      "test_validblocks_e1064_pages": 12,
+      "test_verify_validblocks_e1064_pagination": 8,
+      "test_m2_03_block_presence_e1064": 5,
+      "test_leader_schedule": 8
+    },
+    "command": "python -m unittest -v test_validblocks_e1064_pages test_verify_validblocks_e1064_pagination test_m2_03_block_presence_e1064 test_leader_schedule",
+    "test_log_local_ignored_path": "research/solana/data/tmp/m2-03-pagination-tests-20261115.log",
+    "test_log_sha256": "bf46380461c77676c71bb9f5483df399a50af8fa7f4164138a817b692ad15b35"
+  },
+  "code_sha256": {
+    "research/solana/pipeline/compare_validblocks_e1064_pages.py": "0969b27d874df54d416799a595b861fdb6e3ed7192f5646fa592f966c2bfd96b",
+    "research/solana/pipeline/verify_validblocks_e1064_pagination.py": "2480edbe104b5f84fe780917bcf213df78d07052b16980477b89374a3d7d91ce",
+    "research/solana/pipeline/test_validblocks_e1064_pages.py": "7ec80042a6af2ca0bc368bdaa172742405769fcaa43617fe2fc6918cc9f5bde5",
+    "research/solana/pipeline/test_verify_validblocks_e1064_pagination.py": "0ef76a75208519f5063aa6b26663cb4a2823875b8c77b8fd8fae6f10268d3284",
+    "research/solana/pipeline/leader_schedule.py": "d6ef9b500c0c484f77c31680ee51d77488bc79a8f9aaf17a2f3e361a75198c5d",
+    "research/solana/pipeline/test_leader_schedule.py": "1ad11d74c68cf4e40857b396059b46db72b17656f546add2ac5472ff570cb984"
+  },
+  "overall_status": "PARTIAL_BLOCKED",
+  "remaining_gaps": [
+    "Complete assigned-leader maps for the final selected frame are not evidenced; e1020/e1024 remain unavailable from the sources checked.",
+    "The 590 Old Faithful-only e1064 slots are localized but not independently classified as skipped slots versus source/provider coverage or definition differences."
+  ]
+}

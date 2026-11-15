@@ -41,14 +41,21 @@ class ValidBlocksPaginationVerifierTests(unittest.TestCase):
     def tearDown(self) -> None:
         self.temp.cleanup()
 
-    def _make_replay_inputs(self, *, wire_drift: bool = False) -> tuple[Path, Path, Path, Path]:
+    def _make_replay_inputs(
+        self, *, wire_drift: bool = False, duplicate_boundary: bool = False,
+        ascending_boundary: bool = False, omit_page: int | None = None,
+    ) -> tuple[Path, Path, Path, Path]:
         database = self.root / "recreated-checkpoint.sqlite3"
         index = self.root / "1064.slots.txt"
         report_path = self.root / "run1.json"
         csv_path = self.root / "run1.csv"
         page_total = 861
         page_receipts: list[dict[str, object]] = []
-        slots = list(range(START_SLOT, START_SLOT + page_total))
+        slots = list(range(START_SLOT + page_total - 1, START_SLOT - 1, -1))
+        if duplicate_boundary:
+            slots[1] = slots[0]
+        if ascending_boundary:
+            slots[1] = slots[0] + 1
 
         with closing(sqlite3.connect(database)) as connection:
             connection.executescript(
@@ -68,6 +75,8 @@ class ValidBlocksPaginationVerifierTests(unittest.TestCase):
                 """
             )
             for page, slot in enumerate(slots, start=1):
+                if page == omit_page:
+                    continue
                 identity = f"validator-{page:04d}"
                 payload = {
                     "epoch": EPOCH,
@@ -106,18 +115,26 @@ class ValidBlocksPaginationVerifierTests(unittest.TestCase):
                 )
             connection.commit()
 
-        index_bytes = ("\n".join(str(slot) for slot in slots) + "\n").encode("ascii")
+        unique_slots = sorted(set(slots))
+        index_bytes = ("\n".join(str(slot) for slot in unique_slots) + "\n").encode("ascii")
         index.write_bytes(index_bytes)
         with csv_path.open("w", encoding="utf-8", newline="") as stream:
             writer = csv.writer(stream, lineterminator="\n")
             writer.writerow(["difference_type", "slot", "validblocks_identity"])
         write_with_sidecar(csv_path, csv_path.read_bytes())
+        normalized_digest = hashlib.sha256()
+        for page, slot in enumerate(slots, start=1):
+            normalized_digest.update(f"{slot}\tvalidator-{page:04d}\n".encode("utf-8"))
 
         report = {
             "source": {
                 "total_pages": page_total,
+                "requested_limit": 5000,
+                "effective_page_size_inferred": 1,
                 "reported_total_blocks": page_total,
-                "normalized_slot_identity_sha256": "a" * 64,
+                "response_rows_across_pages": page_total,
+                "unique_returned_slots": len(unique_slots),
+                "normalized_slot_identity_sha256": normalized_digest.hexdigest(),
                 "page_receipts": page_receipts,
                 "transfer_encodings_seen": ["gzip"],
                 "total_wire_response_bytes": sum(int(receipt["wire_response_bytes"]) for receipt in page_receipts),
@@ -126,7 +143,7 @@ class ValidBlocksPaginationVerifierTests(unittest.TestCase):
             "execution": {"local_response_database": {"sha256": "0" * 64}},
             "independent_old_faithful_index": {
                 "sha256": sha256_bytes(index_bytes),
-                "in_epoch_indexed_block_slots": page_total,
+                "in_epoch_indexed_block_slots": len(unique_slots),
             },
             "slot_set_comparison": {
                 "relationship": "exact_slot_set_match",
@@ -138,6 +155,9 @@ class ValidBlocksPaginationVerifierTests(unittest.TestCase):
             },
             "quality": {
                 "all_pages_contiguous": True,
+                "page_slots_strictly_descending": True,
+                "page_boundaries_strictly_descending": True,
+                "page_boundary_pairs_checked": page_total - 1,
                 "response_body_hashes_and_row_replays_match": True,
                 "wire_transfer_metadata_present_for_all_pages": True,
                 "page_metadata_consistent": True,
@@ -175,7 +195,37 @@ class ValidBlocksPaginationVerifierTests(unittest.TestCase):
         self.assertFalse(generated["verification"]["wire_metadata_matches_captured_report"])
         self.assertTrue(generated["verification"]["wire_drift_allowed"])
         self.assertEqual(generated["independent_old_faithful_comparison"]["intersection_slots"], 861)
+        self.assertEqual(generated["pagination"]["page_boundary_pairs_checked"], 860)
+        self.assertEqual(generated["pagination"]["page_row_count_distribution"], {"1": 861})
+        self.assertTrue(generated["pagination"]["page_slots_strictly_descending"])
         self.assertEqual(verify_sidecar(output), sha256_file(output))
+
+    def test_duplicate_slot_across_pages_fails_closed(self) -> None:
+        database, index, report, difference_csv = self._make_replay_inputs(duplicate_boundary=True)
+        with self.assertRaisesRegex(VerificationError, "duplicate slot occurrence"):
+            main([
+                "--database", str(database), "--index", str(index),
+                "--run1-report", str(report), "--run1-difference-csv", str(difference_csv),
+                "--output", str(self.root / "duplicate-check.json"), "--allow-wire-drift",
+            ])
+
+    def test_out_of_order_page_boundary_fails_closed(self) -> None:
+        database, index, report, difference_csv = self._make_replay_inputs(ascending_boundary=True)
+        with self.assertRaisesRegex(VerificationError, "boundary before page 2"):
+            main([
+                "--database", str(database), "--index", str(index),
+                "--run1-report", str(report), "--run1-difference-csv", str(difference_csv),
+                "--output", str(self.root / "boundary-check.json"), "--allow-wire-drift",
+            ])
+
+    def test_missing_page_fails_closed(self) -> None:
+        database, index, report, difference_csv = self._make_replay_inputs(omit_page=17)
+        with self.assertRaisesRegex(VerificationError, "not complete and contiguous"):
+            main([
+                "--database", str(database), "--index", str(index),
+                "--run1-report", str(report), "--run1-difference-csv", str(difference_csv),
+                "--output", str(self.root / "missing-page-check.json"), "--allow-wire-drift",
+            ])
 
     def test_wire_metadata_drift_requires_explicit_option(self) -> None:
         database, index, report, difference_csv = self._make_replay_inputs(wire_drift=True)

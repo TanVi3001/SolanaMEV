@@ -168,6 +168,8 @@ def validate_payload(payload: dict[str, Any], page: int) -> dict[str, Any]:
             raise AuditError(f"page {page}: duplicate slot {slot} within page")
         seen_on_page.add(slot)
         normalized.append((slot, identity))
+    if any(left_slot <= right_slot for (left_slot, _), (right_slot, _) in zip(normalized, normalized[1:])):
+        raise AuditError(f"page {page}: block slots are not strictly descending")
     return {
         "page": page,
         "rows": normalized,
@@ -363,6 +365,9 @@ def analyze_database(connection: sqlite3.Connection, index_path: Path) -> dict[s
     if not required.issubset(config):
         raise AuditError("checkpoint is missing pagination metadata")
     total_pages = int(config["total_pages"])
+    requested_limit = int(config["requested_limit"])
+    if requested_limit < 1:
+        raise AuditError("checkpoint has an invalid requested page limit")
     stored_pages = [int(row[0]) for row in connection.execute("SELECT page FROM pages ORDER BY page")]
     if stored_pages != list(range(1, total_pages + 1)):
         missing = sorted(set(range(1, total_pages + 1)) - set(stored_pages))
@@ -377,6 +382,8 @@ def analyze_database(connection: sqlite3.Connection, index_path: Path) -> dict[s
     normalized = hashlib.sha256()
     first_total = int(config["total_blocks"])
     first_total_all = int(config["total_blocks_all"])
+    page_boundary_pairs_checked = 0
+    previous_page_last_slot: int | None = None
     for row in connection.execute(
         "SELECT page,url,response_bytes,response_sha256,payload_gzip,row_count,total_blocks,total_blocks_all,total_pages,first_slot,last_slot,wire_response_bytes,content_encoding "
         "FROM pages ORDER BY page"
@@ -393,6 +400,8 @@ def analyze_database(connection: sqlite3.Connection, index_path: Path) -> dict[s
         if int(wire_response_bytes) < 1 or content_encoding not in {"identity", "gzip", "x-gzip", "none"}:
             raise AuditError(f"checkpoint page {page}: missing or invalid transfer metadata")
         checked = validate_payload(payload, int(page))
+        if checked["row_count"] < 1 or checked["row_count"] > requested_limit:
+            raise AuditError(f"page {page}: row count is empty or exceeds requested limit {requested_limit}")
         stored_rows = list(connection.execute(
             "SELECT ordinal,slot,identity FROM block_rows WHERE page=? ORDER BY ordinal", (page,)
         ))
@@ -403,6 +412,17 @@ def analyze_database(connection: sqlite3.Connection, index_path: Path) -> dict[s
             (ordinal, slot, identity) for ordinal, (slot, identity) in enumerate(parsed_rows)
         ]:
             raise AuditError(f"checkpoint page {page}: normalized rows differ from stored payload")
+        if parsed_rows:
+            page_first_slot = parsed_rows[0][0]
+            page_last_slot = parsed_rows[-1][0]
+            duplicate_page_slots = [slot for slot, _ in parsed_rows if slot in api_slots]
+            if duplicate_page_slots:
+                raise AuditError(f"page {page}: duplicate slot occurrence across pages, first={duplicate_page_slots[0]}")
+            if previous_page_last_slot is not None:
+                if previous_page_last_slot <= page_first_slot:
+                    raise AuditError(f"page boundary before page {page} is not strictly descending")
+                page_boundary_pairs_checked += 1
+            previous_page_last_slot = page_last_slot
         page_rows_total += int(row_count)
         if (int(total), int(total_all), int(pages)) != (first_total, first_total_all, total_pages):
             metadata_conflicts.append(int(page))
@@ -426,6 +446,19 @@ def analyze_database(connection: sqlite3.Connection, index_path: Path) -> dict[s
     expected_total = int(config["total_blocks"])
     if page_rows_total != expected_total:
         raise AuditError(f"fetched row count {page_rows_total} != reported totalBlocks {expected_total}")
+    if page_boundary_pairs_checked != total_pages - 1:
+        raise AuditError("not every adjacent page boundary was checked")
+    effective_page_size = (expected_total + total_pages - 1) // total_pages
+    if not receipts or any(receipt["rows"] != effective_page_size for receipt in receipts[:-1]):
+        raise AuditError("page row counts do not match the inferred provider page size before the final page")
+    if not 1 <= receipts[-1]["rows"] <= effective_page_size:
+        raise AuditError("final page row count is inconsistent with totalBlocks and totalPages")
+    if (expected_total + effective_page_size - 1) // effective_page_size != total_pages:
+        raise AuditError("reported totalPages is inconsistent with inferred effective page size")
+    if duplicate_rows:
+        raise AuditError(f"pagination contains {duplicate_rows} duplicate slot occurrence(s) across pages")
+    if identity_conflicts:
+        raise AuditError(f"pagination contains conflicting producer identities for {len(identity_conflicts)} slot(s)")
 
     if not api_only and not index_only and len(api_slots) == len(index_slots):
         relationship = "exact_slot_set_match"
@@ -457,7 +490,7 @@ def analyze_database(connection: sqlite3.Connection, index_path: Path) -> dict[s
             "url_template": f"{API_URL}?epoch={EPOCH}&page={{page}}&limit={REQUESTED_LIMIT}",
             "api_documentation": "https://dashboards.validblocks.com/api-docs",
             "result_semantics": "per-block produced-block listing; not a scheduled leader map",
-            "requested_limit": REQUESTED_LIMIT,
+            "requested_limit": requested_limit,
             "effective_page_size_inferred": (expected_total + total_pages - 1) // total_pages,
             "total_pages": total_pages,
             "reported_total_blocks": expected_total,

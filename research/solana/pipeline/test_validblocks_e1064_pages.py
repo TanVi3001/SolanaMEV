@@ -98,6 +98,10 @@ class ValidBlocksPaginationTests(unittest.TestCase):
         self.assertEqual(result["rows"], [(audit.START_SLOT, f"node-{audit.START_SLOT}")])
         self.assertEqual(result["total_pages"], 2)
 
+    def test_page_slots_must_be_strictly_descending(self) -> None:
+        with self.assertRaisesRegex(audit.AuditError, "not strictly descending"):
+            audit.validate_payload(payload(1, [audit.START_SLOT, audit.START_SLOT + 1]), 1)
+
     def test_wrong_page_or_epoch_is_rejected(self) -> None:
         with self.assertRaisesRegex(audit.AuditError, "does not match"):
             audit.validate_payload(payload(1, [audit.START_SLOT]), 2)
@@ -122,8 +126,8 @@ class ValidBlocksPaginationTests(unittest.TestCase):
     def test_sqlite_page_checkpoint_is_idempotent_for_offline_replay(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             connection = audit.open_database(Path(tmp) / "pages.sqlite3")
-            body1 = json.dumps(payload(1, [audit.START_SLOT]), separators=(",", ":")).encode()
-            body2 = json.dumps(payload(2, [audit.START_SLOT + 1, audit.START_SLOT + 2]), separators=(",", ":")).encode()
+            body1 = json.dumps(payload(1, [audit.START_SLOT + 2]), separators=(",", ":")).encode()
+            body2 = json.dumps(payload(2, [audit.START_SLOT + 1, audit.START_SLOT]), separators=(",", ":")).encode()
             audit.save_page(connection, json.loads(body1), body1, "https://example.test?page=1", 1)
             audit.save_page(connection, json.loads(body2), body2, "https://example.test?page=2", 2)
             with self.assertRaises(sqlite3.IntegrityError):
@@ -140,12 +144,13 @@ class ValidBlocksPaginationTests(unittest.TestCase):
             root = Path(tmp)
             connection = audit.open_database(root / "pages.sqlite3")
             pages = {
-                1: payload(1, [audit.START_SLOT]),
-                2: payload(2, [audit.START_SLOT + 1, audit.START_SLOT + 2]),
+                1: payload(1, [audit.START_SLOT + 3, audit.START_SLOT + 2]),
+                2: payload(2, [audit.START_SLOT + 1]),
             }
-            for page, value in pages.items():
-                body = json.dumps(value, separators=(",", ":")).encode("utf-8")
-                audit.save_page(connection, value, body, f"https://example.test?page={page}", page)
+            with patch.object(audit, "REQUESTED_LIMIT", 2):
+                for page, value in pages.items():
+                    body = json.dumps(value, separators=(",", ":")).encode("utf-8")
+                    audit.save_page(connection, value, body, f"https://example.test?page={page}", page)
             index = root / "1064.slots.txt"
             index.write_text(
                 "\n".join(str(audit.START_SLOT + offset) for offset in range(4)) + "\n",
@@ -157,6 +162,7 @@ class ValidBlocksPaginationTests(unittest.TestCase):
             self.assertEqual(first["slot_set_comparison"]["relationship"], "validblocks_slot_set_is_subset_of_old_faithful_index")
             self.assertEqual(first["slot_set_comparison"]["validblocks_minus_old_faithful_count"], -1)
             self.assertEqual(first["slot_set_comparison"]["old_faithful_only_indexed_block_slots"], 1)
+            self.assertTrue(first["quality"]["fetched_rows_match_provider_total"])
             self.assertIn("not determined", first["slot_set_comparison"]["skipped_slot_classification"])
             connection.close()
 
@@ -164,8 +170,8 @@ class ValidBlocksPaginationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             connection = audit.open_database(Path(tmp) / "pages.sqlite3")
             pages = {
-                1: payload(1, [audit.START_SLOT]),
-                2: payload(2, [audit.START_SLOT + 1, audit.START_SLOT + 2]),
+                1: payload(1, [audit.START_SLOT + 2]),
+                2: payload(2, [audit.START_SLOT + 1, audit.START_SLOT]),
             }
 
             def fake_fetch(page: int, **_: object):
