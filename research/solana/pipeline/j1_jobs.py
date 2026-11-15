@@ -407,6 +407,8 @@ def verify_range_output(
     path: Path, plan_hash: str, range_id: str, expected_slots: int | None = None,
     expected_tier_b_metadata: dict[str, Any] | None = None,
     expected_execution: dict[str, int] | None = None,
+    expected_tier_b_metadata_source: dict[str, Any] | None = None,
+    expected_runtime_config_sha256: str | None = None,
 ) -> dict[str, Any]:
     import pyarrow.parquet as pq
 
@@ -418,6 +420,12 @@ def verify_range_output(
         raise ValueError(f"completed range manifest identity/status mismatch: {manifest_path}")
     if expected_execution is not None and manifest.get("execution") != expected_execution:
         raise ValueError(f"range execution settings mismatch: {manifest_path}")
+    if (expected_tier_b_metadata_source is not None
+            and manifest.get("tier_b_metadata_source") != expected_tier_b_metadata_source):
+        raise ValueError(f"Tier-B metadata source mismatch: {manifest_path}")
+    if (expected_runtime_config_sha256 is not None
+            and manifest.get("runtime_config_sha256") != expected_runtime_config_sha256):
+        raise ValueError(f"runtime config checksum mismatch: {manifest_path}")
     child_manifest = path / "manifest.json"
     if not child_manifest.is_file() or sha256_file(child_manifest) != manifest.get("run_pilot_manifest_sha256"):
         raise ValueError(f"run_pilot manifest missing or checksum mismatch: {child_manifest}")
@@ -525,6 +533,9 @@ def prepare_range_config(
             "window_end_slot_exclusive": end,
             "cluster_size_slots": int(end - start),
         }
+    metadata_source = item.get("tier_b_metadata_source")
+    if isinstance(metadata_source, dict):
+        config["tier_b_metadata_source"] = metadata_source
     if fetch_workers is not None:
         if fetch_workers < 1:
             raise ValueError("fetch_workers must be positive")
@@ -554,6 +565,12 @@ def run_one_range(
 
     final_dir = range_output_dir(data_root, plan_hash, item)
     if final_dir.exists():
+        runtime_config_path = (
+            data_root / "raw" / "j1" / "configs" / f"plan={plan_hash}" / f"{item['range_id']}.json"
+        )
+        expected_runtime_config_sha256 = (
+            sha256_file(runtime_config_path) if runtime_config_path.is_file() else None
+        )
         expected_execution = None
         if fetch_workers is not None and fetch_batch_size_slots is not None:
             expected_execution = {
@@ -563,6 +580,7 @@ def run_one_range(
         manifest = verify_range_output(
             final_dir, plan_hash, item["range_id"], item["requested_slots"],
             tier_b_metadata_from_item(item), expected_execution,
+            item.get("tier_b_metadata_source"), expected_runtime_config_sha256,
         )
         return {
             "range_id": item["range_id"], "status": "already_complete",
@@ -658,6 +676,7 @@ def run_one_range(
         "cluster_inclusion_probability": item.get("cluster_inclusion_probability"),
         "is_buffer": item.get("is_buffer"),
         "tier_b_metadata": tier_b_metadata_from_item(item),
+        "tier_b_metadata_source": item.get("tier_b_metadata_source"),
         "schema_version": child_manifest.get("schema_version"),
         "parser_version": child_manifest.get("parser_version"),
         "source_car_cid": (child_manifest.get("source") or {}).get("car_cid"),
@@ -684,7 +703,8 @@ def run_one_range(
         tier_b_metadata_from_item(item), {
             "fetch_workers": effective_workers,
             "fetch_batch_size_slots": effective_batch_size,
-        },
+        }, item.get("tier_b_metadata_source"),
+        config_sha,
     )
     return {
         "range_id": item["range_id"], "status": "done",
@@ -706,8 +726,121 @@ def find_plan_range(plan: dict[str, Any], range_id: str) -> tuple[dict[str, Any]
     return matches[0]
 
 
+def enrich_sampled_tier_b_range(
+    item: dict[str, Any], *, source_window_plan_path: Path,
+    expected_source_window_plan_sha256: str, sampling_manifest: dict[str, Any],
+    sampling_manifest_path: Path, sampling_manifest_sha256: str,
+) -> dict[str, Any]:
+    """Recover row-level Tier-B weights from the exact frozen manifest, without editing the plan."""
+    if item.get("cohort_id") != "tier-b-sampled":
+        raise ValueError("only sampled Tier-B windows can be enriched for run-range")
+    source_sha = sha256_file(source_window_plan_path)
+    if source_sha != expected_source_window_plan_sha256:
+        raise ValueError("source-window plan SHA-256 differs from the frozen job plan")
+    source_plan = read_json(source_window_plan_path)
+    window_ids = item.get("window_ids")
+    if not isinstance(window_ids, list) or len(window_ids) != 1:
+        raise ValueError("one 64-slot Tier-B range must reference exactly one frozen source window")
+    windows = [row for row in source_plan.get("windows", []) if row.get("window_id") == window_ids[0]]
+    if len(windows) != 1:
+        raise ValueError(f"expected exactly one source window {window_ids[0]!r}; found {len(windows)}")
+    window = windows[0]
+    for field in ("epoch", "start_slot", "end_slot_exclusive", "cohort_id", "stratum"):
+        if window.get(field) != item.get(field):
+            raise ValueError(f"frozen source window {field} differs from the J1 range")
+    if window.get("sampling_cluster_id") != item.get("sampling_cluster_id"):
+        raise ValueError("frozen source-window sampling_cluster_id differs from the J1 range")
+    if window.get("cohort_id") != "tier-b-sampled":
+        raise ValueError("frozen source window is not a sampled Tier-B window")
+    if int(item.get("requested_slots", -1)) != 64 or int(item["end_slot_exclusive"]) - int(item["start_slot"]) != 64:
+        raise ValueError("run-range is limited to one 64-slot source window")
+
+    sampling_cluster_id = window.get("sampling_cluster_id")
+    match = re.fullmatch(r"tier-b:e(?P<epoch>\d+):c(?P<cluster>\d+)", str(sampling_cluster_id))
+    if match is None:
+        raise ValueError("source window has an invalid Tier-B sampling_cluster_id")
+    epoch, cluster = int(match.group("epoch")), int(match.group("cluster"))
+    if epoch != int(item["epoch"]):
+        raise ValueError("source window sampling_cluster_id epoch differs from the range")
+
+    design = sampling_manifest.get("sampling_design") or {}
+    selected_epochs = sampling_manifest.get("selected_epochs") or []
+    if (sampling_manifest.get("schema_version") != "m2-02.tier-b-sampling.v1"
+            or int(design.get("seed", -1)) != 20261113
+            or design.get("seed_namespace") != "SolanaMEV-M2-02-v1"
+            or int(design.get("cluster_size_slots", -1)) != 64
+            or int(design.get("requested_epoch_count", -1)) != 40
+            or len(selected_epochs) != 40):
+        raise ValueError("sampling manifest does not match the frozen seed-20261113 / 40-epoch / 64-slot design")
+    if abs(float(design.get("cluster_fraction_within_selected_epoch", -1)) - 0.1) > 1e-12:
+        raise ValueError("sampling manifest cluster fraction is not the frozen 10% design")
+
+    epoch_rows = [
+        row for row in selected_epochs
+        if int(row.get("epoch", -1)) == epoch and row.get("stratum_id") == item.get("stratum")
+    ]
+    if len(epoch_rows) != 1:
+        raise ValueError("sampling manifest does not uniquely contain the selected epoch and stratum")
+    epoch_row = epoch_rows[0]
+    cluster_runs = epoch_row.get("sampled_cluster_runs") or []
+    containing_runs = [
+        run for run in cluster_runs
+        if int(run["cluster_start_inclusive"]) <= cluster < int(run["cluster_end_exclusive"])
+    ]
+    buffer_runs = epoch_row.get("buffer_cluster_runs") or []
+    if (len(containing_runs) != 1 or any(
+            int(run["cluster_start_inclusive"]) <= cluster < int(run["cluster_end_exclusive"])
+            for run in buffer_runs)):
+        raise ValueError("cluster is not uniquely in the frozen sample or is marked as a boundary buffer")
+    run = containing_runs[0]
+    cluster_size = int(design["cluster_size_slots"])
+    run_start = int(run["cluster_start_inclusive"])
+    expected_start = int(run["slot_start_inclusive"]) + (cluster - run_start) * cluster_size
+    if int(item["start_slot"]) != expected_start or int(item["end_slot_exclusive"]) != expected_start + cluster_size:
+        raise ValueError("sampled cluster slot boundaries do not match the frozen manifest")
+
+    p_epoch = float(epoch_row["epoch_inclusion_probability"])
+    p_cluster = float(epoch_row["cluster_inclusion_probability_given_epoch"])
+    p_sample = float(epoch_row["overall_slot_inclusion_probability"])
+    p_epoch_from_counts = (
+        float(epoch_row["selected_epoch_count_in_stratum"])
+        / float(epoch_row["frame_epoch_count_in_stratum"])
+    )
+    p_cluster_from_counts = (
+        float(epoch_row["selected_cluster_count"])
+        / float(epoch_row["cluster_count_in_epoch"])
+    )
+    if (abs(p_epoch - p_epoch_from_counts) > 1e-12
+            or abs(p_cluster - p_cluster_from_counts) > 1e-12
+            or abs(p_sample - p_epoch * p_cluster) > 1e-12
+            or abs(float(window.get("sampling_probability", -1)) - p_sample) > 1e-12
+            or abs(float(item.get("sampling_probability", -1)) - p_sample) > 1e-12):
+        raise ValueError("frozen two-stage inclusion probabilities do not match the source window and J1 range")
+
+    enriched = dict(item)
+    enriched.update({
+        "cluster_id": f"e{epoch}:c{cluster}",
+        "epoch_inclusion_probability": p_epoch,
+        "cluster_inclusion_probability": p_cluster,
+        "is_buffer": False,
+        "tier_b_metadata_source": {
+            "schema_version": "m2-02.runtime-metadata-source.v1",
+            "sampling_manifest": relative_config_path(sampling_manifest_path.resolve()),
+            "sampling_manifest_sha256": sampling_manifest_sha256,
+            "source_window_plan": relative_config_path(source_window_plan_path.resolve()),
+            "source_window_plan_sha256": source_sha,
+            "window_id": window["window_id"],
+            "sampling_cluster_id": sampling_cluster_id,
+            "mapping_rule": "frozen sampled_cluster_runs plus source-window slot boundaries",
+        },
+    })
+    return enriched
+
+
 def run_range(
-    plan_path: Path, range_id: str, data_root: Path, max_attempts: int,
+    plan_path: Path, expected_plan_sha256: str, sampling_manifest_path: Path,
+    expected_sampling_manifest_sha256: str, range_id: str,
+    data_root: Path, max_attempts: int,
     fetch_batch_size_slots: int = 4,
 ) -> int:
     """Run one frozen 64-slot Tier-B sample range with a durable range checkpoint."""
@@ -718,11 +851,23 @@ def run_range(
 
     plan = read_json(plan_path)
     plan_hash = validate_plan(plan)
+    if plan_hash != expected_plan_sha256:
+        raise ValueError(
+            f"job plan SHA-256 does not match the frozen expected plan: {plan_hash}"
+        )
     unit, item = find_plan_range(plan, range_id)
-    if item.get("cohort_id") != "tier-b-sampled" or item.get("is_buffer") is not False:
-        raise ValueError("run-range only accepts a sampled Tier-B range, not a buffer or other cohort")
-    if int(item.get("requested_slots", -1)) != 64:
-        raise ValueError("run-range is limited to one frozen 64-slot sample range")
+    sampling_manifest_path = sampling_manifest_path.resolve()
+    sampling_manifest_sha256 = sha256_file(sampling_manifest_path)
+    if sampling_manifest_sha256 != expected_sampling_manifest_sha256:
+        raise ValueError("sampling manifest SHA-256 differs from its frozen expected value")
+    item = enrich_sampled_tier_b_range(
+        item,
+        source_window_plan_path=source_config_path(plan["source_window_plan"]),
+        expected_source_window_plan_sha256=plan["source_window_plan_sha256"],
+        sampling_manifest=read_json(sampling_manifest_path),
+        sampling_manifest_path=sampling_manifest_path,
+        sampling_manifest_sha256=sampling_manifest_sha256,
+    )
 
     data_root = data_root.resolve()
     range_unit_id = f"range-{safe_path_part(range_id)}"
@@ -790,6 +935,7 @@ def run_range(
                 "range_id": range_id,
                 "source_config_sha256": item["source_config_sha256"],
                 "runtime_config_sha256": config_sha,
+                "tier_b_metadata_source": item["tier_b_metadata_source"],
                 "fetch_workers": fetch_workers,
                 "fetch_batch_size_slots": fetch_batch_size_slots,
                 "requested_slots": int(item["requested_slots"]),
@@ -951,6 +1097,9 @@ def parse_args() -> argparse.Namespace:
         "run-range", help="run/resume exactly one frozen 64-slot Tier-B sampled range locally"
     )
     range_parser.add_argument("--plan", type=Path, required=True)
+    range_parser.add_argument("--expected-plan-sha256", required=True)
+    range_parser.add_argument("--sampling-manifest", type=Path, required=True)
+    range_parser.add_argument("--expected-sampling-manifest-sha256", required=True)
     range_parser.add_argument("--range-id", required=True)
     range_parser.add_argument("--data-root", type=Path, required=True)
     range_parser.add_argument("--max-attempts", type=int, default=3)
@@ -980,7 +1129,9 @@ def main() -> int:
             )
         if args.command == "run-range":
             return run_range(
-                args.plan.resolve(), args.range_id, args.data_root,
+                args.plan.resolve(), args.expected_plan_sha256,
+                args.sampling_manifest.resolve(), args.expected_sampling_manifest_sha256,
+                args.range_id, args.data_root,
                 args.max_attempts, args.fetch_batch_size_slots,
             )
         raise AssertionError(args.command)

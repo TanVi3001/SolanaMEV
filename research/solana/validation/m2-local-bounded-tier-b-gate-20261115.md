@@ -28,13 +28,15 @@ The candidate was selected from the existing seed-`20261113`, 40-epoch, clustere
 |---|---|
 | Epoch | `741` |
 | Half-open range | `[320113280, 320113344)` — 64 requested slots |
-| Cohort / cluster / stratum | `tier-b-sampled` / `tier-b:e741:c20` / `tier-b-time-q1` |
+| Cohort / sampling cluster / stratum | `tier-b-sampled` / `tier-b:e741:c20` / `tier-b-time-q1` |
 | Frozen range id | `r-455441b9302193db` |
 | Inclusion probability recorded in range item | `0.01149425287356322` |
 | Source config | `research/solana/pipeline/configs/m2-02/epoch-741.json` |
 | Candidate-only source preflight | `preflight_passed_candidate_only`; CAR header/root and HTTP range capability were checked. The 787,590,537,464-byte CAR was not downloaded. |
 | Local slot-index check | 64 index rows exist for the requested range. This is not evidence that all 64 slots are produced blocks or that RPC fetch will succeed. |
 | Existing checkpoint / derived output | Exact range checkpoint, ordinary derived output, and J1 output directory are absent. It does not overlap the 12 earlier pilot ranges. |
+
+An independent read-only lookup in the actual frozen files confirms cluster 20 is in `sampled_cluster_runs`, not `buffer_cluster_runs`. The epoch-741 weights are `p_epoch=0.11494252873563218`, `p_cluster=0.1`, and `p_sample=0.01149425287356322`; their product matches the source-window value. The old J1 range item omits `cluster_id`, `is_buffer`, and the two component probabilities. The source window and sampling manifest provide those fields. The new runner enriches an in-memory copy from those hashed inputs and records the mapping provenance; the frozen plan and window files remain unchanged.
 
 The J1 plan's embedded digest is `5330cf8f104a94b96ea07ecb5dddaf6b1893cf41310b728b5084a44ef75cec6b`. If later authorized and all gates pass, expected artifacts are the per-slot raw/checkpoint records plus `slots.parquet`, `transactions.parquet`, `instructions.parquet`, `swaps.parquet`, `errors.parquet`, manifests, QC, and hashes under the E:-based data root. These outputs do **not** exist for this attempt.
 
@@ -77,7 +79,7 @@ Even removing both package caches would yield only about 1.90 GiB free on C: at 
 - **M2-03:** offline leader-source work can continue independently; this chunk does not resolve e1020/e1024 or the e1064 discrepancy.
 - **M2-06:** offline schema/QC work can continue; no new rows are available to include.
 
-M2 task status and Notion DoD remain unchanged. No data or checkpoint was created by this preflight.
+M2 task status and Notion DoD remain unchanged. No real candidate raw data, checkpoint, Parquet, or QC output was created. Focused runner tests used disposable temporary fixtures.
 
 ## Reproduction
 
@@ -96,14 +98,14 @@ The environment helper is process-scoped; open a new process and source it there
 
 ## Follow-up: one-range runner preparation
 
-Fresh read-only checks after the code validation found C: at 268,304,384 B (0.250 GiB), E: at 29,309,345,792 B (27.297 GiB), and free RAM at 2,046,296,064 B (1.905 GiB). A preceding follow-up RAM sample was 1.795 GiB. Both RAM samples are below the 2.05 GiB minimum. `vmmemWSL` was about 1,522.6 MiB in the process sample. No separate ingest process was found. C: and RAM still fail the conditional-run gates; ingest remains stopped.
+Latest read-only checks found C: at 263,143,424 B (0.245 GiB), E: at 29,308,690,432 B (27.296 GiB), and free RAM at 1,193,648,128 B (1.112 GiB). Free RAM varied between 1.112 and 1.905 GiB across follow-up samples; every sample is below the 2.05 GiB minimum. The latest top process sample showed `vmmemWSL` at 1,517.5 MiB, VS Code at 741.5 MiB, and Chrome at 499.8 MiB. No separate ingest process was found. C: and RAM still fail the conditional-run gates; ingest remains stopped.
 
-`research/solana/pipeline/j1_jobs.py` now has a focused `run-range` command. It accepts only one planned, non-buffer Tier-B sampled range of exactly 64 slots; fixes workers at 1; restricts batch size to 2–4 (default 4); writes a range-specific atomic checkpoint; locks the parent J1 unit to prevent concurrency; preserves the source-config hash; records the runtime-config hash and effective worker/batch values; and reuses the existing staged atomic Parquet publication and output verifier. Resume rejects changed runtime config, and a completed output is verified without refetch or overwrite.
+`research/solana/pipeline/j1_jobs.py` now has a focused `run-range` command. It requires expected SHA-256 values for the frozen J1 plan and sampling manifest, verifies the source-window plan against the digest embedded in the J1 plan, and derives the missing row-level Tier-B fields from the manifest's selected cluster ranges. The live candidate was read-only validated as `cluster_id=e741:c20`, `is_buffer=false`, `p_epoch=0.11494252873563218`, and `p_cluster=0.1`. The command accepts only one sampled range of exactly 64 slots; fixes workers at 1; restricts batch size to 2–4 (default 4); writes a range-specific atomic checkpoint; locks the parent J1 unit to prevent concurrency; preserves the source-config hash; records runtime settings and metadata provenance; and reuses the staged atomic Parquet publication and output verifier. The verifier checks runtime-config SHA-256 against the saved config when present. Resume rejects changed plan/runtime config; a completed output is verified without refetch or overwrite.
 
 Validation performed with process-scoped E: temp/cache and system Python 3.11.9:
 
 - `py_compile` for `j1_jobs.py` and its focused test module: **PASS**.
-- `python -m unittest research.solana.pipeline.tests.test_j1_local_range_runtime -v`: **4/4 PASS** (limit validation, unique manifest lookup, immutable/idempotent runtime config, and mocked checkpoint/retry/idempotency flow).
+- `python -m unittest research.solana.pipeline.tests.test_j1_local_range_runtime -v`: **4/4 PASS** (worker/batch limits, unique range lookup, frozen-manifest metadata enrichment, immutable/idempotent runtime config, and mocked checkpoint/retry/idempotency flow).
 - `python j1_jobs.py run-range --help`: **PASS**.
 - Full pinned pipeline dependencies remain absent on Windows. The focused tests cover the stdlib orchestration path; they do not verify RPC, CAR decode, Parquet production, or the full pinned pipeline runtime.
 
@@ -112,6 +114,9 @@ No collection, RPC request, CAR download, Parquet output, or pipeline QC was per
 ```powershell
 python .\research\solana\pipeline\j1_jobs.py run-range `
   --plan .\research\solana\data\raw\m2-02\tier-b-job-plan.json `
+  --expected-plan-sha256 5330cf8f104a94b96ea07ecb5dddaf6b1893cf41310b728b5084a44ef75cec6b `
+  --sampling-manifest .\research\solana\pipeline\evidence\m2-02\tier-b-sampling-manifest-20261113.json `
+  --expected-sampling-manifest-sha256 365e3abc630f050cb4479fc4fdd1541c89ec193aba93316953e40061cc65024f `
   --range-id r-455441b9302193db `
   --data-root .\research\solana\data `
   --max-attempts 3 `

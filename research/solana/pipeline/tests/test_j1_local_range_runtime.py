@@ -116,8 +116,8 @@ class LocalRangeRuntimeTests(unittest.TestCase):
                 "schema_version": "j1.source-windows.v1",
                 "plan_id": "fixture-tier-b",
                 "sampling": {
-                    "tier_b_metadata_schema_version": "m2-02.tier-b-row-metadata.v1",
                     "cluster_size_slots": 64,
+                    "seed": 20261113,
                 },
                 "windows": [{
                     "window_id": "sample-e741-c20",
@@ -127,17 +127,58 @@ class LocalRangeRuntimeTests(unittest.TestCase):
                     "start_slot": 320113280,
                     "end_slot_exclusive": 320113344,
                     "source_config": str(source_config.resolve()),
-                    "cluster_id": "tier-b:e741:c20",
                     "sampling_cluster_id": "tier-b:e741:c20",
                     "sampling_probability": 0.01,
-                    "epoch_inclusion_probability": 0.1,
-                    "cluster_inclusion_probability": 0.1,
-                    "is_buffer": False,
                 }],
             }), encoding="utf-8")
             plan_path = root / "job-plan.json"
             plan_ranges(source_plan, plan_path, unit_slots=10000, max_ranges=128)
             plan = read_json(plan_path)
+            plan_sha256 = plan["plan_sha256"]
+            sampling_manifest = root / "sampling-manifest.json"
+            selected_epochs = [{
+                "epoch": 741,
+                "stratum_id": "tier-b-time-q1",
+                "epoch_inclusion_probability": 0.1,
+                "selected_epoch_count_in_stratum": 1,
+                "frame_epoch_count_in_stratum": 10,
+                "cluster_inclusion_probability_given_epoch": 0.1,
+                "selected_cluster_count": 10,
+                "cluster_count_in_epoch": 100,
+                "overall_slot_inclusion_probability": 0.01,
+                "sampled_cluster_runs": [{
+                    "cluster_start_inclusive": 20,
+                    "cluster_end_exclusive": 21,
+                    "slot_start_inclusive": 320113280,
+                    "slot_end_exclusive": 320113344,
+                }],
+                "buffer_cluster_runs": [],
+            }]
+            selected_epochs.extend({
+                "epoch": 800 + index,
+                "stratum_id": "tier-b-time-q2",
+                "epoch_inclusion_probability": 0.1,
+                "selected_epoch_count_in_stratum": 1,
+                "frame_epoch_count_in_stratum": 10,
+                "cluster_inclusion_probability_given_epoch": 0.1,
+                "selected_cluster_count": 10,
+                "cluster_count_in_epoch": 100,
+                "overall_slot_inclusion_probability": 0.01,
+                "sampled_cluster_runs": [],
+                "buffer_cluster_runs": [],
+            } for index in range(39))
+            sampling_manifest.write_text(json.dumps({
+                "schema_version": "m2-02.tier-b-sampling.v1",
+                "sampling_design": {
+                    "seed": 20261113,
+                    "seed_namespace": "SolanaMEV-M2-02-v1",
+                    "cluster_size_slots": 64,
+                    "requested_epoch_count": 40,
+                    "cluster_fraction_within_selected_epoch": "0.10",
+                },
+                "selected_epochs": selected_epochs,
+            }), encoding="utf-8")
+            sampling_manifest_sha256 = sha256_file(sampling_manifest)
             unit, item = next(
                 (candidate_unit, candidate_range)
                 for candidate_unit in plan["units"]
@@ -149,16 +190,52 @@ class LocalRangeRuntimeTests(unittest.TestCase):
             )
             output_path = range_output_dir(data_root, plan["plan_sha256"], item)
 
+            with self.assertRaises(ValueError):
+                run_range(
+                    plan_path, "0" * 64, sampling_manifest,
+                    sampling_manifest_sha256, item["range_id"], data_root,
+                    max_attempts=2,
+                )
+            self.assertFalse(range_state_path.exists())
+            with self.assertRaises(ValueError):
+                run_range(
+                    plan_path, plan_sha256, sampling_manifest,
+                    "0" * 64, item["range_id"], data_root,
+                    max_attempts=2,
+                )
+            self.assertFalse(range_state_path.exists())
+
             with patch("j1_jobs.run_one_range", side_effect=RuntimeError("fixture retry")):
                 with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
-                    status = run_range(plan_path, item["range_id"], data_root, max_attempts=2)
+                    status = run_range(
+                        plan_path, plan_sha256, sampling_manifest,
+                        sampling_manifest_sha256, item["range_id"], data_root,
+                        max_attempts=2,
+                    )
             self.assertEqual(status, 2)
             checkpoint = read_json(range_state_path)
             self.assertEqual(checkpoint["status"], "retry")
             self.assertEqual(checkpoint["attempts"], 1)
+            self.assertEqual(checkpoint["tier_b_metadata_source"]["sampling_manifest_sha256"], sampling_manifest_sha256)
+            runtime_config_path = (
+                data_root / "raw" / "j1" / "configs" / f"plan={plan_sha256}" / f"{item['range_id']}.json"
+            )
+            runtime_config = read_json(runtime_config_path)
+            self.assertEqual(runtime_config["fetch_workers"], 1)
+            self.assertEqual(runtime_config["fetch_batch_size_slots"], 4)
+            self.assertEqual(runtime_config["tier_b_metadata"]["cluster_id"], "e741:c20")
+            self.assertEqual(
+                runtime_config["tier_b_metadata_source"]["sampling_manifest_sha256"],
+                sampling_manifest_sha256,
+            )
             self.assertFalse(output_path.exists())
 
             def complete_range(*args, **kwargs):
+                enriched_item = args[0]
+                self.assertEqual(enriched_item["cluster_id"], "e741:c20")
+                self.assertEqual(enriched_item["epoch_inclusion_probability"], 0.1)
+                self.assertEqual(enriched_item["cluster_inclusion_probability"], 0.1)
+                self.assertFalse(enriched_item["is_buffer"])
                 checkpoint = read_json(range_state_path)
                 output_path.mkdir(parents=True)
                 return {
@@ -171,7 +248,11 @@ class LocalRangeRuntimeTests(unittest.TestCase):
 
             with patch("j1_jobs.run_one_range", side_effect=complete_range):
                 with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
-                    status = run_range(plan_path, item["range_id"], data_root, max_attempts=2)
+                    status = run_range(
+                        plan_path, plan_sha256, sampling_manifest,
+                        sampling_manifest_sha256, item["range_id"], data_root,
+                        max_attempts=2,
+                    )
             self.assertEqual(status, 0)
             checkpoint = read_json(range_state_path)
             self.assertEqual(checkpoint["status"], "done")
@@ -187,7 +268,11 @@ class LocalRangeRuntimeTests(unittest.TestCase):
                 "rows": {},
             }) as run_mock:
                 with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
-                    status = run_range(plan_path, item["range_id"], data_root, max_attempts=2)
+                    status = run_range(
+                        plan_path, plan_sha256, sampling_manifest,
+                        sampling_manifest_sha256, item["range_id"], data_root,
+                        max_attempts=2,
+                    )
             self.assertEqual(status, 0)
             self.assertEqual(run_mock.call_count, 1)
             self.assertEqual(read_json(range_state_path)["attempts"], 2)
