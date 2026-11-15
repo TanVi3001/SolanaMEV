@@ -1,0 +1,118 @@
+{
+  "schema_version": "solanamev.s05_readiness.v1",
+  "checked_at_utc": "2026-11-15T04:20:48Z",
+  "overall_decision": "NO_GO_FULL_M2_COLLECTION",
+  "notion_status_change": false,
+  "read_only_scope": true,
+  "volumes": {
+    "C": {"filesystem": "NTFS", "total_bytes": 247578226688, "free_bytes": 99717120},
+    "D": {"filesystem": "NTFS", "total_bytes": 52596568064, "free_bytes": 22800986112},
+    "E": {"filesystem": "NTFS", "total_bytes": 102171144192, "free_bytes": 29312208896}
+  },
+  "current_local_footprint": {
+    "research_solana_data_raw_bytes": 3381619418,
+    "research_solana_data_derived_bytes": 6419224748,
+    "research_solana_data_tmp_bytes": 183120552,
+    "research_solana_data_analysis_bytes": 39524,
+    "research_solana_environment_build_bytes": 583759620,
+    "data_file_types": {
+      "car": {"files": 0, "bytes": 0},
+      "gzip": {"files": 3935, "bytes": 5496269285},
+      "parquet": {"files": 166, "bytes": 3721927342},
+      "sqlite3": {"files": 3, "bytes": 180338688},
+      "logs": {"files": 66, "bytes": 1868605}
+    },
+    "untracked_user_output_modified": false
+  },
+  "caches_and_temp": {
+    "UV_CACHE_DIR": "unset",
+    "uv_default_cache_volume": "C",
+    "uv_cache_bytes": 1407082612,
+    "pip_default_cache_volume": "C",
+    "pip_cache_bytes": 457413938,
+    "windows_TEMP": "C:\\TEMP",
+    "windows_TMP": "C:\\TEMP",
+    "environment_changed": false,
+    "cache_deleted": false
+  },
+  "wsl": {
+    "Ubuntu": {"state": "Running", "vhdx_bytes_on_C": 8356102144},
+    "SolMEVBuilder": {"state": "Stopped", "vhdx_bytes_on_E": 5682233344, "launch_inspection_result": "WSL/E_UNEXPECTED"},
+    "docker-desktop": {"state": "Stopped", "vhdx_bytes_on_C": 100663296},
+    "any_distro_moved_reset_unregistered_or_deleted": false
+  },
+  "apptainer": {
+    "existing_sif_path": "research/solana/environment/build/solmev.sif",
+    "existing_sif_bytes": 431628288,
+    "existing_sif_sha256": "97a5669c53f92e4b0897c2b9fcce547a05f4a724d26370759ad777195edaa834",
+    "rebuilt": false,
+    "cache_path_and_size": "UNKNOWN; stopped builder could not be inspected"
+  },
+  "current_memory": {
+    "total_bytes": 12578578432,
+    "free_bytes": 1049899008,
+    "prior_cached_replay_peak_rss_bytes": 1101008896,
+    "prior_planning_reserve_bytes": 2202017792,
+    "current_free_below_planning_reserve": true
+  },
+  "m1_05_measured_pilot": {
+    "pilot_slots": 2000,
+    "gzip_response_bytes": 1767291423,
+    "parquet_bytes": 1265436164,
+    "raw_plus_parquet_bytes": 3032727587,
+    "raw_plus_parquet_with_25pct_margin_bytes": 3790909484,
+    "fetch_elapsed_seconds": 4392.34,
+    "fetch_slots_per_minute": 27.32,
+    "cached_replay_elapsed_seconds": 949.15,
+    "cached_replay_cpu_seconds": 612.29,
+    "cached_replay_peak_rss_bytes": 1101008896,
+    "data_is_one_pilot_not_full_epoch_measurement": true
+  },
+  "m2_projection_bytes": {
+    "six_tier_a_parquet_with_margin": 2050006585680,
+    "six_tier_a_raw_plus_parquet_with_margin": 4913018690940,
+    "six_remote_tier_a_car_content_length_sum": 4445303523157,
+    "full_m2_raw_plus_parquet_one_copy_with_margin": 8188364484900,
+    "full_m2_raw_plus_parquet_with_one_backup_and_margin": 16376728969800,
+    "full_m2_parquet_only_one_copy_with_margin_conditional": 3416677642800,
+    "full_m2_parquet_only_with_one_backup_and_margin_conditional": 6833355285600,
+    "projections_are_linear_assumptions": true
+  },
+  "hpc": {
+    "vpn_adapters_connected": false,
+    "uit_account_access_verified": false,
+    "quota_scratch_slurm_partition_gres_mig_verified": false,
+    "hpc_job_submitted": false,
+    "public_docs_are_not_account_access_evidence": true
+  },
+  "google_drive": {
+    "previous_local_oauth_sync_manifest_entries": 594,
+    "previous_local_oauth_remote_verify_matches": 594,
+    "previous_local_oauth_duplicate_epoch_855_preserved": true,
+    "previous_reported_available_quota_bytes": 5489619526472,
+    "previous_quota_read_at_utc": "2026-11-15T03:24:00Z",
+    "current_connected_drive_plugin_folder_lookup": "HTTP 404",
+    "access_context_discrepancy_unresolved": true,
+    "backup_engine_excludes_car_parquet_raw_derived": true,
+    "m2_upload_attempted": false,
+    "scheduler_state": "Disabled"
+  },
+  "m2_storage": {
+    "old_faithful_remote_car_reference_possible": true,
+    "separate_m2_folder_access_verified": false,
+    "retention_policy_approved": false,
+    "dedicated_uploader_and_restore_path_ready": false,
+    "full_window_completeness_finalizer_ready": false
+  },
+  "actions_not_taken": [
+    "no full collection",
+    "no CAR or snapshot download",
+    "no HPC connection or job",
+    "no M2 Drive upload",
+    "no cache cleanup",
+    "no file or WSL movement/reset/unregister/deletion",
+    "no SIF rebuild",
+    "no Scheduler change",
+    "no task status change"
+  ]
+}

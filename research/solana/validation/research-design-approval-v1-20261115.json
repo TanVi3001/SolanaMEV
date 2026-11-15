@@ -1,0 +1,134 @@
+{
+  "schema_version": "solanamev.research_design_approval_v1.decision_sheet.v1",
+  "created_at_utc": "2026-11-15T04:20:48Z",
+  "record_status": "DRAFT_FOR_TECHNICAL_DECISION_NOT_APPROVED",
+  "scope": {
+    "research_questions": ["RQ1", "RQ2", "RQ3"],
+    "interventions": ["BAM", "SIMD-0525_SLOT_TIME_ALL_FOUR_STEPS", "ALPENGLOW"],
+    "scope_change": "NONE",
+    "selected_option": {
+      "BAM": null,
+      "SIMD-0525_SLOT_TIME": null,
+      "ALPENGLOW": null
+    },
+    "approval_owner": "Research group / GVHD technical decision owner",
+    "not_an_extra_administrative_gate": true
+  },
+  "sources": [
+    {
+      "name": "14 - SolanaMEV.pdf local copy",
+      "path_from_repo_parent": "../Paper/Solana_paper/14 - SolanaMEV.pdf",
+      "sha256": "0f2da64542d7f505b890a40c2c5e0dfe924a248cc7448832391ff4321768789e",
+      "size_bytes": 330572,
+      "git_tracked": false
+    },
+    {
+      "name": "14 - SolanaMEV.pdf connected Drive copy",
+      "path": "Google Drive reference library; exact file body read through connected Drive tool",
+      "size_bytes": 188809,
+      "byte_identity_with_local_copy": "NOT_ESTABLISHED"
+    },
+    {
+      "name": "14 - SolanaMEV(3).pdf exact filename",
+      "status": "NOT_FOUND_IN_PROJECT_WORKSPACE",
+      "note": "Available PDF copies contain the same title and RQ1-RQ3 core; compare if this suffix denotes a different revision."
+    },
+    {
+      "name": "todo.docx",
+      "path_from_repo_parent": "../todo.docx",
+      "sha256": "3e6d475ab6fd42c94f40111d0c9d7cf8c3a849030be4f9a27878e302ef45143c",
+      "size_bytes": 35409,
+      "git_tracked": false
+    },
+    {
+      "name": "protocol-timeline-20261113.json",
+      "path": "research/solana/validation/protocol-timeline-20261113.json",
+      "sha256": "555b3ed73040054de6d3e9738f01456e2e268c32152c6645e3f3059904bb7423"
+    },
+    {
+      "name": "research-window-proposal-20261114.json",
+      "path": "research/solana/validation/research-window-proposal-20261114.json",
+      "sha256": "e2a4f99c81c08d874ba3ac55b9fd609c5c77e50b6e7f1640c555a34161e25df5"
+    },
+    {
+      "name": "s01-window-design-independent-canonical-20261114.json",
+      "path": "research/solana/validation/evidence/s01-window-design-independent-canonical-20261114.json",
+      "sha256": "05a5a37aa822246b56195b0c39bd06948d06205fa95b7a192d59ef5d22c70124"
+    }
+  ],
+  "verified_facts": {
+    "simd_0525_effect_boundaries": [
+      {"slot_time_ms": 350, "gate_epoch": 1019, "gate_slot": 440208000, "effect_epoch": 1020, "effect_slot": 440640000},
+      {"slot_time_ms": 300, "gate_epoch": 1023, "gate_slot": 441936000, "effect_epoch": 1024, "effect_slot": 442368000},
+      {"slot_time_ms": 250, "gate_epoch": 1036, "gate_slot": 447552000, "effect_epoch": 1037, "effect_slot": 447984000},
+      {"slot_time_ms": 200, "gate_epoch": 1052, "gate_slot": 454464000, "effect_epoch": 1053, "effect_slot": 454896000}
+    ],
+    "alpenglow": {
+      "feature_gate_slot": 459648000,
+      "genesis_block_slot": 459652999,
+      "consensus_handoff_slot": 459653000,
+      "gate_to_handoff_slots": 5000
+    },
+    "bam": {
+      "announcement_date": "2025-09-25",
+      "candidate_epoch_from_date": 854,
+      "checked_panel_status_unknown": 699,
+      "checked_panel_status_observed": 0,
+      "client_label_observed": 552,
+      "network_wide_adoption_start": "UNKNOWN"
+    }
+  },
+  "candidate_designs_not_selected": {
+    "BAM": {
+      "candidate": "Staggered DiD by independently observed validator-level adoption; not-yet-treated controls; leader/epoch effects; retail split.",
+      "window": "UNKNOWN until first-treated rule and representative historical status coverage are verified.",
+      "selected_option": null,
+      "blocked_by": ["historical validator-level treatment timing", "representative status coverage", "control eligibility rule"]
+    },
+    "SIMD-0525_SLOT_TIME": {
+      "candidate": "Five-level dose-response across 400, 350, 300, 250 and 200 ms; consider four separate event contrasts as secondary.",
+      "adjacent_epoch_pairs": [[1019, 1020], [1023, 1024], [1036, 1037], [1052, 1053]],
+      "selected_option": null,
+      "all_four_steps_retained": true
+    },
+    "ALPENGLOW": {
+      "todo_event_study_epochs_inclusive": [1056, 1072],
+      "reference_relative_epoch": -1,
+      "existing_handoff_pilot_slots_inclusive_exclusive": [459652872, 459653128],
+      "e1064_mixed_epoch_handling_options": ["model_post_handoff_exposure_share", "exclude_e1064_from_clean_epoch_contrast_and_report_separately", "separate_slot_boundary_estimand"],
+      "selected_option": null
+    }
+  },
+  "outcome_candidates": {
+    "sandwich_rate": "sandwich events per 10000 eligible swaps",
+    "sniping": ["first-slot sniping share", "sniping latency"],
+    "market_ordering": ["tip distribution", "CU/priority-fee distribution"],
+    "retail_split": "candidate required by Todo; operational definition unresolved",
+    "rq3_replay": ["victim loss", "attacker profit", "added latency", "slippage/failure rate"]
+  },
+  "data_state": {
+    "m2_01_focal_epoch_metadata_preflights": [854, 1020, 1024, 1037, 1053, 1064],
+    "m2_01_full_tier_a_collected": false,
+    "m2_02_seed": 20261113,
+    "m2_02_selected_epoch_count": 40,
+    "m2_02_cluster_fraction_within_selected_epochs": 0.1,
+    "m2_02_overall_frame_slot_fraction": 0.011461318051575931,
+    "m2_02_alpenglow_event_epochs_selected": [1059, 1060, 1070, 1072],
+    "m2_02_alpenglow_event_epochs_total": 17,
+    "m2_02_full_parquet_collected": false,
+    "m2_03_complete_schedule_epochs": [1037, 1053, 1064],
+    "m2_03_missing_historical_schedule_epochs": [1020, 1024],
+    "m2_03_e1064_validblocks_slots": 430364,
+    "m2_03_e1064_old_faithful_slots": 430954,
+    "m2_03_e1064_old_faithful_only_slots": 590,
+    "m2_03_e1064_validblocks_only_slots": 0,
+    "m2_03_e1064_difference_explanation": "Unresolved; pagination gaps and duplicates ruled out in saved pages",
+    "m2_06_full_tier_a_b_qc": false,
+    "m2_06_full_dex_pool_denominator": false
+  },
+  "decision_status": "OPEN_TECHNICAL_INPUTS; no result or scope was changed",
+  "notes": [
+    "No full CAR collection, RPC call, HPC job, Drive upload or data deletion was performed for this decision sheet.",
+    "Candidate windows and estimands are not approved selections."
+  ]
+}
