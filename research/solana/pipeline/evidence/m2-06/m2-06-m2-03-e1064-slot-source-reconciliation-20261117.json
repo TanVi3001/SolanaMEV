@@ -1,0 +1,64 @@
+﻿{
+    "schema":  "solanamev.m2-06.e1064-slot-source-reconciliation.v1",
+    "created_at":  "2026-11-17T01:31:10.1092433+07:00",
+    "task":  "M2-06",
+    "evidence_type":  "Supplementary epoch-level source-coverage reconciliation; not a Parquet/Table 2 recomputation",
+    "scope":  {
+                  "epoch":  1064,
+                  "comparison":  "ValidBlocks full slot list vs Old Faithful index vs finalized Solana mainnet getBlocks",
+                  "validblocks_unique_slots":  430364,
+                  "old_faithful_indexed_block_slots":  430954,
+                  "old_faithful_only_difference_slots":  590,
+                  "contiguous_runs":  125,
+                  "overlap_with_M2_01_alpenglow_256_slot_pilot":  0
+              },
+    "independent_rpc":  {
+                            "endpoint":  "https://api.mainnet-beta.solana.com",
+                            "method":  "getBlocks",
+                            "commitment":  "finalized",
+                            "reported_floor":  0,
+                            "checked_runs":  125,
+                            "confirmed_target_slots":  590,
+                            "unlisted_targets":  0,
+                            "duplicate_slots":  0,
+                            "range_mismatches":  0,
+                            "status":  "PASS"
+                        },
+    "qc_interpretation":  {
+                              "classification":  "all 590 Old Faithful-only slots were returned as finalized confirmed block slots by Solana mainnet RPC",
+                              "skipped_slot_label":  "Do not classify these 590 as skipped",
+                              "validblocks_omission_cause":  "UNKNOWN; source/API coverage or internal filtering is not identified by this check"
+                          },
+    "table2_or_parquet_changed":  false,
+    "source_artifacts":  [
+                             {
+                                 "path":  "research/solana/pipeline/evidence/m2-03/validblocks-e1064-full-pagination-diff-20261114.csv",
+                                 "sha256":  "cebecf3abf048eabc69314280f0256108c0897d8ac0dc11fd528b039b5180455",
+                                 "sha256_sidecar":  "PASS",
+                                 "target_rows":  590
+                             },
+                             {
+                                 "path":  "research/solana/pipeline/evidence/m2-03/validblocks-e1064-full-pagination-independent-check-portable-20261114.json",
+                                 "sha256":  "0f2a1acb98d8438a88043e571bc039c6517ae6207deb7083f69a06bb95fa3a9e",
+                                 "sha256_sidecar":  "PASS"
+                             },
+                             {
+                                 "path":  "research/solana/pipeline/evidence/m2-03/validblocks-e1064-diff-runs-mainnet-rpc-20261117T011628.json",
+                                 "sha256":  "93899b23e42f0bbf6b03b9b0e062e97b1b5272f876b781808cdee190bc84a74c",
+                                 "sha256_sidecar":  "PASS"
+                             },
+                             {
+                                 "path":  "research/solana/pipeline/evidence/m2-03/validblocks-e1064-rpc-independent-check-20261117.json",
+                                 "sha256":  "2ba50dee47b578b947862f412eea6560368e9839902f15b439c9c4145dc90471",
+                                 "sha256_sidecar":  "PASS",
+                                 "status":  "PASS"
+                             }
+                         ],
+    "interpretation_limitations":  [
+                                       "getBlocks verifies finalized confirmed block slot indices only; this report contains no block or transaction payload.",
+                                       "This source audit covers the 590 difference slots, not all 432,000 epoch positions or Tier-A completeness.",
+                                       "The e1064 M2-01 pilot range is disjoint from these 590 slots; its existing Parquet/QC counts are unchanged.",
+                                       "Full Tier-A/Tier-B, complete DEX/pool denominator, and Dune export remain absent."
+                                   ],
+    "task_status":  "Chờ kiểm chứng"
+}

@@ -316,3 +316,18 @@ Two additional offline QC passes include the newly double-validated e1020 128-sl
 The e1020 result is not labelled Alpenglow and is not an approved causal window. On that range the decoder reports 52,715 candidates: 73 decoded, 52,629 unsupported, 11 failed, 0 unknown, and 2 out-of-scope; decoded rows have no missing pool or input/output mint. DEX/pool-universe coverage remains unassessed, full Tier-A/Tier-B data are absent, and no Dune export exists. M2-06 remains **Chờ kiểm chứng**.
 
 See [sequential validation report](m2-06-sequential-validation-20261114.md), SHA-256 `157ae6007e3f813ef34f9496bd9ba162799a57c031fdca3036d23df8e7496aa7`, and [machine-readable verification](m2-06-sequential-validation-20261114.json), SHA-256 `5a95c451ff12275c17d240353c373d12af4425da9a9f243429b6507cf6aa9752`. Run 1/Run 2 QC, Table 2, and DEX outputs are retained in separate evidence paths under this directory with SHA-256 sidecars. Raw block data and Parquets remain ignored under `research/solana/data/`.
+
+## Supplemental e1064 source-coverage QC — 2026-11-17
+
+The M2-03 e1064 pagination difference was checked against official Solana mainnet finalized `getBlocks`. The 590 Old Faithful-only slots form 125 contiguous ranges; all **590/590** were returned, with no duplicate, unlisted, or range-mismatch slots. These are confirmed block slots and must not be classified as skipped. This supplements source-coverage QC only; no Parquet, Table 2, decoder output, or row counts were changed because the disputed slots lie outside the existing 256-slot e1064 M2-01 pilot.
+
+The prior independent pagination audit counted 430,364 unique ValidBlocks slots and 430,954 Old Faithful indexed block slots. The new comparison establishes that the 590-slot gap is not a skipped-slot set. The internal ValidBlocks source/API omission cause remains unknown. `getBlocks` supplies slot indices, not transaction payloads or leader assignments.
+
+| Source/evidence | SHA-256 | Check |
+|---|---|---|
+| ValidBlocks/Old Faithful difference CSV | `cebecf3abf048eabc69314280f0256108c0897d8ac0dc11fd528b039b5180455` | 590 unique target rows |
+| M2-03 finalized RPC sweep | `93899b23e42f0bbf6b03b9b0e062e97b1b5272f876b781808cdee190bc84a74c` | 125/125 ranges; 590/590 confirmed slots |
+| M2-03 independent offline check | `2ba50dee47b578b947862f412eea6560368e9839902f15b439c9c4145dc90471` | PASS |
+| M2-06 source-reconciliation addendum | `8a171e96e23a1b74eacc517d776317fb8c508146f975bca3f68d80848224260d` | Python 3.11.9 independent recheck PASS |
+
+See [machine-readable M2-06 reconciliation](m2-06-m2-03-e1064-slot-source-reconciliation-20261117.json) and [M2-03 evidence details](../m2-03/README.md). M2-06 remains **Chờ kiểm chứng**: full Tier-A/Tier-B, complete DEX/pool denominators, and Dune export are absent. The original M2-06 Definition of Done and task status are unchanged.
