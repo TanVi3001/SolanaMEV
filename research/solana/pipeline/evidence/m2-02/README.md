@@ -175,3 +175,9 @@ Evidence:
 - [`m2-02-sequential-recheck-20261114.json`](m2-02-sequential-recheck-20261114.json), SHA-256 `c51f120b5243159096f31ae5614286d61f7fcbe08f2df1111c00bc502960e91b`.
 - Run 1 synthetic smoke, SHA-256 `093380233a94ab0c4d4aa8186e8ddb61392deff34e456c695aa53361b3998b69`; Run 2, SHA-256 `524e834333020722b1012e1129987b13ec482c9e81c988ed7f3ba5d93559e223`.
 - The JSON checksum sidecar was independently recomputed with Windows `Get-FileHash`; it matches the report SHA-256. Raw pilot Parquet and block data remain local and are not committed.
+
+## Independent frozen-manifest weight arithmetic — 2026-11-17
+
+A standard-library-only audit of the frozen manifest passed 9 arithmetic checks; a separate PowerShell calculation passed 47/47 read-back checks. Per-slot inverse-probability weights are 87 for each of the first three strata and 88 for the fourth. Applied to the 1,728,000 sampled slots, they reconstruct the 150,768,000-slot eligible frame exactly. The 2,955,840 buffer slots remain excluded from the sample denominator. This is design arithmetic, not evidence that the full 40-epoch Parquet was collected or passed QC; M2-02 remains **Chờ kiểm chứng**.
+
+See [`m2-02-manifest-weight-arithmetic-20261117.md`](m2-02-manifest-weight-arithmetic-20261117.md), [JSON report](m2-02-manifest-weight-arithmetic-20261117.json), and [independent audit script](../../audit_m2_02_sampling_weight_arithmetic.py). The report SHA-256 is recorded in its sidecar.
