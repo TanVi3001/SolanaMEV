@@ -260,3 +260,7 @@ M2-06's existing Alpenglow cross-report arithmetic report remains a bounded pilo
 ### Pipe source probe follow-up
 
 Pipe publishes a per-slot leader-performance endpoint with a no-key free tier, but the documented service uses plain HTTP. A read-only attempt was configured for two 16-slot ranges at e1020/e1024 without credentials. The command result was not captured by the tool and its process had exited by the next process check; HTTP status and payload are therefore unavailable. No response was saved, no source conclusion is drawn, and the attempt is not treated as independent verification. No retry was made. This leaves M2-03 unchanged at `Chờ kiểm chứng`.
+
+### Pipe endpoint timeout result
+
+A separately captured, no-credential GET to `http://186.233.184.235:8080/perf/leaders.json?epoch=1020` timed out at the 8-second client limit (`urllib.error.URLError: timed out`). No HTTP status/payload was received; zero response bytes were saved. This is endpoint unavailability within this bounded attempt, not evidence that the provider lacks historical data. No retry was made. Evidence: `research/solana/pipeline/evidence/m2-03/pipe-historical-leader-endpoint-probe-e1020-20261117.json`.

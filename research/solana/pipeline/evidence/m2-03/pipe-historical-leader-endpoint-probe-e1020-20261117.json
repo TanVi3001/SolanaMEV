@@ -1,0 +1,29 @@
+{
+  "data_effect": {
+    "chain_data_downloaded": false,
+    "files_overwritten": false,
+    "response_saved": false
+  },
+  "interpretation": "This endpoint did not return a captured response within the 8-second client timeout from this environment. It does not establish whether the provider has historical e1020 data or whether the endpoint would respond under another network path.",
+  "m2_03_status": "Chờ kiểm chứng",
+  "recorded_at_utc": "2026-11-16T20:49:04Z",
+  "request": {
+    "auth_header_sent": false,
+    "client": "Python standard-library urllib.request",
+    "method": "GET",
+    "response_size_cap_bytes": 1048576,
+    "timeout_seconds": 8,
+    "url": "http://186.233.184.235:8080/perf/leaders.json?epoch=1020"
+  },
+  "result": {
+    "error": "timed out",
+    "error_type": "URLError",
+    "http_status": null,
+    "response_body_received": false,
+    "response_bytes": 0,
+    "status": "REQUEST_ERROR"
+  },
+  "schema_version": "solanamev.m2_03.pipe_leader_endpoint_probe.v1",
+  "source_documentation": "https://pipe.network/solana/services/perf-stats",
+  "task": "M2-03"
+}

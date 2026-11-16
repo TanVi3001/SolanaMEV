@@ -700,3 +700,7 @@ A docs-only source audit found no directly accessible complete historical map fo
 ### Pipe endpoint attempt - outcome UNKNOWN
 
 Pipe documentation lists a per-slot `/perf/slots.json?from=<slot>&to=<slot>` endpoint and a no-key free tier. A bounded read-only attempt was configured for two 16-slot windows at e1020/e1024 with no Authorization header. The execution tool did not retain either HTTP status or response body; no response artifact or data rows were saved. Therefore historical availability and response semantics remain **UNKNOWN**, and this attempt is not counted as evidence or a PASS. No retry was made. Source docs: [Pipe service endpoint and access limits](https://pipe.network/solana/services/perf-stats).
+
+### Pipe historical endpoint check - timeout, 2026-11-17
+
+A single no-credential GET to Pipe's documented `/perf/leaders.json?epoch=1020` endpoint timed out at the 8-second client limit. No HTTP status or payload was received, and no response data was saved. This shows only that the endpoint did not respond in time from this environment; it does not prove that historical e1020 data is absent. No retry was made. See the [probe record](pipe-historical-leader-endpoint-probe-e1020-20261117.json) and SHA-256 sidecar.
