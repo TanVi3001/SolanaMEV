@@ -138,3 +138,53 @@ Vote + non-vote + unclassified transactions equal raw transactions on each side;
 This is a consistency check between two aggregate reports derived from the same pilot, not an independent raw-data or RPC validation. No Table 2, Parquet, manifest, or task status changed. M2-06 remains `Chờ kiểm chứng`; full Tier-A/B, a complete DEX/pool denominator, and Dune export remain missing.
 
 Evidence and reproduction: `research/solana/pipeline/evidence/m2-06/m2-06-alpenglow-vote-summary-crosscheck-20261117.{py,json,md}`.
+
+## M2 overnight continuation — 2026-11-17 (M2-03 audit, M2-01 offline check)
+
+### Priority 1 — M2-03 leader mapping audit
+
+Audited the current repository head (`a5f80ef`) and the latest M2-03 evidence, including the ValidBlocks pagination audit (`25d7e3c`), finalized-RPC reconciliation (`4280630`), historical source screen (`2f4c4ad`), and predecessor-sidecar alias check (`7eea72c`). The existing evidence already resolves that all 590 Old Faithful-only e1064 slots are finalized produced-block slots (590/590 in 125/125 ranges); it does not identify why the ValidBlocks listing omits them. The source screen and metadata alias check also already test the small public-source options relevant to e1020/e1024. The historic `epoch_stakes` reconstruction route requires snapshots larger than 110 GB each, so no new source call, download, or pagination rerun was justified under the current limits.
+
+**M2-03 remains `Chờ kiểm chứng`.** The e1020/e1024 vintage-correct leader maps and complete selected-frame mapping are still missing. The 590-slot source omission cause remains unknown. No evidence or task status was overwritten.
+
+### M2-01 — offline transaction ordering, provenance and schema check
+
+Used only the existing e1064 pilot Parquets, manifest, QC and tracked input hashes. Run 1 and a repeat run both passed **15/15** checks in the existing pinned SIF (Python 3.11.18, PyArrow 26.0.1, DuckDB 2.0.0). The JSON and Markdown outputs were byte-identical on the repeat run. A separate DuckDB-only script passed **7/7** checks and read the same Parquet SHA-256 values; its repeated output was also byte-identical. The existing SIF SHA-256 remains `97a5669c53f92e4b0897c2b9fcce547a05f4a724d26370759ad777195edaa834`.
+
+| Measure | Verified result |
+|---|---:|
+| Range / requested slot rows | e1064 `[459652872,459653128)` / 256 |
+| Produced blocks / indexed skips / fetch errors | 244 / 12 / 0 |
+| Transactions / unique signatures | 173,485 / 173,485 |
+| Successful / failed / unknown | 143,518 / 29,967 / 0 |
+| Per-slot `tx_index` sequence violations | 0 |
+| Transaction block-group reentries | 0 |
+| Slot/QC/provenance mismatches | 0 / 0 / 0 |
+| Input checksum bundle | 9/9 matched |
+
+The first checker version incorrectly required global ascending `(slot, tx_index)` physical order and marked 78 transitions as failures. Source review showed `run_pilot.py` writes each completed block synchronously but consumes fetch futures using `concurrent.futures.as_completed`; global block-group order therefore follows completion order. The corrected audit treats 78 descending group transitions as descriptive/expected and validates each group's transaction order, one-time grouping, counts and provenance instead. No row-order defect remains in the saved pilot. The saved Parquet schema is 1.0.0 and current `schemas.py` is 1.1.0; all fields/types used here match, and metadata was not modified.
+
+This is an in-scope PASS for integrity of the existing bounded pilot only. **M2-01 remains `Chờ kiểm chứng`**: there is no complete approved Tier-A dataset or full-window completeness/provenance report. No collection, RPC, CAR, or HPC job was run.
+
+Evidence files:
+
+- `research/solana/pipeline/evidence/m2-01/m2-01-transaction-order-audit-20261117.py`
+- `research/solana/pipeline/evidence/m2-01/m2-01-transaction-order-audit-20261117.{json,md}`
+- `research/solana/pipeline/evidence/m2-01/m2-01-transaction-order-independent-duckdb-20261117.py`
+- `research/solana/pipeline/evidence/m2-01/m2-01-transaction-order-independent-duckdb-20261117.json`
+- `research/solana/pipeline/evidence/m2-01/m2-01-transaction-order-audit-20261117.SHA256SUMS.txt` (repository-relative hashes for all five artifacts)
+
+Reproduction order is documented in the M2-01 report: run the independent DuckDB script, then the PyArrow/DuckDB audit in the existing pinned SIF. Both commands read the saved pilot only and write compact reports to the evidence directory.
+
+### M2 status and remaining blockers
+
+| Subtask | Status | Current acceptance gap |
+|---|---|---|
+| M2-01 | `Chờ kiểm chứng` | Full approved Tier-A windows and dataset completeness/provenance report absent; durable dataset storage remains unresolved. |
+| M2-02 | `Chờ kiểm chứng` | Frozen sampling arithmetic and bounded pilot exist; complete 40-epoch Tier-B Parquet/QC absent. |
+| M2-03 | `Chờ kiểm chứng` | e1020/e1024 leader mapping and full selected-frame mapping absent; 590-slot ValidBlocks omission cause unknown. |
+| M2-04 | `Hoàn thành` | Existing accepted scope unchanged. |
+| M2-05 | `Hoàn thành` | Existing accepted local J1 scope unchanged. |
+| M2-06 | `Chờ kiểm chứng` | Full Tier-A/B QC and complete DEX/pool denominator absent; latest cross-report check covers only the bounded pilot. |
+
+**M2 remains 2/6 complete; full M2 acceptance is NO-GO.** No M2-02/M2-06 PASS-only checks were rerun, no sampling manifest or DoD was changed, and no HPC workload was run. The current safe local evidence has reached its limit: material progress requires a small historical leader-map source, approved Tier-A inputs plus a durable storage destination, or the already-frozen Tier-B collection path with verified resources.

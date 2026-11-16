@@ -1,0 +1,88 @@
+{
+  "checks": {
+    "physical_block_groups_preserve_transaction_order": {
+      "detail": {
+        "group_start_index_errors": 0,
+        "physical_groups": 244,
+        "unique_slots": 244,
+        "within_group_order_errors": 0
+      },
+      "status": "PASS"
+    },
+    "slot_rows_unique_and_cover_pilot_range": {
+      "detail": {
+        "max_slot": 459653127,
+        "min_slot": 459652872,
+        "rows": 256,
+        "unique_slots": 256
+      },
+      "status": "PASS"
+    },
+    "slot_status_counts": {
+      "detail": {
+        "fetch_errors": 0,
+        "present": 244,
+        "skipped": 12
+      },
+      "status": "PASS"
+    },
+    "transaction_counts_and_statuses_match_slots": {
+      "detail": {
+        "mismatching_slot_rows": 0
+      },
+      "status": "PASS"
+    },
+    "transaction_indices_contiguous_per_slot": {
+      "detail": {
+        "violations": 0
+      },
+      "status": "PASS"
+    },
+    "transaction_to_slot_provenance_matches": {
+      "detail": {
+        "mismatching_rows": 0
+      },
+      "status": "PASS"
+    },
+    "transaction_totals_and_statuses": {
+      "detail": {
+        "empty_signatures": 0,
+        "failed": 29967,
+        "rows": 173485,
+        "success": 143518,
+        "unique_signatures": 173485,
+        "unknown": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "counts": {
+    "descending_slot_group_transitions": 78,
+    "failed": 29967,
+    "physical_block_groups": 244,
+    "produced_blocks": 244,
+    "skipped_slots": 12,
+    "slots_rows": 256,
+    "success": 143518,
+    "transactions": 173485,
+    "unique_slots": 256,
+    "unknown": 0
+  },
+  "inputs": {
+    "slots_parquet": {
+      "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/slots.parquet",
+      "sha256": "3691e53bb29e5d093d40aa2e72f97ffc4d8a0d0c4120e8a96c78300952094ae3"
+    },
+    "transactions_parquet": {
+      "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/transactions.parquet",
+      "sha256": "d2b01fe12b731c52022e9df6fc264cfa2ad61a71d233eeadcc1e3a340f82df02"
+    }
+  },
+  "method": "Standalone DuckDB SQL; does not import the PyArrow audit implementation.",
+  "runtime": {
+    "duckdb": "2.0.0",
+    "memory_limit": "512MB"
+  },
+  "schema": "solanamev.m2-01.duckdb-independent-check.v1",
+  "status": "PASS"
+}

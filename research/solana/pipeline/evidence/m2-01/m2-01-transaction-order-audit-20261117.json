@@ -1,0 +1,302 @@
+{
+  "audit_date": "2026-11-17",
+  "checks": {
+    "all_transactions_map_to_present_slots": {
+      "detail": {
+        "violations": 0
+      },
+      "status": "PASS"
+    },
+    "independent_duckdb_parquet_aggregation_matches_pyarrow": {
+      "detail": {
+        "failed": 29967,
+        "group_start_index_errors": 0,
+        "non_contiguous_index_rows": 0,
+        "per_slot_qc_mismatches": 0,
+        "physical_block_groups": 244,
+        "produced_slots_with_transactions": 244,
+        "rows": 173485,
+        "success": 143518,
+        "unique_signatures": 173485,
+        "unique_slots_with_transactions": 244,
+        "unknown": 0,
+        "within_group_physical_index_errors": 0
+      },
+      "status": "PASS"
+    },
+    "manifest_is_complete_expected_e1064_range": {
+      "detail": {
+        "end_exclusive": 459653128,
+        "epoch": 1064,
+        "start_inclusive": 459652872,
+        "status": "complete"
+      },
+      "status": "PASS"
+    },
+    "per_slot_counts_and_statuses_match_slots_parquet": {
+      "detail": {
+        "first_mismatches": [],
+        "mismatch_count": 0
+      },
+      "status": "PASS"
+    },
+    "pilot_schema_1_0_vs_current_1_1_drift_explicit": {
+      "detail": {
+        "current_schema_version": "1.1.0",
+        "metadata_modified": false,
+        "pilot_schema_versions": [
+          "1.0.0"
+        ]
+      },
+      "status": "PASS"
+    },
+    "signatures_non_null_and_unique": {
+      "detail": {
+        "duplicates": 0,
+        "missing": 0,
+        "rows": 173485,
+        "unique_signatures": 173485
+      },
+      "status": "PASS"
+    },
+    "slot_status_and_fetch_error_counts_match_qc": {
+      "detail": {
+        "fetch_errors": 0,
+        "statuses": {
+          "present": 244,
+          "skipped": 12
+        }
+      },
+      "status": "PASS"
+    },
+    "slots_cover_256_unique_contiguous_requested_slots": {
+      "detail": {
+        "expected_rows": 256,
+        "physical_order_note": "Slot rows are emitted when concurrent fetches complete, so physical row order is not a coverage invariant.",
+        "physical_rows_sorted": false,
+        "rows": 256,
+        "unique_slots": 256
+      },
+      "status": "PASS"
+    },
+    "standalone_duckdb_independent_check_7_of_7_matches_input_hashes": {
+      "detail": {
+        "checks_passed": 7,
+        "checks_total": 7,
+        "input_hashes_match": true,
+        "status": "PASS"
+      },
+      "status": "PASS"
+    },
+    "tracked_input_checksums_9_of_9": {
+      "detail": {
+        "listed": 9,
+        "matched": 9
+      },
+      "status": "PASS"
+    },
+    "transaction_indices_are_contiguous_from_zero_per_slot": {
+      "detail": {
+        "per_slot_counts_checked": 244,
+        "violations": 0
+      },
+      "status": "PASS"
+    },
+    "transaction_raw_response_and_car_provenance_match_slot_rows": {
+      "detail": {
+        "manifest_car_cid": "bafyreiac5urygqw2fxcme5huqbqm2ndwc7uy6rkyf4uwxzuw6jnorawkeu",
+        "mismatches": 0
+      },
+      "status": "PASS"
+    },
+    "transaction_rows_and_status_totals_match_qc": {
+      "detail": {
+        "failed": 29967,
+        "qc_transaction_count": 173485,
+        "rows": 173485,
+        "slot_summary_failed": 29967,
+        "slot_summary_success": 143518,
+        "success": 143518,
+        "unknown": 0
+      },
+      "status": "PASS"
+    },
+    "transaction_rows_are_grouped_once_per_block": {
+      "detail": {
+        "interpretation": "Descending slot transitions are expected because run_pilot.py consumes concurrent futures with as_completed; transaction order is validated within each block group.",
+        "non_monotonic_block_group_transitions": 78,
+        "reentered_block_groups": 0,
+        "slots_with_transactions": 244,
+        "unique_block_groups": 244
+      },
+      "status": "PASS"
+    },
+    "used_parquet_fields_match_expected_types": {
+      "detail": {
+        "slots": {
+          "mismatches": {},
+          "required_fields_checked": 6,
+          "schema_version": "1.0.0"
+        },
+        "transactions": {
+          "mismatches": {},
+          "required_fields_checked": 8,
+          "schema_version": "1.0.0"
+        }
+      },
+      "status": "PASS"
+    }
+  },
+  "counts": {
+    "block_group_reentries": 0,
+    "epoch": 1064,
+    "failed": 29967,
+    "fetch_errors": 0,
+    "index_sequence_violations": 0,
+    "non_monotonic_block_group_transitions": 78,
+    "produced_blocks": 244,
+    "requested_slots": 256,
+    "skipped_slots": 12,
+    "slot_end_exclusive": 459653128,
+    "slot_provenance_mismatches": 0,
+    "slot_start_inclusive": 459652872,
+    "success": 143518,
+    "transactions": 173485,
+    "unique_signatures": 173485,
+    "unknown": 0
+  },
+  "first_issue": null,
+  "inputs": {
+    "manifest": {
+      "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/manifest.json",
+      "schema_version": "1.0.0",
+      "sha256": "963d28c5c962e4ddb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1"
+    },
+    "parquet_sha256": {
+      "slots.parquet": "3691e53bb29e5d093d40aa2e72f97ffc4d8a0d0c4120e8a96c78300952094ae3",
+      "transactions.parquet": "d2b01fe12b731c52022e9df6fc264cfa2ad61a71d233eeadcc1e3a340f82df02"
+    },
+    "pilot_source": {
+      "car_cid": "bafyreiac5urygqw2fxcme5huqbqm2ndwc7uy6rkyf4uwxzuw6jnorawkeu",
+      "faithful_cli_version": "v0.7.34",
+      "full_car_sha256_recomputed_locally": false,
+      "published_car_sha256": "c06e9014ae1c4ba04d85902ddcdbe9da1fb95223f8efd07bf988ab58960f2901"
+    },
+    "qc": {
+      "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/qc.json",
+      "schema_version": "1.0.0",
+      "sha256": "5e3a5460a6078043c3a20b64593bf425d89ec99715d88be75d400c7d1e8dcce3"
+    },
+    "run_dir": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z",
+    "standalone_duckdb_check": {
+      "checks_passed": 7,
+      "checks_total": 7,
+      "path": "research/solana/pipeline/evidence/m2-01/m2-01-transaction-order-independent-duckdb-20261117.json",
+      "sha256": "3508de09eabfc432fff7a9968561475cdcdedea18c6b7321e23df57758c61fe8",
+      "status": "PASS"
+    },
+    "tracked_input_checksum_manifest": {
+      "all_match": true,
+      "entries": [
+        {
+          "actual_sha256": "963d28c5c962e4ddb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1",
+          "expected_sha256": "963d28c5c962e4ddb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1",
+          "match": true,
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/manifest.json"
+        },
+        {
+          "actual_sha256": "5e3a5460a6078043c3a20b64593bf425d89ec99715d88be75d400c7d1e8dcce3",
+          "expected_sha256": "5e3a5460a6078043c3a20b64593bf425d89ec99715d88be75d400c7d1e8dcce3",
+          "match": true,
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/qc.json"
+        },
+        {
+          "actual_sha256": "3691e53bb29e5d093d40aa2e72f97ffc4d8a0d0c4120e8a96c78300952094ae3",
+          "expected_sha256": "3691e53bb29e5d093d40aa2e72f97ffc4d8a0d0c4120e8a96c78300952094ae3",
+          "match": true,
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/slots.parquet"
+        },
+        {
+          "actual_sha256": "d2b01fe12b731c52022e9df6fc264cfa2ad61a71d233eeadcc1e3a340f82df02",
+          "expected_sha256": "d2b01fe12b731c52022e9df6fc264cfa2ad61a71d233eeadcc1e3a340f82df02",
+          "match": true,
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/transactions.parquet"
+        },
+        {
+          "actual_sha256": "84693c117412983d7c11e4810fb73a67b3a9dad2b77584ead41089a9fc704ada",
+          "expected_sha256": "84693c117412983d7c11e4810fb73a67b3a9dad2b77584ead41089a9fc704ada",
+          "match": true,
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/instructions.parquet"
+        },
+        {
+          "actual_sha256": "bf21939268b33e08ff28ce3162560318b7173f561a7d379c2242ffe91e0f2ea1",
+          "expected_sha256": "bf21939268b33e08ff28ce3162560318b7173f561a7d379c2242ffe91e0f2ea1",
+          "match": true,
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/swaps.parquet"
+        },
+        {
+          "actual_sha256": "fa94c6ee2b245bed7b3fb3ffd648e8bd43e55707607b692455c7c4e9ddd45c35",
+          "expected_sha256": "fa94c6ee2b245bed7b3fb3ffd648e8bd43e55707607b692455c7c4e9ddd45c35",
+          "match": true,
+          "path": "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/errors.parquet"
+        },
+        {
+          "actual_sha256": "302ca667f1db427740dd13861eee304772df2e29699ac4cd743ecab27d99aa4f",
+          "expected_sha256": "302ca667f1db427740dd13861eee304772df2e29699ac4cd743ecab27d99aa4f",
+          "match": true,
+          "path": "research/solana/pipeline/schemas.py"
+        },
+        {
+          "actual_sha256": "1b2acdd4d7cfc42b5bff264dd66c05afd9c93aab651f43220d50ebddf0bab6b8",
+          "expected_sha256": "1b2acdd4d7cfc42b5bff264dd66c05afd9c93aab651f43220d50ebddf0bab6b8",
+          "match": true,
+          "path": "research/solana/pipeline/run_pilot.py"
+        }
+      ],
+      "listed_count": 9,
+      "manifest_path": "research/solana/pipeline/evidence/m2-01/alpenglow-vote-decomposition/INPUT_SHA256SUMS.txt",
+      "manifest_sha256": "0a031f209e456bdaf9f55e7bd050f94a48f918c8ef987204b0cfec07cc8692a8",
+      "matched_count": 9
+    }
+  },
+  "limitations": [
+    "This is a bounded 256-slot Alpenglow feasibility pilot, not full Tier A or a complete M2 sample.",
+    "The check validates ordering and provenance inside saved Parquet and its linked slot table; it does not recompute transaction parsing from raw block payloads.",
+    "The published whole-epoch CAR SHA-256 is recorded but was not recomputed locally; no CAR body was downloaded.",
+    "The event window remains pilot evidence and is not a causal estimate or approved full-epoch collection manifest."
+  ],
+  "operation": "Read existing slots.parquet and transactions.parquet with pinned PyArrow, then independently aggregate the same Parquets with DuckDB; no collection or network calls.",
+  "remaining_dod_gaps": [
+    "Full Tier-A windows and completeness report are absent.",
+    "M2-01 remains Ch\u1edd ki\u1ec3m ch\u1ee9ng; S-01 windows/estimands and long-term data storage conditions remain open."
+  ],
+  "runtime": {
+    "duckdb": "2.0.0",
+    "pyarrow": "26.0.1",
+    "python": "3.11.18",
+    "sif_sha256": "97a5669c53f92e4b0897c2b9fcce547a05f4a724d26370759ad777195edaa834"
+  },
+  "schema": "solanamev.m2-01.transaction-order-audit.v1",
+  "schema_compatibility": {
+    "current_schema_version": "1.1.0",
+    "fields_checked": {
+      "slots": {
+        "mismatches": {},
+        "required_fields_checked": 6,
+        "schema_version": "1.0.0"
+      },
+      "transactions": {
+        "mismatches": {},
+        "required_fields_checked": 8,
+        "schema_version": "1.0.0"
+      }
+    },
+    "metadata_was_modified": false,
+    "pilot_schema_version": [
+      "1.0.0"
+    ]
+  },
+  "scope": "Offline row-order, slot/QC reconciliation, input-checksum, schema-field, and cross-engine validation of the existing bounded e1064 pilot only.",
+  "status": "PASS",
+  "task": "M2-01"
+}
