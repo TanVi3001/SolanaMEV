@@ -120,3 +120,21 @@ S-01 still has no selected executable research-window/estimand decisions; BAM ad
 - No unit test suite, pilot, full pagination, collection, CAR download, or HPC job was rerun.
 
 **Stopping point:** the independent safe checks available from existing files and source metadata have been used. Further material M2 progress now requires a new bounded leader-mapping source for e1020/e1024, a verified long-term storage path and sufficient scratch, and finalized research-window inputs; no remaining local evidence operation would close a DoD without those inputs.
+
+## M2-06 offline cross-report follow-up — 2026-11-17
+
+A focused check compared the saved M2-01 vote/non-vote summary with the M2-06 quality-by-range row for the same e1064 bounded pilot. Run 1 and Run 2 both passed 17/17 checks and generated identical JSON/Markdown hashes; an independent PowerShell aggregation also passed.
+
+| Measure | M2-01 vote summary | M2-06 range QC | Result |
+|---|---:|---:|---|
+| Requested slots | 256 | 256 | Match |
+| Produced blocks | 244 | 244 | Match |
+| Absent slots | 12 | 12 | Match |
+| Fetch errors | 0 | 0 | Match |
+| Raw transactions | 173,485 | 173,485 | Match |
+
+Vote + non-vote + unclassified transactions equal raw transactions on each side; successful + failed transactions also equal each category total. PRE: 80,585 vote + 40,384 non-vote + 0 unclassified = 120,969. POST: 0 + 52,516 + 0 = 52,516. M2-06 `failed=140` is a decoder/QC failure count, not the same measure as 29,967 failed transactions in the vote summary.
+
+This is a consistency check between two aggregate reports derived from the same pilot, not an independent raw-data or RPC validation. No Table 2, Parquet, manifest, or task status changed. M2-06 remains `Chờ kiểm chứng`; full Tier-A/B, a complete DEX/pool denominator, and Dune export remain missing.
+
+Evidence and reproduction: `research/solana/pipeline/evidence/m2-06/m2-06-alpenglow-vote-summary-crosscheck-20261117.{py,json,md}`.

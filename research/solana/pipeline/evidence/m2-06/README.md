@@ -331,3 +331,17 @@ The prior independent pagination audit counted 430,364 unique ValidBlocks slots 
 | M2-06 source-reconciliation addendum | `8a171e96e23a1b74eacc517d776317fb8c508146f975bca3f68d80848224260d` | Python 3.11.9 independent recheck PASS |
 
 See [machine-readable M2-06 reconciliation](m2-06-m2-03-e1064-slot-source-reconciliation-20261117.json) and [M2-03 evidence details](../m2-03/README.md). M2-06 remains **Chờ kiểm chứng**: full Tier-A/Tier-B, complete DEX/pool denominators, and Dune export are absent. The original M2-06 Definition of Done and task status are unchanged.
+
+## Offline Alpenglow vote-summary cross-check — 2026-11-17
+
+A reproducible offline checker compares the M2-01 PRE/POST vote-decomposition summary with the M2-06 quality-by-range row for the same bounded e1064 pilot. The results agree on 256 requested slots, 244 produced blocks, 12 absent slots, zero fetch errors, and 173,485 raw transactions. All 17 arithmetic, row-consistency, and checksum checks pass; a second run produced byte-identical JSON and Markdown, and an independent PowerShell aggregation confirmed the slot/block/transaction totals and classification arithmetic.
+
+This is a cross-report consistency check, not an independent reread of Parquet, raw blocks, or RPC. No dataset, Table 2, or original M2-06 row was changed. The historical `manifest_digest_matches=false` remains recorded; the effective digest and erratum are verified. M2-06 stays **Chờ kiểm chứng** because full Tier-A/Tier-B data, the complete DEX/pool denominator, and a Dune export are still absent.
+
+Reproduce from the repository root with Python 3.11+:
+
+```bash
+python research/solana/pipeline/evidence/m2-06/m2-06-alpenglow-vote-summary-crosscheck-20261117.py
+```
+
+Evidence: `m2-06-alpenglow-vote-summary-crosscheck-20261117.py`, `.json`, and `.md`; each has an adjacent SHA-256 sidecar.

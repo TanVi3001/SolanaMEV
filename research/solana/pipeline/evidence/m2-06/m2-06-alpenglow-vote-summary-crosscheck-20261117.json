@@ -1,0 +1,159 @@
+{
+  "checks": {
+    "m2_01_and_m2_06_absent_slots_match": true,
+    "m2_01_and_m2_06_fetch_errors_match": true,
+    "m2_01_and_m2_06_produced_blocks_match": true,
+    "m2_01_and_m2_06_requested_slots_match": true,
+    "m2_01_and_m2_06_transaction_totals_match": true,
+    "m2_01_tracked_package_checksums_pass": true,
+    "m2_06_csv_sidecar_matches": true,
+    "m2_06_duplicate_signature_count_zero": true,
+    "m2_06_effective_manifest_digest_erratum_verified": true,
+    "m2_06_slot_index_qc_pass": true,
+    "no_fetch_errors": true,
+    "post_classifications_sum_to_raw": true,
+    "post_success_plus_failure_equals_raw": true,
+    "pre_classifications_sum_to_raw": true,
+    "pre_success_plus_failure_equals_raw": true,
+    "produced_and_absent_slots_partition_requested": true,
+    "requested_slots_partition_to_256": true
+  },
+  "counts": {
+    "by_side": {
+      "post": {
+        "failed_transactions": 20555,
+        "fetch_error_slots": 0,
+        "index_absent_slots": 8,
+        "legacy_vote_transactions": 0,
+        "non_vote_failure_rate_percent": 39.14045243,
+        "non_vote_transactions": 52516,
+        "produced_blocks": 120,
+        "raw_transactions": 52516,
+        "requested_slots": 128,
+        "successful_transactions": 31961,
+        "unclassified_transactions": 0
+      },
+      "pre": {
+        "failed_transactions": 9412,
+        "fetch_error_slots": 0,
+        "index_absent_slots": 4,
+        "legacy_vote_transactions": 80585,
+        "non_vote_failure_rate_percent": 23.07844691,
+        "non_vote_transactions": 40384,
+        "produced_blocks": 124,
+        "raw_transactions": 120969,
+        "requested_slots": 128,
+        "successful_transactions": 111557,
+        "unclassified_transactions": 0
+      }
+    },
+    "combined": {
+      "failed_transactions": 29967,
+      "fetch_error_slots": 0,
+      "index_absent_slots": 12,
+      "legacy_vote_transactions": 80585,
+      "non_vote_transactions": 92900,
+      "produced_blocks": 244,
+      "raw_transactions": 173485,
+      "requested_slots": 256,
+      "successful_transactions": 143518,
+      "unclassified_transactions": 0
+    },
+    "m2_06_quality_row": {
+      "decoded_swaps": 176,
+      "duplicate_signatures": 0,
+      "effective_manifest_digest_matches": true,
+      "failed_candidates": 140,
+      "instructions": 680831,
+      "manifest_digest_erratum_verified": true,
+      "original_manifest_digest_matches": false,
+      "parquet_files_verified": 5,
+      "registered_pool_or_curve_candidates": 60986
+    }
+  },
+  "inputs": {
+    "m2_01_package_checksums": {
+      "all_match": true,
+      "files": [
+        {
+          "actual_sha256": "c2341d993cdb082fc76c04774d22cfdad52f14c30bcd7ddb4e32607700847f19",
+          "expected_sha256": "c2341d993cdb082fc76c04774d22cfdad52f14c30bcd7ddb4e32607700847f19",
+          "match": true,
+          "path": "research/solana/pipeline/evidence/m2-01/alpenglow-vote-decomposition/README.md"
+        },
+        {
+          "actual_sha256": "406b417a9e71f6d96fb6ffd25fc1698be5bbe2f3a7ac124ea3326bcb761ac8de",
+          "expected_sha256": "406b417a9e71f6d96fb6ffd25fc1698be5bbe2f3a7ac124ea3326bcb761ac8de",
+          "match": true,
+          "path": "research/solana/pipeline/evidence/m2-01/alpenglow-vote-decomposition/alpenglow_vote_decomposition.py"
+        },
+        {
+          "actual_sha256": "5085e5ab809551e085262fd49f817cba13255e715147b9f4fb147e59f3adc827",
+          "expected_sha256": "5085e5ab809551e085262fd49f817cba13255e715147b9f4fb147e59f3adc827",
+          "match": true,
+          "path": "research/solana/pipeline/evidence/m2-01/alpenglow-vote-decomposition/prior_raw_aggregate_reference.json"
+        },
+        {
+          "actual_sha256": "26bbc3a99b9dfabe34adc3c729b5bb8727fc291c975127c7fcfc2851d6b3e5ce",
+          "expected_sha256": "26bbc3a99b9dfabe34adc3c729b5bb8727fc291c975127c7fcfc2851d6b3e5ce",
+          "match": true,
+          "path": "research/solana/pipeline/evidence/m2-01/alpenglow-vote-decomposition/alpenglow_vote_nonvote.md"
+        },
+        {
+          "actual_sha256": "a3814c57253ffa25c48109bb6edbeafe3c6d45af04c1df9683f4d9c0f45057bc",
+          "expected_sha256": "a3814c57253ffa25c48109bb6edbeafe3c6d45af04c1df9683f4d9c0f45057bc",
+          "match": true,
+          "path": "research/solana/pipeline/evidence/m2-01/alpenglow-vote-decomposition/alpenglow_vote_nonvote.json"
+        },
+        {
+          "actual_sha256": "25bac1f5d17a46cddfe142cbd19b0838ab17c1c1d50004896e87342f136ea7c5",
+          "expected_sha256": "25bac1f5d17a46cddfe142cbd19b0838ab17c1c1d50004896e87342f136ea7c5",
+          "match": true,
+          "path": "research/solana/pipeline/evidence/m2-01/alpenglow-vote-decomposition/alpenglow_vote_nonvote_summary.csv"
+        },
+        {
+          "actual_sha256": "0ea0793b81ef9a8ed2d992a0643bb0bd6bdadd107c0300ecb41d6fd087a09cc3",
+          "expected_sha256": "0ea0793b81ef9a8ed2d992a0643bb0bd6bdadd107c0300ecb41d6fd087a09cc3",
+          "match": true,
+          "path": "research/solana/pipeline/evidence/m2-01/alpenglow-vote-decomposition/alpenglow_vote_nonvote_by_slot.csv"
+        },
+        {
+          "actual_sha256": "c3181b77d0b40877b22808439fe6831fc4f68eb73c35bae3f8405384764da0fa",
+          "expected_sha256": "c3181b77d0b40877b22808439fe6831fc4f68eb73c35bae3f8405384764da0fa",
+          "match": true,
+          "path": "research/solana/pipeline/evidence/m2-01/alpenglow-vote-decomposition/alpenglow_vote_nonvote_errors.csv"
+        },
+        {
+          "actual_sha256": "0a031f209e456bdaf9f55e7bd050f94a48f918c8ef987204b0cfec07cc8692a8",
+          "expected_sha256": "0a031f209e456bdaf9f55e7bd050f94a48f918c8ef987204b0cfec07cc8692a8",
+          "match": true,
+          "path": "research/solana/pipeline/evidence/m2-01/alpenglow-vote-decomposition/INPUT_SHA256SUMS.txt"
+        }
+      ],
+      "listed_file_count": 9,
+      "matched_file_count": 9
+    },
+    "m2_01_summary": {
+      "path": "research/solana/pipeline/evidence/m2-01/alpenglow-vote-decomposition/alpenglow_vote_nonvote_summary.csv",
+      "sha256": "25bac1f5d17a46cddfe142cbd19b0838ab17c1c1d50004896e87342f136ea7c5"
+    },
+    "m2_06_range_csv": {
+      "path": "research/solana/pipeline/evidence/m2-06/m2-06-quality-by-range-20261114-m2-window-r2.csv",
+      "sha256": "6d9498b70ae158be88d339d1e25064b7fb2d9d4b3377ba39bda8d9910e5d8f8e",
+      "sidecar_match": true,
+      "sidecar_sha256": "6d9498b70ae158be88d339d1e25064b7fb2d9d4b3377ba39bda8d9910e5d8f8e"
+    },
+    "m2_06_range_id": "459652872-459653127"
+  },
+  "interpretation": [
+    "M2-01 and M2-06 agree on requested slots, produced blocks, absent slots, fetch errors, and raw transaction total.",
+    "This is a cross-report consistency check over tracked aggregate files, not an independent re-read of Parquet, raw blocks, or an external RPC source.",
+    "M2-06 failed=140 counts candidate decode/QC failures; it is not the same metric as M2-01 failed transactions (29,967 combined).",
+    "The historical manifest digest field remains false; the effective digest and documented erratum checks pass. No source metadata was changed.",
+    "Pilot remains bounded feasibility evidence; it does not complete Tier A or M2-01/M2-06 DoD."
+  ],
+  "schema": "solanamev.m2-06.alpenglow-vote-summary-crosscheck.v1",
+  "scope": "Cross-report arithmetic and tracked-file checksum check for the existing 256-slot e1064 Alpenglow pilot; no data collection or recomputation.",
+  "status": "PASS",
+  "task": "M2-06 supplementary offline QC"
+}
