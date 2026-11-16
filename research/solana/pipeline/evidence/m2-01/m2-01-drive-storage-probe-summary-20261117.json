@@ -1,0 +1,34 @@
+{
+  "schema_version": "solanamev.m2_01.drive_probe_sanitized_summary.v1",
+  "task": "M2-01",
+  "captured_at_utc": "2026-11-16T20:12:41Z",
+  "status": "PARTIAL_NOT_READY_FOR_DATASET_RETENTION",
+  "source_capture": {
+    "path": "research/solana/pipeline/evidence/m2-drive-storage/drive_storage_probe_result_v1.json",
+    "sha256": "2b45433405c70996453ee21c822d656832aaeb770f93c981f1ac37dde06224e1",
+    "bytes": 1796,
+    "tracked_in_git": false,
+    "note": "A sanitized summary is committed; the local source capture is intentionally excluded because it contains Drive identifiers and URLs."
+  },
+  "historical_synthetic_probe": {
+    "result": "PASS_FOR_TINY_SYNTHETIC_PROBE_ONLY",
+    "target_folder": "SolanaMEV-Backup/M2-Dataset",
+    "synthetic_payload_bytes": 183,
+    "folder_create_permission": "PASS",
+    "folder_created_in_probe": true,
+    "backup_account_identity_match": true,
+    "connector_profile_is_same_account": false,
+    "sha256_readback_match": true,
+    "provider_md5_match": true,
+    "research_data_or_parquet_uploaded": false,
+    "quota_scope": "The result covers only the 183-byte synthetic object; it does not establish capacity for Tier-A or Tier-B artifacts."
+  },
+  "credential_safety": {
+    "credential_material_may_have_been_exposed": true,
+    "future_uploads_held_until_rotation_and_reauthorization": true,
+    "fresh_oauth_reauthorization_confirmed": false,
+    "old_oauth_used_in_this_checkpoint": false,
+    "new_drive_call_made_in_this_checkpoint": false
+  },
+  "acceptance_interpretation": "The historical tiny write/read-back demonstrates limited path feasibility only. Current authorization, account-context consistency, and dataset-scale quota are not verified; do not upload research data or treat M2-01 storage as ready."
+}

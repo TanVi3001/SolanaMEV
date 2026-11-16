@@ -686,3 +686,13 @@ See [`past-validator-sidecar-alias-20261117.md`](past-validator-sidecar-alias-20
 and the [audit script](../../audit_m2_03_past_validator_alias.py). M2-03 remains
 `Chờ kiểm chứng`; e1020/e1024 historical leader maps and the ValidBlocks
 e1064 omission cause remain unresolved.
+
+## Historical `getLeaderSchedule` request-semantics audit — 2026-11-17
+
+An offline audit confirms that the saved official-mainnet R1/R2 probes used the documented numeric **slot** selector for e1020/e1024: slots 440,640,000 and 442,368,000, respectively. Both saved runs returned `NULL` for `getLeaderSchedule`; `getSlotLeaders` returned an RPC error that the epoch schedule was unavailable. The official docs define `null` as “requested epoch unavailable” for that RPC response, and explain that returned values are slot offsets from the epoch's first slot. This confirms the query shape was correct; it does not prove another archive source lacks the schedule. No new RPC call or data download was made.
+
+Run 1, Run 2, and the independent local checksum/read-back all passed. The verifier checks saved report sidecars and the source script's epoch-slot constants. See [`historical-getleaderschedule-query-audit-20261117.md`](historical-getleaderschedule-query-audit-20261117.md), [JSON](historical-getleaderschedule-query-audit-20261117.json), and [offline verifier](verify_historical_getleaderschedule_queries.py). Source semantics: [official Solana `getLeaderSchedule` documentation](https://solana.com/docs/rpc/http/getleaderschedule). The e1020/e1024 slot-to-leader maps and complete selected-frame mapping remain missing; M2-03 stays pending validation.
+
+### 2026-11-17 historical-source feasibility
+
+A docs-only source audit found no directly accessible complete historical map for e1020/e1024 among the reviewed interfaces. The Solana RPC's saved responses were null; ValidBlocks documents current-epoch schedules plus per-produced-block observations; validators.app documents per-validator epoch aggregates; Marinade's parser can reconstruct a schedule from snapshot epoch stakes but the reviewed repo page did not identify a public per-epoch artifact URL. No API call, credential, or chain data was used. Details: [`historical-leader-source-feasibility-20261117.md`](historical-leader-source-feasibility-20261117.md). The 590 Old Faithful-only e1064 slots remain confirmed produced blocks; the ValidBlocks omission cause remains unknown. M2-03 stays `Chờ kiểm chứng`.

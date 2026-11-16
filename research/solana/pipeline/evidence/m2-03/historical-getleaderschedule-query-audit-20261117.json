@@ -1,0 +1,153 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "e1020_run1_run2_semantics_match": true,
+    "e1024_run1_run2_semantics_match": true,
+    "official_documentation_source_recorded": true,
+    "probe_source_slot_constants_pass": true,
+    "run1_e1020_correct_slot_selector": true,
+    "run1_e1020_schedule_unavailable_response": true,
+    "run1_e1024_correct_slot_selector": true,
+    "run1_e1024_schedule_unavailable_response": true,
+    "run1_is_official_mainnet_rpc": true,
+    "run1_report_checksum_pass": true,
+    "run2_e1020_correct_slot_selector": true,
+    "run2_e1020_schedule_unavailable_response": true,
+    "run2_e1024_correct_slot_selector": true,
+    "run2_e1024_schedule_unavailable_response": true,
+    "run2_is_official_mainnet_rpc": true,
+    "run2_report_checksum_pass": true
+  },
+  "documentation": {
+    "interpretation": "The first numeric parameter selects the epoch containing that slot; null or omission selects the current epoch. A null result means the requested epoch is unavailable from that RPC response. Returned offsets are relative to the first slot of the epoch.",
+    "url": "https://solana.com/docs/rpc/http/getleaderschedule"
+  },
+  "downloaded_chain_data_bytes": 0,
+  "epochs": [
+    {
+      "epoch": 1020,
+      "first_slot": 440640000,
+      "runs": {
+        "run1": {
+          "getLeaderSchedule": {
+            "identity_count": 0,
+            "params": [
+              440640000,
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "status": "NULL"
+          },
+          "getSlotLeaders": {
+            "message": "Invalid slot range: leader schedule for epoch 1020 is unavailable",
+            "params": [
+              440640000,
+              16
+            ],
+            "status": "RPC_ERROR"
+          }
+        },
+        "run2": {
+          "getLeaderSchedule": {
+            "identity_count": 0,
+            "params": [
+              440640000,
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "status": "NULL"
+          },
+          "getSlotLeaders": {
+            "message": "Invalid slot range: leader schedule for epoch 1020 is unavailable",
+            "params": [
+              440640000,
+              16
+            ],
+            "status": "RPC_ERROR"
+          }
+        }
+      }
+    },
+    {
+      "epoch": 1024,
+      "first_slot": 442368000,
+      "runs": {
+        "run1": {
+          "getLeaderSchedule": {
+            "identity_count": 0,
+            "params": [
+              442368000,
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "status": "NULL"
+          },
+          "getSlotLeaders": {
+            "message": "Invalid slot range: leader schedule for epoch 1024 is unavailable",
+            "params": [
+              442368000,
+              16
+            ],
+            "status": "RPC_ERROR"
+          }
+        },
+        "run2": {
+          "getLeaderSchedule": {
+            "identity_count": 0,
+            "params": [
+              442368000,
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "status": "NULL"
+          },
+          "getSlotLeaders": {
+            "message": "Invalid slot range: leader schedule for epoch 1024 is unavailable",
+            "params": [
+              442368000,
+              16
+            ],
+            "status": "RPC_ERROR"
+          }
+        }
+      }
+    }
+  ],
+  "inputs": {
+    "probe_script": {
+      "path": "research/solana/pipeline/probe_m2_03_historical_rpc.py",
+      "sha256": "7db9fe488640f90d86bcf56aa15a0b27e216cffb75efa240baf78cda1e6a5946"
+    },
+    "run1": {
+      "actual_sha256": "ec691415a0825ef4db7e19c4572edb0610bf0919eed076fc3afc05e907ffe6b9",
+      "matches": true,
+      "path": "research/solana/pipeline/evidence/m2-03/historical-rpc-configured-r1-20261114.json",
+      "sidecar_names_file": true,
+      "sidecar_path": "research/solana/pipeline/evidence/m2-03/historical-rpc-configured-r1-20261114.json.sha256",
+      "sidecar_sha256": "ec691415a0825ef4db7e19c4572edb0610bf0919eed076fc3afc05e907ffe6b9"
+    },
+    "run2": {
+      "actual_sha256": "b0709e88d55b6171f198fc7135056db5f84fd4e1394661c039dc8cb392b47b87",
+      "matches": true,
+      "path": "research/solana/pipeline/evidence/m2-03/historical-rpc-configured-r2-20261114.json",
+      "sidecar_names_file": true,
+      "sidecar_path": "research/solana/pipeline/evidence/m2-03/historical-rpc-configured-r2-20261114.json.sha256",
+      "sidecar_sha256": "b0709e88d55b6171f198fc7135056db5f84fd4e1394661c039dc8cb392b47b87"
+    }
+  },
+  "interpretation": "Saved Run 1 and Run 2 used the documented historical slot selector correctly, but this public mainnet RPC did not provide e1020/e1024 schedules. This is not evidence that no historical schedule exists from another source.",
+  "m2_03_status_recommendation": "Chờ kiểm chứng",
+  "new_rpc_requests": 0,
+  "remaining_gaps": [
+    "Vintage-correct slot-to-leader mappings for e1020 and e1024.",
+    "Complete slot-to-leader mapping over the final M2 research frame.",
+    "Cause of the 590-slot ValidBlocks omission remains unknown, although finalized RPC confirms those slots have blocks."
+  ],
+  "schema_version": "solanamev.m2_03.historical_getleaderschedule_audit.v1",
+  "task": "M2-03",
+  "verification_mode": "offline_replay_of_saved_RPC_reports"
+}

@@ -181,3 +181,29 @@ Evidence:
 A standard-library-only audit of the frozen manifest passed 9 arithmetic checks; a separate PowerShell calculation passed 47/47 read-back checks. Per-slot inverse-probability weights are 87 for each of the first three strata and 88 for the fourth. Applied to the 1,728,000 sampled slots, they reconstruct the 150,768,000-slot eligible frame exactly. The 2,955,840 buffer slots remain excluded from the sample denominator. This is design arithmetic, not evidence that the full 40-epoch Parquet was collected or passed QC; M2-02 remains **Chờ kiểm chứng**.
 
 See [`m2-02-manifest-weight-arithmetic-20261117.md`](m2-02-manifest-weight-arithmetic-20261117.md), [JSON report](m2-02-manifest-weight-arithmetic-20261117.json), and [independent audit script](../../audit_m2_02_sampling_weight_arithmetic.py). The report SHA-256 is recorded in its sidecar.
+
+## Tier-B one-range preflight and local resource gate - 2026-11-17
+
+### Correction to the initial plan-hash comparison
+
+The first checkpoint compared the literal SHA-256 of the job-plan JSON file (`7c8a48e42bf496fabb8954bad5fed61f480ee5a5121f337d962bd455d536b04b`) with the frozen manifest's J1 `plan_sha256` (`5330cf8f104a94b96ea07ecb5dddaf6b1893cf41310b728b5084a44ef75cec6`). Those values use different definitions, so the reported plan mismatch was incorrect. The expected value is J1's canonical semantic hash, not a hash of the serialized JSON file. The plan was not modified.
+
+Run 1 passed `j1_jobs.validate_plan` and `enrich_sampled_tier_b_range` against the unchanged frozen manifest and source windows. Run 2 independently recomputed the canonical plan hash and range ID with Python standard library only. The independent sample/buffer/weight check passed 6/6; a separate Windows PowerShell hash/read-back matched all three literal file hashes. The exact sample range is `sample-e741-c00020`, epoch 741, `[320113280,320113344)`, 64 sampled slots, not a boundary buffer. Its J1 range ID is valid: `r-455441b9302193db`. The enrichment assigns `cluster_id=e741:c20`, `is_buffer=false`, epoch probability `10/87`, within-epoch cluster probability `0.1`, and overall sampling probability `0.01149425287356322`, without changing the frozen manifest.
+
+No output, checkpoint, or range lock exists for this range. No collection, CAR/RPC request, Drive upload, HPC/Slurm job, deletion, or overwrite was performed.
+
+### Resource gate
+
+At `2026-11-16T20:23:04Z`, E: had 27.282 GiB free and passed the 5 GiB minimum. C: had 1.881 GiB free and failed the conservative safety gate; free RAM was 1.876 GiB and failed the 2.05 GiB minimum. Process `TEMP` and `TMP` still pointed to `C:\TEMP`; the process-scoped E: helper exists. A repeated process scan excluding the checking PowerShell process found no active Solana ingest process.
+
+**Decision: NO-GO for ingest.** The plan and sampled range are verified; the local C:, RAM, and temporary-directory gates are not. Keep the exact frozen range unchanged, and do not run it until those resource checks pass and the retention destination is ready. M2-02 remains `pending verification`.
+
+Reproduce the frozen-input check with Python 3.11 after the git-ignored source-window and job-plan files are available locally. It is read-only and makes no RPC calls:
+
+```powershell
+py -3.11 -B research/solana/pipeline/evidence/m2-02/verify_tier_b_range_preflight.py
+```
+
+The verifier passed **9/9** checks twice with identical semantic JSON; a separate PowerShell SHA-256/read-back matched the manifest, source-window and job-plan file digests. It does not assess or override the separate resource gate.
+
+Machine-readable record: [`m2-02-tier-b-range-preflight-gate-20261117.json`](m2-02-tier-b-range-preflight-gate-20261117.json); its SHA-256 is in the sidecar. This correction supersedes the initial hash-mismatch interpretation and does not change the sampling seed, frame, buffers, weights, or DoD.

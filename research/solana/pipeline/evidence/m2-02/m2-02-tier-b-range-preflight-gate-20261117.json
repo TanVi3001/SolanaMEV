@@ -1,0 +1,99 @@
+{
+  "schema_version": "solanamev.m2_02.range_preflight_gate.v2",
+  "task": "M2-02",
+  "captured_at_utc": "2026-11-16T20:23:04.1727567Z",
+  "git_head_before_checkpoint": "32e8de317d63f47a3fbcd4f15dc91fd09d604a5c",
+  "status": "NO_GO_NO_INGEST",
+  "inputs": {
+    "frozen_manifest": {
+      "path": "research/solana/pipeline/evidence/m2-02/tier-b-sampling-manifest-20261113.json",
+      "expected_sha256": "365e3abc630f050cb4479fc4fdd1541c89ec193aba93316953e40061cc65024f",
+      "actual_sha256": "365e3abc630f050cb4479fc4fdd1541c89ec193aba93316953e40061cc65024f",
+      "match": true
+    },
+    "frozen_source_windows": {
+      "path": "research/solana/data/raw/m2-02/tier-b-source-windows.json",
+      "expected_sha256": "b14de7a0fbab358ef23d091a902609f7a51f7e0c2e0f991c8205b78c8ac39a62",
+      "actual_sha256": "b14de7a0fbab358ef23d091a902609f7a51f7e0c2e0f991c8205b78c8ac39a62",
+      "match": true
+    },
+    "job_plan": {
+      "path": "research/solana/data/raw/m2-02/tier-b-job-plan.json",
+      "literal_file_sha256": "7c8a48e42bf496fabb8954bad5fed61f480ee5a5121f337d962bd455d536b04b",
+      "semantic_sha256_algorithm": "SHA-256 of sorted compact UTF-8 JSON plus trailing LF after omitting plan_sha256 and created_at_utc",
+      "expected_semantic_sha256_from_frozen_manifest": "5330cf8f104a94b96ea07ecb5dddaf6b1893cf41310b728b5084a44ef75cec6b",
+      "recorded_semantic_sha256": "5330cf8f104a94b96ea07ecb5dddaf6b1893cf41310b728b5084a44ef75cec6b",
+      "j1_validator_semantic_sha256": "5330cf8f104a94b96ea07ecb5dddaf6b1893cf41310b728b5084a44ef75cec6b",
+      "independent_stdlib_semantic_sha256": "5330cf8f104a94b96ea07ecb5dddaf6b1893cf41310b728b5084a44ef75cec6b",
+      "semantic_match": true,
+      "literal_file_sha256_is_not_the_semantic_manifest_hash": true,
+      "interpretation": "The earlier mismatch claim compared a whole-file byte hash with the plan's canonical semantic hash. That comparison was invalid; the frozen job plan itself passes its J1 semantic validator and matches the manifest."
+    }
+  },
+  "target_window": {
+    "window_id": "sample-e741-c00020",
+    "cohort": "tier-b-sampled",
+    "sampling_cluster_id": "tier-b:e741:c20",
+    "epoch": 741,
+    "start_slot_inclusive": 320113280,
+    "end_slot_exclusive": 320113344,
+    "requested_slots": 64,
+    "stratum": "tier-b-time-q1",
+    "inclusion_probability": 0.01149425287356322,
+    "epoch_inclusion_probability": 0.11494252873563218,
+    "cluster_inclusion_probability_given_epoch": 0.1,
+    "is_boundary_buffer": false,
+    "range_id": "r-455441b9302193db",
+    "range_id_independently_recomputed": "r-455441b9302193db",
+    "source": "Hash-verified frozen source-windows input",
+    "matches_frozen_source_window": true,
+    "range_output_path": "research/solana/data/derived/j1_ranges/plan=5330cf8f104a94b96ea07ecb5dddaf6b1893cf41310b728b5084a44ef75cec6b/stratum=tier-b-time-q1/epoch=741/range=r-455441b9302193db",
+    "range_output_exists": false,
+    "checkpoint_path": "research/solana/data/raw/j1/checkpoints/plan=5330cf8f104a94b96ea07ecb5dddaf6b1893cf41310b728b5084a44ef75cec6b/r-455441b9302193db.json",
+    "checkpoint_exists": false,
+    "lock_exists": false
+  },
+  "validation": {
+    "run_1_project_j1_validator": "PASS",
+    "run_1_frozen_sample_enrichment": "PASS",
+    "run_2_independent_stdlib_recomputation": "PASS",
+    "tracked_offline_verifier": "research/solana/pipeline/evidence/m2-02/verify_tier_b_range_preflight.py",
+    "tracked_verifier_run_1_run_2": "PASS_IDENTICAL",
+    "tracked_verifier_check_count": 9,
+    "independent_sample_vs_buffer_and_weight_recomputation": "PASS_6_OF_6",
+    "independent_powershell_file_sha256_readback": "PASS",
+    "run_1_run_2_target_and_hash_semantics_match": true,
+    "range_output_checkpoint_lock_absence_independently_checked": true,
+    "result": "All recorded assertions passed"
+  },
+  "resource_snapshot": {
+    "measured_at_utc": "2026-11-16T20:23:04.1727567Z",
+    "C_free_bytes": 2020122624,
+    "C_free_gib": 1.881,
+    "C_gate": "FAIL_CONSERVATIVE_LOW_FREE_SPACE",
+    "E_free_bytes": 29293654016,
+    "E_free_gib": 27.282,
+    "E_gate": "PASS_5_GIB_MINIMUM",
+    "free_ram_bytes": 2014683136,
+    "free_ram_gib": 1.876,
+    "RAM_gate": "FAIL_BELOW_2.05_GIB_MINIMUM",
+    "TEMP": "C:\\TEMP",
+    "TMP": "C:\\TEMP",
+    "temp_gate": "FAIL_NOT_ROUTED_TO_E",
+    "process_scoped_environment_helper_exists": true,
+    "matching_local_ingest_process_count": 0
+  },
+  "operation": {
+    "collection_started": false,
+    "oldfaithful_or_rpc_called": false,
+    "hpc_or_slurm_used": false,
+    "drive_upload_started": false,
+    "data_deleted_or_overwritten": false,
+    "reason_codes": [
+      "C_LOW_FREE_SPACE",
+      "RAM_BELOW_MINIMUM",
+      "TEMP_TMP_ON_C"
+    ]
+  },
+  "remaining_action": "Keep the exact frozen range and plan unchanged. Before one local 64-slot run, repeat resource checks; require safe C: headroom, at least 2.05 GiB free RAM, TEMP/TMP redirected to E: using the process-scoped helper, no active ingest, and a verified storage/retention destination. No HPC or full collection is authorized here."
+}

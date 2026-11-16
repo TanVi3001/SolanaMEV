@@ -1,0 +1,45 @@
+{
+  "findings": {
+    "direct_public_complete_schedule_found": false,
+    "e1064_difference_590": "The existing independent finalized getBlocks evidence confirms all 590 Old Faithful-only slots are produced-block slots. They must not be labeled skipped. Why ValidBlocks omitted them remains UNKNOWN.",
+    "historical_epoch_maps_e1020_e1024": "BLOCKED: the tested public RPC saved responses are unavailable; reviewed public docs describe aggregate, current-only, or snapshot-reconstruction interfaces rather than a directly accessible exact historical map.",
+    "independent_provider_verification": "Not performed. No credentials were available or used; this was a documentation scope audit, not a live data query."
+  },
+  "m2_03_recommendation": "Chờ kiểm chứng",
+  "next_unlock_conditions": [
+    "An exact per-epoch leader-schedule artifact with provenance for e1020/e1024 from a trusted archive or snapshot publisher.",
+    "Or an authorized historical RPC that demonstrably returns schedules for both target epochs.",
+    "Or an approved, resource-bounded reconstruction path with vintage-correct epoch-stakes inputs and a pinned protocol implementation."
+  ],
+  "review_date": "2026-11-17",
+  "review_mode": "documentation-only public-source audit; no RPC/API calls, credentials, or chain data downloaded",
+  "schema_version": "solanamev.m2_03.historical_leader_source_feasibility.v1",
+  "sources": [
+    {
+      "documented_scope": "Returns a schedule for the epoch containing the supplied slot when the RPC has that schedule; the first argument is a slot selector and a null response indicates the requested schedule was unavailable from that RPC response.",
+      "fit_for_historical_e1020_e1024": "The saved project R1/R2 responses from api.mainnet-beta.solana.com are null for both epochs. This documents the tested endpoint response, not the absence of a schedule from every provider.",
+      "source_id": "solana_rpc_getLeaderSchedule",
+      "url": "https://solana.com/docs/rpc/http/getleaderschedule"
+    },
+    {
+      "classification": "not a complete slot-to-scheduled-leader source based on the published schema",
+      "documented_scope": "The /api/leader-schedule endpoint documents current-epoch leader slots for one validator. The /api/blocks-live endpoint documents per-block observations for a current or selected epoch.",
+      "fit_for_historical_e1020_e1024": "No documented endpoint in the reviewed API page supplies the complete scheduled leader for every historical slot, including slots with no produced block. Per-block observations cannot by themselves provide a schedule for absent slots.",
+      "source_id": "validblocks_dashboard_api",
+      "url": "https://dashboard.validblocks.com/api-docs"
+    },
+    {
+      "documented_scope": "The validator-block-history endpoint returns per-validator, per-epoch aggregates such as leader_slots, blocks_produced, and skipped_slots; the API examples require a token.",
+      "fit_for_historical_e1020_e1024": "Could support aggregate cross-checks if an authorized token is available, but the documented endpoint is not a per-slot schedule map and no token was used.",
+      "source_id": "validators_app_api",
+      "url": "https://www.validators.app/api-documentation"
+    },
+    {
+      "documented_scope": "The parser can reconstruct a per-slot leader-schedule.json from epoch_stakes in a Solana snapshot. The repository describes publication to a snapshot bucket as a separate pipeline responsibility.",
+      "fit_for_historical_e1020_e1024": "Potential reconstruction path only if a vintage-correct epoch-stakes snapshot or already-published per-epoch schedule artifact is available. The reviewed repository page did not identify a direct public artifact URL; obtaining a full snapshot is outside this run.",
+      "source_id": "marinade_solana_snapshot_parser",
+      "url": "https://github.com/marinade-finance/solana-snapshot-parser"
+    }
+  ],
+  "task": "M2-03"
+}
