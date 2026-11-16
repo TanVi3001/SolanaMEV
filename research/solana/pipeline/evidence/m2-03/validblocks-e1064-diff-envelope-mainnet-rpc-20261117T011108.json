@@ -1,0 +1,26 @@
+﻿{
+    "schema":  "solanamev.m2-03.public-rpc-range-audit.v1",
+    "observed_at":  "2026-11-17T01:10:23.1106359+07:00",
+    "repository_head":  "83a77e190d02545f8bc2ef186ca281834e0d3811",
+    "source":  "Solana mainnet public JSON-RPC",
+    "endpoint":  "https://api.mainnet-beta.solana.com",
+    "method":  "getBlocks",
+    "commitment":  "finalized",
+    "input_path":  "research/solana/pipeline/evidence/m2-03/validblocks-e1064-full-pagination-diff-20261114.csv",
+    "input_sha256":  "cebecf3abf048eabc69314280f0256108c0897d8ac0dc11fd528b039b5180455",
+    "scope":  {
+                  "epoch":  1064,
+                  "target_difference":  "old_faithful_only",
+                  "target_count":  590,
+                  "start_slot":  459653236,
+                  "end_slot_inclusive":  459740841,
+                  "requested_slot_span":  87606,
+                  "max_span_per_official_method":  500000
+              },
+    "floor_check_from_same_endpoint":  "getFirstAvailableBlock returned 0 immediately before this query; see validblocks-largest-oldfaithful-only-run-mainnet-rpc-20261117T010910.json",
+    "retry_policy":  "One getBlocks request; no retries.",
+    "result":  {
+                   "status":  "TRANSPORT_OR_VALIDATION_ERROR",
+                   "error":  "The operation has timed out"
+               }
+}

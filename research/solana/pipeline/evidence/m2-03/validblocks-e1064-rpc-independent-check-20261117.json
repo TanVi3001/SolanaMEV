@@ -1,0 +1,43 @@
+{
+  "schema": "solanamev.m2-03.validblocks-diff-rpc-independent-check.v1",
+  "checked_at": "2026-11-16T18:22:03.733886+00:00",
+  "inputs": {
+    "diff_path": "research/solana/pipeline/evidence/m2-03/validblocks-e1064-full-pagination-diff-20261114.csv",
+    "diff_sha256": "cebecf3abf048eabc69314280f0256108c0897d8ac0dc11fd528b039b5180455",
+    "rpc_report_path": "research/solana/pipeline/evidence/m2-03/validblocks-e1064-diff-runs-mainnet-rpc-20261117T011628.json",
+    "rpc_report_sha256": "93899b23e42f0bbf6b03b9b0e062e97b1b5272f876b781808cdee190bc84a74c",
+    "rpc_report_repository_head": "83a77e190d02545f8bc2ef186ca281834e0d3811"
+  },
+  "scope": {
+    "epoch": 1064,
+    "difference_type": "old_faithful_only",
+    "target_slots": 590,
+    "contiguous_runs": 125,
+    "rpc_run_records": 125,
+    "unique_rpc_slots": 590
+  },
+  "checks": {
+    "diff_sha256_sidecar": true,
+    "rpc_report_sha256_sidecar": true,
+    "rpc_input_hash_matches_diff": true,
+    "rpc_endpoint_and_method": true,
+    "rpc_overall_status": true,
+    "target_count_590": true,
+    "contiguous_run_count_125": true,
+    "rpc_scope_matches": true,
+    "no_duplicate_run_records": true,
+    "all_125_runs_pass_exactly": true,
+    "590_unique_rpc_slots_equal_diff_targets": true,
+    "sum_of_target_rows_is_590": true
+  },
+  "run_check_failures": [],
+  "duplicate_run_keys": [],
+  "conclusion": "All 590 Old Faithful-only slots are present in the saved finalized getBlocks results; they must not be labeled skipped. The evidence narrows the count difference to ValidBlocks listing coverage/scope versus Old Faithful and mainnet RPC. It does not identify ValidBlocks' internal omission/filter cause.",
+  "status": "PASS",
+  "limitations": [
+    "getBlocks verifies confirmed block slot indices, not block transaction payloads or leader assignment.",
+    "This check addresses only the 590 e1064 count-difference slots, not full M2-03 leader mapping.",
+    "Historical leader schedules for e1020/e1024 remain unresolved.",
+    "A broader 87,606-slot envelope request timed out; its failed-attempt report is preserved separately."
+  ]
+}

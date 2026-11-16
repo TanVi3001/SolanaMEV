@@ -1,0 +1,33 @@
+﻿{
+    "schema":  "solanamev.m2-03.public-rpc-range-check.v1",
+    "observed_at":  "2026-11-17T01:08:37.6236570+07:00",
+    "repository_head":  "83a77e190d02545f8bc2ef186ca281834e0d3811",
+    "input_path":  "research/solana/pipeline/evidence/m2-03/validblocks-e1064-full-pagination-diff-20261114.csv",
+    "input_sha256":  "cebecf3abf048eabc69314280f0256108c0897d8ac0dc11fd528b039b5180455",
+    "endpoint":  "https://solana-rpc.publicnode.com",
+    "scope":  {
+                  "epoch":  1064,
+                  "start_slot":  459740523,
+                  "end_slot_inclusive":  459740841,
+                  "requested_slot_count":  319,
+                  "diff_rows":  319,
+                  "diff_types":  [
+                                     {
+                                         "type":  "old_faithful_only",
+                                         "count":  319
+                                     }
+                                 ]
+              },
+    "retry_policy":  "No retry; one request per method at most.",
+    "floor_check":  {
+                        "method":  "getFirstAvailableBlock",
+                        "result":  469557433,
+                        "request_id":  1,
+                        "rpc_error":  null,
+                        "target_at_or_above_reported_floor":  false
+                    },
+    "get_blocks":  {
+                       "attempted":  false,
+                       "reason":  "requested range begins below reported first available block"
+                   }
+}

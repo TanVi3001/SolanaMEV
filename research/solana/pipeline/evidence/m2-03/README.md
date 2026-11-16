@@ -572,3 +572,63 @@ snapshot, RPC, or HPC job was used.
 not fully mapped, e1020/e1024 assigned-leader schedules remain missing, and
 the 590-slot source difference is unresolved. Neither the task status nor its
 Definition of Done was changed.
+
+## e1064 Old Faithful-only slots: finalized RPC reconciliation — 2026-11-17
+
+The saved difference CSV was rechecked against its SHA-256 sidecar
+(`cebecf3abf048eabc69314280f0256108c0897d8ac0dc11fd528b039b5180455`). It
+contains 590 unique `old_faithful_only` slots in 125 contiguous runs. The
+largest runs (319 and 47 slots) were verified first and reused from their
+checksummed reports. A single 87,606-slot envelope request timed out and is
+preserved as a failed attempt; it was not retried. The publicnode endpoint's
+reported first available block was 469,557,433, above this historical range,
+so no range query was sent to that endpoint.
+
+Using the official Solana mainnet JSON-RPC endpoint, the saved floor check
+returned `getFirstAvailableBlock = 0`. The targeted sweep then queried each of
+the 125 exact contiguous runs with `getBlocks(start, end, {commitment:
+finalized})`, at one request per second and without retries. All 125 runs
+matched exactly: **590/590 unique target slots returned**, zero target slots
+unlisted, zero duplicates, and zero range mismatches. The documented method
+returns confirmed block slots for an inclusive range, with a maximum range of
+500,000 slots ([Solana `getBlocks` documentation](https://solana.com/docs/rpc/http/getblocks)).
+
+This resolves the slot-presence classification: these 590 Old Faithful-only
+slots are present in finalized mainnet `getBlocks` results and must not be
+called skipped slots. The ValidBlocks pagination still contains 430,364 slots
+versus 430,954 in Old Faithful; the 590 are absent from the ValidBlocks list.
+The source-level reason ValidBlocks omitted them (scope/filter/index behavior)
+is still unknown. No full block/transaction payload, CAR, snapshot, or HPC job
+was used. The failed envelope and publicnode floor results remain in separate
+reports and are not hidden by the successful targeted sweep.
+
+| Artifact | Result | SHA-256 |
+|---|---|---|
+| `validblocks-e1064-diff-runs-mainnet-rpc-20261117T011628.json` | 125/125 ranges, 590/590 matches | `93899b23e42f0bbf6b03b9b0e062e97b1b5272f876b781808cdee190bc84a74c` |
+| `validblocks-e1064-rpc-independent-check-20261117.json` | Independent Python 3.11.9 reconciliation PASS | `2ba50dee47b578b947862f412eea6560368e9839902f15b439c9c4145dc90471` |
+| `validblocks-e1064-diff-envelope-mainnet-rpc-20261117T011108.json` | 87,606-slot request timed out; no retry | `a0918f356b281af5481f96548311387e9efb69df2bf49657877a57c162fd17bc` |
+| `validblocks-largest-oldfaithful-only-run-public-rpc-20261117T010838.json` | PublicNode floor above target; range request skipped | `0383f7758097860487a7fcd9a8d98854c54e24a7a8118c9b761c3bd02d97c489` |
+
+Reproduce the offline independent reconciliation after clone (use a new,
+nonexistent output path):
+
+```powershell
+py -3.11 research/solana/pipeline/evidence/m2-03/verify_validblocks_diff_rpc_evidence.py `
+  --repo . `
+  --rpc-report research/solana/pipeline/evidence/m2-03/validblocks-e1064-diff-runs-mainnet-rpc-20261117T011628.json `
+  --output research/solana/pipeline/evidence/m2-03/validblocks-e1064-rpc-independent-check-replay.json
+```
+
+The targeted collector is
+[`probe_oldfaithful_only_runs_rpc.ps1`](probe_oldfaithful_only_runs_rpc.ps1);
+it checkpoints after each run, validates the input hash, enforces a delay, and
+stops on the first RPC/transport error. Python verifier SHA-256 is
+`56b28949a530d836054e7f6b9f181c383ab691a0281ccec1758fc0c70173509e`; PowerShell
+collector SHA-256 is
+`ad50ca95f57260a1df21245993122e2820eabd0fc1495581e76be620c1b2f25c`.
+
+M2-03 remains **Chờ kiểm chứng**. Historical assigned-leader maps for
+e1020/e1024 and complete mapping across the eventual selected frame are still
+missing. This check resolves the 590-slot produced-versus-skipped question for
+the listed slots; it does not close the leader-schedule DoD or explain the
+ValidBlocks source's internal omission behavior.
