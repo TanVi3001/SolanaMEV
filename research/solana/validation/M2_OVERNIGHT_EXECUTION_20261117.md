@@ -81,3 +81,42 @@ The CPU and MIG outputs below were supplied by the user in this conversation; Co
 ## Next executable action
 
 Continue M2-03 only if a small historical source for e1020/e1024 leader mapping is identified; do not fetch the >110 GB snapshot artifacts. Otherwise keep that branch open and continue M2-01/M2-02 only from an already approved frozen window/sample and verified storage destination. Until then, preserve pilot evidence and do not launch full collection.
+
+## Continuation checkpoint — 2026-11-17 (after commits 7eea72c and 6590508)
+
+This is an additive checkpoint; the earlier report remains in Git history and its text above is preserved.
+
+### Work verified since the prior checkpoint
+
+- **M2-03:** Commit [`7eea72c`](https://github.com/TanVi3001/SolanaMEV/commit/7eea72cd5bc291f96ae68adcd9644301bf90ab1c) adds a bounded metadata-only check of `past-validators.json` for e1020/e1024. Two GCS metadata requests returned zero object-body bytes; each object’s size and MD5 matched the already audited predecessor `validators.json` object. This same-bucket alias check supplies no distinct stake-vintage or vote-to-node mapping evidence. The saved report/checksum readback matched. e1020/e1024 maps remain missing; the e1064 omission cause remains unknown.
+- **M2-02:** Commit [`6590508`](https://github.com/TanVi3001/SolanaMEV/commit/6590508ef3a9d2e2e872fe460630d3a451b1a141) adds an arithmetic audit of the unchanged frozen manifest. The script passed 9 checks and separate PowerShell readback passed 47/47. It confirms 1,728,000 sampled slots, 2,955,840 buffer slots excluded from the sample denominator, a 1.1461318% fraction of the 150,768,000-slot frame, and stratum weights 87/88 reconstructing that frame. This is design arithmetic only; it creates no Tier-B data or Parquet.
+- **M2-01:** The existing vote/non-vote analysis was not rerun. Its tracked package checksum list was independently checked now: 9/9 files match. On the saved e1064 pilot, PRE totals are 80,585 vote + 40,384 non-vote + 0 unclassified = 120,969 raw transactions; POST is 0 + 52,516 + 0 = 52,516. Non-vote failure rates are 23.08% and 39.14%; non-vote transactions per produced block are 325.68 and 437.63. This remains descriptive, bounded feasibility evidence, not full Tier A or causal inference. Commit [`9abf1e6`](https://github.com/TanVi3001/SolanaMEV/commit/9abf1e603c5317f49fc697b4b330084a15c619c8) contains the analysis.
+- **M2-06:** Its existing source-reconciliation evidence in commit [`326f275`](https://github.com/TanVi3001/SolanaMEV/commit/326f275a58d5d9c63ab69dfa6805f1af77287593) already records 590/590 Old Faithful-only e1064 slots as finalized blocks across 125/125 ranges, with zero duplicates/unlisted/range mismatches and zero overlap with the M2-01 pilot. Table 2/Parquet were not changed; the internal ValidBlocks omission cause remains unknown.
+- **M2-04/M2-05:** Notion continues to record both as `Hoàn thành`; no regression trigger was found, so their accepted checks were not repeated.
+
+### Notion synchronization
+
+The M2-01 page already records the full Alpenglow feasibility report and archive commit; its evidence README now records today’s 9/9 checksum verification. M2-02 and M2-03 child pages already contain the arithmetic and sidecar-alias updates. M2-06 already contains the 590-slot source-QC addendum. The M2 parent receives this concise checkpoint; no DoD or status is changed.
+
+### Current status and remaining gates
+
+| Task | Status | Acceptance gap |
+|---|---|---|
+| M2-01 | Chờ kiểm chứng | No complete selected Tier-A windows or full-window completeness/provenance report; long-term dataset destination is not verified. |
+| M2-02 | Chờ kiểm chứng | Frozen design arithmetic and bounded pilot exist; the full 40-epoch Tier-B Parquet and full-sample QC are absent. |
+| M2-03 | Chờ kiểm chứng | e1020/e1024 vintage-correct leader maps and full-frame mapping are absent; ValidBlocks’ internal e1064 omission cause is unknown. |
+| M2-04 | Hoàn thành | Accepted source/coverage scope remains as previously recorded; this does not establish network-wide BAM adoption or a causal cohort. |
+| M2-05 | Hoàn thành | Accepted local J1 implementation scope remains as previously recorded; it does not authorize HPC or broad ingest. |
+| M2-06 | Chờ kiểm chứng | Full Tier-A/B range QC, complete DEX/pool denominator and Dune export are absent. |
+
+S-01 still has no selected executable research-window/estimand decisions; BAM adoption remains unknown. S-05 remains open for personal quota, scratch/retention and pinned compatible cluster runtime. The CPU smoke and MIG failure are user-provided HPC evidence; Codex ran no HPC, Slurm or GPU job in this checkpoint. Full Tier-A/B collection remains **NO-GO**. No raw data, checkpoints, caches or user files were deleted or moved. M2 remains **2/6 complete / Đang làm**.
+
+### Checkpoint provenance
+
+- M2-03 report: `research/solana/pipeline/evidence/m2-03/past-validator-sidecar-alias-20261117.md`; JSON SHA-256 `76f98ffd00af84d86a476eda8b0aeb03606b273568c9b0074461926b19c9c888`.
+- M2-02 report: `research/solana/pipeline/evidence/m2-02/m2-02-manifest-weight-arithmetic-20261117.md`; JSON SHA-256 `6a97a8854b7865d8244405e6d4b82e26fa89e815f15d695b8027c611a5b2d30f`.
+- M2-01 archive checksum verification: 9/9; analysis report SHA-256 `26bbc3a99b9dfabe34adc3c729b5bb8727fc291c975127c7fcfc2851d6b3e5ce`.
+- M2-06 e1064 source-QC report SHA-256 `8a171e96e23a1b74eacc517d776317fb8c508146f975bca3f68d80848224260d`.
+- No unit test suite, pilot, full pagination, collection, CAR download, or HPC job was rerun.
+
+**Stopping point:** the independent safe checks available from existing files and source metadata have been used. Further material M2 progress now requires a new bounded leader-mapping source for e1020/e1024, a verified long-term storage path and sufficient scratch, and finalized research-window inputs; no remaining local evidence operation would close a DoD without those inputs.
