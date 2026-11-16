@@ -632,3 +632,25 @@ e1020/e1024 and complete mapping across the eventual selected frame are still
 missing. This check resolves the 590-slot produced-versus-skipped question for
 the listed slots; it does not close the leader-schedule DoD or explain the
 ValidBlocks source's internal omission behavior.
+## Historical leader source screen — 2026-11-17
+
+A docs-only screen looked for a small source that could close the missing e1020/e1024 slot-to-leader maps. No endpoint was called, no API key was used, and no data was downloaded.
+
+| Source | Documented scope | Finding for M2-03 |
+|---|---|---|
+| ValidBlocks API docs | /api/leader-schedule documents a validator's current-epoch slots; /api/blocks-live accepts a historical epoch and returns paginated produced-block rows. | The documented leader endpoint does not promise historical epochs. Historical block rows cannot assign leaders to skipped slots; this is also the source whose listing coverage is being audited, not an independent schedule source. |
+| DexData leader-schedule endpoint | Requires an API key and serves the current schedule through the end of the next epoch, at most 1,000 consecutive slots per page. | No historical e1020/e1024 access; not usable for the missing maps. |
+| Mostly Right validator-history dataset | Public description says coverage includes epochs 642–1052 and has per-validator/per-epoch fields such as assigned_slots, produced_blocks, skipped_slots, and raw_source_url. | This is aggregate epoch data, not slot-to-leader mapping. The page says usage rights are not stated. Its docs limit anonymous query results to a 500-row sample; queries beyond that need a personal API key. No query/key was used. It might support a separately approved aggregate cross-check, but cannot satisfy M2-03 mapping DoD. |
+| Marinade snapshot parser | Rebuilds an epoch leader schedule from epoch_stakes(E) when run against a suitable snapshot. | Technically relevant existing route, but the e1020/e1024 snapshots are >110 GB each and were not downloaded or processed. |
+
+**Result:** no new small, key-free historical slot-to-leader source was found in this screen. Existing e1020/e1024 map gap remains BLOCKED by source availability under the current storage/no-large-download constraints. This does not change the 590-slot finding: finalized RPC confirms block presence, while the ValidBlocks omission cause remains unknown.
+
+Sources:
+- [ValidBlocks API documentation](https://dashboard.validblocks.com/api-docs)
+- [DexData leader-schedule documentation](https://dexdata.io/endpoints/chain-analysis/leader-schedule)
+- [Mostly Right dataset description](https://mostlyright.md/datasets/solana-validator-performance-and-behavior)
+- [Mostly Right validator-history table](https://mostlyright.md/datasets/solana-validator-performance-and-behavior/tables)
+- [Mostly Right public dataset API limits](https://mostlyright.md/docs/reference/public-dataset-api/)
+- [Marinade snapshot parser](https://github.com/marinade-finance/solana-snapshot-parser)
+
+No M2 subtask status or Definition of Done was changed.

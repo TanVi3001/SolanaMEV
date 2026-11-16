@@ -1,0 +1,47 @@
+﻿{
+    "schema_version":  "solanamev.m2_03.historical_leader_source_screen.v1",
+    "checked_at_utc":  "2026-11-16T18:41:28Z",
+    "checked_at_local":  "2026-11-17T01:41:28+07:00",
+    "task":  "M2-03",
+    "operation":  "Docs-only screen for small/public historical e1020/e1024 slot-to-leader sources",
+    "api_requests_made":  0,
+    "rpc_requests_made":  0,
+    "api_keys_used":  0,
+    "data_downloaded_bytes":  0,
+    "sources":  [
+                    {
+                        "url":  "https://dashboard.validblocks.com/api-docs",
+                        "name":  "ValidBlocks API",
+                        "disposition":  "NOT_A_MAPPING_SOURCE",
+                        "documented":  "leader-schedule endpoint is current-epoch; blocks-live supports historical epoch and paginated produced-block rows",
+                        "mapping_result":  "No historical slot-to-leader schedule documented; produced-block rows cannot cover skipped slots; same provider under audit"
+                    },
+                    {
+                        "url":  "https://dexdata.io/endpoints/chain-analysis/leader-schedule",
+                        "name":  "DexData leader schedule",
+                        "disposition":  "NOT_AVAILABLE_FOR_TARGET_EPOCHS",
+                        "documented":  "API key required; current schedule through end of next epoch; pages up to 1000 slots",
+                        "mapping_result":  "Does not cover historical e1020/e1024"
+                    },
+                    {
+                        "name":  "Mostly Right validator history",
+                        "api_docs":  "https://mostlyright.md/docs/reference/public-dataset-api/",
+                        "table_url":  "https://mostlyright.md/datasets/solana-validator-performance-and-behavior/tables",
+                        "documented":  "Epoch 642-1052; per-validator/per-epoch assigned_slots, produced_blocks, skipped_slots, raw_source_url; not slot keyed; rights not stated; anonymous query sample only first 500 rows, full query needs personal mr_use key",
+                        "disposition":  "NOT_A_MAPPING_SOURCE; NO_API_KEY_OR_QUERY_USED",
+                        "url":  "https://mostlyright.md/datasets/solana-validator-performance-and-behavior",
+                        "mapping_result":  "Aggregate cross-check only; no slot-to-leader mapping"
+                    },
+                    {
+                        "url":  "https://github.com/marinade-finance/solana-snapshot-parser",
+                        "name":  "Marinade snapshot parser",
+                        "disposition":  "NOT_EXECUTED; SNAPSHOTS_GT_110_GB_NOT_DOWNLOADED",
+                        "documented":  "Can rebuild a leader schedule from epoch_stakes(E) using epoch snapshot",
+                        "mapping_result":  "Potential reconstruction path only from large historical snapshots"
+                    }
+                ],
+    "result":  "NO_SMALL_KEY_FREE_HISTORICAL_SLOT_TO_LEADER_SOURCE_FOUND_IN_THIS_SCREEN",
+    "status":  "SOURCE_SCREEN_ONLY",
+    "remaining":  "Historical e1020/e1024 maps remain missing; ValidBlocks internal 590-slot listing omission cause remains unknown; M2-03 stays Chờ kiểm chứng",
+    "evidence_markdown":  "research/solana/pipeline/evidence/m2-03/README.md"
+}
