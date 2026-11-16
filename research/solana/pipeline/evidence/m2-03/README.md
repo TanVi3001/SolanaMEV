@@ -696,3 +696,7 @@ Run 1, Run 2, and the independent local checksum/read-back all passed. The verif
 ### 2026-11-17 historical-source feasibility
 
 A docs-only source audit found no directly accessible complete historical map for e1020/e1024 among the reviewed interfaces. The Solana RPC's saved responses were null; ValidBlocks documents current-epoch schedules plus per-produced-block observations; validators.app documents per-validator epoch aggregates; Marinade's parser can reconstruct a schedule from snapshot epoch stakes but the reviewed repo page did not identify a public per-epoch artifact URL. No API call, credential, or chain data was used. Details: [`historical-leader-source-feasibility-20261117.md`](historical-leader-source-feasibility-20261117.md). The 590 Old Faithful-only e1064 slots remain confirmed produced blocks; the ValidBlocks omission cause remains unknown. M2-03 stays `Chờ kiểm chứng`.
+
+### Pipe endpoint attempt - outcome UNKNOWN
+
+Pipe documentation lists a per-slot `/perf/slots.json?from=<slot>&to=<slot>` endpoint and a no-key free tier. A bounded read-only attempt was configured for two 16-slot windows at e1020/e1024 with no Authorization header. The execution tool did not retain either HTTP status or response body; no response artifact or data rows were saved. Therefore historical availability and response semantics remain **UNKNOWN**, and this attempt is not counted as evidence or a PASS. No retry was made. Source docs: [Pipe service endpoint and access limits](https://pipe.network/solana/services/perf-stats).
