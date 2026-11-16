@@ -1,0 +1,64 @@
+{
+  "baseline": {
+    "path": "research/solana/pipeline/evidence/m2-03/validator-sidecar-full-probe-20261114-r1.json",
+    "sha256": "91987e15637da00ecbebf1c403fd5944511c56d45cdb2c7deea3ce695b176d24"
+  },
+  "checked_at_utc": "2026-11-16T18:54:59Z",
+  "limitations": [
+    "Equal object size and provider MD5 are strong metadata evidence of identical bytes, not a fresh SHA-256 read-back of past-validators.json.",
+    "The comparison is within the same public bucket/provider and is not an independent data provider.",
+    "This does not reconstruct the slot-to-leader schedule or explain the e1064 ValidBlocks omission."
+  ],
+  "object_payload_bytes_downloaded": 0,
+  "operation": "Metadata-only comparison of past-validators.json with previously full-audited predecessor validators.json",
+  "raw_objects_saved": false,
+  "requests_made": 2,
+  "result": "PAST_VALIDATORS_MATCH_PREDECESSOR_VALIDATORS_METADATA",
+  "results": [
+    {
+      "interpretation": "GCS size and MD5 metadata match the already audited predecessor validators.json; this object adds no distinct payload evidence in this screen.",
+      "past_validators_object": {
+        "generation": "1787459358615008",
+        "md5_hash_base64": "4ubJl2R0OfGfLv2Y7SMOGQ==",
+        "metadata_url": "https://storage.googleapis.com/storage/v1/b/marinade-solana-snapshot-mainnet/o/1020%2Fpast-validators.json",
+        "object_name": "1020/past-validators.json",
+        "size_bytes": 1772482,
+        "storage_class": "NEARLINE",
+        "updated": "2026-08-23T04:29:18.620Z"
+      },
+      "predecessor_validators_object": {
+        "body_sha256_from_prior_audit": "bc8a508458401cc84c9e5463ace4f4c7c9b034d6aa2df1eb6ccdec1e88bda2a9",
+        "md5_hash_base64": "4ubJl2R0OfGfLv2Y7SMOGQ==",
+        "object_name": "1019/validators.json",
+        "prior_audit_report": "validator-sidecar-full-probe-20261114-r1.json",
+        "size_bytes": 1772482
+      },
+      "same_size_and_gcs_md5": true,
+      "target_schedule_epoch": 1020
+    },
+    {
+      "interpretation": "GCS size and MD5 metadata match the already audited predecessor validators.json; this object adds no distinct payload evidence in this screen.",
+      "past_validators_object": {
+        "generation": "1788081983021777",
+        "md5_hash_base64": "HHrlJs7dkfJU6bL5pzcxUQ==",
+        "metadata_url": "https://storage.googleapis.com/storage/v1/b/marinade-solana-snapshot-mainnet/o/1024%2Fpast-validators.json",
+        "object_name": "1024/past-validators.json",
+        "size_bytes": 1774050,
+        "storage_class": "NEARLINE",
+        "updated": "2026-08-30T09:26:23.026Z"
+      },
+      "predecessor_validators_object": {
+        "body_sha256_from_prior_audit": "6b970e52f3ce299a61bd98b6fbcca2c479ea0e7cf50ac7d5e96c37d6c5923e89",
+        "md5_hash_base64": "HHrlJs7dkfJU6bL5pzcxUQ==",
+        "object_name": "1023/validators.json",
+        "prior_audit_report": "validator-sidecar-full-probe-20261114-r1.json",
+        "size_bytes": 1774050
+      },
+      "same_size_and_gcs_md5": true,
+      "target_schedule_epoch": 1024
+    }
+  ],
+  "schema_version": "solanamev.m2_03.past_validator_sidecar_alias.v1",
+  "source": "Google Cloud Storage JSON API bucket marinade-solana-snapshot-mainnet",
+  "task": "M2-03"
+}

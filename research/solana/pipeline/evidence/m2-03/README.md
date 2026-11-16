@@ -654,3 +654,35 @@ Sources:
 - [Marinade snapshot parser](https://github.com/marinade-finance/solana-snapshot-parser)
 
 No M2 subtask status or Definition of Done was changed.
+
+## `past-validators.json` alias check — 2026-11-17
+
+A metadata-only check fetched the two public GCS object metadata records for
+`1020/past-validators.json` and `1024/past-validators.json`, then compared size
+and GCS MD5 with the already full-audited predecessor files `1019/validators.json`
+and `1023/validators.json`. Both pairs match exactly in size and provider MD5;
+the bodies were not fetched (2 metadata requests, 0 object-payload bytes).
+This makes those `past-validators.json` paths aliases of the already inspected
+payloads for this source screen, rather than a new mapping source. It is a same-
+bucket check, not independent-provider validation, and does not itself prove
+byte equality with SHA-256.
+
+The pinned parser implementation distinguishes the outputs: stake metadata is
+computed from stake accounts and their activation status at the bank slot,
+whereas leader scheduling uses `bank.epoch_vote_accounts(epoch)` and emits
+both vote and node public keys. See the [pinned stake metadata source](https://github.com/marinade-finance/solana-snapshot-parser/blob/80676f563d29e43216ea15fe0eb69be65c36c4ce/snapshot-parser/src/stake_meta.rs#L20-L53)
+and [pinned schedule source](https://github.com/marinade-finance/solana-snapshot-parser/blob/80676f563d29e43216ea15fe0eb69be65c36c4ce/snapshot-parser-validator-cli/src/leader_schedule.rs#L962-L1077).
+The existing predecessor sidecar audit found no node-identity fields, so this
+alias check does not close the e1020/e1024 leader map gap.
+
+Reproduce from repo root with Python 3.11+ and network access:
+
+```powershell
+python research/solana/pipeline/audit_m2_03_past_validator_alias.py
+```
+
+See [`past-validator-sidecar-alias-20261117.md`](past-validator-sidecar-alias-20261117.md),
+[`past-validator-sidecar-alias-20261117.json`](past-validator-sidecar-alias-20261117.json),
+and the [audit script](../../audit_m2_03_past_validator_alias.py). M2-03 remains
+`Chờ kiểm chứng`; e1020/e1024 historical leader maps and the ValidBlocks
+e1064 omission cause remain unresolved.
