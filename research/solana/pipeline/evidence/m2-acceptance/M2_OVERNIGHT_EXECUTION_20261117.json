@@ -1,0 +1,138 @@
+﻿{
+    "schema_version":  "solanamev.m2.overnight_execution.v1",
+    "timestamp_utc":  "2026-11-16T18:35:54Z",
+    "timestamp_local":  "2026-11-17T01:35:54+07:00",
+    "repository":  "TanVi3001/SolanaMEV",
+    "repo_head_before_checkpoint":  "326f275a58d5d9c63ab69dfa6805f1af77287593",
+    "manifest_versions":  {
+                              "m2_01":  "Research Design Decision Sheet draft dated 2026-11-14; no selected Tier-A window",
+                              "m2_02":  "seed 20261113; 40 epochs; frozen manifest SHA-256 365e3abc630f050cb4479fc4fdd1541c89ec193aba93316953e40061cc65024f"
+                          },
+    "input_hashes":  [
+                         {
+                             "sha256":  "378b19c7dd6cba5a91db3fe42ba4c5ad8d78e83b0cdec4ff3c3b6cfa54078c4a",
+                             "path":  "research/solana/validation/m2-01-research-design-decision-sheet-20261114.md"
+                         },
+                         {
+                             "sha256":  "365e3abc630f050cb4479fc4fdd1541c89ec193aba93316953e40061cc65024f",
+                             "path":  "research/solana/pipeline/evidence/m2-02/tier-b-sampling-manifest-20261113.json"
+                         },
+                         {
+                             "sha256":  "c51f120b5243159096f31ae5614286d61f7fcbe08f2df1111c00bc502960e91b",
+                             "path":  "research/solana/pipeline/evidence/m2-02/m2-02-sequential-recheck-20261114.json"
+                         },
+                         {
+                             "sha256":  "cebecf3abf048eabc69314280f0256108c0897d8ac0dc11fd528b039b5180455",
+                             "path":  "research/solana/pipeline/evidence/m2-03/validblocks-e1064-full-pagination-diff-20261114.csv"
+                         },
+                         {
+                             "sha256":  "93899b23e42f0bbf6b03b9b0e062e97b1b5272f876b781808cdee190bc84a74c",
+                             "path":  "research/solana/pipeline/evidence/m2-03/validblocks-e1064-diff-runs-mainnet-rpc-20261117T011628.json"
+                         },
+                         {
+                             "sha256":  "2ba50dee47b578b947862f412eea6560368e9839902f15b439c9c4145dc90471",
+                             "path":  "research/solana/pipeline/evidence/m2-03/validblocks-e1064-rpc-independent-check-20261117.json"
+                         },
+                         {
+                             "sha256":  "8a171e96e23a1b74eacc517d776317fb8c508146f975bca3f68d80848224260d",
+                             "path":  "research/solana/pipeline/evidence/m2-06/m2-06-m2-03-e1064-slot-source-reconciliation-20261117.json"
+                         }
+                     ],
+    "operations":  [
+                       {
+                           "operation":  "Audit saved source diff and verify all contiguous ranges against finalized mainnet getBlocks; bounded exact ranges; no retry after prior envelope timeout",
+                           "result":  "PASS_FOR_590_SLOT_PRESENCE",
+                           "task":  "M2-03",
+                           "details":  "590/590 target slots returned; 0 duplicates/unlisted/range mismatches; ValidBlocks internal omission cause remains unknown; e1020/e1024 schedule missing",
+                           "exit_code":  0
+                       },
+                       {
+                           "operation":  "Independent offline evidence verification",
+                           "result":  "PASS",
+                           "task":  "M2-03",
+                           "details":  "Saved verifier checks source hash, exact run coverage and target membership",
+                           "exit_code":  0
+                       },
+                       {
+                           "output":  "research/solana/pipeline/evidence/m2-06/m2-06-m2-03-e1064-slot-source-reconciliation-20261117.json",
+                           "exit_code":  0,
+                           "details":  "Table 2/Parquet unchanged; status remains Chờ kiểm chứng",
+                           "sha256":  "8a171e96e23a1b74eacc517d776317fb8c508146f975bca3f68d80848224260d",
+                           "result":  "PASS_FOR_SOURCE_QC_ONLY",
+                           "operation":  "Create and independently validate supplemental source coverage QC",
+                           "task":  "M2-06"
+                       },
+                       {
+                           "operation":  "Read-only review of current decision sheet and accepted pilot evidence",
+                           "result":  "PARTIAL",
+                           "task":  "M2-01",
+                           "details":  "No pilot/tests rerun; full Tier-A absent; no selected final window",
+                           "exit_code":  0
+                       },
+                       {
+                           "operation":  "Read-only review of frozen manifest and saved sequential validation",
+                           "result":  "PARTIAL",
+                           "task":  "M2-02",
+                           "details":  "No collection or tests rerun; full 40-epoch Tier-B Parquet absent",
+                           "exit_code":  0
+                       },
+                       {
+                           "details":  "CPU job 42466 PASS; MIG smoke 42471 validator failed after output showed a MIG device; Python 3.11/uv/Apptainer unavailable in login PATH; storage quota not verified by quota tooling",
+                           "exit_code":  0,
+                           "source":  "user_supplied_conversation_evidence",
+                           "result":  "PARTIAL",
+                           "operation":  "Review user-supplied CPU/MIG/runtime outputs",
+                           "task":  "S-05"
+                       }
+                   ],
+    "status_by_subtask":  [
+                              {
+                                  "status":  "PARTIAL",
+                                  "notion_status":  "Chờ kiểm chứng",
+                                  "id":  "M2-01",
+                                  "gap":  "No final window selected/full Tier-A data/completeness"
+                              },
+                              {
+                                  "status":  "PARTIAL",
+                                  "notion_status":  "Chờ kiểm chứng",
+                                  "id":  "M2-02",
+                                  "gap":  "No complete 40-epoch Tier-B Parquet"
+                              },
+                              {
+                                  "status":  "PARTIAL",
+                                  "notion_status":  "Chờ kiểm chứng",
+                                  "id":  "M2-03",
+                                  "gap":  "e1020/e1024 schedules and complete frame mapping missing; 590 omission cause unknown"
+                              },
+                              {
+                                  "status":  "ACCEPTED_PER_NOTION_BASELINE",
+                                  "notion_status":  "Hoàn thành",
+                                  "id":  "M2-04"
+                              },
+                              {
+                                  "status":  "ACCEPTED_PER_NOTION_BASELINE",
+                                  "notion_status":  "Hoàn thành",
+                                  "id":  "M2-05"
+                              },
+                              {
+                                  "status":  "PARTIAL",
+                                  "notion_status":  "Chờ kiểm chứng",
+                                  "id":  "M2-06",
+                                  "gap":  "Full Tier-A/B QC, complete DEX/pool denominator, Dune export absent"
+                              }
+                          ],
+    "checks":  {
+                   "git_diff_check_exit_code":  0,
+                   "full_unit_tests":  "NOT_RERUN; prior accepted evidence reused",
+                   "e1064_finalized_rpc_ranges":  "125/125 PASS",
+                   "m2_06_sha256_sidecar":  "PASS",
+                   "full_collection":  "NOT_RUN",
+                   "e1064_independent_offline_verifier":  "PASS",
+                   "hpc_job":  "NOT_RUN_BY_CODEX",
+                   "e1064_target_slots":  "590/590 PASS"
+               },
+    "m2":  "2/6 complete; Đang làm",
+    "overall":  "PARTIAL_NO_GO_FOR_FULL_COLLECTION",
+    "next_executable_action":  "Identify a small historical leader-map source for e1020/e1024; otherwise proceed only from an approved frozen window and verified durable storage destination.",
+    "evidence_markdown":  "research/solana/validation/M2_OVERNIGHT_EXECUTION_20261117.md"
+}
