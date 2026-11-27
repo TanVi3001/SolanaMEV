@@ -86,3 +86,20 @@ M2-03 finalized RPC evidence was incorporated as a source-coverage supplement fo
 ## M2-03 historical source screen — 2026-11-17
 
 A docs-only screen checked ValidBlocks, DexData, Mostly Right validator history, and the existing Marinade parser route for a small historical e1020/e1024 source. None provides a free, key-free per-slot historical leader map: ValidBlocks documents only current-epoch leader slots; DexData supports current/next epoch and requires a key; Mostly Right exposes epoch aggregates, not slot mapping, and leaves rights unstated; Marinade reconstruction still requires >110 GB snapshots. No API/RPC call or download was made. M2-03 remains **Chờ kiểm chứng**. See [source-screen JSON](../../research/solana/pipeline/evidence/m2-03/historical-leader-source-screen-20261117.json), SHA-256 98e8c02ca0b32010b201d8bfde9f31f2a77cf3d81ed6e0848b5821cf92a3385c, and [M2-03 evidence note](../../research/solana/pipeline/evidence/m2-03/README.md).
+
+## M2-01 approved Tier-A window manifest — 2026-11-27
+
+The Tier-A research window scope is now approved by Lê Tấn Vĩ (`APPROVED_TIER_A_WINDOW_SCOPE`): **10 full epochs** (5 adjacent pre/post pairs: `1019–1020`, `1023–1024`, `1036–1037`, `1052–1053`, `1063–1064`; 4,320,000 slots total), excluding `e854` as a BAM boundary and keeping Alpenglow adjacent-epoch (`e1063` vs `e1064`) and handoff-slot (`459,653,000`) estimands separate.
+
+- [Approved Tier-A manifest (JSON)](../../research/solana/validation/tier-a-window-approval-20261127.json), SHA-256 `9f55106869ffe466e328767f112016d5e1337d5be6d41ea58d2ac0c9328754c4`.
+- [Approved Tier-A decision record (MD)](../../research/solana/validation/tier-a-window-approval-20261127.md), SHA-256 `6378678328066b99f4cd7f20a2788238e11ecb3842923cd397ed907d512073c0`.
+
+**Remaining M2-01 gates:** Five newly approved pre-epochs (`1019, 1023, 1036, 1052, 1063`) still need Old Faithful CAR metadata/index preflight, and full-epoch collection remains gated on `S-05` storage/compute readiness. M2-01 remains **Chờ kiểm chứng**.
+
+### M2-01 pre-epoch metadata/index preflight — 2026-11-27
+
+All **5/5** newly approved pre-epochs (`e1019`, `e1023`, `e1036`, `e1052`, `e1063`) passed Old Faithful HEAD, CAR header/CID, HTTP Range, and slot-index validation (`0` CAR bodies downloaded; `4,341,760` bytes consumed locally). All **10/10** approved Tier-A epochs now have verified source configs under `research/solana/pipeline/configs/m2-01/epoch-*.json`; combined raw CAR size across the 10 epochs is **8.6688 TB (7.8842 TiB)**.
+
+- [Pre-epoch preflight report (JSON)](../../research/solana/pipeline/evidence/m2-01/source-preflight-pre-epochs-20261127.json), SHA-256 `8f348b81cc3d9d4a90dbd086dfe46b701d3438eca8bedf05c7b82f7fa78b36ba`.
+
+**Remaining M2-01 gate:** `S-05` storage/compute readiness (and streaming Parquet collection + `M2-06` full-scope QC). M2-01 remains **Chờ kiểm chứng**.

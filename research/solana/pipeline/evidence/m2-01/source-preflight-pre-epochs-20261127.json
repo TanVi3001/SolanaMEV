@@ -1,0 +1,382 @@
+{
+  "approval_manifest": {
+    "path": "validation/tier-a-window-approval-20261127.json",
+    "sha256": "9f55106869ffe466e328767f112016d5e1337d5be6d41ea58d2ac0c9328754c4"
+  },
+  "checked_at_utc": "2026-11-27T14:02:24.022543+00:00",
+  "combined_approved_10_epoch_summary": {
+    "all_10_preflight_passed": true,
+    "epochs": [
+      {
+        "car_size_bytes": 1304374594753,
+        "epoch": 1019,
+        "preflight_source": "source-preflight-pre-epochs-20261127.json",
+        "rows_in_epoch": 431506,
+        "side": "pre",
+        "slots_without_archive_index_entry": 494,
+        "status": "preflight_passed"
+      },
+      {
+        "car_size_bytes": 1083582470456,
+        "epoch": 1020,
+        "preflight_source": "source-preflight-20261113.json",
+        "rows_in_epoch": 431527,
+        "side": "post",
+        "slots_without_archive_index_entry": 473,
+        "status": "preflight_passed_candidate_only"
+      },
+      {
+        "car_size_bytes": 1137443365133,
+        "epoch": 1023,
+        "preflight_source": "source-preflight-pre-epochs-20261127.json",
+        "rows_in_epoch": 431721,
+        "side": "pre",
+        "slots_without_archive_index_entry": 279,
+        "status": "preflight_passed"
+      },
+      {
+        "car_size_bytes": 919599891804,
+        "epoch": 1024,
+        "preflight_source": "source-preflight-20261113.json",
+        "rows_in_epoch": 431649,
+        "side": "post",
+        "slots_without_archive_index_entry": 351,
+        "status": "preflight_passed_candidate_only"
+      },
+      {
+        "car_size_bytes": 984274353689,
+        "epoch": 1036,
+        "preflight_source": "source-preflight-pre-epochs-20261127.json",
+        "rows_in_epoch": 431580,
+        "side": "pre",
+        "slots_without_archive_index_entry": 420,
+        "status": "preflight_passed"
+      },
+      {
+        "car_size_bytes": 745801651345,
+        "epoch": 1037,
+        "preflight_source": "source-preflight-20261113.json",
+        "rows_in_epoch": 431792,
+        "side": "post",
+        "slots_without_archive_index_entry": 208,
+        "status": "preflight_passed_candidate_only"
+      },
+      {
+        "car_size_bytes": 755949463614,
+        "epoch": 1052,
+        "preflight_source": "source-preflight-pre-epochs-20261127.json",
+        "rows_in_epoch": 431815,
+        "side": "pre",
+        "slots_without_archive_index_entry": 185,
+        "status": "preflight_passed"
+      },
+      {
+        "car_size_bytes": 627293342751,
+        "epoch": 1053,
+        "preflight_source": "source-preflight-20261113.json",
+        "rows_in_epoch": 431893,
+        "side": "post",
+        "slots_without_archive_index_entry": 107,
+        "status": "preflight_passed_candidate_only"
+      },
+      {
+        "car_size_bytes": 644571656739,
+        "epoch": 1063,
+        "preflight_source": "source-preflight-pre-epochs-20261127.json",
+        "rows_in_epoch": 431724,
+        "side": "pre",
+        "slots_without_archive_index_entry": 276,
+        "status": "preflight_passed"
+      },
+      {
+        "car_size_bytes": 465879819491,
+        "epoch": 1064,
+        "preflight_source": "source-preflight-20261113.json",
+        "rows_in_epoch": 430954,
+        "side": "post",
+        "slots_without_archive_index_entry": 1046,
+        "status": "preflight_passed_candidate_only"
+      }
+    ],
+    "total_car_TiB": 7.8842,
+    "total_car_bytes": 8668770609775,
+    "total_car_decimal_TB": 8.6688
+  },
+  "full_epoch_cars_downloaded": false,
+  "passed_count": 5,
+  "pre_epochs_checked": [
+    1019,
+    1023,
+    1036,
+    1052,
+    1063
+  ],
+  "results": [
+    {
+      "car_metadata_and_header_check": {
+        "car_header_version": 1,
+        "car_root_cid_matches": true,
+        "car_size_bytes_observed": 1304374594753,
+        "etag": null,
+        "full_sha256_recomputed": false,
+        "http_range_supported": true,
+        "last_modified": null,
+        "published_sha256_matches_reference": true,
+        "status": "passed"
+      },
+      "car_size_GiB": 1214.794,
+      "car_size_bytes_from_head": 1304374594753,
+      "car_size_decimal_GB": 1304.375,
+      "car_url": "https://files.old-faithful.net/1019/epoch-1019.car",
+      "cid": "bafyreifwurdtpiy7qgxcnebkk72tuqcntier72ge65yutbzzupvbjq5c4i",
+      "epoch": 1019,
+      "full_car_body_downloaded": false,
+      "published_sha256": "eb6eb179edfe3f77d4a267d44b5ec6588550dab4eba9d886c255724379f165b2",
+      "role": "approved_tier_a_pre_epoch",
+      "slot_index": {
+        "bytes": 4315070,
+        "copied_to_shared_j1_path": false,
+        "existing_index_reused_or_copied": true,
+        "path_relative_to_data_root": "raw/epoch=1019/epoch-1019.slots.txt",
+        "rows_in_epoch": 431506,
+        "rows_outside_epoch_boundary": [
+          440207999
+        ],
+        "rows_total": 431507,
+        "sha256": "b54d04da0c1f91ee1109a1a5b7207a0171b1835d972b1e73c7067878ddc5d9ac",
+        "slots_without_archive_index_entry": 494,
+        "status": "format_and_range_validated"
+      },
+      "slot_range": {
+        "end_exclusive": 440640000,
+        "slot_count": 432000,
+        "start_inclusive": 440208000
+      },
+      "source_config": {
+        "path": "pipeline/configs/m2-01/epoch-1019.json",
+        "sha256": "943522a033c4fbc4a755cbf65cdc8ea7a828a71dfcc3dfd07b75144c4989fd0e"
+      },
+      "status": "preflight_passed"
+    },
+    {
+      "car_metadata_and_header_check": {
+        "car_header_version": 1,
+        "car_root_cid_matches": true,
+        "car_size_bytes_observed": 1137443365133,
+        "etag": null,
+        "full_sha256_recomputed": false,
+        "http_range_supported": true,
+        "last_modified": null,
+        "published_sha256_matches_reference": true,
+        "status": "passed"
+      },
+      "car_size_GiB": 1059.327,
+      "car_size_bytes_from_head": 1137443365133,
+      "car_size_decimal_GB": 1137.443,
+      "car_url": "https://files.old-faithful.net/1023/epoch-1023.car",
+      "cid": "bafyreiara2x24welmwrzsa4ms43xpn2iyz5uosyqtdldtaafgpyegb244q",
+      "epoch": 1023,
+      "full_car_body_downloaded": false,
+      "published_sha256": "d8b1131f5812cbca6447414726bc7991b7ef4c1d496ddbacb2fd9d2eb957bf25",
+      "role": "approved_tier_a_pre_epoch",
+      "slot_index": {
+        "bytes": 4317220,
+        "copied_to_shared_j1_path": false,
+        "existing_index_reused_or_copied": true,
+        "path_relative_to_data_root": "raw/epoch=1023/epoch-1023.slots.txt",
+        "rows_in_epoch": 431721,
+        "rows_outside_epoch_boundary": [
+          441935999
+        ],
+        "rows_total": 431722,
+        "sha256": "b515488b7091fd45c4d762991f38203fb77a3d578e924b9b5b33040f5ea0ea03",
+        "slots_without_archive_index_entry": 279,
+        "status": "format_and_range_validated"
+      },
+      "slot_range": {
+        "end_exclusive": 442368000,
+        "slot_count": 432000,
+        "start_inclusive": 441936000
+      },
+      "source_config": {
+        "path": "pipeline/configs/m2-01/epoch-1023.json",
+        "sha256": "8b853fee54f073c5b57f52e3d1f9744602bfd4716e299dd16bc3250946d5d4d6"
+      },
+      "status": "preflight_passed"
+    },
+    {
+      "car_metadata_and_header_check": {
+        "car_header_version": 1,
+        "car_root_cid_matches": true,
+        "car_size_bytes_observed": 984274353689,
+        "etag": "\"b51e047029096229e536d414f6d82513-7334\"",
+        "full_sha256_recomputed": false,
+        "http_range_supported": true,
+        "last_modified": "Tue, 20 Oct 2026 00:48:49 GMT",
+        "published_sha256_matches_reference": true,
+        "status": "passed"
+      },
+      "car_size_GiB": 916.677,
+      "car_size_bytes_from_head": 984274353689,
+      "car_size_decimal_GB": 984.274,
+      "car_url": "https://files.old-faithful.net/1036/epoch-1036.car",
+      "cid": "bafyreif2yg6ubh6sujipak7lmymn4hjl5tqzl4rwa6c6yplhqvr7u4n52m",
+      "epoch": 1036,
+      "full_car_body_downloaded": false,
+      "published_sha256": "72d90401f5cfc7bcd8b0be07b2ab9ed9b3616e321a427b5fe41a66b0fe2baa62",
+      "role": "approved_tier_a_pre_epoch",
+      "slot_index": {
+        "bytes": 4315810,
+        "copied_to_shared_j1_path": false,
+        "existing_index_reused_or_copied": true,
+        "path_relative_to_data_root": "raw/epoch=1036/epoch-1036.slots.txt",
+        "rows_in_epoch": 431580,
+        "rows_outside_epoch_boundary": [
+          447551999
+        ],
+        "rows_total": 431581,
+        "sha256": "d0489ee388cc45721813b7ddadaf5c38d1df3b40e9acee3e1f7643c87d19d9e0",
+        "slots_without_archive_index_entry": 420,
+        "status": "format_and_range_validated"
+      },
+      "slot_range": {
+        "end_exclusive": 447984000,
+        "slot_count": 432000,
+        "start_inclusive": 447552000
+      },
+      "source_config": {
+        "path": "pipeline/configs/m2-01/epoch-1036.json",
+        "sha256": "6d6ecfdb80b875d0c3724a1cfa8f3f60e83a2ecc8765467a7fb6e3ffd66523ee"
+      },
+      "status": "preflight_passed"
+    },
+    {
+      "car_metadata_and_header_check": {
+        "car_header_version": 1,
+        "car_root_cid_matches": true,
+        "car_size_bytes_observed": 755949463614,
+        "etag": "\"22455a82971d59adadc4176ecedfb179-5633\"",
+        "full_sha256_recomputed": false,
+        "http_range_supported": true,
+        "last_modified": "Mon, 19 Oct 2026 15:06:17 GMT",
+        "published_sha256_matches_reference": true,
+        "status": "passed"
+      },
+      "car_size_GiB": 704.033,
+      "car_size_bytes_from_head": 755949463614,
+      "car_size_decimal_GB": 755.949,
+      "car_url": "https://files.old-faithful.net/1052/epoch-1052.car",
+      "cid": "bafyreibofoivxuwlsq5jcrw6jzqpstvdqtlsteec2n34qdp2qmx4xvixmm",
+      "epoch": 1052,
+      "full_car_body_downloaded": false,
+      "published_sha256": "6899b9e438205f231e667b12ffbce5b6e23735c78061df211e40178e6d29e3ec",
+      "role": "approved_tier_a_pre_epoch",
+      "slot_index": {
+        "bytes": 4318160,
+        "copied_to_shared_j1_path": false,
+        "existing_index_reused_or_copied": true,
+        "path_relative_to_data_root": "raw/epoch=1052/epoch-1052.slots.txt",
+        "rows_in_epoch": 431815,
+        "rows_outside_epoch_boundary": [
+          454463999
+        ],
+        "rows_total": 431816,
+        "sha256": "9ab60c49fd24fc56977de5cae11cce90501c9f15d1cefe48f94ef683352f478c",
+        "slots_without_archive_index_entry": 185,
+        "status": "format_and_range_validated"
+      },
+      "slot_range": {
+        "end_exclusive": 454896000,
+        "slot_count": 432000,
+        "start_inclusive": 454464000
+      },
+      "source_config": {
+        "path": "pipeline/configs/m2-01/epoch-1052.json",
+        "sha256": "fad61e83e47cf18b11493344e722070f0c3e61972e7c8c8704963c05ba82809e"
+      },
+      "status": "preflight_passed"
+    },
+    {
+      "car_metadata_and_header_check": {
+        "car_header_version": 1,
+        "car_root_cid_matches": true,
+        "car_size_bytes_observed": 644571656739,
+        "etag": "\"a789946f9ffda76b92c019e4ee0ea251-4803\"",
+        "full_sha256_recomputed": false,
+        "http_range_supported": true,
+        "last_modified": "Thu, 22 Oct 2026 01:29:16 GMT",
+        "published_sha256_matches_reference": true,
+        "status": "passed"
+      },
+      "car_size_GiB": 600.304,
+      "car_size_bytes_from_head": 644571656739,
+      "car_size_decimal_GB": 644.572,
+      "car_url": "https://files.old-faithful.net/1063/epoch-1063.car",
+      "cid": "bafyreiayqaknvm2sy5opr3xhzkxvikrciqxulsws7aiczpjxtriar53a5y",
+      "epoch": 1063,
+      "full_car_body_downloaded": false,
+      "published_sha256": "5e7dca3e826fc8ae8f888b0d07b44bd7fc2a0f5ba094c60f8696ff374702ba1d",
+      "role": "approved_tier_a_pre_epoch",
+      "slot_index": {
+        "bytes": 4317250,
+        "copied_to_shared_j1_path": false,
+        "existing_index_reused_or_copied": false,
+        "path_relative_to_data_root": "raw/epoch=1063/epoch-1063.slots.txt",
+        "rows_in_epoch": 431724,
+        "rows_outside_epoch_boundary": [
+          459215999
+        ],
+        "rows_total": 431725,
+        "sha256": "2cf0f9cc5b654a4a798a9d866a87347cb321acd008a874ce9bf6469cc349f7eb",
+        "slots_without_archive_index_entry": 276,
+        "status": "format_and_range_validated"
+      },
+      "slot_range": {
+        "end_exclusive": 459648000,
+        "slot_count": 432000,
+        "start_inclusive": 459216000
+      },
+      "source_config": {
+        "path": "pipeline/configs/m2-01/epoch-1063.json",
+        "sha256": "9b0dcdd3d7fd46106e7a5aa5f3b227adefb51ad1fd64eefe5bda78f861951cf4"
+      },
+      "status": "preflight_passed"
+    }
+  ],
+  "schema_version": "m2-01.approved-pre-epochs-preflight.v1",
+  "source_configs": [
+    {
+      "epoch": 1019,
+      "path": "pipeline/configs/m2-01/epoch-1019.json",
+      "sha256": "943522a033c4fbc4a755cbf65cdc8ea7a828a71dfcc3dfd07b75144c4989fd0e"
+    },
+    {
+      "epoch": 1023,
+      "path": "pipeline/configs/m2-01/epoch-1023.json",
+      "sha256": "8b853fee54f073c5b57f52e3d1f9744602bfd4716e299dd16bc3250946d5d4d6"
+    },
+    {
+      "epoch": 1036,
+      "path": "pipeline/configs/m2-01/epoch-1036.json",
+      "sha256": "6d6ecfdb80b875d0c3724a1cfa8f3f60e83a2ecc8765467a7fb6e3ffd66523ee"
+    },
+    {
+      "epoch": 1052,
+      "path": "pipeline/configs/m2-01/epoch-1052.json",
+      "sha256": "fad61e83e47cf18b11493344e722070f0c3e61972e7c8c8704963c05ba82809e"
+    },
+    {
+      "epoch": 1063,
+      "path": "pipeline/configs/m2-01/epoch-1063.json",
+      "sha256": "9b0dcdd3d7fd46106e7a5aa5f3b227adefb51ad1fd64eefe5bda78f861951cf4"
+    }
+  ],
+  "status": "all_5_pre_epochs_preflight_passed",
+  "storage": {
+    "car_bodies_downloaded": 0,
+    "free_bytes_after": 27481690112,
+    "free_bytes_before": 27486031872,
+    "free_bytes_consumed": 4341760
+  },
+  "total_checked": 5
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "j1.source-windows.v1",
+  "plan_id": "m2-01-tier-a-approved-20261127",
+  "sampling": {
+    "design": "Tier-A census of 5 approved adjacent pre/post full-epoch pairs around SIMD-0525 slot-time reductions (350/300/250/200 ms) and Alpenglow consensus handoff (e1064). e854 excluded as BAM boundary per tier-a-window-approval-20261127.json.",
+    "seed": 20261127,
+    "approval_manifest": "validation/tier-a-window-approval-20261127.json",
+    "approval_sha256": "9f55106869ffe466e328767f112016d5e1337d5be6d41ea58d2ac0c9328754c4"
+  },
+  "windows": [
+    {
+      "window_id": "tier-a-slot350-pre-e1019",
+      "cohort_id": "tier-a",
+      "stratum": "tier-a-slot350-pre",
+      "epoch": 1019,
+      "start_slot": 440208000,
+      "end_slot_exclusive": 440640000,
+      "source_config": "pipeline/configs/m2-01/epoch-1019.json",
+      "sampling_probability": 1.0,
+      "sampling_cluster_id": "full-epoch-1019"
+    },
+    {
+      "window_id": "tier-a-slot350-post-e1020",
+      "cohort_id": "tier-a",
+      "stratum": "tier-a-slot350-post",
+      "epoch": 1020,
+      "start_slot": 440640000,
+      "end_slot_exclusive": 441072000,
+      "source_config": "pipeline/configs/m2-01/epoch-1020.json",
+      "sampling_probability": 1.0,
+      "sampling_cluster_id": "full-epoch-1020"
+    },
+    {
+      "window_id": "tier-a-slot300-pre-e1023",
+      "cohort_id": "tier-a",
+      "stratum": "tier-a-slot300-pre",
+      "epoch": 1023,
+      "start_slot": 441936000,
+      "end_slot_exclusive": 442368000,
+      "source_config": "pipeline/configs/m2-01/epoch-1023.json",
+      "sampling_probability": 1.0,
+      "sampling_cluster_id": "full-epoch-1023"
+    },
+    {
+      "window_id": "tier-a-slot300-post-e1024",
+      "cohort_id": "tier-a",
+      "stratum": "tier-a-slot300-post",
+      "epoch": 1024,
+      "start_slot": 442368000,
+      "end_slot_exclusive": 442800000,
+      "source_config": "pipeline/configs/m2-01/epoch-1024.json",
+      "sampling_probability": 1.0,
+      "sampling_cluster_id": "full-epoch-1024"
+    },
+    {
+      "window_id": "tier-a-slot250-pre-e1036",
+      "cohort_id": "tier-a",
+      "stratum": "tier-a-slot250-pre",
+      "epoch": 1036,
+      "start_slot": 447552000,
+      "end_slot_exclusive": 447984000,
+      "source_config": "pipeline/configs/m2-01/epoch-1036.json",
+      "sampling_probability": 1.0,
+      "sampling_cluster_id": "full-epoch-1036"
+    },
+    {
+      "window_id": "tier-a-slot250-post-e1037",
+      "cohort_id": "tier-a",
+      "stratum": "tier-a-slot250-post",
+      "epoch": 1037,
+      "start_slot": 447984000,
+      "end_slot_exclusive": 448416000,
+      "source_config": "pipeline/configs/m2-01/epoch-1037.json",
+      "sampling_probability": 1.0,
+      "sampling_cluster_id": "full-epoch-1037"
+    },
+    {
+      "window_id": "tier-a-slot200-pre-e1052",
+      "cohort_id": "tier-a",
+      "stratum": "tier-a-slot200-pre",
+      "epoch": 1052,
+      "start_slot": 454464000,
+      "end_slot_exclusive": 454896000,
+      "source_config": "pipeline/configs/m2-01/epoch-1052.json",
+      "sampling_probability": 1.0,
+      "sampling_cluster_id": "full-epoch-1052"
+    },
+    {
+      "window_id": "tier-a-slot200-post-e1053",
+      "cohort_id": "tier-a",
+      "stratum": "tier-a-slot200-post",
+      "epoch": 1053,
+      "start_slot": 454896000,
+      "end_slot_exclusive": 455328000,
+      "source_config": "pipeline/configs/m2-01/epoch-1053.json",
+      "sampling_probability": 1.0,
+      "sampling_cluster_id": "full-epoch-1053"
+    },
+    {
+      "window_id": "tier-a-alpenglow-pre-e1063",
+      "cohort_id": "tier-a",
+      "stratum": "tier-a-alpenglow-pre",
+      "epoch": 1063,
+      "start_slot": 459216000,
+      "end_slot_exclusive": 459648000,
+      "source_config": "pipeline/configs/m2-01/epoch-1063.json",
+      "sampling_probability": 1.0,
+      "sampling_cluster_id": "full-epoch-1063"
+    },
+    {
+      "window_id": "tier-a-alpenglow-post-e1064",
+      "cohort_id": "tier-a",
+      "stratum": "tier-a-alpenglow-post",
+      "epoch": 1064,
+      "start_slot": 459648000,
+      "end_slot_exclusive": 460080000,
+      "source_config": "pipeline/configs/m2-01/epoch-1064.json",
+      "sampling_probability": 1.0,
+      "sampling_cluster_id": "full-epoch-1064"
+    }
+  ]
+}

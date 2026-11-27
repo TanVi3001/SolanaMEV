@@ -1,0 +1,184 @@
+{
+  "schema_version": "solanamev.s01.tier_a_window_approval.v1",
+  "approved_at_utc": "2026-11-27T13:51:00Z",
+  "approved_by": "Lê Tấn Vĩ (24521985)",
+  "record_status": "APPROVED_TIER_A_WINDOW_SCOPE",
+  "execution_authorization": "WINDOW_SCOPE_APPROVED_ONLY; full-epoch collection remains gated on S-05 storage/compute verification.",
+  "supersedes_draft_status_of": [
+    {
+      "path": "research/solana/validation/research-window-proposal-20261114.json",
+      "sha256": "e2a4f99c81c08d874ba3ac55b9fd609c5c77e50b6e7f1640c555a34161e25df5"
+    },
+    {
+      "path": "research/solana/validation/research-design-approval-v1-20261115.json",
+      "sha256": "ed4cfad3ec3e4be66eb08eec3576688670b63ca07c87b0ef5e86f5365050b332",
+      "note": "Prior draft preserved unmodified per AGENTS.md."
+    }
+  ],
+  "source_evidence": {
+    "protocol_timeline": {
+      "path": "research/solana/validation/protocol-timeline-20261113.json",
+      "sha256": "555b3ed73040054de6d3e9738f01456e2e268c32152c6645e3f3059904bb7423"
+    },
+    "epoch_schedule": {
+      "slots_per_epoch": 432000,
+      "first_normal_epoch": 0,
+      "first_normal_slot": 0
+    }
+  },
+  "approved_tier_a_epochs": [
+    1019,
+    1020,
+    1023,
+    1024,
+    1036,
+    1037,
+    1052,
+    1053,
+    1063,
+    1064
+  ],
+  "approved_tier_a_epoch_count": 10,
+  "approved_tier_a_total_slots": 4320000,
+  "decisions": {
+    "SIMD-0525_SLOT_TIME": {
+      "selected_option": "five_adjacent_pre_post_pairs_all_four_steps_retained",
+      "status": "APPROVED",
+      "pairs": [
+        {
+          "milestone": "SIMD-0525 slot-time reduction to 350ms",
+          "slot_time_ms_after_effect": 350,
+          "activation_slot": 440208000,
+          "runtime_effect_start_slot": 440640000,
+          "pre_epoch": {
+            "epoch": 1019,
+            "start_slot_inclusive": 440208000,
+            "end_slot_exclusive": 440640000,
+            "slot_count": 432000,
+            "car_metadata_preflight_status": "PENDING"
+          },
+          "post_epoch": {
+            "epoch": 1020,
+            "start_slot_inclusive": 440640000,
+            "end_slot_exclusive": 441072000,
+            "slot_count": 432000,
+            "car_metadata_preflight_status": "PASSED_20261113"
+          }
+        },
+        {
+          "milestone": "SIMD-0525 slot-time reduction to 300ms",
+          "slot_time_ms_after_effect": 300,
+          "activation_slot": 441936000,
+          "runtime_effect_start_slot": 442368000,
+          "pre_epoch": {
+            "epoch": 1023,
+            "start_slot_inclusive": 441936000,
+            "end_slot_exclusive": 442368000,
+            "slot_count": 432000,
+            "car_metadata_preflight_status": "PENDING"
+          },
+          "post_epoch": {
+            "epoch": 1024,
+            "start_slot_inclusive": 442368000,
+            "end_slot_exclusive": 442800000,
+            "slot_count": 432000,
+            "car_metadata_preflight_status": "PASSED_20261113"
+          }
+        },
+        {
+          "milestone": "SIMD-0525 slot-time reduction to 250ms",
+          "slot_time_ms_after_effect": 250,
+          "activation_slot": 447552000,
+          "runtime_effect_start_slot": 447984000,
+          "pre_epoch": {
+            "epoch": 1036,
+            "start_slot_inclusive": 447552000,
+            "end_slot_exclusive": 447984000,
+            "slot_count": 432000,
+            "car_metadata_preflight_status": "PENDING"
+          },
+          "post_epoch": {
+            "epoch": 1037,
+            "start_slot_inclusive": 447984000,
+            "end_slot_exclusive": 448416000,
+            "slot_count": 432000,
+            "car_metadata_preflight_status": "PASSED_20261113"
+          }
+        },
+        {
+          "milestone": "SIMD-0525 slot-time reduction to 200ms",
+          "slot_time_ms_after_effect": 200,
+          "activation_slot": 454464000,
+          "runtime_effect_start_slot": 454896000,
+          "pre_epoch": {
+            "epoch": 1052,
+            "start_slot_inclusive": 454464000,
+            "end_slot_exclusive": 454896000,
+            "slot_count": 432000,
+            "car_metadata_preflight_status": "PENDING"
+          },
+          "post_epoch": {
+            "epoch": 1053,
+            "start_slot_inclusive": 454896000,
+            "end_slot_exclusive": 455328000,
+            "slot_count": 432000,
+            "car_metadata_preflight_status": "PASSED_20261113"
+          }
+        }
+      ],
+      "analysis_note": "Retain five-level dose-response (400/350/300/250/200 ms) per todo.docx, with the four adjacent pre/post pairs providing continuous boundary coverage."
+    },
+    "ALPENGLOW": {
+      "selected_option": "dual_separate_estimands_adjacent_epoch_pair_and_handoff_boundary",
+      "status": "APPROVED",
+      "feature_gate_slot": 459648000,
+      "genesis_block_slot": 459652999,
+      "consensus_handoff_slot": 459653000,
+      "mixed_gate_to_handoff_slots": {
+        "start_slot_inclusive": 459648000,
+        "end_slot_exclusive": 459653000,
+        "slot_count": 5000,
+        "handling": "Explicitly tagged inside e1064; never silently pooled as post-handoff."
+      },
+      "pre_epoch": {
+        "epoch": 1063,
+        "start_slot_inclusive": 459216000,
+        "end_slot_exclusive": 459648000,
+        "slot_count": 432000,
+        "car_metadata_preflight_status": "PENDING"
+      },
+      "post_epoch": {
+        "epoch": 1064,
+        "start_slot_inclusive": 459648000,
+        "end_slot_exclusive": 460080000,
+        "slot_count": 432000,
+        "car_metadata_preflight_status": "PASSED_20261113"
+      },
+      "estimands": [
+        "Adjacent full-epoch pair (e1063 vs e1064) with explicit accounting for the 5,000-slot pre-handoff interval in e1064.",
+        "Verified consensus handoff slot boundary (slot 459,653,000 inside e1064) reported as a separate slot-level estimand."
+      ],
+      "todo_event_study_scope_preserved": "Epochs 1056-1072 (200 ms regime, reference relative epoch -1 = e1063) remain in scope for M4; this Tier-A approval does not narrow M4."
+    },
+    "BAM": {
+      "selected_option": "exclude_e854_from_tier_a_and_bam_did_boundary",
+      "status": "APPROVED_EXCLUSION_PENDING_HISTORICAL_BAM_SOURCE",
+      "announcement_date": "2025-09-25",
+      "excluded_epoch": 854,
+      "reason": "M2-04 audit verified 0/3,711 observed validator BAM status cells at e854; announcement date is not a validator-level treatment boundary. BAM causal DiD remains separated for epochs with verified validator-level status coverage."
+    },
+    "MISSINGNESS_AND_DENOMINATOR_RULES": {
+      "status": "APPROVED",
+      "skipped_slots": "Track Old Faithful index-accounted skips separately from fetch/RPC errors; never impute missing slots.",
+      "failed_transactions": "Preserve failed transactions with explicit status flags; do not silently drop.",
+      "unsupported_dex_candidates": "Preserve all registered DEX candidates and record unsupported protocol/product groups as measured missingness.",
+      "primary_mev_denominator": "Eligible swaps (Y = sandwich events per 10,000 eligible swaps), preserving transaction ordering, slot, leader, and program IDs."
+    }
+  },
+  "remaining_open_gates": [
+    "S-05: UIT HPC storage quota, scratch/retention, and Python runtime compatibility (or alternative verified large-scale storage/upload route) remain unverified.",
+    "M2-01 preflight: Five newly approved pre-epochs (e1019, e1023, e1036, e1052, e1063) still need Old Faithful CAR metadata/index preflight before collection.",
+    "M2-03: Historical leader schedules for e1020/e1024 (and newly added pre-epochs) remain incomplete.",
+    "S-01 / M2-04: Historical per-validator BAM adoption timing remains unknown."
+  ]
+}

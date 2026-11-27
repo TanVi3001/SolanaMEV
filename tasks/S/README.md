@@ -35,3 +35,18 @@ is proposed and e854 remains excluded as a treated/control boundary.
 - Generation and four unit tests passed twice; independent PowerShell boundary/BAM checks returned zero errors.
 
 **Status remains Chờ kiểm chứng.** Group approval, sampling-frame/outcome decisions, and S-05 resource/access verification are still required before full Tier-A collection.
+
+## S-01 Tier-A window approval — 2026-11-27
+
+Lê Tấn Vĩ approved the Tier-A window scope (`APPROVED_TIER_A_WINDOW_SCOPE`):
+
+- **Approved Tier-A epochs (10 full epochs, 5 adjacent pre/post pairs):** `e1019–e1020` (350 ms), `e1023–e1024` (300 ms), `e1036–e1037` (250 ms), `e1052–e1053` (200 ms), and `e1063–e1064` (Alpenglow).
+- **BAM (`e854`):** Excluded as a treated/control BAM boundary (`0/3,711` observed status cells in `M2-04`); BAM staggered DiD remains separated for epochs with verified validator-level status coverage.
+- **Alpenglow estimands:** Both the adjacent-epoch pair (`e1063` vs `e1064`, with the 5,000-slot gate-to-handoff interval `[459648000, 459653000)` explicitly tagged) and the slot-level handoff boundary (`459,653,000`) are retained as separate estimands; the M4 `e1056–e1072` event-study scope is preserved.
+- **Missingness & denominator:** Indexed skips tracked separately from fetch/RPC errors; no imputation; failed transactions and unsupported DEX candidates preserved; primary denominator is eligible swaps (`Y = sandwich / 10^4 eligible swaps`).
+
+Artifacts (additive; prior drafts preserved unmodified):
+- [Approved Tier-A manifest (JSON)](../../research/solana/validation/tier-a-window-approval-20261127.json), SHA-256 `9f55106869ffe466e328767f112016d5e1337d5be6d41ea58d2ac0c9328754c4`.
+- [Approved Tier-A decision record (MD)](../../research/solana/validation/tier-a-window-approval-20261127.md), SHA-256 `6378678328066b99f4cd7f20a2788238e11ecb3842923cd397ed907d512073c0`.
+
+**Status remains Chờ kiểm chứng** because historical per-validator BAM adoption timing remains unknown and `S-05` storage/compute verification is still open.
