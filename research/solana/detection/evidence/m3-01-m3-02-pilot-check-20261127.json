@@ -1,0 +1,1417 @@
+{
+  "schema_version": "solanamev.m3_01_m3_02.pilot_check.v1",
+  "generated_at_utc": "2026-11-27T15:20:12.742169+00:00",
+  "scope": "BOUNDED_LOCAL_PILOT_ONLY; not full Tier-A/B measurement and not adjudicated ground truth (M3-04).",
+  "extractor_version": "1.0.0",
+  "ranges": [
+    {
+      "label": "tier_b_q1_e741",
+      "range_dir_relative": "data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q1/epoch=741/range=r-0532870b9e4dc290",
+      "extractor_stats": {
+        "transactions_total": 122338,
+        "transactions_failed_skipped": 15020,
+        "transactions_non_dex_skipped": 99824,
+        "swaps_from_decoded": 159,
+        "swaps_from_token_delta": 1347,
+        "dex_tx_unparseable_or_multi_hop": 6001
+      },
+      "m3_01_summary": {
+        "heuristic_version": "m3-01-imc2025-v1.0.0",
+        "config": {
+          "require_bundle_metadata": false,
+          "max_tx_gap": 1,
+          "min_backrun_ratio": 0.5,
+          "max_backrun_ratio": 1.05,
+          "strict_profit_positive": true
+        },
+        "input_swap_events": 1506,
+        "slots_scanned": 64,
+        "triplets_evaluated": 40,
+        "candidate_count": 0,
+        "ambiguous_count": 0,
+        "confirmed_bundle_cases": 0,
+        "ledger_proxy_cases": 0
+      },
+      "m3_02_summary": {
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "config": {
+          "windows": [
+            1,
+            2,
+            4
+          ],
+          "min_backrun_ratio": 0.5,
+          "max_backrun_ratio": 1.05,
+          "h3_strict_ratio_min": 0.9,
+          "h3_strict_ratio_max": 1.02,
+          "require_positive_gross_profit": true
+        },
+        "input_swap_events": 1506,
+        "by_window": {
+          "W=1": {
+            "total": 12,
+            "H1_same_wallet": 3,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 9,
+            "cross_slot_only": 6,
+            "candidate": 0,
+            "ambiguous": 12
+          },
+          "W=2": {
+            "total": 16,
+            "H1_same_wallet": 4,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 12,
+            "cross_slot_only": 10,
+            "candidate": 0,
+            "ambiguous": 16
+          },
+          "W=4": {
+            "total": 29,
+            "H1_same_wallet": 8,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 21,
+            "cross_slot_only": 23,
+            "candidate": 0,
+            "ambiguous": 29
+          }
+        }
+      }
+    },
+    {
+      "label": "tier_b_q2_e835",
+      "range_dir_relative": "data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q2/epoch=835/range=r-4449455a751181e9",
+      "extractor_stats": {
+        "transactions_total": 96027,
+        "transactions_failed_skipped": 9785,
+        "transactions_non_dex_skipped": 80317,
+        "swaps_from_decoded": 135,
+        "swaps_from_token_delta": 1049,
+        "dex_tx_unparseable_or_multi_hop": 4743
+      },
+      "m3_01_summary": {
+        "heuristic_version": "m3-01-imc2025-v1.0.0",
+        "config": {
+          "require_bundle_metadata": false,
+          "max_tx_gap": 1,
+          "min_backrun_ratio": 0.5,
+          "max_backrun_ratio": 1.05,
+          "strict_profit_positive": true
+        },
+        "input_swap_events": 1184,
+        "slots_scanned": 64,
+        "triplets_evaluated": 21,
+        "candidate_count": 0,
+        "ambiguous_count": 0,
+        "confirmed_bundle_cases": 0,
+        "ledger_proxy_cases": 0
+      },
+      "m3_02_summary": {
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "config": {
+          "windows": [
+            1,
+            2,
+            4
+          ],
+          "min_backrun_ratio": 0.5,
+          "max_backrun_ratio": 1.05,
+          "h3_strict_ratio_min": 0.9,
+          "h3_strict_ratio_max": 1.02,
+          "require_positive_gross_profit": true
+        },
+        "input_swap_events": 1184,
+        "by_window": {
+          "W=1": {
+            "total": 1,
+            "H1_same_wallet": 0,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 1,
+            "cross_slot_only": 1,
+            "candidate": 0,
+            "ambiguous": 1
+          },
+          "W=2": {
+            "total": 2,
+            "H1_same_wallet": 1,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 1,
+            "cross_slot_only": 2,
+            "candidate": 0,
+            "ambiguous": 2
+          },
+          "W=4": {
+            "total": 4,
+            "H1_same_wallet": 1,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 3,
+            "cross_slot_only": 4,
+            "candidate": 0,
+            "ambiguous": 4
+          }
+        }
+      }
+    },
+    {
+      "label": "tier_b_q3_e911",
+      "range_dir_relative": "data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q3/epoch=911/range=r-e6efa54ba455af48",
+      "extractor_stats": {
+        "transactions_total": 77922,
+        "transactions_failed_skipped": 5308,
+        "transactions_non_dex_skipped": 64913,
+        "swaps_from_decoded": 82,
+        "swaps_from_token_delta": 689,
+        "dex_tx_unparseable_or_multi_hop": 6945
+      },
+      "m3_01_summary": {
+        "heuristic_version": "m3-01-imc2025-v1.0.0",
+        "config": {
+          "require_bundle_metadata": false,
+          "max_tx_gap": 1,
+          "min_backrun_ratio": 0.5,
+          "max_backrun_ratio": 1.05,
+          "strict_profit_positive": true
+        },
+        "input_swap_events": 771,
+        "slots_scanned": 64,
+        "triplets_evaluated": 61,
+        "candidate_count": 0,
+        "ambiguous_count": 0,
+        "confirmed_bundle_cases": 0,
+        "ledger_proxy_cases": 0
+      },
+      "m3_02_summary": {
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "config": {
+          "windows": [
+            1,
+            2,
+            4
+          ],
+          "min_backrun_ratio": 0.5,
+          "max_backrun_ratio": 1.05,
+          "h3_strict_ratio_min": 0.9,
+          "h3_strict_ratio_max": 1.02,
+          "require_positive_gross_profit": true
+        },
+        "input_swap_events": 771,
+        "by_window": {
+          "W=1": {
+            "total": 1,
+            "H1_same_wallet": 1,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 0,
+            "cross_slot_only": 1,
+            "candidate": 0,
+            "ambiguous": 1
+          },
+          "W=2": {
+            "total": 4,
+            "H1_same_wallet": 4,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 0,
+            "cross_slot_only": 4,
+            "candidate": 0,
+            "ambiguous": 4
+          },
+          "W=4": {
+            "total": 7,
+            "H1_same_wallet": 4,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 3,
+            "cross_slot_only": 7,
+            "candidate": 0,
+            "ambiguous": 7
+          }
+        }
+      }
+    },
+    {
+      "label": "tier_b_q4_e1000",
+      "range_dir_relative": "data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q4/epoch=1000/range=r-314790c42c186fda",
+      "extractor_stats": {
+        "transactions_total": 89210,
+        "transactions_failed_skipped": 19726,
+        "transactions_non_dex_skipped": 62419,
+        "swaps_from_decoded": 31,
+        "swaps_from_token_delta": 490,
+        "dex_tx_unparseable_or_multi_hop": 6547
+      },
+      "m3_01_summary": {
+        "heuristic_version": "m3-01-imc2025-v1.0.0",
+        "config": {
+          "require_bundle_metadata": false,
+          "max_tx_gap": 1,
+          "min_backrun_ratio": 0.5,
+          "max_backrun_ratio": 1.05,
+          "strict_profit_positive": true
+        },
+        "input_swap_events": 521,
+        "slots_scanned": 64,
+        "triplets_evaluated": 23,
+        "candidate_count": 0,
+        "ambiguous_count": 0,
+        "confirmed_bundle_cases": 0,
+        "ledger_proxy_cases": 0
+      },
+      "m3_02_summary": {
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "config": {
+          "windows": [
+            1,
+            2,
+            4
+          ],
+          "min_backrun_ratio": 0.5,
+          "max_backrun_ratio": 1.05,
+          "h3_strict_ratio_min": 0.9,
+          "h3_strict_ratio_max": 1.02,
+          "require_positive_gross_profit": true
+        },
+        "input_swap_events": 521,
+        "by_window": {
+          "W=1": {
+            "total": 0,
+            "H1_same_wallet": 0,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 0,
+            "cross_slot_only": 0,
+            "candidate": 0,
+            "ambiguous": 0
+          },
+          "W=2": {
+            "total": 0,
+            "H1_same_wallet": 0,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 0,
+            "cross_slot_only": 0,
+            "candidate": 0,
+            "ambiguous": 0
+          },
+          "W=4": {
+            "total": 0,
+            "H1_same_wallet": 0,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 0,
+            "cross_slot_only": 0,
+            "candidate": 0,
+            "ambiguous": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "e1020_post350_128",
+      "range_dir_relative": "data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r1-resume4-20261114",
+      "extractor_stats": {
+        "transactions_total": 187917,
+        "transactions_failed_skipped": 40670,
+        "transactions_non_dex_skipped": 133159,
+        "swaps_from_decoded": 73,
+        "swaps_from_token_delta": 1769,
+        "dex_tx_unparseable_or_multi_hop": 12250
+      },
+      "m3_01_summary": {
+        "heuristic_version": "m3-01-imc2025-v1.0.0",
+        "config": {
+          "require_bundle_metadata": false,
+          "max_tx_gap": 1,
+          "min_backrun_ratio": 0.5,
+          "max_backrun_ratio": 1.05,
+          "strict_profit_positive": true
+        },
+        "input_swap_events": 1842,
+        "slots_scanned": 126,
+        "triplets_evaluated": 0,
+        "candidate_count": 0,
+        "ambiguous_count": 0,
+        "confirmed_bundle_cases": 0,
+        "ledger_proxy_cases": 0
+      },
+      "m3_02_summary": {
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "config": {
+          "windows": [
+            1,
+            2,
+            4
+          ],
+          "min_backrun_ratio": 0.5,
+          "max_backrun_ratio": 1.05,
+          "h3_strict_ratio_min": 0.9,
+          "h3_strict_ratio_max": 1.02,
+          "require_positive_gross_profit": true
+        },
+        "input_swap_events": 1842,
+        "by_window": {
+          "W=1": {
+            "total": 1,
+            "H1_same_wallet": 1,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 0,
+            "cross_slot_only": 1,
+            "candidate": 0,
+            "ambiguous": 1
+          },
+          "W=2": {
+            "total": 2,
+            "H1_same_wallet": 2,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 0,
+            "cross_slot_only": 2,
+            "candidate": 0,
+            "ambiguous": 2
+          },
+          "W=4": {
+            "total": 3,
+            "H1_same_wallet": 3,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 0,
+            "cross_slot_only": 3,
+            "candidate": 0,
+            "ambiguous": 3
+          }
+        }
+      }
+    },
+    {
+      "label": "e1064_alpenglow_256",
+      "range_dir_relative": "data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r1-20261114",
+      "extractor_stats": {
+        "transactions_total": 173485,
+        "transactions_failed_skipped": 29967,
+        "transactions_non_dex_skipped": 127768,
+        "swaps_from_decoded": 176,
+        "swaps_from_token_delta": 2965,
+        "dex_tx_unparseable_or_multi_hop": 12612
+      },
+      "m3_01_summary": {
+        "heuristic_version": "m3-01-imc2025-v1.0.0",
+        "config": {
+          "require_bundle_metadata": false,
+          "max_tx_gap": 1,
+          "min_backrun_ratio": 0.5,
+          "max_backrun_ratio": 1.05,
+          "strict_profit_positive": true
+        },
+        "input_swap_events": 3141,
+        "slots_scanned": 235,
+        "triplets_evaluated": 1,
+        "candidate_count": 0,
+        "ambiguous_count": 0,
+        "confirmed_bundle_cases": 0,
+        "ledger_proxy_cases": 0
+      },
+      "m3_02_summary": {
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "config": {
+          "windows": [
+            1,
+            2,
+            4
+          ],
+          "min_backrun_ratio": 0.5,
+          "max_backrun_ratio": 1.05,
+          "h3_strict_ratio_min": 0.9,
+          "h3_strict_ratio_max": 1.02,
+          "require_positive_gross_profit": true
+        },
+        "input_swap_events": 3141,
+        "by_window": {
+          "W=1": {
+            "total": 1,
+            "H1_same_wallet": 0,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 1,
+            "cross_slot_only": 1,
+            "candidate": 0,
+            "ambiguous": 1
+          },
+          "W=2": {
+            "total": 2,
+            "H1_same_wallet": 0,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 2,
+            "cross_slot_only": 2,
+            "candidate": 0,
+            "ambiguous": 2
+          },
+          "W=4": {
+            "total": 8,
+            "H1_same_wallet": 3,
+            "H2_split_leg": 0,
+            "H3_evasive_multi_wallet": 5,
+            "cross_slot_only": 8,
+            "candidate": 0,
+            "ambiguous": 8
+          }
+        }
+      }
+    }
+  ],
+  "traceable_casebook_samples": {
+    "m3_01_samples": [],
+    "m3_02_w4_samples": [
+      {
+        "pilot_label": "tier_b_q1_e741",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H3_evasive_multi_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 2,
+        "is_cross_slot": true,
+        "epoch": 741,
+        "frontrun_slot": 320112391,
+        "victim_slot": 320112391,
+        "backrun_slot": 320112393,
+        "frontrun_sigs": [
+          "2S3fEDzYkbNn6mrzr8jEcL4izCCtKjDxGDk67puqp7REpZptfzHtoc4de45VCZ9JGC6bqSb9acP9kgV7UYQkpERW"
+        ],
+        "victim_sig": "2hncJ7xiG4EbjCHQngTH5k7c7ewUvbjdwxFpP4mimPsBvhgjzULWvmC3BfpqDroKyf5pHy4nFtDifMiqEpqLPTea",
+        "backrun_sigs": [
+          "5WjDrg55cDZAQP3kBcKUyxhZPvbAPNUfpkVacR9vPNbB9xeDCg5ALXFZvKXb7PzjRThYVpCuxnVAsNzZ7AksK9Dg"
+        ],
+        "attacker_frontrun": "533CgbhVMwBH2muZMdMhpougkAjfUbcTAT5koLwRWjQS",
+        "attacker_backrun": "CN4AG1iqQeLaZrQB2qsfJaAQgUBHeSXUK6UvC31n77UJ",
+        "victim": "AtTjQKXo1CYTa2MuxPARtr382ZyhPU5YX4wMMpvaa1oy",
+        "base_mint": "BkhERmAqw3pciShAv5tN5UTT2oZLyDUUHrsFzD7pump",
+        "target_mint": "So11111111111111111111111111111111111111112",
+        "pool": null,
+        "gross_profit_base_raw": 47360224607,
+        "backrun_to_frontrun_ratio": 1.009121,
+        "linkage_basis": "tight_target_amount_match_distinct_wallets",
+        "caveat": "Evasive H3 candidate only; distinct wallets are NOT proven same operator without funding/transfer graph linkage."
+      },
+      {
+        "pilot_label": "tier_b_q1_e741",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H1_same_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 3,
+        "is_cross_slot": true,
+        "epoch": 741,
+        "frontrun_slot": 320112422,
+        "victim_slot": 320112422,
+        "backrun_slot": 320112425,
+        "frontrun_sigs": [
+          "3PwoN5fLkPTLhuqPjDyELKHzBtZLBigdR3w4AwGGqA6kU9PJi2LEGi7yMC15D5bUPkHkzRZyiagKiRCAmtt2EYDu"
+        ],
+        "victim_sig": "4hg9mtzr6UUzhaV3Qn4WxonasoR1Noz7z4nypErcVcoM3iv3zzCfhhYDvWyXqvhuHjj7gTy6xsrLmAx8nCpmfzMe",
+        "backrun_sigs": [
+          "4TMvT9YNaT3D684vE7EGvFzYSP5V1ZKUZU6MSagMh9Fx8ZQpGRCviuRJZ5k7S6Y374KFYRfbDnJmEkGHCcchgoNP"
+        ],
+        "attacker_frontrun": "EDrRGdV9agoKLSFJ4NLHkhTALNGBrLbeXNxPExN5H41z",
+        "attacker_backrun": "EDrRGdV9agoKLSFJ4NLHkhTALNGBrLbeXNxPExN5H41z",
+        "victim": "Aqg8DZ5Lxg5ucsyxC5v6FMGGshS1pro2p6JBr4yWvLmF",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "BkhERmAqw3pciShAv5tN5UTT2oZLyDUUHrsFzD7pump",
+        "pool": null,
+        "gross_profit_base_raw": 64784760,
+        "backrun_to_frontrun_ratio": 1.0,
+        "linkage_basis": "same_signer_or_fee_payer",
+        "caveat": "Cross-slot H1 candidate; does not prove bundle or operator identity."
+      },
+      {
+        "pilot_label": "tier_b_q1_e741",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H3_evasive_multi_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 0,
+        "is_cross_slot": false,
+        "epoch": 741,
+        "frontrun_slot": 320112439,
+        "victim_slot": 320112439,
+        "backrun_slot": 320112439,
+        "frontrun_sigs": [
+          "3AQ13KFvuehjcEKcmJvNXZmfPtuc2ujqs4DHMxrLyasdXGDyGJyW1BtSrjWdDfj1RfUCHeKL9wCZzNaTW4QWston"
+        ],
+        "victim_sig": "nKbz16Z9RKEA3bRuUR45jaWezVmvywPQbupjRBKsTkNgvnkC8oYqgx1QrUNNkJ7hq4jpZvzwLzxa2U3g2enkCEY",
+        "backrun_sigs": [
+          "5n8JeDA39cXDfQUNkzt3d5Vg3rWeNp7rJS3fj8UeNsmWVBbMoqresyXNYSiGE2u1oiYG9sFXwshtzJBvb53D87h5"
+        ],
+        "attacker_frontrun": "7UN6rqZKKtGoV3RmFwdqHsTn1u9UWDDxTSBd85CM7sF7",
+        "attacker_backrun": "533CgbhVMwBH2muZMdMhpougkAjfUbcTAT5koLwRWjQS",
+        "victim": "EDrRGdV9agoKLSFJ4NLHkhTALNGBrLbeXNxPExN5H41z",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "BkhERmAqw3pciShAv5tN5UTT2oZLyDUUHrsFzD7pump",
+        "pool": null,
+        "gross_profit_base_raw": 38214300,
+        "backrun_to_frontrun_ratio": 0.981564,
+        "linkage_basis": "tight_target_amount_match_distinct_wallets",
+        "caveat": "Evasive H3 candidate only; distinct wallets are NOT proven same operator without funding/transfer graph linkage."
+      },
+      {
+        "pilot_label": "tier_b_q1_e741",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H1_same_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 0,
+        "is_cross_slot": false,
+        "epoch": 741,
+        "frontrun_slot": 320112439,
+        "victim_slot": 320112439,
+        "backrun_slot": 320112439,
+        "frontrun_sigs": [
+          "3AQ13KFvuehjcEKcmJvNXZmfPtuc2ujqs4DHMxrLyasdXGDyGJyW1BtSrjWdDfj1RfUCHeKL9wCZzNaTW4QWston"
+        ],
+        "victim_sig": "63ATwiLSoB2wNmR9ZNg1GNTEBkg22Sm74e5GQKxsjmFd5HnGhYUKvnVRT8FwQ8eUvRiTpMZyynSJTQL1AV5BeLup",
+        "backrun_sigs": [
+          "9DaK9rpCHmZ2X5R4vCecWnhbWfWKzBfCWAezyDLaJJ8XGiQgSJG7Cj7JCD99rmeqMLBWN39irhJRedeyhqxSLP3"
+        ],
+        "attacker_frontrun": "7UN6rqZKKtGoV3RmFwdqHsTn1u9UWDDxTSBd85CM7sF7",
+        "attacker_backrun": "7UN6rqZKKtGoV3RmFwdqHsTn1u9UWDDxTSBd85CM7sF7",
+        "victim": "533CgbhVMwBH2muZMdMhpougkAjfUbcTAT5koLwRWjQS",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "BkhERmAqw3pciShAv5tN5UTT2oZLyDUUHrsFzD7pump",
+        "pool": null,
+        "gross_profit_base_raw": 37858959,
+        "backrun_to_frontrun_ratio": 1.0,
+        "linkage_basis": "same_signer_or_fee_payer",
+        "caveat": "Cross-slot H1 candidate; does not prove bundle or operator identity."
+      },
+      {
+        "pilot_label": "tier_b_q1_e741",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H3_evasive_multi_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 2,
+        "is_cross_slot": true,
+        "epoch": 741,
+        "frontrun_slot": 320112439,
+        "victim_slot": 320112439,
+        "backrun_slot": 320112441,
+        "frontrun_sigs": [
+          "3AQ13KFvuehjcEKcmJvNXZmfPtuc2ujqs4DHMxrLyasdXGDyGJyW1BtSrjWdDfj1RfUCHeKL9wCZzNaTW4QWston"
+        ],
+        "victim_sig": "63ATwiLSoB2wNmR9ZNg1GNTEBkg22Sm74e5GQKxsjmFd5HnGhYUKvnVRT8FwQ8eUvRiTpMZyynSJTQL1AV5BeLup",
+        "backrun_sigs": [
+          "3f3YuYyPNzVLZCXh25U6jTSGMhfWvbWzQtsRzp7q3CmevGTxahKUrbr22HXaraJKitsmcQ3wgoKKn5FVwkZu4F3W"
+        ],
+        "attacker_frontrun": "7UN6rqZKKtGoV3RmFwdqHsTn1u9UWDDxTSBd85CM7sF7",
+        "attacker_backrun": "EDrRGdV9agoKLSFJ4NLHkhTALNGBrLbeXNxPExN5H41z",
+        "victim": "533CgbhVMwBH2muZMdMhpougkAjfUbcTAT5koLwRWjQS",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "BkhERmAqw3pciShAv5tN5UTT2oZLyDUUHrsFzD7pump",
+        "pool": null,
+        "gross_profit_base_raw": 61912592,
+        "backrun_to_frontrun_ratio": 0.963633,
+        "linkage_basis": "tight_target_amount_match_distinct_wallets",
+        "caveat": "Evasive H3 candidate only; distinct wallets are NOT proven same operator without funding/transfer graph linkage."
+      },
+      {
+        "pilot_label": "tier_b_q1_e741",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H1_same_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 3,
+        "is_cross_slot": true,
+        "epoch": 741,
+        "frontrun_slot": 320112439,
+        "victim_slot": 320112439,
+        "backrun_slot": 320112442,
+        "frontrun_sigs": [
+          "3AQ13KFvuehjcEKcmJvNXZmfPtuc2ujqs4DHMxrLyasdXGDyGJyW1BtSrjWdDfj1RfUCHeKL9wCZzNaTW4QWston"
+        ],
+        "victim_sig": "63ATwiLSoB2wNmR9ZNg1GNTEBkg22Sm74e5GQKxsjmFd5HnGhYUKvnVRT8FwQ8eUvRiTpMZyynSJTQL1AV5BeLup",
+        "backrun_sigs": [
+          "5WZLgmDsiooA8aeP37ASkZeVdcA9WmuEwwapE81qhEDyRwF6wv2gmuMq1DxLg4z4qABWcXqHPKyERvURPt2mq9hs"
+        ],
+        "attacker_frontrun": "7UN6rqZKKtGoV3RmFwdqHsTn1u9UWDDxTSBd85CM7sF7",
+        "attacker_backrun": "7UN6rqZKKtGoV3RmFwdqHsTn1u9UWDDxTSBd85CM7sF7",
+        "victim": "533CgbhVMwBH2muZMdMhpougkAjfUbcTAT5koLwRWjQS",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "BkhERmAqw3pciShAv5tN5UTT2oZLyDUUHrsFzD7pump",
+        "pool": null,
+        "gross_profit_base_raw": 46528605,
+        "backrun_to_frontrun_ratio": 0.952582,
+        "linkage_basis": "same_signer_or_fee_payer",
+        "caveat": "Cross-slot H1 candidate; does not prove bundle or operator identity."
+      },
+      {
+        "pilot_label": "tier_b_q1_e741",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H3_evasive_multi_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 3,
+        "is_cross_slot": true,
+        "epoch": 741,
+        "frontrun_slot": 320112439,
+        "victim_slot": 320112439,
+        "backrun_slot": 320112442,
+        "frontrun_sigs": [
+          "3AQ13KFvuehjcEKcmJvNXZmfPtuc2ujqs4DHMxrLyasdXGDyGJyW1BtSrjWdDfj1RfUCHeKL9wCZzNaTW4QWston"
+        ],
+        "victim_sig": "63ATwiLSoB2wNmR9ZNg1GNTEBkg22Sm74e5GQKxsjmFd5HnGhYUKvnVRT8FwQ8eUvRiTpMZyynSJTQL1AV5BeLup",
+        "backrun_sigs": [
+          "56Zw4W5hG4qUKWJJE5jqh3j981RjAsbXYu55yXr8SJLs5sYEu6zNHhfWykhf2bxQAfd7YBKVQviX5cwtWTF94QPU"
+        ],
+        "attacker_frontrun": "7UN6rqZKKtGoV3RmFwdqHsTn1u9UWDDxTSBd85CM7sF7",
+        "attacker_backrun": "C2mLGcFSz9dTVn2pUZokeTEyp6QY6kQNnXAszoxTdcm2",
+        "victim": "533CgbhVMwBH2muZMdMhpougkAjfUbcTAT5koLwRWjQS",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "BkhERmAqw3pciShAv5tN5UTT2oZLyDUUHrsFzD7pump",
+        "pool": null,
+        "gross_profit_base_raw": 286014140,
+        "backrun_to_frontrun_ratio": 0.967495,
+        "linkage_basis": "tight_target_amount_match_distinct_wallets",
+        "caveat": "Evasive H3 candidate only; distinct wallets are NOT proven same operator without funding/transfer graph linkage."
+      },
+      {
+        "pilot_label": "tier_b_q1_e741",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H3_evasive_multi_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 3,
+        "is_cross_slot": true,
+        "epoch": 741,
+        "frontrun_slot": 320112439,
+        "victim_slot": 320112439,
+        "backrun_slot": 320112442,
+        "frontrun_sigs": [
+          "3AQ13KFvuehjcEKcmJvNXZmfPtuc2ujqs4DHMxrLyasdXGDyGJyW1BtSrjWdDfj1RfUCHeKL9wCZzNaTW4QWston"
+        ],
+        "victim_sig": "63ATwiLSoB2wNmR9ZNg1GNTEBkg22Sm74e5GQKxsjmFd5HnGhYUKvnVRT8FwQ8eUvRiTpMZyynSJTQL1AV5BeLup",
+        "backrun_sigs": [
+          "5Byxh2K8pyEi5BeaGgYwYKnxL293t2V8qLvFXry6jH3NH9NXpHuKA74ntet8uqRB1tNZkuZNerRHXBmghvjByKWE"
+        ],
+        "attacker_frontrun": "7UN6rqZKKtGoV3RmFwdqHsTn1u9UWDDxTSBd85CM7sF7",
+        "attacker_backrun": "A2m6Xs3aCuxUgJjkeebbTGeVReuJrnNC9oTmgQuCfXbP",
+        "victim": "533CgbhVMwBH2muZMdMhpougkAjfUbcTAT5koLwRWjQS",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "BkhERmAqw3pciShAv5tN5UTT2oZLyDUUHrsFzD7pump",
+        "pool": null,
+        "gross_profit_base_raw": 156224282,
+        "backrun_to_frontrun_ratio": 0.949948,
+        "linkage_basis": "tight_target_amount_match_distinct_wallets",
+        "caveat": "Evasive H3 candidate only; distinct wallets are NOT proven same operator without funding/transfer graph linkage."
+      },
+      {
+        "pilot_label": "tier_b_q1_e741",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H1_same_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 0,
+        "is_cross_slot": false,
+        "epoch": 741,
+        "frontrun_slot": 320112439,
+        "victim_slot": 320112439,
+        "backrun_slot": 320112439,
+        "frontrun_sigs": [
+          "63ATwiLSoB2wNmR9ZNg1GNTEBkg22Sm74e5GQKxsjmFd5HnGhYUKvnVRT8FwQ8eUvRiTpMZyynSJTQL1AV5BeLup"
+        ],
+        "victim_sig": "nKbz16Z9RKEA3bRuUR45jaWezVmvywPQbupjRBKsTkNgvnkC8oYqgx1QrUNNkJ7hq4jpZvzwLzxa2U3g2enkCEY",
+        "backrun_sigs": [
+          "5n8JeDA39cXDfQUNkzt3d5Vg3rWeNp7rJS3fj8UeNsmWVBbMoqresyXNYSiGE2u1oiYG9sFXwshtzJBvb53D87h5"
+        ],
+        "attacker_frontrun": "533CgbhVMwBH2muZMdMhpougkAjfUbcTAT5koLwRWjQS",
+        "attacker_backrun": "533CgbhVMwBH2muZMdMhpougkAjfUbcTAT5koLwRWjQS",
+        "victim": "EDrRGdV9agoKLSFJ4NLHkhTALNGBrLbeXNxPExN5H41z",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "BkhERmAqw3pciShAv5tN5UTT2oZLyDUUHrsFzD7pump",
+        "pool": null,
+        "gross_profit_base_raw": 38214300,
+        "backrun_to_frontrun_ratio": 1.0,
+        "linkage_basis": "same_signer_or_fee_payer",
+        "caveat": "Cross-slot H1 candidate; does not prove bundle or operator identity."
+      },
+      {
+        "pilot_label": "tier_b_q1_e741",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H3_evasive_multi_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 0,
+        "is_cross_slot": false,
+        "epoch": 741,
+        "frontrun_slot": 320112439,
+        "victim_slot": 320112439,
+        "backrun_slot": 320112439,
+        "frontrun_sigs": [
+          "63ATwiLSoB2wNmR9ZNg1GNTEBkg22Sm74e5GQKxsjmFd5HnGhYUKvnVRT8FwQ8eUvRiTpMZyynSJTQL1AV5BeLup"
+        ],
+        "victim_sig": "nKbz16Z9RKEA3bRuUR45jaWezVmvywPQbupjRBKsTkNgvnkC8oYqgx1QrUNNkJ7hq4jpZvzwLzxa2U3g2enkCEY",
+        "backrun_sigs": [
+          "9DaK9rpCHmZ2X5R4vCecWnhbWfWKzBfCWAezyDLaJJ8XGiQgSJG7Cj7JCD99rmeqMLBWN39irhJRedeyhqxSLP3"
+        ],
+        "attacker_frontrun": "533CgbhVMwBH2muZMdMhpougkAjfUbcTAT5koLwRWjQS",
+        "attacker_backrun": "7UN6rqZKKtGoV3RmFwdqHsTn1u9UWDDxTSBd85CM7sF7",
+        "victim": "EDrRGdV9agoKLSFJ4NLHkhTALNGBrLbeXNxPExN5H41z",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "BkhERmAqw3pciShAv5tN5UTT2oZLyDUUHrsFzD7pump",
+        "pool": null,
+        "gross_profit_base_raw": 37858959,
+        "backrun_to_frontrun_ratio": 1.018783,
+        "linkage_basis": "tight_target_amount_match_distinct_wallets",
+        "caveat": "Evasive H3 candidate only; distinct wallets are NOT proven same operator without funding/transfer graph linkage."
+      },
+      {
+        "pilot_label": "tier_b_q2_e835",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H3_evasive_multi_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 1,
+        "is_cross_slot": true,
+        "epoch": 835,
+        "frontrun_slot": 360720662,
+        "victim_slot": 360720662,
+        "backrun_slot": 360720663,
+        "frontrun_sigs": [
+          "bny6nAxnMhfR7NBnhzDR5u6p666BNFtDsa6x5L5sFuC3Ls2Niabdhqn9Gq2ciwdZLLcGPUAZpzaiX86TznLmgcp"
+        ],
+        "victim_sig": "35pVQffZi8Rpwo7iarEGTeS55eJYpBR3FKTeRoC4CG8he11T6wyhpcjHwCe4ieQ7vvegCoAdZZtu8vEjtZD9Hoeq",
+        "backrun_sigs": [
+          "3WUMSwHU9jf3XZGWUx8ySMq8RzPHd5L8x9x1zDnat38xSdr5sLWDdVLbPmy9WducSkJvR67pQN37Cw1VSC2Eo7rq"
+        ],
+        "attacker_frontrun": "A7odemZyL1jDpaaCbbpRYwvebTs6pNxKqWHt6xAi6nnZ",
+        "attacker_backrun": "87kuXK9MRzS8TA6woTme2NzgiERTAAAUAgpGqZc6Vs6p",
+        "victim": "2YGhTjk4juXwZuJNas9FS4XCjEjphaKFZKyeWySzkZ3g",
+        "base_mint": "FK5pzp3JVeFkGP7KQCRx9AeZdEnTTtH7eokMgqJsBAGS",
+        "target_mint": "So11111111111111111111111111111111111111112",
+        "pool": null,
+        "gross_profit_base_raw": 3316912518,
+        "backrun_to_frontrun_ratio": 0.981838,
+        "linkage_basis": "tight_target_amount_match_distinct_wallets",
+        "caveat": "Evasive H3 candidate only; distinct wallets are NOT proven same operator without funding/transfer graph linkage."
+      },
+      {
+        "pilot_label": "tier_b_q2_e835",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H3_evasive_multi_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 3,
+        "is_cross_slot": true,
+        "epoch": 835,
+        "frontrun_slot": 360720645,
+        "victim_slot": 360720645,
+        "backrun_slot": 360720648,
+        "frontrun_sigs": [
+          "4rTPLG1ZeLzbCba2qqSJF86KoPcSyYsbbS7Dyn43Ktei4ETHghBz2AHqyUL83mTvUiuVkwNFfP2pnArg66GDTrYq"
+        ],
+        "victim_sig": "27vph2zwnhy5z1GnaTZzsQ2i2TyCrsEWJPVystN7VsWCunwr8gG5S63FKRg6wuJ8yAUAmZs6JYs8NWrz541xrRNH",
+        "backrun_sigs": [
+          "4nWgLD6MKi8xzxUF5q55Sh42YfryRz3CCiLERfs5nAH2MgZXj8c4ibHugJxvsuymdECYovy7GBqCLHPVkRee4R29"
+        ],
+        "attacker_frontrun": "d8augATxkoNQQNAARHqZhP6ywXV71PXVpPvvfLrtbcA",
+        "attacker_backrun": "5YvyqG82amkp5TYgvqAw5vnJzC3PdLiTEVXoUsD3vzYm",
+        "victim": "45dx6pFkb8mssm9FSUN8aCr12ftKSAUH5St6nedWaoeQ",
+        "base_mint": "Hz6PzhGMMzRjqKemuPSfRykmWGYDUPTALXNMkZ6Wmoon",
+        "target_mint": "So11111111111111111111111111111111111111112",
+        "pool": null,
+        "gross_profit_base_raw": 49612486163,
+        "backrun_to_frontrun_ratio": 1.005923,
+        "linkage_basis": "tight_target_amount_match_distinct_wallets",
+        "caveat": "Evasive H3 candidate only; distinct wallets are NOT proven same operator without funding/transfer graph linkage."
+      },
+      {
+        "pilot_label": "tier_b_q2_e835",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H3_evasive_multi_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 3,
+        "is_cross_slot": true,
+        "epoch": 835,
+        "frontrun_slot": 360720665,
+        "victim_slot": 360720666,
+        "backrun_slot": 360720668,
+        "frontrun_sigs": [
+          "4kW9kGVLxGrC5Wi3PJqQxioy3ct3m8dypfcP2ZDspVQQUec517s9TmpeF2xvdvVkNsDvMe5qtC42YBN9LsAtoQ4b"
+        ],
+        "victim_sig": "5X5fik1Mx23Ecq2iwpErwLY79oL3vs1bJZxMi8V6ygXeBfSMDidwTcsxbLKyujr3Ed426by6HNzp6Kw2CXwL7cnB",
+        "backrun_sigs": [
+          "26LitrBcEd44wunxnJUnJ1iWtEr7h2wT6zisY5B8L9QVhiMEwtwtdksU3qaaB8JkYjHghY3y2AZr8G2xuk3vpAU1"
+        ],
+        "attacker_frontrun": "N1MBLVqgjTdkh1rHay4aX5qusdHPCWNMkkSuRZ3S48Z",
+        "attacker_backrun": "N1MBLvMnTsmPw3Rg6Nkud5EwKjtnmKxVQd4b7WZx66H",
+        "victim": "N1MBLb6CRjd9qCuGtZRdWLZyEFri5xqoj1hBPDGL7Qp",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "9dEcM4kpKW7tupAA1Y4QVGVDhL6rwDrWZ3ogs7kpump",
+        "pool": null,
+        "gross_profit_base_raw": 11907625,
+        "backrun_to_frontrun_ratio": 1.0,
+        "linkage_basis": "tight_target_amount_match_distinct_wallets",
+        "caveat": "Evasive H3 candidate only; distinct wallets are NOT proven same operator without funding/transfer graph linkage."
+      },
+      {
+        "pilot_label": "tier_b_q2_e835",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H1_same_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 2,
+        "is_cross_slot": true,
+        "epoch": 835,
+        "frontrun_slot": 360720666,
+        "victim_slot": 360720666,
+        "backrun_slot": 360720668,
+        "frontrun_sigs": [
+          "5X5fik1Mx23Ecq2iwpErwLY79oL3vs1bJZxMi8V6ygXeBfSMDidwTcsxbLKyujr3Ed426by6HNzp6Kw2CXwL7cnB"
+        ],
+        "victim_sig": "3WUdswyWcwhVdbqSKumgwnLWBd4U8SuF3C7eA89z5w9ZsoBQ8DGkyMBLPgwUZYYRZLhBCze5r9qSNprXW491LdSV",
+        "backrun_sigs": [
+          "2rNZYUmRCcijn8Ayxd4sXanFpFh9TabBevy6y7dERhSHGUpz58CVsxMURtvgoiw3aKRQx5mNyB3s6dTripGh1tCw"
+        ],
+        "attacker_frontrun": "N1MBLb6CRjd9qCuGtZRdWLZyEFri5xqoj1hBPDGL7Qp",
+        "attacker_backrun": "N1MBLb6CRjd9qCuGtZRdWLZyEFri5xqoj1hBPDGL7Qp",
+        "victim": "N1MBLvMnTsmPw3Rg6Nkud5EwKjtnmKxVQd4b7WZx66H",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "9dEcM4kpKW7tupAA1Y4QVGVDhL6rwDrWZ3ogs7kpump",
+        "pool": null,
+        "gross_profit_base_raw": 9593177,
+        "backrun_to_frontrun_ratio": 1.0,
+        "linkage_basis": "same_signer_or_fee_payer",
+        "caveat": "Cross-slot H1 candidate; does not prove bundle or operator identity."
+      },
+      {
+        "pilot_label": "tier_b_q3_e911",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H3_evasive_multi_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 4,
+        "is_cross_slot": true,
+        "epoch": 911,
+        "frontrun_slot": 393554944,
+        "victim_slot": 393554944,
+        "backrun_slot": 393554948,
+        "frontrun_sigs": [
+          "4NkPTZ7yKotHExAaTCNVZbunw4dxaCNRi7q5bmWnpPStukcbRbe92MukvnoeRGdwjkBmpVFZnZBnFkGfsygk5jLa"
+        ],
+        "victim_sig": "4bBrBwmFfRdoG1oD25eWn4PgZCF2pGtefpT1J5eE99RRCfP9DraETD67LhEpL38HE7cPrqK7ZqaW65iQAVukRSEX",
+        "backrun_sigs": [
+          "4wcMyuyJZ4AARZgwcoW1WnpKVA6okHqsdZPSgDt8jmna9qTAvTzMUv1tNz2J4wRuCcFKmzH3gwvkTGEUUQJ8c2Ts"
+        ],
+        "attacker_frontrun": "FVWjPhCpQ3skxrAwDYuk7HKoMfJTRih8ZZiXU1pV8e1m",
+        "attacker_backrun": "3maRHEnuzorWNMa2qjkt7PxwEGSwxKs1CKTgWwRLFAqL",
+        "victim": "Gpb9EZXGBEvURHUJu5sLVUPerduzwafyEu7VjhhdPRS1",
+        "base_mint": "HSY1EDXw9KSykqj2bcV9uc6gP3LMKQRE4w7eHKqbpump",
+        "target_mint": "So11111111111111111111111111111111111111112",
+        "pool": null,
+        "gross_profit_base_raw": 877452189777,
+        "backrun_to_frontrun_ratio": 0.925296,
+        "linkage_basis": "tight_target_amount_match_distinct_wallets",
+        "caveat": "Evasive H3 candidate only; distinct wallets are NOT proven same operator without funding/transfer graph linkage."
+      },
+      {
+        "pilot_label": "tier_b_q3_e911",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H3_evasive_multi_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 4,
+        "is_cross_slot": true,
+        "epoch": 911,
+        "frontrun_slot": 393554944,
+        "victim_slot": 393554945,
+        "backrun_slot": 393554948,
+        "frontrun_sigs": [
+          "4bBrBwmFfRdoG1oD25eWn4PgZCF2pGtefpT1J5eE99RRCfP9DraETD67LhEpL38HE7cPrqK7ZqaW65iQAVukRSEX"
+        ],
+        "victim_sig": "psbnvk6SWKQ6H7uGHTDqKQc33oQA5Yhz4Z1QqpPN9iyddG4U4cD8TrRmsQTChF5oa8WPB9yXUPNA1yWHqdjUzat",
+        "backrun_sigs": [
+          "3cf49CLKL83M8mZBrrEr3tKCH5Hnt8ww7G7dUdf8BYhUuUyf6b5D65HewycFFaNSHZr4NcXWdvUW4FDbN1HMb6Ud"
+        ],
+        "attacker_frontrun": "Gpb9EZXGBEvURHUJu5sLVUPerduzwafyEu7VjhhdPRS1",
+        "attacker_backrun": "5d5apSDc6U3dF3kvuD2VwXURa5tpAR64bTfsbfjSAWgE",
+        "victim": "7q15WZ4iSUDvqfs5Kdh9bfptkQhs6qKUyCUq6GY6PGxg",
+        "base_mint": "HSY1EDXw9KSykqj2bcV9uc6gP3LMKQRE4w7eHKqbpump",
+        "target_mint": "So11111111111111111111111111111111111111112",
+        "pool": null,
+        "gross_profit_base_raw": 320093158254,
+        "backrun_to_frontrun_ratio": 0.905301,
+        "linkage_basis": "tight_target_amount_match_distinct_wallets",
+        "caveat": "Evasive H3 candidate only; distinct wallets are NOT proven same operator without funding/transfer graph linkage."
+      },
+      {
+        "pilot_label": "tier_b_q3_e911",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H1_same_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 2,
+        "is_cross_slot": true,
+        "epoch": 911,
+        "frontrun_slot": 393554947,
+        "victim_slot": 393554948,
+        "backrun_slot": 393554949,
+        "frontrun_sigs": [
+          "49V6w19qnmVzLCYdVfrHUwZCb1YARSJhvomKHjqy5GYKwxGxZgGBuKbJLnrFt4oJ4WotiiqseA9YNrwGCvNrgmHu"
+        ],
+        "victim_sig": "3cf49CLKL83M8mZBrrEr3tKCH5Hnt8ww7G7dUdf8BYhUuUyf6b5D65HewycFFaNSHZr4NcXWdvUW4FDbN1HMb6Ud",
+        "backrun_sigs": [
+          "4H4wZSS1q5ht9ynhxV93CJeUdnevVNoGKsbBn7rSXtE4YphTjqAC5EAhXLP8ZUNtJjfeB5CQbAqfSuQYgjSLaYas"
+        ],
+        "attacker_frontrun": "BcXBHbCaoaARfzvC1n7PQYn7dSQfhd8fTkv9NCzPuTv9",
+        "attacker_backrun": "BcXBHbCaoaARfzvC1n7PQYn7dSQfhd8fTkv9NCzPuTv9",
+        "victim": "5d5apSDc6U3dF3kvuD2VwXURa5tpAR64bTfsbfjSAWgE",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "HSY1EDXw9KSykqj2bcV9uc6gP3LMKQRE4w7eHKqbpump",
+        "pool": null,
+        "gross_profit_base_raw": 36191924,
+        "backrun_to_frontrun_ratio": 1.0,
+        "linkage_basis": "same_signer_or_fee_payer",
+        "caveat": "Cross-slot H1 candidate; does not prove bundle or operator identity."
+      },
+      {
+        "pilot_label": "tier_b_q3_e911",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H1_same_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 2,
+        "is_cross_slot": true,
+        "epoch": 911,
+        "frontrun_slot": 393554948,
+        "victim_slot": 393554948,
+        "backrun_slot": 393554950,
+        "frontrun_sigs": [
+          "3cf49CLKL83M8mZBrrEr3tKCH5Hnt8ww7G7dUdf8BYhUuUyf6b5D65HewycFFaNSHZr4NcXWdvUW4FDbN1HMb6Ud"
+        ],
+        "victim_sig": "4wcMyuyJZ4AARZgwcoW1WnpKVA6okHqsdZPSgDt8jmna9qTAvTzMUv1tNz2J4wRuCcFKmzH3gwvkTGEUUQJ8c2Ts",
+        "backrun_sigs": [
+          "64bXTENh5KAYdTdKk5caTPspgyKAYW4tVTRNny9WHvraCwvCdqCZuRrrz19RzBoRgG9xYJxJ8VHKQZT1fcefaaNu"
+        ],
+        "attacker_frontrun": "5d5apSDc6U3dF3kvuD2VwXURa5tpAR64bTfsbfjSAWgE",
+        "attacker_backrun": "5d5apSDc6U3dF3kvuD2VwXURa5tpAR64bTfsbfjSAWgE",
+        "victim": "3maRHEnuzorWNMa2qjkt7PxwEGSwxKs1CKTgWwRLFAqL",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "HSY1EDXw9KSykqj2bcV9uc6gP3LMKQRE4w7eHKqbpump",
+        "pool": null,
+        "gross_profit_base_raw": 70779111,
+        "backrun_to_frontrun_ratio": 1.0,
+        "linkage_basis": "same_signer_or_fee_payer",
+        "caveat": "Cross-slot H1 candidate; does not prove bundle or operator identity."
+      },
+      {
+        "pilot_label": "tier_b_q3_e911",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H3_evasive_multi_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 3,
+        "is_cross_slot": true,
+        "epoch": 911,
+        "frontrun_slot": 393554949,
+        "victim_slot": 393554949,
+        "backrun_slot": 393554952,
+        "frontrun_sigs": [
+          "3grcZAKxyGAshKHnFGiyGNbBBHYGTjodmT9nYY9362XGNc96drogRC2vXJyYJ3cLPiX3MzUyf7Wemjn921nQa2WQ"
+        ],
+        "victim_sig": "4H4wZSS1q5ht9ynhxV93CJeUdnevVNoGKsbBn7rSXtE4YphTjqAC5EAhXLP8ZUNtJjfeB5CQbAqfSuQYgjSLaYas",
+        "backrun_sigs": [
+          "29ZmrBL1M3VSfbTCxYVjYoCkn4sot9xBqVCXjro7u2PvLbLhYUtDgpkMRCxbQv4Vfd6foDVMt1MB3FGnVFz4LdfQ"
+        ],
+        "attacker_frontrun": "C7y4i7Pcir9xmotVyUb3S9Mz1cnjmpxGKyGDj7vWnoza",
+        "attacker_backrun": "Magic6ogXSTy4nqnuj68jNthWviX6iVATMecGvokZaA",
+        "victim": "BcXBHbCaoaARfzvC1n7PQYn7dSQfhd8fTkv9NCzPuTv9",
+        "base_mint": "HSY1EDXw9KSykqj2bcV9uc6gP3LMKQRE4w7eHKqbpump",
+        "target_mint": "So11111111111111111111111111111111111111112",
+        "pool": null,
+        "gross_profit_base_raw": 1028568090767,
+        "backrun_to_frontrun_ratio": 0.968086,
+        "linkage_basis": "tight_target_amount_match_distinct_wallets",
+        "caveat": "Evasive H3 candidate only; distinct wallets are NOT proven same operator without funding/transfer graph linkage."
+      },
+      {
+        "pilot_label": "tier_b_q3_e911",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H1_same_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 2,
+        "is_cross_slot": true,
+        "epoch": 911,
+        "frontrun_slot": 393554954,
+        "victim_slot": 393554955,
+        "backrun_slot": 393554956,
+        "frontrun_sigs": [
+          "5QgUEcwKbBA5Nkj1ju9vQTGhEnJCcDxMG4qWb4K7d1NXiWcq1pDFySBuzWzvGQCkFPY9YFa5q3xQhLghmYPLD87g"
+        ],
+        "victim_sig": "48zVae9ET5FoXmAUn3Cnyco1K4hfZvhT73iu5W54C8s3bEtDduhxa5q567nnzKJauhe7BV8eWMqqx1diVDYLFEsc",
+        "backrun_sigs": [
+          "3E2b1BmRPGwJYWd1V3dHqL5eLE4bHSeTJ6sU6KneJEPNm69fnKTJVMAr1SWzfPBCd8sxWz9W4VGBE9F3AbH9NbRD"
+        ],
+        "attacker_frontrun": "Magic6ogXSTy4nqnuj68jNthWviX6iVATMecGvokZaA",
+        "attacker_backrun": "Magic6ogXSTy4nqnuj68jNthWviX6iVATMecGvokZaA",
+        "victim": "2fNPNJKE3ny6b5Vo1wdfa7J7KqYNjeyBM3PbGGSJ398r",
+        "base_mint": "HSY1EDXw9KSykqj2bcV9uc6gP3LMKQRE4w7eHKqbpump",
+        "target_mint": "So11111111111111111111111111111111111111112",
+        "pool": null,
+        "gross_profit_base_raw": 594268806196,
+        "backrun_to_frontrun_ratio": 0.896749,
+        "linkage_basis": "same_signer_or_fee_payer",
+        "caveat": "Cross-slot H1 candidate; does not prove bundle or operator identity."
+      },
+      {
+        "pilot_label": "tier_b_q3_e911",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H1_same_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 1,
+        "is_cross_slot": true,
+        "epoch": 911,
+        "frontrun_slot": 393554959,
+        "victim_slot": 393554960,
+        "backrun_slot": 393554960,
+        "frontrun_sigs": [
+          "3fD2KWJwrvSPNX5QNvYSeoJmv5CRtyd2dzqJ4XnApAaqp4QZQU8QLkW3hpcXCzKieuRWy3wdf8b9Rcvo9NC2pAQ2"
+        ],
+        "victim_sig": "51UCc8KqyKzZZAiqYUvZuAanBVVtpEkvgtMErsL9VuYeokVC1TY33j1oW4SgvAgw4zfi6zhfkv6rVnk8Y1c9iCG",
+        "backrun_sigs": [
+          "3FAHLYYu1EXkY7aNHmyp2SXKbfEoQvLdVodcMGTLvzsd6m72xNg3UbcgFBYSwb1S9uGXLjBWMCnQzgd3bsqH4pZt"
+        ],
+        "attacker_frontrun": "8ypj8ZLvSbTTMiND6eHLsyzwqdQxxcCRToruJ4ZGvFbq",
+        "attacker_backrun": "8ypj8ZLvSbTTMiND6eHLsyzwqdQxxcCRToruJ4ZGvFbq",
+        "victim": "rsrsSsTU77K85CS9xMJUqDDVzDhFCoaMn98AJUaoQCG",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "HSY1EDXw9KSykqj2bcV9uc6gP3LMKQRE4w7eHKqbpump",
+        "pool": null,
+        "gross_profit_base_raw": 78417807,
+        "backrun_to_frontrun_ratio": 1.0,
+        "linkage_basis": "same_signer_or_fee_payer",
+        "caveat": "Cross-slot H1 candidate; does not prove bundle or operator identity."
+      },
+      {
+        "pilot_label": "e1020_post350_128",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H1_same_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 2,
+        "is_cross_slot": true,
+        "epoch": 1020,
+        "frontrun_slot": 440640071,
+        "victim_slot": 440640071,
+        "backrun_slot": 440640073,
+        "frontrun_sigs": [
+          "4Jwq94LmbCrRp6EnQBrpvPmBM9yBtzcXixt3vWKzBgLnxMkwAtHg1h3pBGXjRPms2xTDiAZegb9y3pRUbkrDEBR1"
+        ],
+        "victim_sig": "3ysJEd6cCPZbh32AjLKx7AyQyz4mKScKu5B68LveXjBfeXjVc8zqZxvBUyG32EEfXRM15fWmWGMxov9FWAmNR2oe",
+        "backrun_sigs": [
+          "5fKjf4iqsAxMM8rxbvofcnaMCmte2zhmGgtFhFYjJ3nxS2Vw2Pa2Yfj9T6c8ZbqtRKvXCsYVRNPaW1sYfnKa1VC9"
+        ],
+        "attacker_frontrun": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+        "attacker_backrun": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+        "victim": "7dr5Lhv7jKB1iMfgiBVa7HtYp6oR6FvScsGxQumkkeEy",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "pool": null,
+        "gross_profit_base_raw": 417761879,
+        "backrun_to_frontrun_ratio": 1.048744,
+        "linkage_basis": "same_signer_or_fee_payer",
+        "caveat": "Cross-slot H1 candidate; does not prove bundle or operator identity."
+      },
+      {
+        "pilot_label": "e1020_post350_128",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H1_same_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 1,
+        "is_cross_slot": true,
+        "epoch": 1020,
+        "frontrun_slot": 440640021,
+        "victim_slot": 440640021,
+        "backrun_slot": 440640022,
+        "frontrun_sigs": [
+          "5eA5XJs1zotSnKyejtvh8eJM4W2vipMWvJJ1bNPyNBGYzBAseL8oxNjUhZFEAWpG9z8qakz9kfDk7yox7kMQrJrk"
+        ],
+        "victim_sig": "SjPWbazLo6kd5QQVPUdtcUmggoPAZcbLGEArneoKXSDJWJ4fbtms6QzBLnbtfAGcQM6DbnA8V47cS1PWJ3213Cu",
+        "backrun_sigs": [
+          "5omHTJ5cRj6t7L4PUnVXNdw6j4RYES7DgGnfcNsyyT6nBRbiH6iHPdNWtB8ohVSqXH5Xzgntq4VwicUtGD5sDVqs"
+        ],
+        "attacker_frontrun": "8nUAUhEj9P9ec9yDYa7uRi2JXjCTvvMMWWUnjHshHuDf",
+        "attacker_backrun": "8nUAUhEj9P9ec9yDYa7uRi2JXjCTvvMMWWUnjHshHuDf",
+        "victim": "6DtdZ351EEcT6mczhyefB59PrymsmezLbRTJAunTwiWn",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "B3zosPWagKk3pbDhZRs9qX21DTV7zYTtAv7LSNXCpump",
+        "pool": null,
+        "gross_profit_base_raw": 107090308,
+        "backrun_to_frontrun_ratio": 1.0,
+        "linkage_basis": "same_signer_or_fee_payer",
+        "caveat": "Cross-slot H1 candidate; does not prove bundle or operator identity."
+      },
+      {
+        "pilot_label": "e1020_post350_128",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H1_same_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 3,
+        "is_cross_slot": true,
+        "epoch": 1020,
+        "frontrun_slot": 440640055,
+        "victim_slot": 440640056,
+        "backrun_slot": 440640058,
+        "frontrun_sigs": [
+          "4sw1yBV6ic9y8LEH1ZepPeGeQtoTjo85jNzBh7pS89osMK6DTF7NeFSJsstQmXbvadk8Rb9mkKtEh54p59Bmqssg"
+        ],
+        "victim_sig": "4bhskE8bMeHdRAnJGWYdFx3Cxm9nK57csEXsTNMfvuK9uREUQoMgULZLrGjuLX1JYBrshPx2Y97iToCdZ1GWtjqQ",
+        "backrun_sigs": [
+          "42LY8xX2qhjtuUUGNfNsUCBJosHoSvwrUaFQcZAFTUxV2rwm417izQVDUwpZVTrZLZmAHr3Uoh2MVjoZicT6gufw"
+        ],
+        "attacker_frontrun": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+        "attacker_backrun": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+        "victim": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+        "base_mint": "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump",
+        "target_mint": "So11111111111111111111111111111111111111112",
+        "pool": null,
+        "gross_profit_base_raw": 257265826,
+        "backrun_to_frontrun_ratio": 1.022294,
+        "linkage_basis": "same_signer_or_fee_payer",
+        "caveat": "Cross-slot H1 candidate; does not prove bundle or operator identity."
+      },
+      {
+        "pilot_label": "e1064_alpenglow_256",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H1_same_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 4,
+        "is_cross_slot": true,
+        "epoch": 1064,
+        "frontrun_slot": 459652984,
+        "victim_slot": 459652984,
+        "backrun_slot": 459652988,
+        "frontrun_sigs": [
+          "4ENRMbKDkHyXjWuD5QLKfkgXrq2tLX2JU2NK92JRni86uTdrHKRjK1BwMCz74BC66LHvh868wgeRDkn9Q8JY7FZN"
+        ],
+        "victim_sig": "hdx8tB9VTmqSobiLJGvSXkF71S2q6bmQ1isrUMLx8M3YQh33n8XeNL7HHbQwacGgVkAPg7ERjbMMHHxYvJynUdm",
+        "backrun_sigs": [
+          "2i2K4zQzwfLCpvS8UCLTNVs9jfMpzDiyqF4ziM7Pro8MZpCuJycnHi7ZmuDB44GriXwvC6W6HBFXvMxwSsZntWn2"
+        ],
+        "attacker_frontrun": "BEjFp5nq6FeVNSyLnR9uighG31EVeGQf6ib9kMSC7DPQ",
+        "attacker_backrun": "BEjFp5nq6FeVNSyLnR9uighG31EVeGQf6ib9kMSC7DPQ",
+        "victim": "g5HcBNwSo2GyeKwdsgLzCrmqeB3KeihLd87nS79kDaG",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "93isZ6VzM4fivRU19YsDkmAaSASr19eCD4RwoN9Gpump",
+        "pool": null,
+        "gross_profit_base_raw": 26411366,
+        "backrun_to_frontrun_ratio": 1.0,
+        "linkage_basis": "same_signer_or_fee_payer",
+        "caveat": "Cross-slot H1 candidate; does not prove bundle or operator identity."
+      },
+      {
+        "pilot_label": "e1064_alpenglow_256",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H3_evasive_multi_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 1,
+        "is_cross_slot": true,
+        "epoch": 1064,
+        "frontrun_slot": 459653077,
+        "victim_slot": 459653078,
+        "backrun_slot": 459653078,
+        "frontrun_sigs": [
+          "2ZSJatzsn6jUFWiDHZBfEiVuXpEQrKQjwjVDimf9wz2iDDxqW6Xrrr6hojLZhqgAXqKDgqKWuX1W2DP62F9CTf9Y"
+        ],
+        "victim_sig": "3qRywcshyuHko4WtQs3PZmgP1Wji3LE4LVacPk6hHfcYieWYWd5uZne9uEXtRqcsbKc8E2uCTdWVbZEXqEtDv19M",
+        "backrun_sigs": [
+          "5dvuCXa7iZZGyVq68rU97Hg6EtsyQaULwFrPRyivm3o144L5siirdsN2q3ZNqyqW5wX4CqNp8SWiATK3a68uAw8S"
+        ],
+        "attacker_frontrun": "CreQJ2t94QK5dsxUZGXfPJ8Nx7wA9LHr5chxjSMkbNft",
+        "attacker_backrun": "HxA6SKW5qA4o12fjVgTpXdq2YnZ5Zv1s7SB4FFomsyLM",
+        "victim": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+        "base_mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+        "target_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "pool": null,
+        "gross_profit_base_raw": 1259,
+        "backrun_to_frontrun_ratio": 1.003473,
+        "linkage_basis": "tight_target_amount_match_distinct_wallets",
+        "caveat": "Evasive H3 candidate only; distinct wallets are NOT proven same operator without funding/transfer graph linkage."
+      },
+      {
+        "pilot_label": "e1064_alpenglow_256",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H3_evasive_multi_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 2,
+        "is_cross_slot": true,
+        "epoch": 1064,
+        "frontrun_slot": 459653077,
+        "victim_slot": 459653078,
+        "backrun_slot": 459653079,
+        "frontrun_sigs": [
+          "2ZSJatzsn6jUFWiDHZBfEiVuXpEQrKQjwjVDimf9wz2iDDxqW6Xrrr6hojLZhqgAXqKDgqKWuX1W2DP62F9CTf9Y"
+        ],
+        "victim_sig": "3qRywcshyuHko4WtQs3PZmgP1Wji3LE4LVacPk6hHfcYieWYWd5uZne9uEXtRqcsbKc8E2uCTdWVbZEXqEtDv19M",
+        "backrun_sigs": [
+          "DQ3KfJhiH7kWDJZMWBoPogdxb4h9Mf9FkdJR5kVZkWDZW8WFowPZr5nvGufHqR9gHA4Ln9wmShKEgc6hybJ6zJN"
+        ],
+        "attacker_frontrun": "CreQJ2t94QK5dsxUZGXfPJ8Nx7wA9LHr5chxjSMkbNft",
+        "attacker_backrun": "HxA6SKW5qA4o12fjVgTpXdq2YnZ5Zv1s7SB4FFomsyLM",
+        "victim": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+        "base_mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+        "target_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "pool": null,
+        "gross_profit_base_raw": 1259,
+        "backrun_to_frontrun_ratio": 1.003454,
+        "linkage_basis": "tight_target_amount_match_distinct_wallets",
+        "caveat": "Evasive H3 candidate only; distinct wallets are NOT proven same operator without funding/transfer graph linkage."
+      },
+      {
+        "pilot_label": "e1064_alpenglow_256",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H3_evasive_multi_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 3,
+        "is_cross_slot": true,
+        "epoch": 1064,
+        "frontrun_slot": 459653077,
+        "victim_slot": 459653078,
+        "backrun_slot": 459653080,
+        "frontrun_sigs": [
+          "2ZSJatzsn6jUFWiDHZBfEiVuXpEQrKQjwjVDimf9wz2iDDxqW6Xrrr6hojLZhqgAXqKDgqKWuX1W2DP62F9CTf9Y"
+        ],
+        "victim_sig": "3qRywcshyuHko4WtQs3PZmgP1Wji3LE4LVacPk6hHfcYieWYWd5uZne9uEXtRqcsbKc8E2uCTdWVbZEXqEtDv19M",
+        "backrun_sigs": [
+          "4c9Lb1CGH7iUnH85RhP3GRBsvGdQkAi4gKVsyq2T7nUfQWmgzoPjzCqTuLVD8xtm7C7wxUQQTFii4hkapwtRZuQh"
+        ],
+        "attacker_frontrun": "CreQJ2t94QK5dsxUZGXfPJ8Nx7wA9LHr5chxjSMkbNft",
+        "attacker_backrun": "HxA6SKW5qA4o12fjVgTpXdq2YnZ5Zv1s7SB4FFomsyLM",
+        "victim": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+        "base_mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+        "target_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "pool": null,
+        "gross_profit_base_raw": 1259,
+        "backrun_to_frontrun_ratio": 1.003385,
+        "linkage_basis": "tight_target_amount_match_distinct_wallets",
+        "caveat": "Evasive H3 candidate only; distinct wallets are NOT proven same operator without funding/transfer graph linkage."
+      },
+      {
+        "pilot_label": "e1064_alpenglow_256",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H3_evasive_multi_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 4,
+        "is_cross_slot": true,
+        "epoch": 1064,
+        "frontrun_slot": 459653077,
+        "victim_slot": 459653078,
+        "backrun_slot": 459653081,
+        "frontrun_sigs": [
+          "2ZSJatzsn6jUFWiDHZBfEiVuXpEQrKQjwjVDimf9wz2iDDxqW6Xrrr6hojLZhqgAXqKDgqKWuX1W2DP62F9CTf9Y"
+        ],
+        "victim_sig": "3qRywcshyuHko4WtQs3PZmgP1Wji3LE4LVacPk6hHfcYieWYWd5uZne9uEXtRqcsbKc8E2uCTdWVbZEXqEtDv19M",
+        "backrun_sigs": [
+          "675ck4wy2gFHsjtjND3ezyC2GudYxTvQiKskXrF5f7rPJ9HhkbLGTBibsQ7NfWAN2gtByBjSZWFdbhbgm37bc1Pu"
+        ],
+        "attacker_frontrun": "CreQJ2t94QK5dsxUZGXfPJ8Nx7wA9LHr5chxjSMkbNft",
+        "attacker_backrun": "HxA6SKW5qA4o12fjVgTpXdq2YnZ5Zv1s7SB4FFomsyLM",
+        "victim": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+        "base_mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+        "target_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "pool": null,
+        "gross_profit_base_raw": 1259,
+        "backrun_to_frontrun_ratio": 1.003277,
+        "linkage_basis": "tight_target_amount_match_distinct_wallets",
+        "caveat": "Evasive H3 candidate only; distinct wallets are NOT proven same operator without funding/transfer graph linkage."
+      },
+      {
+        "pilot_label": "e1064_alpenglow_256",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H1_same_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 3,
+        "is_cross_slot": true,
+        "epoch": 1064,
+        "frontrun_slot": 459653011,
+        "victim_slot": 459653011,
+        "backrun_slot": 459653014,
+        "frontrun_sigs": [
+          "w38HCGZnx3XfiwsqoVJ5dspfLBSczBfRTMZqGMsnS7kBzfYRZ8x7G1Zh7UjhivhtjSYa5p62Jiqg3hieX8YPjV7"
+        ],
+        "victim_sig": "34q6wTvREdQHPnGCVeXZjtrtBWrCYoRE3sBM5mvS3TBPpVPP4Nb7stWE3DccvXHP7AcNJgPmDjFuyKXQmSwYzaRa",
+        "backrun_sigs": [
+          "4cSac4gZ8Y5XHhGdimN6jhPbXnDZZA7wTDhVJV5UVJEXhv8Ps9L54FGqMxickmxFfdoNcSp5RMwBCXRyzAMUdwuL"
+        ],
+        "attacker_frontrun": "8DrmDNRrbr9dAmWp5wkCZEFsCBQqH2g6Vsf1SfSQSS4U",
+        "attacker_backrun": "8DrmDNRrbr9dAmWp5wkCZEFsCBQqH2g6Vsf1SfSQSS4U",
+        "victim": "4qYMqWu4MJMWphcqWUwYKEac7N6tnAaxMyVsCGeUAGr1",
+        "base_mint": "54UN9YwDyazXjRXhxMvzWG7yNstGqjtHnh1WGgpepump",
+        "target_mint": "So11111111111111111111111111111111111111112",
+        "pool": null,
+        "gross_profit_base_raw": 2477922849,
+        "backrun_to_frontrun_ratio": 1.037683,
+        "linkage_basis": "same_signer_or_fee_payer",
+        "caveat": "Cross-slot H1 candidate; does not prove bundle or operator identity."
+      },
+      {
+        "pilot_label": "e1064_alpenglow_256",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H3_evasive_multi_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 4,
+        "is_cross_slot": true,
+        "epoch": 1064,
+        "frontrun_slot": 459653085,
+        "victim_slot": 459653086,
+        "backrun_slot": 459653089,
+        "frontrun_sigs": [
+          "2R81vyZSWAebPFdVQ7GosMxn2Go3WGDbWV9cbMgkWh7AiSzd8UJLn5rV54t4MK5bTPCB349Sz82bzh29jXZa2xGh"
+        ],
+        "victim_sig": "5E9HH9ER6YiCQf7Pk9TRcCi1nPsWvwW2TGLmzVxVx4WQotGci6fs9freVc9J4DyVBRn93q1sbevqeZezvqkdAaLG",
+        "backrun_sigs": [
+          "aV5dQ5bEYvdn9T3cqxvY9pLbbkcf9boPB4iyNcnWtCuwhCrX19zghzRfPpbbGdjyNjmzyvkdWceSC3hrYpswM1B"
+        ],
+        "attacker_frontrun": "BwsqJFaqz5zRv5Y8svVpzeZXzB5GEJuyAKdW1yAjUDsK",
+        "attacker_backrun": "7y5aRdzh5ZBYDhM4qKBwXzUUjKBSBperbrgWiE7AoAHG",
+        "victim": "2yik7ZsLfFKAmmr9cCHhL1dTabiECnFKDeSVyTbxeETU",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "G5x6jhetGFxb8KiA7hRbBq725KUE4yiSxtddR8E7pump",
+        "pool": null,
+        "gross_profit_base_raw": 28569364,
+        "backrun_to_frontrun_ratio": 1.014241,
+        "linkage_basis": "tight_target_amount_match_distinct_wallets",
+        "caveat": "Evasive H3 candidate only; distinct wallets are NOT proven same operator without funding/transfer graph linkage."
+      },
+      {
+        "pilot_label": "e1064_alpenglow_256",
+        "heuristic_version": "m3-02-heimbach-v1.0.0",
+        "pattern": "H1_same_wallet",
+        "window_w": 4,
+        "classification": "ambiguous",
+        "slot_span": 3,
+        "is_cross_slot": true,
+        "epoch": 1064,
+        "frontrun_slot": 459653042,
+        "victim_slot": 459653043,
+        "backrun_slot": 459653045,
+        "frontrun_sigs": [
+          "2BX5vjaXXHRMEzf6Bd4RsPmox3nNZbZCPyLoiht1KYNrN9c7TW7Wrm8uLXVUM6ZAxdy1EPv5udrGxamSwPKiG7Gf"
+        ],
+        "victim_sig": "32y4dCZCFuUpiXmSdKoYECQcPPQFyjSFE3vEbkVm9UrcnpRRMwmhYYZyj3py6odFZxzZdyvMvd5rfzMxahMUHFDb",
+        "backrun_sigs": [
+          "4BkB7u3Su9huiQBxu5prMKZ2d25wsR7wgCGJzmdh3KAUSrNx8vKXtfKc7tZaZxBL5beTvAuGB6QmJnKrqu1y38Yp"
+        ],
+        "attacker_frontrun": "mwamTohZTS8VVDXhJBwEFzmWbbaax5sSYY8e8Vxu6HG",
+        "attacker_backrun": "mwamTohZTS8VVDXhJBwEFzmWbbaax5sSYY8e8Vxu6HG",
+        "victim": "4eY2ENmtW7ZQ6sEXarpdagTifVMi1qQGfQYaJgjAvHu7",
+        "base_mint": "So11111111111111111111111111111111111111112",
+        "target_mint": "DNq98kymaw7GxhvLDTtrpUTBzi3L2KvnSedutZMyVhbm",
+        "pool": null,
+        "gross_profit_base_raw": 360502307,
+        "backrun_to_frontrun_ratio": 1.0,
+        "linkage_basis": "same_signer_or_fee_payer",
+        "caveat": "Cross-slot H1 candidate; does not prove bundle or operator identity."
+      }
+    ]
+  }
+}
