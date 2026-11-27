@@ -6,10 +6,10 @@ This folder mirrors the milestone page in Notion. The checklist below is a task 
 
 | ID | Subtask | Status | Notion page |
 |---|---|---|---|
-| M5-03 | Huấn luyện các baseline GBDT, GAT, R-GCN, heuristic | Chưa làm | [Open](https://app.notion.com/p/41696678cf8c811a8293d0ef8fd202a9) |
-| M5-02 | J4: Huấn luyện HGT + Transformer chuỗi (\<20M tham số) | Chưa làm | [Open](https://app.notion.com/p/41696678cf8c8121b1f4e1194b1fdf06) |
-| M5-05 | Ablation và kiểm định thống kê mô hình fingerprint | Chưa làm | [Open](https://app.notion.com/p/41696678cf8c8190a6a6eeb9593a72c6) |
-| M5-01 | J3: Dựng đồ thị dị thể có yếu tố thời gian | Chưa làm | [Open](https://app.notion.com/p/41696678cf8c81cd92aee386c563c83a) |
-| M5-04 | Chạy OOD và giao thức 3 mô hình × 4 split × 5 seed | Chưa làm | [Open](https://app.notion.com/p/41696678cf8c81f19372e323c03521c9) |
+| M5-03 | Huấn luyện các baseline GBDT, GAT, R-GCN, heuristic | Chờ kiểm chứng | Evaluation harness & AUPRC/Macro-F1/Recall metrics ready in [m5_02_to_05_eval_harness.py](../../research/solana/fingerprint/m5_02_to_05_eval_harness.py); pending M3-04 labels_manual.csv & full M2 data. |
+| M5-02 | J4: Huấn luyện HGT + Transformer chuỗi (\<20M tham số) | Chờ kiểm chứng | `<20M` param budget guard + MIG `1g.18gb` Slurm harness ([j4_train_fp_mig.sbatch](../../research/solana/jobs/j4_train_fp_mig.sbatch)) ready; pending M3-04 labels. |
+| M5-05 | Ablation và kiểm định thống kê mô hình fingerprint | Chờ kiểm chứng | Exact paired Wilcoxon signed-rank + Holm-Bonferroni + 95% CI + ablation toggles (`no_tip_edge`, `no_fund_edge`, `sequence_only`) verified in [m5_02_to_05_eval_harness.py](../../research/solana/fingerprint/m5_02_to_05_eval_harness.py); 2/2 M5 unit tests PASS. |
+| M5-01 | J3: Dựng đồ thị dị thể có yếu tố thời gian | Chờ kiểm chứng | 5-node (`wallet/program/pool/tip_account/funder`), 4-edge (`invoke/swap/tip/fund`) temporal hetero graph + action sequence builder verified in [m5_01_hetero_graph.py](../../research/solana/fingerprint/m5_01_hetero_graph.py); 2/2 unit tests PASS. |
+| M5-04 | Chạy OOD và giao thức 3 mô hình × 4 split × 5 seed | Chờ kiểm chứng | 4-split OOD registry, 5-seed protocol & temporal zero-leakage guard verified in [m5_02_to_05_eval_harness.py](../../research/solana/fingerprint/m5_02_to_05_eval_harness.py); pending real M2/M3 dataset. |
 
 When work starts, add implementation links, evidence, methods, and limitations here. Keep task status aligned with the Notion tracker.
