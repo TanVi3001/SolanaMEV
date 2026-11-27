@@ -1,0 +1,157 @@
+{
+  "schema_version": "solanamev.m3_06.pilot_concentration.v1",
+  "scope": "BOUNDED_PILOT_CASEBOOK_SAMPLE_ONLY; not full Tier-A/B population or adjudicated ground truth.",
+  "source_report": "research/solana/detection/evidence/m3-01-m3-02-pilot-check-20261127.json",
+  "results": {
+    "stats_version": "m3-06-concentration-v1.0.0",
+    "total_records": 32,
+    "bundle_membership_breakdown": {
+      "confirmed_in_bundle": 0,
+      "confirmed_out_of_bundle": 0,
+      "unknown_bundle_membership": 32,
+      "outside_bundle_share_among_known": null,
+      "outside_bundle_pct_among_known": null
+    },
+    "concentration_wallet_level": {
+      "total_cases": 32,
+      "unique_entities": 22,
+      "top_10_share": 0.625,
+      "top_10_pct": 62.5,
+      "hhi_unit": 0.078125,
+      "hhi_10000": 781.25,
+      "top_entities_anonymized": [
+        {
+          "rank": 1,
+          "entity_alias": "A01",
+          "cases": 6,
+          "share_pct": 18.75
+        },
+        {
+          "rank": 2,
+          "entity_alias": "A02",
+          "cases": 4,
+          "share_pct": 12.5
+        },
+        {
+          "rank": 3,
+          "entity_alias": "A03",
+          "cases": 3,
+          "share_pct": 9.38
+        },
+        {
+          "rank": 4,
+          "entity_alias": "A04",
+          "cases": 1,
+          "share_pct": 3.12
+        },
+        {
+          "rank": 5,
+          "entity_alias": "A05",
+          "cases": 1,
+          "share_pct": 3.12
+        },
+        {
+          "rank": 6,
+          "entity_alias": "A06",
+          "cases": 1,
+          "share_pct": 3.12
+        },
+        {
+          "rank": 7,
+          "entity_alias": "A07",
+          "cases": 1,
+          "share_pct": 3.12
+        },
+        {
+          "rank": 8,
+          "entity_alias": "A08",
+          "cases": 1,
+          "share_pct": 3.12
+        },
+        {
+          "rank": 9,
+          "entity_alias": "A09",
+          "cases": 1,
+          "share_pct": 3.12
+        },
+        {
+          "rank": 10,
+          "entity_alias": "A10",
+          "cases": 1,
+          "share_pct": 3.12
+        }
+      ]
+    },
+    "concentration_linked_entity": {
+      "total_cases": 32,
+      "unique_entities": 18,
+      "top_10_share": 0.75,
+      "top_10_pct": 75.0,
+      "hhi_unit": 0.134766,
+      "hhi_10000": 1347.66,
+      "top_entities_anonymized": [
+        {
+          "rank": 1,
+          "entity_alias": "A01",
+          "cases": 10,
+          "share_pct": 31.25
+        },
+        {
+          "rank": 2,
+          "entity_alias": "A02",
+          "cases": 4,
+          "share_pct": 12.5
+        },
+        {
+          "rank": 3,
+          "entity_alias": "A03",
+          "cases": 2,
+          "share_pct": 6.25
+        },
+        {
+          "rank": 4,
+          "entity_alias": "A04",
+          "cases": 2,
+          "share_pct": 6.25
+        },
+        {
+          "rank": 5,
+          "entity_alias": "A05",
+          "cases": 1,
+          "share_pct": 3.12
+        },
+        {
+          "rank": 6,
+          "entity_alias": "A06",
+          "cases": 1,
+          "share_pct": 3.12
+        },
+        {
+          "rank": 7,
+          "entity_alias": "A07",
+          "cases": 1,
+          "share_pct": 3.12
+        },
+        {
+          "rank": 8,
+          "entity_alias": "A08",
+          "cases": 1,
+          "share_pct": 3.12
+        },
+        {
+          "rank": 9,
+          "entity_alias": "A09",
+          "cases": 1,
+          "share_pct": 3.12
+        },
+        {
+          "rank": 10,
+          "entity_alias": "A10",
+          "cases": 1,
+          "share_pct": 3.12
+        }
+      ]
+    },
+    "entity_caveat": "On-chain addresses and fee/leg clusters are anonymized aliases (A01..A10), not verified real-world operator identities."
+  }
+}
