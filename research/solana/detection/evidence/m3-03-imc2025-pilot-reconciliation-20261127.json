@@ -1,0 +1,45 @@
+{
+  "schema_version": "solanamev.m3_03.imc2025_reconciliation.v1",
+  "tool_version": "m3-03-imc2025-reconcile-v1.0.0",
+  "generated_at_utc": "2026-11-27T15:40:18.003915+00:00",
+  "reproducibility_status": "PARTIAL_OR_SOURCE_LIMITED_NOT_FULL_REPLICATION",
+  "published_benchmark": {
+    "citation": "Gerzon et al., ACM IMC 2025",
+    "doi": "10.1145/3730567.3764493",
+    "window_start_utc": "2025-02-09",
+    "window_end_utc": "2025-06-09",
+    "window_days": 120,
+    "approx_window_slots_at_400ms": 25920000,
+    "published_sandwich_cases": 521903,
+    "published_victim_loss_usd_lower_bound": 7700000.0,
+    "published_fx_date": "2025-09-12",
+    "published_bundle_share_pct": 0.038,
+    "source_channel": "Jito Explorer API off-ledger bundleIds (length-3 bundles)"
+  },
+  "observed_run": {
+    "run_label": "tier_b_q1_e741_feb2025_pilot",
+    "slots_observed": 64,
+    "epochs_covered": [
+      741
+    ],
+    "has_jito_bundle_api_metadata": false,
+    "m3_01_in_bundle_candidates": 0,
+    "m3_01_ledger_proxy_ambiguous": 0,
+    "m3_02_w4_candidates": 29,
+    "observed_victim_loss_sol": null,
+    "sol_usd_rate_used": null
+  },
+  "normalized_comparison": {
+    "window_slot_coverage_fraction": 2.47e-06,
+    "published_cases_per_1k_slots": 20.1351,
+    "observed_m301_in_bundle_per_1k_slots": 0.0,
+    "observed_m302_w4_ledger_per_1k_slots": 453.125,
+    "observed_victim_loss_usd": null
+  },
+  "discrepancy_causes": [
+    "MISSING_HISTORICAL_JITO_BUNDLE_API: Jito bundleIds are off-ledger and not stored in Old Faithful CARs; ledger-only M3-01 cannot reconstruct historical Jito length-3 bundle membership.",
+    "PARTIAL_WINDOW_COVERAGE: Observed 64 slots (0.0002% of ~25,920,000 slots in the 120-day IMC 2025 window).",
+    "VICTIM_LOSS_USD_NOT_COMPUTED: Requires full pool-state price-impact replay (M6) or decoded USD valuation across all DEXs."
+  ],
+  "integrity_rule": "Published IMC 2025 numbers (521,903 cases; >$7.7M) are reference benchmarks only and are never reported as SolanaMEV observed results."
+}
