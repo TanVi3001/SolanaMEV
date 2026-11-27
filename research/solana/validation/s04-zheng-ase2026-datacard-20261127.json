@@ -1,0 +1,51 @@
+{
+  "schema_version": "solanamev.s04.zheng_ase2026_datacard.v1",
+  "verified_at_utc": "2026-11-27T15:01:00Z",
+  "task": "S-04",
+  "status": "VERIFIED_COMPLETE",
+  "paper": {
+    "id": "zheng2026demystifying",
+    "title": "Demystifying Solana Bots: From GitHub Blueprints to On-Chain Fingerprints",
+    "authors": [
+      "Xiaoye Zheng",
+      "Yujing Chen",
+      "Minghao Wu",
+      "David Lo",
+      "Difan Xie",
+      "Daoyuan Wu",
+      "Xiaohu Yang",
+      "Zhiyuan Wan"
+    ],
+    "venue": "Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering (ASE '26)",
+    "pages": "2869-2881",
+    "year": 2026,
+    "doi": "10.1145/3832783.3837522",
+    "arxiv_id": "2607.28424v2",
+    "license": "CC-BY-4.0",
+    "crossref_verified": true,
+    "local_pdf_sha256": "dee9a9bbfb6b93b0db2155a1856d02e1baf8aef94d48378324dccc199488e773"
+  },
+  "artifact": {
+    "zenodo_doi": "10.5281/zenodo.21359451",
+    "previous_version_doi": "10.5281/zenodo.19248227",
+    "accessible": true,
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "publication_date": "2026-07-14",
+    "file_name": "SolanaBotDemystifyPublic.zip",
+    "file_size_bytes": 40933484,
+    "file_md5": "b4c4acb3f1f8b7fec0954593c425d52e"
+  },
+  "dataset_independence": {
+    "github_repos_count": 586,
+    "on_chain_baseline_addresses_count": 200,
+    "on_chain_baseline_window": "2025-10-01 to 2025-11-01",
+    "on_chain_baseline_sources": ["Top-100 Trojan (Dune Analytics)", "Top-100 SolanaMevBot (circular.bot)"],
+    "on_chain_validation_window": "2026-02-01 to 2026-03-01",
+    "on_chain_validation_sources": ["Top-100 Axiom (Dune Analytics)", "Top-100 SolanaMevBot (circular.bot)"],
+    "one_to_one_mapping_exists": false,
+    "missing_domains_on_chain": ["Market Manipulation", "On-chain Analytics", "Tooling and Infrastructure"],
+    "excluded_private_services_example": ["NotArb"]
+  },
+  "m5_usage_decision": "AUXILIARY_EXTERNAL_CROSSCHECK_AND_OOD_STRESS_TEST_ONLY; never use as sole ground truth or 1:1 taxonomy mapping."
+}

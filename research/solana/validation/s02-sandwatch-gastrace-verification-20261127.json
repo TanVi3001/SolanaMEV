@@ -1,0 +1,46 @@
+{
+  "schema_version": "solanamev.s02.baseline_verification.v1",
+  "verified_at_utc": "2026-11-27T15:01:00Z",
+  "task": "S-02",
+  "status": "VERIFIED_COMPLETE",
+  "papers": [
+    {
+      "id": "wu2026sandwatch",
+      "title": "SandWatch: Towards Detecting Sandwich Attacks in Ethereum Using a Dual-Task Graph Neural Network",
+      "authors": ["Changhao Wu", "Luyu Chen", "Kai Wang", "Weili Han", "Hongfeng Chai"],
+      "venue": "ACM Transactions on the Web",
+      "volume": "20",
+      "issue": "4",
+      "article_number": "43",
+      "pages": "43:1-43:24",
+      "crossref_pages": "1-24",
+      "year": 2026,
+      "doi": "10.1145/3787205",
+      "crossref_verified": true,
+      "crossref_published_date": "2026-09-17",
+      "local_pdf_sha256": "02688e8c80f27fb4bcc56adafab7f366318d38a7bebd0abe7853bd5ad2753025",
+      "code_url": "https://github.com/fduwch/SandWatch",
+      "code_url_http_status": 200,
+      "chain_scope": "Ethereum",
+      "baseline_decision": "INCLUDE_AS_ETHEREUM_GNN_RELATED_WORK_AND_CONCEPTUAL_BASELINE"
+    },
+    {
+      "id": "liu2024gastrace",
+      "title": "GasTrace: Detecting Sandwich Attack Malicious Accounts in Ethereum",
+      "authors": ["Zekai Liu", "Xiaoqi Li", "Hongli Peng", "Wenkai Li"],
+      "venue": "2024 IEEE International Conference on Web Services (ICWS)",
+      "pages": "1409-1411",
+      "year": 2024,
+      "doi": "10.1109/ICWS62655.2024.00181",
+      "arxiv_id": "2405.19971v2",
+      "crossref_verified": true,
+      "arxiv_verified": true,
+      "local_pdf_sha256": "3536efe9a3c36f2030de4ff6fd5185ac38df4007a3fee090dd74de60737f8262",
+      "artifact_doi": "10.6084/m9.figshare.25142996",
+      "artifact_live_verified": true,
+      "chain_scope": "Ethereum",
+      "baseline_decision": "RETAIN_AS_SECONDARY_ETHEREUM_ACCOUNT_GAT_BASELINE"
+    }
+  ],
+  "scope_rule": "Ethereum metrics from SandWatch and GasTrace must never be transferred to Solana without adaptation and re-evaluation on Solana data."
+}
