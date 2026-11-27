@@ -55,7 +55,7 @@ EXPECTED_REPLAY_RULES_PREFIX = [
     ("R4", "8"),
 ]
 
-ANON_LEADER_RE = re.compile(r"^L(0[1-9]|1[0-2])$")
+ANON_LEADER_RE = re.compile(r"^(L(0[1-9]|1[0-2])|[1-9]|1[0-2])$")
 
 
 def _finite_float(val: str) -> float:

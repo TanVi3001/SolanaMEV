@@ -129,7 +129,7 @@ class TestM4CausalPipeline(unittest.TestCase):
     def test_m4_06_leader_heatmap_anonymized_L01_L12(self) -> None:
         rows = build_leader_heatmap(self.panel, top_k=12)
         leaders = sorted({r["leader"] for r in rows})
-        self.assertEqual(leaders, [f"L{i:02d}" for i in range(1, 13)])
+        self.assertEqual(leaders, list(range(1, 13)))
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "leader_heat.csv"
             write_leader_heat_csv(rows, p)

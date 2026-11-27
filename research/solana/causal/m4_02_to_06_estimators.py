@@ -323,31 +323,31 @@ def build_leader_heatmap(
         stake_by_leader,
         key=lambda l: (-_mean([float(s) for s in stake_by_leader[l]]), l),
     )[:top_k]
-    alias_map = {leader: f"L{idx + 1:02d}" for idx, leader in enumerate(ranked)}
+    alias_map = {leader: idx + 1 for idx, leader in enumerate(ranked)}
 
-    bucket_rates: dict[tuple[str, str], list[float]] = defaultdict(list)
-    bucket_bam: dict[tuple[str, str], list[bool]] = defaultdict(list)
+    bucket_rates: dict[tuple[int, int], list[float]] = defaultdict(list)
+    bucket_bam: dict[tuple[int, int], list[bool]] = defaultdict(list)
     for r in panel:
         if r.leader_id not in alias_map:
             continue
-        alias = alias_map[r.leader_id]
+        leader_num = alias_map[r.leader_id]
+        period_num = int(r.period.lstrip("P"))
         y = r.y_retail_per_10k if use_retail else r.y_all_per_10k
         if y is not None:
-            bucket_rates[(r.period, alias)].append(y)
+            bucket_rates[(period_num, leader_num)].append(y)
         if r.bam_connected is not None:
-            bucket_bam[(r.period, alias)].append(r.bam_connected)
+            bucket_bam[(period_num, leader_num)].append(r.bam_connected)
 
-    periods = sorted({r.period for r in panel})
+    periods = sorted({int(r.period.lstrip("P")) for r in panel})
     out: list[dict[str, Any]] = []
-    for p in periods:
-        for idx in range(len(ranked)):
-            alias = f"L{idx + 1:02d}"
-            rates = bucket_rates.get((p, alias), [])
-            bams = bucket_bam.get((p, alias), [])
+    for leader_num in range(1, len(ranked) + 1):
+        for p in periods:
+            rates = bucket_rates.get((p, leader_num), [])
+            bams = bucket_bam.get((p, leader_num), [])
             bam_flag = int(sum(bams) >= len(bams) / 2.0) if bams else -1  # -1 = unknown
             out.append({
                 "period": p,
-                "leader": alias,
+                "leader": leader_num,
                 "rate": round(_mean(rates), 6) if rates else "",
                 "bam": bam_flag,
             })
