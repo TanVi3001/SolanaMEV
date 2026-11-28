@@ -453,10 +453,14 @@ def run(args: argparse.Namespace) -> int:
     errors_sample: list[dict[str, Any]] = []
     request_timeout = int(config.get("rpc_request_timeout_seconds", 120))
 
+    start_timeout = int(config.get("rpc_start_timeout_seconds", 180))
+    if getattr(args, "compact_dex_mode", False):
+        start_timeout = max(start_timeout, 360)
+
     try:
         with start_faithful_rpc(
             cli_path, rpc_config_path, config.get("rpc_host", "127.0.0.1"), port,
-            raw_dir / "faithful-cli.log", int(config.get("rpc_start_timeout_seconds", 180)),
+            raw_dir / "faithful-cli.log", start_timeout,
             request_timeout, int(config.get("max_cache_megabytes", 512)),
         ) as rpc:
             log.info("faithful-cli ready: %s", rpc["version_response"])
@@ -590,10 +594,24 @@ def run(args: argparse.Namespace) -> int:
                     # starts, making a cached replay needlessly memory-bound.
                     consume_block(slot, response_raw, cached["raw_response_sha256"], raw_path)
 
+            def handle_fetched_block(slot: int, response_raw: bytes) -> None:
+                if compact_dex_mode:
+                    response_sha = sha256_bytes(response_raw)
+                    consume_block(slot, response_raw, response_sha, None)
+                else:
+                    raw_path, response_sha, gzip_sha = save_raw_response(raw_dir, slot, response_raw)
+                    append_checkpoint(checkpoint_path, {
+                        "slot": slot, "status": "present", "source_slots_sha256": slots_sha,
+                        "raw_response_sha256": response_sha, "gzip_sha256": gzip_sha,
+                        "recorded_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+                    })
+                    consume_block(slot, response_raw, response_sha, raw_path)
+
             workers = max(1, int(config.get("fetch_workers", 8)))
             batch_size = int(config.get("fetch_batch_size_slots", max(workers, workers * 2)))
             if batch_size < 1:
                 raise ValueError("fetch_batch_size_slots must be positive")
+            deferred_errors: dict[int, str] = {}
             for offset in range(0, len(pending_slots), batch_size):
                 batch = pending_slots[offset : offset + batch_size]
                 with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as executor:
@@ -611,19 +629,43 @@ def run(args: argparse.Namespace) -> int:
                         slot = futures[future]
                         response_raw, error_message = future.result()
                         if response_raw is None:
-                            record_fetch_error(slot, error_message or "getBlock failed without an error message")
+                            deferred_errors[slot] = error_message or "getBlock failed without an error message"
                             continue
-                        if compact_dex_mode:
-                            response_sha = sha256_bytes(response_raw)
-                            consume_block(slot, response_raw, response_sha, None)
-                        else:
-                            raw_path, response_sha, gzip_sha = save_raw_response(raw_dir, slot, response_raw)
-                            append_checkpoint(checkpoint_path, {
-                                "slot": slot, "status": "present", "source_slots_sha256": slots_sha,
-                                "raw_response_sha256": response_sha, "gzip_sha256": gzip_sha,
-                                "recorded_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
-                            })
-                            consume_block(slot, response_raw, response_sha, raw_path)
+                        handle_fetched_block(slot, response_raw)
+
+            recovery_rounds = int(config.get("recovery_rounds", 2))
+            recovery_cooldown = float(config.get("recovery_cooldown_seconds", 30.0))
+            for round_idx in range(1, recovery_rounds + 1):
+                if not deferred_errors:
+                    break
+                retry_targets = sorted(deferred_errors)
+                log.warning(
+                    "Recovery round %d/%d for %d transient failed slots (cooling down %.0fs)...",
+                    round_idx, recovery_rounds, len(retry_targets), recovery_cooldown,
+                )
+                time.sleep(recovery_cooldown)
+                with concurrent.futures.ThreadPoolExecutor(max_workers=min(2, workers)) as executor:
+                    futures = {
+                        executor.submit(
+                            fetch_block_with_retries,
+                            rpc["url"], slot, request_timeout,
+                            int(config["max_supported_transaction_version"]),
+                            max(5, int(config.get("retry_attempts", 4))),
+                            max(5.0, float(config.get("retry_base_seconds", 1.5))),
+                        ): slot
+                        for slot in retry_targets
+                    }
+                    for future in concurrent.futures.as_completed(futures):
+                        slot = futures[future]
+                        response_raw, error_message = future.result()
+                        if response_raw is None:
+                            deferred_errors[slot] = error_message or deferred_errors[slot]
+                            continue
+                        deferred_errors.pop(slot, None)
+                        handle_fetched_block(slot, response_raw)
+
+            for slot in sorted(deferred_errors):
+                record_fetch_error(slot, deferred_errors[slot])
 
     finally:
         for sink in sinks.values():
