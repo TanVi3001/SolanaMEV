@@ -44,6 +44,7 @@ echo "started_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 df -h /datastore
 
 COMPACT_FLAG=()
+if [[ -n "${SOLMEV_FETCH_WORKERS:-}" ]]; then COMPACT_FLAG+=(--fetch-workers "$SOLMEV_FETCH_WORKERS"); fi
 if [[ "${SOLMEV_COMPACT_DEX_MODE:-1}" == "1" ]]; then
   COMPACT_FLAG+=(--compact-dex-mode)
 fi

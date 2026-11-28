@@ -982,6 +982,7 @@ def run_unit(
     plan_path: Path, task_id: int, data_root: Path, max_attempts: int,
     test_stop_after_present_blocks_on_first_attempt: int | None = None,
     compact_dex_mode: bool = False,
+    fetch_workers: int | None = None,
 ) -> int:
     if max_attempts < 1:
         raise ValueError("max_attempts must be at least one")
@@ -1034,6 +1035,8 @@ def run_unit(
                         data_root=data_root, attempt=attempt, max_attempts=max_attempts,
                         max_present_blocks=(test_stop_after_present_blocks_on_first_attempt if attempt == 1 else None),
                         compact_dex_mode=compact_dex_mode,
+                        fetch_workers=fetch_workers,
+                        fetch_batch_size_slots=(fetch_workers * 2 if fetch_workers else None),
                     )
                 except Exception as error:
                     state.update({
@@ -1102,6 +1105,7 @@ def parse_args() -> argparse.Namespace:
         "--compact-dex-mode", action="store_true",
         help="stream blocks without raw .json.gz cache and keep only DEX/token/Jito-relevant tx rows + swaps + slots",
     )
+    run_parser.add_argument("--fetch-workers", type=int, default=None, help="override fetch worker threads (batch size = 2x)")
     range_parser = subparsers.add_parser(
         "run-range", help="run/resume exactly one frozen 64-slot Tier-B sampled range locally"
     )
@@ -1136,6 +1140,7 @@ def main() -> int:
                 args.plan.resolve(), args.task_id, args.data_root, args.max_attempts,
                 args.test_stop_after_present_blocks_on_first_attempt,
                 compact_dex_mode=bool(args.compact_dex_mode),
+                fetch_workers=args.fetch_workers,
             )
         if args.command == "run-range":
             return run_range(
