@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-SOLANA_ROOT = Path(__file__).resolve().parents[1]
+SOLANA_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(SOLANA_ROOT / "detection"))
 sys.path.insert(0, str(SOLANA_ROOT / "causal"))
 

@@ -39,9 +39,14 @@ export TMP="$JOB_TMP" TEMP="$JOB_TMP" TMPDIR="$JOB_TMP"
 export PYTHONDONTWRITEBYTECODE=1
 
 echo "=== SOLMEV J1 SEQUENTIAL EPOCH RUNNER ==="
-echo "hostname=$(hostname) job_id=${SLURM_JOB_ID:-local} units=${SOLMEV_UNIT_START}..${SOLMEV_UNIT_END}"
+echo "hostname=$(hostname) job_id=${SLURM_JOB_ID:-local} units=${SOLMEV_UNIT_START}..${SOLMEV_UNIT_END} compact_dex_mode=${SOLMEV_COMPACT_DEX_MODE:-1}"
 echo "started_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 df -h /datastore
+
+COMPACT_FLAG=()
+if [[ "${SOLMEV_COMPACT_DEX_MODE:-1}" == "1" ]]; then
+  COMPACT_FLAG+=(--compact-dex-mode)
+fi
 
 for (( uid=SOLMEV_UNIT_START; uid<=SOLMEV_UNIT_END; uid++ )); do
   t0=$(date +%s)
@@ -50,7 +55,8 @@ for (( uid=SOLMEV_UNIT_START; uid<=SOLMEV_UNIT_END; uid++ )); do
     --plan "$SOLMEV_DATA_ROOT/$SOLMEV_J1_PLAN" \
     --task-id "$uid" \
     --data-root "$SOLMEV_DATA_ROOT" \
-    --max-attempts "${SOLMEV_MAX_ATTEMPTS:-3}"
+    --max-attempts "${SOLMEV_MAX_ATTEMPTS:-3}" \
+    "${COMPACT_FLAG[@]}"
   t1=$(date +%s)
   echo "--- Unit $uid DONE in $((t1 - t0))s | derived_usage=$(du -sh "$SOLMEV_DATA_ROOT/derived" 2>/dev/null | awk '{print $1}') ---"
 done

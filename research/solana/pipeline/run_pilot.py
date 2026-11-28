@@ -41,6 +41,17 @@ from schemas import SCHEMA_VERSION, arrow_schemas
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 REGISTRY_PATH = PROJECT_ROOT / "programs" / "registry.json"
 PARSER_VERSION = "solmev-run-pilot/1.1.0"
+VOTE_PROGRAM_ID = "Vote111111111111111111111111111111111111111"
+JITO_TIP_ACCOUNTS = frozenset({
+    "96gYZGLnJYVFmbjzopPSU6QiEV5fGqZNyN9nmNhvrZU5",
+    "HFqU5x63VTqvQss8hp11i4wVV8bD44PvwucfZ2bU7gRe",
+    "Cw8CFyM9FkoMi7K7Crf6HNQqf4uEMzpKw6QNghXLvLkY",
+    "ADaUMid9yfUytqMBgopwjb2DTLSokTSzL1zt6iGPaS49",
+    "DfXygSm4jCyNCybVYYK6DwvWqjKee8pbDmJGcLWNDXjh",
+    "ADuUkR4vqLUMWXxW9gh6D6L8pMSawimctcNZ5pGwDcEt",
+    "DttWaMuVvTiduZRnguLF7jNxTgiMBZ1hyAumKUiL2KRL",
+    "3AVi9Tg9Uo68tJfuvoKvqKNWKkC5wPdSSdeBnizKZ6jT",
+})
 TIER_B_ROW_FIELDS = (
     "cluster_id",
     "sampling_probability",
@@ -220,7 +231,7 @@ def fetch_block_with_retries(
 def decode_block(
     *, result: dict[str, Any], epoch: int, slot: int, raw_path: str, raw_sha: str,
     car_cid: str, registry_by_id: dict[str, dict[str, Any]],
-    seen_signatures: set[str],
+    seen_signatures: set[str], compact_dex_mode: bool = False,
 ) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     transactions = result.get("transactions")
     if not isinstance(transactions, list):
@@ -251,6 +262,16 @@ def decode_block(
         failed += tx_status == "failed"
         outer = message.get("instructions") or []
         groups = meta.get("innerInstructions") or []
+
+        if compact_dex_mode:
+            pre_tb = meta.get("preTokenBalances")
+            post_tb = meta.get("postTokenBalances")
+            has_token_balances = bool(pre_tb) or bool(post_tb)
+            has_jito_tip = any(k in JITO_TIP_ACCOUNTS for k in keys if k)
+            has_registry_key = any(k in registry_by_id for k in keys if k)
+            if not (has_token_balances or has_jito_tip or has_registry_key):
+                continue
+
         normalized_outer = normalize_instruction_rows(
             instructions=outer, keys=keys, level="outer", slot=slot, tx_index=tx_index,
             signature=signature, epoch=epoch, outer_index=None, raw_path=raw_path, raw_sha=raw_sha,
@@ -268,6 +289,7 @@ def decode_block(
             )
 
         all_program_ids = []
+        tx_swap_start = len(swap_rows)
         for outer_ix_index, outer_ix in enumerate(normalized_outer):
             outer_ix["outer_instruction_index"] = outer_ix_index
             group = normalized_groups.get(outer_ix_index, [])
@@ -277,17 +299,18 @@ def decode_block(
                     all_program_ids.append(pid)
                 else:
                     errors.append(make_error(epoch, slot, tx_index, signature, "instruction", "missing_program_id", "could not resolve instruction program ID", raw_path))
-                instruction_rows.append({
-                    "epoch": epoch, "slot": slot, "tx_index": tx_index, "signature": signature,
-                    "instruction_level": current["instruction_level"],
-                    "outer_instruction_index": current["outer_instruction_index"],
-                    "inner_instruction_index": current["inner_instruction_index"],
-                    "stack_height": current.get("stack_height"), "program_id": pid,
-                    "accounts_json": json_text(current.get("accounts")),
-                    "data_base58": current.get("data"),
-                    "parsed_json": json_text(current.get("parsed")),
-                    "raw_block_path": raw_path, "raw_response_sha256": raw_sha,
-                })
+                if not compact_dex_mode:
+                    instruction_rows.append({
+                        "epoch": epoch, "slot": slot, "tx_index": tx_index, "signature": signature,
+                        "instruction_level": current["instruction_level"],
+                        "outer_instruction_index": current["outer_instruction_index"],
+                        "inner_instruction_index": current["inner_instruction_index"],
+                        "stack_height": current.get("stack_height"), "program_id": pid,
+                        "accounts_json": json_text(current.get("accounts")),
+                        "data_base58": current.get("data"),
+                        "parsed_json": json_text(current.get("parsed")),
+                        "raw_block_path": raw_path, "raw_response_sha256": raw_sha,
+                    })
 
             for ix_position, current in enumerate(group):
                 program = registry_by_id.get(current.get("program_id"))
@@ -346,11 +369,11 @@ def decode_block(
             "outer_instruction_count": len(outer),
             "inner_instruction_count": sum(len(group.get("instructions") or []) for group in groups),
             "program_ids_json": json_text(list(dict.fromkeys(all_program_ids))),
-            "pre_balances_lamports_json": json_text(meta.get("preBalances")),
-            "post_balances_lamports_json": json_text(meta.get("postBalances")),
+            "pre_balances_lamports_json": None if compact_dex_mode else json_text(meta.get("preBalances")),
+            "post_balances_lamports_json": None if compact_dex_mode else json_text(meta.get("postBalances")),
             "pre_token_balances_json": json_text(meta.get("preTokenBalances")),
             "post_token_balances_json": json_text(meta.get("postTokenBalances")),
-            "log_messages_json": json_text(meta.get("logMessages")),
+            "log_messages_json": None if compact_dex_mode else json_text(meta.get("logMessages")),
             "raw_block_path": raw_path, "raw_response_sha256": raw_sha, "source_car_cid": car_cid,
         })
 
@@ -472,7 +495,9 @@ def run(args: argparse.Namespace) -> int:
                 }])
                 processed_slots += 1
 
-            def consume_block(slot: int, response_raw: bytes, response_sha: str, raw_path: Path) -> None:
+            compact_dex_mode = bool(getattr(args, "compact_dex_mode", False))
+
+            def consume_block(slot: int, response_raw: bytes, response_sha: str, raw_path: Path | None) -> None:
                 nonlocal parse_error_count, duplicate_signature_count, transaction_count
                 nonlocal instruction_count, swap_candidate_count, decoded_swap_count
                 nonlocal present_slots, processed_slots, fetched_present
@@ -480,11 +505,16 @@ def run(args: argparse.Namespace) -> int:
                 result = block_payload.get("result")
                 if not isinstance(result, dict) or ("slot" in result and int(result["slot"]) != slot):
                     raise ValueError(f"saved getBlock response is inconsistent with requested slot {slot}")
-                rel_raw_path = manifest_relpath(raw_path, data_root)
+                rel_raw_path = (
+                    f"streamed:slot-{slot:012d}"
+                    if raw_path is None
+                    else manifest_relpath(raw_path, data_root)
+                )
                 block_row, tx_rows, instruction_rows, swap_rows, errors = decode_block(
                     result=result, epoch=epoch, slot=slot, raw_path=rel_raw_path,
                     raw_sha=response_sha, car_cid=config["car_cid"],
                     registry_by_id=registry_by_id, seen_signatures=seen_signatures,
+                    compact_dex_mode=compact_dex_mode,
                 )
                 block_row["raw_response_sha256"] = response_sha
                 for row in (block_row, *tx_rows, *instruction_rows, *swap_rows, *errors):
@@ -583,13 +613,17 @@ def run(args: argparse.Namespace) -> int:
                         if response_raw is None:
                             record_fetch_error(slot, error_message or "getBlock failed without an error message")
                             continue
-                        raw_path, response_sha, gzip_sha = save_raw_response(raw_dir, slot, response_raw)
-                        append_checkpoint(checkpoint_path, {
-                            "slot": slot, "status": "present", "source_slots_sha256": slots_sha,
-                            "raw_response_sha256": response_sha, "gzip_sha256": gzip_sha,
-                            "recorded_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
-                        })
-                        consume_block(slot, response_raw, response_sha, raw_path)
+                        if compact_dex_mode:
+                            response_sha = sha256_bytes(response_raw)
+                            consume_block(slot, response_raw, response_sha, None)
+                        else:
+                            raw_path, response_sha, gzip_sha = save_raw_response(raw_dir, slot, response_raw)
+                            append_checkpoint(checkpoint_path, {
+                                "slot": slot, "status": "present", "source_slots_sha256": slots_sha,
+                                "raw_response_sha256": response_sha, "gzip_sha256": gzip_sha,
+                                "recorded_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+                            })
+                            consume_block(slot, response_raw, response_sha, raw_path)
 
     finally:
         for sink in sinks.values():
@@ -624,6 +658,7 @@ def run(args: argparse.Namespace) -> int:
         "slots_index_getBlocks_error": block_list_error,
         "car_header_and_root_valid": car_metadata["car_root_cid_matches"],
         "parquet_files_re_readable": True,
+        "compact_dex_mode": bool(getattr(args, "compact_dex_mode", False)),
         "explorer_crosscheck": "pending",
         "tier_b_metadata": row_tier_b_metadata,
         "errors_sample": errors_sample,
@@ -694,6 +729,10 @@ def main() -> int:
     parser.add_argument("--output-dir", type=Path, help="write one run to this directory; used by the J1 atomic publisher")
     parser.add_argument("--tool-path", type=Path, help="cached faithful-cli path; defaults to pipeline/build/faithful-cli")
     parser.add_argument("--max-present-blocks", type=int, help="stop after this many present blocks for a restartable RPC smoke run")
+    parser.add_argument(
+        "--compact-dex-mode", action="store_true",
+        help="stream blocks without saving raw .json.gz, skip non-DEX/vote txs and instructions.parquet rows to stay within HPC disk quotas",
+    )
     args = parser.parse_args()
     try:
         return run(args)

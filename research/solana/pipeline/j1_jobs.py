@@ -560,6 +560,7 @@ def run_one_range(
     attempt: int, max_attempts: int, max_present_blocks: int | None = None,
     fetch_workers: int | None = None,
     fetch_batch_size_slots: int | None = None,
+    compact_dex_mode: bool = False,
 ) -> dict[str, Any]:
     import pyarrow.parquet as pq
 
@@ -614,6 +615,8 @@ def run_one_range(
     ]
     if max_present_blocks is not None:
         command.extend(["--max-present-blocks", str(max_present_blocks)])
+    if compact_dex_mode:
+        command.append("--compact-dex-mode")
     completed = subprocess.run(command, cwd=PROJECT_ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
     if not stage_dir.exists():
         stage_dir.mkdir(parents=True, exist_ok=True)
@@ -978,6 +981,7 @@ def run_range(
 def run_unit(
     plan_path: Path, task_id: int, data_root: Path, max_attempts: int,
     test_stop_after_present_blocks_on_first_attempt: int | None = None,
+    compact_dex_mode: bool = False,
 ) -> int:
     if max_attempts < 1:
         raise ValueError("max_attempts must be at least one")
@@ -1029,6 +1033,7 @@ def run_unit(
                         item, plan_hash=plan_hash, unit_id=unit["unit_id"],
                         data_root=data_root, attempt=attempt, max_attempts=max_attempts,
                         max_present_blocks=(test_stop_after_present_blocks_on_first_attempt if attempt == 1 else None),
+                        compact_dex_mode=compact_dex_mode,
                     )
                 except Exception as error:
                     state.update({
@@ -1093,6 +1098,10 @@ def parse_args() -> argparse.Namespace:
         "--test-stop-after-present-blocks-on-first-attempt", type=int,
         help="test-only interruption hook used to verify checkpoint/resume; omit for real collection",
     )
+    run_parser.add_argument(
+        "--compact-dex-mode", action="store_true",
+        help="stream blocks without raw .json.gz cache and keep only DEX/token/Jito-relevant tx rows + swaps + slots",
+    )
     range_parser = subparsers.add_parser(
         "run-range", help="run/resume exactly one frozen 64-slot Tier-B sampled range locally"
     )
@@ -1126,6 +1135,7 @@ def main() -> int:
             return run_unit(
                 args.plan.resolve(), args.task_id, args.data_root, args.max_attempts,
                 args.test_stop_after_present_blocks_on_first_attempt,
+                compact_dex_mode=bool(args.compact_dex_mode),
             )
         if args.command == "run-range":
             return run_range(
