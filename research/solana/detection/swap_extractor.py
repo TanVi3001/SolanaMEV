@@ -153,35 +153,47 @@ def extract_swaps_from_range_dir(
     if not tx_path.is_file():
         raise FileNotFoundError(f"missing transactions.parquet: {tx_path}")
 
-    # Index decoded/candidate swaps by signature for enrichment
-    decoded_by_sig: dict[str, list[dict[str, Any]]] = {}
+    # Stream swaps.parquet in batches to avoid multi-million-row dict allocations (OOM on 10k-slot units)
+    decoded_by_sig: dict[str, list[tuple[Any, ...]]] = {}
     dex_sigs: set[str] = set()
     if swap_path.is_file():
-        sw_tbl = pq.read_table(
-            swap_path,
-            columns=[
-                "signature", "protocol", "product", "pool",
-                "input_mint", "output_mint", "input_amount_raw", "output_amount_raw",
-                "input_decimals", "output_decimals", "input_authority", "decode_status",
-            ],
-        )
-        for row in sw_tbl.to_pylist():
-            sig = row["signature"]
-            dex_sigs.add(sig)
-            if row["decode_status"] == "decoded" and row["input_mint"] and row["output_mint"]:
-                decoded_by_sig.setdefault(sig, []).append(row)
+        sw_cols = [
+            "signature", "protocol", "product", "pool",
+            "input_mint", "output_mint", "input_amount_raw", "output_amount_raw",
+            "input_decimals", "output_decimals", "input_authority", "decode_status",
+        ]
+        sw_pf = pq.ParquetFile(swap_path)
+        for batch in sw_pf.iter_batches(batch_size=50_000, columns=sw_cols):
+            sigs = batch.column(0).to_pylist()
+            protos = batch.column(1).to_pylist()
+            prods = batch.column(2).to_pylist()
+            pools = batch.column(3).to_pylist()
+            in_mints = batch.column(4).to_pylist()
+            out_mints = batch.column(5).to_pylist()
+            in_amts = batch.column(6).to_pylist()
+            out_amts = batch.column(7).to_pylist()
+            in_decs = batch.column(8).to_pylist()
+            out_decs = batch.column(9).to_pylist()
+            in_auths = batch.column(10).to_pylist()
+            statuses = batch.column(11).to_pylist()
+            dex_sigs.update(sigs)
+            for idx, st in enumerate(statuses):
+                if st == "decoded" and in_mints[idx] and out_mints[idx]:
+                    decoded_by_sig.setdefault(sigs[idx], []).append((
+                        protos[idx], prods[idx], pools[idx],
+                        in_mints[idx], out_mints[idx], in_amts[idx], out_amts[idx],
+                        in_decs[idx], out_decs[idx], in_auths[idx],
+                    ))
 
-    tx_tbl = pq.read_table(
-        tx_path,
-        columns=[
-            "epoch", "slot", "tx_index", "signature", "transaction_status",
-            "fee_lamports", "fee_payer", "block_time_unix",
-            "pre_token_balances_json", "post_token_balances_json",
-        ],
-    )
+    tx_cols = [
+        "epoch", "slot", "tx_index", "signature", "transaction_status",
+        "fee_lamports", "fee_payer", "block_time_unix",
+        "pre_token_balances_json", "post_token_balances_json",
+    ]
+    tx_pf = pq.ParquetFile(tx_path)
 
     stats = {
-        "transactions_total": tx_tbl.num_rows,
+        "transactions_total": tx_pf.metadata.num_rows,
         "transactions_failed_skipped": 0,
         "transactions_non_dex_skipped": 0,
         "swaps_from_decoded": 0,
@@ -191,35 +203,99 @@ def extract_swaps_from_range_dir(
     events: list[SwapEvent] = []
     bmap = bundle_map or {}
 
-    for row in tx_tbl.to_pylist():
-        if row["transaction_status"] not in ("success", "ok"):
-            stats["transactions_failed_skipped"] += 1
-            continue
-        sig = row["signature"]
-        if dex_sigs and sig not in dex_sigs:
-            stats["transactions_non_dex_skipped"] += 1
-            continue
+    for batch in tx_pf.iter_batches(batch_size=25_000, columns=tx_cols):
+        epochs = batch.column(0).to_pylist()
+        slots = batch.column(1).to_pylist()
+        tx_idxs = batch.column(2).to_pylist()
+        sigs = batch.column(3).to_pylist()
+        tx_statuses = batch.column(4).to_pylist()
+        fees = batch.column(5).to_pylist()
+        fee_payers = batch.column(6).to_pylist()
+        block_times = batch.column(7).to_pylist()
+        pre_tbs = batch.column(8).to_pylist()
+        post_tbs = batch.column(9).to_pylist()
 
-        b_id, b_idx, b_len = bmap.get(sig, (None, None, None))
-        epoch = int(row["epoch"])
-        slot = int(row["slot"])
-        tx_index = int(row["tx_index"])
-        fee_payer = row["fee_payer"] or ""
-        fee_lamports = int(row["fee_lamports"] or 0)
-        block_time = int(row["block_time_unix"]) if row["block_time_unix"] is not None else None
+        for i in range(len(sigs)):
+            if tx_statuses[i] not in ("success", "ok"):
+                stats["transactions_failed_skipped"] += 1
+                continue
+            sig = sigs[i]
+            if dex_sigs and sig not in dex_sigs:
+                stats["transactions_non_dex_skipped"] += 1
+                continue
 
-        # Prefer explicitly decoded swaps when present
-        if sig in decoded_by_sig:
-            for dec in decoded_by_sig[sig]:
-                try:
-                    amt_in = int(dec["input_amount_raw"])
-                    amt_out = int(dec["output_amount_raw"])
-                except (TypeError, ValueError):
-                    stats["dex_tx_unparseable_or_multi_hop"] += 1
-                    continue
-                if amt_in <= 0 or amt_out <= 0:
-                    stats["dex_tx_unparseable_or_multi_hop"] += 1
-                    continue
+            b_id, b_idx, b_len = bmap.get(sig, (None, None, None))
+            epoch = int(epochs[i])
+            slot = int(slots[i])
+            tx_index = int(tx_idxs[i])
+            fee_payer = fee_payers[i] or ""
+            fee_lamports = int(fees[i] or 0)
+            bt = block_times[i]
+            block_time = int(bt) if bt is not None else None
+
+            # Prefer explicitly decoded swaps when present
+            if sig in decoded_by_sig:
+                for (proto, prod, pool, in_mint, out_mint, in_amt_raw, out_amt_raw, in_dec, out_dec, in_auth) in decoded_by_sig[sig]:
+                    try:
+                        amt_in = int(in_amt_raw)
+                        amt_out = int(out_amt_raw)
+                    except (TypeError, ValueError):
+                        stats["dex_tx_unparseable_or_multi_hop"] += 1
+                        continue
+                    if amt_in <= 0 or amt_out <= 0:
+                        stats["dex_tx_unparseable_or_multi_hop"] += 1
+                        continue
+                    events.append(
+                        SwapEvent(
+                            epoch=epoch,
+                            slot=slot,
+                            tx_index=tx_index,
+                            signature=sig,
+                            block_time_unix=block_time,
+                            fee_payer=fee_payer,
+                            trader=in_auth or fee_payer,
+                            token_in=in_mint,
+                            amount_in=amt_in,
+                            decimals_in=int(in_dec) if in_dec is not None else None,
+                            token_out=out_mint,
+                            amount_out=amt_out,
+                            decimals_out=int(out_dec) if out_dec is not None else None,
+                            pool=pool,
+                            protocol=proto,
+                            product=prod,
+                            fee_lamports=fee_lamports,
+                            decode_source="decoded_swap",
+                            bundle_id=b_id,
+                            bundle_index=b_idx,
+                            bundle_len=b_len,
+                        )
+                    )
+                    stats["swaps_from_decoded"] += 1
+                continue
+
+            # Fallback: DEX-agnostic token balance delta for fee_payer
+            deltas_by_owner, dec_map = _owner_mint_deltas(pre_tbs[i], post_tbs[i])
+            owner_deltas = deltas_by_owner.get(fee_payer)
+            trader = fee_payer
+            if not owner_deltas and len(deltas_by_owner) >= 1:
+                # Pick single non-pool owner with 1 negative and 1 positive delta if fee_payer is a relayer
+                for cand_owner, cmap in deltas_by_owner.items():
+                    negs = [m for m, d in cmap.items() if d < 0]
+                    poss = [m for m, d in cmap.items() if d > 0]
+                    if len(negs) == 1 and len(poss) == 1:
+                        owner_deltas = cmap
+                        trader = cand_owner
+                        break
+
+            if not owner_deltas:
+                stats["dex_tx_unparseable_or_multi_hop"] += 1
+                continue
+
+            negs = [(m, -d) for m, d in owner_deltas.items() if d < 0]
+            poss = [(m, d) for m, d in owner_deltas.items() if d > 0]
+            if len(negs) == 1 and len(poss) == 1 and negs[0][0] != poss[0][0]:
+                t_in, a_in = negs[0]
+                t_out, a_out = poss[0]
                 events.append(
                     SwapEvent(
                         epoch=epoch,
@@ -228,80 +304,26 @@ def extract_swaps_from_range_dir(
                         signature=sig,
                         block_time_unix=block_time,
                         fee_payer=fee_payer,
-                        trader=dec.get("input_authority") or fee_payer,
-                        token_in=dec["input_mint"],
-                        amount_in=amt_in,
-                        decimals_in=int(dec["input_decimals"]) if dec["input_decimals"] is not None else None,
-                        token_out=dec["output_mint"],
-                        amount_out=amt_out,
-                        decimals_out=int(dec["output_decimals"]) if dec["output_decimals"] is not None else None,
-                        pool=dec.get("pool"),
-                        protocol=dec.get("protocol"),
-                        product=dec.get("product"),
+                        trader=trader,
+                        token_in=t_in,
+                        amount_in=a_in,
+                        decimals_in=dec_map.get(t_in),
+                        token_out=t_out,
+                        amount_out=a_out,
+                        decimals_out=dec_map.get(t_out),
+                        pool=None,
+                        protocol=None,
+                        product=None,
                         fee_lamports=fee_lamports,
-                        decode_source="decoded_swap",
+                        decode_source="token_balance_delta",
                         bundle_id=b_id,
                         bundle_index=b_idx,
                         bundle_len=b_len,
                     )
                 )
-                stats["swaps_from_decoded"] += 1
-            continue
-
-        # Fallback: DEX-agnostic token balance delta for fee_payer
-        deltas_by_owner, dec_map = _owner_mint_deltas(
-            row.get("pre_token_balances_json"),
-            row.get("post_token_balances_json"),
-        )
-        owner_deltas = deltas_by_owner.get(fee_payer)
-        trader = fee_payer
-        if not owner_deltas and len(deltas_by_owner) >= 1:
-            # Pick single non-pool owner with 1 negative and 1 positive delta if fee_payer is a relayer
-            for cand_owner, cmap in deltas_by_owner.items():
-                negs = [m for m, d in cmap.items() if d < 0]
-                poss = [m for m, d in cmap.items() if d > 0]
-                if len(negs) == 1 and len(poss) == 1:
-                    owner_deltas = cmap
-                    trader = cand_owner
-                    break
-
-        if not owner_deltas:
-            stats["dex_tx_unparseable_or_multi_hop"] += 1
-            continue
-
-        negs = [(m, -d) for m, d in owner_deltas.items() if d < 0]
-        poss = [(m, d) for m, d in owner_deltas.items() if d > 0]
-        if len(negs) == 1 and len(poss) == 1 and negs[0][0] != poss[0][0]:
-            t_in, a_in = negs[0]
-            t_out, a_out = poss[0]
-            events.append(
-                SwapEvent(
-                    epoch=epoch,
-                    slot=slot,
-                    tx_index=tx_index,
-                    signature=sig,
-                    block_time_unix=block_time,
-                    fee_payer=fee_payer,
-                    trader=trader,
-                    token_in=t_in,
-                    amount_in=a_in,
-                    decimals_in=dec_map.get(t_in),
-                    token_out=t_out,
-                    amount_out=a_out,
-                    decimals_out=dec_map.get(t_out),
-                    pool=None,
-                    protocol=None,
-                    product=None,
-                    fee_lamports=fee_lamports,
-                    decode_source="token_balance_delta",
-                    bundle_id=b_id,
-                    bundle_index=b_idx,
-                    bundle_len=b_len,
-                )
-            )
-            stats["swaps_from_token_delta"] += 1
-        else:
-            stats["dex_tx_unparseable_or_multi_hop"] += 1
+                stats["swaps_from_token_delta"] += 1
+            else:
+                stats["dex_tx_unparseable_or_multi_hop"] += 1
 
     events.sort(key=lambda e: e.order_key)
     return events, stats

@@ -1,0 +1,389 @@
+{
+  "schema_version": "solanamev.m3_m4.hpc_batch_summary.v1",
+  "runner_version": "m2-m3-m4-hpc-runner-v1.0.0",
+  "generated_at_utc": "2026-11-29T09:41:16.579968+00:00",
+  "ranges_processed": 4,
+  "total_w4_candidates": 2384,
+  "m3_06_concentration": {
+    "stats_version": "m3-06-concentration-v1.0.0",
+    "total_records": 2384,
+    "bundle_membership_breakdown": {
+      "confirmed_in_bundle": 0,
+      "confirmed_out_of_bundle": 0,
+      "unknown_bundle_membership": 2384,
+      "outside_bundle_share_among_known": null,
+      "outside_bundle_pct_among_known": null
+    },
+    "concentration_wallet_level": {
+      "total_cases": 2384,
+      "unique_entities": 418,
+      "top_10_share": 0.284815,
+      "top_10_pct": 28.48,
+      "hhi_unit": 0.013319,
+      "hhi_10000": 133.19,
+      "top_entities_anonymized": [
+        {
+          "rank": 1,
+          "entity_alias": "A01",
+          "cases": 115,
+          "share_pct": 4.82
+        },
+        {
+          "rank": 2,
+          "entity_alias": "A02",
+          "cases": 114,
+          "share_pct": 4.78
+        },
+        {
+          "rank": 3,
+          "entity_alias": "A03",
+          "cases": 77,
+          "share_pct": 3.23
+        },
+        {
+          "rank": 4,
+          "entity_alias": "A04",
+          "cases": 74,
+          "share_pct": 3.1
+        },
+        {
+          "rank": 5,
+          "entity_alias": "A05",
+          "cases": 58,
+          "share_pct": 2.43
+        },
+        {
+          "rank": 6,
+          "entity_alias": "A06",
+          "cases": 57,
+          "share_pct": 2.39
+        },
+        {
+          "rank": 7,
+          "entity_alias": "A07",
+          "cases": 52,
+          "share_pct": 2.18
+        },
+        {
+          "rank": 8,
+          "entity_alias": "A08",
+          "cases": 48,
+          "share_pct": 2.01
+        },
+        {
+          "rank": 9,
+          "entity_alias": "A09",
+          "cases": 44,
+          "share_pct": 1.85
+        },
+        {
+          "rank": 10,
+          "entity_alias": "A10",
+          "cases": 40,
+          "share_pct": 1.68
+        }
+      ]
+    },
+    "concentration_linked_entity": {
+      "total_cases": 2384,
+      "unique_entities": 140,
+      "top_10_share": 0.885067,
+      "top_10_pct": 88.51,
+      "hhi_unit": 0.525634,
+      "hhi_10000": 5256.34,
+      "top_entities_anonymized": [
+        {
+          "rank": 1,
+          "entity_alias": "A01",
+          "cases": 1711,
+          "share_pct": 71.77
+        },
+        {
+          "rank": 2,
+          "entity_alias": "A02",
+          "cases": 231,
+          "share_pct": 9.69
+        },
+        {
+          "rank": 3,
+          "entity_alias": "A03",
+          "cases": 63,
+          "share_pct": 2.64
+        },
+        {
+          "rank": 4,
+          "entity_alias": "A04",
+          "cases": 20,
+          "share_pct": 0.84
+        },
+        {
+          "rank": 5,
+          "entity_alias": "A05",
+          "cases": 16,
+          "share_pct": 0.67
+        },
+        {
+          "rank": 6,
+          "entity_alias": "A06",
+          "cases": 16,
+          "share_pct": 0.67
+        },
+        {
+          "rank": 7,
+          "entity_alias": "A07",
+          "cases": 14,
+          "share_pct": 0.59
+        },
+        {
+          "rank": 8,
+          "entity_alias": "A08",
+          "cases": 13,
+          "share_pct": 0.55
+        },
+        {
+          "rank": 9,
+          "entity_alias": "A09",
+          "cases": 13,
+          "share_pct": 0.55
+        },
+        {
+          "rank": 10,
+          "entity_alias": "A10",
+          "cases": 13,
+          "share_pct": 0.55
+        }
+      ]
+    },
+    "entity_caveat": "On-chain addresses and fee/leg clusters are anonymized aliases (A01..A10), not verified real-world operator identities."
+  },
+  "per_range": [
+    {
+      "range_dir": "stratum=tier-a-alpenglow-post/epoch=1064/range=r-2897799802fdde6e",
+      "extractor_stats": {
+        "transactions_total": 3538964,
+        "transactions_failed_skipped": 1828896,
+        "transactions_non_dex_skipped": 876595,
+        "swaps_from_decoded": 6623,
+        "swaps_from_token_delta": 115821,
+        "dex_tx_unparseable_or_multi_hop": 711615
+      },
+      "m3_01": {
+        "heuristic_version": "m3-01-imc2025-v1.0.0",
+        "config": {
+          "require_bundle_metadata": false,
+          "max_tx_gap": 1,
+          "min_backrun_ratio": 0.5,
+          "max_backrun_ratio": 1.05,
+          "strict_profit_positive": true
+        },
+        "input_swap_events": 122444,
+        "slots_scanned": 9914,
+        "triplets_evaluated": 1160,
+        "candidate_count": 0,
+        "ambiguous_count": 0,
+        "confirmed_bundle_cases": 0,
+        "ledger_proxy_cases": 0
+      },
+      "m3_02": {
+        "W=1": {
+          "total": 235,
+          "H1_same_wallet": 152,
+          "H2_split_leg": 0,
+          "H3_evasive_multi_wallet": 83,
+          "cross_slot_only": 175,
+          "candidate": 0,
+          "ambiguous": 235
+        },
+        "W=2": {
+          "total": 418,
+          "H1_same_wallet": 258,
+          "H2_split_leg": 0,
+          "H3_evasive_multi_wallet": 160,
+          "cross_slot_only": 358,
+          "candidate": 0,
+          "ambiguous": 418
+        },
+        "W=4": {
+          "total": 770,
+          "H1_same_wallet": 466,
+          "H2_split_leg": 2,
+          "H3_evasive_multi_wallet": 302,
+          "cross_slot_only": 710,
+          "candidate": 3,
+          "ambiguous": 767
+        }
+      }
+    },
+    {
+      "range_dir": "stratum=tier-a-alpenglow-post/epoch=1064/range=r-3a27d6f20533069c",
+      "extractor_stats": {
+        "transactions_total": 4167320,
+        "transactions_failed_skipped": 2401340,
+        "transactions_non_dex_skipped": 952090,
+        "swaps_from_decoded": 6648,
+        "swaps_from_token_delta": 128769,
+        "dex_tx_unparseable_or_multi_hop": 679033
+      },
+      "m3_01": {
+        "heuristic_version": "m3-01-imc2025-v1.0.0",
+        "config": {
+          "require_bundle_metadata": false,
+          "max_tx_gap": 1,
+          "min_backrun_ratio": 0.5,
+          "max_backrun_ratio": 1.05,
+          "strict_profit_positive": true
+        },
+        "input_swap_events": 135417,
+        "slots_scanned": 9963,
+        "triplets_evaluated": 663,
+        "candidate_count": 0,
+        "ambiguous_count": 0,
+        "confirmed_bundle_cases": 0,
+        "ledger_proxy_cases": 0
+      },
+      "m3_02": {
+        "W=1": {
+          "total": 97,
+          "H1_same_wallet": 54,
+          "H2_split_leg": 1,
+          "H3_evasive_multi_wallet": 42,
+          "cross_slot_only": 61,
+          "candidate": 0,
+          "ambiguous": 97
+        },
+        "W=2": {
+          "total": 154,
+          "H1_same_wallet": 88,
+          "H2_split_leg": 1,
+          "H3_evasive_multi_wallet": 65,
+          "cross_slot_only": 118,
+          "candidate": 0,
+          "ambiguous": 154
+        },
+        "W=4": {
+          "total": 295,
+          "H1_same_wallet": 166,
+          "H2_split_leg": 2,
+          "H3_evasive_multi_wallet": 127,
+          "cross_slot_only": 259,
+          "candidate": 0,
+          "ambiguous": 295
+        }
+      }
+    },
+    {
+      "range_dir": "stratum=tier-a-alpenglow-post/epoch=1064/range=r-5c942c40908ed938",
+      "extractor_stats": {
+        "transactions_total": 2904197,
+        "transactions_failed_skipped": 1352875,
+        "transactions_non_dex_skipped": 906289,
+        "swaps_from_decoded": 7070,
+        "swaps_from_token_delta": 127778,
+        "dex_tx_unparseable_or_multi_hop": 510736
+      },
+      "m3_01": {
+        "heuristic_version": "m3-01-imc2025-v1.0.0",
+        "config": {
+          "require_bundle_metadata": false,
+          "max_tx_gap": 1,
+          "min_backrun_ratio": 0.5,
+          "max_backrun_ratio": 1.05,
+          "strict_profit_positive": true
+        },
+        "input_swap_events": 134848,
+        "slots_scanned": 9682,
+        "triplets_evaluated": 547,
+        "candidate_count": 0,
+        "ambiguous_count": 0,
+        "confirmed_bundle_cases": 0,
+        "ledger_proxy_cases": 0
+      },
+      "m3_02": {
+        "W=1": {
+          "total": 320,
+          "H1_same_wallet": 226,
+          "H2_split_leg": 0,
+          "H3_evasive_multi_wallet": 94,
+          "cross_slot_only": 247,
+          "candidate": 0,
+          "ambiguous": 320
+        },
+        "W=2": {
+          "total": 508,
+          "H1_same_wallet": 348,
+          "H2_split_leg": 3,
+          "H3_evasive_multi_wallet": 157,
+          "cross_slot_only": 435,
+          "candidate": 0,
+          "ambiguous": 508
+        },
+        "W=4": {
+          "total": 940,
+          "H1_same_wallet": 640,
+          "H2_split_leg": 4,
+          "H3_evasive_multi_wallet": 296,
+          "cross_slot_only": 867,
+          "candidate": 0,
+          "ambiguous": 940
+        }
+      }
+    },
+    {
+      "range_dir": "stratum=tier-a-alpenglow-post/epoch=1064/range=r-bab9300d082ba536",
+      "extractor_stats": {
+        "transactions_total": 5042297,
+        "transactions_failed_skipped": 2570382,
+        "transactions_non_dex_skipped": 1609451,
+        "swaps_from_decoded": 6157,
+        "swaps_from_token_delta": 109777,
+        "dex_tx_unparseable_or_multi_hop": 746858
+      },
+      "m3_01": {
+        "heuristic_version": "m3-01-imc2025-v1.0.0",
+        "config": {
+          "require_bundle_metadata": false,
+          "max_tx_gap": 1,
+          "min_backrun_ratio": 0.5,
+          "max_backrun_ratio": 1.05,
+          "strict_profit_positive": true
+        },
+        "input_swap_events": 115934,
+        "slots_scanned": 9930,
+        "triplets_evaluated": 350,
+        "candidate_count": 0,
+        "ambiguous_count": 0,
+        "confirmed_bundle_cases": 0,
+        "ledger_proxy_cases": 0
+      },
+      "m3_02": {
+        "W=1": {
+          "total": 144,
+          "H1_same_wallet": 88,
+          "H2_split_leg": 2,
+          "H3_evasive_multi_wallet": 54,
+          "cross_slot_only": 82,
+          "candidate": 0,
+          "ambiguous": 144
+        },
+        "W=2": {
+          "total": 204,
+          "H1_same_wallet": 120,
+          "H2_split_leg": 4,
+          "H3_evasive_multi_wallet": 80,
+          "cross_slot_only": 142,
+          "candidate": 0,
+          "ambiguous": 204
+        },
+        "W=4": {
+          "total": 379,
+          "H1_same_wallet": 227,
+          "H2_split_leg": 6,
+          "H3_evasive_multi_wallet": 146,
+          "cross_slot_only": 317,
+          "candidate": 1,
+          "ambiguous": 378
+        }
+      }
+    }
+  ]
+}
