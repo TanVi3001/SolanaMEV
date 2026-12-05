@@ -97,7 +97,8 @@ def _build_m5_graph_bundle(
         wallet_max_slot[trader] = max(wallet_max_slot.get(trader, slot), slot)
         wallet_epochs[trader].add(int(ev.epoch))
 
-        pids = [str(ev.program_id)] if ev.program_id else []
+        pid = getattr(ev, "program_id", None) or getattr(ev, "protocol", None) or getattr(ev, "product", None)
+        pids = [str(pid)] if pid else []
         tip_acct = next(iter(JITO_TIP_ACCOUNTS)) if ev.jito_tip_present else None
         graph.add_interaction(
             wallet=trader,
@@ -181,13 +182,14 @@ def run_pipeline(
         for c in m301_cases:
             cd = c.to_dict()
             flagged_victim_sigs.add(cd["victim_sig"])
-            sandwich_wallets.update(cd.get("attacker_wallets") or [])
+            if cd.get("attacker"):
+                sandwich_wallets.add(str(cd["attacker"]))
             strata_pools["flagged_m3_01"].append({
                 "epoch": cd["epoch"],
-                "slot": cd["victim_slot"],
-                "frontrun_sig": cd["frontrun_sig"],
+                "slot": cd.get("slot", cd.get("victim_slot", 0)),
+                "frontrun_sig": cd.get("frontrun_sig", ""),
                 "victim_sig": cd["victim_sig"],
-                "backrun_sig": cd["backrun_sig"],
+                "backrun_sig": cd.get("backrun_sig", ""),
                 "pool": cd.get("pool") or "",
                 "base_mint": cd.get("base_mint", ""),
                 "target_mint": cd.get("target_mint", ""),
@@ -198,13 +200,17 @@ def run_pipeline(
             cd = c.to_dict()
             all_w4_records.append(cd)
             flagged_victim_sigs.add(cd["victim_sig"])
-            sandwich_wallets.update(cd.get("attacker_wallets") or [])
+            for w_key in ("attacker_frontrun", "attacker_backrun"):
+                if cd.get(w_key):
+                    sandwich_wallets.add(str(cd[w_key]))
+            fsigs = cd.get("frontrun_sigs") or []
+            bsigs = cd.get("backrun_sigs") or []
             strata_pools["flagged_m3_02"].append({
                 "epoch": cd["epoch"],
                 "slot": cd["victim_slot"],
-                "frontrun_sig": cd["frontrun_sig"],
+                "frontrun_sig": fsigs[0] if fsigs else "",
                 "victim_sig": cd["victim_sig"],
-                "backrun_sig": cd["backrun_sig"],
+                "backrun_sig": bsigs[0] if bsigs else "",
                 "pool": cd.get("pool") or "",
                 "base_mint": cd.get("base_mint", ""),
                 "target_mint": cd.get("target_mint", ""),
@@ -376,9 +382,9 @@ def _run_m6_replay(
         if vslot in seen_slots or vslot not in by_slot:
             continue
         seen_slots.add(vslot)
-        fsig = str(cd.get("frontrun_sig", ""))
+        fsigs = set(cd.get("frontrun_sigs") or ([] if not cd.get("frontrun_sig") else [cd["frontrun_sig"]]))
         vsig = str(cd.get("victim_sig", ""))
-        bsig = str(cd.get("backrun_sig", ""))
+        bsigs = set(cd.get("backrun_sigs") or ([] if not cd.get("backrun_sig") else [cd["backrun_sig"]]))
 
         slot_evs = sorted(by_slot[vslot], key=lambda e: int(e.tx_index))
         swaps: list[ReplaySwap] = []
@@ -389,11 +395,11 @@ def _run_m6_replay(
                 amt = 10.0
             if amt > max_amt:
                 max_amt = amt
-            if ev.signature == fsig:
+            if ev.signature in fsigs:
                 role, direction = "attacker_front", "base_to_quote"
             elif ev.signature == vsig:
                 role, direction = "victim", "base_to_quote"
-            elif ev.signature == bsig:
+            elif ev.signature in bsigs:
                 role, direction = "attacker_back", "quote_to_base"
             else:
                 role, direction = "benign", ("base_to_quote" if idx % 2 == 0 else "quote_to_base")
