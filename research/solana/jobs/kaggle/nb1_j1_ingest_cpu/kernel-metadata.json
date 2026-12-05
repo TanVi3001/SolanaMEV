@@ -1,0 +1,15 @@
+{
+  "id": "tvi3001/solanamev-j1-ingest-cpu",
+  "title": "SolanaMEV J1 Ingest CPU",
+  "code_file": "solanamev_j1_ingest_cpu.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["tvi3001/solanamev-code"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

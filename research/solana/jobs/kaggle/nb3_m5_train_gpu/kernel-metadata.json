@@ -1,0 +1,15 @@
+{
+  "id": "tvi3001/solanamev-m5-gnn-fingerprinting-gpu",
+  "title": "SolanaMEV M5 GNN Fingerprinting GPU",
+  "code_file": "solanamev_m5_train_gpu.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["tvi3001/solanamev-code"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

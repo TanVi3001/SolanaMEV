@@ -78,13 +78,21 @@ def build_stratified_sample(
     total_unique: int = 1000,
     cross_check_count: int = 100,
     seed: int = 20261127,
+    annotator_mode: str = "dual",
 ) -> tuple[list[AnnotationItem], dict[str, Any]]:
-    """Draw a deterministic stratified sample and assign Vĩ / Duy / cross-check.
+    """Draw a deterministic stratified sample and assign annotators.
+
+    Modes:
+    - ``dual`` (default): 450 Vĩ-only + 450 Duy-only + 100 shared (inter-rater κ).
+    - ``solo``: 100% assigned to Vĩ, with ``cross_check_count`` items flagged for
+      blind Pass-2 re-annotation (intra-rater κ).
 
     Each item in `strata_pools[stratum]` must be a dict containing at least
     epoch, slot, victim_sig, base_mint, target_mint, detector_flag (and optional
     frontrun_sig, backrun_sig, pool).
     """
+    if annotator_mode not in ("dual", "solo"):
+        raise ValueError(f"annotator_mode must be 'dual' or 'solo', got {annotator_mode!r}")
     if cross_check_count > total_unique:
         raise ValueError("cross_check_count cannot exceed total_unique")
     non_empty = {k: list(v) for k, v in strata_pools.items() if v}
@@ -117,17 +125,27 @@ def build_stratified_sample(
     actual_total = len(selected_raw)
     actual_cross = min(cross_check_count, actual_total)
     remaining = actual_total - actual_cross
-    vi_only = remaining // 2
-    duy_only = remaining - vi_only
+    if annotator_mode == "solo":
+        vi_only = remaining
+        duy_only = 0
+    else:
+        vi_only = remaining // 2
+        duy_only = remaining - vi_only
 
     items: list[AnnotationItem] = []
     for i, (stratum, weight, row) in enumerate(selected_raw):
-        if i < actual_cross:
-            assigned, is_cross = "vi+duy", True
-        elif i < actual_cross + vi_only:
-            assigned, is_cross = "vi", False
+        if annotator_mode == "solo":
+            if i < actual_cross:
+                assigned, is_cross = "vi_recheck", True
+            else:
+                assigned, is_cross = "vi", False
         else:
-            assigned, is_cross = "duy", False
+            if i < actual_cross:
+                assigned, is_cross = "vi+duy", True
+            elif i < actual_cross + vi_only:
+                assigned, is_cross = "vi", False
+            else:
+                assigned, is_cross = "duy", False
 
         items.append(
             AnnotationItem(
@@ -151,17 +169,67 @@ def build_stratified_sample(
     plan_meta = {
         "tool_version": TOOL_VERSION,
         "seed": seed,
-        "cross_check_design": "nested_within_unique_total",
+        "annotator_mode": annotator_mode,
+        "reliability_metric": (
+            "intra_rater_cohens_kappa" if annotator_mode == "solo" else "inter_rater_cohens_kappa"
+        ),
+        "cross_check_design": (
+            "nested_blind_pass2_recheck" if annotator_mode == "solo" else "nested_within_unique_total"
+        ),
         "requested_total_unique": total_unique,
         "actual_total_unique": actual_total,
         "cross_check_items": actual_cross,
         "vi_only_items": vi_only,
         "duy_only_items": duy_only,
-        "vi_total_workload": actual_cross + vi_only,
-        "duy_total_workload": actual_cross + duy_only,
+        "vi_total_workload": (actual_total + actual_cross) if annotator_mode == "solo" else (actual_cross + vi_only),
+        "duy_total_workload": 0 if annotator_mode == "solo" else (actual_cross + duy_only),
         "strata": stratum_counts,
     }
     return items, plan_meta
+
+
+def write_blind_recheck_csv(
+    items: list[AnnotationItem],
+    path: Path,
+    *,
+    seed: int = 20261204,
+) -> int:
+    """Write a shuffled blind Pass-2 CSV for intra-rater reliability (solo mode)."""
+    recheck = [it for it in items if it.is_cross_check]
+    rng = random.Random(seed)
+    rng.shuffle(recheck)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    cols = [
+        "sample_id",
+        "epoch",
+        "slot",
+        "frontrun_sig",
+        "victim_sig",
+        "backrun_sig",
+        "pool",
+        "base_mint",
+        "target_mint",
+        "annotator_vi_pass2_label",
+        "annotator_vi_pass2_reason",
+    ]
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=cols)
+        writer.writeheader()
+        for it in recheck:
+            writer.writerow({
+                "sample_id": it.sample_id,
+                "epoch": it.epoch,
+                "slot": it.slot,
+                "frontrun_sig": it.frontrun_sig,
+                "victim_sig": it.victim_sig,
+                "backrun_sig": it.backrun_sig,
+                "pool": it.pool,
+                "base_mint": it.base_mint,
+                "target_mint": it.target_mint,
+                "annotator_vi_pass2_label": "",
+                "annotator_vi_pass2_reason": "",
+            })
+    return len(recheck)
 
 
 def write_labels_csv(items: list[AnnotationItem], path: Path) -> None:

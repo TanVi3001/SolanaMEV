@@ -1,0 +1,20 @@
+{
+  "id": "tvi3001/solanamev-m3-m6-detection-causal-replay-cpu",
+  "title": "SolanaMEV M3 M6 Detection Causal Replay CPU",
+  "code_file": "solanamev_m3_m6_cpu.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["tvi3001/solanamev-code"],
+  "competition_sources": [],
+  "kernel_sources": [
+    "tvi3001/solanamev-j1-cpu-w1",
+    "tvi3001/solanamev-j1-cpu-w2",
+    "tvi3001/solanamev-j1-cpu-w3",
+    "tvi3001/solanamev-j1-cpu-w4"
+  ],
+  "model_sources": []
+}

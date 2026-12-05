@@ -1,0 +1,17 @@
+{
+  "id": "tvi3001/solanamev-j1-cpu-w3",
+  "title": "solanamev-j1-cpu-w3",
+  "code_file": "solanamev_j1_cpu_w3.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "tvi3001/solanamev-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
