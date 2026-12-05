@@ -41,7 +41,7 @@ from m5_02_to_05_eval_harness import (
     wilcoxon_signed_rank_exact_two_sided,
 )
 
-TRAINER_VERSION = "m5-j4-gpu-trainer-v1.0.0"
+TRAINER_VERSION = "m5-j4-gpu-trainer-v2.0.0"
 
 
 def set_seed(seed: int) -> None:
@@ -224,23 +224,39 @@ def prepare_tensors(
 
 
 class SeqTransformerEncoder(nn.Module):
-    def __init__(self, in_dim: int = 4, d_model: int = 64, nhead: int = 4, num_layers: int = 2) -> None:
+    def __init__(
+        self,
+        in_dim: int = 4,
+        d_model: int = 128,
+        nhead: int = 4,
+        num_layers: int = 2,
+        chunk_size: int = 4096,
+    ) -> None:
         super().__init__()
+        self.chunk_size = chunk_size
         self.proj = nn.Linear(in_dim, d_model)
         enc_layer = nn.TransformerEncoderLayer(
-            d_model=d_model, nhead=nhead, dim_feedforward=128, dropout=0.1, batch_first=True
+            d_model=d_model,
+            nhead=nhead,
+            dim_feedforward=d_model * 2,
+            dropout=0.15,
+            batch_first=True,
         )
         self.encoder = nn.TransformerEncoder(enc_layer, num_layers=num_layers)
 
     def forward(self, seq: torch.Tensor, pad_mask: torch.Tensor) -> torch.Tensor:
-        x = self.proj(seq)
-        # Avoid all-masked NaN in TransformerEncoder
-        valid = (~pad_mask).any(dim=1)
-        out = torch.zeros(seq.size(0), x.size(-1), device=seq.device, dtype=x.dtype)
-        if valid.any():
-            h = self.encoder(x[valid], src_key_padding_mask=pad_mask[valid])
-            weights = (~pad_mask[valid]).unsqueeze(-1).float()
-            out[valid] = (h * weights).sum(dim=1) / weights.sum(dim=1).clamp(min=1.0)
+        out = torch.zeros(seq.size(0), self.proj.out_features, device=seq.device, dtype=seq.dtype)
+        valid_idx = torch.nonzero((~pad_mask).any(dim=1), as_tuple=False).squeeze(-1)
+        if valid_idx.numel() == 0:
+            return out
+        # Process in VRAM-safe chunks so large graphs (>50k wallets) never OOM on 16GB T4
+        for start in range(0, valid_idx.numel(), self.chunk_size):
+            idx = valid_idx[start : start + self.chunk_size]
+            x = self.proj(seq[idx])
+            pm = pad_mask[idx]
+            h = self.encoder(x, src_key_padding_mask=pm)
+            weights = (~pm).unsqueeze(-1).float()
+            out[idx] = (h * weights).sum(dim=1) / weights.sum(dim=1).clamp(min=1.0)
         return out
 
 
@@ -254,14 +270,17 @@ class TemporalGraphClassifier(nn.Module):
         total_nodes: int,
         n_wallets: int,
         tab_dim: int = 12,
-        hidden: int = 64,
+        hidden: int = 128,
         num_relations: int = 8,
     ) -> None:
         super().__init__()
         self.arch = arch
         self.n_wallets = n_wallets
-        self.node_emb = nn.Embedding(total_nodes, hidden)
-        self.wallet_tab = nn.Linear(tab_dim, hidden)
+        # Keep node embedding strictly inside <5M parameter budget (12/2026 spec) even for large graphs
+        emb_dim = hidden if (total_nodes * hidden) <= 3_200_000 else max(16, min(64, 3_200_000 // max(1, total_nodes)))
+        self.node_emb = nn.Embedding(total_nodes, emb_dim)
+        self.emb_proj = nn.Identity() if emb_dim == hidden else nn.Linear(emb_dim, hidden)
+        self.wallet_tab = nn.Sequential(nn.Linear(tab_dim, hidden), nn.LayerNorm(hidden), nn.ReLU(), nn.Dropout(0.15))
         self.seq_enc = SeqTransformerEncoder(in_dim=4, d_model=hidden)
 
         if arch == "HGT_SeqTransformer":
@@ -271,17 +290,17 @@ class TemporalGraphClassifier(nn.Module):
             self.k_proj = nn.Linear(hidden, hidden)
             self.v_proj = nn.Linear(hidden, hidden)
             self.norm1 = nn.LayerNorm(hidden)
-            self.head = nn.Sequential(nn.Linear(hidden * 2, hidden), nn.ReLU(), nn.Linear(hidden, 2))
+            self.head = nn.Sequential(nn.Linear(hidden * 2, hidden), nn.ReLU(), nn.Dropout(0.15), nn.Linear(hidden, 2))
         elif arch == "R_GCN":
             self.rel_w = nn.Parameter(torch.randn(num_relations, hidden, hidden) * 0.05)
             self.self_w = nn.Linear(hidden, hidden)
-            self.head = nn.Sequential(nn.Linear(hidden * 2, hidden), nn.ReLU(), nn.Linear(hidden, 2))
+            self.head = nn.Sequential(nn.Linear(hidden * 2, hidden), nn.ReLU(), nn.Dropout(0.15), nn.Linear(hidden, 2))
         elif arch == "GAT":
             self.gat_lin = nn.Linear(hidden, hidden)
             self.attn_vec = nn.Linear(hidden * 2, 1)
-            self.head = nn.Sequential(nn.Linear(hidden * 2, hidden), nn.ReLU(), nn.Linear(hidden, 2))
+            self.head = nn.Sequential(nn.Linear(hidden * 2, hidden), nn.ReLU(), nn.Dropout(0.15), nn.Linear(hidden, 2))
         elif arch == "sequence_only":
-            self.head = nn.Sequential(nn.Linear(hidden, hidden), nn.ReLU(), nn.Linear(hidden, 2))
+            self.head = nn.Sequential(nn.Linear(hidden, hidden), nn.ReLU(), nn.Dropout(0.15), nn.Linear(hidden, 2))
         else:
             raise ValueError(f"unsupported arch: {arch}")
 
@@ -297,8 +316,9 @@ class TemporalGraphClassifier(nn.Module):
         if self.arch == "sequence_only":
             return self.head(h_seq)
 
-        x = self.node_emb.weight.clone()
-        x[: self.n_wallets] = x[: self.n_wallets] + F.relu(self.wallet_tab(tab_feats)) + h_seq
+        x = self.emb_proj(self.node_emb.weight)
+        x = x.clone()
+        x[: self.n_wallets] = x[: self.n_wallets] + self.wallet_tab(tab_feats) + h_seq
 
         if edge_index.numel() > 0:
             src, dst = edge_index[0], edge_index[1]
@@ -389,6 +409,36 @@ def make_split_masks(data: dict[str, Any], split_name: str, seed: int) -> tuple[
     return train_mask, test_mask
 
 
+def _tune_threshold(y_val: list[int], scores_val: list[float]) -> float:
+    """Tune decision threshold strictly on the validation set to maximize Macro-F1."""
+    best_thr, best_f1 = 0.5, -1.0
+    for thr in (0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80):
+        preds = [1 if s >= thr else 0 for s in scores_val]
+        f1 = compute_macro_f1_and_recall(y_val, preds)["macro_f1"]
+        if f1 > best_f1:
+            best_f1, best_thr = f1, thr
+    return best_thr
+
+
+def _split_train_val(train_mask: np.ndarray, y: np.ndarray, seed: int, val_frac: float = 0.15) -> tuple[np.ndarray, np.ndarray]:
+    """Stratified train/val split strictly inside train_mask (zero test leakage)."""
+    tr_indices = np.where(train_mask)[0]
+    rng = np.random.default_rng(seed + 1009)
+    pos_idx = tr_indices[y[tr_indices] == 1]
+    neg_idx = tr_indices[y[tr_indices] == 0]
+    rng.shuffle(pos_idx)
+    rng.shuffle(neg_idx)
+    n_vp = max(1, int(len(pos_idx) * val_frac)) if len(pos_idx) >= 2 else 0
+    n_vn = max(1, int(len(neg_idx) * val_frac)) if len(neg_idx) >= 2 else 0
+    val_ids = np.concatenate([pos_idx[:n_vp], neg_idx[:n_vn]])
+    val_mask = np.zeros_like(train_mask, dtype=bool)
+    val_mask[val_ids] = True
+    fit_mask = train_mask & (~val_mask)
+    if fit_mask.sum() < 5 or val_mask.sum() < 2:
+        return train_mask, train_mask
+    return fit_mask, val_mask
+
+
 def run_one_neural(
     data: dict[str, Any],
     *,
@@ -397,6 +447,8 @@ def run_one_neural(
     test_mask: np.ndarray,
     seed: int,
     epochs: int,
+    hidden: int,
+    patience: int,
     device: torch.device,
 ) -> dict[str, float]:
     set_seed(seed)
@@ -405,33 +457,68 @@ def run_one_neural(
         total_nodes=data["total_nodes"],
         n_wallets=data["n_wallets"],
         tab_dim=data["tab_feats"].shape[1],
+        hidden=hidden,
     ).to(device)
     param_count = sum(p.numel() for p in model.parameters())
     assert_param_budget(param_count)
+    if param_count >= 5_000_000:
+        raise AssertionError(f"Model param_count={param_count:,} exceeds 12/2026 <5M budget")
 
+    fit_mask, val_mask = _split_train_val(train_mask, data["y"], seed)
     seq = data["seq"].to(device)
     seq_mask = data["seq_mask"].to(device)
     tab = torch.from_numpy(data["tab_feats"]).to(device)
     ei = data["edge_index"].to(device)
     et = data["edge_type"].to(device)
     y_t = torch.from_numpy(data["y"]).to(device)
-    tr_idx = torch.from_numpy(np.where(train_mask)[0]).to(device)
+    fit_idx = torch.from_numpy(np.where(fit_mask)[0]).to(device)
+    val_idx = np.where(val_mask)[0]
     te_idx = np.where(test_mask)[0]
 
-    # Inverse-frequency class weights
-    y_tr = data["y"][train_mask]
-    n_pos = max(1, int((y_tr == 1).sum()))
-    n_neg = max(1, int((y_tr == 0).sum()))
+    # Inverse-frequency class weights computed strictly on fit_mask
+    y_fit = data["y"][fit_mask]
+    n_pos = max(1, int((y_fit == 1).sum()))
+    n_neg = max(1, int((y_fit == 0).sum()))
     weights = torch.tensor([1.0, min(20.0, n_neg / n_pos)], device=device)
 
-    opt = torch.optim.AdamW(model.parameters(), lr=3e-3, weight_decay=1e-4)
-    model.train()
-    for _ in range(epochs):
+    opt = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-4)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(1, epochs), eta_min=1e-4)
+
+    best_val_auprc = -1.0
+    best_state: dict[str, torch.Tensor] | None = None
+    best_thr = 0.5
+    stale = 0
+    y_val_list = data["y"][val_idx].tolist()
+
+    for ep in range(epochs):
+        model.train()
         opt.zero_grad()
         logits = model(seq, seq_mask, tab, ei, et)
-        loss = F.cross_entropy(logits[tr_idx], y_t[tr_idx], weight=weights)
+        loss = F.cross_entropy(logits[fit_idx], y_t[fit_idx], weight=weights)
         loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
         opt.step()
+        sched.step()
+
+        if (ep + 1) % 2 == 0 or ep == epochs - 1:
+            model.eval()
+            with torch.no_grad():
+                v_logits = model(seq, seq_mask, tab, ei, et)
+                v_probs = torch.softmax(v_logits, dim=-1)[:, 1].cpu().numpy()
+            val_scores = v_probs[val_idx].tolist()
+            val_auprc = compute_auprc(y_val_list, val_scores)
+            if val_auprc > best_val_auprc + 1e-4:
+                best_val_auprc = val_auprc
+                best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+                best_thr = _tune_threshold(y_val_list, val_scores)
+                stale = 0
+            else:
+                stale += 2
+                if patience > 0 and stale >= patience:
+                    break
+
+    if best_state is not None:
+        model.load_state_dict({k: v.to(device) for k, v in best_state.items()})
 
     model.eval()
     with torch.no_grad():
@@ -440,30 +527,60 @@ def run_one_neural(
 
     y_true = data["y"][te_idx].tolist()
     y_score = probs[te_idx].tolist()
-    y_pred = [1 if s >= 0.5 else 0 for s in y_score]
+    y_pred = [1 if s >= best_thr else 0 for s in y_score]
     auprc = compute_auprc(y_true, y_score)
     m = compute_macro_f1_and_recall(y_true, y_pred)
-    return {"auprc": auprc, "macro_f1": m["macro_f1"], "recall": m["recall_pos"], "params": float(param_count)}
+    return {
+        "auprc": auprc,
+        "macro_f1": m["macro_f1"],
+        "recall": m["recall_pos"],
+        "val_auprc": best_val_auprc,
+        "threshold": best_thr,
+        "params": float(param_count),
+    }
 
 
 def run_gbdt(data: dict[str, Any], train_mask: np.ndarray, test_mask: np.ndarray, seed: int) -> dict[str, float]:
-    X_tr, y_tr = data["tab_feats"][train_mask], data["y"][train_mask]
+    fit_mask, val_mask = _split_train_val(train_mask, data["y"], seed)
+    X_fit, y_fit = data["tab_feats"][fit_mask], data["y"][fit_mask]
+    X_val, y_val = data["tab_feats"][val_mask], data["y"][val_mask]
     X_te, y_te = data["tab_feats"][test_mask], data["y"][test_mask]
-    if len(np.unique(y_tr)) < 2:
-        probs = np.full(len(y_te), float(y_tr.mean()), dtype=np.float64)
+    if len(np.unique(y_fit)) < 2:
+        probs = np.full(len(y_te), float(y_fit.mean()), dtype=np.float64)
+        best_thr = 0.5
     else:
-        clf = HistGradientBoostingClassifier(max_iter=120, random_state=seed)
-        clf.fit(X_tr, y_tr)
+        clf = HistGradientBoostingClassifier(
+            max_iter=300,
+            learning_rate=0.05,
+            max_depth=6,
+            early_stopping=True,
+            n_iter_no_change=15,
+            random_state=seed,
+        )
+        clf.fit(X_fit, y_fit)
+        val_probs = clf.predict_proba(X_val)[:, 1].tolist()
+        best_thr = _tune_threshold(y_val.tolist(), val_probs)
         probs = clf.predict_proba(X_te)[:, 1]
     y_true = y_te.tolist()
     y_score = probs.tolist()
-    y_pred = [1 if s >= 0.5 else 0 for s in y_score]
+    y_pred = [1 if s >= best_thr else 0 for s in y_score]
     m = compute_macro_f1_and_recall(y_true, y_pred)
     return {"auprc": compute_auprc(y_true, y_score), "macro_f1": m["macro_f1"], "recall": m["recall_pos"]}
 
 
-def run_experiment(bundle: dict[str, Any], out_dir: Path, *, epochs: int = 35) -> dict[str, Any]:
+def run_experiment(
+    bundle: dict[str, Any],
+    out_dir: Path,
+    *,
+    epochs: int = 100,
+    hidden: int = 128,
+    patience: int = 15,
+) -> dict[str, Any]:
+    import time
+    t_exp_start = time.monotonic()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if torch.cuda.is_available():
+        torch.cuda.reset_peak_memory_stats()
     data_full = prepare_tensors(bundle, ablation="full")
 
     models_to_run = [
@@ -491,7 +608,17 @@ def run_experiment(bundle: dict[str, Any], out_dir: Path, *, epochs: int = 35) -
                 if arch == "gbdt":
                     res = run_gbdt(d, tr_m, te_m, seed)
                 else:
-                    res = run_one_neural(d, arch=arch, train_mask=tr_m, test_mask=te_m, seed=seed, epochs=epochs, device=device)
+                    res = run_one_neural(
+                        d,
+                        arch=arch,
+                        train_mask=tr_m,
+                        test_mask=te_m,
+                        seed=seed,
+                        epochs=epochs,
+                        hidden=hidden,
+                        patience=patience,
+                        device=device,
+                    )
                 seed_rows.append(res)
             raw_results[label][split] = seed_rows
 
@@ -529,12 +656,24 @@ def run_experiment(bundle: dict[str, Any], out_dir: Path, *, epochs: int = 35) -
     ]
 
     out_dir.mkdir(parents=True, exist_ok=True)
+    elapsed_sec = round(time.monotonic() - t_exp_start, 2)
+    peak_vram_mb = (
+        round(torch.cuda.max_memory_allocated() / (1024 * 1024), 2)
+        if torch.cuda.is_available()
+        else 0.0
+    )
     report = {
         "trainer_version": TRAINER_VERSION,
         "device": str(device),
         "cuda_name": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
         "bundle_schema": bundle.get("schema_version"),
         "n_wallets": data_full["n_wallets"],
+        "compute_budget": {
+            "elapsed_seconds": elapsed_sec,
+            "cost_fp_gpu_h": round(elapsed_sec / 3600.0, 4),
+            "peak_vram_mb": peak_vram_mb,
+            "param_budget_cap": 5_000_000,
+        },
         "summary": summary_rows,
         "wilcoxon_holm_vs_hgt": stat_tests,
     }
@@ -548,7 +687,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", type=Path, default=None, help="Path to m5_graph_bundle.json.gz")
     parser.add_argument("--out-dir", type=Path, required=True)
-    parser.add_argument("--epochs", type=int, default=35)
+    parser.add_argument("--epochs", type=int, default=100)
+    parser.add_argument("--hidden", type=int, default=128)
+    parser.add_argument("--patience", type=int, default=15)
     parser.add_argument("--synthetic-smoke", action="store_true")
     args = parser.parse_args()
 
@@ -556,7 +697,7 @@ def main() -> int:
         bundle = make_synthetic_bundle()
     else:
         bundle = load_graph_bundle(args.bundle)
-    report = run_experiment(bundle, args.out_dir, epochs=args.epochs)
+    report = run_experiment(bundle, args.out_dir, epochs=args.epochs, hidden=args.hidden, patience=args.patience)
     print(json.dumps({
         "device": report["device"],
         "cuda_name": report["cuda_name"],

@@ -10,6 +10,8 @@
   "enable_internet": true,
   "dataset_sources": ["tvi3001/solanamev-code"],
   "competition_sources": [],
-  "kernel_sources": [],
+  "kernel_sources": [
+    "tvi3001/solanamev-m3-m6-detection-causal-replay-cpu"
+  ],
   "model_sources": []
 }

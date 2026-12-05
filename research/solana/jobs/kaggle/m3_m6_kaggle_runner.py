@@ -177,7 +177,15 @@ def run_pipeline(
         all_events.extend(events)
 
         m301_cases, m301_sum = detect_in_bundle_sandwiches(events, M301Config())
-        m302_by_w, m302_sum = detect_cross_slot_and_evasive(events, M302Config(windows=(1, 2, 4)))
+        m302_by_w, m302_sum = detect_cross_slot_and_evasive(events, M302Config(windows=(1, 2, 4, 8)))
+
+        # Lemma 1 (12/2026 spec): retain interior victims >= 8 slots from range boundaries
+        if events:
+            min_sl = min(int(e.slot) for e in events)
+            max_sl = max(int(e.slot) for e in events)
+        else:
+            min_sl, max_sl = 0, 0
+        interior_lo, interior_hi = min_sl + 8, max_sl - 8
 
         for c in m301_cases:
             cd = c.to_dict()
@@ -196,8 +204,11 @@ def run_pipeline(
                 "detector_flag": "flagged_m3_01",
             })
 
-        for c in m302_by_w[4]:
+        for c in m302_by_w[8]:
             cd = c.to_dict()
+            vslot = int(cd["victim_slot"])
+            if interior_hi >= interior_lo and not (interior_lo <= vslot <= interior_hi):
+                continue
             all_w4_records.append(cd)
             flagged_victim_sigs.add(cd["victim_sig"])
             for w_key in ("attacker_frontrun", "attacker_backrun"):

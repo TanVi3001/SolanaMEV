@@ -14,7 +14,13 @@
     "tvi3001/solanamev-j1-cpu-w1",
     "tvi3001/solanamev-j1-cpu-w2",
     "tvi3001/solanamev-j1-cpu-w3",
-    "tvi3001/solanamev-j1-cpu-w4"
+    "tvi3001/solanamev-j1-cpu-w4",
+    "tvi3001/solanamev-j1-cpu-w5",
+    "tvi3001/solanamev-j1-cpu-w6",
+    "tvi3001/solanamev-j1-cpu-w7",
+    "tvi3001/solanamev-j1-cpu-w8",
+    "tvi3001/solanamev-j1-cpu-w9",
+    "tvi3001/solanamev-j1-cpu-w10"
   ],
   "model_sources": []
 }

@@ -1,0 +1,5 @@
+{"key": "cost_fetch_tier_a_wall_h", "value": 19.5, "run": 1, "commit": "41c15d4", "machine": "kaggle-cpu-4vcpu-30gb-5x-parallel", "note": "w1-w10: 39 finalized 5k-slot units (180,000 slots across 10/10 Tier-A epochs), 0 GPU hours"}
+{"key": "cost_fetch_h", "value": 91.0, "run": 1, "commit": "41c15d4", "machine": "kaggle-cpu-4vcpu-30gb", "note": "Cumulative Kaggle CPU worker-hours across w1-w10 (39 units, 180,000 slots)"}
+{"key": "e0_epochs_a", "value": 10, "run": 1, "commit": "41c15d4", "machine": "kaggle-cpu-4vcpu-30gb", "note": "Epochs 1019, 1020, 1023, 1024, 1036, 1037, 1052, 1053, 1063, 1064"}
+{"key": "e0_slots_tier_a_kaggle", "value": 180000, "run": 1, "commit": "41c15d4", "machine": "kaggle-cpu-4vcpu-30gb", "note": "39 finalized units across w1-w10"}
+{"key": "cost_peak_ram_gb_ingest", "value": 15.0, "run": 1, "commit": "41c15d4", "machine": "kaggle-cpu-4vcpu-30gb", "note": "Peak RAM per 5k-slot unit (<30 GB Kaggle CPU limit; 10k-slot hit 30 GB OOM at 9,350 slots)"}
