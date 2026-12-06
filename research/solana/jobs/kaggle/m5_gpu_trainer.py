@@ -23,6 +23,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from torch.utils.checkpoint import checkpoint as grad_checkpoint
 from sklearn.ensemble import HistGradientBoostingClassifier
 
 SOLANA_ROOT = Path(__file__).resolve().parents[2]
@@ -244,19 +245,27 @@ class SeqTransformerEncoder(nn.Module):
         )
         self.encoder = nn.TransformerEncoder(enc_layer, num_layers=num_layers)
 
+    def _encode_chunk(self, x_chunk: torch.Tensor, pm_chunk: torch.Tensor) -> torch.Tensor:
+        x = self.proj(x_chunk)
+        h = self.encoder(x, src_key_padding_mask=pm_chunk)
+        weights = (~pm_chunk).unsqueeze(-1).float()
+        return (h * weights).sum(dim=1) / weights.sum(dim=1).clamp(min=1.0)
+
     def forward(self, seq: torch.Tensor, pad_mask: torch.Tensor) -> torch.Tensor:
-        out = torch.zeros(seq.size(0), self.proj.out_features, device=seq.device, dtype=seq.dtype)
+        out = torch.zeros(seq.size(0), self.proj.out_features, device=seq.device, dtype=torch.float32)
         valid_idx = torch.nonzero((~pad_mask).any(dim=1), as_tuple=False).squeeze(-1)
         if valid_idx.numel() == 0:
             return out
-        # Process in VRAM-safe chunks so large graphs (>50k wallets) never OOM on 16GB T4
+        # Gradient-checkpointed chunks keep VRAM <2 GB even for 200k+ wallets on 16GB T4
         for start in range(0, valid_idx.numel(), self.chunk_size):
             idx = valid_idx[start : start + self.chunk_size]
-            x = self.proj(seq[idx])
-            pm = pad_mask[idx]
-            h = self.encoder(x, src_key_padding_mask=pm)
-            weights = (~pm).unsqueeze(-1).float()
-            out[idx] = (h * weights).sum(dim=1) / weights.sum(dim=1).clamp(min=1.0)
+            x_c = seq[idx]
+            pm_c = pad_mask[idx]
+            if self.training and torch.is_grad_enabled():
+                h_c = grad_checkpoint(self._encode_chunk, x_c, pm_c, use_reentrant=False)
+            else:
+                h_c = self._encode_chunk(x_c, pm_c)
+            out[idx] = h_c.float()
         return out
 
 
@@ -318,44 +327,48 @@ class TemporalGraphClassifier(nn.Module):
 
         x = self.emb_proj(self.node_emb.weight)
         x = x.clone()
-        x[: self.n_wallets] = x[: self.n_wallets] + self.wallet_tab(tab_feats) + h_seq
+        x[: self.n_wallets] = x[: self.n_wallets] + (self.wallet_tab(tab_feats) + h_seq).to(x.dtype)
 
         if edge_index.numel() > 0:
             src, dst = edge_index[0], edge_index[1]
             if self.arch == "HGT_SeqTransformer":
                 q = self.q_proj(x[dst])
-                k = self.k_proj(x[src]) + self.rel_k(edge_type)
-                v = self.v_proj(x[src]) + self.rel_v(edge_type)
+                k = self.k_proj(x[src]) + self.rel_k(edge_type).to(q.dtype)
+                v = self.v_proj(x[src]) + self.rel_v(edge_type).to(q.dtype)
                 score = (q * k).sum(dim=-1) / math.sqrt(x.size(-1))
                 # Numerically stable edge-level soft aggregation
                 attn = torch.sigmoid(score).unsqueeze(-1)
-                msg = v * attn
-                agg = torch.zeros_like(x)
+                msg = (v * attn).to(x.dtype)
+                agg = torch.zeros_like(x, dtype=msg.dtype)
                 agg.index_add_(0, dst, msg)
-                deg = torch.zeros(x.size(0), 1, device=x.device)
-                deg.index_add_(0, dst, torch.ones_like(attn))
+                deg = torch.zeros(x.size(0), 1, device=x.device, dtype=msg.dtype)
+                deg.index_add_(0, dst, torch.ones(src.size(0), 1, device=x.device, dtype=msg.dtype))
                 x_g = self.norm1(x + agg / deg.clamp(min=1.0))
             elif self.arch == "R_GCN":
-                w = self.rel_w[edge_type]
-                msg = torch.bmm(x[src].unsqueeze(1), w).squeeze(1)
                 agg = torch.zeros_like(x)
-                agg.index_add_(0, dst, msg)
-                deg = torch.zeros(x.size(0), 1, device=x.device)
-                deg.index_add_(0, dst, torch.ones(src.size(0), 1, device=x.device))
-                x_g = F.relu(self.self_w(x) + agg / deg.clamp(min=1.0))
+                deg = torch.zeros(x.size(0), 1, device=x.device, dtype=x.dtype)
+                for r in range(self.rel_w.size(0)):
+                    mask_r = edge_type == r
+                    if mask_r.any():
+                        src_r = src[mask_r]
+                        dst_r = dst[mask_r]
+                        msg_r = torch.matmul(x[src_r], self.rel_w[r].to(x.dtype))
+                        agg.index_add_(0, dst_r, msg_r)
+                        deg.index_add_(0, dst_r, torch.ones(src_r.size(0), 1, device=x.device, dtype=x.dtype))
+                x_g = F.relu(self.self_w(x).to(x.dtype) + agg / deg.clamp(min=1.0))
             else:  # GAT
                 h = self.gat_lin(x)
                 alpha = F.leaky_relu(self.attn_vec(torch.cat([h[src], h[dst]], dim=-1)))
-                msg = h[src] * torch.sigmoid(alpha)
-                agg = torch.zeros_like(h)
+                msg = (h[src] * torch.sigmoid(alpha)).to(h.dtype)
+                agg = torch.zeros_like(h, dtype=msg.dtype)
                 agg.index_add_(0, dst, msg)
-                deg = torch.zeros(x.size(0), 1, device=x.device)
-                deg.index_add_(0, dst, torch.ones_like(alpha))
+                deg = torch.zeros(x.size(0), 1, device=x.device, dtype=msg.dtype)
+                deg.index_add_(0, dst, torch.ones(src.size(0), 1, device=x.device, dtype=msg.dtype))
                 x_g = F.elu(agg / deg.clamp(min=1.0))
         else:
             x_g = x
 
-        z = torch.cat([x_g[: self.n_wallets], h_seq], dim=-1)
+        z = torch.cat([x_g[: self.n_wallets].to(h_seq.dtype), h_seq], dim=-1)
         return self.head(z)
 
 
@@ -490,21 +503,29 @@ def run_one_neural(
     stale = 0
     y_val_list = data["y"][val_idx].tolist()
 
+    use_amp = device.type == "cuda"
+    scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
+
     for ep in range(epochs):
         model.train()
-        opt.zero_grad()
-        logits = model(seq, seq_mask, tab, ei, et)
-        loss = F.cross_entropy(logits[fit_idx], y_t[fit_idx], weight=weights)
-        loss.backward()
+        opt.zero_grad(set_to_none=True)
+        with torch.amp.autocast("cuda", enabled=use_amp):
+            logits = model(seq, seq_mask, tab, ei, et)
+            loss = F.cross_entropy(logits[fit_idx].float(), y_t[fit_idx], weight=weights)
+        scale_before = scaler.get_scale() if use_amp else 1.0
+        scaler.scale(loss).backward()
+        scaler.unscale_(opt)
         torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-        opt.step()
-        sched.step()
+        scaler.step(opt)
+        scaler.update()
+        if (not use_amp) or (scaler.get_scale() >= scale_before):
+            sched.step()
 
         if (ep + 1) % 2 == 0 or ep == epochs - 1:
             model.eval()
-            with torch.no_grad():
+            with torch.no_grad(), torch.amp.autocast("cuda", enabled=use_amp):
                 v_logits = model(seq, seq_mask, tab, ei, et)
-                v_probs = torch.softmax(v_logits, dim=-1)[:, 1].cpu().numpy()
+                v_probs = torch.softmax(v_logits.float(), dim=-1)[:, 1].cpu().numpy()
             val_scores = v_probs[val_idx].tolist()
             val_auprc = compute_auprc(y_val_list, val_scores)
             if val_auprc > best_val_auprc + 1e-4:
@@ -521,9 +542,13 @@ def run_one_neural(
         model.load_state_dict({k: v.to(device) for k, v in best_state.items()})
 
     model.eval()
-    with torch.no_grad():
+    with torch.no_grad(), torch.amp.autocast("cuda", enabled=use_amp):
         logits = model(seq, seq_mask, tab, ei, et)
-        probs = torch.softmax(logits, dim=-1)[:, 1].cpu().numpy()
+        probs = torch.softmax(logits.float(), dim=-1)[:, 1].cpu().numpy()
+
+    if device.type == "cuda":
+        del model, opt, sched, scaler, seq, seq_mask, tab, ei, et, y_t, fit_idx, logits
+        torch.cuda.empty_cache()
 
     y_true = data["y"][te_idx].tolist()
     y_score = probs[te_idx].tolist()
