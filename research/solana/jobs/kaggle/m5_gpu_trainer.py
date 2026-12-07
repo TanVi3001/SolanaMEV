@@ -42,7 +42,7 @@ from m5_02_to_05_eval_harness import (
     wilcoxon_signed_rank_exact_two_sided,
 )
 
-TRAINER_VERSION = "m5-j4-gpu-trainer-v2.0.0"
+TRAINER_VERSION = "m5-j4-gpu-trainer-v3.0.0"
 
 
 def set_seed(seed: int) -> None:
@@ -137,6 +137,7 @@ def prepare_tensors(
 
     seq_tensor = np.zeros((n_wallets, max_seq_len, 4), dtype=np.float32)
     seq_mask = np.ones((n_wallets, max_seq_len), dtype=bool)
+    seq_lens = np.zeros(n_wallets, dtype=np.float32)
     tab_feats = np.zeros((n_wallets, 12), dtype=np.float32)
 
     raw_seqs = bundle["wallet_sequences"]
@@ -144,17 +145,18 @@ def prepare_tensors(
         rows = raw_seqs.get(str(i), [])
         if not rows:
             continue
+        seq_lens[i] = float(len(rows))
         arr = np.array([r[:4] for r in rows[-max_seq_len:]], dtype=np.float32)
         L = len(arr)
         seq_tensor[i, :L, :] = arr
         seq_mask[i, :L] = False
 
-        # Tabular features for GBDT & initial node embeddings
+        # Tabular features for GBDT & inductive wallet initialization
         tab_feats[i, 0] = math.log1p(len(rows))
         tab_feats[i, 1:5] = arr.mean(axis=0)
         tab_feats[i, 5:9] = arr.std(axis=0)
 
-    # Aggregate structural counts + wallet-to-wallet 2-hop co-occurrence edges
+    drop_pool = ablation in ("no_pool_edge", "sequence_only")
     drop_tip = ablation in ("no_tip_edge", "sequence_only")
     drop_fund = ablation in ("no_fund_edge", "sequence_only")
 
@@ -164,6 +166,7 @@ def prepare_tensors(
         node_offsets[nt] = offset
         offset += len(tbl)
     total_nodes = offset
+    assert node_offsets.get("wallet", -1) == 0, "wallet nodes must occupy prefix [0, n_wallets)"
 
     src_list: list[int] = []
     dst_list: list[int] = []
@@ -171,25 +174,28 @@ def prepare_tensors(
 
     edge_specs = [
         ("wallet__invoke__program", "wallet", "program", 0, False),
-        ("wallet__swap__pool", "wallet", "pool", 1, False),
+        ("wallet__swap__pool", "wallet", "pool", 1, drop_pool),
         ("wallet__tip__tip_account", "wallet", "tip_account", 2, drop_tip),
         ("funder__fund__wallet", "funder", "wallet", 3, drop_fund),
     ]
     tip_deg = np.zeros(n_wallets, dtype=np.float32)
     fund_deg = np.zeros(n_wallets, dtype=np.float32)
     pool_deg = np.zeros(n_wallets, dtype=np.float32)
+    edge_counts: dict[str, int] = {}
 
+    # Always count degrees across all edge types so splits remain identical across ablations
     for key, src_t, dst_t, rel_id, skip in edge_specs:
-        if skip:
-            continue
         so = node_offsets[src_t]
         do = node_offsets[dst_t]
-        for s_idx, d_idx, *_ in bundle["edges"].get(key, []):
-            u = so + int(s_idx)
-            v = do + int(d_idx)
-            src_list.extend([u, v])
-            dst_list.extend([v, u])
-            rel_list.extend([rel_id * 2, rel_id * 2 + 1])
+        raw_edges = bundle["edges"].get(key, [])
+        edge_counts[key] = len(raw_edges)
+        for s_idx, d_idx, *_ in raw_edges:
+            if not skip:
+                u = so + int(s_idx)
+                v = do + int(d_idx)
+                src_list.extend([u, v])
+                dst_list.extend([v, u])
+                rel_list.extend([rel_id * 2, rel_id * 2 + 1])
             if key == "wallet__tip__tip_account":
                 tip_deg[int(s_idx)] += 1.0
             elif key == "funder__fund__wallet":
@@ -216,11 +222,16 @@ def prepare_tensors(
         "max_slots": max_slots,
         "seq": torch.from_numpy(seq_tensor),
         "seq_mask": torch.from_numpy(seq_mask),
+        "seq_lens": seq_lens,
         "tab_feats": tab_feats,
         "edge_index": edge_index,
         "edge_type": edge_type,
+        "pool_deg": pool_deg,
         "tip_deg": tip_deg,
         "fund_deg": fund_deg,
+        "n_pool_edges": edge_counts.get("wallet__swap__pool", 0),
+        "n_tip_edges": edge_counts.get("wallet__tip__tip_account", 0),
+        "n_fund_edges": edge_counts.get("funder__fund__wallet", 0),
     }
 
 
@@ -231,11 +242,13 @@ class SeqTransformerEncoder(nn.Module):
         d_model: int = 128,
         nhead: int = 4,
         num_layers: int = 2,
-        chunk_size: int = 4096,
+        max_seq_len: int = 32,
+        chunk_size: int = 8192,
     ) -> None:
         super().__init__()
         self.chunk_size = chunk_size
         self.proj = nn.Linear(in_dim, d_model)
+        self.pos_emb = nn.Parameter(torch.randn(1, max_seq_len, d_model) * 0.02)
         enc_layer = nn.TransformerEncoderLayer(
             d_model=d_model,
             nhead=nhead,
@@ -246,17 +259,18 @@ class SeqTransformerEncoder(nn.Module):
         self.encoder = nn.TransformerEncoder(enc_layer, num_layers=num_layers)
 
     def _encode_chunk(self, x_chunk: torch.Tensor, pm_chunk: torch.Tensor) -> torch.Tensor:
-        x = self.proj(x_chunk)
+        L = x_chunk.size(1)
+        x = self.proj(x_chunk) + self.pos_emb[:, :L, :].to(x_chunk.dtype)
         h = self.encoder(x, src_key_padding_mask=pm_chunk)
         weights = (~pm_chunk).unsqueeze(-1).float()
-        return (h * weights).sum(dim=1) / weights.sum(dim=1).clamp(min=1.0)
+        return (h.float() * weights).sum(dim=1) / weights.sum(dim=1).clamp(min=1.0)
 
     def forward(self, seq: torch.Tensor, pad_mask: torch.Tensor) -> torch.Tensor:
         out = torch.zeros(seq.size(0), self.proj.out_features, device=seq.device, dtype=torch.float32)
         valid_idx = torch.nonzero((~pad_mask).any(dim=1), as_tuple=False).squeeze(-1)
         if valid_idx.numel() == 0:
             return out
-        # Gradient-checkpointed chunks keep VRAM <2 GB even for 200k+ wallets on 16GB T4
+        # Gradient-checkpointed chunks keep VRAM low even for 200k+ wallets
         for start in range(0, valid_idx.numel(), self.chunk_size):
             idx = valid_idx[start : start + self.chunk_size]
             x_c = seq[idx]
@@ -269,8 +283,85 @@ class SeqTransformerEncoder(nn.Module):
         return out
 
 
+class HGTLayer(nn.Module):
+    def __init__(self, hidden: int, num_relations: int, dropout: float = 0.15) -> None:
+        super().__init__()
+        self.rel_k = nn.Embedding(num_relations, hidden)
+        self.rel_v = nn.Embedding(num_relations, hidden)
+        self.q_proj = nn.Linear(hidden, hidden)
+        self.k_proj = nn.Linear(hidden, hidden)
+        self.v_proj = nn.Linear(hidden, hidden)
+        self.out_proj = nn.Linear(hidden, hidden)
+        self.norm = nn.LayerNorm(hidden)
+        self.drop = nn.Dropout(dropout)
+
+    def forward(self, x: torch.Tensor, edge_index: torch.Tensor, edge_type: torch.Tensor) -> torch.Tensor:
+        if edge_index.numel() == 0:
+            return x
+        src, dst = edge_index[0], edge_index[1]
+        q = self.q_proj(x[dst])
+        k = self.k_proj(x[src]) + self.rel_k(edge_type).to(q.dtype)
+        v = self.v_proj(x[src]) + self.rel_v(edge_type).to(q.dtype)
+        score = (q * k).sum(dim=-1) / math.sqrt(x.size(-1))
+        attn = torch.sigmoid(score).unsqueeze(-1)
+        msg = (v * attn).float()
+        agg = torch.zeros_like(x, dtype=torch.float32)
+        agg.index_add_(0, dst, msg)
+        deg = torch.zeros(x.size(0), 1, device=x.device, dtype=torch.float32)
+        deg.index_add_(0, dst, torch.ones(src.size(0), 1, device=x.device, dtype=torch.float32))
+        return self.norm(x.float() + self.drop(self.out_proj((agg / deg.clamp(min=1.0)).to(self.out_proj.weight.dtype)).float()))
+
+
+class RGCNLayer(nn.Module):
+    def __init__(self, hidden: int, num_relations: int, dropout: float = 0.15) -> None:
+        super().__init__()
+        self.rel_w = nn.Parameter(torch.randn(num_relations, hidden, hidden) * 0.05)
+        self.self_w = nn.Linear(hidden, hidden)
+        self.norm = nn.LayerNorm(hidden)
+        self.drop = nn.Dropout(dropout)
+
+    def forward(self, x: torch.Tensor, edge_index: torch.Tensor, edge_type: torch.Tensor) -> torch.Tensor:
+        if edge_index.numel() == 0:
+            return x
+        src, dst = edge_index[0], edge_index[1]
+        agg = torch.zeros_like(x, dtype=torch.float32)
+        deg = torch.zeros(x.size(0), 1, device=x.device, dtype=torch.float32)
+        for r in range(self.rel_w.size(0)):
+            mask_r = edge_type == r
+            if mask_r.any():
+                src_r = src[mask_r]
+                dst_r = dst[mask_r]
+                msg_r = torch.matmul(x[src_r], self.rel_w[r].to(x.dtype)).float()
+                agg.index_add_(0, dst_r, msg_r)
+                deg.index_add_(0, dst_r, torch.ones(src_r.size(0), 1, device=x.device, dtype=torch.float32))
+        upd = F.relu(self.self_w(x).float() + agg / deg.clamp(min=1.0))
+        return self.norm(x.float() + self.drop(upd))
+
+
+class GATLayer(nn.Module):
+    def __init__(self, hidden: int, dropout: float = 0.15) -> None:
+        super().__init__()
+        self.gat_lin = nn.Linear(hidden, hidden)
+        self.attn_vec = nn.Linear(hidden * 2, 1)
+        self.norm = nn.LayerNorm(hidden)
+        self.drop = nn.Dropout(dropout)
+
+    def forward(self, x: torch.Tensor, edge_index: torch.Tensor, edge_type: torch.Tensor) -> torch.Tensor:
+        if edge_index.numel() == 0:
+            return x
+        src, dst = edge_index[0], edge_index[1]
+        h = self.gat_lin(x)
+        alpha = F.leaky_relu(self.attn_vec(torch.cat([h[src], h[dst]], dim=-1)))
+        msg = (h[src] * torch.sigmoid(alpha)).float()
+        agg = torch.zeros_like(h, dtype=torch.float32)
+        agg.index_add_(0, dst, msg)
+        deg = torch.zeros(x.size(0), 1, device=x.device, dtype=torch.float32)
+        deg.index_add_(0, dst, torch.ones(src.size(0), 1, device=x.device, dtype=torch.float32))
+        return self.norm(x.float() + self.drop(F.elu(agg / deg.clamp(min=1.0))))
+
+
 class TemporalGraphClassifier(nn.Module):
-    """Unified <20M-param classifier supporting HGT-style typed attention, R-GCN, GAT, and Seq-only."""
+    """Inductive <5M-param classifier with 2-hop bipartite message passing & residual head."""
 
     def __init__(
         self,
@@ -281,37 +372,60 @@ class TemporalGraphClassifier(nn.Module):
         tab_dim: int = 12,
         hidden: int = 128,
         num_relations: int = 8,
+        num_layers: int = 2,
+        use_seq: bool = True,
     ) -> None:
         super().__init__()
         self.arch = arch
         self.n_wallets = n_wallets
-        # Keep node embedding strictly inside <5M parameter budget (12/2026 spec) even for large graphs
-        emb_dim = hidden if (total_nodes * hidden) <= 3_200_000 else max(16, min(64, 3_200_000 // max(1, total_nodes)))
-        self.node_emb = nn.Embedding(total_nodes, emb_dim)
-        self.emb_proj = nn.Identity() if emb_dim == hidden else nn.Linear(emb_dim, hidden)
-        self.wallet_tab = nn.Sequential(nn.Linear(tab_dim, hidden), nn.LayerNorm(hidden), nn.ReLU(), nn.Dropout(0.15))
-        self.seq_enc = SeqTransformerEncoder(in_dim=4, d_model=hidden)
+        self.total_nodes = total_nodes
+        self.use_seq = use_seq
+
+        if use_seq:
+            self.seq_enc = SeqTransformerEncoder(in_dim=4, d_model=hidden)
+        if arch == "sequence_only":
+            self.head = nn.Sequential(
+                nn.Linear(hidden, hidden),
+                nn.LayerNorm(hidden),
+                nn.ReLU(),
+                nn.Dropout(0.15),
+                nn.Linear(hidden, 1),
+            )
+            return
+
+        self.wallet_tab = nn.Sequential(
+            nn.Linear(tab_dim, hidden),
+            nn.LayerNorm(hidden),
+            nn.ReLU(),
+            nn.Dropout(0.15),
+        )
+        init_in_dim = hidden * 2 if use_seq else hidden
+        self.wallet_init = nn.Sequential(nn.Linear(init_in_dim, hidden), nn.LayerNorm(hidden))
+
+        # Only non-wallet structural nodes (pools, programs, tips, funders) get ID embeddings;
+        # wallets stay strictly inductive so unseen val/test wallets never rely on untrained IDs.
+        n_struct = max(1, total_nodes - n_wallets)
+        struct_dim = hidden if (n_struct * hidden) <= 2_500_000 else max(16, min(64, 2_500_000 // n_struct))
+        self.struct_emb = nn.Embedding(n_struct, struct_dim)
+        self.struct_proj = nn.Identity() if struct_dim == hidden else nn.Linear(struct_dim, hidden)
 
         if arch == "HGT_SeqTransformer":
-            self.rel_k = nn.Embedding(num_relations, hidden)
-            self.rel_v = nn.Embedding(num_relations, hidden)
-            self.q_proj = nn.Linear(hidden, hidden)
-            self.k_proj = nn.Linear(hidden, hidden)
-            self.v_proj = nn.Linear(hidden, hidden)
-            self.norm1 = nn.LayerNorm(hidden)
-            self.head = nn.Sequential(nn.Linear(hidden * 2, hidden), nn.ReLU(), nn.Dropout(0.15), nn.Linear(hidden, 2))
+            self.gnn_layers = nn.ModuleList([HGTLayer(hidden, num_relations) for _ in range(num_layers)])
         elif arch == "R_GCN":
-            self.rel_w = nn.Parameter(torch.randn(num_relations, hidden, hidden) * 0.05)
-            self.self_w = nn.Linear(hidden, hidden)
-            self.head = nn.Sequential(nn.Linear(hidden * 2, hidden), nn.ReLU(), nn.Dropout(0.15), nn.Linear(hidden, 2))
+            self.gnn_layers = nn.ModuleList([RGCNLayer(hidden, num_relations) for _ in range(num_layers)])
         elif arch == "GAT":
-            self.gat_lin = nn.Linear(hidden, hidden)
-            self.attn_vec = nn.Linear(hidden * 2, 1)
-            self.head = nn.Sequential(nn.Linear(hidden * 2, hidden), nn.ReLU(), nn.Dropout(0.15), nn.Linear(hidden, 2))
-        elif arch == "sequence_only":
-            self.head = nn.Sequential(nn.Linear(hidden, hidden), nn.ReLU(), nn.Dropout(0.15), nn.Linear(hidden, 2))
+            self.gnn_layers = nn.ModuleList([GATLayer(hidden) for _ in range(num_layers)])
         else:
             raise ValueError(f"unsupported arch: {arch}")
+
+        head_in = hidden * (3 if use_seq else 2)
+        self.head = nn.Sequential(
+            nn.Linear(head_in, hidden),
+            nn.LayerNorm(hidden),
+            nn.ReLU(),
+            nn.Dropout(0.15),
+            nn.Linear(hidden, 1),
+        )
 
     def forward(
         self,
@@ -321,59 +435,57 @@ class TemporalGraphClassifier(nn.Module):
         edge_index: torch.Tensor,
         edge_type: torch.Tensor,
     ) -> torch.Tensor:
-        h_seq = self.seq_enc(seq, seq_mask)
         if self.arch == "sequence_only":
-            return self.head(h_seq)
+            return self.head(self.seq_enc(seq, seq_mask)).squeeze(-1)
 
-        x = self.emb_proj(self.node_emb.weight)
-        x = x.clone()
-        x[: self.n_wallets] = x[: self.n_wallets] + (self.wallet_tab(tab_feats) + h_seq).to(x.dtype)
-
-        if edge_index.numel() > 0:
-            src, dst = edge_index[0], edge_index[1]
-            if self.arch == "HGT_SeqTransformer":
-                q = self.q_proj(x[dst])
-                k = self.k_proj(x[src]) + self.rel_k(edge_type).to(q.dtype)
-                v = self.v_proj(x[src]) + self.rel_v(edge_type).to(q.dtype)
-                score = (q * k).sum(dim=-1) / math.sqrt(x.size(-1))
-                # Numerically stable edge-level soft aggregation
-                attn = torch.sigmoid(score).unsqueeze(-1)
-                msg = (v * attn).to(x.dtype)
-                agg = torch.zeros_like(x, dtype=msg.dtype)
-                agg.index_add_(0, dst, msg)
-                deg = torch.zeros(x.size(0), 1, device=x.device, dtype=msg.dtype)
-                deg.index_add_(0, dst, torch.ones(src.size(0), 1, device=x.device, dtype=msg.dtype))
-                x_g = self.norm1(x + agg / deg.clamp(min=1.0))
-            elif self.arch == "R_GCN":
-                agg = torch.zeros_like(x)
-                deg = torch.zeros(x.size(0), 1, device=x.device, dtype=x.dtype)
-                for r in range(self.rel_w.size(0)):
-                    mask_r = edge_type == r
-                    if mask_r.any():
-                        src_r = src[mask_r]
-                        dst_r = dst[mask_r]
-                        msg_r = torch.matmul(x[src_r], self.rel_w[r].to(x.dtype))
-                        agg.index_add_(0, dst_r, msg_r)
-                        deg.index_add_(0, dst_r, torch.ones(src_r.size(0), 1, device=x.device, dtype=x.dtype))
-                x_g = F.relu(self.self_w(x).to(x.dtype) + agg / deg.clamp(min=1.0))
-            else:  # GAT
-                h = self.gat_lin(x)
-                alpha = F.leaky_relu(self.attn_vec(torch.cat([h[src], h[dst]], dim=-1)))
-                msg = (h[src] * torch.sigmoid(alpha)).to(h.dtype)
-                agg = torch.zeros_like(h, dtype=msg.dtype)
-                agg.index_add_(0, dst, msg)
-                deg = torch.zeros(x.size(0), 1, device=x.device, dtype=msg.dtype)
-                deg.index_add_(0, dst, torch.ones(src.size(0), 1, device=x.device, dtype=msg.dtype))
-                x_g = F.elu(agg / deg.clamp(min=1.0))
+        h_tab = self.wallet_tab(tab_feats)
+        if self.use_seq:
+            h_seq = self.seq_enc(seq, seq_mask).to(h_tab.dtype)
+            w_init = self.wallet_init(torch.cat([h_tab, h_seq], dim=-1))
         else:
-            x_g = x
+            w_init = self.wallet_init(h_tab)
 
-        z = torch.cat([x_g[: self.n_wallets].to(h_seq.dtype), h_seq], dim=-1)
-        return self.head(z)
+        if self.total_nodes > self.n_wallets:
+            s_init = self.struct_proj(self.struct_emb.weight).to(w_init.dtype)
+            x = torch.cat([w_init, s_init], dim=0)
+        else:
+            x = w_init
+
+        x_g = x
+        for layer in self.gnn_layers:
+            if self.training and torch.is_grad_enabled() and edge_index.size(1) > 400_000:
+                x_g = grad_checkpoint(layer, x_g, edge_index, edge_type, use_reentrant=False)
+            else:
+                x_g = layer(x_g, edge_index, edge_type)
+
+        parts = [x_g[: self.n_wallets].float()]
+        if self.use_seq:
+            parts.append(h_seq.float())
+        parts.append(h_tab.float())
+        return self.head(torch.cat(parts, dim=-1)).squeeze(-1)
+
+
+def _withhold_pattern_split(
+    y: np.ndarray,
+    pattern_mask: np.ndarray,
+    rng: np.random.Generator,
+    neg_sample_rate: float = 0.15,
+) -> tuple[np.ndarray, np.ndarray] | None:
+    n = len(y)
+    if pattern_mask.sum() < 5 or (~pattern_mask).sum() < 20:
+        return None
+    test_mask = pattern_mask | ((~pattern_mask) & (rng.random(n) < neg_sample_rate))
+    train_mask = ~test_mask
+    if (y[train_mask] == 1).sum() < 3 or (y[test_mask] == 1).sum() < 3:
+        return None
+    if (y[train_mask] == 0).sum() < 5 or (y[test_mask] == 0).sum() < 5:
+        return None
+    return train_mask, test_mask
 
 
 def make_split_masks(data: dict[str, Any], split_name: str, seed: int) -> tuple[np.ndarray, np.ndarray]:
     n = data["n_wallets"]
+    y = data["y"]
     max_slots = data["max_slots"]
     min_slots = data["min_slots"]
     rng = np.random.default_rng(seed)
@@ -386,46 +498,50 @@ def make_split_masks(data: dict[str, Any], split_name: str, seed: int) -> tuple[
         if train_mask.sum() >= 10 and test_mask.sum() >= 10:
             assert_temporal_split_no_leakage(int(max_slots[train_mask].max()), int(min_slots[test_mask].min()))
         else:
-            # Strict non-overlapping split on wallet activity window (truncate by min_slot median)
             order = np.argsort(min_slots)
             cut_pos = max(10, int(q * n))
             train_mask = np.zeros(n, dtype=bool)
             train_mask[order[:cut_pos]] = True
             test_mask = ~train_mask
-    elif split_name == "ood_leave_one_pattern_out":
-        # Withhold high-tip wallets (in-bundle / high-tip pattern) during train, test on them
-        high_tip = data["tip_deg"] > 0
-        if high_tip.sum() >= 5 and (~high_tip).sum() >= 20:
-            train_mask = ~high_tip
-            test_mask = high_tip | (rng.random(n) < 0.25)
-            test_mask = test_mask & (~train_mask | high_tip)
-            train_mask = train_mask & (~test_mask)
-        else:
-            perm = rng.permutation(n)
-            cut = int(0.7 * n)
-            train_mask = np.zeros(n, dtype=bool)
-            train_mask[perm[:cut]] = True
-            test_mask = ~train_mask
-    else:  # ood_multi_wallet_evasive
-        multi_fund = data["fund_deg"] > 0
-        if multi_fund.sum() >= 5 and (~multi_fund).sum() >= 20:
-            train_mask = ~multi_fund
-            test_mask = multi_fund | (rng.random(n) < 0.25)
-            train_mask = train_mask & (~test_mask)
-        else:
-            perm = rng.permutation(n)
-            cut = int(0.7 * n)
-            train_mask = np.zeros(n, dtype=bool)
-            train_mask[perm[:cut]] = True
-            test_mask = ~train_mask
+        return train_mask, test_mask
 
+    if split_name == "ood_leave_one_pattern_out":
+        # Withhold high-tip wallets if tip edges exist; otherwise withhold high-burst priority-fee wallets
+        candidates = [data["tip_deg"] > 0]
+        seq_lens = data["seq_lens"]
+        q90_len = max(5.0, float(np.quantile(seq_lens, 0.90)))
+        candidates.append(seq_lens >= q90_len)
+        candidates.append(seq_lens >= max(2.0, float(np.quantile(seq_lens, 0.80))))
+        for cand in candidates:
+            res = _withhold_pattern_split(y, cand, rng)
+            if res is not None:
+                return res
+    else:  # ood_multi_wallet_evasive
+        # Withhold co-funded clusters if funder edges exist; otherwise withhold multi-pool routing bots (pool_deg >= 3)
+        pool_deg = data["pool_deg"]
+        candidates = [
+            data["fund_deg"] > 0,
+            pool_deg >= 3.0,
+            pool_deg >= max(2.0, float(np.quantile(pool_deg, 0.85))),
+        ]
+        for cand in candidates:
+            res = _withhold_pattern_split(y, cand, rng)
+            if res is not None:
+                return res
+
+    # Last-resort stratified random split
+    perm = rng.permutation(n)
+    cut = int(0.7 * n)
+    train_mask = np.zeros(n, dtype=bool)
+    train_mask[perm[:cut]] = True
+    test_mask = ~train_mask
     return train_mask, test_mask
 
 
 def _tune_threshold(y_val: list[int], scores_val: list[float]) -> float:
     """Tune decision threshold strictly on the validation set to maximize Macro-F1."""
     best_thr, best_f1 = 0.5, -1.0
-    for thr in (0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80):
+    for thr in (0.15, 0.25, 0.35, 0.45, 0.50, 0.60, 0.70, 0.80, 0.88, 0.94):
         preds = [1 if s >= thr else 0 for s in scores_val]
         f1 = compute_macro_f1_and_recall(y_val, preds)["macro_f1"]
         if f1 > best_f1:
@@ -456,6 +572,7 @@ def run_one_neural(
     data: dict[str, Any],
     *,
     arch: str,
+    use_seq: bool = True,
     train_mask: np.ndarray,
     test_mask: np.ndarray,
     seed: int,
@@ -471,6 +588,7 @@ def run_one_neural(
         n_wallets=data["n_wallets"],
         tab_dim=data["tab_feats"].shape[1],
         hidden=hidden,
+        use_seq=use_seq,
     ).to(device)
     param_count = sum(p.numel() for p in model.parameters())
     assert_param_budget(param_count)
@@ -478,9 +596,22 @@ def run_one_neural(
         raise AssertionError(f"Model param_count={param_count:,} exceeds 12/2026 <5M budget")
 
     fit_mask, val_mask = _split_train_val(train_mask, data["y"], seed)
-    seq = data["seq"].to(device)
+
+    # Leak-free signed log1p + z-score normalization on sequence tokens fit strictly on fit_mask
+    seq_np = data["seq"].numpy().astype(np.float32, copy=True)
+    seq_mask_np = data["seq_mask"].numpy()
+    seq_np = np.sign(seq_np) * np.log1p(np.abs(seq_np))
+    valid_fit = (~seq_mask_np) & fit_mask[:, None]
+    if valid_fit.any():
+        valid_vals = seq_np[valid_fit]
+        s_mu = valid_vals.mean(axis=0, keepdims=True)
+        s_sd = np.where(valid_vals.std(axis=0, keepdims=True) < 1e-6, 1.0, valid_vals.std(axis=0, keepdims=True))
+        seq_np = np.clip((seq_np - s_mu[None, :, :]) / s_sd[None, :, :], -10.0, 10.0)
+    seq_np[seq_mask_np] = 0.0
+    seq = torch.from_numpy(seq_np).to(device)
     seq_mask = data["seq_mask"].to(device)
-    # Leak-free signed log1p + z-score normalization fit strictly on fit_mask
+
+    # Leak-free signed log1p + z-score normalization on tabular features fit strictly on fit_mask
     tab_np = data["tab_feats"].astype(np.float32, copy=True)
     tab_np = np.sign(tab_np) * np.log1p(np.abs(tab_np))
     mu = tab_np[fit_mask].mean(axis=0, keepdims=True)
@@ -494,13 +625,13 @@ def run_one_neural(
     val_idx = np.where(val_mask)[0]
     te_idx = np.where(test_mask)[0]
 
-    # Inverse-frequency class weights computed strictly on fit_mask
+    # Positive-class weighting computed strictly on fit_mask for BCEWithLogitsLoss
     y_fit = data["y"][fit_mask]
     n_pos = max(1, int((y_fit == 1).sum()))
     n_neg = max(1, int((y_fit == 0).sum()))
-    weights = torch.tensor([1.0, min(20.0, n_neg / n_pos)], device=device)
+    pos_weight = torch.tensor([min(25.0, n_neg / n_pos)], device=device, dtype=torch.float32)
 
-    opt = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-4)
+    opt = torch.optim.AdamW(model.parameters(), lr=3e-3, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(1, epochs), eta_min=1e-4)
 
     best_val_auprc = -1.0
@@ -517,7 +648,9 @@ def run_one_neural(
         opt.zero_grad(set_to_none=True)
         with torch.amp.autocast("cuda", enabled=use_amp):
             logits = model(seq, seq_mask, tab, ei, et)
-            loss = F.cross_entropy(logits[fit_idx].float(), y_t[fit_idx], weight=weights)
+            loss = F.binary_cross_entropy_with_logits(
+                logits[fit_idx].float(), y_t[fit_idx].float(), pos_weight=pos_weight
+            )
         scale_before = scaler.get_scale() if use_amp else 1.0
         scaler.scale(loss).backward()
         scaler.unscale_(opt)
@@ -531,7 +664,7 @@ def run_one_neural(
             model.eval()
             with torch.no_grad(), torch.amp.autocast("cuda", enabled=use_amp):
                 v_logits = model(seq, seq_mask, tab, ei, et)
-                v_probs = torch.softmax(v_logits.float(), dim=-1)[:, 1].cpu().numpy()
+                v_probs = torch.sigmoid(v_logits.float()).cpu().numpy()
             val_scores = v_probs[val_idx].tolist()
             val_auprc = compute_auprc(y_val_list, val_scores)
             if val_auprc > best_val_auprc + 1e-4:
@@ -550,7 +683,7 @@ def run_one_neural(
     model.eval()
     with torch.no_grad(), torch.amp.autocast("cuda", enabled=use_amp):
         logits = model(seq, seq_mask, tab, ei, et)
-        probs = torch.softmax(logits.float(), dim=-1)[:, 1].cpu().numpy()
+        probs = torch.sigmoid(logits.float()).cpu().numpy()
 
     if device.type == "cuda":
         del model, opt, sched, scaler, seq, seq_mask, tab, ei, et, y_t, fit_idx, logits
@@ -614,25 +747,30 @@ def run_experiment(
         torch.cuda.reset_peak_memory_stats()
     data_full = prepare_tensors(bundle, ablation="full")
 
-    models_to_run = [
-        ("GBDT", "gbdt", "full"),
-        ("GAT", "GAT", "full"),
-        ("R_GCN", "R_GCN", "full"),
-        ("HGT_SeqTransformer", "HGT_SeqTransformer", "full"),
-        ("HGT_no_tip", "HGT_SeqTransformer", "no_tip_edge"),
-        ("HGT_no_fund", "HGT_SeqTransformer", "no_fund_edge"),
-        ("Seq_only", "sequence_only", "sequence_only"),
+    models_to_run: list[tuple[str, str, str, bool]] = [
+        ("GBDT", "gbdt", "full", True),
+        ("GAT", "GAT", "full", True),
+        ("R_GCN", "R_GCN", "full", True),
+        ("HGT_SeqTransformer", "HGT_SeqTransformer", "full", True),
+        ("HGT_no_pool", "HGT_SeqTransformer", "no_pool_edge", True),
+        ("HGT_no_seq", "HGT_SeqTransformer", "full", False),
+        ("Seq_only", "sequence_only", "sequence_only", True),
     ]
+    if data_full["n_tip_edges"] > 0:
+        models_to_run.append(("HGT_no_tip", "HGT_SeqTransformer", "no_tip_edge", True))
+    if data_full["n_fund_edges"] > 0:
+        models_to_run.append(("HGT_no_fund", "HGT_SeqTransformer", "no_fund_edge", True))
 
     tensor_cache: dict[str, dict[str, Any]] = {"full": data_full}
     raw_results: dict[str, dict[str, list[dict[str, float]]]] = {}
 
-    for label, arch, abl in models_to_run:
+    for label, arch, abl, use_seq in models_to_run:
         if abl not in tensor_cache:
             tensor_cache[abl] = prepare_tensors(bundle, ablation=abl)
         d = tensor_cache[abl]
         raw_results[label] = {}
         for split in OOD_SPLITS:
+            t_sp = time.monotonic()
             seed_rows = []
             for seed in DEFAULT_SEEDS:
                 tr_m, te_m = make_split_masks(d, split, seed)
@@ -642,6 +780,7 @@ def run_experiment(
                     res = run_one_neural(
                         d,
                         arch=arch,
+                        use_seq=use_seq,
                         train_mask=tr_m,
                         test_mask=te_m,
                         seed=seed,
@@ -652,9 +791,17 @@ def run_experiment(
                     )
                 seed_rows.append(res)
             raw_results[label][split] = seed_rows
+            mean_auprc = float(np.mean([r["auprc"] for r in seed_rows]))
+            mean_f1 = float(np.mean([r["macro_f1"] for r in seed_rows]))
+            mean_rec = float(np.mean([r["recall"] for r in seed_rows]))
+            print(
+                f"[M5] {label:18s} | {split:34s} | AUPRC={mean_auprc:.4f} "
+                f"F1={mean_f1:.4f} Rec={mean_rec:.4f} ({time.monotonic() - t_sp:.1f}s)",
+                flush=True,
+            )
 
     summary_rows: list[dict[str, Any]] = []
-    for label, _, _ in models_to_run:
+    for label, _, _, _ in models_to_run:
         for split in OOD_SPLITS:
             rows = raw_results[label][split]
             auprc_ci = mean_and_ci95([r["auprc"] for r in rows])
@@ -672,7 +819,7 @@ def run_experiment(
 
     # Pairwise Wilcoxon + Holm-Bonferroni vs HGT_SeqTransformer on temporal OOD
     ref_scores = [r["auprc"] for r in raw_results["HGT_SeqTransformer"]["ood_before_after_protocol_upgrade"]]
-    comp_labels = [m for m, _, _ in models_to_run if m != "HGT_SeqTransformer"]
+    comp_labels = [m for m, _, _, _ in models_to_run if m != "HGT_SeqTransformer"]
     p_vals = [
         wilcoxon_signed_rank_exact_two_sided(
             ref_scores,
