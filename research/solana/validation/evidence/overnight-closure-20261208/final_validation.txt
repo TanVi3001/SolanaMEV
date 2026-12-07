@@ -1,10 +1,12 @@
 Offline closure final validation (2026-12-08)
-Unit tests: 56 passed in 1.38s; full command and runtime recorded in test_results.txt.
-Python syntax: Python 3.11.9; seven modified/created Python files compile; see py_compile_results.txt.
-Mapper: 129/165 mapped; 36 pending; values_tex_unchanged=True; mapper report SHA-256=d530b87db7ade770c4c6ef01a290509cb88d5acdae7c216a7dd3d45391d2cdad.
-Paper values.tex SHA-256: 5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55; required immutable SHA: 5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55.
-Demo: 28 M5 rows; 100 mapped macros; 39 unmeasured; pdflatex unavailable; braces/environments/references passed.
-CLAIM-DEPENDS source lines=9; report audit rows=9.
-Notion child updated: https://app.notion.com/p/42f96678cf8c8186bb9cdc234b2107e1?pvs=204; local report SHA matches sync record=True.
-Manifest generator checked for consistent item counts; final handoff will be added before manifest is regenerated.
-No values.tex write, external network, HPC job, RPC/CAR/Parquet scan, or retraining was performed.
+Implementation commit: 169ffdf07c4ac438f88c508965d23e797345f528 (local; not pushed).
+Unit tests: 56 passed; Python 3.12.10 / pytest 9.1.1; process TEMP/TMP=E:\TEMP. See test_results.txt.
+Python syntax: 7 modified/created Python files pass Python 3.11.9 py_compile. See py_compile_results.txt.
+Mapper dry run: 112/165 -> 129/165; 36 pending; values_tex_unchanged=True; mapper JSON SHA-256=d530b87db7ade770c4c6ef01a290509cb88d5acdae7c216a7dd3d45391d2cdad.
+Paper values.tex SHA-256: 5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55 (required immutable digest).
+Demo: 28 M5 rows; 100 mapped macros; 39 unmeasured; pdflatex unavailable; brace/environment/reference validation passed.
+CLAIM-DEPENDS: 9 source lines; 9 report audit rows.
+Notion child page updated: https://app.notion.com/p/42f96678cf8c8186bb9cdc234b2107e1?pvs=204; local report SHA-256 matches sync record.
+Handoff file and SHA-256 sidecar created; curated Drive inventory is regenerated afterward and excludes its own control files.
+Only the authorized Notion update used a remote integration; no chain/RPC/CAR data access, HPC job, full Parquet scan, or retraining was performed.
+No values.tex write occurred.
