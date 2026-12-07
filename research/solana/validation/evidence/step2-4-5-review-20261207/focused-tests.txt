@@ -1,7 +1,7 @@
 Python 3.11.9
-detection: unittest discover -> 25 PASS
-causal: unittest discover -> 9 PASS
-replay: unittest discover -> 8 PASS
+detection: python -m unittest discover -s research/solana/detection -p 'test*.py' -> 25 PASS
+causal: python -m unittest discover -s research/solana/causal -p 'test*.py' -> 9 PASS
+replay: python -m unittest discover -s research/solana/replay -p 'test*.py' -> 8 PASS
 Total: 42/42 focused tests PASS
-py_compile: PASS (replay, causal, mapper modules)
+py_compile: PASS (24 Python modules across detection, causal, replay, mapper, and evidence builder)
 No integration replay, CAR, RPC, HPC, or Parquet scan was run.

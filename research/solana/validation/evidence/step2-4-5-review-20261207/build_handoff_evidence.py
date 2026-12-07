@@ -187,6 +187,127 @@ def audit_detection() -> tuple[dict[str, Any], list[dict[str, str]]]:
     return info, rows_out
 
 
+def audit_scoped_detection_diagnostics() -> dict[str, Any]:
+    """Recompute partial M3-02 summaries without promoting them to paper keys."""
+    breakdown_path = DATA / "real_kaggle_nb2_v6/m3_m6_out/m3_e1_breakdown.json"
+    breakdown = read_json(breakdown_path)
+    inputs = [
+        ("tier_a", DATA / "real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json", "tier_a_detector_patterns"),
+        ("tier_b", DATA / "real_hpc_tierb_bam/m3-batch-summary.json", "tier_b_detector_patterns"),
+    ]
+    count_fields = ("total", "H1_same_wallet", "H2_split_leg", "H3_evasive_multi_wallet", "cross_slot_only", "candidate", "ambiguous")
+    pattern_count_rows: list[list[Any]] = []
+    pattern_rows: list[list[Any]] = []
+    source_hashes: dict[str, str] = {rel(breakdown_path): sha256_file(breakdown_path)}
+    for tier, source_path, section in inputs:
+        summary = read_json(source_path)
+        digest = sha256_file(source_path)
+        source_hashes[rel(source_path)] = digest
+        for window in sorted(breakdown[section], key=lambda value: int(value.split("=")[1])):
+            totals = {name: 0 for name in count_fields}
+            ranges = 0
+            for range_row in summary.get("per_range", []):
+                counts = (range_row.get("m3_02") or {}).get(window)
+                if counts is None:
+                    continue
+                ranges += 1
+                for name in count_fields:
+                    totals[name] += int(counts.get(name) or 0)
+            reported = breakdown[section][window]
+            if reported["source_sha256"] != digest or reported["counts"] != totals or reported["ranges_with_window"] != ranges:
+                raise RuntimeError(f"{tier} {window} count/source mismatch against m3_e1_breakdown.json")
+            if totals["H1_same_wallet"] + totals["H2_split_leg"] + totals["H3_evasive_multi_wallet"] != totals["total"]:
+                raise RuntimeError(f"{tier} {window} H1/H2/H3 counts do not partition total records")
+            if totals["candidate"] + totals["ambiguous"] != totals["total"]:
+                raise RuntimeError(f"{tier} {window} candidate/ambiguous counts do not partition total records")
+            denominator = totals["total"]
+            if denominator:
+                shares = {
+                    "same_wallet_or_split_leg": 100 * (totals["H1_same_wallet"] + totals["H2_split_leg"]) / denominator,
+                    "cross_slot_only": 100 * totals["cross_slot_only"] / denominator,
+                    "evasive_multi_wallet": 100 * totals["H3_evasive_multi_wallet"] / denominator,
+                    "strict_candidate": 100 * totals["candidate"] / denominator,
+                    "ambiguous": 100 * totals["ambiguous"] / denominator,
+                }
+                for key, value in shares.items():
+                    if abs(value - float(reported["shares_pct"][key])) > 1e-8:
+                        raise RuntimeError(f"{tier} {window} share mismatch for {key}")
+            else:
+                shares = {name: None for name in ("same_wallet_or_split_leg", "cross_slot_only", "evasive_multi_wallet", "strict_candidate", "ambiguous")}
+            pattern_count_rows.append([
+                tier.upper(), window, ranges, totals["total"], totals["H1_same_wallet"],
+                totals["H2_split_leg"], totals["H3_evasive_multi_wallet"],
+                totals["cross_slot_only"], totals["candidate"], totals["ambiguous"],
+            ])
+            pattern_rows.append([
+                tier.upper(), window,
+                f"{shares['same_wallet_or_split_leg']:.2f}" if denominator else "—",
+                f"{shares['evasive_multi_wallet']:.2f}" if denominator else "—",
+                f"{shares['cross_slot_only']:.2f}" if denominator else "—",
+                f"{shares['strict_candidate']:.3f}" if denominator else "—",
+                f"{shares['ambiguous']:.2f}" if denominator else "—",
+            ])
+
+    concentration_rows: list[list[Any]] = []
+    for tier in ("tier_a", "tier_b"):
+        source = breakdown[f"{tier}_concentration"]
+        source_path = Path(ROOT / source["source_summary"])
+        if not source_path.exists() or sha256_file(source_path) != source["source_sha256"]:
+            raise RuntimeError(f"{tier} concentration source hash mismatch")
+        for level in ("concentration_wallet_level", "concentration_linked_entity"):
+            item = source["levels"][level]
+            concentration_rows.append([
+                tier.upper(), "wallet" if level == "concentration_wallet_level" else "heuristic linked entity",
+                item["total_cases"], f"{float(item['hhi_unit_0_to_1']):.6f}",
+                f"{float(item['top5_case_share_pct']):.2f}",
+            ])
+        source_hashes[rel(source_path)] = source["source_sha256"]
+
+    leader_rows: list[list[Any]] = []
+    for tier, item in breakdown["leader_heat"].items():
+        source_path = ROOT / item["source"]
+        if not source_path.exists() or sha256_file(source_path) != item["sha256"]:
+            raise RuntimeError(f"{tier} leader-heat source hash mismatch")
+        leader_rows.append([
+            tier.upper(), item["row_count"], item["period_count"], item["leader_alias_count"],
+            f"{float(item['rate_mean']):.3f}", f"{float(item['rate_max']):.3f}",
+            item["rate_semantics"],
+        ])
+        source_hashes[rel(source_path)] = item["sha256"]
+
+    imc_path = DATA / "step1_validation_out/imc2025_tierb_jito_reconciliation.json"
+    imc = read_json(imc_path)
+    source_hashes[rel(imc_path)] = sha256_file(imc_path)
+    reconciliation = breakdown["imc2025_bounded_reconciliation"]
+    queried = int(imc["jito_explorer_api_coverage"]["candidate_sigs_queried"])
+    resolved = int(imc["jito_explorer_api_coverage"]["sigs_resolved_by_api"])
+    in_bundle = int(imc["jito_explorer_api_coverage"]["sigs_in_jito_bundle"])
+    if reconciliation["api_coverage"] != imc["jito_explorer_api_coverage"]:
+        raise RuntimeError("Jito API coverage differs from archived M3-06 reconciliation")
+    return {
+        "pattern_count_rows": pattern_count_rows,
+        "pattern_rows": pattern_rows,
+        "pattern_source_hashes": source_hashes,
+        "concentration_rows": concentration_rows,
+        "leader_rows": leader_rows,
+        "jito": {
+            "clusters": imc["tierb_2025_scope"]["clusters"],
+            "epochs": imc["tierb_2025_scope"]["epochs"],
+            "slots_scanned": imc["tierb_2025_scope"]["slots_scanned"],
+            "swaps_extracted": imc["tierb_2025_scope"]["swaps_extracted"],
+            "queried": queried,
+            "resolved": resolved,
+            "in_bundle": in_bundle,
+            "out_of_bundle_signature_count": queried - in_bundle if resolved == queried else None,
+            "unique_bundles_fetched": imc["jito_explorer_api_coverage"]["unique_jito_bundles_fetched"],
+            "length3_bundles_fetched": imc["jito_explorer_api_coverage"]["jito_length3_bundles_fetched"],
+            "confirmed_length3_bundles": reconciliation["metrics"]["confirmed_jito_len3_avb_bundles"],
+            "strict_confirmed_bundles": reconciliation["metrics"]["m301_strict_confirmed_bundles"],
+            "union_recovered_length3": reconciliation["metrics"]["detector_union_recovered_len3_bundles"],
+        },
+    }
+
+
 def audit_bam_results() -> tuple[dict[str, Any], list[dict[str, str]]]:
     base = DATA / "real_hpc_tierb_bam"
     summary_path = base / "did_out/did_bam_m4_summary.json"
@@ -243,7 +364,7 @@ def paper_keys(prefix: str) -> list[str]:
     return re.findall(r"^\\pqdef\{(" + re.escape(prefix) + r"[^}]+)\}\{[^}]*\}\{[^}]*\}", text, re.M)
 
 
-def create_report(detection: dict[str, Any], bam: dict[str, Any], step1: dict[str, Any], mapper_report: dict[str, Any], replay_template_sha256: str) -> str:
+def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[str, Any], step1: dict[str, Any], mapper_report: dict[str, Any], replay_template_sha256: str) -> str:
     e1_summary = read_json(DATA / "real_kaggle_nb2_v6/m3_m6_out/m3_e1_breakdown.json")
     e1_rows = []
     for key in paper_keys("e1_"):
@@ -254,6 +375,8 @@ def create_report(detection: dict[str, Any], bam: dict[str, Any], step1: dict[st
             e1_rows.append([key, "PROVISIONAL_SOLO", "100.0%", "Recomputed from the same weighted Pass-1 frame; zero sampled FN is not population recall proof."])
         else:
             reason = item.get("reason", item.get("status", "No approved paper-scope result"))
+            if key == "e1_outside_bundle":
+                reason = "No case-level bundle-membership denominator for the final detector population. A separate Tier-B signature-level reconciliation is bounded and cannot be interpreted as sandwich-case share."
             status = "UNMEASURED"
             e1_rows.append([key, status, "—", reason])
     e0_rows = [["e0_kappa", "PROVISIONAL_SOLO", "0.80", "100-item blind same-rater retest; intra-rater only, not two-reviewer agreement."]]
@@ -329,7 +452,7 @@ def create_report(detection: dict[str, Any], bam: dict[str, Any], step1: dict[st
     lines = [
         "# SolanaMEV Step 2 / 4 / 5 — Audit & Handoff",
         "",
-        "**Generated:** 2026-12-07  **Source evidence commit:** `b17a918`  **Status:** PARTIAL / BLOCKED",
+        "**Generated:** 2026-12-07  **Result source commit:** `b17a918`  **Supplemental audit baseline:** `671ed8b`  **Status:** PARTIAL / BLOCKED",
         "",
         "## Executive result",
         "",
@@ -348,6 +471,32 @@ def create_report(detection: dict[str, Any], bam: dict[str, Any], step1: dict[st
         ]),
         "",
         table(["Paper key", "Status", "Value", "Reason / scope"], e0_rows + e1_rows),
+        "",
+        "### Scope-limited diagnostics (kept out of paper-key mapping)",
+        "",
+        table(["Tier", "W", "Ranges", "M3-02 records", "H1", "H2", "H3", "Cross-slot-only", "Strict candidates", "Ambiguous"], scoped["pattern_count_rows"]),
+        "",
+        table(["Tier", "W", "H1+H2 %", "H3 %", "Cross-slot-only %", "Strict candidate %", "Ambiguous %"], scoped["pattern_rows"]),
+        "",
+        "These counts and shares were independently re-aggregated from the retained per-range M3-02 summaries, with partition and source-hash checks. The denominator is reported detector records at each W, not adjudicated sandwich labels or unique cases. W windows can overlap; `cross_slot_only` also overlaps H1/H2/H3 by construction, so its percentage is descriptive and the columns must not be summed. They do not populate `e1_share_*` or `e1_ours_n`.",
+        "",
+        table(["Tier", "Entity unit", "Candidate records", "HHI (0–1)", "Top-5 candidate-case share %"], scoped["concentration_rows"]),
+        "",
+        "Concentration is shown at wallet and heuristic linked-entity levels to expose sensitivity to entity construction. Neither unit verifies real operator ownership, and the Top-5 denominator is candidate cases rather than victim losses; therefore `e1_hhi_op` and `e1_top5_op` remain UNMEASURED.",
+        "",
+        table(["Tier", "Leader-period rows", "Periods", "Anonymized leaders", "Mean MEV rate", "Maximum MEV rate", "Unit / caveat"], scoped["leader_rows"]),
+        "",
+        "Leader values are MEV rate per 10,000 all swaps in a 12-leader anonymized panel, not the share of network sandwiches; BAM labels are unknown. They do not populate `e1_leader_top`.",
+        "",
+        table(["Bounded Jito reconciliation check", "Observed"], [
+            ["Tier-B scope", f"{scoped['jito']['clusters']} clusters; epochs {scoped['jito']['epochs']}; {scoped['jito']['slots_scanned']} slots; {scoped['jito']['swaps_extracted']} swaps"],
+            ["Signature API coverage", f"{scoped['jito']['resolved']}/{scoped['jito']['queried']} queried signatures resolved"],
+            ["Bundle membership", f"{scoped['jito']['in_bundle']} in bundles; {scoped['jito']['out_of_bundle_signature_count']} outside at signature level only"],
+            ["Bundle fetch / len-3 subset", f"{scoped['jito']['unique_bundles_fetched']} unique bundles fetched; {scoped['jito']['length3_bundles_fetched']} len-3 fetched; {scoped['jito']['confirmed_length3_bundles']} confirmed reference len-3 bundles"],
+            ["Bounded detector reconciliation", f"M3-01 confirmed {scoped['jito']['strict_confirmed_bundles']}; detector union recovered {scoped['jito']['union_recovered_length3']} len-3 bundles"],
+        ]),
+        "",
+        "This is a bounded Tier-B reconciliation, not full Gerzon Table 3 replication. The 311 out-of-bundle signatures (when all queried signatures resolve) are not 311 sandwich cases; no case-level `e1_outside_bundle` estimate is available.",
         "",
         "Reporting note for Lead: change Section 6 from “Two annotators labeled…” to a single-rater blind test–retest statement; call κ intra-rater. Keep `e1_ours_p/r` provisional and identify the W=4 single-rater sample frame. Do not present these as final W=8+graph detector population metrics.",
         "",
@@ -413,7 +562,7 @@ def create_report(detection: dict[str, Any], bam: dict[str, Any], step1: dict[st
         "",
         "## Evidence inputs / checksums",
         "",
-        table(["File (repo-relative)", "SHA-256"], [list(item) for item in sorted({**detection['source_hashes'], **bam['source_hashes'], rel(manifest): sha256_file(manifest)}.items())]),
+        table(["File (repo-relative)", "SHA-256"], [list(item) for item in sorted({**detection['source_hashes'], **scoped['pattern_source_hashes'], **bam['source_hashes'], rel(manifest): sha256_file(manifest), rel(HERE / "build_handoff_evidence.py"): sha256_file(HERE / "build_handoff_evidence.py")}.items())]),
         "",
         "## Remaining blockers / acceptance",
         "",
@@ -430,6 +579,7 @@ def main() -> int:
     RESULTS.mkdir(parents=True, exist_ok=True)
     step1 = verify_step1_jsonl()
     detection, step2_rows = audit_detection()
+    scoped = audit_scoped_detection_diagnostics()
     bam, step4_rows = audit_bam_results()
     replay_template_sha256 = create_replay_frontier_template()
     write_checksummed(RESULTS / "step2_e1_real.jsonl", jsonl_payload(step2_rows))
@@ -455,20 +605,22 @@ def main() -> int:
     mapper_report = read_json(mapper_json)
     mapper_report["dry_run_report_sha256"] = sha256_file(mapper_json)
 
-    report = create_report(detection, bam, step1, mapper_report, replay_template_sha256)
+    report = create_report(detection, bam, scoped, step1, mapper_report, replay_template_sha256)
     write_checksummed(HERE / "step2-4-5-codex-handoff.md", report.encode("utf-8"), replace=True)
     test_note = (
         "Python 3.11.9\n"
-        "detection: unittest discover -> 25 PASS\n"
-        "causal: unittest discover -> 9 PASS\n"
-        "replay: unittest discover -> 8 PASS\n"
+        "detection: python -m unittest discover -s research/solana/detection -p 'test*.py' -> 25 PASS\n"
+        "causal: python -m unittest discover -s research/solana/causal -p 'test*.py' -> 9 PASS\n"
+        "replay: python -m unittest discover -s research/solana/replay -p 'test*.py' -> 8 PASS\n"
         "Total: 42/42 focused tests PASS\n"
-        "py_compile: PASS (replay, causal, mapper modules)\n"
+        "py_compile: PASS (24 Python modules across detection, causal, replay, mapper, and evidence builder)\n"
         "No integration replay, CAR, RPC, HPC, or Parquet scan was run.\n"
     )
     write_checksummed(HERE / "focused-tests.txt", test_note.encode("utf-8"), replace=True)
     print(json.dumps({
         "step1": step1,
+        "scoped_pattern_rows": len(scoped["pattern_rows"]),
+        "scoped_concentration_rows": len(scoped["concentration_rows"]),
         "step2_rows": len(step2_rows),
         "step4_rows": len(step4_rows),
         "step5_rows": 0,

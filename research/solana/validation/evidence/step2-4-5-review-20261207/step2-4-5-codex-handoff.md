@@ -1,6 +1,6 @@
 # SolanaMEV Step 2 / 4 / 5 — Audit & Handoff
 
-**Generated:** 2026-12-07  **Source evidence commit:** `b17a918`  **Status:** PARTIAL / BLOCKED
+**Generated:** 2026-12-07  **Result source commit:** `b17a918`  **Supplemental audit baseline:** `671ed8b`  **Status:** PARTIAL / BLOCKED
 
 ## Executive result
 
@@ -35,7 +35,7 @@ No CAR/RPC/HPC/data collection ran. `values.tex` was read-only and its required 
 | e1_ours_n | UNMEASURED | — | Final W=8+graph detector run and deduplicated output case count are not available; W=4 candidate-pool counts are not a substitute. |
 | e1_ours_p | PROVISIONAL_SOLO | 73.3% | Recomputed 73.2938%; 769 definitive labels; solo Pass 1. |
 | e1_ours_r | PROVISIONAL_SOLO | 100.0% | Recomputed from the same weighted Pass-1 frame; zero sampled FN is not population recall proof. |
-| e1_outside_bundle | UNMEASURED | — | All M3-06 bundle membership rows are unknown in both current summary scopes; there is no valid known-membership denominator. |
+| e1_outside_bundle | UNMEASURED | — | No case-level bundle-membership denominator for the final detector population. A separate Tier-B signature-level reconciliation is bounded and cannot be interpreted as sandwich-case share. |
 | e1_share_cross | UNMEASURED | — | Only partial sampled-range heuristic pattern shares are measured; they are not validated labels and are not full-study estimates. |
 | e1_share_evasive | UNMEASURED | — | Only partial sampled-range heuristic pattern shares are measured; they are not validated labels and are not full-study estimates. |
 | e1_share_same | UNMEASURED | — | Only partial sampled-range heuristic pattern shares are measured; they are not validated labels and are not full-study estimates. |
@@ -45,6 +45,56 @@ No CAR/RPC/HPC/data collection ran. `values.tex` was read-only and its required 
 | e1_union_n | UNMEASURED | — | No aligned, deduplicated final union casebook or full-scope output. |
 | e1_union_p | UNMEASURED | — | No independent/adjudicated validation frame for the final detector union. |
 | e1_union_r | UNMEASURED | — | No full-scope negative sampling with independent/adjudicated labels for the final detector union. |
+
+### Scope-limited diagnostics (kept out of paper-key mapping)
+
+| Tier | W | Ranges | M3-02 records | H1 | H2 | H3 | Cross-slot-only | Strict candidates | Ambiguous |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| TIER_A | W=1 | 39 | 7107 | 5025 | 57 | 2025 | 4734 | 7 | 7100 |
+| TIER_A | W=2 | 39 | 11986 | 8115 | 133 | 3738 | 9613 | 17 | 11969 |
+| TIER_A | W=4 | 39 | 22034 | 13998 | 320 | 7716 | 19661 | 40 | 21994 |
+| TIER_B | W=1 | 546 | 3077 | 428 | 7 | 2642 | 1812 | 26 | 3051 |
+| TIER_B | W=2 | 546 | 5178 | 750 | 13 | 4415 | 3913 | 42 | 5136 |
+| TIER_B | W=4 | 546 | 9276 | 1458 | 29 | 7789 | 8011 | 63 | 9213 |
+| TIER_B | W=8 | 546 | 16919 | 2765 | 76 | 14078 | 15654 | 106 | 16813 |
+
+| Tier | W | H1+H2 % | H3 % | Cross-slot-only % | Strict candidate % | Ambiguous % |
+| --- | --- | --- | --- | --- | --- | --- |
+| TIER_A | W=1 | 71.51 | 28.49 | 66.61 | 0.098 | 99.90 |
+| TIER_A | W=2 | 68.81 | 31.19 | 80.20 | 0.142 | 99.86 |
+| TIER_A | W=4 | 64.98 | 35.02 | 89.23 | 0.182 | 99.82 |
+| TIER_B | W=1 | 14.14 | 85.86 | 58.89 | 0.845 | 99.16 |
+| TIER_B | W=2 | 14.74 | 85.26 | 75.57 | 0.811 | 99.19 |
+| TIER_B | W=4 | 16.03 | 83.97 | 86.36 | 0.679 | 99.32 |
+| TIER_B | W=8 | 16.79 | 83.21 | 92.52 | 0.627 | 99.37 |
+
+These counts and shares were independently re-aggregated from the retained per-range M3-02 summaries, with partition and source-hash checks. The denominator is reported detector records at each W, not adjudicated sandwich labels or unique cases. W windows can overlap; `cross_slot_only` also overlaps H1/H2/H3 by construction, so its percentage is descriptive and the columns must not be summed. They do not populate `e1_share_*` or `e1_ours_n`.
+
+| Tier | Entity unit | Candidate records | HHI (0–1) | Top-5 candidate-case share % |
+| --- | --- | --- | --- | --- |
+| TIER_A | wallet | 22034 | 0.006468 | 10.23 |
+| TIER_A | heuristic linked entity | 22034 | 0.635554 | 92.83 |
+| TIER_B | wallet | 13516 | 0.002828 | 3.34 |
+| TIER_B | heuristic linked entity | 13516 | 0.116822 | 74.30 |
+
+Concentration is shown at wallet and heuristic linked-entity levels to expose sensitivity to entity construction. Neither unit verifies real operator ownership, and the Top-5 denominator is candidate cases rather than victim losses; therefore `e1_hhi_op` and `e1_top5_op` remain UNMEASURED.
+
+| Tier | Leader-period rows | Periods | Anonymized leaders | Mean MEV rate | Maximum MEV rate | Unit / caveat |
+| --- | --- | --- | --- | --- | --- | --- |
+| TIER_A | 72 | 6 | 12 | 70.352 | 136.206 | mean MEV rate per 10,000 all swaps by anonymized leader-period cell; not a share of all sandwich events |
+| TIER_B | 60 | 5 | 12 | 291.250 | 1989.664 | mean MEV rate per 10,000 all swaps by anonymized leader-period cell; not a share of all sandwich events |
+
+Leader values are MEV rate per 10,000 all swaps in a 12-leader anonymized panel, not the share of network sandwiches; BAM labels are unknown. They do not populate `e1_leader_top`.
+
+| Bounded Jito reconciliation check | Observed |
+| --- | --- |
+| Tier-B scope | 109 clusters; epochs [741, 744, 746, 752, 775, 777, 790, 797]; 6934 slots; 139543 swaps |
+| Signature API coverage | 2504/2504 queried signatures resolved |
+| Bundle membership | 2193 in bundles; 311 outside at signature level only |
+| Bundle fetch / len-3 subset | 1380 unique bundles fetched; 11 len-3 fetched; 4 confirmed reference len-3 bundles |
+| Bounded detector reconciliation | M3-01 confirmed 4; detector union recovered 10 len-3 bundles |
+
+This is a bounded Tier-B reconciliation, not full Gerzon Table 3 replication. The 311 out-of-bundle signatures (when all queried signatures resolve) are not 311 sandwich cases; no case-level `e1_outside_bundle` estimate is available.
 
 Reporting note for Lead: change Section 6 from “Two annotators labeled…” to a single-rater blind test–retest statement; call κ intra-rater. Keep `e1_ours_p/r` provisional and identify the W=4 single-rater sample frame. Do not present these as final W=8+graph detector population metrics.
 
@@ -154,13 +204,19 @@ Focused tests: 42/42 PASS. They include exact CPMM checks, FBA crossing/state an
 | research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r1-resume4-20261114/manifest.json | 968c89c67290bdd4a94132373abb948e1578d46be3f6111819a59bd7697093da |
 | research/solana/data/real_hpc_tierb_bam/did_out/did_bam.csv | 2ae4466e7f29d81cf4b3c394c2092c78734ad1abd62ceebc83adf4a50543dea8 |
 | research/solana/data/real_hpc_tierb_bam/did_out/did_bam_m4_summary.json | 899760a95f2ffc4c5d08dc2e2492d989794d550f4c5678ab6a8a69e06906f015 |
+| research/solana/data/real_hpc_tierb_bam/m3-batch-summary.json | b6f849273830870e58fcf716056c58b3ab4495b2038dcffb133621897486c9d2 |
 | research/solana/data/real_hpc_tierb_bam/paper_csv/dose_slot.csv | 9ded505728ce8a7a77573ba870668e85b825ae2b7a740b3ca29f4cdde96f2cbc |
 | research/solana/data/real_hpc_tierb_bam/paper_csv/event_alpenglow.csv | 77e4f88fd5b641d2071258ae6147fa2622c293a929a07c9c1fa586454899ff49 |
+| research/solana/data/real_hpc_tierb_bam/paper_csv/leader_heat.csv | 1271407ceb1ec43a373b15004b0b8114ca48252fef6d00241892f5b7d710be4d |
 | research/solana/data/real_kaggle_nb2_v6/m3_m6_out/labels_manual.csv | 6caa1c45ced3c9eea08c26ef9f2a212738fe362a576e4c79fd68d17358c71e20 |
 | research/solana/data/real_kaggle_nb2_v6/m3_m6_out/labels_manual_pass2_blind.csv | 8e6b1b4c77ab6dc8d5b281603ae6895e35bcd228218edc564194398de797528f |
+| research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json | 27beeb05697db322ff8662e15da8f432b22a9cc4dafc979018b11d0c2c1e7840 |
 | research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3_04_05_validation_report.json | 9175c6de1978c8c04ea1ffaef28050537b103ad6ff1ca302912f511ef11a60b9 |
 | research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3_e1_breakdown.json | 077d4cf32fdcd4b4097e69e893f47beb3b24ee9a694c12ce991d31545363f372 |
+| research/solana/data/real_kaggle_nb2_v6/m3_m6_out/paper_csv/leader_heat.csv | a495a0811f95f6a58c0a3dd3a9c6a79a8da986e266f96f113a69fb57f7c2210d |
+| research/solana/data/step1_validation_out/imc2025_tierb_jito_reconciliation.json | 1bc2491253b9108785513ea3d06f23953d729c594d0202d5743d918efd37fa81 |
 | research/solana/detection/evidence/m3-04-kappa-summary-20261207.json | 267c1b51973e9d05e6b6ce19cdcd9fae8fb838a57d61ac865d10ea1f2bc19849 |
+| research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py | 79a680854243cdb74f926065fd5ac1eca18ac2efff663c9836f63c103e4b4aa6 |
 
 ## Remaining blockers / acceptance
 
