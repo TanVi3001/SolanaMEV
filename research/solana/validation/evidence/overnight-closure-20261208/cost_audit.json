@@ -1,0 +1,92 @@
+{
+  "audit_id": "overnight-closure-20261208-cost-audit",
+  "scope": "offline metadata/result audit only",
+  "entries": [
+    {
+      "key": "cost_detect_h",
+      "status": "UNMEASURED",
+      "value": null,
+      "reason": "No complete detector-stage wall-clock record with start/end and named scope was retained."
+    },
+    {
+      "key": "cost_fetch_h",
+      "status": "UNMEASURED",
+      "value": null,
+      "reason": "The retained compute-budget note is approximate and lacks a reconciled per-job wall-clock manifest for the full fetch scope."
+    },
+    {
+      "key": "cost_fp_1g_h",
+      "status": "UNMEASURED",
+      "value": null,
+      "reason": "No matching 1g.18gb training run for the same models, splits, seeds, and dataset is present."
+    },
+    {
+      "key": "cost_fp_2g_h",
+      "status": "MEASURED",
+      "value": 7.9435,
+      "unit": "GPU-hours",
+      "evidence": "research/solana/data/real_hpc_m5_v3/table4_fingerprint_results.json"
+    },
+    {
+      "key": "cost_fp_cpu_h",
+      "status": "UNMEASURED",
+      "value": null,
+      "reason": "No CPU run with the same Table VI workload and protocol is present."
+    },
+    {
+      "key": "cost_graph_h",
+      "status": "UNMEASURED",
+      "value": null,
+      "reason": "No isolated graph-construction timing with a defined dataset scope is retained."
+    },
+    {
+      "key": "cost_peak_ram",
+      "status": "UNMEASURED",
+      "value": null,
+      "reason": "M5 reports peak GPU VRAM, not host peak RAM; no complete host-RAM monitor log is present."
+    },
+    {
+      "key": "cost_total_days",
+      "status": "UNMEASURED",
+      "value": null,
+      "reason": "No end-to-end CPU-only wall-clock ledger covers all pipeline stages."
+    },
+    {
+      "key": "cost_total_days_gpu",
+      "status": "UNMEASURED",
+      "value": null,
+      "reason": "The 7.9435 GPU-hours is only M5 training; no end-to-end CPU+GPU study ledger is present."
+    },
+    {
+      "key": "cost_causal_h",
+      "status": "CONFLICT_UNMEASURED",
+      "value": null,
+      "observations": {
+        "approved_jsonl_hours": 1.13,
+        "closure_elapsed_seconds": 871.07,
+        "closure_elapsed_hours": 0.24196389
+      },
+      "reason": "Same closure run labels, but JSONL and closure elapsed values describe unreconciled scopes; do not select either as the paper runtime."
+    },
+    {
+      "key": "cost_replay_h",
+      "status": "CONFLICT_UNMEASURED",
+      "value": null,
+      "observations": {
+        "approved_jsonl_hours": 0.2422,
+        "closure_elapsed_seconds": 0.38,
+        "closure_elapsed_hours": 0.00010556,
+        "closure_cost_hours": 0.0001
+      },
+      "reason": "Approved JSONL (0.2422 h) conflicts with closure replay_elapsed (0.38 s; approximately 0.00010556 h). Scope is unreconciled."
+    }
+  ],
+  "m5_compute_budget": {
+    "elapsed_seconds": 28596.46,
+    "cost_fp_gpu_h": 7.9435,
+    "peak_vram_mb": 6193.52,
+    "param_budget_cap": 5000000
+  },
+  "m5_source_sha256": "411d7c1301b8cb6e9d26bd21f7456e67704842972b52fc8f82108e24dac52482",
+  "no_values_tex_write": true
+}

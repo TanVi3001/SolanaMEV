@@ -1,0 +1,17 @@
+{"key":"cost_fp_2g_h","value":"7.94","run":"m5-j4-gpu-trainer-v3.1.0-job307834","commit":"31cbe7b236f52f33cc2c8b03889f6039a9d7593c","machine":"HPC-UIT NVIDIA H200 MIG 2g.35gb"}
+{"key":"fp_hgt_f1","value":"62.8","run":"m5-j4-gpu-trainer-v3.1.0-job307834","commit":"31cbe7b236f52f33cc2c8b03889f6039a9d7593c","machine":"HPC-UIT NVIDIA H200 MIG 2g.35gb"}
+{"key":"fp_hgt_in","value":"0.270","run":"m5-j4-gpu-trainer-v3.1.0-job307834","commit":"31cbe7b236f52f33cc2c8b03889f6039a9d7593c","machine":"HPC-UIT NVIDIA H200 MIG 2g.35gb"}
+{"key":"fp_hgt_ood","value":"0.287","run":"m5-j4-gpu-trainer-v3.1.0-job307834","commit":"31cbe7b236f52f33cc2c8b03889f6039a9d7593c","machine":"HPC-UIT NVIDIA H200 MIG 2g.35gb"}
+{"key":"fp_hgt_unseen","value":"14.8","run":"m5-j4-gpu-trainer-v3.1.0-job307834","commit":"31cbe7b236f52f33cc2c8b03889f6039a9d7593c","machine":"HPC-UIT NVIDIA H200 MIG 2g.35gb"}
+{"key":"fp_ours_f1","value":"63.9","run":"m5-j4-gpu-trainer-v3.1.0-job307834","commit":"31cbe7b236f52f33cc2c8b03889f6039a9d7593c","machine":"HPC-UIT NVIDIA H200 MIG 2g.35gb"}
+{"key":"fp_ours_in","value":"0.296","run":"m5-j4-gpu-trainer-v3.1.0-job307834","commit":"31cbe7b236f52f33cc2c8b03889f6039a9d7593c","machine":"HPC-UIT NVIDIA H200 MIG 2g.35gb"}
+{"key":"fp_ours_ood","value":"0.305","run":"m5-j4-gpu-trainer-v3.1.0-job307834","commit":"31cbe7b236f52f33cc2c8b03889f6039a9d7593c","machine":"HPC-UIT NVIDIA H200 MIG 2g.35gb"}
+{"key":"fp_ours_unseen","value":"23.1","run":"m5-j4-gpu-trainer-v3.1.0-job307834","commit":"31cbe7b236f52f33cc2c8b03889f6039a9d7593c","machine":"HPC-UIT NVIDIA H200 MIG 2g.35gb"}
+{"key":"fp_seq_f1","value":"62.7","run":"m5-j4-gpu-trainer-v3.1.0-job307834","commit":"31cbe7b236f52f33cc2c8b03889f6039a9d7593c","machine":"HPC-UIT NVIDIA H200 MIG 2g.35gb"}
+{"key":"fp_seq_in","value":"0.243","run":"m5-j4-gpu-trainer-v3.1.0-job307834","commit":"31cbe7b236f52f33cc2c8b03889f6039a9d7593c","machine":"HPC-UIT NVIDIA H200 MIG 2g.35gb"}
+{"key":"fp_seq_ood","value":"0.230","run":"m5-j4-gpu-trainer-v3.1.0-job307834","commit":"31cbe7b236f52f33cc2c8b03889f6039a9d7593c","machine":"HPC-UIT NVIDIA H200 MIG 2g.35gb"}
+{"key":"fp_seq_unseen","value":"36.7","run":"m5-j4-gpu-trainer-v3.1.0-job307834","commit":"31cbe7b236f52f33cc2c8b03889f6039a9d7593c","machine":"HPC-UIT NVIDIA H200 MIG 2g.35gb"}
+{"key":"fp_xgb_f1","value":"61.7","run":"m5-j4-gpu-trainer-v3.1.0-job307834","commit":"31cbe7b236f52f33cc2c8b03889f6039a9d7593c","machine":"HPC-UIT NVIDIA H200 MIG 2g.35gb"}
+{"key":"fp_xgb_in","value":"0.220","run":"m5-j4-gpu-trainer-v3.1.0-job307834","commit":"31cbe7b236f52f33cc2c8b03889f6039a9d7593c","machine":"HPC-UIT NVIDIA H200 MIG 2g.35gb"}
+{"key":"fp_xgb_ood","value":"0.226","run":"m5-j4-gpu-trainer-v3.1.0-job307834","commit":"31cbe7b236f52f33cc2c8b03889f6039a9d7593c","machine":"HPC-UIT NVIDIA H200 MIG 2g.35gb"}
+{"key":"fp_xgb_unseen","value":"6.2","run":"m5-j4-gpu-trainer-v3.1.0-job307834","commit":"31cbe7b236f52f33cc2c8b03889f6039a9d7593c","machine":"HPC-UIT NVIDIA H200 MIG 2g.35gb"}

@@ -1,0 +1,436 @@
+{
+  "audit_id": "overnight-closure-20261208",
+  "scope": "offline CSV/hash/schema/agreement audit; no network or dataset scans",
+  "sources": {
+    "pass2_blind": {
+      "path": "research/solana/detection/evidence/m3-04-manual-labels-pass2-blind-100-20261207.csv",
+      "sha256": "8e6b1b4c77ab6dc8d5b281603ae6895e35bcd228218edc564194398de797528f",
+      "bytes": 32804,
+      "rows": 100,
+      "utf8_bom": false,
+      "fields": [
+        "sample_id",
+        "epoch",
+        "slot",
+        "frontrun_sig",
+        "victim_sig",
+        "backrun_sig",
+        "pool",
+        "base_mint",
+        "target_mint",
+        "annotator_vi_pass2_label",
+        "annotator_vi_pass2_reason"
+      ],
+      "label_counts": {
+        "ambiguous": 19,
+        "insufficient_evidence": 4,
+        "negative": 57,
+        "positive": 20
+      },
+      "nonempty_reason_count": 19,
+      "empty_reason_count": 81
+    },
+    "codex_review": {
+      "path": "research/solana/validation/evidence/overnight-closure-20261208/input_codex_review_3class_100_20261208.csv",
+      "original_source_path": "research/solana/detection/evidence/m3-04-manual-labels-codex-review-3class-100-20261208.csv",
+      "sha256": "f24d6be1d2565ef5aa0f47c000b380fccebe4bc3b5b8238e439fa46ed302cadb",
+      "bytes": 42349,
+      "rows": 100,
+      "utf8_bom": true,
+      "fields": [
+        "sample_id",
+        "epoch",
+        "slot",
+        "frontrun_sig",
+        "victim_sig",
+        "backrun_sig",
+        "pool",
+        "base_mint",
+        "target_mint",
+        "label",
+        "reason"
+      ],
+      "label_counts": {
+        "ambiguous": 11,
+        "negative": 63,
+        "positive": 26
+      },
+      "nonempty_reason_count": 100,
+      "empty_reason_count": 0
+    },
+    "pass1": {
+      "path": "research/solana/detection/evidence/m3-04-manual-labels-pass1-1000-20261206.csv",
+      "sha256": "6caa1c45ced3c9eea08c26ef9f2a212738fe362a576e4c79fd68d17358c71e20",
+      "bytes": 432858,
+      "rows": 1000,
+      "utf8_bom": false,
+      "fields": [
+        "sample_id",
+        "epoch",
+        "slot",
+        "frontrun_sig",
+        "victim_sig",
+        "backrun_sig",
+        "pool",
+        "base_mint",
+        "target_mint",
+        "stratum",
+        "sampling_weight",
+        "detector_flag",
+        "assigned_annotators",
+        "is_cross_check",
+        "annotator_vi_label",
+        "annotator_vi_reason",
+        "annotator_duy_label",
+        "annotator_duy_reason",
+        "adjudicated_label",
+        "adjudication_note"
+      ],
+      "label_counts": {
+        "ambiguous": 160,
+        "insufficient_evidence": 71,
+        "negative": 522,
+        "positive": 247
+      },
+      "nonempty_reason_count": 705,
+      "empty_reason_count": 295
+    }
+  },
+  "row_and_id_checks": {
+    "pass2_rows_expected_100": true,
+    "codex_review_rows_expected_100": true,
+    "matching_ids": 100,
+    "exact_pass2_codex_id_set_match": true,
+    "pass1_covers_all_100_ids": true,
+    "valid_label_sets": true,
+    "metadata_mismatch_count": 0,
+    "metadata_mismatches": []
+  },
+  "agreement": {
+    "pass2_vs_codex_review_4class": {
+      "n": 100,
+      "labels_order": [
+        "positive",
+        "negative",
+        "ambiguous",
+        "insufficient_evidence"
+      ],
+      "agreement": 0.86,
+      "agreement_pct": 86.0,
+      "cohens_kappa": 0.7535211267605633,
+      "cohens_kappa_2dp": "0.75",
+      "confusion_matrix_rows_left_cols_right": [
+        [
+          20,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          55,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          11,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0
+        ]
+      ]
+    },
+    "pass2_vs_codex_review_3class_insufficient_collapsed_to_ambiguous": {
+      "n": 100,
+      "labels_order": [
+        "positive",
+        "negative",
+        "ambiguous"
+      ],
+      "agreement": 0.86,
+      "agreement_pct": 86.0,
+      "cohens_kappa": 0.751596877217885,
+      "cohens_kappa_2dp": "0.75",
+      "confusion_matrix_rows_left_cols_right": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          2,
+          55,
+          0
+        ],
+        [
+          4,
+          8,
+          11
+        ]
+      ]
+    },
+    "pass1_vi_vs_codex_review_3class_insufficient_collapsed_to_ambiguous": {
+      "n": 100,
+      "labels_order": [
+        "positive",
+        "negative",
+        "ambiguous"
+      ],
+      "agreement": 0.91,
+      "agreement_pct": 91.0,
+      "cohens_kappa": 0.8411297440423655,
+      "cohens_kappa_2dp": "0.84",
+      "confusion_matrix_rows_left_cols_right": [
+        [
+          25,
+          0,
+          0
+        ],
+        [
+          0,
+          55,
+          0
+        ],
+        [
+          1,
+          8,
+          11
+        ]
+      ]
+    },
+    "disagreement_count_pass2_vs_codex_review": 14,
+    "disagreements": [
+      {
+        "sample_id": "M304-0001",
+        "epoch": "1024",
+        "slot": "442376531",
+        "pass2_label": "ambiguous",
+        "codex_review_label": "negative",
+        "pass2_reason": "",
+        "codex_review_reason": "Một chân báo OTHER hoặc thiếu biến động base-target, nên không xác nhận được swap trên cùng cặp."
+      },
+      {
+        "sample_id": "M304-0002",
+        "epoch": "1023",
+        "slot": "442366133",
+        "pass2_label": "insufficient_evidence",
+        "codex_review_label": "negative",
+        "pass2_reason": "",
+        "codex_review_reason": "Quét toàn slot không thấy chân front cùng chiều và backrun đảo chiều do cùng ví quanh victim."
+      },
+      {
+        "sample_id": "M304-0004",
+        "epoch": "1023",
+        "slot": "442366197",
+        "pass2_label": "insufficient_evidence",
+        "codex_review_label": "negative",
+        "pass2_reason": "",
+        "codex_review_reason": "Quét toàn slot không thấy chân front cùng chiều và backrun đảo chiều do cùng ví quanh victim."
+      },
+      {
+        "sample_id": "M304-0010",
+        "epoch": "1023",
+        "slot": "442158264",
+        "pass2_label": "ambiguous",
+        "codex_review_label": "negative",
+        "pass2_reason": "",
+        "codex_review_reason": "Một chân báo OTHER hoặc thiếu biến động base-target, nên không xác nhận được swap trên cùng cặp."
+      },
+      {
+        "sample_id": "M304-0019",
+        "epoch": "1020",
+        "slot": "440648226",
+        "pass2_label": "ambiguous",
+        "codex_review_label": "positive",
+        "pass2_reason": "Cùng signer và đủ cấu trúc hướng, nhưng tỷ lệ back/front 93.28% thấp hơn ngưỡng gần 100%.",
+        "codex_review_reason": "F/V cùng mua target; cùng signer bán lại target sau victim trong 2-slot window, lượng gần khớp và net base dương."
+      },
+      {
+        "sample_id": "M304-0035",
+        "epoch": "1023",
+        "slot": "442366169",
+        "pass2_label": "insufficient_evidence",
+        "codex_review_label": "negative",
+        "pass2_reason": "",
+        "codex_review_reason": "Quét toàn slot không thấy chân front cùng chiều và backrun đảo chiều do cùng ví quanh victim."
+      },
+      {
+        "sample_id": "M304-0036",
+        "epoch": "1052",
+        "slot": "454892331",
+        "pass2_label": "ambiguous",
+        "codex_review_label": "negative",
+        "pass2_reason": "Front và back đều OTHER, chưa xác định được chiều/khối lượng token để kết luận.",
+        "codex_review_reason": "Luồng pool cho thấy frontrun bán target, victim mua target và backrun mua tiếp; không có chiều kẹp."
+      },
+      {
+        "sample_id": "M304-0052",
+        "epoch": "1023",
+        "slot": "442366093",
+        "pass2_label": "insufficient_evidence",
+        "codex_review_label": "negative",
+        "pass2_reason": "",
+        "codex_review_reason": "Quét toàn slot không thấy chân front cùng chiều và backrun đảo chiều do cùng ví quanh victim."
+      },
+      {
+        "sample_id": "M304-0054",
+        "epoch": "1037",
+        "slot": "448201929",
+        "pass2_label": "negative",
+        "codex_review_label": "positive",
+        "pass2_reason": "",
+        "codex_review_reason": "F/V cùng mua target; cùng signer bán lại target sau victim trong 4-slot window, lượng gần khớp và net base dương."
+      },
+      {
+        "sample_id": "M304-0058",
+        "epoch": "1037",
+        "slot": "448200683",
+        "pass2_label": "negative",
+        "codex_review_label": "positive",
+        "pass2_reason": "Tỷ lệ back/front chỉ 55%, lệch quá xa để xác nhận đóng vị thế tương ứng.",
+        "codex_review_reason": "F/V cùng mua target; cùng signer bán lại target sau victim trong 4-slot window, lượng gần khớp và net base dương."
+      },
+      {
+        "sample_id": "M304-0069",
+        "epoch": "1064",
+        "slot": "459650032",
+        "pass2_label": "ambiguous",
+        "codex_review_label": "positive",
+        "pass2_reason": "",
+        "codex_review_reason": "F/V cùng mua target; cùng signer bán lại target sau victim trong 3-slot window, lượng gần khớp và net base dương."
+      },
+      {
+        "sample_id": "M304-0077",
+        "epoch": "1023",
+        "slot": "442366159",
+        "pass2_label": "ambiguous",
+        "codex_review_label": "negative",
+        "pass2_reason": "",
+        "codex_review_reason": "Quét toàn slot không thấy chân front cùng chiều và backrun đảo chiều do cùng ví quanh victim."
+      },
+      {
+        "sample_id": "M304-0087",
+        "epoch": "1037",
+        "slot": "447991754",
+        "pass2_label": "ambiguous",
+        "codex_review_label": "positive",
+        "pass2_reason": "",
+        "codex_review_reason": "F/V cùng mua target; cùng signer bán lại target sau victim trong 2-slot window, lượng gần khớp và net base dương."
+      },
+      {
+        "sample_id": "M304-0093",
+        "epoch": "1023",
+        "slot": "442367494",
+        "pass2_label": "ambiguous",
+        "codex_review_label": "positive",
+        "pass2_reason": "",
+        "codex_review_reason": "F/V cùng mua target; cùng signer bán lại target sau victim trong 4-slot window, lượng gần khớp và net base dương."
+      }
+    ]
+  },
+  "e0_kappa_record": {
+    "record": {
+      "key": "e0_kappa",
+      "value": "0.75",
+      "run": "inter-rater-20261208",
+      "commit": "b17a918",
+      "machine": "LAPTOP-40H784NV"
+    },
+    "approved_schema_fields": [
+      "key",
+      "value",
+      "run",
+      "commit",
+      "machine"
+    ],
+    "schema_issues": [],
+    "value_matches_recomputed_4class_rounding": true,
+    "commit_resolves_in_local_git": true,
+    "machine_matches_current_host": true,
+    "interpretation": "Descriptive agreement between Pass 2 and a Codex-review label set; this is not independent human-human inter-rater reliability and does not support the manuscript's 1,000-case/two-human-annotator sentence."
+  },
+  "pending_e1_keys": [
+    {
+      "key": "e1_heim_n",
+      "status": "UNMEASURED",
+      "reason": "No separately implemented and deduplicated Heimbach baseline output is present; H3/cross-slot heuristic counts are not equivalent to its benchmark count."
+    },
+    {
+      "key": "e1_heim_p",
+      "status": "UNMEASURED",
+      "reason": "Separate Heimbach baseline precision is not available."
+    },
+    {
+      "key": "e1_heim_r",
+      "status": "UNMEASURED",
+      "reason": "Separate Heimbach baseline recall is not available."
+    },
+    {
+      "key": "e1_heim_loss",
+      "status": "UNMEASURED",
+      "reason": "No comparable baseline loss estimate."
+    },
+    {
+      "key": "e1_imc_n",
+      "status": "UNMEASURED_FOR_TABLE3",
+      "reason": "The bounded 4-bundle reconciliation is not the full benchmark sample/Table 3 population."
+    },
+    {
+      "key": "e1_imc_p",
+      "status": "UNMEASURED",
+      "reason": "No labeled negative/positive denominator supports benchmark precision."
+    },
+    {
+      "key": "e1_imc_r",
+      "status": "UNMEASURED_FOR_POPULATION",
+      "reason": "100% is conditional recovery of 4 confirmed len-3 reference bundles in a narrow Tier-B 2025 query scope; it is not population recall."
+    },
+    {
+      "key": "e1_imc_loss",
+      "status": "UNMEASURED",
+      "reason": "No independently validated victim-loss prices/amounts for the benchmark comparison."
+    },
+    {
+      "key": "e1_union_n",
+      "status": "UNMEASURED",
+      "reason": "No aligned, deduplicated final union casebook or full-scope output."
+    },
+    {
+      "key": "e1_union_p",
+      "status": "UNMEASURED",
+      "reason": "No independent/adjudicated validation frame for the final detector union."
+    },
+    {
+      "key": "e1_union_r",
+      "status": "UNMEASURED",
+      "reason": "No full-scope negative sampling with independent/adjudicated labels for the final detector union."
+    },
+    {
+      "key": "e1_union_loss",
+      "status": "UNMEASURED",
+      "reason": "No validated USD loss estimates for a final union output."
+    },
+    {
+      "key": "e1_ours_loss",
+      "status": "UNMEASURED",
+      "reason": "No complete token-denominated victim loss joined to a sourced USD price feed."
+    },
+    {
+      "key": "e1_snipe_first",
+      "status": "UNMEASURED",
+      "reason": "No launchpad first-slot sniper detector output; zeroes in M4 dose CSV are not an observed launchpad study."
+    }
+  ],
+  "e1_ours_p_r_caveat": "Existing step1-step2 audit marks e1_ours_p/r MEASURED_PROVISIONAL from single-rater Pass 1, paper_mapping_eligible=false; not independent/adjudicated ground truth.",
+  "limitations": [
+    "The Codex-review CSV is not evidence of a second independent human reviewer.",
+    "The comparison covers only 100 blind items, not all 1,000 Pass-1 cases.",
+    "Disagreement reasons are preserved as supplied; no adjudication was performed."
+  ]
+}

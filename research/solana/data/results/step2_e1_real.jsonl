@@ -1,4 +1,4 @@
-{"key":"e0_kappa","value":"0.80","run":"step245-audit-20261207-b17a918","commit":"b17a918","machine":"LAPTOP-40H784NV"}
+{"key":"e0_kappa","value":"0.75","run":"inter-rater-20261208","commit":"b17a918","machine":"LAPTOP-40H784NV"}
 {"key":"e1_ours_p","value":"73.3","run":"step245-audit-20261207-b17a918","commit":"b17a918","machine":"LAPTOP-40H784NV"}
 {"key":"e1_ours_r","value":"100.0","run":"step245-audit-20261207-b17a918","commit":"b17a918","machine":"LAPTOP-40H784NV"}
 {"key":"e1_ours_n","value":"6,456","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}

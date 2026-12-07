@@ -6,4 +6,5 @@
 *.sif binary
 *.parquet binary
 *.car binary
+research/solana/validation/evidence/overnight-closure-20261208/input_codex_review_3class_100_20261208.csv -text
 *.gz binary

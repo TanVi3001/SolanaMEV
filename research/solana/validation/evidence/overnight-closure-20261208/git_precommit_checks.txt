@@ -1,0 +1,96 @@
+Snapshot before staging this log (current HEAD):
+b0b54753b095a95a683b3b30c36ca77500220418
+
+[git status --short]
+M  .gitattributes
+M  research/solana/VERSIONS.md
+M  research/solana/data/results/step2_e1_real.jsonl
+M  research/solana/data/results/step2_e1_real.jsonl.sha256
+A  research/solana/data/results/step3_m5_real.jsonl
+A  research/solana/data/results/step3_m5_real.jsonl.sha256
+M  research/solana/jobs/build_paper_values.py
+A  research/solana/jobs/ingest_m5_v310_results.py
+A  research/solana/jobs/test_build_paper_values_m5.py
+A  research/solana/validation/evidence/overnight-closure-20261208/build_closure_reports.py
+A  research/solana/validation/evidence/overnight-closure-20261208/cost_audit.json
+A  research/solana/validation/evidence/overnight-closure-20261208/cost_audit.json.sha256
+A  research/solana/validation/evidence/overnight-closure-20261208/cost_audit.md
+A  research/solana/validation/evidence/overnight-closure-20261208/cost_audit.md.sha256
+A  research/solana/validation/evidence/overnight-closure-20261208/demo_render_execution.txt
+A  research/solana/validation/evidence/overnight-closure-20261208/demo_render_execution.txt.sha256
+A  research/solana/validation/evidence/overnight-closure-20261208/demo_tex_validation.json
+A  research/solana/validation/evidence/overnight-closure-20261208/demo_tex_validation.json.sha256
+A  research/solana/validation/evidence/overnight-closure-20261208/final_validation.txt
+A  research/solana/validation/evidence/overnight-closure-20261208/final_validation.txt.sha256
+A  research/solana/validation/evidence/overnight-closure-20261208/git_precommit_checks.txt
+A  research/solana/validation/evidence/overnight-closure-20261208/git_precommit_checks.txt.sha256
+A  research/solana/validation/evidence/overnight-closure-20261208/input_codex_review_3class_100_20261208.csv
+A  research/solana/validation/evidence/overnight-closure-20261208/m5_checkpoint_independent_check.json
+A  research/solana/validation/evidence/overnight-closure-20261208/m5_checkpoint_independent_check.json.sha256
+A  research/solana/validation/evidence/overnight-closure-20261208/m5_checkpoint_independent_check.md
+A  research/solana/validation/evidence/overnight-closure-20261208/m5_checkpoint_independent_check.md.sha256
+A  research/solana/validation/evidence/overnight-closure-20261208/m5_checkpoint_independent_check.py
+A  research/solana/validation/evidence/overnight-closure-20261208/m5_v310_ingestion_audit.json
+A  research/solana/validation/evidence/overnight-closure-20261208/m5_v310_ingestion_audit.json.sha256
+A  research/solana/validation/evidence/overnight-closure-20261208/mapper_dry_run_after_m5.json
+A  research/solana/validation/evidence/overnight-closure-20261208/mapper_dry_run_after_m5.json.sha256
+A  research/solana/validation/evidence/overnight-closure-20261208/mapper_dry_run_before_m5.json
+A  research/solana/validation/evidence/overnight-closure-20261208/mapper_dry_run_before_m5.json.sha256
+A  research/solana/validation/evidence/overnight-closure-20261208/mapper_dry_run_execution.txt
+A  research/solana/validation/evidence/overnight-closure-20261208/mapper_dry_run_execution.txt.sha256
+A  research/solana/validation/evidence/overnight-closure-20261208/notion_latex_results_page.md
+A  research/solana/validation/evidence/overnight-closure-20261208/notion_latex_results_page.md.sha256
+A  research/solana/validation/evidence/overnight-closure-20261208/notion_sync.json
+A  research/solana/validation/evidence/overnight-closure-20261208/notion_sync.json.sha256
+A  research/solana/validation/evidence/overnight-closure-20261208/py_compile_results.txt
+A  research/solana/validation/evidence/overnight-closure-20261208/py_compile_results.txt.sha256
+A  research/solana/validation/evidence/overnight-closure-20261208/render_demo_from_verified_artifacts.py
+A  research/solana/validation/evidence/overnight-closure-20261208/step2_inter_rater_audit.json
+A  research/solana/validation/evidence/overnight-closure-20261208/step2_inter_rater_audit.json.sha256
+A  research/solana/validation/evidence/overnight-closure-20261208/step2_inter_rater_audit.md
+A  research/solana/validation/evidence/overnight-closure-20261208/step2_inter_rater_audit.md.sha256
+A  research/solana/validation/evidence/overnight-closure-20261208/step2_inter_rater_audit.py
+A  research/solana/validation/evidence/overnight-closure-20261208/test_results.txt
+A  research/solana/validation/evidence/overnight-closure-20261208/test_results.txt.sha256
+ M research/solana/validation/evidence/step2-4-5-review-20261207/mapper_dry_run_after_step245.json
+ M research/solana/validation/evidence/step2-4-5-review-20261207/mapper_dry_run_after_step245.json.sha256
+?? research/solana/data/analysis/
+?? research/solana/data/real_hpc_m5_v3/
+?? research/solana/data/real_hpc_tierb_bam/
+?? research/solana/data/real_kaggle_nb2_v6/
+?? research/solana/data/real_kaggle_nb3_v10/
+?? research/solana/data/real_kaggle_nb3_v9/
+?? research/solana/data/results/step1_step2_mapper_dry_run.json
+?? research/solana/data/results/step1_step2_mapper_dry_run.json.sha256
+?? research/solana/data/step1_validation_out/
+?? research/solana/detection/evidence/m3-04-manual-labels-codex-review-3class-100-20261208.csv
+?? research/solana/pipeline/alpenglow_pre_post_qc.py
+?? research/solana/pipeline/evidence/m2-drive-storage/drive_storage_probe_result_v1.json
+?? research/solana/validation/evidence/overnight-closure-20261208/gdrive_backup_manifest.json
+?? research/solana/validation/evidence/overnight-closure-20261208/gdrive_backup_manifest.json.sha256
+?? research/solana/validation/evidence/overnight-closure-20261208/gdrive_backup_manifest.md
+?? research/solana/validation/evidence/overnight-closure-20261208/gdrive_backup_manifest.md.sha256
+?? research/solana/validation/s05-cpu-smoke-20261116.sbatch
+?? research/solana/validation/s05-cpu-smoke-20261116.sbatch.sha256
+?? research/solana/validation/s05-hpc-followup-20261116.json
+?? research/solana/validation/s05-hpc-followup-20261116.json.sha256
+?? research/solana/validation/s05-hpc-followup-20261116.md
+?? research/solana/validation/s05-hpc-followup-20261116.md.sha256
+?? research/solana/validation/s05-hpc-readonly-followup.sh
+?? research/solana/validation/s05-hpc-readonly-followup.sh.sha256
+?? research/solana/validation/s05-mig-smoke-20261117.sbatch
+?? research/solana/validation/s05-mig-smoke-20261117.sbatch.sha256
+?? research/solana/validation/s05-submit-cpu-smoke-once-20261116.sh
+?? research/solana/validation/s05-submit-cpu-smoke-once-20261116.sh.sha256
+?? research/solana/validation/s05-submit-mig-smoke-once-20261117.sh
+?? research/solana/validation/s05-submit-mig-smoke-once-20261117.sh.sha256
+
+[git diff --check]
+warning: in the working copy of 'research/solana/validation/evidence/step2-4-5-review-20261207/mapper_dry_run_after_step245.json.sha256', CRLF will be replaced by LF the next time Git touches it
+
+exit_code=0
+[git diff --cached --check]
+
+exit_code=0
+
+Scope notes: only selected closure code/results/evidence and a narrow .gitattributes rule are staged. Unrelated user changes, raw/bulk data, and HPC scripts are intentionally left unstaged. Google Drive manifest and final handoff will be finalized in a second local commit after the implementation commit.

@@ -1,0 +1,10 @@
+Offline closure final validation (2026-12-08)
+Unit tests: 56 passed in 1.38s; full command and runtime recorded in test_results.txt.
+Python syntax: Python 3.11.9; seven modified/created Python files compile; see py_compile_results.txt.
+Mapper: 129/165 mapped; 36 pending; values_tex_unchanged=True; mapper report SHA-256=d530b87db7ade770c4c6ef01a290509cb88d5acdae7c216a7dd3d45391d2cdad.
+Paper values.tex SHA-256: 5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55; required immutable SHA: 5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55.
+Demo: 28 M5 rows; 100 mapped macros; 39 unmeasured; pdflatex unavailable; braces/environments/references passed.
+CLAIM-DEPENDS source lines=9; report audit rows=9.
+Notion child updated: https://app.notion.com/p/42f96678cf8c8186bb9cdc234b2107e1?pvs=204; local report SHA matches sync record=True.
+Manifest generator checked for consistent item counts; final handoff will be added before manifest is regenerated.
+No values.tex write, external network, HPC job, RPC/CAR/Parquet scan, or retraining was performed.

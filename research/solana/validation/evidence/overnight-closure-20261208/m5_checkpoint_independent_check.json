@@ -1,0 +1,638 @@
+{
+  "status": "PASS",
+  "scope": "offline recomputation from saved raw seed rows; no training or external access",
+  "trainer_version": "m5-j4-gpu-trainer-v3.1.0",
+  "result_json": {
+    "path": "research/solana/data/real_hpc_m5_v3/table4_fingerprint_results.json",
+    "sha256": "411d7c1301b8cb6e9d26bd21f7456e67704842972b52fc8f82108e24dac52482"
+  },
+  "checkpoint": {
+    "path": "research/solana/data/real_hpc_m5_v3/m5_v3_checkpoint.json",
+    "sha256": "d7d381e2994f05f9ad9f2e9d09f8537097c1181463153d1856768d78a8d0bd64"
+  },
+  "models": [
+    "GBDT",
+    "GAT",
+    "R_GCN",
+    "HGT_SeqTransformer",
+    "HGT_no_pool",
+    "HGT_no_seq",
+    "Seq_only"
+  ],
+  "split_count": 4,
+  "summary_row_count": 28,
+  "seed_rows_per_model_split": 5,
+  "all_published_means_and_auprc_intervals_match": true,
+  "best_auprc_model_by_split": {
+    "in_distribution_temporal": "HGT_SeqTransformer",
+    "ood_before_after_protocol_upgrade": "HGT_SeqTransformer",
+    "ood_leave_one_pattern_out": "HGT_SeqTransformer",
+    "ood_multi_wallet_evasive": "R_GCN"
+  },
+  "hgt_seqtransformer_mean_lead_count": 3,
+  "hgt_seqtransformer_lopo_ci_nonoverlap_with": [
+    "GBDT",
+    "Seq_only"
+  ],
+  "macro_f1_and_recall_intervals": "recomputed from five saved seed values with repository helper",
+  "wilcoxon_holm_matches": true,
+  "wilcoxon_holm_vs_hgt": [
+    {
+      "baseline": "GBDT",
+      "raw_p": 0.125,
+      "holm_p": 0.5
+    },
+    {
+      "baseline": "GAT",
+      "raw_p": 0.125,
+      "holm_p": 0.5
+    },
+    {
+      "baseline": "R_GCN",
+      "raw_p": 0.3125,
+      "holm_p": 0.5
+    },
+    {
+      "baseline": "HGT_no_pool",
+      "raw_p": 0.0625,
+      "holm_p": 0.375
+    },
+    {
+      "baseline": "HGT_no_seq",
+      "raw_p": 0.125,
+      "holm_p": 0.5
+    },
+    {
+      "baseline": "Seq_only",
+      "raw_p": 0.0625,
+      "holm_p": 0.375
+    }
+  ],
+  "summary": [
+    {
+      "model": "GBDT",
+      "split": "in_distribution_temporal",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.219937,
+        "lo": 0.179807,
+        "hi": 0.260067
+      },
+      "macro_f1": {
+        "mean": 0.617254,
+        "lo": 0.597055,
+        "hi": 0.637453
+      },
+      "recall": {
+        "mean": 0.191304,
+        "lo": 0.128511,
+        "hi": 0.254098
+      }
+    },
+    {
+      "model": "GBDT",
+      "split": "ood_before_after_protocol_upgrade",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.22581,
+        "lo": 0.155895,
+        "hi": 0.295725
+      },
+      "macro_f1": {
+        "mean": 0.634448,
+        "lo": 0.593077,
+        "hi": 0.675819
+      },
+      "recall": {
+        "mean": 0.23815,
+        "lo": 0.130056,
+        "hi": 0.346244
+      }
+    },
+    {
+      "model": "GBDT",
+      "split": "ood_leave_one_pattern_out",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.145524,
+        "lo": 0.122284,
+        "hi": 0.168764
+      },
+      "macro_f1": {
+        "mean": 0.537841,
+        "lo": 0.520352,
+        "hi": 0.55533
+      },
+      "recall": {
+        "mean": 0.062418,
+        "lo": 0.038942,
+        "hi": 0.085894
+      }
+    },
+    {
+      "model": "GBDT",
+      "split": "ood_multi_wallet_evasive",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.271241,
+        "lo": 0.248576,
+        "hi": 0.293906
+      },
+      "macro_f1": {
+        "mean": 0.656272,
+        "lo": 0.651035,
+        "hi": 0.66151
+      },
+      "recall": {
+        "mean": 0.257722,
+        "lo": 0.246357,
+        "hi": 0.269086
+      }
+    },
+    {
+      "model": "GAT",
+      "split": "in_distribution_temporal",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.274224,
+        "lo": 0.235691,
+        "hi": 0.312757
+      },
+      "macro_f1": {
+        "mean": 0.639389,
+        "lo": 0.613896,
+        "hi": 0.664882
+      },
+      "recall": {
+        "mean": 0.280151,
+        "lo": 0.131466,
+        "hi": 0.428836
+      }
+    },
+    {
+      "model": "GAT",
+      "split": "ood_before_after_protocol_upgrade",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.264821,
+        "lo": 0.219798,
+        "hi": 0.309845
+      },
+      "macro_f1": {
+        "mean": 0.630478,
+        "lo": 0.606532,
+        "hi": 0.654424
+      },
+      "recall": {
+        "mean": 0.23815,
+        "lo": 0.159258,
+        "hi": 0.317043
+      }
+    },
+    {
+      "model": "GAT",
+      "split": "ood_leave_one_pattern_out",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.267016,
+        "lo": 0.232405,
+        "hi": 0.301627
+      },
+      "macro_f1": {
+        "mean": 0.617551,
+        "lo": 0.596236,
+        "hi": 0.638865
+      },
+      "recall": {
+        "mean": 0.214668,
+        "lo": 0.15373,
+        "hi": 0.275607
+      }
+    },
+    {
+      "model": "GAT",
+      "split": "ood_multi_wallet_evasive",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.302528,
+        "lo": 0.272746,
+        "hi": 0.33231
+      },
+      "macro_f1": {
+        "mean": 0.660534,
+        "lo": 0.634893,
+        "hi": 0.686175
+      },
+      "recall": {
+        "mean": 0.305146,
+        "lo": 0.226278,
+        "hi": 0.384015
+      }
+    },
+    {
+      "model": "R_GCN",
+      "split": "in_distribution_temporal",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.277623,
+        "lo": 0.258284,
+        "hi": 0.296962
+      },
+      "macro_f1": {
+        "mean": 0.639232,
+        "lo": 0.633734,
+        "hi": 0.644731
+      },
+      "recall": {
+        "mean": 0.260492,
+        "lo": 0.240686,
+        "hi": 0.280297
+      }
+    },
+    {
+      "model": "R_GCN",
+      "split": "ood_before_after_protocol_upgrade",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.29324,
+        "lo": 0.26336,
+        "hi": 0.32312
+      },
+      "macro_f1": {
+        "mean": 0.645208,
+        "lo": 0.641317,
+        "hi": 0.649099
+      },
+      "recall": {
+        "mean": 0.282081,
+        "lo": 0.262656,
+        "hi": 0.301506
+      }
+    },
+    {
+      "model": "R_GCN",
+      "split": "ood_leave_one_pattern_out",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.313522,
+        "lo": 0.286231,
+        "hi": 0.340813
+      },
+      "macro_f1": {
+        "mean": 0.623922,
+        "lo": 0.586556,
+        "hi": 0.661289
+      },
+      "recall": {
+        "mean": 0.218028,
+        "lo": 0.127555,
+        "hi": 0.308501
+      }
+    },
+    {
+      "model": "R_GCN",
+      "split": "ood_multi_wallet_evasive",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.315691,
+        "lo": 0.275742,
+        "hi": 0.35564
+      },
+      "macro_f1": {
+        "mean": 0.678592,
+        "lo": 0.659319,
+        "hi": 0.697866
+      },
+      "recall": {
+        "mean": 0.363673,
+        "lo": 0.3378,
+        "hi": 0.389546
+      }
+    },
+    {
+      "model": "HGT_SeqTransformer",
+      "split": "in_distribution_temporal",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.296211,
+        "lo": 0.273149,
+        "hi": 0.319273
+      },
+      "macro_f1": {
+        "mean": 0.639389,
+        "lo": 0.623872,
+        "hi": 0.654905
+      },
+      "recall": {
+        "mean": 0.267297,
+        "lo": 0.193995,
+        "hi": 0.340599
+      }
+    },
+    {
+      "model": "HGT_SeqTransformer",
+      "split": "ood_before_after_protocol_upgrade",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.305385,
+        "lo": 0.300375,
+        "hi": 0.310395
+      },
+      "macro_f1": {
+        "mean": 0.646633,
+        "lo": 0.641894,
+        "hi": 0.651372
+      },
+      "recall": {
+        "mean": 0.290173,
+        "lo": 0.274408,
+        "hi": 0.305939
+      }
+    },
+    {
+      "model": "HGT_SeqTransformer",
+      "split": "ood_leave_one_pattern_out",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.32502,
+        "lo": 0.31268,
+        "hi": 0.33736
+      },
+      "macro_f1": {
+        "mean": 0.635973,
+        "lo": 0.615771,
+        "hi": 0.656175
+      },
+      "recall": {
+        "mean": 0.231222,
+        "lo": 0.17827,
+        "hi": 0.284174
+      }
+    },
+    {
+      "model": "HGT_SeqTransformer",
+      "split": "ood_multi_wallet_evasive",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.298715,
+        "lo": 0.269333,
+        "hi": 0.328096
+      },
+      "macro_f1": {
+        "mean": 0.665623,
+        "lo": 0.656957,
+        "hi": 0.674289
+      },
+      "recall": {
+        "mean": 0.320844,
+        "lo": 0.289666,
+        "hi": 0.352022
+      }
+    },
+    {
+      "model": "HGT_no_pool",
+      "split": "in_distribution_temporal",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.277876,
+        "lo": 0.258698,
+        "hi": 0.297054
+      },
+      "macro_f1": {
+        "mean": 0.632386,
+        "lo": 0.629319,
+        "hi": 0.635453
+      },
+      "recall": {
+        "mean": 0.257089,
+        "lo": 0.241256,
+        "hi": 0.272921
+      }
+    },
+    {
+      "model": "HGT_no_pool",
+      "split": "ood_before_after_protocol_upgrade",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.290713,
+        "lo": 0.279569,
+        "hi": 0.301858
+      },
+      "macro_f1": {
+        "mean": 0.644117,
+        "lo": 0.638287,
+        "hi": 0.649946
+      },
+      "recall": {
+        "mean": 0.283237,
+        "lo": 0.241773,
+        "hi": 0.3247
+      }
+    },
+    {
+      "model": "HGT_no_pool",
+      "split": "ood_leave_one_pattern_out",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.261926,
+        "lo": 0.233625,
+        "hi": 0.290228
+      },
+      "macro_f1": {
+        "mean": 0.605765,
+        "lo": 0.566432,
+        "hi": 0.645098
+      },
+      "recall": {
+        "mean": 0.207113,
+        "lo": 0.092223,
+        "hi": 0.322002
+      }
+    },
+    {
+      "model": "HGT_no_pool",
+      "split": "ood_multi_wallet_evasive",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.27323,
+        "lo": 0.249626,
+        "hi": 0.296835
+      },
+      "macro_f1": {
+        "mean": 0.637372,
+        "lo": 0.625313,
+        "hi": 0.649432
+      },
+      "recall": {
+        "mean": 0.225305,
+        "lo": 0.190962,
+        "hi": 0.259647
+      }
+    },
+    {
+      "model": "HGT_no_seq",
+      "split": "in_distribution_temporal",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.269999,
+        "lo": 0.245639,
+        "hi": 0.29436
+      },
+      "macro_f1": {
+        "mean": 0.627923,
+        "lo": 0.586316,
+        "hi": 0.669531
+      },
+      "recall": {
+        "mean": 0.25293,
+        "lo": 0.058379,
+        "hi": 0.447481
+      }
+    },
+    {
+      "model": "HGT_no_seq",
+      "split": "ood_before_after_protocol_upgrade",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.286967,
+        "lo": 0.274089,
+        "hi": 0.299845
+      },
+      "macro_f1": {
+        "mean": 0.644982,
+        "lo": 0.599107,
+        "hi": 0.690857
+      },
+      "recall": {
+        "mean": 0.319653,
+        "lo": 0.025138,
+        "hi": 0.614168
+      }
+    },
+    {
+      "model": "HGT_no_seq",
+      "split": "ood_leave_one_pattern_out",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.287713,
+        "lo": 0.268191,
+        "hi": 0.307235
+      },
+      "macro_f1": {
+        "mean": 0.587488,
+        "lo": 0.561588,
+        "hi": 0.613388
+      },
+      "recall": {
+        "mean": 0.148215,
+        "lo": 0.088756,
+        "hi": 0.207674
+      }
+    },
+    {
+      "model": "HGT_no_seq",
+      "split": "ood_multi_wallet_evasive",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.245106,
+        "lo": 0.202701,
+        "hi": 0.287511
+      },
+      "macro_f1": {
+        "mean": 0.652762,
+        "lo": 0.624291,
+        "hi": 0.681232
+      },
+      "recall": {
+        "mean": 0.312742,
+        "lo": 0.211793,
+        "hi": 0.41369
+      }
+    },
+    {
+      "model": "Seq_only",
+      "split": "in_distribution_temporal",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.242983,
+        "lo": 0.218541,
+        "hi": 0.267424
+      },
+      "macro_f1": {
+        "mean": 0.626772,
+        "lo": 0.606026,
+        "hi": 0.647518
+      },
+      "recall": {
+        "mean": 0.266162,
+        "lo": 0.193905,
+        "hi": 0.33842
+      }
+    },
+    {
+      "model": "Seq_only",
+      "split": "ood_before_after_protocol_upgrade",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.229889,
+        "lo": 0.193371,
+        "hi": 0.266408
+      },
+      "macro_f1": {
+        "mean": 0.624279,
+        "lo": 0.603906,
+        "hi": 0.644652
+      },
+      "recall": {
+        "mean": 0.25896,
+        "lo": 0.186847,
+        "hi": 0.331072
+      }
+    },
+    {
+      "model": "Seq_only",
+      "split": "ood_leave_one_pattern_out",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.247643,
+        "lo": 0.221493,
+        "hi": 0.273793
+      },
+      "macro_f1": {
+        "mean": 0.616307,
+        "lo": 0.593221,
+        "hi": 0.639393
+      },
+      "recall": {
+        "mean": 0.366663,
+        "lo": 0.129173,
+        "hi": 0.604153
+      }
+    },
+    {
+      "model": "Seq_only",
+      "split": "ood_multi_wallet_evasive",
+      "seed_count": 5,
+      "auprc": {
+        "mean": 0.279492,
+        "lo": 0.262589,
+        "hi": 0.296396
+      },
+      "macro_f1": {
+        "mean": 0.673207,
+        "lo": 0.664575,
+        "hi": 0.68184
+      },
+      "recall": {
+        "mean": 0.417096,
+        "lo": 0.354754,
+        "hi": 0.479439
+      }
+    }
+  ],
+  "limitations": [
+    "The result JSON does not embed Slurm job ID or producer git commit; job 307834 is task-supplied provenance.",
+    "The saved checkpoint is the independent raw-seed source; this audit validates arithmetic, not label validity or model generalization.",
+    "Paired tests use five seeds on the temporal post-upgrade split; no Holm-adjusted comparison is below 0.05."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "status": "CREATED_AND_UPDATED",
+  "action": "Created the dated child under the target Paper research page, then updated that child after runtime verification; parent content was not modified.",
+  "parent_page": "https://app.notion.com/p/2eb96678cf8c8091a539ca6e8fab0d25",
+  "page_title": "SolanaMEV — Offline Closure Results (2026-12-08)",
+  "page_id": "42f96678-cf8c-8186-bb9c-dc234b2107e1",
+  "page_url": "https://app.notion.com/p/42f96678cf8c8186bb9cdc234b2107e1?pvs=204",
+  "local_source": "research/solana/validation/evidence/overnight-closure-20261208/notion_latex_results_page.md",
+  "local_source_sha256": "50ff6ec74eed39793d1b2f645240ea00fdcacd67ee77b190055334a15e6582c2",
+  "created_without_writing_values_tex": true
+}

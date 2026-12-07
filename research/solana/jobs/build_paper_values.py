@@ -337,6 +337,7 @@ def main() -> int:
     ap.add_argument("--values-tex", type=Path, default=Path(r"E:\BlockChain\Slot_by_Slot__Solana_MEV_extracted\data\values.tex"))
     ap.add_argument("--step1-results-jsonl", type=Path, default=data_root / "results/step1_step2_real.jsonl")
     ap.add_argument("--step2-results-jsonl", type=Path, default=data_root / "results/step2_e1_real.jsonl")
+    ap.add_argument("--step3-results-jsonl", type=Path, default=data_root / "results/step3_m5_real.jsonl")
     ap.add_argument("--step4-results-jsonl", type=Path, default=data_root / "results/step4_causal_real.jsonl")
     ap.add_argument("--step5-results-jsonl", type=Path, default=data_root / "results/step5_replay_real.jsonl")
     ap.add_argument("--report-json", type=Path, default=repo_root / "research/solana/validation/evidence/step2-4-5-review-20261207/mapper_dry_run_after_step245.json")
@@ -360,7 +361,7 @@ def main() -> int:
                 keys_with_mocks.add(key)
     if len(keys_in_tex) != len(set(keys_in_tex)):
         raise ValueError("Duplicate pqdef keys found in values.tex")
-    result_paths = [args.step1_results_jsonl, args.step2_results_jsonl, args.step4_results_jsonl, args.step5_results_jsonl]
+    result_paths = [args.step1_results_jsonl, args.step2_results_jsonl, args.step3_results_jsonl, args.step4_results_jsonl, args.step5_results_jsonl]
     mapped, input_evidence = collect_approved_result_jsonls(result_paths, allowed_keys=set(keys_in_tex))
     pending_groups: dict[str, list[str]] = defaultdict(list)
     proposed = []
