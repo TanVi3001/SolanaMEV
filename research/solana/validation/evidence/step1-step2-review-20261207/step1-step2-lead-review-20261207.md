@@ -10,6 +10,7 @@
 - Tier-A: 39 sampled ranges; 10 distinct epochs touched; 179,311 scanned-slot sum; 2,782,623 swap events.
 - Tier-B: 546 ranges; 40 distinct epochs touched; 34,758 scanned-slot sum; 464,140 swap events.
 - These are M3 processed-range summaries, not proof of full Tier-A/B collection. Do not sum Tier-A and Tier-B totals as unique counts: overlap/deduplication was not verified. Tier-A M3 sum 179,311 differs by 689 from a prior rounded 180,000 progress log; reconcile before treating as full-collection completeness.
+- Read-only local Parquet inventory: 166 files / 3,721,927,342 bytes (3.466315 GiB) under `research/solana/data/derived`; 0 Parquet files under the local Tier-A M3 and Tier-B M3 summary directories. The local footprint has multiple run partitions for the same ranges (epoch 1019: 2; 1020: 7; e1064 2,000-slot range: 6; e1064 256-slot range: 3), so it is not the aggregate Step-1/2 study dataset size and is not eligible for `e0_gb`. No files were removed or consolidated. See `local-parquet-inventory-20261207.json`.
 
 | RPC window | Requested/present blocks | Local/RPC swap rows | Exact overlap | Relative diff | Field mismatches |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -65,7 +66,7 @@ Jito/IMC bounded reconciliation: 109 Tier-B clusters, 6,934 slots, 4 confirmed r
 | e0_dune | UNMEASURED | % | DUNE_API_KEY is absent, no Dune CSV export found in the task-local output directories, and preflight comparison is null. Public RPC comparison is a separate source and is not substituted. | PENDING_DUNE_EXPORT | step1_validation_consolidated.json |
 | e0_epochs_a | 10 epochs | epochs | 10 distinct Tier-A event epochs touched by 39 sampled ranges; not 10 full epochs | VERIFIED_SCOPE_COUNT | step1_validation_consolidated.json |
 | e0_epochs_b | 40 epochs | epochs | 40 distinct Tier-B epochs touched by 546 sampled ranges; only 34,758 scanned slots, not full 10% collection | VERIFIED_SCOPE_COUNT | step1_validation_consolidated.json |
-| e0_gb | UNMEASURED | GB Parquet | No verified aggregate Parquet byte inventory. | UNMEASURED | step1_validation_consolidated.json |
+| e0_gb | Study total UNMEASURED; local subset 3.466315 GiB | GB Parquet | 166 local derived Parquet files; repeated runs/pilots included; full Tier-A/B dataset artifacts are not locally present in the M3 summary folders. | PARTIAL_LOCAL_INVENTORY_NOT_STUDY_TOTAL | local-parquet-inventory-20261207.json |
 | e0_imc_repro | 100.0% conditional (4/4) | % conditional recovery | 109 Tier-B clusters / 6,934 slots across eight 2025 epochs; 4 confirmed Jito length-3 A-V-B bundles; only 0.026752% of the 120-day reference window. | VERIFIED_BOUNDED | step1_validation_consolidated.json |
 | e0_kappa | 0.8041 (display 0.80; n=96) | Cohen’s κ | Same-rater blind recheck; 3 classes excluding insufficient_evidence; intra-rater only; not eligible as inter-rater reliability. | MEASURED_INTRA_RATER_ONLY_NOT_PAPER_ELIGIBLE | m3_04_05_validation_report.json |
 | e0_slots | UNMEASURED | million sampled slots | Tier-A observed 179,311; Tier-B 34,758; overlap/dedup unresolved. | UNMEASURED_TOTAL | step1_validation_consolidated.json |
@@ -111,9 +112,10 @@ Run from repository root after placing the same local input artifacts at their d
 ```powershell
 $env:TEMP='E:\BlockChain\NCKH_BlockChain\research\solana\data\tmp'
 $env:TMP=$env:TEMP
-python -B -m py_compile research/solana/validation/build_step1_consolidated.py research/solana/detection/validate_m3_04_05.py research/solana/detection/build_step2_e1_summary.py research/solana/detection/test_step_audit_reports.py research/solana/jobs/build_paper_values.py
+python -B -m py_compile research/solana/validation/build_step1_consolidated.py research/solana/validation/inventory_local_parquet.py research/solana/detection/validate_m3_04_05.py research/solana/detection/build_step2_e1_summary.py research/solana/detection/test_step_audit_reports.py research/solana/jobs/build_paper_values.py
 python -B -m unittest discover -s research/solana/detection -p test_step_audit_reports.py -v
 python -B research/solana/validation/build_step1_consolidated.py
+python -B research/solana/validation/inventory_local_parquet.py
 python -B research/solana/detection/validate_m3_04_05.py --pass1-csv research/solana/data/real_kaggle_nb2_v6/m3_m6_out/labels_manual.csv --pass2-csv research/solana/data/real_kaggle_nb2_v6/m3_m6_out/labels_manual_pass2_blind.csv --m3-summary research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json --stored-kappa-summary research/solana/detection/evidence/m3-04-kappa-summary-20261207.json --output research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3_04_05_validation_report.json
 python -B research/solana/detection/build_step2_e1_summary.py
 python -B research/solana/jobs/build_paper_values.py --values-tex E:\BlockChain\Slot_by_Slot__Solana_MEV_extracted\data\values.tex --results-jsonl research/solana/validation/evidence/step1-step2-review-20261207/step1_step2_real.jsonl --report-json research/solana/validation/evidence/step1-step2-review-20261207/step1_step2_mapper_dry_run.json
@@ -121,7 +123,7 @@ python -B research/solana/jobs/build_paper_values.py --values-tex E:\BlockChain\
 
 ## 7. DoD / handoff decision
 
-- Step 1: source/checksum validation and bounded RPC/IMC checks pass; Dune comparison, aggregate unique slot/swap totals, and full aggregate Parquet size remain pending/unmeasured. Not complete at 100%.
+- Step 1: source/checksum validation and bounded RPC/IMC checks pass; Dune comparison, aggregate unique slot/swap totals, and full dataset Parquet size remain pending/unmeasured. A local partial Parquet footprint is measured but does not represent the study total. Not complete at 100%.
 - Step 2: analysis code/reports and provisional measurements exist; independent/adjudicated labels, full W=8+graph output, baseline alignment, bundle membership, operator attribution, loss valuation, final union, and first-slot sniping remain missing. Not complete at 100%.
 - No task status outside the explicitly corrected M3-05/M3-06 substates was changed; M1/M2/M3 milestone DoDs are preserved. No collection, RPC, CAR, HPC or paper write occurred.
 
@@ -133,3 +135,4 @@ python -B research/solana/jobs/build_paper_values.py --values-tex E:\BlockChain\
 - `m3-04-kappa-summary-20261207.json` — SHA-256 `267c1b51973e9d05e6b6ce19cdcd9fae8fb838a57d61ac865d10ea1f2bc19849`
 - `step1_step2_mapper_dry_run.json` — SHA-256 `b309980c53405f4fc84a0af77d5a237eb3d0fedf568d0270b0312f2891eeaaea`
 - `step1_step2_real.jsonl` — SHA-256 `c8d4748da0f1af3cccd84937677b5303659f1a98809f65f36db7d9f7dab6a192`
+- `local-parquet-inventory-20261207.json` — SHA-256 `1773351a084eb76e480b4562d79d7984351c8b3b46fc2436874d10734f4cea65`

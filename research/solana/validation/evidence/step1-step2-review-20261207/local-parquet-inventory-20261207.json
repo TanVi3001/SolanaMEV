@@ -1,0 +1,194 @@
+{
+  "schema_version": "solanamev.local_parquet_inventory.v1",
+  "generated_at_utc": "2026-12-07T10:37:59.878688+00:00",
+  "mode": "READ_ONLY_FILE_METADATA_ONLY",
+  "data_root": "E:/BlockChain/NCKH_BlockChain/research/solana/data",
+  "included_roots": {
+    "derived": "derived",
+    "real_kaggle_nb2_v6": "real_kaggle_nb2_v6",
+    "real_hpc_tierb_bam": "real_hpc_tierb_bam"
+  },
+  "missing_roots": [],
+  "parquet_files": 166,
+  "parquet_bytes": 3721927342,
+  "parquet_gib": 3.466315,
+  "by_source": {
+    "derived": {
+      "files": 166,
+      "bytes": 3721927342
+    }
+  },
+  "by_epoch": {
+    "1019": {
+      "files": 10,
+      "bytes": 17209012
+    },
+    "1020": {
+      "files": 35,
+      "bytes": 296294956
+    },
+    "1064": {
+      "files": 47,
+      "bytes": 2851504185
+    },
+    "unknown": {
+      "files": 10,
+      "bytes": 5691740
+    },
+    "741": {
+      "files": 15,
+      "bytes": 148650480
+    },
+    "835": {
+      "files": 15,
+      "bytes": 129848071
+    },
+    "911": {
+      "files": 15,
+      "bytes": 120986818
+    },
+    "1000": {
+      "files": 15,
+      "bytes": 142838705
+    },
+    "1037": {
+      "files": 2,
+      "bytes": 4452670
+    },
+    "1053": {
+      "files": 2,
+      "bytes": 4450705
+    }
+  },
+  "by_run": {
+    "derived/1019/440639872-440639999/20261114T043805429601Z": {
+      "files": 5,
+      "bytes": 20
+    },
+    "derived/1019/440639872-440639999/20261114T043951063245Z": {
+      "files": 5,
+      "bytes": 17208992
+    },
+    "derived/1020/440640000-440640127/m2-01-boundary-r1-fixed-20261114": {
+      "files": 5,
+      "bytes": 32051363
+    },
+    "derived/1020/440640000-440640127/m2-01-boundary-r1-resume4-20261114": {
+      "files": 5,
+      "bytes": 131703820
+    },
+    "derived/1020/440640000-440640127/m2-01-boundary-r1-retry-20261114": {
+      "files": 5,
+      "bytes": 19938
+    },
+    "derived/1020/440640000-440640127/m2-01-boundary-r2-20261114": {
+      "files": 5,
+      "bytes": 19940
+    },
+    "derived/1020/440640000-440640127/m2-01-boundary-r2-resume4-20261114": {
+      "files": 5,
+      "bytes": 131586470
+    },
+    "derived/1020/440640000-440640127/m2-01-cacheindex-smoke-retry-20261114": {
+      "files": 5,
+      "bytes": 20
+    },
+    "derived/1020/440640000-440640127/m2-01-cacheindex-smoke2-20261114": {
+      "files": 5,
+      "bytes": 913405
+    },
+    "derived/1064/459648000-459649999/20261112T185308822163Z": {
+      "files": 5,
+      "bytes": 12860
+    },
+    "derived/1064/459648000-459649999/20261112T185450255843Z": {
+      "files": 5,
+      "bytes": 1102428
+    },
+    "derived/1064/459648000-459649999/20261112T185927399284Z": {
+      "files": 5,
+      "bytes": 2422620
+    },
+    "derived/1064/459648000-459649999/20261112T190207668271Z": {
+      "files": 5,
+      "bytes": 1265436164
+    },
+    "derived/1064/459648000-459649999/20261112T213006408043Z": {
+      "files": 5,
+      "bytes": 20
+    },
+    "derived/1064/459648000-459649999/20261112T213943766014Z": {
+      "files": 5,
+      "bytes": 1259310111
+    },
+    "derived/1064/459652872-459653127/20261113T163855900320Z": {
+      "files": 5,
+      "bytes": 106605193
+    },
+    "derived/1064/459652872-459653127/m2-01-sequential-r1-20261114": {
+      "files": 5,
+      "bytes": 106085798
+    },
+    "derived/1064/459652872-459653127/m2-01-sequential-r2-20261114": {
+      "files": 5,
+      "bytes": 106085798
+    },
+    "derived/unknown/no_slot_range/no_run_partition": {
+      "files": 10,
+      "bytes": 5691740
+    },
+    "derived/741/no_slot_range/no_run_partition": {
+      "files": 15,
+      "bytes": 148650480
+    },
+    "derived/835/no_slot_range/no_run_partition": {
+      "files": 15,
+      "bytes": 129848071
+    },
+    "derived/911/no_slot_range/no_run_partition": {
+      "files": 15,
+      "bytes": 120986818
+    },
+    "derived/1000/no_slot_range/no_run_partition": {
+      "files": 15,
+      "bytes": 142838705
+    },
+    "derived/1037/no_slot_range/no_run_partition": {
+      "files": 2,
+      "bytes": 4452670
+    },
+    "derived/1053/no_slot_range/no_run_partition": {
+      "files": 2,
+      "bytes": 4450705
+    },
+    "derived/1064/no_slot_range/no_run_partition": {
+      "files": 2,
+      "bytes": 4443193
+    }
+  },
+  "repeated_slot_range_partitions": [
+    {
+      "epoch": "1019",
+      "slot_range": "440639872-440639999",
+      "run_count": 2
+    },
+    {
+      "epoch": "1020",
+      "slot_range": "440640000-440640127",
+      "run_count": 7
+    },
+    {
+      "epoch": "1064",
+      "slot_range": "459648000-459649999",
+      "run_count": 6
+    },
+    {
+      "epoch": "1064",
+      "slot_range": "459652872-459653127",
+      "run_count": 3
+    }
+  ],
+  "walk_errors": {},
+  "study_total_claimed": false,
+  "interpretation": "Inventory is limited to currently local artifacts. Multiple run partitions exist for the same slot range, and the remote Kaggle/HPC M3 summaries have no local Parquet under their own directories. Therefore this byte total is not the aggregate Step-1/2 study dataset size and is not eligible for e0_gb."
+}
