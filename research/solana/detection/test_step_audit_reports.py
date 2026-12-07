@@ -70,6 +70,17 @@ class KappaTests(unittest.TestCase):
 
 
 class BreakdownTests(unittest.TestCase):
+    def test_e1_report_paths_under_repo_are_portable(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            report = {
+                "input": {"path": str(root / "research/solana/data/source.json")},
+                "url": "https://example.invalid/source.json",
+            }
+            result = e1.repo_relative_paths(report, root)
+        self.assertEqual(result["input"]["path"], "research/solana/data/source.json")
+        self.assertEqual(result["url"], "https://example.invalid/source.json")
+
     def test_window_shares_keep_overlap_and_partition_checks(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "summary.json"

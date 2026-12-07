@@ -38,6 +38,23 @@ def load_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def repo_relative_paths(value: Any, repo_root: Path) -> Any:
+    """Make paths inside the repository portable in archived evidence JSON."""
+    root = repo_root.resolve()
+    if isinstance(value, dict):
+        return {key: repo_relative_paths(item, root) for key, item in value.items()}
+    if isinstance(value, list):
+        return [repo_relative_paths(item, root) for item in value]
+    if isinstance(value, str):
+        candidate = Path(value)
+        if candidate.is_absolute():
+            try:
+                return candidate.resolve().relative_to(root).as_posix()
+            except ValueError:
+                return value
+    return value
+
+
 def write_json_with_sha(path: Path, report: dict[str, Any]) -> str:
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
@@ -272,6 +289,7 @@ def main() -> int:
         validation / "m3_06_concentration.py",
     ]
     report = build_report(tier_a_summary, tier_b_summary, tier_a_leader, tier_b_leader, imc, m3_validation, detector_files)
+    report = repo_relative_paths(report, root)
     digest = write_json_with_sha(output, report)
     print(json.dumps({
         "status": report["overall_status"],
