@@ -3,5 +3,6 @@ detection: python -m unittest discover -s research/solana/detection -p 'test*.py
 causal: python -m unittest discover -s research/solana/causal -p 'test*.py' -> 9 PASS
 replay: python -m unittest discover -s research/solana/replay -p 'test*.py' -> 9 PASS
 Total: 43/43 focused tests PASS
-py_compile: PASS (9 focused project modules and evidence scripts)
-No integration replay, CAR, RPC, or HPC was run. Parquet reads were footer metadata plus selected pilot columns; the prior feasibility audit hash-checked 106 decoded-slot raw blocks and the supplemental event audit hash-checked all 244 present raw blocks in the 256-slot range.
+py_compile: PASS (10 focused project modules and evidence scripts)
+Offline CPMM evidence: PASS (244 raw block hashes; 176 decoder/event joins; 352/352 vault deltas; 14/14 transfer-fee reconciliations).
+No integration replay, CAR, RPC, or HPC was run. Parquet reads were footer metadata plus selected pilot columns; all raw blocks were read only from the saved 256-slot pilot and checked against its frozen checkpoint.
