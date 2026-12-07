@@ -132,7 +132,7 @@ python -B research/solana/jobs/build_paper_values.py --values-tex E:\BlockChain\
 - `step1_validation_consolidated.json` — SHA-256 `d11699acb0762f6e2ddfb71ed80cc922a3e1f2c266f96129dc677ab1f2c9d78b`
 - `m3_04_05_validation_report.json` — SHA-256 `5e72c3f536fd5e65ef6e8fadcf39c1ca3bc84ef5e0030f0305efacc824cd8f03`
 - `m3_e1_breakdown.json` — SHA-256 `7321ff8f2d043a8bf0189c565f8303f64634b72cc4105ed74ce3bb7836623752`
-- `m3-04-kappa-summary-20261207.json` — SHA-256 `267c1b51973e9d05e6b6ce19cdcd9fae8fb838a57d61ac865d10ea1f2bc19849`
+- `m3-04-kappa-summary-20261207.json` — SHA-256 `70d35a401c1877c83106d3af1971d278c0541fd79d2b8e667ad5296de5bff1c7`
 - `step1_step2_mapper_dry_run.json` — SHA-256 `b309980c53405f4fc84a0af77d5a237eb3d0fedf568d0270b0312f2891eeaaea`
 - `step1_step2_real.jsonl` — SHA-256 `c8d4748da0f1af3cccd84937677b5303659f1a98809f65f36db7d9f7dab6a192`
 - `local-parquet-inventory-20261207.json` — SHA-256 `1773351a084eb76e480b4562d79d7984351c8b3b46fc2436874d10734f4cea65`
