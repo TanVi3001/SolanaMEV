@@ -1,3 +1,11 @@
 {"key":"e0_kappa","value":"0.80","run":"step245-audit-20261207-b17a918","commit":"b17a918","machine":"LAPTOP-40H784NV"}
 {"key":"e1_ours_p","value":"73.3","run":"step245-audit-20261207-b17a918","commit":"b17a918","machine":"LAPTOP-40H784NV"}
 {"key":"e1_ours_r","value":"100.0","run":"step245-audit-20261207-b17a918","commit":"b17a918","machine":"LAPTOP-40H784NV"}
+{"key":"e1_ours_n","value":"6,456","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
+{"key":"e1_share_same","value":"1.33","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
+{"key":"e1_share_cross","value":"19.02","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
+{"key":"e1_share_evasive","value":"79.65","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
+{"key":"e1_outside_bundle","value":"97.02","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
+{"key":"e1_hhi_op","value":"0.077","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
+{"key":"e1_top5_op","value":"59.99","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
+{"key":"e1_leader_top","value":"3.06","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}

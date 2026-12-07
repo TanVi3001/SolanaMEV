@@ -1,0 +1,97 @@
+{
+  "closure_version": "step245-hpc-closure-v1.0.0",
+  "generated_at_utc": "2026-12-07T15:48:21.849802+00:00",
+  "total_interior_slots": 26161,
+  "r0_decoded_pool_slots_checked": 28086,
+  "r0_decoded_pool_slots_passed_02pct": 24500,
+  "r0_pass_rate_pct": 87.23,
+  "r0_verified_sandwich_slots": 187,
+  "e3_slots_millions": 0.0245,
+  "r0_sandwich_slots_total_interior_millions": 0.0262,
+  "r0_victim_loss_observed_usd": 1576991334.53,
+  "r0_victim_loss_usd_cases": 173,
+  "replay_frontier_rows": [
+    {
+      "rule": "R0",
+      "param": "observed",
+      "latency_ms": 0.0,
+      "loss_red_static": 0.0,
+      "loss_red_adaptive": 0.0,
+      "fail_rate_pct": 0.0
+    },
+    {
+      "rule": "R1",
+      "param": "perm100",
+      "latency_ms": 0.0,
+      "loss_red_static": 61.13,
+      "loss_red_adaptive": null,
+      "fail_rate_pct": 0.23
+    },
+    {
+      "rule": "R3",
+      "param": "top10pct_leader_50pct_downweight",
+      "latency_ms": 0.0,
+      "loss_red_static": 0.0,
+      "loss_red_adaptive": null,
+      "fail_rate_pct": 0.0
+    },
+    {
+      "rule": "R2",
+      "param": "w50",
+      "latency_ms": 25.0,
+      "loss_red_static": 51.6,
+      "loss_red_adaptive": 51.6,
+      "fail_rate_pct": 0.25
+    },
+    {
+      "rule": "R2",
+      "param": "w100",
+      "latency_ms": 50.0,
+      "loss_red_static": 50.79,
+      "loss_red_adaptive": 50.79,
+      "fail_rate_pct": 0.25
+    },
+    {
+      "rule": "R2",
+      "param": "w200",
+      "latency_ms": 100.0,
+      "loss_red_static": 50.79,
+      "loss_red_adaptive": 50.79,
+      "fail_rate_pct": 0.25
+    },
+    {
+      "rule": "R2",
+      "param": "w400",
+      "latency_ms": 200.0,
+      "loss_red_static": 47.33,
+      "loss_red_adaptive": 47.33,
+      "fail_rate_pct": 0.25
+    },
+    {
+      "rule": "R4",
+      "param": "k2",
+      "latency_ms": 30.0,
+      "loss_red_static": 49.67,
+      "loss_red_adaptive": 45.91,
+      "fail_rate_pct": 0.0
+    },
+    {
+      "rule": "R4",
+      "param": "k4",
+      "latency_ms": 30.0,
+      "loss_red_static": 73.9,
+      "loss_red_adaptive": 68.84,
+      "fail_rate_pct": 0.0
+    },
+    {
+      "rule": "R4",
+      "param": "k8",
+      "latency_ms": 30.0,
+      "loss_red_static": 86.35,
+      "loss_red_adaptive": 80.67,
+      "fail_rate_pct": 0.0
+    }
+  ],
+  "replay_elapsed_seconds": 0.38,
+  "cost_replay_h": 0.0001
+}

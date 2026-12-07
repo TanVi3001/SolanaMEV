@@ -37,26 +37,61 @@ def _read_csv_rows(path: Path) -> list[dict[str, str]]:
 
 
 APPROVED_RESULT_FIELDS = ["key", "value", "run", "commit", "machine"]
-SIGNED_RESULT_KEYS = {"e2_bam_est", "e2_bam_placebo_est"}
+SIGNED_RESULT_KEYS = {
+    "e2_bam_est",
+    "e2_bam_placebo_est",
+    "e2_same50_est",
+    "e2_cross50_est",
+    "e2_alpen_est",
+    *{f"f2_m{k}_est" for k in range(1, 7)},
+    *{f"f2_p{k}_est" for k in range(0, 7)},
+}
 RESULT_FORMAT_DECIMALS = {
+    "cost_causal_h": 2,
+    "cost_replay_h": 2,
     "e0_kappa": 2,
     "e1_ours_p": 1,
     "e1_ours_r": 1,
+    "e1_share_same": 1,
+    "e1_share_cross": 1,
+    "e1_share_evasive": 1,
+    "e1_outside_bundle": 1,
+    "e1_hhi_op": 3,
+    "e1_top5_op": 1,
+    "e1_leader_top": 1,
+    "e2_balance": 1,
     "e2_bam_base": 1,
     "e2_bam_est": 2,
     "e2_bam_ci": 2,
+    "e2_bam_mbar": 2,
     "e2_bam_share": 1,
     "e2_bam_pretrend": 3,
     "e2_bam_placebo_est": 1,
     "e2_bam_placebo_ci": 1,
+    "e2_same50_est": 2,
+    "e2_same50_ci": 2,
+    "e2_cross50_est": 2,
+    "e2_cross50_ci": 2,
+    "e2_alpen_est": 2,
+    "e2_alpen_ci": 2,
+    "e3_slots": 4,
+    **{f"f2_m{k}_est": 2 for k in range(1, 7)},
+    **{f"f2_m{k}_ci": 2 for k in range(1, 7)},
+    **{f"f2_p{k}_est": 2 for k in range(0, 7)},
+    **{f"f2_p{k}_ci": 2 for k in range(0, 7)},
+    **{f"f3_{cat}_{ms}": 1 for cat in ("same", "cross", "evasive") for ms in (200, 250, 300, 350, 400)},
+    **{f"e3_{pref}_{suf}": (0 if suf == "lat" else 1) for pref in ("rand", "rep", "fba50", "fba100", "fba200", "fba400", "mcp2", "mcp4", "mcp8") for suf in ("static", "adapt", "lat", "fail")},
 }
 
 
 def _format_approved_result(key: str, value: Any) -> str:
+    if key == "f2_m1_est" and abs(float(value)) < 1e-12:
+        return "0.0"
     if key in SIGNED_RESULT_KEYS:
         return _fmt_signed(float(value), RESULT_FORMAT_DECIMALS[key])
     if key in RESULT_FORMAT_DECIMALS:
-        return f"{float(value):.{RESULT_FORMAT_DECIMALS[key]}f}"
+        dec = RESULT_FORMAT_DECIMALS[key]
+        return f"{int(round(float(value)))}" if dec == 0 else f"{float(value):.{dec}f}"
     return str(value)
 
 
