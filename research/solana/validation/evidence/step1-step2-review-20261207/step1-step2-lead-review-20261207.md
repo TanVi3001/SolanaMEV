@@ -1,6 +1,8 @@
 # Step 1–2 lead review handoff — 2026-12-07
 
-**Code commit:** `82a9ea4fe0c453bdc8620af4d838681ef39540b0`  
+**Base audit implementation commit:** `82a9ea4fe0c453bdc8620af4d838681ef39540b0`
+**M3-04 acceptance-gate commit:** `5267238bb938cfef8c560cf0d15dbcc2c5b9f777`
+**Portable Step-2 evidence commit:** `aa84edcc7de43cf40e512acb772f6e072ce311a7`
 **Scope:** evidence audit, report generation, mapper dry-run only; no `.tex`/`values.tex` write, no HPC, no RPC/CAR collection.  
 **Disposition:** Step 1 is verified only for the scoped fallback/partials below; Step 2 remains partial. The goal is **not complete** while Dune and multiple e1 estimands remain unmeasured.
 
@@ -102,9 +104,9 @@ Jito/IMC bounded reconciliation: 109 Tier-B clusters, 6,934 slots, 4 confirmed r
 - `values.tex` contains 165 unique `pqdef` keys; the expected 33 `e0_*`/`e1_*` keys were all found.
 - Full-project mapper: **81/165 mapped**, 84 pending. This includes existing mappings outside Step 1/2 and is not a validation of all those stages.
 - Step 1/2 JSONL contains **4 eligible rows**; five-field schema: `key,value,run,commit,machine`. `e0_kappa` and all 24 `e1_*` keys are intentionally not mapped; Step 1/2 still has 29 unmapped keys (5 e0, 24 e1).
-- Dry-run code commit in provenance: `82a9ea4fe0c453bdc8620af4d838681ef39540b0`; run `step1_step2_mapper_20261207T102951Z`.
+- Dry-run code commit in provenance: `aa84edcc7de43cf40e512acb772f6e072ce311a7`; run `step1_step2_mapper_20261207T105525Z`.
 - `values.tex` SHA-256 before and after dry-run: `5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55` (unchanged); 165 mock values remain untouched.
-- Audit commands: Step-1 builder (PASS, 7/7 input hashes, Dune pending); Step-2 builder (partial, 0 paper keys eligible); mapper without `--write`. Acceptance-gate correction revalidated with `py_compile` (2 changed Python files) and focused unittest suite (**7/7 PASS**), then regenerated the M3-04/05 report from the unchanged source CSVs.
+- Audit commands: Step-1 builder (PASS, 7/7 input hashes, Dune pending); Step-2 builder (partial, 0 paper keys eligible); mapper without `--write`. Latest code validation: `py_compile` (3 changed Python modules) and focused unittest suite (**8/8 PASS**); regenerated the M3-04/05 report, e1 summary and dry-run mapping from unchanged source CSVs/summaries.
 
 ## 6. Reproduction
 
@@ -113,13 +115,18 @@ Run from repository root after placing the same local input artifacts at their d
 ```powershell
 $env:TEMP='E:\BlockChain\NCKH_BlockChain\research\solana\data\tmp'
 $env:TMP=$env:TEMP
+$env:TMPDIR=$env:TEMP
 python -B -m py_compile research/solana/validation/build_step1_consolidated.py research/solana/validation/inventory_local_parquet.py research/solana/detection/validate_m3_04_05.py research/solana/detection/build_step2_e1_summary.py research/solana/detection/test_step_audit_reports.py research/solana/jobs/build_paper_values.py
 python -B -m unittest discover -s research/solana/detection -p test_step_audit_reports.py -v
 python -B research/solana/validation/build_step1_consolidated.py
 python -B research/solana/validation/inventory_local_parquet.py
 python -B research/solana/detection/validate_m3_04_05.py --pass1-csv research/solana/data/real_kaggle_nb2_v6/m3_m6_out/labels_manual.csv --pass2-csv research/solana/data/real_kaggle_nb2_v6/m3_m6_out/labels_manual_pass2_blind.csv --m3-summary research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json --stored-kappa-summary research/solana/detection/evidence/m3-04-kappa-summary-20261207.json --output research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3_04_05_validation_report.json
-python -B research/solana/detection/build_step2_e1_summary.py
-python -B research/solana/jobs/build_paper_values.py --values-tex E:\BlockChain\Slot_by_Slot__Solana_MEV_extracted\data\values.tex --results-jsonl research/solana/validation/evidence/step1-step2-review-20261207/step1_step2_real.jsonl --report-json research/solana/validation/evidence/step1-step2-review-20261207/step1_step2_mapper_dry_run.json
+python -B research/solana/detection/build_step2_e1_summary.py --validation-json research/solana/validation/evidence/step1-step2-review-20261207/m3_04_05_validation_report.json --output research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3_e1_breakdown.json
+Copy-Item research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3_e1_breakdown.json research/solana/validation/evidence/step1-step2-review-20261207/m3_e1_breakdown.json -Force
+Copy-Item research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3_e1_breakdown.json.sha256 research/solana/validation/evidence/step1-step2-review-20261207/m3_e1_breakdown.json.sha256 -Force
+python -B research/solana/jobs/build_paper_values.py --values-tex E:\BlockChain\Slot_by_Slot__Solana_MEV_extracted\data\values.tex --results-jsonl research/solana/data/results/step1_step2_real.jsonl --report-json research/solana/validation/evidence/step1-step2-review-20261207/step1_step2_mapper_dry_run.json
+Copy-Item research/solana/data/results/step1_step2_real.jsonl research/solana/validation/evidence/step1-step2-review-20261207/step1_step2_real.jsonl -Force
+Copy-Item research/solana/data/results/step1_step2_real.jsonl.sha256 research/solana/validation/evidence/step1-step2-review-20261207/step1_step2_real.jsonl.sha256 -Force
 ```
 
 ## 7. DoD / handoff decision
@@ -132,8 +139,8 @@ python -B research/solana/jobs/build_paper_values.py --values-tex E:\BlockChain\
 
 - `step1_validation_consolidated.json` — SHA-256 `d11699acb0762f6e2ddfb71ed80cc922a3e1f2c266f96129dc677ab1f2c9d78b`
 - `m3_04_05_validation_report.json` — SHA-256 `5731419c1ecb1512ec59e8c606dc0481e50f7f946e2ebda1c208f361c2d4901c`
-- `m3_e1_breakdown.json` — SHA-256 `7321ff8f2d043a8bf0189c565f8303f64634b72cc4105ed74ce3bb7836623752`
+- `m3_e1_breakdown.json` — SHA-256 `077d4cf32fdcd4b4097e69e893f47beb3b24ee9a694c12ce991d31545363f372`
 - `m3-04-kappa-summary-20261207.json` — SHA-256 `70d35a401c1877c83106d3af1971d278c0541fd79d2b8e667ad5296de5bff1c7`
-- `step1_step2_mapper_dry_run.json` — SHA-256 `b309980c53405f4fc84a0af77d5a237eb3d0fedf568d0270b0312f2891eeaaea`
-- `step1_step2_real.jsonl` — SHA-256 `c8d4748da0f1af3cccd84937677b5303659f1a98809f65f36db7d9f7dab6a192`
+- `step1_step2_mapper_dry_run.json` — SHA-256 `705c339b86cf6fcd8857baf5e03554783fef4d9e8463fbc99fc148f706afbf23`
+- `step1_step2_real.jsonl` — SHA-256 `03f4634ce97a91f1e9fb7ef48acbd43a8b153ac66b408438219e6d172edc9b5e`
 - `local-parquet-inventory-20261207.json` — SHA-256 `1773351a084eb76e480b4562d79d7984351c8b3b46fc2436874d10734f4cea65`

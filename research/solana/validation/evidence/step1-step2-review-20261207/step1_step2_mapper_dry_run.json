@@ -6,8 +6,8 @@
   "results_jsonl_rows": 4,
   "all_mapped_project_keys": 81,
   "step1_step2_mapped_rows": 4,
-  "results_jsonl_path": "research/solana/validation/evidence/step1-step2-review-20261207/step1_step2_real.jsonl",
-  "results_jsonl_sha256": "c8d4748da0f1af3cccd84937677b5303659f1a98809f65f36db7d9f7dab6a192",
+  "results_jsonl_path": "research/solana/data/results/step1_step2_real.jsonl",
+  "results_jsonl_sha256": "03f4634ce97a91f1e9fb7ef48acbd43a8b153ac66b408438219e6d172edc9b5e",
   "results_jsonl_schema": [
     "key",
     "value",
@@ -15,8 +15,8 @@
     "commit",
     "machine"
   ],
-  "run": "step1_step2_mapper_20261207T102951Z",
-  "commit": "82a9ea4fe0c453bdc8620af4d838681ef39540b0",
+  "run": "step1_step2_mapper_20261207T105525Z",
+  "commit": "aa84edcc7de43cf40e512acb772f6e072ce311a7",
   "machine": "LAPTOP-40H784NV",
   "sample_mappings": [
     {

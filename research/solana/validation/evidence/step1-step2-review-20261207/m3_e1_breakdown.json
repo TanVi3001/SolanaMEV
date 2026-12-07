@@ -1,50 +1,50 @@
 {
   "schema_version": "solanamev.step2_e1_breakdown.v1",
-  "generated_at_utc": "2026-12-07T10:29:23.605120+00:00",
+  "generated_at_utc": "2026-12-07T10:55:25.424319+00:00",
   "inputs_read_only": true,
   "inputs": {
     "tier_a_summary": {
-      "path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json",
+      "path": "research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json",
       "sha256": "27beeb05697db322ff8662e15da8f432b22a9cc4dafc979018b11d0c2c1e7840"
     },
     "tier_b_summary": {
-      "path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_hpc_tierb_bam/m3-batch-summary.json",
+      "path": "research/solana/data/real_hpc_tierb_bam/m3-batch-summary.json",
       "sha256": "b6f849273830870e58fcf716056c58b3ab4495b2038dcffb133621897486c9d2"
     },
     "tier_a_leader_csv": {
-      "path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_kaggle_nb2_v6/m3_m6_out/paper_csv/leader_heat.csv",
+      "path": "research/solana/data/real_kaggle_nb2_v6/m3_m6_out/paper_csv/leader_heat.csv",
       "sha256": "a495a0811f95f6a58c0a3dd3a9c6a79a8da986e266f96f113a69fb57f7c2210d"
     },
     "tier_b_leader_csv": {
-      "path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_hpc_tierb_bam/paper_csv/leader_heat.csv",
+      "path": "research/solana/data/real_hpc_tierb_bam/paper_csv/leader_heat.csv",
       "sha256": "1271407ceb1ec43a373b15004b0b8114ca48252fef6d00241892f5b7d710be4d"
     },
     "imc_reference": {
-      "path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/step1_validation_out/imc2025_tierb_jito_reconciliation.json",
+      "path": "research/solana/data/step1_validation_out/imc2025_tierb_jito_reconciliation.json",
       "sha256": "1bc2491253b9108785513ea3d06f23953d729c594d0202d5743d918efd37fa81"
     },
     "m3_04_05_validation": {
-      "path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3_04_05_validation_report.json",
-      "sha256": "5e72c3f536fd5e65ef6e8fadcf39c1ca3bc84ef5e0030f0305efacc824cd8f03"
+      "path": "research/solana/validation/evidence/step1-step2-review-20261207/m3_04_05_validation_report.json",
+      "sha256": "5731419c1ecb1512ec59e8c606dc0481e50f7f946e2ebda1c208f361c2d4901c"
     },
     "detector_code": [
       {
-        "path": "E:/BlockChain/NCKH_BlockChain/research/solana/detection/m3_01_in_bundle.py",
+        "path": "research/solana/detection/m3_01_in_bundle.py",
         "sha256": "49fa5de5e547d71211de015fe2616f3505b79ff2fe0c8ead65f59846f70daeb0"
       },
       {
-        "path": "E:/BlockChain/NCKH_BlockChain/research/solana/detection/m3_02_cross_slot.py",
+        "path": "research/solana/detection/m3_02_cross_slot.py",
         "sha256": "143a13c9ecb895a7618dbcbc2aae3ff5bfc123cca344612c4bf2105e79a00709"
       },
       {
-        "path": "E:/BlockChain/NCKH_BlockChain/research/solana/detection/m3_06_concentration.py",
+        "path": "research/solana/detection/m3_06_concentration.py",
         "sha256": "248a26ce160d5356ea48a0547329dd0b8fa6b54a135bbb89d9a17b2995b1bc07"
       }
     ]
   },
   "tier_a_detector_patterns": {
     "W=1": {
-      "source_summary": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json",
+      "source_summary": "research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json",
       "source_sha256": "27beeb05697db322ff8662e15da8f432b22a9cc4dafc979018b11d0c2c1e7840",
       "window": "W=1",
       "ranges_with_window": 39,
@@ -68,7 +68,7 @@
       "scope_note": "These are partial sampled-range descriptive detector outputs. H1/H2/H3 pattern shares and cross_slot_only overlap by construction; they are not mutually exclusive partitions and must not be summed."
     },
     "W=2": {
-      "source_summary": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json",
+      "source_summary": "research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json",
       "source_sha256": "27beeb05697db322ff8662e15da8f432b22a9cc4dafc979018b11d0c2c1e7840",
       "window": "W=2",
       "ranges_with_window": 39,
@@ -92,7 +92,7 @@
       "scope_note": "These are partial sampled-range descriptive detector outputs. H1/H2/H3 pattern shares and cross_slot_only overlap by construction; they are not mutually exclusive partitions and must not be summed."
     },
     "W=4": {
-      "source_summary": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json",
+      "source_summary": "research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json",
       "source_sha256": "27beeb05697db322ff8662e15da8f432b22a9cc4dafc979018b11d0c2c1e7840",
       "window": "W=4",
       "ranges_with_window": 39,
@@ -118,7 +118,7 @@
   },
   "tier_b_detector_patterns": {
     "W=1": {
-      "source_summary": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_hpc_tierb_bam/m3-batch-summary.json",
+      "source_summary": "research/solana/data/real_hpc_tierb_bam/m3-batch-summary.json",
       "source_sha256": "b6f849273830870e58fcf716056c58b3ab4495b2038dcffb133621897486c9d2",
       "window": "W=1",
       "ranges_with_window": 546,
@@ -142,7 +142,7 @@
       "scope_note": "These are partial sampled-range descriptive detector outputs. H1/H2/H3 pattern shares and cross_slot_only overlap by construction; they are not mutually exclusive partitions and must not be summed."
     },
     "W=2": {
-      "source_summary": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_hpc_tierb_bam/m3-batch-summary.json",
+      "source_summary": "research/solana/data/real_hpc_tierb_bam/m3-batch-summary.json",
       "source_sha256": "b6f849273830870e58fcf716056c58b3ab4495b2038dcffb133621897486c9d2",
       "window": "W=2",
       "ranges_with_window": 546,
@@ -166,7 +166,7 @@
       "scope_note": "These are partial sampled-range descriptive detector outputs. H1/H2/H3 pattern shares and cross_slot_only overlap by construction; they are not mutually exclusive partitions and must not be summed."
     },
     "W=4": {
-      "source_summary": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_hpc_tierb_bam/m3-batch-summary.json",
+      "source_summary": "research/solana/data/real_hpc_tierb_bam/m3-batch-summary.json",
       "source_sha256": "b6f849273830870e58fcf716056c58b3ab4495b2038dcffb133621897486c9d2",
       "window": "W=4",
       "ranges_with_window": 546,
@@ -190,7 +190,7 @@
       "scope_note": "These are partial sampled-range descriptive detector outputs. H1/H2/H3 pattern shares and cross_slot_only overlap by construction; they are not mutually exclusive partitions and must not be summed."
     },
     "W=8": {
-      "source_summary": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_hpc_tierb_bam/m3-batch-summary.json",
+      "source_summary": "research/solana/data/real_hpc_tierb_bam/m3-batch-summary.json",
       "source_sha256": "b6f849273830870e58fcf716056c58b3ab4495b2038dcffb133621897486c9d2",
       "window": "W=8",
       "ranges_with_window": 546,
@@ -215,7 +215,7 @@
     }
   },
   "tier_a_concentration": {
-    "source_summary": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json",
+    "source_summary": "research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json",
     "source_sha256": "27beeb05697db322ff8662e15da8f432b22a9cc4dafc979018b11d0c2c1e7840",
     "total_records": 22034,
     "bundle_membership_breakdown": {
@@ -311,7 +311,7 @@
     "interpretation_limit": "Concentration is over heuristic candidate records and linked/on-chain entity clusters. It is not verified operator concentration and is not weighted by victim loss."
   },
   "tier_b_concentration": {
-    "source_summary": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_hpc_tierb_bam/m3-batch-summary.json",
+    "source_summary": "research/solana/data/real_hpc_tierb_bam/m3-batch-summary.json",
     "source_sha256": "b6f849273830870e58fcf716056c58b3ab4495b2038dcffb133621897486c9d2",
     "total_records": 13516,
     "bundle_membership_breakdown": {
@@ -409,7 +409,7 @@
   "leader_heat": {
     "tier_a": {
       "tier": "Tier-A",
-      "source": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_kaggle_nb2_v6/m3_m6_out/paper_csv/leader_heat.csv",
+      "source": "research/solana/data/real_kaggle_nb2_v6/m3_m6_out/paper_csv/leader_heat.csv",
       "sha256": "a495a0811f95f6a58c0a3dd3a9c6a79a8da986e266f96f113a69fb57f7c2210d",
       "row_count": 72,
       "period_count": 6,
@@ -427,7 +427,7 @@
     },
     "tier_b": {
       "tier": "Tier-B",
-      "source": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_hpc_tierb_bam/paper_csv/leader_heat.csv",
+      "source": "research/solana/data/real_hpc_tierb_bam/paper_csv/leader_heat.csv",
       "sha256": "1271407ceb1ec43a373b15004b0b8114ca48252fef6d00241892f5b7d710be4d",
       "row_count": 60,
       "period_count": 5,
@@ -484,8 +484,8 @@
     "interpretation": "Bounded conditional reconciliation only; the union value can exceed the 4-bundle reference count and is not treated as precision or recall."
   },
   "annotation_validation": {
-    "source_report": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3_04_05_validation_report.json",
-    "sha256": "5e72c3f536fd5e65ef6e8fadcf39c1ca3bc84ef5e0030f0305efacc824cd8f03",
+    "source_report": "research/solana/validation/evidence/step1-step2-review-20261207/m3_04_05_validation_report.json",
+    "sha256": "5731419c1ecb1512ec59e8c606dc0481e50f7f946e2ebda1c208f361c2d4901c",
     "pass1_vs_pass2": {
       "reviewer_design": "same annotator, blind recheck; intra-rater only, not two independent reviewers",
       "four_class": {
@@ -637,7 +637,7 @@
           "pass2": "ambiguous"
         }
       ],
-      "stored_kappa_summary_path": "E:/BlockChain/NCKH_BlockChain/research/solana/detection/evidence/m3-04-kappa-summary-20261207.json",
+      "stored_kappa_summary_path": "research/solana/detection/evidence/m3-04-kappa-summary-20261207.json",
       "stored_kappa_summary_matches": true
     },
     "weighted_pass1_metrics": {
