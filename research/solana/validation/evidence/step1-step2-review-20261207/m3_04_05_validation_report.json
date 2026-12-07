@@ -3,10 +3,17 @@
   "technical_audit_status": "PASS_WITH_RESEARCH_LIMITATIONS",
   "paper_mapping_eligible_e0_kappa": false,
   "task_acceptance": {
-    "m3_04": "BLOCKED_IF_INDEPENDENT_ANNOTATOR_AND_ADJUDICATION_REMAIN_REQUIRED",
+    "m3_04": "BLOCKED_MISSING_INDEPENDENT_SECOND_ANNOTATOR_LABELS",
     "m3_05": "PROVISIONAL_METRICS_ONLY_PENDING_INDEPENDENT_OR_ADJUDICATED_REFERENCE_LABELS"
   },
-  "generated_at_utc": "2026-12-07T10:13:19.400306+00:00",
+  "m3_04_acceptance_basis": {
+    "student_guide": "huong-dan-sinh-vien.md lines 99 and 183: two people independently label the manual sample and compute Cohen's kappa",
+    "notion_dod": "M3-04 requires evidence bundle, labels from each annotator, and a record of disagreement handling",
+    "independent_second_annotator_labels_nonempty": 0,
+    "adjudicated_labels_nonempty": 0,
+    "solo_blind_recheck_satisfies_independent_rater_requirement": false
+  },
+  "generated_at_utc": "2026-12-07T10:48:02.363026+00:00",
   "inputs": {
     "pass1_path": "research/solana/data/real_kaggle_nb2_v6/m3_m6_out/labels_manual.csv",
     "pass1_sha256": "6caa1c45ced3c9eea08c26ef9f2a212738fe362a576e4c79fd68d17358c71e20",
@@ -302,7 +309,7 @@
   "limitations": [
     "Pass-2 is a same-rater blinded recheck; kappa is intra-rater, not inter-rater.",
     "All 1,000 adjudicated_label fields are blank; evaluation uses annotator_vi_label only.",
-    "No second independent annotator's label column is populated; this report does not satisfy a two-reviewer/adjudication requirement if that remains part of the approved protocol.",
+    "The student guide and M3-04 task page require independent annotator labels and disagreement handling; no second independent annotator's label or adjudication record is present, so M3-04 acceptance is blocked.",
     "The observed 100% recall has zero sampled false negatives; it is not proof of population recall=100%.",
     "The 1,000-row sample is stratified and weighted; results are specific to the two recorded sampling strata and label policy."
   ]

@@ -23,6 +23,7 @@ Dune: **PENDING_DUNE_EXPORT**. No API key was present and no Dune CSV export was
 
 - Pass 1: 1,000 unique complete labels; Pass 2: 100 unique blinded rechecks, all in Pass 1; no blanks/invalid labels. Second annotator and adjudicated columns are empty (0/1,000).
 - Agreement: 86/100 (86%). 4-class κ=0.7667 (n=100); 3-class pos/neg/amb κ=0.8041 (n=96; reported `e0_kappa=0.80`); binary pos/neg κ=0.9659 (n=72). This is intra-rater, not inter-rater.
+- **M3-04 status: Chờ kiểm chứng.** The student guide requires two people to label the manual cases independently (lines 99 and 183); the M3-04 Notion DoD asks for labels from each annotator and disagreement handling. Current evidence contains only one annotator plus that annotator’s blind recheck, with 0 second-annotator labels and 0 adjudicated labels. No documented approval changing this source requirement was found in the reviewed materials. The reported κ is valid as intra-rater test–retest only and does not satisfy inter-rater reliability.
 - Disagreements (14): M304-0070, M304-0019, M304-0058, M304-0047, M304-0032, M304-0004, M304-0069, M304-0054, M304-0092, M304-0093, M304-0035, M304-0001, M304-0052, M304-0087.
 
 | HT weighted Pass-1 metric | Estimate | Recomputed 95% stratified bootstrap CI |
@@ -103,7 +104,7 @@ Jito/IMC bounded reconciliation: 109 Tier-B clusters, 6,934 slots, 4 confirmed r
 - Step 1/2 JSONL contains **4 eligible rows**; five-field schema: `key,value,run,commit,machine`. `e0_kappa` and all 24 `e1_*` keys are intentionally not mapped; Step 1/2 still has 29 unmapped keys (5 e0, 24 e1).
 - Dry-run code commit in provenance: `82a9ea4fe0c453bdc8620af4d838681ef39540b0`; run `step1_step2_mapper_20261207T102951Z`.
 - `values.tex` SHA-256 before and after dry-run: `5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55` (unchanged); 165 mock values remain untouched.
-- Commands run: `py_compile` on the 5 task files; focused unittest suite (6/6 PASS); Step-1 builder (PASS, 7/7 input hashes, Dune pending); Step-2 builder (partial, 0 paper keys eligible); mapper without `--write`.
+- Audit commands: Step-1 builder (PASS, 7/7 input hashes, Dune pending); Step-2 builder (partial, 0 paper keys eligible); mapper without `--write`. Acceptance-gate correction revalidated with `py_compile` (2 changed Python files) and focused unittest suite (**7/7 PASS**), then regenerated the M3-04/05 report from the unchanged source CSVs.
 
 ## 6. Reproduction
 
@@ -125,12 +126,12 @@ python -B research/solana/jobs/build_paper_values.py --values-tex E:\BlockChain\
 
 - Step 1: source/checksum validation and bounded RPC/IMC checks pass; Dune comparison, aggregate unique slot/swap totals, and full dataset Parquet size remain pending/unmeasured. A local partial Parquet footprint is measured but does not represent the study total. Not complete at 100%.
 - Step 2: analysis code/reports and provisional measurements exist; independent/adjudicated labels, full W=8+graph output, baseline alignment, bundle membership, operator attribution, loss valuation, final union, and first-slot sniping remain missing. Not complete at 100%.
-- No task status outside the explicitly corrected M3-05/M3-06 substates was changed; M1/M2/M3 milestone DoDs are preserved. No collection, RPC, CAR, HPC or paper write occurred.
+- M3-04 is `Chờ kiểm chứng` because independent labels and disagreement handling are absent; M3-05/M3-06 remain `Chờ kiểm chứng`. M1/M2/M3 milestone DoDs and scope are preserved. No collection, RPC, CAR, HPC or paper write occurred.
 
 ### Evidence checksums
 
 - `step1_validation_consolidated.json` — SHA-256 `d11699acb0762f6e2ddfb71ed80cc922a3e1f2c266f96129dc677ab1f2c9d78b`
-- `m3_04_05_validation_report.json` — SHA-256 `5e72c3f536fd5e65ef6e8fadcf39c1ca3bc84ef5e0030f0305efacc824cd8f03`
+- `m3_04_05_validation_report.json` — SHA-256 `5731419c1ecb1512ec59e8c606dc0481e50f7f946e2ebda1c208f361c2d4901c`
 - `m3_e1_breakdown.json` — SHA-256 `7321ff8f2d043a8bf0189c565f8303f64634b72cc4105ed74ce3bb7836623752`
 - `m3-04-kappa-summary-20261207.json` — SHA-256 `70d35a401c1877c83106d3af1971d278c0541fd79d2b8e667ad5296de5bff1c7`
 - `step1_step2_mapper_dry_run.json` — SHA-256 `b309980c53405f4fc84a0af77d5a237eb3d0fedf568d0270b0312f2891eeaaea`

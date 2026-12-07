@@ -19,6 +19,20 @@ import build_paper_values as mapper  # noqa: E402
 
 
 class KappaTests(unittest.TestCase):
+    def test_m3_04_acceptance_requires_independent_labels_and_adjudication(self) -> None:
+        self.assertEqual(
+            m3audit.m3_04_acceptance_status(second_annotator_n=0, adjudicated_n=0),
+            "BLOCKED_MISSING_INDEPENDENT_SECOND_ANNOTATOR_LABELS",
+        )
+        self.assertEqual(
+            m3audit.m3_04_acceptance_status(second_annotator_n=100, adjudicated_n=0),
+            "BLOCKED_MISSING_DISAGREEMENT_ADJUDICATION_RECORD",
+        )
+        self.assertEqual(
+            m3audit.m3_04_acceptance_status(second_annotator_n=100, adjudicated_n=100),
+            "EVIDENCE_PRESENT_REQUIRES_HUMAN_DOD_REVIEW",
+        )
+
     def test_four_class_kappa_and_confusion_matrix(self) -> None:
         result = m3audit.confusion_and_kappa(
             [("positive", "positive"), ("positive", "ambiguous"), ("negative", "negative")],

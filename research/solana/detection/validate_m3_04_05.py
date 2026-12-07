@@ -126,6 +126,15 @@ def bootstrap_weighted_metrics(rows: list[dict[str, str]], replicates: int = BOO
     }
 
 
+def m3_04_acceptance_status(second_annotator_n: int, adjudicated_n: int) -> str:
+    """Fail closed when the recorded M3-04 source requirements are absent."""
+    if second_annotator_n <= 0:
+        return "BLOCKED_MISSING_INDEPENDENT_SECOND_ANNOTATOR_LABELS"
+    if adjudicated_n <= 0:
+        return "BLOCKED_MISSING_DISAGREEMENT_ADJUDICATION_RECORD"
+    return "EVIDENCE_PRESENT_REQUIRES_HUMAN_DOD_REVIEW"
+
+
 def build_report(
     pass1_path: Path,
     pass2_path: Path,
@@ -158,6 +167,8 @@ def build_report(
     pairs_2 = [(a, b) for a, b in pairs_all if a in LABELS_2 and b in LABELS_2]
 
     strata = Counter(row["stratum"].strip() for row in pass1)
+    second_annotator_n = sum(bool(row.get("annotator_duy_label", "").strip()) for row in pass1)
+    adjudicated_n = sum(bool(row["adjudicated_label"].strip()) for row in pass1)
     weights_by_stratum: dict[str, dict[str, Any]] = {}
     for stratum in sorted(strata):
         subset = [row for row in pass1 if row["stratum"].strip() == stratum]
@@ -191,8 +202,15 @@ def build_report(
         "technical_audit_status": "PASS_WITH_RESEARCH_LIMITATIONS",
         "paper_mapping_eligible_e0_kappa": False,
         "task_acceptance": {
-            "m3_04": "BLOCKED_IF_INDEPENDENT_ANNOTATOR_AND_ADJUDICATION_REMAIN_REQUIRED",
+            "m3_04": m3_04_acceptance_status(second_annotator_n, adjudicated_n),
             "m3_05": "PROVISIONAL_METRICS_ONLY_PENDING_INDEPENDENT_OR_ADJUDICATED_REFERENCE_LABELS",
+        },
+        "m3_04_acceptance_basis": {
+            "student_guide": "huong-dan-sinh-vien.md lines 99 and 183: two people independently label the manual sample and compute Cohen's kappa",
+            "notion_dod": "M3-04 requires evidence bundle, labels from each annotator, and a record of disagreement handling",
+            "independent_second_annotator_labels_nonempty": second_annotator_n,
+            "adjudicated_labels_nonempty": adjudicated_n,
+            "solo_blind_recheck_satisfies_independent_rater_requirement": False,
         },
         "technical_audit_status": "PASS_WITH_RESEARCH_LIMITATIONS",
         "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -211,8 +229,8 @@ def build_report(
             "pass1_blank_labels": sum(not row["annotator_vi_label"].strip() for row in pass1),
             "pass2_blank_labels": sum(not row["annotator_vi_pass2_label"].strip() for row in pass2),
             "invalid_labels": {"pass1": bad1, "pass2": bad2},
-            "pass1_adjudicated_label_nonempty": sum(bool(row["adjudicated_label"].strip()) for row in pass1),
-            "pass1_second_annotator_label_nonempty": sum(bool(row.get("annotator_duy_label", "").strip()) for row in pass1),
+            "pass1_adjudicated_label_nonempty": adjudicated_n,
+            "pass1_second_annotator_label_nonempty": second_annotator_n,
             "pass1_strata_counts": dict(strata),
             "pass1_weights_by_stratum": weights_by_stratum,
             "sampling_plan_summary_available": m3_04_plan is not None,
@@ -247,7 +265,7 @@ def build_report(
         "limitations": [
             "Pass-2 is a same-rater blinded recheck; kappa is intra-rater, not inter-rater.",
             "All 1,000 adjudicated_label fields are blank; evaluation uses annotator_vi_label only.",
-            "No second independent annotator's label column is populated; this report does not satisfy a two-reviewer/adjudication requirement if that remains part of the approved protocol.",
+            "The student guide and M3-04 task page require independent annotator labels and disagreement handling; no second independent annotator's label or adjudication record is present, so M3-04 acceptance is blocked.",
             "The observed 100% recall has zero sampled false negatives; it is not proof of population recall=100%.",
             "The 1,000-row sample is stratified and weighted; results are specific to the two recorded sampling strata and label policy.",
         ],
