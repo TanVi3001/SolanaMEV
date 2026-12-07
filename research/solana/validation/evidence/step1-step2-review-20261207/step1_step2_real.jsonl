@@ -1,0 +1,4 @@
+{"key":"e0_dense_gap","value":"11.09","run":"step1_step2_mapper_20261207T102951Z","commit":"82a9ea4fe0c453bdc8620af4d838681ef39540b0","machine":"LAPTOP-40H784NV"}
+{"key":"e0_epochs_a","value":"10","run":"step1_step2_mapper_20261207T102951Z","commit":"82a9ea4fe0c453bdc8620af4d838681ef39540b0","machine":"LAPTOP-40H784NV"}
+{"key":"e0_epochs_b","value":"40","run":"step1_step2_mapper_20261207T102951Z","commit":"82a9ea4fe0c453bdc8620af4d838681ef39540b0","machine":"LAPTOP-40H784NV"}
+{"key":"e0_imc_repro","value":"100.0","run":"step1_step2_mapper_20261207T102951Z","commit":"82a9ea4fe0c453bdc8620af4d838681ef39540b0","machine":"LAPTOP-40H784NV"}

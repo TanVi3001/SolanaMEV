@@ -1,0 +1,278 @@
+{
+  "schema_version": "solanamev.step1_consolidated.v1",
+  "generated_at_utc": "2026-12-07T10:29:23.278665+00:00",
+  "inputs_are_read_only": true,
+  "source_checksums": [
+    {
+      "path": "dense_gap_epoch1064.json",
+      "sha256": "7335c77dba9d4ba593aa9e1c9ede8643a451b1cd17c77d53657593c0f0f9e512",
+      "expected_sha256": "7335c77dba9d4ba593aa9e1c9ede8643a451b1cd17c77d53657593c0f0f9e512",
+      "sidecar_sha256": "7335c77dba9d4ba593aa9e1c9ede8643a451b1cd17c77d53657593c0f0f9e512",
+      "verified": true
+    },
+    {
+      "path": "imc2025_tierb_jito_reconciliation.json",
+      "sha256": "1bc2491253b9108785513ea3d06f23953d729c594d0202d5743d918efd37fa81",
+      "expected_sha256": "1bc2491253b9108785513ea3d06f23953d729c594d0202d5743d918efd37fa81",
+      "sidecar_sha256": "1bc2491253b9108785513ea3d06f23953d729c594d0202d5743d918efd37fa81",
+      "verified": true
+    },
+    {
+      "path": "tier_a_dune_preflight.json",
+      "sha256": "0ab2f86ff92673f064bb556c4e6210e8b09357137cc3b3516274aa322311ceeb",
+      "expected_sha256": "0ab2f86ff92673f064bb556c4e6210e8b09357137cc3b3516274aa322311ceeb",
+      "sidecar_sha256": "0ab2f86ff92673f064bb556c4e6210e8b09357137cc3b3516274aa322311ceeb",
+      "verified": true
+    },
+    {
+      "path": "rpc_e1020/comparison_summary.json",
+      "sha256": "41c16a4ab42b5aa761818b1eb669f428306ab25e69e75d82e6fcf7e0109b2766",
+      "expected_sha256": "41c16a4ab42b5aa761818b1eb669f428306ab25e69e75d82e6fcf7e0109b2766",
+      "sidecar_sha256": null,
+      "verified": true
+    },
+    {
+      "path": "rpc_e1020/source_comparison.csv",
+      "sha256": "47fa8a71c1fda745632ce7c5bd020d4a856a71a63a4234ef4677e17b6338c232",
+      "expected_sha256": "47fa8a71c1fda745632ce7c5bd020d4a856a71a63a4234ef4677e17b6338c232",
+      "sidecar_sha256": null,
+      "verified": true
+    },
+    {
+      "path": "rpc_e1064_c2/comparison_summary.json",
+      "sha256": "c0a5f43daf0b7832fd23713d77e19a3d8922be90ce66f87c32762d300d45357c",
+      "expected_sha256": "c0a5f43daf0b7832fd23713d77e19a3d8922be90ce66f87c32762d300d45357c",
+      "sidecar_sha256": null,
+      "verified": true
+    },
+    {
+      "path": "rpc_e1064_c2/source_comparison.csv",
+      "sha256": "1853c4a79f487bd75be53c687d1d96d89493c6998c6db899d5320f0705f82f8b",
+      "expected_sha256": "1853c4a79f487bd75be53c687d1d96d89493c6998c6db899d5320f0705f82f8b",
+      "sidecar_sha256": null,
+      "verified": true
+    }
+  ],
+  "scope_summary": {
+    "tier_a": {
+      "ranges_processed": 39,
+      "epochs_touched": [
+        1019,
+        1020,
+        1023,
+        1024,
+        1036,
+        1037,
+        1052,
+        1053,
+        1063,
+        1064
+      ],
+      "epoch_count": 10,
+      "slots_scanned_sum": 179311,
+      "swap_events_sum_from_range_extractors": 2782623,
+      "top_level_swap_events": 2782623,
+      "swap_sum_matches_top_level": true,
+      "input_sha256": "27beeb05697db322ff8662e15da8f432b22a9cc4dafc979018b11d0c2c1e7840"
+    },
+    "tier_b": {
+      "ranges_processed": 546,
+      "epochs_touched": [
+        741,
+        744,
+        746,
+        752,
+        775,
+        777,
+        790,
+        797,
+        807,
+        809,
+        835,
+        844,
+        855,
+        873,
+        879,
+        885,
+        886,
+        893,
+        899,
+        903,
+        911,
+        915,
+        916,
+        925,
+        928,
+        954,
+        957,
+        969,
+        980,
+        984,
+        1000,
+        1007,
+        1015,
+        1036,
+        1038,
+        1055,
+        1059,
+        1060,
+        1070,
+        1072
+      ],
+      "epoch_count": 40,
+      "slots_scanned_sum": 34758,
+      "swap_events_sum_from_range_extractors": 464140,
+      "top_level_swap_events": 464140,
+      "swap_sum_matches_top_level": true,
+      "input_sha256": "b6f849273830870e58fcf716056c58b3ab4495b2038dcffb133621897486c9d2"
+    }
+  },
+  "paper_keys": {
+    "e0_epochs_a": {
+      "value": 10,
+      "unit": "epochs",
+      "status": "VERIFIED_SCOPE_COUNT",
+      "scope": "10 distinct Tier-A event epochs touched by 39 sampled ranges; not 10 full epochs",
+      "paper_mapping_eligible": true
+    },
+    "e0_epochs_b": {
+      "value": 40,
+      "unit": "epochs",
+      "status": "VERIFIED_SCOPE_COUNT",
+      "scope": "40 distinct Tier-B epochs touched by 546 sampled ranges; only 34,758 scanned slots, not full 10% collection",
+      "paper_mapping_eligible": true
+    },
+    "e0_slots": {
+      "value": null,
+      "unit": "million sampled slots",
+      "status": "UNMEASURED_TOTAL",
+      "tier_a_reported_scanned_slots": 179311,
+      "tier_b_reported_scanned_slots": 34758,
+      "reason": "The two partial scopes cannot be safely summed into a unique total: range overlap/deduplication was not verified. Tier-A compute log's rounded 180,000 differs from the exact M3-reported sum 179,311 by 689.",
+      "paper_mapping_eligible": false
+    },
+    "e0_swaps": {
+      "value": null,
+      "unit": "million eligible swaps",
+      "status": "UNMEASURED_TOTAL",
+      "tier_a_observed_swaps": 2782623,
+      "tier_b_observed_swaps": 464140,
+      "reason": "Partial Tier-A and Tier-B M3 summaries have not been deduplicated across scopes; use each count only with its stated scope.",
+      "paper_mapping_eligible": false
+    },
+    "e0_gb": {
+      "value": null,
+      "unit": "GB Parquet",
+      "status": "UNMEASURED",
+      "reason": "No verified aggregate Parquet byte inventory for the Step-1/2 collection is present. M1's 2,000-slot pilot size is not this dataset's total.",
+      "paper_mapping_eligible": false
+    },
+    "e0_dense_gap": {
+      "value": 11.09,
+      "unit": "% mean absolute relative difference",
+      "status": "VERIFIED_BOUNDED",
+      "w4_pct": 11.09,
+      "w8_pct": 8.95,
+      "p95_w4_pct": 27.28,
+      "scope": "Epoch 1064; six contiguous 10,000-slot chunks (60,000 slots processed), 59,904 interior slots; comparison is bounded to this window.",
+      "paper_mapping_eligible": true
+    },
+    "e0_imc_repro": {
+      "value": 100.0,
+      "unit": "% conditional recovery",
+      "status": "VERIFIED_BOUNDED",
+      "recovered": 4,
+      "confirmed_reference_bundles": 4,
+      "scope": "109 Tier-B clusters / 6,934 slots across eight 2025 epochs; 4 confirmed Jito length-3 A-V-B bundles; only 0.026752% of the 120-day reference window.",
+      "paper_mapping_eligible": true
+    },
+    "e0_dune": {
+      "value": null,
+      "unit": "%",
+      "status": "PENDING_DUNE_EXPORT",
+      "reason": "DUNE_API_KEY is absent, no Dune CSV export found in the task-local output directories, and preflight comparison is null. Public RPC comparison is a separate source and is not substituted.",
+      "paper_mapping_eligible": false
+    }
+  },
+  "public_rpc_crosscheck": {
+    "e1020": {
+      "requested_slots": 128,
+      "local_present_blocks": 128,
+      "public_rpc_blocks_fetched": 128,
+      "transaction_count_mismatch_blocks": 0,
+      "block_time_mismatch_blocks": 0,
+      "local_swap_base_input_rows": 73,
+      "rpc_swap_base_input_rows": 73,
+      "exact_key_overlap": 73,
+      "relative_difference_pct": 0.0,
+      "field_mismatch_rows": 0,
+      "dune_status": "not_run_view_only",
+      "block_check_pass": true,
+      "swap_check_pass": true
+    },
+    "e1064_c2": {
+      "requested_slots": 128,
+      "local_present_blocks": 128,
+      "public_rpc_blocks_fetched": 128,
+      "transaction_count_mismatch_blocks": 0,
+      "block_time_mismatch_blocks": 0,
+      "local_swap_base_input_rows": 106,
+      "rpc_swap_base_input_rows": 106,
+      "exact_key_overlap": 106,
+      "relative_difference_pct": 0.0,
+      "field_mismatch_rows": 0,
+      "dune_status": "not_run_view_only",
+      "block_check_pass": true,
+      "swap_check_pass": true
+    }
+  },
+  "dune": {
+    "access_status": {
+      "dune_api_key_present": false,
+      "key_source_files_with_nonempty_key_name_only": [],
+      "dune_csv_exports_found": [],
+      "status": "PENDING_DUNE_EXPORT"
+    },
+    "preflight_status": "pending_dune_api_key_or_ui_csv",
+    "preflight_epochs": [
+      1019,
+      1020,
+      1023,
+      1024,
+      1036,
+      1037,
+      1052,
+      1053,
+      1063,
+      1064
+    ],
+    "sql_comparator_compatibility": {
+      "validation_kind": "static_source_inspection_only",
+      "sql_path": "E:/BlockChain/NCKH_BlockChain/research/solana/pipeline/validation/dune_tier_a_10epochs.sql",
+      "comparator_path": "E:/BlockChain/NCKH_BlockChain/research/solana/pipeline/validation/compare_tier_a_dune.py",
+      "expected_output_columns": [
+        "epoch",
+        "block_date",
+        "dune_swap_rows",
+        "dune_tx_count"
+      ],
+      "checks": {
+        "filters_block_slot_lower_and_upper_bounds": true,
+        "filters_month_partition": true,
+        "selects_expected_output_aliases": true,
+        "comparator_accepts_dune_swap_rows": true
+      },
+      "all_static_checks_pass": true,
+      "query_execution_or_dune_schema_validation_performed": false
+    },
+    "one_line_command_after_export": "python research/solana/pipeline/validation/compare_tier_a_dune.py --nb2-summary research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json --dune-csv PATH_TO_DUNE_EXPORT.csv --out-json research/solana/data/step1_validation_out/tier_a_dune_comparison.json"
+  },
+  "integrity_checks": {
+    "all_7_source_hashes_verified": true,
+    "range_swap_sums_match_top_level": true,
+    "rpc_all_blocks_and_swap_rows_match": true,
+    "dune_static_check_pass": true,
+    "dune_execution_performed": false
+  },
+  "interpretation": "Step 1 is complete only within its previously accepted M1 fallback scope; full Tier-A/B data totals, aggregate Parquet GB, and the Dune-specific comparison remain unavailable. Do not substitute the bounded counts for full-study totals."
+}

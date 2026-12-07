@@ -1,0 +1,57 @@
+{
+  "task": "M3-04",
+  "annotator_mode": "solo_blind_pass2",
+  "reliability_metric": "intra_rater_cohens_kappa",
+  "pass1_total": 1000,
+  "pass1_distribution": {
+    "negative": 522,
+    "insufficient_evidence": 71,
+    "ambiguous": 160,
+    "positive": 247
+  },
+  "pass2_total": 100,
+  "pass2_distribution": {
+    "negative": 57,
+    "positive": 20,
+    "ambiguous": 19,
+    "insufficient_evidence": 4
+  },
+  "four_class_kappa": {
+    "tool_version": "m3-04-annotation-v1.0.0",
+    "n_pairs": 100,
+    "n_agree": 86,
+    "n_disagree": 14,
+    "observed_agreement": 0.86,
+    "expected_agreement": 0.4,
+    "cohens_kappa": 0.766667,
+    "confusion_matrix": {
+      "positive": {
+        "positive": 20,
+        "negative": 1,
+        "ambiguous": 4,
+        "insufficient_evidence": 0
+      },
+      "negative": {
+        "positive": 0,
+        "negative": 51,
+        "ambiguous": 1,
+        "insufficient_evidence": 3
+      },
+      "ambiguous": {
+        "positive": 0,
+        "negative": 5,
+        "ambiguous": 14,
+        "insufficient_evidence": 0
+      },
+      "insufficient_evidence": {
+        "positive": 0,
+        "negative": 0,
+        "ambiguous": 0,
+        "insufficient_evidence": 1
+      }
+    }
+  },
+  "three_class_kappa_pos_neg_amb": 0.804118,
+  "e0_kappa_paper_value": "0.80",
+  "paper_reporting_note": "Report as intra-rater Cohen's kappa (100 blind-relabelled items); update Section 6 wording from two annotators to single-annotator test-retest."
+}
