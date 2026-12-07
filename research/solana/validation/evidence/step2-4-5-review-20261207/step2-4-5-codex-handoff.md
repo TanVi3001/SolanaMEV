@@ -6,7 +6,7 @@
 
 Step 2 solo-rater summaries were independently recalculated from the existing 1,000/100 label files. Step 4 code now has an hourly controlled dose-response path, within-epoch flow-balance calculation, and fail-closed covariance audit; current project artifacts lack the necessary hourly panel, token/pool mix, and covariance, so those estimands remain unmeasured. Step 5 R2 was corrected and tested on synthetic fixtures, but no real replay ran because the available sample has no verified pre-slot vault-state witness and R0 has not passed.
 
-No CAR/RPC/HPC/data collection ran. `values.tex` was read-only and its required SHA-256 is preserved. Existing raw/Parquet data were inventory-checked only; no files were changed.
+No CAR/RPC/HPC/data collection ran. `values.tex` was read-only and its required SHA-256 is preserved. Existing raw/Parquet data were not changed; the checks below read metadata plus a bounded set of pilot rows and raw blocks.
 
 ## Step 2 — Detection and solo-rater evidence
 
@@ -134,7 +134,7 @@ The new dose-response helper fits per-50ms OLS with hourly volume/volatility, UT
 
 | Rule | Prior Kaggle CSV: static/adaptive/latency/fail | Prior Tier-B CSV: static/adaptive/latency/fail | After audit |
 | --- | --- | --- | --- |
-| R0 observed | 0.0 / 0.0 / 0.0ms / 0.0% | 0.0 / 0.0 / 0.0ms / 0.0% | BLOCKED: no verified pre-slot pool state / R0 validation run |
+| R0 observed | 0.0 / 0.0 / 0.0ms / 0.0% | 0.0 / 0.0 / 0.0ms / 0.0% | BLOCKED: bounded fixed-25-bps transaction-prestate diagnostic failed; no verified parent-slot pool state or pool fee config |
 | R1 perm100 | 50.89 / 33.08 / 0.0ms / 0.0% | 52.82 / 34.33 / 0.0ms / 0.0% | BLOCKED: R0 gate failed; no accepted replay input |
 | R3 rep_weight_0.5 | 8.59 / 4.72 / 5.0ms / 0.0% | 30.87 / 16.98 / 5.0ms / 0.0% | UNMEASURED: penalty function, targeting threshold, and latency are unspecified |
 | R2 w50 | 77.7 / 57.69 / 50.0ms / 0.0% | 59.55 / 44.22 / 50.0ms / 0.0% | MODEL UNIT-TESTED; REAL RESULT BLOCKED: R2 clearing/state code corrected; no R0-passing input |
@@ -149,7 +149,23 @@ Prior CSVs conflict across scopes, use `latency_ms=w` rather than `w/2` for R2, 
 
 Corrected R2 performs aggregate uniform-price clearing, updates the CPMM only for unmatched net flow, carries state across batches, applies min-out rejection, and reports mean batching latency `w/2`. Synthetic nested-window test reduction is monotone for its explicit fixture; this is a software test, not an empirical result. Static/adaptive estimates for R1–R4 remain blank unless supported by an actual method and data. R3 and R4 remain unspecified/unmeasured.
 
-Input inventory: 166 local Parquet files (3721927342 bytes) and 3575 raw/checkpoint files (3385936668 bytes). The inspected schema has vault identifiers and swap deltas but no pre-slot reserve field or account-key column (`reserve_schema_fields=[]`). Python 3.11.9 has no local `pyarrow` module, so no Parquet scan was attempted. No validated M6 R0 pool-state dataset/manifest or R0 price-accuracy result is present. Real replay is blocked before the R0 gate; no replay frontier numbers or `e3_slots`/`cost_replay_h` are emitted.
+Local inventory totals 166 Parquet files (3721927342 bytes) and 3575 raw/checkpoint files (3385936668 bytes). PyArrow 26.0.1 metadata-only footer audit found 141/166 readable footers and 25 unreadable files (23 under 8 bytes; 2 footer-invalid). All unreadable files lack a run manifest/QC, so they cannot be classified as accepted runs; they were left untouched. The inspected schemas have vault identifiers and transaction balance fields but no direct reserve/pre-slot state fields (checked field list: []).
+### Bounded R0 feasibility audit — epoch 1064 pilot
+
+| Check | Observed | Interpretation |
+| --- | --- | --- |
+| Pilot manifest/QC | complete / complete; 256 requested slots, 244 present, 12 skipped | Existing complete 256-slot pilot; no collection rerun |
+| Parquet + checkpoint | All 5/5 pilot Parquet SHA/row checks and checkpoint SHA/slot coverage matched | Integrity PASS; source files unchanged |
+| Raw block provenance | 106/106 decoded-slot gzip and payload hashes match checkpoint; 176/176 decoded rows match their raw response hash | Targeted re-read of existing compressed raw blocks; no full CAR read |
+| Decoded swap scope | 176 Raydium CPMM rows across 106 slots and 50 pools; W=8 interior has 174 rows | Decoder output only; not a sandwich label set |
+| Transaction state/deltas | 176 signatures and on-chain success checks matched; 170 vault pre/post states resolved; exact vault deltas 156, mismatches 14; 6 rows in multi-swap transactions excluded | Balance mapping uses static plus loaded addresses; transaction pre-state is not parent-slot pool state |
+| Fixed 25 bps formula diagnostic | 101/170 below 0.1% relative output error; 69 at/above threshold; exact-delta subset 101/156 pass | QC FAIL. 25 bps is an unverified diagnostic assumption; fee tier/config and direct parent-slot state are absent |
+| R0 / counterfactual | R0 feasibility FAIL; full R0 BLOCKED; counterfactual ran=False | No valid replay frontier or paper-key result; counterfactual correctly not run |
+| Integrity errors | 0 | Must be zero for this bounded evidence record |
+
+Reproduction: with Python 3.11 and PyArrow 26.0.1 available, run `python research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py`; then run the handoff builder below. The audit writes only its JSON report and SHA-256 sidecar. Per-slot raw-file hashes are retained in that JSON. Audit script SHA-256 `176edd7e5554a9e1cf18ce3094ff0700684f6968a71aceea56f62a599457671a`; audit JSON SHA-256 `1c153377dafb2cb24a6e579c59b9e914a1a736a26af7bcf75f9fbcb171643951`.
+
+R0 remains blocked. Observed transaction pre-state balances support a bounded pricing diagnostic but do not establish a parent-slot state witness. The fixed-fee diagnostic also fails its 0.1% threshold (69/170 tested rows fail), so no observed/counterfactual replay is justified from this pilot.
 
 A clean CSV schema template with blank outcome cells is stored as `replay_frontier.csv` in this evidence directory (SHA-256 `deea0281ff2041ebe569efd0b1926617c23f7be85e5c74d4c6b690c6be8d93cf`). Blank cells mean unmeasured; they are not zeroes.
 
@@ -169,19 +185,20 @@ The mapper now reads only explicit schema-checked JSONL files, rejects unknown/d
 
 ## Verification commands and results
 
-Environment: system Python 3.11.9; focused pure-Python unit suites only. `TEMP`, `TMP`, and `PYTHONPYCACHEPREFIX` were pointed at `research/solana/data/tmp` on E:.
+Environment: system Python 3.11.9. The local R0 audit used PyArrow 26.0.1 from the project lock; Parquet reads were metadata-only except the selected swaps columns for one pilot. Test and report temp/cache paths were pointed at `research/solana/data/tmp` on E:.
 
 ```powershell
 $env:TEMP='E:\BlockChain\NCKH_BlockChain\research\solana\data\tmp'; $env:TMP=$env:TEMP
 $env:PYTHONPYCACHEPREFIX='E:\BlockChain\NCKH_BlockChain\research\solana\data\tmp\pycache'
-python -m py_compile research/solana/replay/m6_pool_math.py research/solana/replay/m6_replay_r0_r4.py research/solana/causal/m4_02_to_06_estimators.py research/solana/jobs/build_paper_values.py
+python -m py_compile research/solana/replay/m6_pool_math.py research/solana/replay/m6_replay_r0_r4.py research/solana/replay/test_replay.py research/solana/causal/m4_02_to_06_estimators.py research/solana/jobs/build_paper_values.py research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py  # 7 files PASS
 python -m unittest discover -s research/solana/detection -p 'test_*.py' -v  # 25 PASS
 python -m unittest discover -s research/solana/causal -p 'test_*.py' -v     # 9 PASS
-python -m unittest discover -s research/solana/replay -p 'test_*.py' -v     # 8 PASS
+python -m unittest discover -s research/solana/replay -p 'test_*.py' -v     # 9 PASS
+python research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py
 python research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py
 ```
 
-Focused tests: 42/42 PASS. They include exact CPMM checks, FBA crossing/state and latency/monotonic fixture checks, static/adaptive bound enforcement, hourly OLS/FE/wild-cluster bootstrap synthetic check, all-zero snipe missingness, same-epoch mix balance, covariance fail-closed behavior, and mapper schema/duplicate rejection. No integration replay was claimed.
+Focused tests: 43/43 PASS. They include explicit pool-fee configuration, exact CPMM checks, FBA crossing/state and latency/monotonic fixture checks, static/adaptive bound enforcement, hourly OLS/FE/wild-cluster bootstrap synthetic check, all-zero snipe missingness, same-epoch mix balance, covariance fail-closed behavior, and mapper schema/duplicate rejection. No integration replay was claimed.
 
 ## Exact `CLAIM-DEPENDS` lines to revise when supported values exist
 
@@ -216,11 +233,13 @@ Focused tests: 42/42 PASS. They include exact CPMM checks, FBA crossing/state an
 | research/solana/data/real_kaggle_nb2_v6/m3_m6_out/paper_csv/leader_heat.csv | a495a0811f95f6a58c0a3dd3a9c6a79a8da986e266f96f113a69fb57f7c2210d |
 | research/solana/data/step1_validation_out/imc2025_tierb_jito_reconciliation.json | 1bc2491253b9108785513ea3d06f23953d729c594d0202d5743d918efd37fa81 |
 | research/solana/detection/evidence/m3-04-kappa-summary-20261207.json | 267c1b51973e9d05e6b6ce19cdcd9fae8fb838a57d61ac865d10ea1f2bc19849 |
-| research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py | 79a680854243cdb74f926065fd5ac1eca18ac2efff663c9836f63c103e4b4aa6 |
+| research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py | 176edd7e5554a9e1cf18ce3094ff0700684f6968a71aceea56f62a599457671a |
+| research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py | 7d849274df42e7c0db1fa2727ceb90e9a9d18170dd101be24a703eb969ae5efb |
+| research/solana/validation/evidence/step2-4-5-review-20261207/local-r0-feasibility-audit.json | 1c153377dafb2cb24a6e579c59b9e914a1a736a26af7bcf75f9fbcb171643951 |
 
 ## Remaining blockers / acceptance
 
 - Step 2: solo-rater outputs are recorded per the user's convention; the result labels are provisional and Section 6 wording must describe intra-rater test–retest. Twenty-two of 24 `e1_*` keys have no valid paper-scope measure.
 - Step 4: sensitivity covariance, same-epoch token/pool mix, hourly wall-clock panel with outcomes, and usable Alpenglow post-event panel are missing. BAM numerical source values remain descriptive/exploratory because the pretrend diagnostic fails.
-- Step 5: real pre-slot reserve state, R0 match/accuracy, approved interior-slot set, adaptive strategy definition/solver, R3 penalty formula, R4 observed proposer shares and calibrated latency are missing. No empirical replay was run.
+- Step 5: the bounded fixed-25-bps transaction-prestate diagnostic failed (101/170 under 0.1%; 69/170 fail), and no direct parent-slot reserve witness or pool fee configuration is present. Real R0/replay, approved interior-slot set, adaptive strategy definition/solver, R3 penalty formula, R4 observed proposer shares and calibrated latency remain missing. No empirical replay or counterfactual was run.
 - No `values.tex` changes and no HPC job/data collection occurred. The goal remains PARTIAL/BLOCKED; M4/M6 paper claims must not be treated as complete.

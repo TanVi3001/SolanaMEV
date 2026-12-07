@@ -18,7 +18,7 @@ class CPMMPool:
     """Constant-product AMM x * y = k with fee in basis points."""
     reserve_base: float
     reserve_quote: float
-    fee_bps: float = 25.0  # 0.25% typical Raydium/Orca CPMM fee
+    fee_bps: float
 
     def __post_init__(self) -> None:
         if self.reserve_base <= 0 or self.reserve_quote <= 0:

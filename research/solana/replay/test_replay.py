@@ -24,6 +24,10 @@ from validate_m7_paper_artifacts import EXPECTED_SCHEMAS, EXPECTED_REPLAY_RULES_
 
 
 class TestM6Replay(unittest.TestCase):
+    def test_pool_requires_explicit_fee_configuration(self) -> None:
+        with self.assertRaises(TypeError):
+            CPMMPool(1_000.0, 100_000.0)  # type: ignore[call-arg]
+
     def test_cpmm_r0_accuracy_under_0_1_pct(self) -> None:
         pool = CPMMPool(reserve_base=1000.0, reserve_quote=100_000.0, fee_bps=25.0)
         ok, out, _ = pool.swap("base_to_quote", 10.0, min_amount_out=900.0)
@@ -117,7 +121,7 @@ class TestM6Replay(unittest.TestCase):
     def test_fba_reductions_monotone_for_nested_batch_fixture_and_limits_fail(self) -> None:
         slot = ReplaySlot(
             slot=1,
-            initial_pool=CPMMPool(1_000.0, 100_000.0),
+            initial_pool=CPMMPool(1_000.0, 100_000.0, fee_bps=25.0),
             swaps=[
                 ReplaySwap("F", "attacker_front", "quote_to_base", 2_000.0, 0.0, 0.0),
                 ReplaySwap("V", "victim", "quote_to_base", 1_000.0, 0.0, 70.0),
@@ -131,7 +135,8 @@ class TestM6Replay(unittest.TestCase):
         self.assertEqual(values, sorted(values))
 
         bad_limit = ReplaySwap("bad", "victim", "base_to_quote", 1.0, 1_000.0, 0.0)
-        actual, clean = CPMMPool(1_000, 100_000), CPMMPool(1_000, 100_000)
+        actual = CPMMPool(1_000, 100_000, fee_bps=25.0)
+        clean = CPMMPool(1_000, 100_000, fee_bps=25.0)
         _, failed, total = _execute_fba_batch(actual, clean, [bad_limit])
         self.assertEqual((failed, total), (1, 1))
 

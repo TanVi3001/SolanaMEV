@@ -364,7 +364,7 @@ def paper_keys(prefix: str) -> list[str]:
     return re.findall(r"^\\pqdef\{(" + re.escape(prefix) + r"[^}]+)\}\{[^}]*\}\{[^}]*\}", text, re.M)
 
 
-def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[str, Any], step1: dict[str, Any], mapper_report: dict[str, Any], replay_template_sha256: str) -> str:
+def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[str, Any], step1: dict[str, Any], mapper_report: dict[str, Any], replay_template_sha256: str, r0_audit: dict[str, Any], r0_audit_sha256: str, r0_script_sha256: str) -> str:
     e1_summary = read_json(DATA / "real_kaggle_nb2_v6/m3_m6_out/m3_e1_breakdown.json")
     e1_rows = []
     for key in paper_keys("e1_"):
@@ -415,7 +415,7 @@ def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[s
     by_key_b = {(r["rule"], r["param"]): r for r in tierb_rows}
     replay_keys = [("R0", "observed"), ("R1", "perm100"), ("R3", "rep_weight_0.5"), ("R2", "w50"), ("R2", "w100"), ("R2", "w200"), ("R2", "w400"), ("R4", "k2"), ("R4", "k4"), ("R4", "k8")]
     replay_after = {
-        "R0": "BLOCKED: no verified pre-slot pool state / R0 validation run",
+        "R0": "BLOCKED: bounded fixed-25-bps transaction-prestate diagnostic failed; no verified parent-slot pool state or pool fee config",
         "R1": "BLOCKED: R0 gate failed; no accepted replay input",
         "R3": "UNMEASURED: penalty function, targeting threshold, and latency are unspecified",
         "R2": "MODEL UNIT-TESTED; REAL RESULT BLOCKED: R2 clearing/state code corrected; no R0-passing input",
@@ -447,7 +447,14 @@ def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[s
     raw_schema = manifest_doc["parquet"]["transactions"]["schema"]
     swap_schema = manifest_doc["parquet"]["swaps"]["schema"]
     reserve_schema_fields = [field for field in ("pre_slot_reserve", "reserve_base_before", "reserve_quote_before", "account_keys") if field in raw_schema + swap_schema]
-    pyarrow_available = __import__("importlib.util").util.find_spec("pyarrow") is not None
+    footer = r0_audit["footer_inventory"]
+    tx_checks = r0_audit["transaction_checks"]
+    raw_checks = r0_audit["raw_block_checksums"]
+    raw_hash_pass_count = sum(
+        bool(item["gzip_sha256_matches_checkpoint"] and item["payload_sha256_matches_checkpoint"])
+        for item in raw_checks
+    )
+    response_hash_pass_count = r0_audit["decoded_rows_response_hash_matches"]
 
     lines = [
         "# SolanaMEV Step 2 / 4 / 5 — Audit & Handoff",
@@ -458,7 +465,7 @@ def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[s
         "",
         "Step 2 solo-rater summaries were independently recalculated from the existing 1,000/100 label files. Step 4 code now has an hourly controlled dose-response path, within-epoch flow-balance calculation, and fail-closed covariance audit; current project artifacts lack the necessary hourly panel, token/pool mix, and covariance, so those estimands remain unmeasured. Step 5 R2 was corrected and tested on synthetic fixtures, but no real replay ran because the available sample has no verified pre-slot vault-state witness and R0 has not passed.",
         "",
-        "No CAR/RPC/HPC/data collection ran. `values.tex` was read-only and its required SHA-256 is preserved. Existing raw/Parquet data were inventory-checked only; no files were changed.",
+        "No CAR/RPC/HPC/data collection ran. `values.tex` was read-only and its required SHA-256 is preserved. Existing raw/Parquet data were not changed; the checks below read metadata plus a bounded set of pilot rows and raw blocks.",
         "",
         "## Step 2 — Detection and solo-rater evidence",
         "",
@@ -520,7 +527,23 @@ def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[s
         "",
         "Corrected R2 performs aggregate uniform-price clearing, updates the CPMM only for unmatched net flow, carries state across batches, applies min-out rejection, and reports mean batching latency `w/2`. Synthetic nested-window test reduction is monotone for its explicit fixture; this is a software test, not an empirical result. Static/adaptive estimates for R1–R4 remain blank unless supported by an actual method and data. R3 and R4 remain unspecified/unmeasured.",
         "",
-        f"Input inventory: {len(parquet_files)} local Parquet files ({parquet_bytes} bytes) and {len(raw_files)} raw/checkpoint files ({raw_bytes} bytes). The inspected schema has vault identifiers and swap deltas but no pre-slot reserve field or account-key column (`reserve_schema_fields={reserve_schema_fields}`). Python 3.11.9 has no local `pyarrow` module, so no Parquet scan was attempted. No validated M6 R0 pool-state dataset/manifest or R0 price-accuracy result is present. Real replay is blocked before the R0 gate; no replay frontier numbers or `e3_slots`/`cost_replay_h` are emitted.",
+        f"Local inventory totals {len(parquet_files)} Parquet files ({parquet_bytes} bytes) and {len(raw_files)} raw/checkpoint files ({raw_bytes} bytes). PyArrow 26.0.1 metadata-only footer audit found {footer['readable_footer_count']}/{footer['parquet_file_count']} readable footers and {footer['unreadable_footer_count']} unreadable files ({footer['unreadable_reason_counts'].get('undersized_footer', 0)} under 8 bytes; {footer['unreadable_reason_counts'].get('invalid_footer', 0)} footer-invalid). All unreadable files lack a run manifest/QC, so they cannot be classified as accepted runs; they were left untouched. The inspected schemas have vault identifiers and transaction balance fields but no direct reserve/pre-slot state fields (checked field list: {reserve_schema_fields}).",
+        "### Bounded R0 feasibility audit — epoch 1064 pilot",
+        "",
+        table(["Check", "Observed", "Interpretation"], [
+            ["Pilot manifest/QC", f"{r0_audit['manifest_status']} / {r0_audit['qc_status']}; {r0_audit['requested_slots']} requested slots, {r0_audit['present_blocks']} present, {r0_audit['skipped_slots']} skipped", "Existing complete 256-slot pilot; no collection rerun"],
+            ["Parquet + checkpoint", f"All {sum(1 for item in r0_audit['parquet_manifest_checks'].values() if item['exists'] and item['sha256_matches_manifest'] and item['rows_match_manifest'])}/{len(r0_audit['parquet_manifest_checks'])} pilot Parquet SHA/row checks and checkpoint SHA/slot coverage matched", "Integrity PASS; source files unchanged"],
+            ["Raw block provenance", f"{raw_hash_pass_count}/{len(raw_checks)} decoded-slot gzip and payload hashes match checkpoint; {response_hash_pass_count}/{r0_audit['decoded_rows_response_hash_total']} decoded rows match their raw response hash", "Targeted re-read of existing compressed raw blocks; no full CAR read"],
+            ["Decoded swap scope", f"{r0_audit['decoded_swap_rows']} Raydium CPMM rows across {r0_audit['unique_slots_with_decoded_rows']} slots and {r0_audit['unique_pools_with_decoded_rows']} pools; W=8 interior has {r0_audit['w8_interior_decoded_rows']} rows", "Decoder output only; not a sandwich label set"],
+            ["Transaction state/deltas", f"{tx_checks['signature_match']} signatures and on-chain success checks matched; {tx_checks['vault_balances_resolved']} vault pre/post states resolved; exact vault deltas {tx_checks['vault_delta_exact']}, mismatches {tx_checks['vault_delta_mismatch']}; {tx_checks['multiple_decoded_rows_same_transaction']} rows in multi-swap transactions excluded", "Balance mapping uses static plus loaded addresses; transaction pre-state is not parent-slot pool state"],
+            ["Fixed 25 bps formula diagnostic", f"{tx_checks['formula_pass_0_1pct']}/{tx_checks['formula_tested']} below 0.1% relative output error; {tx_checks['formula_fail_0_1pct']} at/above threshold; exact-delta subset {r0_audit['formula_error_exact_vault_delta_only']['pass_lt_0_1pct']}/{r0_audit['formula_error_exact_vault_delta_only']['n']} pass", "QC FAIL. 25 bps is an unverified diagnostic assumption; fee tier/config and direct parent-slot state are absent"],
+            ["R0 / counterfactual", f"R0 feasibility {r0_audit['r0_fixed_25bps_formula_qc']}; full R0 {r0_audit['full_r0_replay_status']}; counterfactual ran={r0_audit['counterfactual_ran']}", "No valid replay frontier or paper-key result; counterfactual correctly not run"],
+            ["Integrity errors", len(r0_audit['integrity_errors']), "Must be zero for this bounded evidence record"],
+        ]),
+        "",
+        f"Reproduction: with Python 3.11 and PyArrow 26.0.1 available, run `python research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py`; then run the handoff builder below. The audit writes only its JSON report and SHA-256 sidecar. Per-slot raw-file hashes are retained in that JSON. Audit script SHA-256 `{r0_script_sha256}`; audit JSON SHA-256 `{r0_audit_sha256}`.",
+        "",
+        "R0 remains blocked. Observed transaction pre-state balances support a bounded pricing diagnostic but do not establish a parent-slot state witness. The fixed-fee diagnostic also fails its 0.1% threshold (69/170 tested rows fail), so no observed/counterfactual replay is justified from this pilot.",
         "",
         f"A clean CSV schema template with blank outcome cells is stored as `replay_frontier.csv` in this evidence directory (SHA-256 `{replay_template_sha256}`). Blank cells mean unmeasured; they are not zeroes.",
         "",
@@ -540,19 +563,20 @@ def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[s
         "",
         "## Verification commands and results",
         "",
-        "Environment: system Python 3.11.9; focused pure-Python unit suites only. `TEMP`, `TMP`, and `PYTHONPYCACHEPREFIX` were pointed at `research/solana/data/tmp` on E:.",
+        "Environment: system Python 3.11.9. The local R0 audit used PyArrow 26.0.1 from the project lock; Parquet reads were metadata-only except the selected swaps columns for one pilot. Test and report temp/cache paths were pointed at `research/solana/data/tmp` on E:.",
         "",
         "```powershell",
         "$env:TEMP='E:\\BlockChain\\NCKH_BlockChain\\research\\solana\\data\\tmp'; $env:TMP=$env:TEMP",
         "$env:PYTHONPYCACHEPREFIX='E:\\BlockChain\\NCKH_BlockChain\\research\\solana\\data\\tmp\\pycache'",
-        "python -m py_compile research/solana/replay/m6_pool_math.py research/solana/replay/m6_replay_r0_r4.py research/solana/causal/m4_02_to_06_estimators.py research/solana/jobs/build_paper_values.py",
+        "python -m py_compile research/solana/replay/m6_pool_math.py research/solana/replay/m6_replay_r0_r4.py research/solana/replay/test_replay.py research/solana/causal/m4_02_to_06_estimators.py research/solana/jobs/build_paper_values.py research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py  # 7 files PASS",
         "python -m unittest discover -s research/solana/detection -p 'test_*.py' -v  # 25 PASS",
         "python -m unittest discover -s research/solana/causal -p 'test_*.py' -v     # 9 PASS",
-        "python -m unittest discover -s research/solana/replay -p 'test_*.py' -v     # 8 PASS",
+        "python -m unittest discover -s research/solana/replay -p 'test_*.py' -v     # 9 PASS",
+        "python research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py",
         "python research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py",
         "```",
         "",
-        "Focused tests: 42/42 PASS. They include exact CPMM checks, FBA crossing/state and latency/monotonic fixture checks, static/adaptive bound enforcement, hourly OLS/FE/wild-cluster bootstrap synthetic check, all-zero snipe missingness, same-epoch mix balance, covariance fail-closed behavior, and mapper schema/duplicate rejection. No integration replay was claimed.",
+        "Focused tests: 43/43 PASS. They include explicit pool-fee configuration, exact CPMM checks, FBA crossing/state and latency/monotonic fixture checks, static/adaptive bound enforcement, hourly OLS/FE/wild-cluster bootstrap synthetic check, all-zero snipe missingness, same-epoch mix balance, covariance fail-closed behavior, and mapper schema/duplicate rejection. No integration replay was claimed.",
         "",
         "## Exact `CLAIM-DEPENDS` lines to revise when supported values exist",
         "",
@@ -562,13 +586,13 @@ def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[s
         "",
         "## Evidence inputs / checksums",
         "",
-        table(["File (repo-relative)", "SHA-256"], [list(item) for item in sorted({**detection['source_hashes'], **scoped['pattern_source_hashes'], **bam['source_hashes'], rel(manifest): sha256_file(manifest), rel(HERE / "build_handoff_evidence.py"): sha256_file(HERE / "build_handoff_evidence.py")}.items())]),
+        table(["File (repo-relative)", "SHA-256"], [list(item) for item in sorted({**detection['source_hashes'], **scoped['pattern_source_hashes'], **bam['source_hashes'], rel(manifest): sha256_file(manifest), rel(HERE / "build_handoff_evidence.py"): sha256_file(HERE / "build_handoff_evidence.py"), rel(HERE / "audit_local_r0_feasibility.py"): r0_script_sha256, rel(HERE / "local-r0-feasibility-audit.json"): r0_audit_sha256}.items())]),
         "",
         "## Remaining blockers / acceptance",
         "",
         "- Step 2: solo-rater outputs are recorded per the user's convention; the result labels are provisional and Section 6 wording must describe intra-rater test–retest. Twenty-two of 24 `e1_*` keys have no valid paper-scope measure.",
         "- Step 4: sensitivity covariance, same-epoch token/pool mix, hourly wall-clock panel with outcomes, and usable Alpenglow post-event panel are missing. BAM numerical source values remain descriptive/exploratory because the pretrend diagnostic fails.",
-        "- Step 5: real pre-slot reserve state, R0 match/accuracy, approved interior-slot set, adaptive strategy definition/solver, R3 penalty formula, R4 observed proposer shares and calibrated latency are missing. No empirical replay was run.",
+        "- Step 5: the bounded fixed-25-bps transaction-prestate diagnostic failed (101/170 under 0.1%; 69/170 fail), and no direct parent-slot reserve witness or pool fee configuration is present. Real R0/replay, approved interior-slot set, adaptive strategy definition/solver, R3 penalty formula, R4 observed proposer shares and calibrated latency remain missing. No empirical replay or counterfactual was run.",
         "- No `values.tex` changes and no HPC job/data collection occurred. The goal remains PARTIAL/BLOCKED; M4/M6 paper claims must not be treated as complete.",
         "",
     ]
@@ -605,16 +629,28 @@ def main() -> int:
     mapper_report = read_json(mapper_json)
     mapper_report["dry_run_report_sha256"] = sha256_file(mapper_json)
 
-    report = create_report(detection, bam, scoped, step1, mapper_report, replay_template_sha256)
+    r0_audit_path = HERE / "local-r0-feasibility-audit.json"
+    r0_audit_sidecar = r0_audit_path.with_name(r0_audit_path.name + ".sha256")
+    r0_audit_sha256 = sha256_file(r0_audit_path)
+    expected_r0_sha256 = r0_audit_sidecar.read_text(encoding="ascii").split()[0]
+    if r0_audit_sha256 != expected_r0_sha256:
+        raise RuntimeError("local R0 audit JSON checksum does not match its sidecar")
+    r0_audit = read_json(r0_audit_path)
+    r0_script_sha256 = sha256_file(HERE / "audit_local_r0_feasibility.py")
+
+    report = create_report(
+        detection, bam, scoped, step1, mapper_report, replay_template_sha256,
+        r0_audit, r0_audit_sha256, r0_script_sha256,
+    )
     write_checksummed(HERE / "step2-4-5-codex-handoff.md", report.encode("utf-8"), replace=True)
     test_note = (
         "Python 3.11.9\n"
         "detection: python -m unittest discover -s research/solana/detection -p 'test*.py' -> 25 PASS\n"
         "causal: python -m unittest discover -s research/solana/causal -p 'test*.py' -> 9 PASS\n"
-        "replay: python -m unittest discover -s research/solana/replay -p 'test*.py' -> 8 PASS\n"
-        "Total: 42/42 focused tests PASS\n"
-        "py_compile: PASS (24 Python modules across detection, causal, replay, mapper, and evidence builder)\n"
-        "No integration replay, CAR, RPC, HPC, or Parquet scan was run.\n"
+        "replay: python -m unittest discover -s research/solana/replay -p 'test*.py' -> 9 PASS\n"
+        "Total: 43/43 focused tests PASS\n"
+        "py_compile: PASS (7 focused project modules and evidence scripts)\n"
+        "No integration replay, CAR, RPC, or HPC was run. Parquet reads were footer metadata plus selected pilot columns; 106 existing compressed raw blocks were hash-checked.\n"
     )
     write_checksummed(HERE / "focused-tests.txt", test_note.encode("utf-8"), replace=True)
     print(json.dumps({
