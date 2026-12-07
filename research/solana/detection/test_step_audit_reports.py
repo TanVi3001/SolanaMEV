@@ -115,6 +115,9 @@ class MapperSafetyTests(unittest.TestCase):
             step1 = root / "step1.json"
             step1.write_text(json.dumps({"paper_keys": {
                 "e0_dense_gap": {"value": 11.09, "paper_mapping_eligible": True},
+                "e0_slots": {"value": 0.21, "paper_mapping_eligible": True},
+                "e0_swaps": {"value": 3.25, "paper_mapping_eligible": True},
+                "e0_gb": {"value": 36.5, "paper_mapping_eligible": True},
                 "e0_dune": {"value": None, "paper_mapping_eligible": False},
             }}), encoding="utf-8")
             validation = root / "m3.json"
@@ -124,12 +127,39 @@ class MapperSafetyTests(unittest.TestCase):
             e1_path.write_text(json.dumps({"paper_keys": {
                 "e1_ours_p": {"value": 73.29, "paper_mapping_eligible": False},
             }}), encoding="utf-8")
+            did_summary = root / "did_summary.json"
+            did_summary.write_text(json.dumps({
+                "m4_05_retail_flow_balance": {"baseline_pre_mean": 9.1106, "post_att": 1.1499},
+            }), encoding="utf-8")
             actual = mapper.collect_real_mappings(
                 nb2_dir=root, m5_json=None, labels_csv=root / "missing.csv", pass2_csv=None,
-                tierb_did_csv=None, step1_summary=step1,
+                tierb_did_csv=None, tierb_did_summary=did_summary, step1_summary=step1,
                 m3_validation_report=validation, e1_summary=e1_path,
             )
-        self.assertEqual(actual, {"e0_dense_gap": "11.09"})
+        self.assertEqual(actual, {
+            "e0_dense_gap": "11.09",
+            "e0_slots": "0.21",
+            "e0_swaps": "3.25",
+            "e0_gb": "36.5",
+        })
+        self.assertNotIn("e2_balance", actual)
+
+
+class Step1PlanProofTests(unittest.TestCase):
+    def test_cross_tier_overlap_and_exact_plan_hashes(self) -> None:
+        sys.path.insert(0, str(REPO / "research/solana/validation"))
+        import audit_step1_range_manifest_availability as plan_audit  # noqa: E402
+        ta_info, ta_intervals = plan_audit.reconstruct_tier_a_range_mapping()
+        tb_info, tb_intervals = plan_audit.reconstruct_tier_b_range_mapping()
+        cross = plan_audit.compute_cross_tier_overlap(ta_intervals, tb_intervals)
+        self.assertTrue(ta_info["job_plan_hash_matches_summary_path"])
+        self.assertTrue(tb_info["job_plan_hash_matches_summary_path"])
+        self.assertEqual(ta_info["m3_range_ids_matching_plan"], 39)
+        self.assertEqual(tb_info["m3_range_ids_matching_plan"], 546)
+        self.assertEqual(ta_info["intra_tier_overlap_slots"], 0)
+        self.assertEqual(tb_info["intra_tier_overlap_slots"], 0)
+        self.assertEqual(cross["cross_tier_overlap_slots"], 0)
+        self.assertTrue(cross["disjoint_verified"])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,128 @@
+{
+  "schema_version": "solanamev.step1_remote_dataset_audit.v1",
+  "generated_at_utc": "2026-12-07T11:39:19.280111+00:00",
+  "scope": "Read-only remote byte-level Parquet inventory and per-range qc.json audit across Kaggle w1..w10 (Tier-A, 39 ranges) and HPC-UIT (Tier-B, 546 finalized ranges).",
+  "tier_a_kaggle": {
+    "source": "Kaggle Kernels API list_kernel_session_output (tvi3001/solanamev-j1-cpu-w1..w10)",
+    "plan_sha256": "18053a7008566edb8db4813683481090d781ad2ee004192a4a9e1f580dd5aa04",
+    "finalized_ranges": 39,
+    "parquet_files": 195,
+    "parquet_bytes": 34254128736,
+    "parquet_gib": 31.901643,
+    "parquet_gb_decimal": 34.254129,
+    "per_worker": {
+      "w1": {
+        "parquet_bytes": 2565464218,
+        "parquet_gib": 2.3893
+      },
+      "w10": {
+        "parquet_bytes": 4339748712,
+        "parquet_gib": 4.0417
+      },
+      "w2": {
+        "parquet_bytes": 2899456290,
+        "parquet_gib": 2.7003
+      },
+      "w3": {
+        "parquet_bytes": 4366935105,
+        "parquet_gib": 4.067
+      },
+      "w4": {
+        "parquet_bytes": 4559892656,
+        "parquet_gib": 4.2467
+      },
+      "w5": {
+        "parquet_bytes": 3421251319,
+        "parquet_gib": 3.1863
+      },
+      "w6": {
+        "parquet_bytes": 2301133402,
+        "parquet_gib": 2.1431
+      },
+      "w7": {
+        "parquet_bytes": 2568764220,
+        "parquet_gib": 2.3923
+      },
+      "w8": {
+        "parquet_bytes": 4428285596,
+        "parquet_gib": 4.1242
+      },
+      "w9": {
+        "parquet_bytes": 2803197218,
+        "parquet_gib": 2.6107
+      }
+    },
+    "all_qc_complete": true,
+    "all_signature_unique": true,
+    "all_parquet_re_readable": true,
+    "qc_totals": {
+      "slot_count_requested": 180000,
+      "slot_count_processed": 180000,
+      "present_block_count": 179783,
+      "skipped_slot_count": 217,
+      "fetch_error_count": 0,
+      "parse_or_qc_error_count": 0,
+      "duplicate_signature_count": 0,
+      "transaction_count": 75656434,
+      "decoded_swap_count": 246304
+    }
+  },
+  "tier_b_hpc": {
+    "plan_sha256": "f6038f687cc12bf1b0bc45a5644a9b514a71deeabc6f97f7098e4e1f7804c2c2",
+    "finalized_ranges": 546,
+    "planned_ranges": 560,
+    "missing_ranges": 14,
+    "parquet_files": 2730,
+    "parquet_bytes": 4908400720,
+    "parquet_gib": 4.571304,
+    "parquet_gb_decimal": 4.908401,
+    "all_qc_complete": true,
+    "all_signature_unique": true,
+    "qc_totals": {
+      "slot_count_requested": 34944,
+      "slot_count_processed": 34944,
+      "present_block_count": 34889,
+      "skipped_slot_count": 55,
+      "fetch_error_count": 0,
+      "parse_or_qc_error_count": 0,
+      "duplicate_signature_count": 0,
+      "transaction_count": 11123903,
+      "decoded_swap_count": 72335
+    },
+    "slots_parquet_status_counts": {
+      "present": 34889,
+      "skipped": 55
+    },
+    "unique_all_slots_in_parquet": 34944,
+    "unique_present_slots_in_parquet": 34889
+  },
+  "combined_study_totals": {
+    "finalized_ranges": 585,
+    "parquet_files": 2925,
+    "parquet_bytes": 39162529456,
+    "parquet_gib": 36.472948,
+    "parquet_gb_decimal": 39.162529,
+    "requested_slots": 214944,
+    "present_blocks": 214672,
+    "skipped_slots": 272,
+    "transactions_total": 86780337,
+    "fetch_errors_total": 0,
+    "parse_or_qc_errors_total": 0,
+    "duplicate_signatures_total": 0,
+    "all_ranges_complete_and_sig_unique": true
+  },
+  "slot_difference_reconciliation": {
+    "tier_a_requested_slots": 180000,
+    "tier_a_present_blocks": 179783,
+    "tier_a_skipped_slots": 217,
+    "tier_a_m3_slots_scanned": 179311,
+    "tier_a_zero_swap_present_blocks": 472,
+    "tier_a_reconciled_exact": true,
+    "tier_b_requested_slots": 34944,
+    "tier_b_present_blocks": 34889,
+    "tier_b_skipped_slots": 55,
+    "tier_b_m3_slots_scanned": 34758,
+    "tier_b_zero_swap_present_blocks": 131,
+    "tier_b_reconciled_exact": true
+  }
+}

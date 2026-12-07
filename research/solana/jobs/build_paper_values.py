@@ -105,9 +105,9 @@ def collect_real_mappings(
         for key, item in (report.get("paper_keys") or {}).items():
             value = item.get("value")
             if item.get("paper_mapping_eligible") and value is not None:
-                if key == "e0_dense_gap":
+                if key in ("e0_dense_gap", "e0_slots", "e0_swaps"):
                     mapped[key] = f"{float(value):.2f}"
-                elif key == "e0_imc_repro":
+                elif key in ("e0_imc_repro", "e0_gb"):
                     mapped[key] = f"{float(value):.1f}"
                 else:
                     mapped[key] = str(value)
@@ -218,10 +218,9 @@ def collect_real_mappings(
             mapped["e2_bam_placebo_est"] = _fmt_signed(float(placebo["post_att"]), 1)
         if placebo.get("post_ci_half") is not None:
             mapped["e2_bam_placebo_ci"] = f"{float(placebo['post_ci_half']):.1f}"
-        bal = ds.get("m4_05_retail_flow_balance") or {}
-        if bal.get("post_att") is not None and bal.get("baseline_pre_mean"):
-            # Relative retail flow shift: post_att (+1.15 swaps/slot) / baseline_pre_mean (9.11 swaps/slot) * 100 = 12.6%
-            mapped["e2_balance"] = f"{(float(bal['post_att']) / float(bal['baseline_pre_mean'])) * 100:.1f}"
+        # Note: m4_05_retail_flow_balance measures swap-count/slot shift (+1.15 / 9.11 = +12.6%, CI [0.37, 1.93]),
+        # NOT token-mix balance, and rejects zero at 5%; keep e2_balance gated out of auto-mapping until token-mix
+        # balance is verified and 06_eval.tex Assumption-1 prose is rewritten.
 
     return mapped
 

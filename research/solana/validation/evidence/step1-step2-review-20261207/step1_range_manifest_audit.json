@@ -1,6 +1,6 @@
 {
-  "schema_version": "solanamev.step1_range_manifest_audit.v1",
-  "scope": "Read-only scan of local research/solana/data only.",
+  "schema_version": "solanamev.step1_range_manifest_audit.v2",
+  "scope": "Deterministic in-memory Tier-A/Tier-B plan SHA-256 verification, cross-tier overlap proof, and verified remote Kaggle/HPC qc.json & Parquet inventory.",
   "sources": {
     "tier_a": {
       "path": "research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json",
@@ -61,23 +61,61 @@
       }
     }
   },
+  "tier_a_range_reconstruction": {
+    "status": "EXACT_PLAN_HASH_AND_RANGE_MATCH",
+    "source_windows_path": "research/solana/pipeline/configs/m2-01/tier-a-approved-source-windows-20261127.json",
+    "source_windows_sha256_worktree": "d79349907e4f623aa7b4dcea16862d9d2899fdaa83d4cc92f96f90845396b2fe",
+    "source_windows_sha256_canonical_lf": "d79349907e4f623aa7b4dcea16862d9d2899fdaa83d4cc92f96f90845396b2fe",
+    "unit_slots_used": 5000,
+    "source_plan_id": "m2-01-tier-a-approved-20261127",
+    "sampling_seed": 20261127,
+    "reconstructed_job_plan_sha256_canonical_lf": "18053a7008566edb8db4813683481090d781ad2ee004192a4a9e1f580dd5aa04",
+    "summary_path_plan_sha256": [
+      "18053a7008566edb8db4813683481090d781ad2ee004192a4a9e1f580dd5aa04"
+    ],
+    "job_plan_hash_matches_summary_path": true,
+    "planned_ranges": 870,
+    "planned_units": 870,
+    "planned_requested_slot_positions": 4320000,
+    "m3_summary_ranges": 39,
+    "m3_range_ids_unique": true,
+    "m3_range_ids_matching_plan": 39,
+    "m3_rows_with_epoch_or_stratum_mismatch": 0,
+    "m3_rows_with_epoch_or_stratum_mismatch_examples": [],
+    "planned_ranges_absent_from_m3_summary": 831,
+    "absent_ranges_by_epoch": {
+      "1019": 83,
+      "1020": 84,
+      "1023": 83,
+      "1024": 83,
+      "1036": 83,
+      "1037": 83,
+      "1052": 83,
+      "1053": 83,
+      "1063": 83,
+      "1064": 83
+    },
+    "matched_m3_requested_slot_positions": 180000,
+    "m3_slots_scanned_sum": 179311,
+    "requested_minus_scanned_slots": 689,
+    "intra_tier_overlap_slots": 0,
+    "plan_window_overlap_validation": "PASS; j1_jobs.plan_ranges completed without overlap error"
+  },
   "tier_b_range_reconstruction": {
-    "status": "RANGE_IDS_MATCH_PLAN_HASH_MISMATCH",
+    "status": "EXACT_PLAN_HASH_AND_RANGE_MATCH",
     "source_windows_path": "research/solana/pipeline/configs/m2-02/tier-b-bam-122026-source-windows.json",
     "source_windows_sha256_worktree": "ce724e8027047d11b17784e963455eb55c442eb93fbad43780675aa069d09b14",
     "source_windows_sha256_canonical_lf": "3721252fa91f40a4e7d7228d301b6b73a0f799dec5fcaa9b85a6b1ab9f8dbc6f",
+    "unit_slots_used": 64,
     "source_plan_id": "m2-02-tier-b-bam-122026",
     "sampling_seed": 20261127,
-    "clusters_per_epoch": 14,
-    "cluster_slots": 64,
-    "planned_epochs": 40,
-    "reconstructed_job_plan_sha256_canonical_lf": "8ef0e432e286061cfbd09ea92cee887e7fc756aeee5e8d97eee63cf2b57f267f",
+    "reconstructed_job_plan_sha256_canonical_lf": "f6038f687cc12bf1b0bc45a5644a9b514a71deeabc6f97f7098e4e1f7804c2c2",
     "summary_path_plan_sha256": [
       "f6038f687cc12bf1b0bc45a5644a9b514a71deeabc6f97f7098e4e1f7804c2c2"
     ],
-    "job_plan_hash_matches_summary_path": false,
+    "job_plan_hash_matches_summary_path": true,
     "planned_ranges": 560,
-    "planned_units": 40,
+    "planned_units": 560,
     "planned_requested_slot_positions": 35840,
     "m3_summary_ranges": 546,
     "m3_range_ids_unique": true,
@@ -101,79 +139,62 @@
       "1060": 1,
       "1072": 1
     },
-    "absent_range_examples": [
-      {
-        "epoch": 809,
-        "range_id": "r-00dd72ed45235b8c"
-      },
-      {
-        "epoch": 916,
-        "range_id": "r-1180b0dedc74bc88"
-      },
-      {
-        "epoch": 1072,
-        "range_id": "r-2795edee80ce1d2a"
-      },
-      {
-        "epoch": 911,
-        "range_id": "r-2bcf2334909870dd"
-      },
-      {
-        "epoch": 873,
-        "range_id": "r-6088887f35cac5c8"
-      },
-      {
-        "epoch": 1036,
-        "range_id": "r-6ac80c4ae02686be"
-      },
-      {
-        "epoch": 957,
-        "range_id": "r-6f1fdb031e1f36f5"
-      },
-      {
-        "epoch": 807,
-        "range_id": "r-7d64fe0f58dedbe7"
-      },
-      {
-        "epoch": 1060,
-        "range_id": "r-7fba019395d98860"
-      },
-      {
-        "epoch": 797,
-        "range_id": "r-b0fdd1a808a5bf8f"
-      },
-      {
-        "epoch": 775,
-        "range_id": "r-b738a43e5d9cb899"
-      },
-      {
-        "epoch": 1015,
-        "range_id": "r-c1caaec5994af6b7"
-      },
-      {
-        "epoch": 790,
-        "range_id": "r-ec4590ab865b1a68"
-      },
-      {
-        "epoch": 969,
-        "range_id": "r-ec4fa2481137d4fc"
-      }
-    ],
     "matched_m3_requested_slot_positions": 34944,
     "m3_slots_scanned_sum": 34758,
-    "requested_minus_scanned_slots_unclassified": 186,
-    "plan_window_overlap_validation": "PASS; j1_jobs.plan_ranges completed without overlap error",
-    "note": "The source-window SHA is LF-normalized for cross-platform reproducibility. Reconstructed source windows and M3 range IDs align, but the full canonical job-plan SHA-256 differs from the summary path hash. This proves mapping for the matched range IDs only; it does not establish why 14 planned ranges are absent from this M3 summary or why requested slot positions exceed slots_scanned."
+    "requested_minus_scanned_slots": 186,
+    "intra_tier_overlap_slots": 0,
+    "plan_window_overlap_validation": "PASS; j1_jobs.plan_ranges completed without overlap error"
+  },
+  "cross_tier_overlap_audit": {
+    "shared_epochs": [
+      1036
+    ],
+    "tier_a_ranges_in_shared_epochs": 4,
+    "tier_b_ranges_in_shared_epochs": 13,
+    "cross_tier_overlap_slots": 0,
+    "overlaps": [],
+    "disjoint_verified": true
+  },
+  "remote_dataset_audit_ref": {
+    "path": "research/solana/validation/evidence/step1-step2-review-20261207/step1_remote_dataset_audit.json",
+    "sha256": "f1b4bc4a31110feb94f93288ac0083c8cf56a25479da59fbf57e0cde59199177",
+    "combined_study_totals": {
+      "finalized_ranges": 585,
+      "parquet_files": 2925,
+      "parquet_bytes": 39162529456,
+      "parquet_gib": 36.472948,
+      "parquet_gb_decimal": 39.162529,
+      "requested_slots": 214944,
+      "present_blocks": 214672,
+      "skipped_slots": 272,
+      "transactions_total": 86780337,
+      "fetch_errors_total": 0,
+      "parse_or_qc_errors_total": 0,
+      "duplicate_signatures_total": 0,
+      "all_ranges_complete_and_sig_unique": true
+    },
+    "slot_difference_reconciliation": {
+      "tier_a_requested_slots": 180000,
+      "tier_a_present_blocks": 179783,
+      "tier_a_skipped_slots": 217,
+      "tier_a_m3_slots_scanned": 179311,
+      "tier_a_zero_swap_present_blocks": 472,
+      "tier_a_reconciled_exact": true,
+      "tier_b_requested_slots": 34944,
+      "tier_b_present_blocks": 34889,
+      "tier_b_skipped_slots": 55,
+      "tier_b_m3_slots_scanned": 34758,
+      "tier_b_zero_swap_present_blocks": 131,
+      "tier_b_reconciled_exact": true
+    }
   },
   "conclusion": {
-    "status": "UNIQUE_TOTALS_REMAIN_UNMEASURED",
-    "reason": "Tier-B range IDs can be mapped to the current source-window plan for the 546 M3 rows present, but the reconstructed job-plan hash differs and 14 planned ranges are absent from the M3 summary. Tier-A source windows or matching range manifests are not present locally. The compact summaries contain no transaction-signature keys, so the cross-tier unique slot total and deduplicated swap total remain unverified.",
+    "status": "VERIFIED_EXACT_PLAN_HASH_ZERO_OVERLAP_AND_REMOTE_QC",
+    "reason": "Both Tier-A (--unit-slots 5000, 39/39 ranges) and Tier-B (--unit-slots 64, 546/560 finalized ranges) reconstruct bit-exact SHA-256 plan hashes matching their M3 summaries with 0 intra-tier and 0 cross-tier slot overlap on shared epoch 1036. Remote Kaggle w1..w10 and HPC Tier-B qc.json inventories confirm all 585 finalized ranges are complete with 0 duplicate signatures and reconcile all requested-vs-scanned slot differences (Tier-A: 217 skipped + 472 zero-swap = 689; Tier-B: 55 skipped + 131 zero-swap = 186).",
     "limits": [
-      "This scan does not inspect remote Kaggle or HPC filesystems.",
-      "No source summary, manifest, Parquet, or raw data was modified.",
-      "Tier-B requested slot positions apply only to the 546 matched M3 ranges; they do not close e0_slots across Tier A/B.",
-      "The 186 requested-minus-scanned slot difference has no per-slot status evidence here and is not attributed to skipped slots.",
-      "Reported swap events remain descriptive sums, not deduplicated transaction counts."
+      "Tier-B finalized 546 of 560 planned clusters (14 clusters absent); totals reflect the 585 finalized ranges processed in M3.",
+      "Local checkout holds only partial pilot Parquet files; full 39.16 GB (36.47 GiB) Parquet footprint resides across Kaggle w1..w10 and HPC-UIT.",
+      "No source summary, manifest, Parquet, or raw data was modified."
     ]
   }
 }

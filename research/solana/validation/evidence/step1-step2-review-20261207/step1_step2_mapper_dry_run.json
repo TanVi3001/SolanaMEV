@@ -1,13 +1,13 @@
 {
   "mode": "DRY_RUN (values.tex untouched)",
   "total_keys": 165,
-  "mapped_real_count": 81,
-  "still_pending_count": 84,
-  "results_jsonl_rows": 4,
-  "all_mapped_project_keys": 81,
-  "step1_step2_mapped_rows": 4,
+  "mapped_real_count": 93,
+  "still_pending_count": 72,
+  "results_jsonl_rows": 7,
+  "all_mapped_project_keys": 93,
+  "step1_step2_mapped_rows": 7,
   "results_jsonl_path": "research/solana/data/results/step1_step2_real.jsonl",
-  "results_jsonl_sha256": "03f4634ce97a91f1e9fb7ef48acbd43a8b153ac66b408438219e6d172edc9b5e",
+  "results_jsonl_sha256": "73894f7e3e80aa79490a4e68905882f336bc983293bc6406cf64ecca2eeb92aa",
   "results_jsonl_schema": [
     "key",
     "value",
@@ -15,15 +15,10 @@
     "commit",
     "machine"
   ],
-  "run": "step1_step2_mapper_20261207T105525Z",
-  "commit": "aa84edcc7de43cf40e512acb772f6e072ce311a7",
+  "run": "step1_step2_mapper_20261207T114233Z",
+  "commit": "13dc735011ed11e8c9f8493642c67f42b8baaea5",
   "machine": "LAPTOP-40H784NV",
   "sample_mappings": [
-    {
-      "key": "cost_fp_1g_h",
-      "old_mock": "14",
-      "new_real": "4.10"
-    },
     {
       "key": "e0_dense_gap",
       "old_mock": "2.9",
@@ -40,9 +35,24 @@
       "new_real": "40"
     },
     {
+      "key": "e0_gb",
+      "old_mock": "41",
+      "new_real": "36.5"
+    },
+    {
       "key": "e0_imc_repro",
       "old_mock": "96.4",
       "new_real": "100.0"
+    },
+    {
+      "key": "e0_slots",
+      "old_mock": "0.44",
+      "new_real": "0.21"
+    },
+    {
+      "key": "e0_swaps",
+      "old_mock": "131.8",
+      "new_real": "3.25"
     },
     {
       "key": "e2_alpen_ci",
@@ -53,11 +63,6 @@
       "key": "e2_alpen_est",
       "old_mock": "$+$0.6",
       "new_real": "$+$12.69"
-    },
-    {
-      "key": "e2_balance",
-      "old_mock": "0.6",
-      "new_real": "12.6"
     },
     {
       "key": "e2_bam_base",
@@ -88,20 +93,14 @@
       "key": "e2_bam_pretrend",
       "old_mock": "0.41",
       "new_real": "0.139"
-    },
-    {
-      "key": "e2_bam_share",
-      "old_mock": "31",
-      "new_real": "82.4"
     }
   ],
   "still_pending_groups": {
-    "cost": 10,
-    "e0": 5,
+    "cost": 11,
+    "e0": 2,
     "e1": 24,
-    "e2": 9,
+    "e2": 10,
     "e3": 1,
-    "f2": 26,
-    "fp": 9
+    "fp": 24
   }
 }

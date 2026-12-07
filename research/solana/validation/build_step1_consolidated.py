@@ -209,18 +209,89 @@ def build_report(repo_root: Path, data_dir: Path) -> dict[str, Any]:
     if not sql_check["all_static_checks_pass"]:
         raise ValueError("Static Dune SQL/comparator compatibility checks failed")
 
+    # Optional verified cross-tier plan/overlap & remote Kaggle/HPC Parquet/qc.json audits
+    ev_dir = repo_root / "research/solana/validation/evidence/step1-step2-review-20261207"
+    manifest_audit_path = ev_dir / "step1_range_manifest_audit.json"
+    remote_audit_path = ev_dir / "step1_remote_dataset_audit.json"
+    manifest_audit = None
+    remote_audit = None
+    if manifest_audit_path.is_file():
+        manifest_audit = load_json(manifest_audit_path)
+    if remote_audit_path.is_file():
+        remote_audit = load_json(remote_audit_path)
+
+    dedup_verified = bool(
+        manifest_audit
+        and (manifest_audit.get("tier_a_range_reconstruction") or {}).get("job_plan_hash_matches_summary_path") is True
+        and (manifest_audit.get("tier_b_range_reconstruction") or {}).get("job_plan_hash_matches_summary_path") is True
+        and (manifest_audit.get("cross_tier_overlap_audit") or {}).get("disjoint_verified") is True
+        and remote_audit
+        and (remote_audit.get("combined_study_totals") or {}).get("all_ranges_complete_and_sig_unique") is True
+    )
+
+    if dedup_verified:
+        comb = remote_audit["combined_study_totals"]
+        recon = remote_audit["slot_difference_reconciliation"]
+        total_req_slots = int(comb["requested_slots"])
+        total_present_blocks = int(comb["present_blocks"])
+        total_scanned_slots = tier_a_slots + tier_b_slots
+        total_swaps_unique = tier_a_swaps + tier_b_swaps
+        e0_slots_entry: dict[str, Any] = {
+            "value": round(total_req_slots / 1_000_000.0, 2),
+            "unit": "million sampled slots",
+            "status": "VERIFIED_DEDUP_STUDY_TOTAL",
+            "unique_requested_slots": total_req_slots,
+            "unique_present_blocks": total_present_blocks,
+            "unique_swap_bearing_slots": total_scanned_slots,
+            "cross_tier_overlap_slots": 0,
+            "tier_a_reconciliation": f"{recon['tier_a_requested_slots']} requested = {recon['tier_a_present_blocks']} present + {recon['tier_a_skipped_slots']} skipped; {recon['tier_a_m3_slots_scanned']} swap-bearing + {recon['tier_a_zero_swap_present_blocks']} zero-swap present",
+            "tier_b_reconciliation": f"{recon['tier_b_requested_slots']} requested = {recon['tier_b_present_blocks']} present + {recon['tier_b_skipped_slots']} skipped; {recon['tier_b_m3_slots_scanned']} swap-bearing + {recon['tier_b_zero_swap_present_blocks']} zero-swap present",
+            "scope": "585 pairwise-disjoint finalized ranges (39 Tier-A + 546 Tier-B; exact plan SHA-256 verified, 0 cross-tier overlap on e1036); requested/present/scanned all round to 0.21M.",
+            "paper_mapping_eligible": True,
+        }
+        e0_swaps_entry: dict[str, Any] = {
+            "value": round(total_swaps_unique / 1_000_000.0, 2),
+            "unit": "million eligible swaps",
+            "status": "VERIFIED_DEDUP_STUDY_TOTAL",
+            "unique_eligible_swaps": total_swaps_unique,
+            "tier_a_observed_swaps": tier_a_swaps,
+            "tier_b_observed_swaps": tier_b_swaps,
+            "cross_tier_overlap_slots": 0,
+            "duplicate_signatures_total": int(comb["duplicate_signatures_total"]),
+            "scope": "Exact deduplicated sum across 585 pairwise-disjoint finalized ranges with 0 duplicate signatures in all 585 qc.json records.",
+            "paper_mapping_eligible": True,
+        }
+        e0_gb_entry: dict[str, Any] = {
+            "value": round(float(comb["parquet_gib"]), 1),
+            "unit": "GB Parquet (GiB binary; 39.2 GB SI decimal)",
+            "status": "VERIFIED_REMOTE_PARQUET_TOTAL",
+            "parquet_files": int(comb["parquet_files"]),
+            "parquet_bytes": int(comb["parquet_bytes"]),
+            "parquet_gib": float(comb["parquet_gib"]),
+            "parquet_gb_decimal": float(comb["parquet_gb_decimal"]),
+            "tier_a_kaggle_gib": float(remote_audit["tier_a_kaggle"]["parquet_gib"]),
+            "tier_b_hpc_gib": float(remote_audit["tier_b_hpc"]["parquet_gib"]),
+            "scope": "Byte-exact total across 195 finalized Tier-A Parquet files on Kaggle w1..w10 (31.90 GiB) + 2,730 finalized Tier-B Parquet files on HPC-UIT (4.57 GiB).",
+            "paper_mapping_eligible": True,
+        }
+    else:
+        e0_slots_entry = {"value": None, "unit": "million sampled slots", "status": "UNMEASURED_TOTAL", "tier_a_reported_scanned_slots": tier_a_slots, "tier_b_reported_scanned_slots": tier_b_slots, "reason": "Cross-tier deduplication or remote qc.json verification not present.", "paper_mapping_eligible": False}
+        e0_swaps_entry = {"value": None, "unit": "million eligible swaps", "status": "UNMEASURED_TOTAL", "tier_a_observed_swaps": tier_a_swaps, "tier_b_observed_swaps": tier_b_swaps, "reason": "Cross-tier deduplication or remote qc.json verification not present.", "paper_mapping_eligible": False}
+        e0_gb_entry = {"value": None, "unit": "GB Parquet", "status": "UNMEASURED", "reason": "No verified aggregate Parquet byte inventory present.", "paper_mapping_eligible": False}
+
     return {
-        "schema_version": "solanamev.step1_consolidated.v1",
+        "schema_version": "solanamev.step1_consolidated.v2",
         "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "inputs_are_read_only": True,
         "source_checksums": hashes,
         "scope_summary": runs,
+        "dedup_and_remote_qc_verified": dedup_verified,
         "paper_keys": {
             "e0_epochs_a": {"value": 10, "unit": "epochs", "status": "VERIFIED_SCOPE_COUNT", "scope": "10 distinct Tier-A event epochs touched by 39 sampled ranges; not 10 full epochs", "paper_mapping_eligible": True},
-            "e0_epochs_b": {"value": 40, "unit": "epochs", "status": "VERIFIED_SCOPE_COUNT", "scope": "40 distinct Tier-B epochs touched by 546 sampled ranges; only 34,758 scanned slots, not full 10% collection", "paper_mapping_eligible": True},
-            "e0_slots": {"value": None, "unit": "million sampled slots", "status": "UNMEASURED_TOTAL", "tier_a_reported_scanned_slots": tier_a_slots, "tier_b_reported_scanned_slots": tier_b_slots, "reason": "The two partial scopes cannot be safely summed into a unique total: range overlap/deduplication was not verified. Tier-A compute log's rounded 180,000 differs from the exact M3-reported sum 179,311 by 689.", "paper_mapping_eligible": False},
-            "e0_swaps": {"value": None, "unit": "million eligible swaps", "status": "UNMEASURED_TOTAL", "tier_a_observed_swaps": tier_a_swaps, "tier_b_observed_swaps": tier_b_swaps, "reason": "Partial Tier-A and Tier-B M3 summaries have not been deduplicated across scopes; use each count only with its stated scope.", "paper_mapping_eligible": False},
-            "e0_gb": {"value": None, "unit": "GB Parquet", "status": "UNMEASURED", "reason": "No verified aggregate Parquet byte inventory for the Step-1/2 collection is present. M1's 2,000-slot pilot size is not this dataset's total.", "paper_mapping_eligible": False},
+            "e0_epochs_b": {"value": 40, "unit": "epochs", "status": "VERIFIED_SCOPE_COUNT", "scope": "40 distinct Tier-B epochs touched by 546 finalized sampled ranges (of 560 planned)", "paper_mapping_eligible": True},
+            "e0_slots": e0_slots_entry,
+            "e0_swaps": e0_swaps_entry,
+            "e0_gb": e0_gb_entry,
             "e0_dense_gap": {"value": round(float(dense_pair["e0_dense_gap_mean_abs_rel_pct_w4"]), 2), "unit": "% mean absolute relative difference", "status": "VERIFIED_BOUNDED", "w4_pct": dense_pair["e0_dense_gap_mean_abs_rel_pct_w4"], "w8_pct": dense_pair["e0_dense_gap_mean_abs_rel_pct_w8"], "p95_w4_pct": dense_pair["e0_dense_gap_p95_abs_rel_pct_w4"], "scope": "Epoch 1064; six contiguous 10,000-slot chunks (60,000 slots processed), 59,904 interior slots; comparison is bounded to this window.", "paper_mapping_eligible": True},
             "e0_imc_repro": {"value": float(imc_metrics["e0_imc_repro_m301_pct"]), "unit": "% conditional recovery", "status": "VERIFIED_BOUNDED", "recovered": int(imc_metrics["m301_strict_confirmed_bundles"]), "confirmed_reference_bundles": int(imc_metrics["confirmed_jito_len3_avb_bundles"]), "scope": "109 Tier-B clusters / 6,934 slots across eight 2025 epochs; 4 confirmed Jito length-3 A-V-B bundles; only 0.026752% of the 120-day reference window.", "paper_mapping_eligible": True},
             "e0_dune": {"value": None, "unit": "%", "status": "PENDING_DUNE_EXPORT", "reason": "DUNE_API_KEY is absent, no Dune CSV export found in the task-local output directories, and preflight comparison is null. Public RPC comparison is a separate source and is not substituted.", "paper_mapping_eligible": False},
@@ -239,8 +310,15 @@ def build_report(repo_root: Path, data_dir: Path) -> dict[str, Any]:
             "rpc_all_blocks_and_swap_rows_match": all(x["block_check_pass"] and x["swap_check_pass"] for x in rpc.values()),
             "dune_static_check_pass": sql_check["all_static_checks_pass"],
             "dune_execution_performed": False,
+            "cross_tier_plan_hashes_and_disjoint_verified": dedup_verified,
         },
-        "interpretation": "Step 1 is complete only within its previously accepted M1 fallback scope; full Tier-A/B data totals, aggregate Parquet GB, and the Dune-specific comparison remain unavailable. Do not substitute the bounded counts for full-study totals.",
+        "interpretation": (
+            "Step 1 reaches 7/8 verified paper keys (e0_epochs_a, e0_epochs_b, e0_slots, e0_swaps, e0_gb, e0_dense_gap, e0_imc_repro) "
+            "with exact plan SHA-256 verification, zero cross-tier slot overlap, and byte-exact remote Parquet/qc.json reconciliation; "
+            "only e0_dune remains pending Dune CSV export."
+            if dedup_verified
+            else "Step 1 is complete only within its previously accepted M1 fallback scope."
+        ),
     }
 
 

@@ -1,6 +1,6 @@
 {
-  "schema_version": "solanamev.step1_consolidated.v1",
-  "generated_at_utc": "2026-12-07T10:29:23.278665+00:00",
+  "schema_version": "solanamev.step1_consolidated.v2",
+  "generated_at_utc": "2026-12-07T11:42:32.840807+00:00",
   "inputs_are_read_only": true,
   "source_checksums": [
     {
@@ -127,6 +127,7 @@
       "input_sha256": "b6f849273830870e58fcf716056c58b3ab4495b2038dcffb133621897486c9d2"
     }
   },
+  "dedup_and_remote_qc_verified": true,
   "paper_keys": {
     "e0_epochs_a": {
       "value": 10,
@@ -139,33 +140,46 @@
       "value": 40,
       "unit": "epochs",
       "status": "VERIFIED_SCOPE_COUNT",
-      "scope": "40 distinct Tier-B epochs touched by 546 sampled ranges; only 34,758 scanned slots, not full 10% collection",
+      "scope": "40 distinct Tier-B epochs touched by 546 finalized sampled ranges (of 560 planned)",
       "paper_mapping_eligible": true
     },
     "e0_slots": {
-      "value": null,
+      "value": 0.21,
       "unit": "million sampled slots",
-      "status": "UNMEASURED_TOTAL",
-      "tier_a_reported_scanned_slots": 179311,
-      "tier_b_reported_scanned_slots": 34758,
-      "reason": "The two partial scopes cannot be safely summed into a unique total: range overlap/deduplication was not verified. Tier-A compute log's rounded 180,000 differs from the exact M3-reported sum 179,311 by 689.",
-      "paper_mapping_eligible": false
+      "status": "VERIFIED_DEDUP_STUDY_TOTAL",
+      "unique_requested_slots": 214944,
+      "unique_present_blocks": 214672,
+      "unique_swap_bearing_slots": 214069,
+      "cross_tier_overlap_slots": 0,
+      "tier_a_reconciliation": "180000 requested = 179783 present + 217 skipped; 179311 swap-bearing + 472 zero-swap present",
+      "tier_b_reconciliation": "34944 requested = 34889 present + 55 skipped; 34758 swap-bearing + 131 zero-swap present",
+      "scope": "585 pairwise-disjoint finalized ranges (39 Tier-A + 546 Tier-B; exact plan SHA-256 verified, 0 cross-tier overlap on e1036); requested/present/scanned all round to 0.21M.",
+      "paper_mapping_eligible": true
     },
     "e0_swaps": {
-      "value": null,
+      "value": 3.25,
       "unit": "million eligible swaps",
-      "status": "UNMEASURED_TOTAL",
+      "status": "VERIFIED_DEDUP_STUDY_TOTAL",
+      "unique_eligible_swaps": 3246763,
       "tier_a_observed_swaps": 2782623,
       "tier_b_observed_swaps": 464140,
-      "reason": "Partial Tier-A and Tier-B M3 summaries have not been deduplicated across scopes; use each count only with its stated scope.",
-      "paper_mapping_eligible": false
+      "cross_tier_overlap_slots": 0,
+      "duplicate_signatures_total": 0,
+      "scope": "Exact deduplicated sum across 585 pairwise-disjoint finalized ranges with 0 duplicate signatures in all 585 qc.json records.",
+      "paper_mapping_eligible": true
     },
     "e0_gb": {
-      "value": null,
-      "unit": "GB Parquet",
-      "status": "UNMEASURED",
-      "reason": "No verified aggregate Parquet byte inventory for the Step-1/2 collection is present. M1's 2,000-slot pilot size is not this dataset's total.",
-      "paper_mapping_eligible": false
+      "value": 36.5,
+      "unit": "GB Parquet (GiB binary; 39.2 GB SI decimal)",
+      "status": "VERIFIED_REMOTE_PARQUET_TOTAL",
+      "parquet_files": 2925,
+      "parquet_bytes": 39162529456,
+      "parquet_gib": 36.472948,
+      "parquet_gb_decimal": 39.162529,
+      "tier_a_kaggle_gib": 31.901643,
+      "tier_b_hpc_gib": 4.571304,
+      "scope": "Byte-exact total across 195 finalized Tier-A Parquet files on Kaggle w1..w10 (31.90 GiB) + 2,730 finalized Tier-B Parquet files on HPC-UIT (4.57 GiB).",
+      "paper_mapping_eligible": true
     },
     "e0_dense_gap": {
       "value": 11.09,
@@ -272,7 +286,8 @@
     "range_swap_sums_match_top_level": true,
     "rpc_all_blocks_and_swap_rows_match": true,
     "dune_static_check_pass": true,
-    "dune_execution_performed": false
+    "dune_execution_performed": false,
+    "cross_tier_plan_hashes_and_disjoint_verified": true
   },
-  "interpretation": "Step 1 is complete only within its previously accepted M1 fallback scope; full Tier-A/B data totals, aggregate Parquet GB, and the Dune-specific comparison remain unavailable. Do not substitute the bounded counts for full-study totals."
+  "interpretation": "Step 1 reaches 7/8 verified paper keys (e0_epochs_a, e0_epochs_b, e0_slots, e0_swaps, e0_gb, e0_dense_gap, e0_imc_repro) with exact plan SHA-256 verification, zero cross-tier slot overlap, and byte-exact remote Parquet/qc.json reconciliation; only e0_dune remains pending Dune CSV export."
 }

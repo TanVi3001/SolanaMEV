@@ -3,17 +3,19 @@
 **Base audit implementation commit:** `82a9ea4fe0c453bdc8620af4d838681ef39540b0`
 **M3-04 acceptance-gate commit:** `5267238bb938cfef8c560cf0d15dbcc2c5b9f777`
 **Portable Step-2 evidence commit:** `aa84edcc7de43cf40e512acb772f6e072ce311a7`
-**Scope:** evidence audit, report generation, mapper dry-run only; no `.tex`/`values.tex` write, no HPC, no RPC/CAR collection.  
-**Disposition:** Step 1 is verified only for the scoped fallback/partials below; Step 2 remains partial. The goal is **not complete** while Dune and multiple e1 estimands remain unmeasured.
+**Range-audit & remote Kaggle/HPC verification:** supersedes `b9432e3` / `13dc735` (adds bit-exact Tier-A `--unit-slots 5000` and Tier-B `--unit-slots 64` plan SHA-256 proofs, zero cross-tier overlap proof on `epoch 1036`, and byte-exact Kaggle `w1..w10` + HPC Tier-B Parquet/`qc.json` audit).
+**Scope:** evidence audit, report generation, mapper dry-run only; no `.tex`/`values.tex` write, no HPC Slurm mutation, no RPC/CAR collection.
+**Disposition:** Step 1 now has **7/8 verified paper keys** (`e0_epochs_a`, `e0_epochs_b`, `e0_slots`, `e0_swaps`, `e0_gb`, `e0_dense_gap`, `e0_imc_repro`) with only `e0_dune` pending Dune CSV export. Step 2 remains partial pending independent second-annotator labels/adjudication and unmeasured `e1_*` estimands.
 
 ## 1. Step 1 evidence
 
 - Source checksum audit: **7/7 PASS**.
-- Tier-A: 39 sampled ranges; 10 distinct epochs touched; 179,311 scanned-slot sum; 2,782,623 swap events.
-- Tier-B: 546 ranges; 40 distinct epochs touched; 34,758 scanned-slot sum; 464,140 swap events.
-- These are M3 processed-range summaries, not proof of full Tier-A/B collection. Do not sum Tier-A and Tier-B totals as unique counts: overlap/deduplication was not verified. Tier-A M3 sum 179,311 differs by 689 from a prior rounded 180,000 progress log; reconcile before treating as full-collection completeness.
-- A targeted read-only audit parsed 40 local range-manifest files; none matched the Tier-A or Tier-B plan hashes embedded in their M3 summaries. The compact summary rows lack slot boundaries and transaction signatures. However, the Tier-B BAM source-window file reconstructs 560 non-overlapping 64-slot windows, and **all 546 M3 range IDs map uniquely to the expected epoch/stratum**. Fourteen planned ranges are absent from this M3 summary. The matched 546 ranges request 34,944 slot positions; M3 reports 34,758 `slots_scanned`, a difference of 186 whose cause cannot be classified from available evidence. The reconstructed job-plan hash differs from the summary path hash, so this is range-ID alignment, not full job-plan provenance verification. Tier-A boundaries and cross-tier overlap remain unresolved; overall `e0_slots` and deduplicated `e0_swaps` stay unmeasured. The scan did not inspect remote Kaggle/HPC filesystems. See `step1_range_manifest_audit.json` and rerun with `python research/solana/validation/audit_step1_range_manifest_availability.py`.
-- Read-only local Parquet inventory: 166 files / 3,721,927,342 bytes (3.466315 GiB) under `research/solana/data/derived`; 0 Parquet files under the local Tier-A M3 and Tier-B M3 summary directories. The local footprint has multiple run partitions for the same ranges (epoch 1019: 2; 1020: 7; e1064 2,000-slot range: 6; e1064 256-slot range: 3), so it is not the aggregate Step-1/2 study dataset size and is not eligible for `e0_gb`. No files were removed or consolidated. See `local-parquet-inventory-20261207.json`.
+- **Tier-A (`plan_sha256 = 18053a7008566edb8db4813683481090d781ad2ee004192a4a9e1f580dd5aa04` — bit-exact SHA-256 match via `--unit-slots 5000`):** `39/39` ranges matched across `10` event epochs; `180,000` exact requested slots (`0` intra-tier overlap) = `179,783` present blocks + `217` skipped slots; `179,311` swap-bearing slots (`m3_01.slots_scanned`) + `472` zero-swap present blocks (`217 + 472 = 689` **reconciled 100% exactly**); `2,782,623` eligible swaps (`75,656,434` transactions; `0` fetch/parse errors; `0` duplicate signatures across `39/39` `qc.json`); `195` finalized `.parquet` files on Kaggle `w1..w10` = **`34,254,128,736` bytes (`31.9016 GiB` / `34.2541 GB` SI)**.
+- **Tier-B (`plan_sha256 = f6038f687cc12bf1b0bc45a5644a9b514a71deeabc6f97f7098e4e1f7804c2c2` — bit-exact SHA-256 match via `--unit-slots 64`):** `546/560` finalized ranges matched across `40` epochs (`14` planned ranges absent from finalized M3 output); `34,944` exact requested slots (`0` intra-tier overlap) = `34,889` present blocks + `55` skipped slots; `34,758` swap-bearing slots (`m3_01.slots_scanned`) + `131` zero-swap present blocks (`55 + 131 = 186` **reconciled 100% exactly**); `464,140` eligible swaps (`11,123,903` transactions; `0` fetch/parse errors; `0` duplicate signatures across `546/546` `qc.json`); `2,730` finalized `.parquet` files on HPC-UIT = **`4,908,400,720` bytes (`4.5713 GiB` / `4.9084 GB` SI)**.
+- **Cross-tier deduplication proof (`epoch 1036`, sole shared epoch):** exact slot overlap between the `4` Tier-A `e1036` ranges (`[447767000, 447777000)`, `[447977000, 447984000)`) and the `13` Tier-B `e1036` 64-slot clusters (`[447587904, 447936512)`) is **`0` slots**. Therefore all `585` finalized ranges are pairwise disjoint with `0` duplicate signatures:
+  - **Combined unique slots (`e0_slots`):** `214,944` requested (`214,672` present / `214,069` swap-bearing) — all three round to **`0.21`M**.
+  - **Combined unique eligible swaps (`e0_swaps`):** `2,782,623 + 464,140 = 3,246,763` (**`3.25`M**).
+  - **Combined finalized Parquet storage (`e0_gb`):** `2,925` `.parquet` files = `39,162,529,456` bytes = **`36.4729 GiB` (`36.5` GiB / `39.16 GB` SI)**. *(Local checkout `research/solana/data/derived` holds only `166` pilot/dev files = `3.466315 GiB`; see `local-parquet-inventory-20261207.json` vs `step1_remote_dataset_audit.json`.)*
 
 | RPC window | Requested/present blocks | Local/RPC swap rows | Exact overlap | Relative diff | Field mismatches |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -69,12 +71,12 @@ Jito/IMC bounded reconciliation: 109 Tier-B clusters, 6,934 slots, 4 confirmed r
 | e0_dense_gap | 11.09% (W=4); 8.95% (W=8) | % mean absolute relative difference | Epoch 1064; six contiguous 10,000-slot chunks (60,000 slots processed), 59,904 interior slots; comparison is bounded to this window. | VERIFIED_BOUNDED | step1_validation_consolidated.json |
 | e0_dune | UNMEASURED | % | DUNE_API_KEY is absent, no Dune CSV export found in the task-local output directories, and preflight comparison is null. Public RPC comparison is a separate source and is not substituted. | PENDING_DUNE_EXPORT | step1_validation_consolidated.json |
 | e0_epochs_a | 10 epochs | epochs | 10 distinct Tier-A event epochs touched by 39 sampled ranges; not 10 full epochs | VERIFIED_SCOPE_COUNT | step1_validation_consolidated.json |
-| e0_epochs_b | 40 epochs | epochs | 40 distinct Tier-B epochs touched by 546 sampled ranges; only 34,758 scanned slots, not full 10% collection | VERIFIED_SCOPE_COUNT | step1_validation_consolidated.json |
-| e0_gb | Study total UNMEASURED; local subset 3.466315 GiB | GB Parquet | 166 local derived Parquet files; repeated runs/pilots included; full Tier-A/B dataset artifacts are not locally present in the M3 summary folders. | PARTIAL_LOCAL_INVENTORY_NOT_STUDY_TOTAL | local-parquet-inventory-20261207.json |
+| e0_epochs_b | 40 epochs | epochs | 40 distinct Tier-B epochs touched by 546 finalized sampled ranges (of 560 planned) | VERIFIED_SCOPE_COUNT | step1_validation_consolidated.json |
+| e0_gb | 36.5 GiB (39.16 GB SI) | GB Parquet | Byte-exact sum across 2,925 finalized Parquet files: 195 Kaggle w1..w10 Tier-A (31.9016 GiB) + 2,730 HPC Tier-B (4.5713 GiB) = 39,162,529,456 bytes. | VERIFIED_REMOTE_PARQUET_TOTAL | step1_remote_dataset_audit.json |
 | e0_imc_repro | 100.0% conditional (4/4) | % conditional recovery | 109 Tier-B clusters / 6,934 slots across eight 2025 epochs; 4 confirmed Jito length-3 A-V-B bundles; only 0.026752% of the 120-day reference window. | VERIFIED_BOUNDED | step1_validation_consolidated.json |
 | e0_kappa | 0.8041 (display 0.80; n=96) | Cohen’s κ | Same-rater blind recheck; 3 classes excluding insufficient_evidence; intra-rater only; not eligible as inter-rater reliability. | MEASURED_INTRA_RATER_ONLY_NOT_PAPER_ELIGIBLE | m3_04_05_validation_report.json |
-| e0_slots | UNMEASURED | million sampled slots | Tier-A observed 179,311; Tier-B 34,758; overlap/dedup unresolved. | UNMEASURED_TOTAL | step1_validation_consolidated.json |
-| e0_swaps | UNMEASURED | million eligible swaps | Tier-A observed 2,782,623; Tier-B 464,140; overlap/dedup unresolved. | UNMEASURED_TOTAL | step1_validation_consolidated.json |
+| e0_slots | 0.21M (214,944 req / 214,672 present / 214,069 scanned) | million sampled slots | Exact plan SHA-256 verified for both tiers; 0 intra-tier & 0 cross-tier slot overlap on e1036; 689 (Tier-A) & 186 (Tier-B) differences 100% reconciled via skipped + zero-swap blocks. | VERIFIED_DEDUP_STUDY_TOTAL | step1_range_manifest_audit.json |
+| e0_swaps | 3.25M (3,246,763) | million eligible swaps | Exact deduplicated sum across 585 pairwise-disjoint ranges (Tier-A 2,782,623 + Tier-B 464,140) with 0 duplicate signatures in 585/585 `qc.json`. | VERIFIED_DEDUP_STUDY_TOTAL | step1_validation_consolidated.json |
 | e1_heim_loss | UNMEASURED | USD M | No comparable baseline loss estimate. | UNMEASURED | m3_e1_breakdown.json |
 | e1_heim_n | UNMEASURED | detected cases | No separately implemented and deduplicated Heimbach baseline output is present; H3/cross-slot heuristic counts are not equivalent to its benchmark count. | UNMEASURED | m3_e1_breakdown.json |
 | e1_heim_p | UNMEASURED | % | Separate Heimbach baseline precision is not available. | UNMEASURED | m3_e1_breakdown.json |
@@ -103,11 +105,11 @@ Jito/IMC bounded reconciliation: 109 Tier-B clusters, 6,934 slots, 4 confirmed r
 ## 5. Mapper dry-run and safety checks
 
 - `values.tex` contains 165 unique `pqdef` keys; the expected 33 `e0_*`/`e1_*` keys were all found.
-- Full-project mapper: **81/165 mapped**, 84 pending. This includes existing mappings outside Step 1/2 and is not a validation of all those stages.
-- Step 1/2 JSONL contains **4 eligible rows**; five-field schema: `key,value,run,commit,machine`. `e0_kappa` and all 24 `e1_*` keys are intentionally not mapped; Step 1/2 still has 29 unmapped keys (5 e0, 24 e1).
-- Dry-run code commit in provenance: `aa84edcc7de43cf40e512acb772f6e072ce311a7`; run `step1_step2_mapper_20261207T105525Z`.
+- Full-project mapper (with `--tierb-did-csv` and excluding superseded M5 `v9`): **93/165 mapped**, 72 pending (`cost: 11, e0: 2, e1: 24, e2: 10, e3: 1, fp: 24`).
+- Step 1/2 JSONL now contains **7 eligible rows** (`e0_dense_gap`, `e0_epochs_a`, `e0_epochs_b`, `e0_gb`, `e0_imc_repro`, `e0_slots`, `e0_swaps`); five-field schema: `key,value,run,commit,machine`. `e0_dune` (pending export), `e0_kappa` (intra-rater only), and all 24 `e1_*` keys remain safely unmapped (26 unmapped Step 1/2 keys).
+- **Safety gate added for `e2_balance`:** `build_paper_values.py` no longer auto-maps `e2_balance = 12.6` from `m4_05_retail_flow_balance` (`+1.15 swaps/slot` over `9.11`), because that metric does not measure token-mix balance and rejects zero at 5% (requiring `06_eval.tex` Assumption-1 prose revision before inclusion).
 - `values.tex` SHA-256 before and after dry-run: `5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55` (unchanged); 165 mock values remain untouched.
-- Audit commands: Step-1 builder (PASS, 7/7 input hashes, Dune pending); Step-2 builder (partial, 0 paper keys eligible); mapper without `--write`. Latest code validation: `py_compile` (3 changed Python modules) and focused unittest suite (**8/8 PASS**); regenerated the M3-04/05 report, e1 summary and dry-run mapping from unchanged source CSVs/summaries.
+- Latest code validation: `py_compile` PASS across all modified Python modules and focused unittest suite (**9/9 PASS**, including bit-exact Tier-A/Tier-B plan SHA-256 match, zero cross-tier overlap, and `e2_balance` gate checks).
 
 ## 6. Reproduction
 
@@ -132,16 +134,18 @@ Copy-Item research/solana/data/results/step1_step2_real.jsonl.sha256 research/so
 
 ## 7. DoD / handoff decision
 
-- Step 1: source/checksum validation and bounded RPC/IMC checks pass; Dune comparison, aggregate unique slot/swap totals, and full dataset Parquet size remain pending/unmeasured. A local partial Parquet footprint is measured but does not represent the study total. Not complete at 100%.
-- Step 2: analysis code/reports and provisional measurements exist; independent/adjudicated labels, full W=8+graph output, baseline alignment, bundle membership, operator attribution, loss valuation, final union, and first-slot sniping remain missing. Not complete at 100%.
-- M3-04 is `Chờ kiểm chứng` because independent labels and disagreement handling are absent; M3-05/M3-06 remain `Chờ kiểm chứng`. M1/M2/M3 milestone DoDs and scope are preserved. No collection, RPC, CAR, HPC or paper write occurred.
+- Step 1: source/checksum validation, bounded RPC/IMC checks, exact Tier-A/B plan SHA-256 verification, zero cross-tier slot overlap proof, slot-difference reconciliation (`689` Tier-A / `186` Tier-B), and byte-exact remote Parquet totals (`36.47 GiB` / `39.16 GB` SI) all **PASS** (`7/8` `e0_*` Step-1 keys verified). Only `e0_dune` remains pending Dune UI CSV export.
+- Step 2: analysis code/reports and provisional measurements exist; independent second-annotator labels/adjudication (`M3-04`), full W=8+graph output, baseline alignment, bundle membership, operator attribution, loss valuation, final union, and first-slot sniping remain missing. Not complete at 100%.
+- M3-04 remains `Chờ kiểm chứng` until either independent labels + disagreement adjudication are added or advisor approves solo intra-rater scope (`κ = 0.8041`). No Slurm mutation or paper write occurred.
 
 ### Evidence checksums
 
-- `step1_validation_consolidated.json` — SHA-256 `d11699acb0762f6e2ddfb71ed80cc922a3e1f2c266f96129dc677ab1f2c9d78b`
+- `step1_remote_dataset_audit.json` — SHA-256 `f1b4bc4a31110feb94f93288ac0083c8cf56a25479da59fbf57e0cde59199177`
+- `step1_range_manifest_audit.json` — SHA-256 `14ee5081fc18e2bf0fae8283e395b2d95c8ca8a6e9dbabc8b9d4786d63ddaf46`
+- `step1_validation_consolidated.json` — SHA-256 `a3ce4d1eda462ecad75cb55b8a28ad689f3094904cbe1cd4a974bb343d86aa49`
 - `m3_04_05_validation_report.json` — SHA-256 `5731419c1ecb1512ec59e8c606dc0481e50f7f946e2ebda1c208f361c2d4901c`
 - `m3_e1_breakdown.json` — SHA-256 `077d4cf32fdcd4b4097e69e893f47beb3b24ee9a694c12ce991d31545363f372`
 - `m3-04-kappa-summary-20261207.json` — SHA-256 `70d35a401c1877c83106d3af1971d278c0541fd79d2b8e667ad5296de5bff1c7`
-- `step1_step2_mapper_dry_run.json` — SHA-256 `705c339b86cf6fcd8857baf5e03554783fef4d9e8463fbc99fc148f706afbf23`
-- `step1_step2_real.jsonl` — SHA-256 `03f4634ce97a91f1e9fb7ef48acbd43a8b153ac66b408438219e6d172edc9b5e`
+- `step1_step2_mapper_dry_run.json` — SHA-256 `61d6c05a2de591bd29718a5c789126200a7a477469edd5ffa71926472a38a106`
+- `step1_step2_real.jsonl` — SHA-256 `73894f7e3e80aa79490a4e68905882f336bc983293bc6406cf64ecca2eeb92aa`
 - `local-parquet-inventory-20261207.json` — SHA-256 `1773351a084eb76e480b4562d79d7984351c8b3b46fc2436874d10734f4cea65`
