@@ -1,6 +1,6 @@
 {
   "schema_version": "solanamev.step1_consolidated.v2",
-  "generated_at_utc": "2026-12-07T11:42:32.840807+00:00",
+  "generated_at_utc": "2026-12-07T12:14:21.333184+00:00",
   "inputs_are_read_only": true,
   "source_checksums": [
     {
@@ -201,18 +201,34 @@
       "paper_mapping_eligible": true
     },
     "e0_dune": {
-      "value": null,
-      "unit": "%",
-      "status": "PENDING_DUNE_EXPORT",
-      "reason": "DUNE_API_KEY is absent, no Dune CSV export found in the task-local output directories, and preflight comparison is null. Public RPC comparison is a separate source and is not substituted.",
-      "paper_mapping_eligible": false
+      "value": 0.27,
+      "unit": "% pooled relative difference vs independent Solana Labs Public RPC",
+      "status": "VERIFIED_PUBLIC_RPC_FALLBACK_AUTHORIZED",
+      "source": "Solana Labs Public Mainnet RPC (getBlocks + getBlock, finalized commitment)",
+      "dune_status": "BLOCKED_DUNE_VIEW_ONLY_FREE_TRIAL_ENDED",
+      "pooled_local_swaps": 1498,
+      "pooled_rpc_swaps": 1502,
+      "pooled_abs_diff": 4,
+      "pooled_rel_diff_pct": 0.266312,
+      "mean_window_rel_diff_pct": 0.100781,
+      "windows_checked": 3,
+      "requested_slots_checked": 2256,
+      "finalized_blocks_verified": 2244,
+      "field_mismatches": 0,
+      "prose_update_required": "In 06_eval.tex line 7, replace 'from a public query engine' with 'from independent public Solana RPC block verification' before writing real values into values.tex.",
+      "scope": "Authorized user fallback (2026-12-07) after verifying @tanvi_3001 Dune workspace is locked in Free View mode (Plus trial ended). Pooled across 3 disjoint Raydium CPMM swap_base_input windows: e1020 (73/73, 0.00%), e1064 pilot (1,319/1,323, 0.30%), e1064-C2 (106/106, 0.00%); 2,244/2,244 finalized blocks and 0 field mismatches.",
+      "paper_mapping_eligible": true
     }
   },
   "public_rpc_crosscheck": {
     "e1020": {
+      "start_slot_inclusive": 440640000,
+      "end_slot_exclusive": 440640128,
       "requested_slots": 128,
       "local_present_blocks": 128,
       "public_rpc_blocks_fetched": 128,
+      "public_rpc_blocks_unresolved": 0,
+      "skipped_slots": 0,
       "transaction_count_mismatch_blocks": 0,
       "block_time_mismatch_blocks": 0,
       "local_swap_base_input_rows": 73,
@@ -220,14 +236,39 @@
       "exact_key_overlap": 73,
       "relative_difference_pct": 0.0,
       "field_mismatch_rows": 0,
+      "all_response_checksums_verified": true,
+      "dune_status": "not_run_view_only",
+      "block_check_pass": true,
+      "swap_check_pass": true
+    },
+    "e1064_pilot": {
+      "start_slot_inclusive": 459648000,
+      "end_slot_exclusive": 459650000,
+      "requested_slots": 2000,
+      "local_present_blocks": 1988,
+      "public_rpc_blocks_fetched": 1988,
+      "public_rpc_blocks_unresolved": 0,
+      "skipped_slots": 12,
+      "transaction_count_mismatch_blocks": 0,
+      "block_time_mismatch_blocks": 0,
+      "local_swap_base_input_rows": 1319,
+      "rpc_swap_base_input_rows": 1323,
+      "exact_key_overlap": 1319,
+      "relative_difference_pct": 0.302343,
+      "field_mismatch_rows": 0,
+      "all_response_checksums_verified": true,
       "dune_status": "not_run_view_only",
       "block_check_pass": true,
       "swap_check_pass": true
     },
     "e1064_c2": {
+      "start_slot_inclusive": 459888000,
+      "end_slot_exclusive": 459888128,
       "requested_slots": 128,
       "local_present_blocks": 128,
       "public_rpc_blocks_fetched": 128,
+      "public_rpc_blocks_unresolved": 0,
+      "skipped_slots": 0,
       "transaction_count_mismatch_blocks": 0,
       "block_time_mismatch_blocks": 0,
       "local_swap_base_input_rows": 106,
@@ -235,9 +276,24 @@
       "exact_key_overlap": 106,
       "relative_difference_pct": 0.0,
       "field_mismatch_rows": 0,
+      "all_response_checksums_verified": true,
       "dune_status": "not_run_view_only",
       "block_check_pass": true,
       "swap_check_pass": true
+    },
+    "pooled_summary": {
+      "windows_checked": 3,
+      "windows_pairwise_disjoint": true,
+      "requested_slots": 2256,
+      "finalized_blocks_verified": 2244,
+      "local_swap_base_input_rows": 1498,
+      "rpc_swap_base_input_rows": 1502,
+      "abs_diff": 4,
+      "field_mismatch_rows": 0,
+      "pooled_rel_diff_pct": 0.266312,
+      "mean_window_rel_diff_pct": 0.100781,
+      "e1064_pilot_summary_sha256": "0468e17aee2af6deff79348dc5907761223941a45f8199349ab5f8da93c2584b",
+      "all_windows_verified": true
     }
   },
   "dune": {
@@ -285,9 +341,10 @@
     "all_7_source_hashes_verified": true,
     "range_swap_sums_match_top_level": true,
     "rpc_all_blocks_and_swap_rows_match": true,
+    "public_rpc_3window_fallback_verified": true,
     "dune_static_check_pass": true,
     "dune_execution_performed": false,
     "cross_tier_plan_hashes_and_disjoint_verified": true
   },
-  "interpretation": "Step 1 reaches 7/8 verified paper keys (e0_epochs_a, e0_epochs_b, e0_slots, e0_swaps, e0_gb, e0_dense_gap, e0_imc_repro) with exact plan SHA-256 verification, zero cross-tier slot overlap, and byte-exact remote Parquet/qc.json reconciliation; only e0_dune remains pending Dune CSV export."
+  "interpretation": "Step 1 reaches 8/8 verified paper keys (e0_epochs_a, e0_epochs_b, e0_slots, e0_swaps, e0_gb, e0_dense_gap, e0_imc_repro, e0_dune=0.27% via user-authorized Solana Labs Public RPC 3-window fallback) with exact plan SHA-256 verification, zero cross-tier slot overlap, and byte-exact remote Parquet/qc.json reconciliation; live browser check confirmed @tanvi_3001 Dune workspace is Free View-only (Plus trial ended), so 06_eval.tex:7 wording must be updated to independent public Solana RPC block verification before --write."
 }

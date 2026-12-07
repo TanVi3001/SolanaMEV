@@ -118,7 +118,8 @@ class MapperSafetyTests(unittest.TestCase):
                 "e0_slots": {"value": 0.21, "paper_mapping_eligible": True},
                 "e0_swaps": {"value": 3.25, "paper_mapping_eligible": True},
                 "e0_gb": {"value": 36.5, "paper_mapping_eligible": True},
-                "e0_dune": {"value": None, "paper_mapping_eligible": False},
+                "e0_dune": {"value": 0.27, "paper_mapping_eligible": True},
+                "e0_future": {"value": 99.9, "paper_mapping_eligible": False},
             }}), encoding="utf-8")
             validation = root / "m3.json"
             validation.write_text(json.dumps({"paper_mapping_eligible_e0_kappa": False,
@@ -141,7 +142,9 @@ class MapperSafetyTests(unittest.TestCase):
             "e0_slots": "0.21",
             "e0_swaps": "3.25",
             "e0_gb": "36.5",
+            "e0_dune": "0.27",
         })
+        self.assertNotIn("e0_future", actual)
         self.assertNotIn("e2_balance", actual)
 
 

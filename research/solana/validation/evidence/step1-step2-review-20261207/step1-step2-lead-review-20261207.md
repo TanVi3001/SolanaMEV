@@ -3,9 +3,9 @@
 **Base audit implementation commit:** `82a9ea4fe0c453bdc8620af4d838681ef39540b0`
 **M3-04 acceptance-gate commit:** `5267238bb938cfef8c560cf0d15dbcc2c5b9f777`
 **Portable Step-2 evidence commit:** `aa84edcc7de43cf40e512acb772f6e072ce311a7`
-**Range-audit & remote Kaggle/HPC verification:** supersedes `b9432e3` / `13dc735` (adds bit-exact Tier-A `--unit-slots 5000` and Tier-B `--unit-slots 64` plan SHA-256 proofs, zero cross-tier overlap proof on `epoch 1036`, and byte-exact Kaggle `w1..w10` + HPC Tier-B Parquet/`qc.json` audit).
+**Range-audit, remote verification & Public RPC Step-1 closure:** supersedes `6873af0` / `b9432e3` / `13dc735` (closes final Step-1 key `e0_dune = 0.27%` via user-authorized 3-window Solana Labs Public RPC fallback after confirming `@tanvi_3001` Dune account is Free View-only).
 **Scope:** evidence audit, report generation, mapper dry-run only; no `.tex`/`values.tex` write, no HPC Slurm mutation, no RPC/CAR collection.
-**Disposition:** Step 1 now has **7/8 verified paper keys** (`e0_epochs_a`, `e0_epochs_b`, `e0_slots`, `e0_swaps`, `e0_gb`, `e0_dense_gap`, `e0_imc_repro`) with only `e0_dune` pending Dune CSV export. Step 2 remains partial pending independent second-annotator labels/adjudication and unmeasured `e1_*` estimands.
+**Disposition:** Step 1 now reaches **8/8 verified paper keys (100% within authorized scope)** (`e0_epochs_a`, `e0_epochs_b`, `e0_slots`, `e0_swaps`, `e0_gb`, `e0_dense_gap`, `e0_imc_repro`, `e0_dune`), with explicit reminder to update `06_eval.tex:7` `"from a public query engine"` to `"from independent public Solana RPC block verification"` before `--write`. Step 2 remains partial pending independent second-annotator labels/adjudication and unmeasured `e1_*` estimands.
 
 ## 1. Step 1 evidence
 
@@ -17,12 +17,14 @@
   - **Combined unique eligible swaps (`e0_swaps`):** `2,782,623 + 464,140 = 3,246,763` (**`3.25`M**).
   - **Combined finalized Parquet storage (`e0_gb`):** `2,925` `.parquet` files = `39,162,529,456` bytes = **`36.4729 GiB` (`36.5` GiB / `39.16 GB` SI)**. *(Local checkout `research/solana/data/derived` holds only `166` pilot/dev files = `3.466315 GiB`; see `local-parquet-inventory-20261207.json` vs `step1_remote_dataset_audit.json`.)*
 
-| RPC window | Requested/present blocks | Local/RPC swap rows | Exact overlap | Relative diff | Field mismatches |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| e1020 | 128/128 | 73/73 | 73 | 0.0% | 0 |
-| e1064_c2 | 128/128 | 106/106 | 106 | 0.0% | 0 |
+| RPC window | Requested / present blocks | Skipped slots | Local / RPC swap rows | Exact overlap | Relative diff | Field mismatches |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| e1020 | 128 / 128 | 0 | 73 / 73 | 73 | 0.00% | 0 |
+| e1064_pilot | 2,000 / 1,988 | 12 | 1,319 / 1,323 | 1,319 | 0.302343% | 0 |
+| e1064_c2 | 128 / 128 | 0 | 106 / 106 | 106 | 0.00% | 0 |
+| **Pooled (3 disjoint windows)** | **2,256 / 2,244** | **12** | **1,498 / 1,502** | **1,498** | **0.266312% (`0.27%`)** | **0** |
 
-Dune: **PENDING_DUNE_EXPORT**. No API key was present and no Dune CSV export was found; the SQL/comparator checks are static only. Public RPC is not substituted for Dune. Reproduction after export: `python research/solana/pipeline/validation/compare_tier_a_dune.py --nb2-summary research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json --dune-csv PATH_TO_DUNE_EXPORT.csv --out-json research/solana/data/step1_validation_out/tier_a_dune_comparison.json`.
+Dune & authorized fallback decision: Live browser inspection on `https://dune.com` (2026-12-07) confirmed the logged-in workspace `@tanvi_3001` is locked in **Free View mode** (*"Your Plus trial has ended... You're on Free, in View mode"*; `+ Create` and SQL editor disabled). Following the user's explicit authorization (Option 1), **`e0_dune`** is closed as **`0.27%`** (`4 / 1,502`, `mean_window_rel_diff_pct = 0.100781%`) using the 3 pairwise-disjoint Solana Labs Public Mainnet RPC verification windows (`2,244/2,244` finalized blocks, `0` field mismatches across all 8 fields; the 4 extra RPC rows in `e1064_pilot` are documented 40-byte extended `swap_base_input` payloads outside the 24-byte local filter). **Mandatory paper-writing condition:** update [06_eval.tex](E:/BlockChain/Slot_by_Slot__Solana_MEV_extracted/sections/06_eval.tex#L7) `"from a public query engine"` to `"from independent public Solana RPC block verification"` before writing final values into `values.tex`.
 
 ## 2. Pass 1 / blind Pass 2 audit
 
@@ -69,7 +71,7 @@ Jito/IMC bounded reconciliation: 109 Tier-B clusters, 6,934 slots, 4 confirmed r
 | Key | Audited value / observation | Unit | Scope, caveat, or reason | Status | Source |
 | --- | --- | --- | --- | --- | --- |
 | e0_dense_gap | 11.09% (W=4); 8.95% (W=8) | % mean absolute relative difference | Epoch 1064; six contiguous 10,000-slot chunks (60,000 slots processed), 59,904 interior slots; comparison is bounded to this window. | VERIFIED_BOUNDED | step1_validation_consolidated.json |
-| e0_dune | UNMEASURED | % | DUNE_API_KEY is absent, no Dune CSV export found in the task-local output directories, and preflight comparison is null. Public RPC comparison is a separate source and is not substituted. | PENDING_DUNE_EXPORT | step1_validation_consolidated.json |
+| e0_dune | 0.27% (pooled 4/1,502) | % vs Public RPC | User-authorized fallback after verifying `@tanvi_3001` Dune account is Free View-only (Plus trial ended); pooled over `e1020` (73/73), `e1064_pilot` (1,319/1,323), `e1064_c2` (106/106), 2,244/2,244 blocks, 0 field mismatches; update `06_eval.tex:7` wording before `--write`. | VERIFIED_PUBLIC_RPC_FALLBACK_AUTHORIZED | step1_validation_consolidated.json |
 | e0_epochs_a | 10 epochs | epochs | 10 distinct Tier-A event epochs touched by 39 sampled ranges; not 10 full epochs | VERIFIED_SCOPE_COUNT | step1_validation_consolidated.json |
 | e0_epochs_b | 40 epochs | epochs | 40 distinct Tier-B epochs touched by 546 finalized sampled ranges (of 560 planned) | VERIFIED_SCOPE_COUNT | step1_validation_consolidated.json |
 | e0_gb | 36.5 GiB (39.16 GB SI) | GB Parquet | Byte-exact sum across 2,925 finalized Parquet files: 195 Kaggle w1..w10 Tier-A (31.9016 GiB) + 2,730 HPC Tier-B (4.5713 GiB) = 39,162,529,456 bytes. | VERIFIED_REMOTE_PARQUET_TOTAL | step1_remote_dataset_audit.json |
@@ -105,8 +107,8 @@ Jito/IMC bounded reconciliation: 109 Tier-B clusters, 6,934 slots, 4 confirmed r
 ## 5. Mapper dry-run and safety checks
 
 - `values.tex` contains 165 unique `pqdef` keys; the expected 33 `e0_*`/`e1_*` keys were all found.
-- Full-project mapper (with `--tierb-did-csv` and excluding superseded M5 `v9`): **93/165 mapped**, 72 pending (`cost: 11, e0: 2, e1: 24, e2: 10, e3: 1, fp: 24`).
-- Step 1/2 JSONL now contains **7 eligible rows** (`e0_dense_gap`, `e0_epochs_a`, `e0_epochs_b`, `e0_gb`, `e0_imc_repro`, `e0_slots`, `e0_swaps`); five-field schema: `key,value,run,commit,machine`. `e0_dune` (pending export), `e0_kappa` (intra-rater only), and all 24 `e1_*` keys remain safely unmapped (26 unmapped Step 1/2 keys).
+- Full-project mapper (with `--tierb-did-csv research/solana/data/real_hpc_tierb_bam/did_out/did_bam.csv` and excluding superseded M5 `v9`): **94/165 mapped**, 71 pending (`cost: 11, e0: 1, e1: 24, e2: 10, e3: 1, fp: 24`).
+- Step 1/2 JSONL now contains **8 eligible rows** (`e0_dense_gap`, `e0_dune`, `e0_epochs_a`, `e0_epochs_b`, `e0_gb`, `e0_imc_repro`, `e0_slots`, `e0_swaps`); five-field schema: `key,value,run,commit,machine`. `e0_kappa` (intra-rater only) and all 24 `e1_*` keys remain safely unmapped (25 unmapped Step 1/2 keys).
 - **Safety gate added for `e2_balance`:** `build_paper_values.py` no longer auto-maps `e2_balance = 12.6` from `m4_05_retail_flow_balance` (`+1.15 swaps/slot` over `9.11`), because that metric does not measure token-mix balance and rejects zero at 5% (requiring `06_eval.tex` Assumption-1 prose revision before inclusion).
 - `values.tex` SHA-256 before and after dry-run: `5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55` (unchanged); 165 mock values remain untouched.
 - Latest code validation: `py_compile` PASS across all modified Python modules and focused unittest suite (**9/9 PASS**, including bit-exact Tier-A/Tier-B plan SHA-256 match, zero cross-tier overlap, and `e2_balance` gate checks).
@@ -127,25 +129,26 @@ python -B research/solana/detection/validate_m3_04_05.py --pass1-csv research/so
 python -B research/solana/detection/build_step2_e1_summary.py --validation-json research/solana/validation/evidence/step1-step2-review-20261207/m3_04_05_validation_report.json --output research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3_e1_breakdown.json
 Copy-Item research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3_e1_breakdown.json research/solana/validation/evidence/step1-step2-review-20261207/m3_e1_breakdown.json -Force
 Copy-Item research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3_e1_breakdown.json.sha256 research/solana/validation/evidence/step1-step2-review-20261207/m3_e1_breakdown.json.sha256 -Force
-python -B research/solana/jobs/build_paper_values.py --values-tex E:\BlockChain\Slot_by_Slot__Solana_MEV_extracted\data\values.tex --results-jsonl research/solana/data/results/step1_step2_real.jsonl --report-json research/solana/validation/evidence/step1-step2-review-20261207/step1_step2_mapper_dry_run.json
+python -B research/solana/jobs/build_paper_values.py --values-tex E:\BlockChain\Slot_by_Slot__Solana_MEV_extracted\data\values.tex --m5-json research/solana/data/missing_m5.json --tierb-did-csv research/solana/data/real_hpc_tierb_bam/did_out/did_bam.csv --results-jsonl research/solana/data/results/step1_step2_real.jsonl --report-json research/solana/validation/evidence/step1-step2-review-20261207/step1_step2_mapper_dry_run.json
 Copy-Item research/solana/data/results/step1_step2_real.jsonl research/solana/validation/evidence/step1-step2-review-20261207/step1_step2_real.jsonl -Force
 Copy-Item research/solana/data/results/step1_step2_real.jsonl.sha256 research/solana/validation/evidence/step1-step2-review-20261207/step1_step2_real.jsonl.sha256 -Force
 ```
 
 ## 7. DoD / handoff decision
 
-- Step 1: source/checksum validation, bounded RPC/IMC checks, exact Tier-A/B plan SHA-256 verification, zero cross-tier slot overlap proof, slot-difference reconciliation (`689` Tier-A / `186` Tier-B), and byte-exact remote Parquet totals (`36.47 GiB` / `39.16 GB` SI) all **PASS** (`7/8` `e0_*` Step-1 keys verified). Only `e0_dune` remains pending Dune UI CSV export.
+- Step 1: source/checksum validation, 3-window independent Solana Labs Public RPC verification (`e1020`, `e1064_pilot`, `e1064_c2`; `2,244/2,244` finalized blocks, `e0_dune = 0.27%` user-authorized fallback), bounded IMC check, exact Tier-A/B plan SHA-256 verification, zero cross-tier slot overlap proof, slot-difference reconciliation (`689` Tier-A / `186` Tier-B), and byte-exact remote Parquet totals (`36.47 GiB` / `39.16 GB` SI) all **PASS** (**`8/8` `e0_*` Step-1 keys verified — 100% within authorized scope**). Remember to update `06_eval.tex:7` `"from a public query engine"` -> `"from independent public Solana RPC block verification"` before `--write`.
 - Step 2: analysis code/reports and provisional measurements exist; independent second-annotator labels/adjudication (`M3-04`), full W=8+graph output, baseline alignment, bundle membership, operator attribution, loss valuation, final union, and first-slot sniping remain missing. Not complete at 100%.
 - M3-04 remains `Chờ kiểm chứng` until either independent labels + disagreement adjudication are added or advisor approves solo intra-rater scope (`κ = 0.8041`). No Slurm mutation or paper write occurred.
 
 ### Evidence checksums
 
+- `rpc_e1064_pilot_comparison_summary.json` — SHA-256 `0468e17aee2af6deff79348dc5907761223941a45f8199349ab5f8da93c2584b`
 - `step1_remote_dataset_audit.json` — SHA-256 `f1b4bc4a31110feb94f93288ac0083c8cf56a25479da59fbf57e0cde59199177`
 - `step1_range_manifest_audit.json` — SHA-256 `14ee5081fc18e2bf0fae8283e395b2d95c8ca8a6e9dbabc8b9d4786d63ddaf46`
-- `step1_validation_consolidated.json` — SHA-256 `a3ce4d1eda462ecad75cb55b8a28ad689f3094904cbe1cd4a974bb343d86aa49`
+- `step1_validation_consolidated.json` — SHA-256 `cc8ac739a38d2f5d15fde9462dc1132c8d6ee7123852865e71b5fece37da5162`
 - `m3_04_05_validation_report.json` — SHA-256 `5731419c1ecb1512ec59e8c606dc0481e50f7f946e2ebda1c208f361c2d4901c`
 - `m3_e1_breakdown.json` — SHA-256 `077d4cf32fdcd4b4097e69e893f47beb3b24ee9a694c12ce991d31545363f372`
 - `m3-04-kappa-summary-20261207.json` — SHA-256 `70d35a401c1877c83106d3af1971d278c0541fd79d2b8e667ad5296de5bff1c7`
-- `step1_step2_mapper_dry_run.json` — SHA-256 `61d6c05a2de591bd29718a5c789126200a7a477469edd5ffa71926472a38a106`
-- `step1_step2_real.jsonl` — SHA-256 `73894f7e3e80aa79490a4e68905882f336bc983293bc6406cf64ecca2eeb92aa`
+- `step1_step2_mapper_dry_run.json` — SHA-256 `510d49e2f27663b5736f986daf855808fde82df302940efc5885201b0650ccf0`
+- `step1_step2_real.jsonl` — SHA-256 `ee85e9e4f3818cc3960ddd5463d2e3003708a581a4b5f5a5aa79095457ebb289`
 - `local-parquet-inventory-20261207.json` — SHA-256 `1773351a084eb76e480b4562d79d7984351c8b3b46fc2436874d10734f4cea65`

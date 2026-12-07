@@ -1,13 +1,13 @@
 {
   "mode": "DRY_RUN (values.tex untouched)",
   "total_keys": 165,
-  "mapped_real_count": 93,
-  "still_pending_count": 72,
-  "results_jsonl_rows": 7,
-  "all_mapped_project_keys": 93,
-  "step1_step2_mapped_rows": 7,
-  "results_jsonl_path": "research/solana/data/results/step1_step2_real.jsonl",
-  "results_jsonl_sha256": "73894f7e3e80aa79490a4e68905882f336bc983293bc6406cf64ecca2eeb92aa",
+  "mapped_real_count": 94,
+  "still_pending_count": 71,
+  "results_jsonl_rows": 8,
+  "all_mapped_project_keys": 94,
+  "step1_step2_mapped_rows": 8,
+  "results_jsonl_path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/results/step1_step2_real.jsonl",
+  "results_jsonl_sha256": "ee85e9e4f3818cc3960ddd5463d2e3003708a581a4b5f5a5aa79095457ebb289",
   "results_jsonl_schema": [
     "key",
     "value",
@@ -15,14 +15,19 @@
     "commit",
     "machine"
   ],
-  "run": "step1_step2_mapper_20261207T114233Z",
-  "commit": "13dc735011ed11e8c9f8493642c67f42b8baaea5",
+  "run": "step1_step2_mapper_20261207T121435Z",
+  "commit": "6873af03b9db04f5968ce43f23f782052e6b4cd6",
   "machine": "LAPTOP-40H784NV",
   "sample_mappings": [
     {
       "key": "e0_dense_gap",
       "old_mock": "2.9",
       "new_real": "11.09"
+    },
+    {
+      "key": "e0_dune",
+      "old_mock": "0.8",
+      "new_real": "0.27"
     },
     {
       "key": "e0_epochs_a",
@@ -88,16 +93,11 @@
       "key": "e2_bam_placebo_est",
       "old_mock": "$+$0.2",
       "new_real": "$-$342.6"
-    },
-    {
-      "key": "e2_bam_pretrend",
-      "old_mock": "0.41",
-      "new_real": "0.139"
     }
   ],
   "still_pending_groups": {
     "cost": 11,
-    "e0": 2,
+    "e0": 1,
     "e1": 24,
     "e2": 10,
     "e3": 1,

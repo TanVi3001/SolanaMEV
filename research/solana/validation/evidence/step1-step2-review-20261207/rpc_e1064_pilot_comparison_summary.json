@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-11-13T04:20:39+00:00",
+  "raw_rpc_status": "complete",
+  "dune_status": "not_run_view_only",
+  "dune_discrepancy_pct": null,
+  "m1_04_dune_target_lt_1pct": "not_measurable_without_dune_result",
+  "scope": {
+    "cluster": "mainnet",
+    "start_slot_inclusive": 459648000,
+    "end_slot_exclusive": 459650000,
+    "requested_slot_count": 2000,
+    "program_id": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+    "counting_unit": "one successful top-level or CPI instruction per recognized Raydium CPMM swap discriminator; multiple swaps in one transaction count as multiple rows",
+    "recognized_variants": {
+      "swap_base_input": "8fbe5adac41e33de",
+      "swap_base_output": "37d96256a34ab4ad"
+    }
+  },
+  "slot_coverage": {
+    "local_parquet_rows": 2000,
+    "local_present_blocks": 1988,
+    "public_rpc_getBlocks_count": 1988,
+    "public_rpc_blocks_fetched": 1988,
+    "public_rpc_blocks_unresolved": 0,
+    "missing_from_public_rpc": [],
+    "extra_from_public_rpc": [],
+    "transaction_count_mismatch_blocks": 0,
+    "block_time_mismatch_blocks": 0,
+    "rpc_slots_sha256": "516255624a3d3d57b4e68b884b8c342c8db764b281f622717b57d20c869deda2",
+    "getBlocks_response_body_sha256": "79af3cdf47df85c24f63f4ae4b0d119c1aed303ad1f533b6eb1711d2916dd1b3"
+  },
+  "counts": {
+    "public_rpc_successful_recognized_swap_instructions": 1348,
+    "public_rpc_successful_swap_base_input": 1323,
+    "public_rpc_successful_swap_base_output": 25,
+    "public_rpc_failed_recognized_swap_instructions": 402,
+    "public_rpc_swap_input_extended_payloads": 4,
+    "public_rpc_swap_input_invalid_payloads": 4,
+    "local_vs_public_rpc_swap_base_input": {
+      "local_decoded_swap_base_input_rows": 1319,
+      "local_unique_keys": 1319,
+      "local_duplicate_rows": 0,
+      "public_rpc_successful_swap_base_input_rows": 1323,
+      "public_rpc_unique_keys": 1323,
+      "public_rpc_duplicate_rows": 0,
+      "exact_key_overlap": 1319,
+      "exact_key_agreement_pct_of_local": 100.0,
+      "exact_key_agreement_pct_of_rpc_input": 99.697657,
+      "rows_compared_one_to_one": 1319,
+      "rows_with_field_mismatch": 0,
+      "field_comparison_counts": {
+        "input_amount_raw:match": 1319,
+        "input_mint:match": 1319,
+        "input_token_account:match": 1319,
+        "input_vault:match": 1319,
+        "output_mint:match": 1319,
+        "output_token_account:match": 1319,
+        "output_vault:match": 1319,
+        "pool:match": 1319
+      },
+      "local_only_keys": 0,
+      "public_rpc_only_keys": 4
+    }
+  },
+  "like_for_like_swap_base_input_comparison": {
+    "local_decoded_rows": 1319,
+    "public_rpc_successful_instruction_rows": 1323,
+    "absolute_row_count_difference": 4,
+    "relative_difference_pct_denominator_public_rpc": 0.302343,
+    "exact_key_overlap": 1319,
+    "local_only_keys": 0,
+    "public_rpc_only_keys": 4,
+    "matched_rows_with_field_mismatch": 0
+  },
+  "variant_scope_note": "The RPC total also reports swap_base_output. The local M1-03 decoded count is swap_base_input only; the all-variant RPC total is not a like-for-like local count.",
+  "integrity": {
+    "current_scope_checkpoint_slots": 1988,
+    "unique_response_files": 497,
+    "all_response_checksums_verified": true,
+    "checksum_errors": []
+  },
+  "interpretation": "This is a raw-chain comparison against Solana public RPC. It is not a Dune query result; Dune's curated-table discrepancy and USD fields remain unverified."
+}

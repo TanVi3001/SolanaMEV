@@ -105,7 +105,7 @@ def collect_real_mappings(
         for key, item in (report.get("paper_keys") or {}).items():
             value = item.get("value")
             if item.get("paper_mapping_eligible") and value is not None:
-                if key in ("e0_dense_gap", "e0_slots", "e0_swaps"):
+                if key in ("e0_dense_gap", "e0_slots", "e0_swaps", "e0_dune"):
                     mapped[key] = f"{float(value):.2f}"
                 elif key in ("e0_imc_repro", "e0_gb"):
                     mapped[key] = f"{float(value):.1f}"
