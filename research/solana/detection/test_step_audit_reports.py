@@ -33,6 +33,32 @@ class KappaTests(unittest.TestCase):
             "EVIDENCE_PRESENT_REQUIRES_HUMAN_DOD_REVIEW",
         )
 
+    def test_approved_result_jsonl_validates_schema_and_duplicate_keys(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "results.jsonl"
+            path.write_text(
+                '{"key":"e2_bam_est","value":"-23.9792","run":"r1","commit":"abc","machine":"host"}\n',
+                encoding="utf-8",
+            )
+            mapped, evidence = mapper.collect_approved_result_jsonls([path], allowed_keys={"e2_bam_est"})
+            self.assertEqual(mapped["e2_bam_est"], "$-$23.98")
+            self.assertEqual(evidence[0]["rows"], 1)
+            with self.assertRaisesRegex(ValueError, "duplicate result key"):
+                mapper.collect_approved_result_jsonls([path, path], allowed_keys={"e2_bam_est"})
+
+    def test_approved_result_jsonl_rejects_non_exact_schema_and_unknown_keys(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "results.jsonl"
+            path.write_text('{"key":"not_a_paper_key","value":1}\n', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "schema mismatch"):
+                mapper.collect_approved_result_jsonls([path], allowed_keys={"e0_kappa"})
+            path.write_text(
+                '{"key":"not_a_paper_key","value":"1","run":"r1","commit":"abc","machine":"host"}\n',
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "unknown paper key"):
+                mapper.collect_approved_result_jsonls([path], allowed_keys={"e0_kappa"})
+
     def test_four_class_kappa_and_confusion_matrix(self) -> None:
         result = m3audit.confusion_and_kappa(
             [("positive", "positive"), ("positive", "ambiguous"), ("negative", "negative")],

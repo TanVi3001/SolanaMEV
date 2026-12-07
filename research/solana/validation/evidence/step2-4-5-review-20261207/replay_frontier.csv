@@ -1,0 +1,11 @@
+rule,param,latency_ms,loss_red_static,loss_red_adaptive,fail_rate_pct
+R0,observed,,,,
+R1,perm100,,,,
+R3,unspecified_penalty,,,,
+R2,w50,,,,
+R2,w100,,,,
+R2,w200,,,,
+R2,w400,,,,
+R4,k2,,,,
+R4,k4,,,,
+R4,k8,,,,

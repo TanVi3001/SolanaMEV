@@ -14,6 +14,7 @@ local workstations and HPC Python 3.12 without external solver dependencies.
 from __future__ import annotations
 
 import csv
+import datetime as dt
 import math
 import random
 from collections import defaultdict
@@ -22,7 +23,7 @@ from typing import Any
 
 from m4_01_panel import LeaderEpochRow
 
-CAUSAL_VERSION = "m4-causal-v1.0.0"
+CAUSAL_VERSION = "m4-causal-v1.1.0"
 SLOT_LEVELS = (400, 350, 300, 250, 200)
 Z_95 = 1.959963984540054
 
@@ -47,15 +48,15 @@ def _cluster_wild_bootstrap_ci(
     *,
     n_boot: int = 999,
     seed: int = 20261127,
-) -> tuple[float, float, float]:
+) -> tuple[float | None, float | None, float | None]:
     """Compute point estimate (mean) and Rademacher wild cluster bootstrap 95% CI."""
     all_vals = [v for vs in cluster_vals.values() for v in vs]
     if not all_vals:
-        return (0.0, 0.0, 0.0)
+        return (None, None, None)
     mu = _mean(all_vals)
     clusters = sorted(cluster_vals)
     if len(clusters) < 2:
-        return (round(mu, 6), round(mu, 6), round(mu, 6))
+        return (round(mu, 6), None, None)
 
     # Cluster-level centered sums for Rademacher wild bootstrap
     n_total = len(all_vals)
@@ -161,7 +162,12 @@ def estimate_dose_response_slot_time(
     n_boot: int = 999,
     seed: int = 20261127,
 ) -> list[dict[str, Any]]:
-    """Estimate cluster-bootstrapped mean rates at each of the 5 slot-time levels."""
+    """Legacy descriptive means by slot regime, not the paper's adjusted dose model.
+
+    The paper estimand requires wall-clock controls and calendar fixed effects;
+    use :func:`estimate_wall_clock_dose_response` for that design. This legacy
+    exporter remains for compatibility with existing artifacts.
+    """
     rows_out: list[dict[str, Any]] = []
     for ms in SLOT_LEVELS:
         subset = [
@@ -187,6 +193,9 @@ def estimate_dose_response_slot_time(
         evas, evas_lo, evas_hi = _cluster_wild_bootstrap_ci(evas_c, n_boot=n_boot, seed=seed + ms + 2)
         snipe, snipe_lo, snipe_hi = _cluster_wild_bootstrap_ci(snipe_c, n_boot=n_boot, seed=seed + ms + 3)
 
+        if not snipe_c or not any(v != 0 for values in snipe_c.values() for v in values):
+            snipe, snipe_lo, snipe_hi = None, None, None
+
         rows_out.append({
             "slot_ms": ms,
             "same": same, "same_lo": same_lo, "same_hi": same_hi,
@@ -195,6 +204,235 @@ def estimate_dose_response_slot_time(
             "snipe_first_slot_pct": snipe, "snipe_lo": snipe_lo, "snipe_hi": snipe_hi,
         })
     return rows_out
+
+
+def _solve_linear_system(matrix: list[list[float]], vector: list[float]) -> list[float]:
+    """Small dense Gauss-Jordan solver used by the standard-library OLS path."""
+    n = len(vector)
+    aug = [list(matrix[i]) + [vector[i]] for i in range(n)]
+    for col in range(n):
+        pivot = max(range(col, n), key=lambda r: abs(aug[r][col]))
+        if abs(aug[pivot][col]) < 1e-10:
+            raise ValueError("singular design matrix")
+        aug[col], aug[pivot] = aug[pivot], aug[col]
+        scale = aug[col][col]
+        aug[col] = [v / scale for v in aug[col]]
+        for row in range(n):
+            if row == col:
+                continue
+            factor = aug[row][col]
+            if factor:
+                aug[row] = [a - factor * b for a, b in zip(aug[row], aug[col])]
+    return [aug[i][-1] for i in range(n)]
+
+
+def _ols_fit(x_rows: list[list[float]], y_values: list[float]) -> tuple[list[float], list[float], list[float]]:
+    p = len(x_rows[0])
+    xtx = [[sum(row[i] * row[j] for row in x_rows) for j in range(p)] for i in range(p)]
+    xty = [sum(row[i] * y for row, y in zip(x_rows, y_values)) for i in range(p)]
+    beta = _solve_linear_system(xtx, xty)
+    fitted = [sum(a * b for a, b in zip(row, beta)) for row in x_rows]
+    return beta, fitted, [y - fit for y, fit in zip(y_values, fitted)]
+
+
+def estimate_wall_clock_dose_response(
+    rows: list[dict[str, Any]],
+    *,
+    n_boot: int = 999,
+    seed: int = 20261207,
+) -> dict[str, Any]:
+    """Estimate per-50ms slot-time effects with wall-clock controls and validator FE.
+
+    Required input rows are hourly validator panels with ``timestamp_unix``,
+    ``validator_id``, ``slot_ms``, ``log_volume_per_hour``,
+    ``sol_volatility_per_hour`` and outcome columns ``same_per_10k``,
+    ``cross_per_10k``, ``snipe_first_slot_pct``, ``tip_share_pct``. The dose is
+    (400-slot_ms)/50. Confidence intervals use a Rademacher wild cluster
+    bootstrap at validator level. Snipe/tip outcomes that are missing or all
+    zero are explicitly UNMEASURED.
+    """
+    required = {
+        "timestamp_unix", "validator_id", "slot_ms",
+        "log_volume_per_hour", "sol_volatility_per_hour",
+    }
+    missing = sorted(required - set(rows[0])) if rows else sorted(required)
+    if missing:
+        return {"status": "UNMEASURED", "reason": f"missing required hourly panel fields: {missing}"}
+    if n_boot < 19:
+        raise ValueError("n_boot must be at least 19 for a percentile interval")
+
+    parsed: list[dict[str, Any]] = []
+    for row in rows:
+        try:
+            slot_ms = int(row["slot_ms"])
+            if slot_ms not in SLOT_LEVELS:
+                raise ValueError(f"unsupported slot_ms={slot_ms}")
+            stamp = dt.datetime.fromtimestamp(float(row["timestamp_unix"]), tz=dt.timezone.utc)
+            item = dict(row)
+            item["slot_step"] = (400 - slot_ms) / 50.0
+            item["hour_of_day"] = stamp.hour
+            item["day_of_week"] = stamp.weekday()
+            parsed.append(item)
+        except (KeyError, TypeError, ValueError, OverflowError) as exc:
+            return {"status": "UNMEASURED", "reason": f"invalid hourly panel row: {exc}"}
+
+    hour_levels = sorted({r["hour_of_day"] for r in parsed})
+    weekday_levels = sorted({r["day_of_week"] for r in parsed})
+    clusters = sorted({str(r["validator_id"]) for r in parsed})
+    if len(clusters) < 2:
+        return {"status": "UNMEASURED", "reason": "fewer than two validator clusters"}
+
+    outcomes: dict[str, Any] = {}
+    for outcome in ("same_per_10k", "cross_per_10k", "snipe_first_slot_pct", "tip_share_pct"):
+        outcome_rows = [r for r in parsed if r.get(outcome) is not None]
+        if not outcome_rows:
+            outcomes[outcome] = {"status": "UNMEASURED", "reason": "outcome column is absent or entirely missing"}
+            continue
+        y = [float(r[outcome]) for r in outcome_rows]
+        if outcome in ("snipe_first_slot_pct", "tip_share_pct") and not any(v != 0 for v in y):
+            outcomes[outcome] = {"status": "UNMEASURED", "reason": "outcome is all zero; this is not evidence of a zero effect"}
+            continue
+        local_hours = sorted({r["hour_of_day"] for r in outcome_rows})
+        local_weekdays = sorted({r["day_of_week"] for r in outcome_rows})
+        x_rows: list[list[float]] = []
+        for r in outcome_rows:
+            x = [1.0, float(r["slot_step"]), float(r["log_volume_per_hour"]), float(r["sol_volatility_per_hour"])]
+            x.extend(1.0 if r["hour_of_day"] == level else 0.0 for level in local_hours[1:])
+            x.extend(1.0 if r["day_of_week"] == level else 0.0 for level in local_weekdays[1:])
+            x_rows.append(x)
+        local_clusters = sorted({str(r["validator_id"]) for r in outcome_rows})
+        if len(local_clusters) < 2:
+            outcomes[outcome] = {"status": "UNMEASURED", "reason": "fewer than two validator clusters with this outcome"}
+            continue
+        try:
+            beta, fitted, residuals = _ols_fit(x_rows, y)
+        except ValueError as exc:
+            outcomes[outcome] = {"status": "UNMEASURED", "reason": str(exc)}
+            continue
+        cluster_rows: dict[str, list[int]] = defaultdict(list)
+        for idx, row in enumerate(outcome_rows):
+            cluster_rows[str(row["validator_id"])].append(idx)
+        rng = random.Random(seed + sum(ord(c) for c in outcome))
+        boot_betas: list[float] = []
+        for _ in range(n_boot):
+            signs = {cluster: (1.0 if rng.random() < 0.5 else -1.0) for cluster in local_clusters}
+            y_star = [
+                fitted[i] + signs[str(outcome_rows[i]["validator_id"])] * residuals[i]
+                for i in range(len(y))
+            ]
+            try:
+                boot_betas.append(_ols_fit(x_rows, y_star)[0][1])
+            except ValueError:
+                continue
+        if len(boot_betas) < max(19, n_boot // 2):
+            outcomes[outcome] = {"status": "UNMEASURED", "reason": "wild bootstrap had too few valid draws"}
+            continue
+        boot_betas.sort()
+        outcomes[outcome] = {
+            "status": "ESTIMATED",
+            "estimate_per_50ms": round(beta[1], 6),
+            "ci95": [round(_quantile(boot_betas, 0.025), 6), round(_quantile(boot_betas, 0.975), 6)],
+            "n_rows": len(outcome_rows),
+            "validator_clusters": len(local_clusters),
+        }
+    return {
+        "status": "ESTIMATED_WITH_UNMEASURED_OUTCOMES" if any(v["status"] == "UNMEASURED" for v in outcomes.values()) else "ESTIMATED",
+        "dose_definition": "one unit = a 50ms reduction from 400ms",
+        "controls": ["log_volume_per_hour", "sol_volatility_per_hour"],
+        "fixed_effects": ["UTC hour of day", "UTC day of week"],
+        "cluster": "validator_id; Rademacher wild cluster bootstrap",
+        "outcomes": outcomes,
+    }
+
+
+def compute_within_epoch_flow_balance(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compare BAM and non-BAM flow within epoch using swap density and mix TVD.
+
+    Each input row represents a validator-epoch and must carry retail swap
+    count per produced slot plus token/pool count maps. The function reports
+    per-epoch values; it never treats a different-epoch comparison as balance.
+    """
+    required = {"epoch", "bam_connected", "retail_swaps_per_slot", "token_counts", "pool_counts"}
+    if not rows:
+        return {"status": "UNMEASURED", "reason": "no validator-epoch rows supplied"}
+    missing = sorted(required - set(rows[0]))
+    if missing:
+        return {"status": "UNMEASURED", "reason": f"missing same-epoch flow fields: {missing}"}
+
+    def tvd(left: dict[str, float], right: dict[str, float]) -> float | None:
+        lsum, rsum = sum(left.values()), sum(right.values())
+        if lsum <= 0 or rsum <= 0:
+            return None
+        keys = set(left) | set(right)
+        return 50.0 * sum(abs(left.get(k, 0.0) / lsum - right.get(k, 0.0) / rsum) for k in keys)
+
+    by_epoch: dict[int, dict[bool, list[dict[str, Any]]]] = defaultdict(lambda: {True: [], False: []})
+    for row in rows:
+        if row.get("bam_connected") is None:
+            continue
+        by_epoch[int(row["epoch"])][bool(row["bam_connected"])].append(row)
+    epoch_results = []
+    for epoch, groups in sorted(by_epoch.items()):
+        treated, control = groups[True], groups[False]
+        if not treated or not control:
+            continue
+        t_mean = _mean([float(r["retail_swaps_per_slot"]) for r in treated])
+        c_mean = _mean([float(r["retail_swaps_per_slot"]) for r in control])
+        token_t: dict[str, float] = defaultdict(float)
+        token_c: dict[str, float] = defaultdict(float)
+        pool_t: dict[str, float] = defaultdict(float)
+        pool_c: dict[str, float] = defaultdict(float)
+        for row in treated:
+            for key, value in row["token_counts"].items():
+                token_t[str(key)] += float(value)
+            for key, value in row["pool_counts"].items():
+                pool_t[str(key)] += float(value)
+        for row in control:
+            for key, value in row["token_counts"].items():
+                token_c[str(key)] += float(value)
+            for key, value in row["pool_counts"].items():
+                pool_c[str(key)] += float(value)
+        epoch_results.append({
+            "epoch": epoch,
+            "bam_n": len(treated),
+            "control_n": len(control),
+            "retail_swaps_per_slot_difference_pct": (100.0 * (t_mean - c_mean) / c_mean) if c_mean else None,
+            "token_mix_tvd_pct": tvd(token_t, token_c),
+            "pool_mix_tvd_pct": tvd(pool_t, pool_c),
+        })
+    if not epoch_results:
+        return {"status": "UNMEASURED", "reason": "no epoch contains both known BAM and non-BAM leaders"}
+    valid_token = [r["token_mix_tvd_pct"] for r in epoch_results if r["token_mix_tvd_pct"] is not None]
+    valid_pool = [r["pool_mix_tvd_pct"] for r in epoch_results if r["pool_mix_tvd_pct"] is not None]
+    valid_retail = [abs(r["retail_swaps_per_slot_difference_pct"]) for r in epoch_results if r["retail_swaps_per_slot_difference_pct"] is not None]
+    return {
+        "status": "ESTIMATED" if len(valid_token) == len(epoch_results) and len(valid_pool) == len(epoch_results) else "PARTIAL",
+        "epochs": epoch_results,
+        "mean_abs_retail_swaps_per_slot_difference_pct": round(_mean(valid_retail), 6) if valid_retail else None,
+        "mean_token_mix_tvd_pct": round(_mean(valid_token), 6) if valid_token else None,
+        "mean_pool_mix_tvd_pct": round(_mean(valid_pool), 6) if valid_pool else None,
+    }
+
+
+def audit_relative_magnitude_inputs(
+    event_rows: list[dict[str, Any]], covariance: list[list[float]] | None,
+) -> dict[str, Any]:
+    """Fail closed unless event-study covariance needed by RR bounds is present."""
+    if not event_rows:
+        return {"status": "UNMEASURED", "reason": "event-study coefficient rows are absent"}
+    if covariance is None:
+        return {"status": "UNMEASURED", "reason": "validator-cluster event-study covariance matrix is absent; marginal confidence intervals are insufficient"}
+    n = len(event_rows)
+    if len(covariance) != n or any(len(row) != n for row in covariance):
+        return {"status": "INVALID_INPUT", "reason": f"covariance must be {n}x{n} for the supplied event coefficients"}
+    for i in range(n):
+        for j in range(n):
+            value = float(covariance[i][j])
+            if not math.isfinite(value) or (i == j and value < 0):
+                return {"status": "INVALID_INPUT", "reason": "covariance entries must be finite with nonnegative diagonal"}
+            if abs(value - float(covariance[j][i])) > 1e-9:
+                return {"status": "INVALID_INPUT", "reason": "covariance matrix must be symmetric"}
+    return {"status": "INPUTS_AVAILABLE", "reason": "covariance shape and symmetry validated; RR optimization still requires a specified constraint variant"}
 
 
 def write_dose_slot_csv(rows: list[dict[str, Any]], path: Path) -> None:

@@ -1,0 +1,483 @@
+#!/usr/bin/env python3
+"""Rebuild Step 2/4/5 review JSONL outputs and compact evidence report.
+
+This script reads existing, bounded evidence only. It does not read Parquet/CAR,
+contact RPC/HPC, change task status, or write values.tex.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import io
+import json
+import os
+import platform
+import re
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[5]
+SOL = ROOT / "research/solana"
+DATA = SOL / "data"
+RESULTS = DATA / "results"
+HERE = Path(__file__).resolve().parent
+PAPER = Path(r"E:\BlockChain\Slot_by_Slot__Solana_MEV_extracted")
+VALUES_TEX = PAPER / "data/values.tex"
+BASE_COMMIT = "b17a918"
+RUN_ID = "step245-audit-20261207-b17a918"
+FIELDS = ["key", "value", "run", "commit", "machine"]
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def rel(path: Path) -> str:
+    return path.resolve().relative_to(ROOT.resolve()).as_posix()
+
+
+def write_new_or_identical(path: Path, payload: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists():
+        if path.read_bytes() != payload:
+            raise RuntimeError(f"refusing to replace different evidence: {rel(path)}")
+        return
+    path.write_bytes(payload)
+
+
+def write_checksummed(path: Path, payload: bytes, *, replace: bool = False) -> str:
+    if replace:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(payload)
+    else:
+        write_new_or_identical(path, payload)
+    digest = sha256_bytes(payload)
+    sidecar = f"{digest}  {path.name}\n".encode("ascii")
+    if replace:
+        path.with_name(path.name + ".sha256").write_bytes(sidecar)
+    else:
+        write_new_or_identical(path.with_name(path.name + ".sha256"), sidecar)
+    return digest
+
+
+def read_json(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def read_csv(path: Path) -> list[dict[str, str]]:
+    with path.open("r", encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def jsonl_payload(rows: list[dict[str, Any]]) -> bytes:
+    return b"".join(
+        (json.dumps({field: row[field] for field in FIELDS}, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+        for row in rows
+    )
+
+
+def table(headers: list[str], rows: list[list[Any]]) -> str:
+    def cell(value: Any) -> str:
+        return str(value).replace("|", "\\|").replace("\n", " ")
+    lines = ["| " + " | ".join(headers) + " |", "| " + " | ".join(["---"] * len(headers)) + " |"]
+    lines.extend("| " + " | ".join(cell(v) for v in row) + " |" for row in rows)
+    return "\n".join(lines)
+
+
+def result_row(key: str, value: str) -> dict[str, str]:
+    return {"key": key, "value": value, "run": RUN_ID, "commit": BASE_COMMIT, "machine": platform.node()}
+
+
+def create_replay_frontier_template() -> str:
+    path = HERE / "replay_frontier.csv"
+    columns = ["rule", "param", "latency_ms", "loss_red_static", "loss_red_adaptive", "fail_rate_pct"]
+    rule_rows = [("R0", "observed"), ("R1", "perm100"), ("R3", "unspecified_penalty")]
+    rule_rows.extend(("R2", f"w{w}") for w in (50, 100, 200, 400))
+    rule_rows.extend(("R4", f"k{k}") for k in (2, 4, 8))
+    stream = io.StringIO(newline="")
+    writer = csv.DictWriter(stream, fieldnames=columns, lineterminator="\n")
+    writer.writeheader()
+    for rule, param in rule_rows:
+        writer.writerow({"rule": rule, "param": param, "latency_ms": "", "loss_red_static": "", "loss_red_adaptive": "", "fail_rate_pct": ""})
+    return write_checksummed(path, stream.getvalue().encode("utf-8"), replace=True)
+
+
+def verify_step1_jsonl() -> dict[str, Any]:
+    path = RESULTS / "step1_step2_real.jsonl"
+    sidecar = path.with_name(path.name + ".sha256")
+    digest = sha256_file(path)
+    recorded = sidecar.read_text(encoding="ascii").split()[0]
+    if recorded != digest:
+        raise RuntimeError("Step-1 JSONL sidecar SHA-256 mismatch")
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+    if not rows or any(list(row) != FIELDS for row in rows):
+        raise RuntimeError("Step-1 JSONL is empty or has a schema mismatch")
+    if len({row["key"] for row in rows}) != len(rows):
+        raise RuntimeError("Step-1 JSONL contains duplicate keys")
+    return {"path": rel(path), "rows": len(rows), "sha256": digest, "sidecar_matches": True, "keys": [r["key"] for r in rows]}
+
+
+def audit_detection() -> tuple[dict[str, Any], list[dict[str, str]]]:
+    out = DATA / "real_kaggle_nb2_v6/m3_m6_out"
+    labels = out / "labels_manual.csv"
+    pass2 = out / "labels_manual_pass2_blind.csv"
+    validation = read_json(out / "m3_04_05_validation_report.json")
+    breakdown = read_json(out / "m3_e1_breakdown.json")
+    kappa = read_json(SOL / "detection/evidence/m3-04-kappa-summary-20261207.json")
+    rows = read_csv(labels)
+    p2rows = read_csv(pass2)
+    ids = [r["sample_id"] for r in rows]
+    p2ids = [r["sample_id"] for r in p2rows]
+    if len(rows) != 1000 or len(set(ids)) != 1000 or len(p2rows) != 100 or len(set(p2ids)) != 100:
+        raise RuntimeError("label files fail expected row count / uniqueness check")
+    if not set(p2ids).issubset(ids):
+        raise RuntimeError("Pass-2 IDs are not a subset of Pass-1")
+
+    tp = fp = fn = tn = 0.0
+    definitive_n = 0
+    for row in rows:
+        label = row["annotator_vi_label"].strip()
+        if label not in ("positive", "negative"):
+            continue
+        definitive_n += 1
+        weight = float(row["sampling_weight"])
+        flagged = row["detector_flag"].startswith("flagged")
+        if flagged and label == "positive":
+            tp += weight
+        elif flagged:
+            fp += weight
+        elif label == "positive":
+            fn += weight
+        else:
+            tn += weight
+    precision = 100 * tp / (tp + fp)
+    recall = 100 * tp / (tp + fn)
+    expected = validation["m3_05_ht_weighted_pass1_metrics"]["metrics"]
+    if abs(precision - float(expected["precision_pct"])) > 1e-8 or abs(recall - float(expected["recall_pct"])) > 1e-8:
+        raise RuntimeError("independently recomputed weighted Pass-1 metrics do not match report")
+    if abs(float(kappa["three_class_kappa_pos_neg_amb"]) - 0.804118) > 1e-6:
+        raise RuntimeError("stored 3-class intra-rater kappa mismatch")
+
+    rows_out = [
+        result_row("e0_kappa", f"{float(kappa['three_class_kappa_pos_neg_amb']):.2f}"),
+        result_row("e1_ours_p", f"{precision:.1f}"),
+        result_row("e1_ours_r", f"{recall:.1f}"),
+    ]
+    info = {
+        "pass1_rows": len(rows), "pass1_unique_ids": len(set(ids)),
+        "pass2_blind_recheck_rows": len(p2rows), "pass2_unique_ids": len(set(p2ids)),
+        "definitive_binary_denominator": definitive_n,
+        "weighted_confusion": {"TP": round(tp, 6), "FP": round(fp, 6), "FN": round(fn, 6), "TN": round(tn, 6)},
+        "precision_pct_recomputed": round(precision, 8), "recall_pct_recomputed": round(recall, 8),
+        "three_class_kappa": float(kappa["three_class_kappa_pos_neg_amb"]),
+        "kappa_type": "same-rater blind test-retest / intra-rater only",
+        "paper_scope_caveat": "Pass-1 single-rater sample of the M3-02 W=4 flagged/unflagged frame; not the W=8+graph population evaluation.",
+        "source_hashes": {rel(p): sha256_file(p) for p in (labels, pass2, out / "m3_04_05_validation_report.json", out / "m3_e1_breakdown.json", SOL / "detection/evidence/m3-04-kappa-summary-20261207.json")},
+    }
+    return info, rows_out
+
+
+def audit_bam_results() -> tuple[dict[str, Any], list[dict[str, str]]]:
+    base = DATA / "real_hpc_tierb_bam"
+    summary_path = base / "did_out/did_bam_m4_summary.json"
+    summary = read_json(summary_path)
+    did_csv = base / "did_out/did_bam.csv"
+    event_csv = base / "paper_csv/event_alpenglow.csv"
+    dose_csv = base / "paper_csv/dose_slot.csv"
+    did_rows, event_rows, dose_rows = read_csv(did_csv), read_csv(event_csv), read_csv(dose_csv)
+    overall = summary["m4_02_did_overall"]
+    placebo = summary["m4_05_placebo"]
+    pre = summary["m4_05_pretrend"]
+    values = {
+        "e2_bam_base": f"{float(overall['baseline_pre_mean']):.4f}",
+        "e2_bam_est": f"{float(overall['post_att']):.4f}",
+        "e2_bam_ci": f"{float(overall['post_ci_half']):.4f}",
+        "e2_bam_share": f"{float(summary['treated_share_pct']):.1f}",
+        "e2_bam_pretrend": f"{float(pre['bonferroni_pretrend_p']):.6f}",
+        "e2_bam_placebo_est": f"{float(placebo['post_att']):.4f}",
+        "e2_bam_placebo_ci": f"{float(placebo['post_ci_half']):.4f}",
+    }
+    output_rows = [result_row(key, val) for key, val in values.items()]
+    detail = {
+        "source_job": "HPC job 302698, BAM DiD summary retained as supplied",
+        "clusters_processed": summary.get("clusters_processed"),
+        "elapsed_seconds": summary.get("elapsed_seconds"),
+        "elapsed_hours_bam_job_only": round(float(summary.get("elapsed_seconds", 0)) / 3600, 4),
+        "clusters_processed": summary.get("clusters_processed"),
+        "panel_rows_total": summary.get("panel_rows_total"),
+        "panel_rows_known_bam": summary.get("panel_rows_known_bam"),
+        "unique_leaders_known_bam": summary.get("unique_leaders_known_bam"),
+        "treated_leaders_count": summary.get("treated_leaders_count"),
+        "event_study_csv_rows": len(did_rows),
+        "event_alpenglow_csv_rows": len(event_rows),
+        "event_alpenglow_rel_epochs": [r.get("rel_epoch") for r in event_rows],
+        "dose_slot_csv_rows": len(dose_rows),
+        "all_snipe_rows_zero": all(float(r["snipe_first_slot_pct"] or 0) == 0 for r in dose_rows),
+        "all_350ms_outcomes_zero": all(float(dose_rows[1][k] or 0) == 0 for k in ("same", "cross", "evasive", "snipe_first_slot_pct")) if len(dose_rows) > 1 and dose_rows[1]["slot_ms"] == "350" else False,
+        "pretrend_p_value": float(pre["bonferroni_pretrend_p"]),
+        "pretrend_pass_flag": bool(pre["pretrend_pass_alpha_05"]),
+        "pre_period_ci_excluding_zero": pre.get("pre_periods_ci_excluding_zero"),
+        "placebo_leaders_with_pre_post": placebo.get("treated_leaders_with_pre_post"),
+        "relative_magnitude_status": "UNMEASURED: no cluster covariance matrix in did_out; marginal confidence intervals are not enough",
+        "flow_balance_status": "UNMEASURED: only aggregate retail-flow summary exists; same-epoch token/pool-mix rows absent",
+        "dose_status": "UNMEASURED for paper coefficient: no hourly wall-clock panel/control input; existing aggregate CSV retained only",
+        "alpenglow_status": "UNMEASURED: only the rel=-1 reference row exists in event_alpenglow.csv",
+        "source_hashes": {rel(p): sha256_file(p) for p in (summary_path, did_csv, event_csv, dose_csv)},
+        "did_out_file_names": sorted(p.name for p in (base / "did_out").iterdir() if p.is_file()),
+    }
+    return detail, output_rows
+
+
+def paper_keys(prefix: str) -> list[str]:
+    text = VALUES_TEX.read_text(encoding="utf-8")
+    return re.findall(r"^\\pqdef\{(" + re.escape(prefix) + r"[^}]+)\}\{[^}]*\}\{[^}]*\}", text, re.M)
+
+
+def create_report(detection: dict[str, Any], bam: dict[str, Any], step1: dict[str, Any], mapper_report: dict[str, Any], replay_template_sha256: str) -> str:
+    e1_summary = read_json(DATA / "real_kaggle_nb2_v6/m3_m6_out/m3_e1_breakdown.json")
+    e1_rows = []
+    for key in paper_keys("e1_"):
+        item = e1_summary.get("paper_keys", {}).get(key, {})
+        if key == "e1_ours_p":
+            e1_rows.append([key, "PROVISIONAL_SOLO", "73.3%", f"Recomputed {detection['precision_pct_recomputed']:.4f}%; {detection['definitive_binary_denominator']} definitive labels; solo Pass 1."])
+        elif key == "e1_ours_r":
+            e1_rows.append([key, "PROVISIONAL_SOLO", "100.0%", "Recomputed from the same weighted Pass-1 frame; zero sampled FN is not population recall proof."])
+        else:
+            reason = item.get("reason", item.get("status", "No approved paper-scope result"))
+            status = "UNMEASURED"
+            e1_rows.append([key, status, "—", reason])
+    e0_rows = [["e0_kappa", "PROVISIONAL_SOLO", "0.80", "100-item blind same-rater retest; intra-rater only, not two-reviewer agreement."]]
+
+    e2_specs = {
+        "e2_bam_base": ("135.6", "Source-reported pre-adoption baseline from job 302698; 10^4 swaps unit; study diagnostics still fail."),
+        "e2_bam_est": ("-23.98", "Source-reported post ATT; 95% CI [-74.75, 28.63]; not a validated causal finding."),
+        "e2_bam_ci": ("52.61", "Source-reported CI half-width; same caveat as the BAM ATT."),
+        "e2_bam_share": ("82.4", "Source-reported stake coverage; definition/source retained from job 302698."),
+        "e2_bam_pretrend": ("0.139", "Source-reported Bonferroni p; one of five pre-period CIs excludes zero and pretrend_pass=false."),
+        "e2_bam_placebo_est": ("-342.6", "Source-reported placebo ATT, only 4 leaders; CI is very wide."),
+        "e2_bam_placebo_ci": ("553.8", "Source-reported placebo CI half-width; not close to zero evidence."),
+    }
+    e2_reasons = {
+        "e2_bam_mbar": "UNMEASURED: no validator-cluster event-study covariance; exact Rambachan–Roth bound variant also must be specified.",
+        "e2_balance": "UNMEASURED: no same-epoch BAM/control token and pool mix. Existing swap-flow ATT is +1.1499 from 9.1106 (about +12.6%), so the prose claim of close balance is unsupported.",
+        "e2_alpen_est": bam["alpenglow_status"], "e2_alpen_ci": bam["alpenglow_status"],
+        "e2_same50_est": bam["dose_status"], "e2_same50_ci": bam["dose_status"],
+        "e2_cross50_est": bam["dose_status"], "e2_cross50_ci": bam["dose_status"],
+        "e2_snipe50_est": "UNMEASURED: saved dose CSV is all zero for launch-slot purchase; treat as absent outcome, not zero effect.",
+        "e2_snipe50_ci": "UNMEASURED: snipe outcome has no nonzero observations in the saved dose CSV.",
+        "e2_tip50_est": "UNMEASURED: no tip-share outcome feature in the saved hourly panel; do not convert missing/all-zero to 0.",
+        "e2_tip50_ci": "UNMEASURED: no supported tip-share estimate or interval.",
+    }
+    e2_rows = []
+    for key in paper_keys("e2_"):
+        if key in e2_specs:
+            value, reason = e2_specs[key]
+            e2_rows.append([key, "VERIFIED_SOURCE_VALUE", value, reason])
+        else:
+            e2_rows.append([key, "UNMEASURED", "—", e2_reasons.get(key, "No valid current source for this paper key.")])
+
+    kaggle_rows = read_csv(DATA / "real_kaggle_nb2_v6/m3_m6_out/paper_csv/replay_frontier.csv")
+    tierb_rows = read_csv(DATA / "real_hpc_tierb_bam/paper_csv/replay_frontier.csv")
+    by_key_a = {(r["rule"], r["param"]): r for r in kaggle_rows}
+    by_key_b = {(r["rule"], r["param"]): r for r in tierb_rows}
+    replay_keys = [("R0", "observed"), ("R1", "perm100"), ("R3", "rep_weight_0.5"), ("R2", "w50"), ("R2", "w100"), ("R2", "w200"), ("R2", "w400"), ("R4", "k2"), ("R4", "k4"), ("R4", "k8")]
+    replay_after = {
+        "R0": "BLOCKED: no verified pre-slot pool state / R0 validation run",
+        "R1": "BLOCKED: R0 gate failed; no accepted replay input",
+        "R3": "UNMEASURED: penalty function, targeting threshold, and latency are unspecified",
+        "R2": "MODEL UNIT-TESTED; REAL RESULT BLOCKED: R2 clearing/state code corrected; no R0-passing input",
+        "R4": "UNMEASURED: proposer flow-share observations and merge/latency rule absent",
+    }
+    r_rows = []
+    for rule, param in replay_keys:
+        a, b = by_key_a.get((rule, param), {}), by_key_b.get((rule, param), {})
+        r_rows.append([
+            f"{rule} {param}",
+            f"{a.get('loss_red_static','—')} / {a.get('loss_red_adaptive','—')} / {a.get('latency_ms','—')}ms / {a.get('fail_rate_pct','—')}%",
+            f"{b.get('loss_red_static','—')} / {b.get('loss_red_adaptive','—')} / {b.get('latency_ms','—')}ms / {b.get('fail_rate_pct','—')}%",
+            replay_after[rule],
+        ])
+
+    claims = []
+    for file in sorted((PAPER / "sections").glob("*.tex")):
+        for line_no, line in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
+            if "CLAIM-DEPENDS:" in line:
+                claims.append(f"{file.name}:{line_no}: {line[line.index('CLAIM-DEPENDS:'):].strip()}")
+
+    raw_files = list((DATA / "raw").rglob("*"))
+    raw_files = [p for p in raw_files if p.is_file()]
+    parquet_files = list((DATA / "derived").rglob("*.parquet"))
+    parquet_bytes = sum(p.stat().st_size for p in parquet_files)
+    raw_bytes = sum(p.stat().st_size for p in raw_files)
+    manifest = DATA / "derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r1-resume4-20261114/manifest.json"
+    manifest_doc = read_json(manifest)
+    raw_schema = manifest_doc["parquet"]["transactions"]["schema"]
+    swap_schema = manifest_doc["parquet"]["swaps"]["schema"]
+    reserve_schema_fields = [field for field in ("pre_slot_reserve", "reserve_base_before", "reserve_quote_before", "account_keys") if field in raw_schema + swap_schema]
+    pyarrow_available = __import__("importlib.util").util.find_spec("pyarrow") is not None
+
+    lines = [
+        "# SolanaMEV Step 2 / 4 / 5 — Audit & Handoff",
+        "",
+        "**Generated:** 2026-12-07  **Source evidence commit:** `b17a918`  **Status:** PARTIAL / BLOCKED",
+        "",
+        "## Executive result",
+        "",
+        "Step 2 solo-rater summaries were independently recalculated from the existing 1,000/100 label files. Step 4 code now has an hourly controlled dose-response path, within-epoch flow-balance calculation, and fail-closed covariance audit; current project artifacts lack the necessary hourly panel, token/pool mix, and covariance, so those estimands remain unmeasured. Step 5 R2 was corrected and tested on synthetic fixtures, but no real replay ran because the available sample has no verified pre-slot vault-state witness and R0 has not passed.",
+        "",
+        "No CAR/RPC/HPC/data collection ran. `values.tex` was read-only and its required SHA-256 is preserved. Existing raw/Parquet data were inventory-checked only; no files were changed.",
+        "",
+        "## Step 2 — Detection and solo-rater evidence",
+        "",
+        table(["Metric", "Verified result", "Independent check / scope"], [
+            ["Pass 1 labels", detection["pass1_rows"], "1,000 unique IDs; source file hash listed below"],
+            ["Blind retest", detection["pass2_blind_recheck_rows"], "100 unique IDs, subset of Pass 1; same annotator"],
+            ["Three-class κ", f"{detection['three_class_kappa']:.6f} → 0.80", "Intra-rater only; not inter-rater reliability"],
+            ["Weighted precision", f"{detection['precision_pct_recomputed']:.4f}% → 73.3%", f"Recomputed from {detection['definitive_binary_denominator']} definitive labels"],
+            ["Weighted recall", f"{detection['recall_pct_recomputed']:.4f}% → 100.0%", "Zero sampled FN; does not prove population recall"],
+        ]),
+        "",
+        table(["Paper key", "Status", "Value", "Reason / scope"], e0_rows + e1_rows),
+        "",
+        "Reporting note for Lead: change Section 6 from “Two annotators labeled…” to a single-rater blind test–retest statement; call κ intra-rater. Keep `e1_ours_p/r` provisional and identify the W=4 single-rater sample frame. Do not present these as final W=8+graph detector population metrics.",
+        "",
+        "## Step 4 — Causal evidence",
+        "",
+        table(["Paper key", "Status", "Value", "Audit result / blocker"], e2_rows),
+        "",
+        f"BAM source job 302698: {bam['clusters_processed'] if 'clusters_processed' in bam else bam.get('clusters_processed','—')} clusters, {bam['panel_rows_total']} panel rows; source job elapsed {bam['elapsed_seconds']} seconds ({bam['elapsed_hours_bam_job_only']:.4f}h BAM job only, not full causal-stage cost). The source pretrend reports p={bam['pretrend_p_value']:.6f}, but `pretrend_pass=false` because {bam['pre_period_ci_excluding_zero']} pre-period CI excludes zero. Placebo uses only {bam['placebo_leaders_with_pre_post']} leaders.",
+        "",
+        "`e2_balance` is not established: the existing retail-flow ATT is +1.1499 on a pre mean of 9.1106 (~+12.6%), and there is no within-epoch token/pool composition table. The new helper reports same-epoch retail density and token/pool total-variation distance only when all fields are supplied.",
+        "",
+        "The new dose-response helper fits per-50ms OLS with hourly volume/volatility, UTC hour/day fixed effects, and validator-level Rademacher wild-cluster bootstrap. It is unit-tested with synthetic data. The saved dose CSV is epoch/regime aggregated, has no wall-clock-hour inputs, and its launch-slot-snipe outcomes are all zero; no real dose coefficient is admissible. The Alpenglow event CSV contains only the `rel=-1` reference row.",
+        "",
+        "`e2_bam_mbar` remains unmeasured. `did_out/` contains a DID CSV and summary only; no cluster covariance matrix is present. Marginal CI endpoints cannot recover event-study covariance or a Rambachan–Roth sensitivity bound. The input audit helper fails closed and identifies missing covariance; it does not claim to compute an M-bar value.",
+        "",
+        "## Step 5 — Counterfactual replay",
+        "",
+        table(["Rule", "Prior Kaggle CSV: static/adaptive/latency/fail", "Prior Tier-B CSV: static/adaptive/latency/fail", "After audit"], r_rows),
+        "",
+        "Prior CSVs conflict across scopes, use `latency_ms=w` rather than `w/2` for R2, show 0% failures throughout, and have no `e3_slots`. Prior code used an approximate half-flow R2 price without carrying pool state, fabricated adaptive multipliers, a scalar R3 penalty, and uniform random R4 routing with invented latency. Those CSVs are not mapped as real values.",
+        "",
+        "Corrected R2 performs aggregate uniform-price clearing, updates the CPMM only for unmatched net flow, carries state across batches, applies min-out rejection, and reports mean batching latency `w/2`. Synthetic nested-window test reduction is monotone for its explicit fixture; this is a software test, not an empirical result. Static/adaptive estimates for R1–R4 remain blank unless supported by an actual method and data. R3 and R4 remain unspecified/unmeasured.",
+        "",
+        f"Input inventory: {len(parquet_files)} local Parquet files ({parquet_bytes} bytes) and {len(raw_files)} raw/checkpoint files ({raw_bytes} bytes). The inspected schema has vault identifiers and swap deltas but no pre-slot reserve field or account-key column (`reserve_schema_fields={reserve_schema_fields}`). Python 3.11.9 has no local `pyarrow` module, so no Parquet scan was attempted. No validated M6 R0 pool-state dataset/manifest or R0 price-accuracy result is present. Real replay is blocked before the R0 gate; no replay frontier numbers or `e3_slots`/`cost_replay_h` are emitted.",
+        "",
+        f"A clean CSV schema template with blank outcome cells is stored as `replay_frontier.csv` in this evidence directory (SHA-256 `{replay_template_sha256}`). Blank cells mean unmeasured; they are not zeroes.",
+        "",
+        "## Dry-run mapper and coverage",
+        "",
+        table(["Coverage check", "Result"], [
+            ["Step-1 result JSONL", f"PASS: {step1['rows']} rows, sidecar matches, SHA-256 {step1['sha256']}"],
+            ["Step-2 accepted JSONL", "3 rows: e0_kappa + provisional e1 precision/recall"],
+            ["Step-4 accepted JSONL", "7 BAM source-reported keys, diagnostic caveats retained"],
+            ["Step-5 accepted JSONL", "0 rows; no paper-ready replay value passed R0"],
+            ["Dry-run coverage", f"{mapper_report['mapped_approved_result_count']}/165 mapped from approved result JSONLs; {mapper_report['still_pending_count']} pending"],
+            ["Legacy previous mapper", "91/165 is superseded: it promoted old CSV outputs and is not an approved-result baseline"],
+            ["values.tex", f"unchanged SHA-256 `{mapper_report['values_tex_sha256_before']}`; before=after: {mapper_report['values_tex_unchanged']}"],
+        ]),
+        "",
+        "The mapper now reads only explicit schema-checked JSONL files, rejects unknown/duplicate keys, and ignores legacy CSVs and M5 v9/v10 by default. `--write` exits with an error. The run report proposes values only and does not edit the paper file.",
+        "",
+        "## Verification commands and results",
+        "",
+        "Environment: system Python 3.11.9; focused pure-Python unit suites only. `TEMP`, `TMP`, and `PYTHONPYCACHEPREFIX` were pointed at `research/solana/data/tmp` on E:.",
+        "",
+        "```powershell",
+        "$env:TEMP='E:\\BlockChain\\NCKH_BlockChain\\research\\solana\\data\\tmp'; $env:TMP=$env:TEMP",
+        "$env:PYTHONPYCACHEPREFIX='E:\\BlockChain\\NCKH_BlockChain\\research\\solana\\data\\tmp\\pycache'",
+        "python -m py_compile research/solana/replay/m6_pool_math.py research/solana/replay/m6_replay_r0_r4.py research/solana/causal/m4_02_to_06_estimators.py research/solana/jobs/build_paper_values.py",
+        "python -m unittest discover -s research/solana/detection -p 'test_*.py' -v  # 25 PASS",
+        "python -m unittest discover -s research/solana/causal -p 'test_*.py' -v     # 9 PASS",
+        "python -m unittest discover -s research/solana/replay -p 'test_*.py' -v     # 8 PASS",
+        "python research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py",
+        "```",
+        "",
+        "Focused tests: 42/42 PASS. They include exact CPMM checks, FBA crossing/state and latency/monotonic fixture checks, static/adaptive bound enforcement, hourly OLS/FE/wild-cluster bootstrap synthetic check, all-zero snipe missingness, same-epoch mix balance, covariance fail-closed behavior, and mapper schema/duplicate rejection. No integration replay was claimed.",
+        "",
+        "## Exact `CLAIM-DEPENDS` lines to revise when supported values exist",
+        "",
+        "```text",
+        *claims,
+        "```",
+        "",
+        "## Evidence inputs / checksums",
+        "",
+        table(["File (repo-relative)", "SHA-256"], [list(item) for item in sorted({**detection['source_hashes'], **bam['source_hashes'], rel(manifest): sha256_file(manifest)}.items())]),
+        "",
+        "## Remaining blockers / acceptance",
+        "",
+        "- Step 2: solo-rater outputs are recorded per the user's convention; the result labels are provisional and Section 6 wording must describe intra-rater test–retest. Twenty-two of 24 `e1_*` keys have no valid paper-scope measure.",
+        "- Step 4: sensitivity covariance, same-epoch token/pool mix, hourly wall-clock panel with outcomes, and usable Alpenglow post-event panel are missing. BAM numerical source values remain descriptive/exploratory because the pretrend diagnostic fails.",
+        "- Step 5: real pre-slot reserve state, R0 match/accuracy, approved interior-slot set, adaptive strategy definition/solver, R3 penalty formula, R4 observed proposer shares and calibrated latency are missing. No empirical replay was run.",
+        "- No `values.tex` changes and no HPC job/data collection occurred. The goal remains PARTIAL/BLOCKED; M4/M6 paper claims must not be treated as complete.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def main() -> int:
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    step1 = verify_step1_jsonl()
+    detection, step2_rows = audit_detection()
+    bam, step4_rows = audit_bam_results()
+    replay_template_sha256 = create_replay_frontier_template()
+    write_checksummed(RESULTS / "step2_e1_real.jsonl", jsonl_payload(step2_rows))
+    write_checksummed(RESULTS / "step4_causal_real.jsonl", jsonl_payload(step4_rows))
+    write_checksummed(RESULTS / "step5_replay_real.jsonl", b"")
+
+    mapper_path = SOL / "jobs/build_paper_values.py"
+    mapper_json = HERE / "mapper_dry_run_after_step245.json"
+    env = os.environ.copy()
+    env["TEMP"] = str(DATA / "tmp")
+    env["TMP"] = str(DATA / "tmp")
+    env["PYTHONPYCACHEPREFIX"] = str(DATA / "tmp/pycache")
+    command = [
+        sys.executable, str(mapper_path), "--values-tex", str(VALUES_TEX), "--report-json", str(mapper_json),
+        "--step1-results-jsonl", str(RESULTS / "step1_step2_real.jsonl"),
+        "--step2-results-jsonl", str(RESULTS / "step2_e1_real.jsonl"),
+        "--step4-results-jsonl", str(RESULTS / "step4_causal_real.jsonl"),
+        "--step5-results-jsonl", str(RESULTS / "step5_replay_real.jsonl"),
+    ]
+    proc = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, check=False)
+    if proc.returncode:
+        raise RuntimeError(f"dry-run mapper failed: {proc.stderr or proc.stdout}")
+    mapper_report = read_json(mapper_json)
+    mapper_report["dry_run_report_sha256"] = sha256_file(mapper_json)
+
+    report = create_report(detection, bam, step1, mapper_report, replay_template_sha256)
+    write_checksummed(HERE / "step2-4-5-codex-handoff.md", report.encode("utf-8"), replace=True)
+    test_note = (
+        "Python 3.11.9\n"
+        "detection: unittest discover -> 25 PASS\n"
+        "causal: unittest discover -> 9 PASS\n"
+        "replay: unittest discover -> 8 PASS\n"
+        "Total: 42/42 focused tests PASS\n"
+        "py_compile: PASS (replay, causal, mapper modules)\n"
+        "No integration replay, CAR, RPC, HPC, or Parquet scan was run.\n"
+    )
+    write_checksummed(HERE / "focused-tests.txt", test_note.encode("utf-8"), replace=True)
+    print(json.dumps({
+        "step1": step1,
+        "step2_rows": len(step2_rows),
+        "step4_rows": len(step4_rows),
+        "step5_rows": 0,
+        "mapper_coverage": f"{mapper_report['mapped_approved_result_count']}/{mapper_report['total_keys']}",
+        "values_tex_unchanged": mapper_report["values_tex_unchanged"],
+        "handoff_sha256": sha256_file(HERE / "step2-4-5-codex-handoff.md"),
+    }, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

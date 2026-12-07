@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Dry-run / automated mapper for the 165 `\pqdef{key}{mock}{val}` keys in data/values.tex.
+"""Dry-run mapper for the 165 paper values in data/values.tex.
 
-Dry-run by default: reads completed SolanaMEV artifacts (nb2_v6, M3-04 Pass 1/Pass 2,
-M5 Table 4 GPU results, and optional Tier-B BAM DiD CSV), maps available real values,
-and prints coverage + pending key groups WITHOUT modifying values.tex unless `--write`
-is explicitly passed.
+Only explicit, schema-checked result JSONL files are eligible inputs. Legacy CSV,
+M5 v9/v10 artifacts, and unreviewed summaries are ignored. This task disables
+paper-file writes; the mapper emits a checksummed proposed-mapping report only.
 """
 
 from __future__ import annotations
@@ -35,6 +34,71 @@ def _read_csv_rows(path: Path) -> list[dict[str, str]]:
         return []
     with path.open("r", encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
+
+
+APPROVED_RESULT_FIELDS = ["key", "value", "run", "commit", "machine"]
+SIGNED_RESULT_KEYS = {"e2_bam_est", "e2_bam_placebo_est"}
+RESULT_FORMAT_DECIMALS = {
+    "e0_kappa": 2,
+    "e1_ours_p": 1,
+    "e1_ours_r": 1,
+    "e2_bam_base": 1,
+    "e2_bam_est": 2,
+    "e2_bam_ci": 2,
+    "e2_bam_share": 1,
+    "e2_bam_pretrend": 3,
+    "e2_bam_placebo_est": 1,
+    "e2_bam_placebo_ci": 1,
+}
+
+
+def _format_approved_result(key: str, value: Any) -> str:
+    if key in SIGNED_RESULT_KEYS:
+        return _fmt_signed(float(value), RESULT_FORMAT_DECIMALS[key])
+    if key in RESULT_FORMAT_DECIMALS:
+        return f"{float(value):.{RESULT_FORMAT_DECIMALS[key]}f}"
+    return str(value)
+
+
+def collect_approved_result_jsonls(
+    paths: list[Path],
+    *,
+    allowed_keys: set[str],
+) -> tuple[dict[str, str], list[dict[str, Any]]]:
+    """Load only explicit result JSONLs; never promote legacy CSV artifacts.
+
+    The JSONL contract is exactly key,value,run,commit,machine. Empty files are
+    valid for task scopes where no paper-ready measurements pass the evidence
+    gate. Duplicate keys fail closed.
+    """
+    mapped: dict[str, str] = {}
+    evidence: list[dict[str, Any]] = []
+    for path in paths:
+        if not path.exists():
+            evidence.append({"path": path.as_posix(), "exists": False, "rows": 0, "sha256": None})
+            continue
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        count = 0
+        for line_no, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+            if not line.strip():
+                continue
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"invalid JSONL at {path}:{line_no}: {exc}") from exc
+            if not isinstance(record, dict) or list(record) != APPROVED_RESULT_FIELDS:
+                raise ValueError(f"JSONL schema mismatch at {path}:{line_no}; expected {APPROVED_RESULT_FIELDS}")
+            if any(record.get(field) in (None, "") for field in APPROVED_RESULT_FIELDS):
+                raise ValueError(f"empty required field at {path}:{line_no}")
+            key = str(record["key"])
+            if key not in allowed_keys:
+                raise ValueError(f"unknown paper key {key!r} at {path}:{line_no}")
+            if key in mapped:
+                raise ValueError(f"duplicate result key {key!r} across approved JSONLs")
+            mapped[key] = _format_approved_result(key, record["value"])
+            count += 1
+        evidence.append({"path": path.as_posix(), "exists": True, "rows": count, "sha256": digest})
+    return mapped, evidence
 
 
 def _compute_m3_05_metrics(labels_csv: Path) -> dict[str, float]:
@@ -94,6 +158,12 @@ def collect_real_mappings(
     m3_validation_report: Path | None = None,
     e1_summary: Path | None = None,
 ) -> dict[str, str]:
+    """Legacy mapping helper retained for audit compatibility only.
+
+    The command-line mapper no longer calls this helper; it accepts only the
+    explicit, checksum-recorded result JSONLs via
+    :func:`collect_approved_result_jsonls`.
+    """
     mapped: dict[str, str] = {}
 
     # 1. Paper estimates from the consolidated Step-1 evidence report only.
@@ -230,101 +300,78 @@ def main() -> int:
     repo_root = Path(__file__).resolve().parents[3]
     data_root = repo_root / "research/solana/data"
     ap.add_argument("--values-tex", type=Path, default=Path(r"E:\BlockChain\Slot_by_Slot__Solana_MEV_extracted\data\values.tex"))
-    ap.add_argument("--nb2-dir", type=Path, default=data_root / "real_kaggle_nb2_v6/m3_m6_out")
-    ap.add_argument("--m5-json", type=Path, default=data_root / "real_kaggle_nb3_v9/m5_out/table4_fingerprint_results.json")
-    ap.add_argument("--labels-csv", type=Path, default=data_root / "real_kaggle_nb2_v6/m3_m6_out/labels_manual.csv")
-    ap.add_argument("--pass2-csv", type=Path, default=None)
-    ap.add_argument("--tierb-did-csv", type=Path, default=None)
-    ap.add_argument("--step1-dir", type=Path, default=data_root / "step1_validation_out")
-    ap.add_argument("--step1-summary", type=Path, default=data_root / "step1_validation_out/step1_validation_consolidated.json")
-    ap.add_argument("--m3-validation-report", type=Path, default=data_root / "real_kaggle_nb2_v6/m3_m6_out/m3_04_05_validation_report.json")
-    ap.add_argument("--e1-summary", type=Path, default=data_root / "real_kaggle_nb2_v6/m3_m6_out/m3_e1_breakdown.json")
-    ap.add_argument("--tierb-did-summary", type=Path, default=data_root / "real_hpc_tierb_bam/did_out/did_bam_m4_summary.json")
-    ap.add_argument("--results-jsonl", type=Path, default=data_root / "results/step1_step2_real.jsonl")
-    ap.add_argument("--report-json", type=Path, default=data_root / "results/step1_step2_mapper_dry_run.json")
-    ap.add_argument("--write", action="store_true", help="Actually write real values into values.tex (default is dry-run)")
+    ap.add_argument("--step1-results-jsonl", type=Path, default=data_root / "results/step1_step2_real.jsonl")
+    ap.add_argument("--step2-results-jsonl", type=Path, default=data_root / "results/step2_e1_real.jsonl")
+    ap.add_argument("--step4-results-jsonl", type=Path, default=data_root / "results/step4_causal_real.jsonl")
+    ap.add_argument("--step5-results-jsonl", type=Path, default=data_root / "results/step5_replay_real.jsonl")
+    ap.add_argument("--report-json", type=Path, default=repo_root / "research/solana/validation/evidence/step2-4-5-review-20261207/mapper_dry_run_after_step245.json")
+    ap.add_argument("--write", action="store_true", help="Rejected: this review task authorizes dry-run only")
     args = ap.parse_args()
+    if args.write:
+        raise SystemExit("--write is disabled: values.tex must remain untouched")
 
-    lines = args.values_tex.read_text(encoding="utf-8").splitlines()
+    tex_bytes = args.values_tex.read_bytes()
+    lines = tex_bytes.decode("utf-8").splitlines()
     keys_in_tex: list[str] = []
-    out_lines: list[str] = []
-    mapped = collect_real_mappings(
-        nb2_dir=args.nb2_dir,
-        m5_json=args.m5_json,
-        labels_csv=args.labels_csv,
-        pass2_csv=args.pass2_csv,
-        tierb_did_csv=args.tierb_did_csv,
-        step1_dir=args.step1_dir,
-        tierb_did_summary=args.tierb_did_summary,
-        step1_summary=args.step1_summary,
-        m3_validation_report=args.m3_validation_report,
-        e1_summary=args.e1_summary,
-    )
-
-    pending_groups: dict[str, list[str]] = defaultdict(list)
-    sample_mappings: list[dict[str, str]] = []
-    mapped_count = 0
-
+    current_values: dict[str, str] = {}
+    keys_with_mocks: set[str] = set()
     for line in lines:
         m = PQDEF_RE.match(line)
-        if not m:
-            out_lines.append(line)
-            continue
-        _, key, tag, old_val = m.groups()
-        keys_in_tex.append(key)
-        if key in mapped:
-            mapped_count += 1
-            if len(sample_mappings) < 15:
-                sample_mappings.append({"key": key, "old_mock": old_val, "new_real": mapped[key]})
-            out_lines.append(f"\\pqdef{{{key}}}{{real}}{{{mapped[key]}}}")
-        else:
-            pref = key.split("_", 1)[0]
-            pending_groups[pref].append(key)
-            out_lines.append(line)
-
+        if m:
+            _, key, tag, value = m.groups()
+            keys_in_tex.append(key)
+            current_values[key] = value
+            if tag == "mock":
+                keys_with_mocks.add(key)
     if len(keys_in_tex) != len(set(keys_in_tex)):
         raise ValueError("Duplicate pqdef keys found in values.tex")
+    result_paths = [args.step1_results_jsonl, args.step2_results_jsonl, args.step4_results_jsonl, args.step5_results_jsonl]
+    mapped, input_evidence = collect_approved_result_jsonls(result_paths, allowed_keys=set(keys_in_tex))
+    pending_groups: dict[str, list[str]] = defaultdict(list)
+    proposed = []
+    for key in keys_in_tex:
+        if key in mapped:
+            proposed.append({"key": key, "current_tag": "mock" if key in keys_with_mocks else "non-mock", "current_value": current_values[key], "proposed_value": mapped[key]})
+        else:
+            pending_groups[key.split("_", 1)[0]].append(key)
 
-    if args.write:
-        args.values_tex.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
-
-    run_id = "step1_step2_mapper_" + dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    source_code_sha256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    run_material = json.dumps(
+        {"values_tex_sha256": hashlib.sha256(tex_bytes).hexdigest(), "inputs": input_evidence, "mapper_sha256": source_code_sha256},
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    run_id = "step245_mapper_" + hashlib.sha256(run_material.encode("utf-8")).hexdigest()[:12]
     commit_result = subprocess.run(
         ["git", "rev-parse", "HEAD"], cwd=repo_root, capture_output=True, text=True, check=False
     )
     commit = commit_result.stdout.strip() if commit_result.returncode == 0 else "UNKNOWN"
-    allowed_keys = set(keys_in_tex)
-    records = [
-        {"key": key, "value": mapped[key], "run": run_id, "commit": commit, "machine": platform.node()}
-        for key in keys_in_tex if key in mapped and key in allowed_keys and key.startswith(("e0_", "e1_"))
-    ]
-    args.results_jsonl.parent.mkdir(parents=True, exist_ok=True)
-    results_payload = "".join(
-        json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n" for row in records
-    ).encode("utf-8")
-    args.results_jsonl.write_bytes(results_payload)
-    results_sha256 = hashlib.sha256(results_payload).hexdigest()
-    args.results_jsonl.with_name(args.results_jsonl.name + ".sha256").write_text(
-        f"{results_sha256}  {args.results_jsonl.name}\n", encoding="utf-8"
+    status_result = subprocess.run(
+        ["git", "status", "--porcelain"], cwd=repo_root, capture_output=True, text=True, check=False
     )
-
     report = {
-        "mode": "WRITE" if args.write else "DRY_RUN (values.tex untouched)",
+        "mode": "DRY_RUN_ONLY (values.tex untouched; legacy CSV and M5 v9/v10 artifacts ignored)",
         "total_keys": len(keys_in_tex),
-        "mapped_real_count": mapped_count,
-        "still_pending_count": len(keys_in_tex) - mapped_count,
-        "results_jsonl_rows": len(records),
-        "all_mapped_project_keys": mapped_count,
-        "step1_step2_mapped_rows": len(records),
-        "results_jsonl_path": args.results_jsonl.as_posix(),
-        "results_jsonl_sha256": results_sha256,
-        "results_jsonl_schema": ["key", "value", "run", "commit", "machine"],
+        "mapped_approved_result_count": len(mapped),
+        "still_pending_count": len(keys_in_tex) - len(mapped),
+        "approved_result_schema": APPROVED_RESULT_FIELDS,
+        "approved_result_rows": sum(x["rows"] for x in input_evidence),
+        "input_result_files": input_evidence,
+        "values_tex_path": args.values_tex.as_posix(),
+        "values_tex_sha256_before": hashlib.sha256(tex_bytes).hexdigest(),
+        "values_tex_sha256_after": hashlib.sha256(args.values_tex.read_bytes()).hexdigest(),
+        "values_tex_unchanged": tex_bytes == args.values_tex.read_bytes(),
+        "would_write_values_tex": False,
         "run": run_id,
         "commit": commit,
+        "working_tree_dirty": bool(status_result.stdout.strip()),
+        "mapper_source_sha256": source_code_sha256,
         "machine": platform.node(),
-        "sample_mappings": sample_mappings,
+        "proposed_mappings": proposed,
         "still_pending_groups": {k: len(v) for k, v in sorted(pending_groups.items())},
     }
+    if not report["values_tex_unchanged"]:
+        raise RuntimeError("values.tex changed during dry-run")
     args.report_json.parent.mkdir(parents=True, exist_ok=True)
     report_payload = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
     args.report_json.write_bytes(report_payload)

@@ -1,0 +1,7 @@
+Python 3.11.9
+detection: unittest discover -> 25 PASS
+causal: unittest discover -> 9 PASS
+replay: unittest discover -> 8 PASS
+Total: 42/42 focused tests PASS
+py_compile: PASS (replay, causal, mapper modules)
+No integration replay, CAR, RPC, HPC, or Parquet scan was run.

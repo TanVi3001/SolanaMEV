@@ -1,0 +1,169 @@
+{
+  "mode": "DRY_RUN_ONLY (values.tex untouched; legacy CSV and M5 v9/v10 artifacts ignored)",
+  "total_keys": 165,
+  "mapped_approved_result_count": 18,
+  "still_pending_count": 147,
+  "approved_result_schema": [
+    "key",
+    "value",
+    "run",
+    "commit",
+    "machine"
+  ],
+  "approved_result_rows": 18,
+  "input_result_files": [
+    {
+      "path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/results/step1_step2_real.jsonl",
+      "exists": true,
+      "rows": 8,
+      "sha256": "ee85e9e4f3818cc3960ddd5463d2e3003708a581a4b5f5a5aa79095457ebb289"
+    },
+    {
+      "path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/results/step2_e1_real.jsonl",
+      "exists": true,
+      "rows": 3,
+      "sha256": "a4fe3c0054af658232bdb934ad9482b5b869279d6de3410f486138f7a10db7d6"
+    },
+    {
+      "path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/results/step4_causal_real.jsonl",
+      "exists": true,
+      "rows": 7,
+      "sha256": "41a0101d0932c386940dc484a980b9767c6b362bb2870c8199820c57957ba275"
+    },
+    {
+      "path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/results/step5_replay_real.jsonl",
+      "exists": true,
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "values_tex_path": "E:/BlockChain/Slot_by_Slot__Solana_MEV_extracted/data/values.tex",
+  "values_tex_sha256_before": "5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55",
+  "values_tex_sha256_after": "5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55",
+  "values_tex_unchanged": true,
+  "would_write_values_tex": false,
+  "run": "step245_mapper_e64171412696",
+  "commit": "b17a918afc1d1e15a0a1d83d3ef1d73b15a19555",
+  "working_tree_dirty": true,
+  "mapper_source_sha256": "8ac2cae6da9c9102ab24878be08f347314cebe801f0d277d85e432ec71a795f9",
+  "machine": "LAPTOP-40H784NV",
+  "proposed_mappings": [
+    {
+      "key": "e0_dense_gap",
+      "current_tag": "mock",
+      "current_value": "2.9",
+      "proposed_value": "11.09"
+    },
+    {
+      "key": "e0_dune",
+      "current_tag": "mock",
+      "current_value": "0.8",
+      "proposed_value": "0.27"
+    },
+    {
+      "key": "e0_epochs_a",
+      "current_tag": "mock",
+      "current_value": "20",
+      "proposed_value": "10"
+    },
+    {
+      "key": "e0_epochs_b",
+      "current_tag": "mock",
+      "current_value": "296",
+      "proposed_value": "40"
+    },
+    {
+      "key": "e0_gb",
+      "current_tag": "mock",
+      "current_value": "41",
+      "proposed_value": "36.5"
+    },
+    {
+      "key": "e0_imc_repro",
+      "current_tag": "mock",
+      "current_value": "96.4",
+      "proposed_value": "100.0"
+    },
+    {
+      "key": "e0_kappa",
+      "current_tag": "mock",
+      "current_value": "0.87",
+      "proposed_value": "0.80"
+    },
+    {
+      "key": "e0_slots",
+      "current_tag": "mock",
+      "current_value": "0.44",
+      "proposed_value": "0.21"
+    },
+    {
+      "key": "e0_swaps",
+      "current_tag": "mock",
+      "current_value": "131.8",
+      "proposed_value": "3.25"
+    },
+    {
+      "key": "e1_ours_p",
+      "current_tag": "mock",
+      "current_value": "95.6",
+      "proposed_value": "73.3"
+    },
+    {
+      "key": "e1_ours_r",
+      "current_tag": "mock",
+      "current_value": "83.1",
+      "proposed_value": "100.0"
+    },
+    {
+      "key": "e2_bam_base",
+      "current_tag": "mock",
+      "current_value": "14.8",
+      "proposed_value": "135.6"
+    },
+    {
+      "key": "e2_bam_ci",
+      "current_tag": "mock",
+      "current_value": "1.6",
+      "proposed_value": "52.61"
+    },
+    {
+      "key": "e2_bam_est",
+      "current_tag": "mock",
+      "current_value": "$-$3.1",
+      "proposed_value": "$-$23.98"
+    },
+    {
+      "key": "e2_bam_placebo_ci",
+      "current_tag": "mock",
+      "current_value": "1.4",
+      "proposed_value": "553.8"
+    },
+    {
+      "key": "e2_bam_placebo_est",
+      "current_tag": "mock",
+      "current_value": "$+$0.2",
+      "proposed_value": "$-$342.6"
+    },
+    {
+      "key": "e2_bam_pretrend",
+      "current_tag": "mock",
+      "current_value": "0.41",
+      "proposed_value": "0.139"
+    },
+    {
+      "key": "e2_bam_share",
+      "current_tag": "mock",
+      "current_value": "31",
+      "proposed_value": "82.4"
+    }
+  ],
+  "still_pending_groups": {
+    "cost": 11,
+    "e1": 22,
+    "e2": 12,
+    "e3": 37,
+    "f2": 26,
+    "f3": 15,
+    "fp": 24
+  }
+}

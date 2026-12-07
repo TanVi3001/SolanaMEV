@@ -1,0 +1,8 @@
+{"key":"e0_dense_gap","value":"11.09","run":"step1_step2_mapper_20261207T121435Z","commit":"6873af03b9db04f5968ce43f23f782052e6b4cd6","machine":"LAPTOP-40H784NV"}
+{"key":"e0_dune","value":"0.27","run":"step1_step2_mapper_20261207T121435Z","commit":"6873af03b9db04f5968ce43f23f782052e6b4cd6","machine":"LAPTOP-40H784NV"}
+{"key":"e0_epochs_a","value":"10","run":"step1_step2_mapper_20261207T121435Z","commit":"6873af03b9db04f5968ce43f23f782052e6b4cd6","machine":"LAPTOP-40H784NV"}
+{"key":"e0_epochs_b","value":"40","run":"step1_step2_mapper_20261207T121435Z","commit":"6873af03b9db04f5968ce43f23f782052e6b4cd6","machine":"LAPTOP-40H784NV"}
+{"key":"e0_gb","value":"36.5","run":"step1_step2_mapper_20261207T121435Z","commit":"6873af03b9db04f5968ce43f23f782052e6b4cd6","machine":"LAPTOP-40H784NV"}
+{"key":"e0_imc_repro","value":"100.0","run":"step1_step2_mapper_20261207T121435Z","commit":"6873af03b9db04f5968ce43f23f782052e6b4cd6","machine":"LAPTOP-40H784NV"}
+{"key":"e0_slots","value":"0.21","run":"step1_step2_mapper_20261207T121435Z","commit":"6873af03b9db04f5968ce43f23f782052e6b4cd6","machine":"LAPTOP-40H784NV"}
+{"key":"e0_swaps","value":"3.25","run":"step1_step2_mapper_20261207T121435Z","commit":"6873af03b9db04f5968ce43f23f782052e6b4cd6","machine":"LAPTOP-40H784NV"}
