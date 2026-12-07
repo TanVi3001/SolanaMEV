@@ -42,7 +42,7 @@ from m5_02_to_05_eval_harness import (
     wilcoxon_signed_rank_exact_two_sided,
 )
 
-TRAINER_VERSION = "m5-j4-gpu-trainer-v3.0.0"
+TRAINER_VERSION = "m5-j4-gpu-trainer-v3.1.0"
 
 
 def set_seed(seed: int) -> None:
@@ -243,7 +243,7 @@ class SeqTransformerEncoder(nn.Module):
         nhead: int = 4,
         num_layers: int = 2,
         max_seq_len: int = 32,
-        chunk_size: int = 8192,
+        chunk_size: int = 16384,
     ) -> None:
         super().__init__()
         self.chunk_size = chunk_size
@@ -260,7 +260,8 @@ class SeqTransformerEncoder(nn.Module):
 
     def _encode_chunk(self, x_chunk: torch.Tensor, pm_chunk: torch.Tensor) -> torch.Tensor:
         L = x_chunk.size(1)
-        x = self.proj(x_chunk) + self.pos_emb[:, :L, :].to(x_chunk.dtype)
+        proj_x = self.proj(x_chunk)
+        x = proj_x + self.pos_emb[:, :L, :].to(proj_x.dtype)
         h = self.encoder(x, src_key_padding_mask=pm_chunk)
         weights = (~pm_chunk).unsqueeze(-1).float()
         return (h.float() * weights).sum(dim=1) / weights.sum(dim=1).clamp(min=1.0)
@@ -641,28 +642,36 @@ def run_one_neural(
     y_val_list = data["y"][val_idx].tolist()
 
     use_amp = device.type == "cuda"
-    scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
+    amp_dtype = torch.bfloat16 if (use_amp and torch.cuda.is_bf16_supported()) else torch.float16
+    use_scaler = use_amp and (amp_dtype == torch.float16)
+    scaler = torch.amp.GradScaler("cuda", enabled=use_scaler)
 
     for ep in range(epochs):
         model.train()
         opt.zero_grad(set_to_none=True)
-        with torch.amp.autocast("cuda", enabled=use_amp):
+        with torch.amp.autocast("cuda", enabled=use_amp, dtype=amp_dtype):
             logits = model(seq, seq_mask, tab, ei, et)
             loss = F.binary_cross_entropy_with_logits(
                 logits[fit_idx].float(), y_t[fit_idx].float(), pos_weight=pos_weight
             )
-        scale_before = scaler.get_scale() if use_amp else 1.0
-        scaler.scale(loss).backward()
-        scaler.unscale_(opt)
-        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-        scaler.step(opt)
-        scaler.update()
-        if (not use_amp) or (scaler.get_scale() >= scale_before):
+        if use_scaler:
+            scale_before = scaler.get_scale()
+            scaler.scale(loss).backward()
+            scaler.unscale_(opt)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+            scaler.step(opt)
+            scaler.update()
+            if scaler.get_scale() >= scale_before:
+                sched.step()
+        else:
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+            opt.step()
             sched.step()
 
-        if (ep + 1) % 2 == 0 or ep == epochs - 1:
+        if (ep + 1) % 4 == 0 or ep == epochs - 1:
             model.eval()
-            with torch.no_grad(), torch.amp.autocast("cuda", enabled=use_amp):
+            with torch.no_grad(), torch.amp.autocast("cuda", enabled=use_amp, dtype=amp_dtype):
                 v_logits = model(seq, seq_mask, tab, ei, et)
                 v_probs = torch.sigmoid(v_logits.float()).cpu().numpy()
             val_scores = v_probs[val_idx].tolist()
@@ -673,7 +682,7 @@ def run_one_neural(
                 best_thr = _tune_threshold(y_val_list, val_scores)
                 stale = 0
             else:
-                stale += 2
+                stale += 4
                 if patience > 0 and stale >= patience:
                     break
 
@@ -681,7 +690,7 @@ def run_one_neural(
         model.load_state_dict({k: v.to(device) for k, v in best_state.items()})
 
     model.eval()
-    with torch.no_grad(), torch.amp.autocast("cuda", enabled=use_amp):
+    with torch.no_grad(), torch.amp.autocast("cuda", enabled=use_amp, dtype=amp_dtype):
         logits = model(seq, seq_mask, tab, ei, et)
         probs = torch.sigmoid(logits.float()).cpu().numpy()
 
@@ -761,15 +770,39 @@ def run_experiment(
     if data_full["n_fund_edges"] > 0:
         models_to_run.append(("HGT_no_fund", "HGT_SeqTransformer", "no_fund_edge", True))
 
-    tensor_cache: dict[str, dict[str, Any]] = {"full": data_full}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    checkpoint_path = out_dir / "m5_v3_checkpoint.json"
     raw_results: dict[str, dict[str, list[dict[str, float]]]] = {}
+    elapsed_by_key: dict[str, float] = {}
+    if checkpoint_path.exists():
+        try:
+            ckpt = json.loads(checkpoint_path.read_text(encoding="utf-8"))
+            if ckpt.get("trainer_version") == TRAINER_VERSION:
+                raw_results = ckpt.get("raw_results") or {}
+                elapsed_by_key = {str(k): float(v) for k, v in (ckpt.get("elapsed_by_key") or {}).items()}
+        except Exception:
+            raw_results = {}
+            elapsed_by_key = {}
+
+    tensor_cache: dict[str, dict[str, Any]] = {"full": data_full}
 
     for label, arch, abl, use_seq in models_to_run:
         if abl not in tensor_cache:
             tensor_cache[abl] = prepare_tensors(bundle, ablation=abl)
         d = tensor_cache[abl]
-        raw_results[label] = {}
+        raw_results.setdefault(label, {})
         for split in OOD_SPLITS:
+            existing_rows = raw_results[label].get(split)
+            if isinstance(existing_rows, list) and len(existing_rows) == len(DEFAULT_SEEDS):
+                mean_auprc = float(np.mean([r["auprc"] for r in existing_rows]))
+                mean_f1 = float(np.mean([r["macro_f1"] for r in existing_rows]))
+                mean_rec = float(np.mean([r["recall"] for r in existing_rows]))
+                print(
+                    f"[M5] RESUME {label:11s} | {split:34s} | AUPRC={mean_auprc:.4f} "
+                    f"F1={mean_f1:.4f} Rec={mean_rec:.4f}",
+                    flush=True,
+                )
+                continue
             t_sp = time.monotonic()
             seed_rows = []
             for seed in DEFAULT_SEEDS:
@@ -791,12 +824,28 @@ def run_experiment(
                     )
                 seed_rows.append(res)
             raw_results[label][split] = seed_rows
+            sp_elapsed = round(time.monotonic() - t_sp, 2)
+            elapsed_by_key[f"{label}::{split}"] = sp_elapsed
+            ckpt_tmp = checkpoint_path.with_suffix(".tmp")
+            ckpt_tmp.write_text(
+                json.dumps(
+                    {
+                        "trainer_version": TRAINER_VERSION,
+                        "raw_results": raw_results,
+                        "elapsed_by_key": elapsed_by_key,
+                    },
+                    indent=2,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            ckpt_tmp.replace(checkpoint_path)
             mean_auprc = float(np.mean([r["auprc"] for r in seed_rows]))
             mean_f1 = float(np.mean([r["macro_f1"] for r in seed_rows]))
             mean_rec = float(np.mean([r["recall"] for r in seed_rows]))
             print(
                 f"[M5] {label:18s} | {split:34s} | AUPRC={mean_auprc:.4f} "
-                f"F1={mean_f1:.4f} Rec={mean_rec:.4f} ({time.monotonic() - t_sp:.1f}s)",
+                f"F1={mean_f1:.4f} Rec={mean_rec:.4f} ({sp_elapsed:.1f}s)",
                 flush=True,
             )
 
@@ -834,7 +883,7 @@ def run_experiment(
     ]
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    elapsed_sec = round(time.monotonic() - t_exp_start, 2)
+    elapsed_sec = round(sum(elapsed_by_key.values()), 2) if elapsed_by_key else round(time.monotonic() - t_exp_start, 2)
     peak_vram_mb = (
         round(torch.cuda.max_memory_allocated() / (1024 * 1024), 2)
         if torch.cuda.is_available()

@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=solmev_m5_h200
 #SBATCH --account=uit
-#SBATCH --partition=small
-#SBATCH --qos=mig1-18
+#SBATCH --partition=normal
+#SBATCH --qos=mig2-35
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
-#SBATCH --gres=gpu:1g.18gb:1
-#SBATCH --mem=16G
-#SBATCH --time=08:00:00
+#SBATCH --gres=gpu:2g.35gb:1
+#SBATCH --mem=24G
+#SBATCH --time=24:00:00
 #SBATCH --output=/home/dungtrt/solanamev/data/logs/m5_h200_%j.out
 #SBATCH --error=/home/dungtrt/solanamev/data/logs/m5_h200_%j.err
 
