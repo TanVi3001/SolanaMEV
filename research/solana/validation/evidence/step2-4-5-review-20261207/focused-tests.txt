@@ -3,5 +3,5 @@ detection: python -m unittest discover -s research/solana/detection -p 'test*.py
 causal: python -m unittest discover -s research/solana/causal -p 'test*.py' -> 9 PASS
 replay: python -m unittest discover -s research/solana/replay -p 'test*.py' -> 9 PASS
 Total: 43/43 focused tests PASS
-py_compile: PASS (7 focused project modules and evidence scripts)
+py_compile: PASS (8 focused project modules and evidence scripts)
 No integration replay, CAR, RPC, or HPC was run. Parquet reads were footer metadata plus selected pilot columns; 106 existing compressed raw blocks were hash-checked.

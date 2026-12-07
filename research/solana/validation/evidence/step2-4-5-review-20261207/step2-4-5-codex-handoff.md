@@ -4,20 +4,22 @@
 
 ## Executive result
 
-Step 2 solo-rater summaries were independently recalculated from the existing 1,000/100 label files. Step 4 code now has an hourly controlled dose-response path, within-epoch flow-balance calculation, and fail-closed covariance audit; current project artifacts lack the necessary hourly panel, token/pool mix, and covariance, so those estimands remain unmeasured. Step 5 R2 was corrected and tested on synthetic fixtures, but no real replay ran because the available sample has no verified pre-slot vault-state witness and R0 has not passed.
+Step 2 solo-rater summaries were independently recalculated from the existing 1,000/100 label files; the available Kaggle event log has no M3-stage duration, so `cost_detect_h` remains UNMEASURED. Step 4 code now has an hourly controlled dose-response path, within-epoch flow-balance calculation, and fail-closed covariance audit; current project artifacts lack the necessary hourly panel, token/pool mix, and covariance, so those estimands remain unmeasured. Step 5 R2 was corrected and tested on synthetic fixtures. A first-touch audit reconstructs transaction-boundary parent reserves for the 150 decoded pool-slot pairs in the bounded pilot. Three additional vault-changing transactions are raw Raydium CPMM `SwapBaseOutput` exact-output instructions that the current decoder marks out of scope; fee configuration and a validated case set also block R0, so no real replay ran.
 
 No CAR/RPC/HPC/data collection ran. `values.tex` was read-only and its required SHA-256 is preserved. Existing raw/Parquet data were not changed; the checks below read metadata plus a bounded set of pilot rows and raw blocks.
 
-## Files changed in this continuation
+## Implementation and handoff evidence files
 
-**Local implementation/evidence commit:** `281a79e458d67913771e1b8e62b84063098b9971` (not pushed).
+**Earlier replay implementation commit:** `281a79e458d67913771e1b8e62b84063098b9971` (not pushed). This handoff evidence refresh is committed separately after generation.
 
 | Repo-relative path | Change |
 | --- | --- |
 | research/solana/replay/m6_pool_math.py | Removed implicit 25 bps pool-fee default; callers must provide a fee. |
 | research/solana/replay/test_replay.py | Added explicit-fee regression test and explicit fixture fees. |
-| research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py | New read-only pilot/Parquet footer/raw checksum audit. |
+| research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py | Read-only Parquet/raw audit plus first-touch parent-slot reserve reconstruction and CPMM exact-output instruction classification. |
 | research/solana/validation/evidence/step2-4-5-review-20261207/local-r0-feasibility-audit.json (+ .sha256) | Per-slot checksums, integrity counts, and bounded formula diagnostics. |
+| research/solana/validation/evidence/step2-4-5-review-20261207/verify_cpmm_exact_output_raw.py | Independent raw-block/checkpoint verification of exact-output instruction bytes and vault deltas. |
+| research/solana/validation/evidence/step2-4-5-review-20261207/cpmm-exact-output-raw-check-v1.json (+ .sha256) | Deterministic 3/3 transaction-level independent verification output. |
 | research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py | Integrates feasibility evidence and correct test/report scope. |
 | research/solana/validation/evidence/step2-4-5-review-20261207/focused-tests.txt (+ .sha256) | Records 43 focused tests and 7-module compile result. |
 | research/solana/validation/evidence/step2-4-5-review-20261207/mapper_dry_run_after_step245.json (+ .sha256) | Updated dry-run provenance; values.tex remains unchanged. |
@@ -60,6 +62,8 @@ No CAR/RPC/HPC/data collection ran. `values.tex` was read-only and its required 
 | e1_union_n | UNMEASURED | — | No aligned, deduplicated final union casebook or full-scope output. |
 | e1_union_p | UNMEASURED | — | No independent/adjudicated validation frame for the final detector union. |
 | e1_union_r | UNMEASURED | — | No full-scope negative sampling with independent/adjudicated labels for the final detector union. |
+
+`cost_detect_h`: **UNMEASURED**. The retained Kaggle event stream has 123 events and a maximum monotonic event timestamp of 10287.57s, but no M3-stage start/stop or explicit cost field; this whole-notebook timestamp cannot be attributed to detection. Log SHA-256: `69d099cf0833eec77d477d6810cd3c31fcd22b31f952a982aa922920cd9865c7`.
 
 ### Scope-limited diagnostics (kept out of paper-key mapping)
 
@@ -117,8 +121,8 @@ Reporting note for Lead: change Section 6 from “Two annotators labeled…” t
 
 | Paper key | Status | Value | Audit result / blocker |
 | --- | --- | --- | --- |
-| e2_alpen_ci | UNMEASURED | — | UNMEASURED: only the rel=-1 reference row exists in event_alpenglow.csv |
-| e2_alpen_est | UNMEASURED | — | UNMEASURED: only the rel=-1 reference row exists in event_alpenglow.csv |
+| e2_alpen_ci | UNMEASURED | — | UNMEASURED: M4 event_alpenglow.csv has only rel=-1; separate vote/non-vote pilot measures transaction composition, not sandwich outcomes or a causal effect. |
+| e2_alpen_est | UNMEASURED | — | UNMEASURED: M4 event_alpenglow.csv has only rel=-1; separate vote/non-vote pilot measures transaction composition, not sandwich outcomes or a causal effect. |
 | e2_balance | UNMEASURED | — | UNMEASURED: no same-epoch BAM/control token and pool mix. Existing swap-flow ATT is +1.1499 from 9.1106 (about +12.6%), so the prose claim of close balance is unsupported. |
 | e2_bam_base | VERIFIED_SOURCE_VALUE | 135.6 | Source-reported pre-adoption baseline from job 302698; 10^4 swaps unit; study diagnostics still fail. |
 | e2_bam_ci | VERIFIED_SOURCE_VALUE | 52.61 | Source-reported CI half-width; same caveat as the BAM ATT. |
@@ -149,7 +153,7 @@ The new dose-response helper fits per-50ms OLS with hourly volume/volatility, UT
 
 | Rule | Prior Kaggle CSV: static/adaptive/latency/fail | Prior Tier-B CSV: static/adaptive/latency/fail | After audit |
 | --- | --- | --- | --- |
-| R0 observed | 0.0 / 0.0 / 0.0ms / 0.0% | 0.0 / 0.0 / 0.0ms / 0.0% | BLOCKED: bounded fixed-25-bps transaction-prestate diagnostic failed; no verified parent-slot pool state or pool fee config |
+| R0 observed | 0.0 / 0.0 / 0.0ms / 0.0% | 0.0 / 0.0 / 0.0ms / 0.0% | BLOCKED: parent reserves are witnessed; actual pool fee config is absent, the 25-bps diagnostic fails, 3 exact-output CPMM swaps are out of decoder scope, and validated case labels are absent |
 | R1 perm100 | 50.89 / 33.08 / 0.0ms / 0.0% | 52.82 / 34.33 / 0.0ms / 0.0% | BLOCKED: R0 gate failed; no accepted replay input |
 | R3 rep_weight_0.5 | 8.59 / 4.72 / 5.0ms / 0.0% | 30.87 / 16.98 / 5.0ms / 0.0% | UNMEASURED: penalty function, targeting threshold, and latency are unspecified |
 | R2 w50 | 77.7 / 57.69 / 50.0ms / 0.0% | 59.55 / 44.22 / 50.0ms / 0.0% | MODEL UNIT-TESTED; REAL RESULT BLOCKED: R2 clearing/state code corrected; no R0-passing input |
@@ -173,14 +177,22 @@ Local inventory totals 166 Parquet files (3721927342 bytes) and 3575 raw/checkpo
 | Parquet + checkpoint | All 5/5 pilot Parquet SHA/row checks and checkpoint SHA/slot coverage matched | Integrity PASS; source files unchanged |
 | Raw block provenance | 106/106 decoded-slot gzip and payload hashes match checkpoint; 176/176 decoded rows match their raw response hash | Targeted re-read of existing compressed raw blocks; no full CAR read |
 | Decoded swap scope | 176 Raydium CPMM rows across 106 slots and 50 pools; W=8 interior has 174 rows | Decoder output only; not a sandwich label set |
-| Transaction state/deltas | 176 signatures and on-chain success checks matched; 170 vault pre/post states resolved; exact vault deltas 156, mismatches 14; 6 rows in multi-swap transactions excluded | Balance mapping uses static plus loaded addresses; transaction pre-state is not parent-slot pool state |
-| Fixed 25 bps formula diagnostic | 101/170 below 0.1% relative output error; 69 at/above threshold; exact-delta subset 101/156 pass | QC FAIL. 25 bps is an unverified diagnostic assumption; fee tier/config and direct parent-slot state are absent |
+| Transaction state/deltas | 176 signatures and on-chain success checks matched; 170 vault pre/post states resolved; exact vault deltas 156, mismatches 14; 6 rows in multi-swap transactions excluded | Static plus loaded addresses reconciled; parent-slot balances are separately reconstructed from first transaction touches below |
+| Parent-slot reserve witness | 150/150 pool-slot pairs witnessed; 141 at first decoded swap; 3 additional vault-changing transactions | Bounded pilot PASS for initial reserve balances; exact-output swaps below remain outside the current decoded-event scope |
+| Exact-output decoder gap | 3/3 transactions contain CPMM discriminator `37d96256a34ab4ad`; 6 vault deltas | Raw data decodes as Raydium CPMM `SwapBaseOutput` with 16-byte max-in/amount-out args; parquet decoder status is out_of_scope. See [Raydium CPMM instruction reference](https://github.com/raydium-io/raydium-docs-v1/blob/main/products/cpmm/instructions.mdx). |
+| Independent raw exact-output check | 3/3 PASS; output amounts reconcile exactly to CPMM output-vault deltas and input-vault deltas stay within instruction caps | Script re-read 3 saved blocks, checked signatures/status and checkpoint gzip/payload hashes. JSON SHA-256 `1f5058557c5cfd71c1f8a7be9e7fae0aa247b1399bb7f055da1b98df6c39b5d4`; script SHA-256 `ebbb24434e90464c4a6cec94f08a0f20ce10d61ddabe29cb5228e3d337ab6b8f`. |
+| Fixed 25 bps formula diagnostic | 101/170 below 0.1% relative output error; 69 at/above threshold; exact-delta subset 101/156 pass | QC FAIL. 25 bps is an unverified diagnostic assumption; actual pool fee config is unavailable |
 | R0 / counterfactual | R0 feasibility FAIL; full R0 BLOCKED; counterfactual ran=False | No valid replay frontier or paper-key result; counterfactual correctly not run |
 | Integrity errors | 0 | Must be zero for this bounded evidence record |
 
-Reproduction: with Python 3.11 and PyArrow 26.0.1 available, run `python research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py`; then run the handoff builder below. The audit writes only its JSON report and SHA-256 sidecar. Per-slot raw-file hashes are retained in that JSON. Audit script SHA-256 `176edd7e5554a9e1cf18ce3094ff0700684f6968a71aceea56f62a599457671a`; audit JSON SHA-256 `1c153377dafb2cb24a6e579c59b9e914a1a736a26af7bcf75f9fbcb171643951`.
+Reproduction: with Python 3.11 and PyArrow 26.0.1 available, run `python research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py`; then run the handoff builder below. The audit writes only its JSON report and SHA-256 sidecar. Per-slot raw-file hashes are retained in that JSON. Audit script SHA-256 `9965bbe99ef84434cbc1b8cb5c137fdc77a82d07406fafb24ce053f06fc179ee`; audit JSON SHA-256 `3103f7308c3f2dcddfbaea19ac65d51f498b6952fdb425daeb49de7efc22af6e`.
 
-R0 remains blocked. Observed transaction pre-state balances support a bounded pricing diagnostic but do not establish a parent-slot state witness. The fixed-fee diagnostic also fails its 0.1% threshold (69/170 tested rows fail), so no observed/counterfactual replay is justified from this pilot.
+R0 remains blocked despite the bounded initial-state result: first-touch transaction pre-balances witness 150/150 decoded pool-slot reserve pairs (141 at the first decoded swap). The scan finds 3 additional transactions (6 vault deltas) with no decoded swap row; raw instructions identify 3 as CPMM `SwapBaseOutput` exact-output calls (discriminator `37d96256a34ab4ad`, 16 argument bytes), currently `out_of_scope`. The separate raw verifier passes 3/3 and matches each `amount_out` to a CPMM instruction-account vault delta. Actual fee configuration is unknown and the fixed-25-bps diagnostic fails its 0.1% threshold (69/170 tested rows fail); validated case labels are absent, so no observed/counterfactual replay is justified.
+### Alpenglow transaction-composition pilot (not the causal M4 outcome)
+
+A separate saved offline pilot reports raw transactions per produced block 975.56 PRE vs 437.63 POST; legacy vote 649.88 vs 0.00; non-vote 325.68 vs 437.63. The non-vote mean rises, so this helps explain the raw-transaction arithmetic decomposition but does not measure sandwich outcomes or identify an Alpenglow causal effect. QC checks in the saved summary report all pass; the data are a 128-requested-slot-per-side pilot and do not substitute for the approved event-study panel.
+
+Supplemental local summary SHA-256: `d7321694abdb06aabb2e7f6c14acad3e8ddc9239325c2d29165bfbc9b61c3e8d`; summary CSV SHA-256: `6e6e0d3ab2fc95214b6a3343024077ea02c4940e123af26b6a8457f19d05b1c7`.
 
 A clean CSV schema template with blank outcome cells is stored as `replay_frontier.csv` in this evidence directory (SHA-256 `deea0281ff2041ebe569efd0b1926617c23f7be85e5c74d4c6b690c6be8d93cf`). Blank cells mean unmeasured; they are not zeroes.
 
@@ -205,11 +217,12 @@ Environment: system Python 3.11.9. The local R0 audit used PyArrow 26.0.1 from t
 ```powershell
 $env:TEMP='E:\BlockChain\NCKH_BlockChain\research\solana\data\tmp'; $env:TMP=$env:TEMP
 $env:PYTHONPYCACHEPREFIX='E:\BlockChain\NCKH_BlockChain\research\solana\data\tmp\pycache'
-python -m py_compile research/solana/replay/m6_pool_math.py research/solana/replay/m6_replay_r0_r4.py research/solana/replay/test_replay.py research/solana/causal/m4_02_to_06_estimators.py research/solana/jobs/build_paper_values.py research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py  # 7 files PASS
+python -m py_compile research/solana/replay/m6_pool_math.py research/solana/replay/m6_replay_r0_r4.py research/solana/replay/test_replay.py research/solana/causal/m4_02_to_06_estimators.py research/solana/jobs/build_paper_values.py research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py research/solana/validation/evidence/step2-4-5-review-20261207/verify_cpmm_exact_output_raw.py research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py  # 8 files PASS
 python -m unittest discover -s research/solana/detection -p 'test_*.py' -v  # 25 PASS
 python -m unittest discover -s research/solana/causal -p 'test_*.py' -v     # 9 PASS
 python -m unittest discover -s research/solana/replay -p 'test_*.py' -v     # 9 PASS
 python research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py
+python research/solana/validation/evidence/step2-4-5-review-20261207/verify_cpmm_exact_output_raw.py
 python research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py
 ```
 
@@ -233,6 +246,8 @@ Focused tests: 43/43 PASS. They include explicit pool-fee configuration, exact C
 
 | File (repo-relative) | SHA-256 |
 | --- | --- |
+| research/solana/data/analysis/alpenglow_check_v2/vote_nonvote_v1/alpenglow_vote_nonvote.json | d7321694abdb06aabb2e7f6c14acad3e8ddc9239325c2d29165bfbc9b61c3e8d |
+| research/solana/data/analysis/alpenglow_check_v2/vote_nonvote_v1/alpenglow_vote_nonvote_summary.csv | 6e6e0d3ab2fc95214b6a3343024077ea02c4940e123af26b6a8457f19d05b1c7 |
 | research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r1-resume4-20261114/manifest.json | 968c89c67290bdd4a94132373abb948e1578d46be3f6111819a59bd7697093da |
 | research/solana/data/real_hpc_tierb_bam/did_out/did_bam.csv | 2ae4466e7f29d81cf4b3c394c2092c78734ad1abd62ceebc83adf4a50543dea8 |
 | research/solana/data/real_hpc_tierb_bam/did_out/did_bam_m4_summary.json | 899760a95f2ffc4c5d08dc2e2492d989794d550f4c5678ab6a8a69e06906f015 |
@@ -246,15 +261,18 @@ Focused tests: 43/43 PASS. They include explicit pool-fee configuration, exact C
 | research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3_04_05_validation_report.json | 9175c6de1978c8c04ea1ffaef28050537b103ad6ff1ca302912f511ef11a60b9 |
 | research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3_e1_breakdown.json | 077d4cf32fdcd4b4097e69e893f47beb3b24ee9a694c12ce991d31545363f372 |
 | research/solana/data/real_kaggle_nb2_v6/m3_m6_out/paper_csv/leader_heat.csv | a495a0811f95f6a58c0a3dd3a9c6a79a8da986e266f96f113a69fb57f7c2210d |
+| research/solana/data/real_kaggle_nb2_v6/solanamev-m3-m6-detection-causal-replay-cpu.log | 69d099cf0833eec77d477d6810cd3c31fcd22b31f952a982aa922920cd9865c7 |
 | research/solana/data/step1_validation_out/imc2025_tierb_jito_reconciliation.json | 1bc2491253b9108785513ea3d06f23953d729c594d0202d5743d918efd37fa81 |
 | research/solana/detection/evidence/m3-04-kappa-summary-20261207.json | 267c1b51973e9d05e6b6ce19cdcd9fae8fb838a57d61ac865d10ea1f2bc19849 |
-| research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py | 176edd7e5554a9e1cf18ce3094ff0700684f6968a71aceea56f62a599457671a |
-| research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py | c6dfa718910bc4f1eb79cf2b601cbbc469f19cf2ad8ef59039feabe3efb41bd6 |
-| research/solana/validation/evidence/step2-4-5-review-20261207/local-r0-feasibility-audit.json | 1c153377dafb2cb24a6e579c59b9e914a1a736a26af7bcf75f9fbcb171643951 |
+| research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py | 9965bbe99ef84434cbc1b8cb5c137fdc77a82d07406fafb24ce053f06fc179ee |
+| research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py | c51a36409551e0851d2ad8dd1623da492006667d199f3b8bd0201aac2af071ea |
+| research/solana/validation/evidence/step2-4-5-review-20261207/cpmm-exact-output-raw-check-v1.json | 1f5058557c5cfd71c1f8a7be9e7fae0aa247b1399bb7f055da1b98df6c39b5d4 |
+| research/solana/validation/evidence/step2-4-5-review-20261207/local-r0-feasibility-audit.json | 3103f7308c3f2dcddfbaea19ac65d51f498b6952fdb425daeb49de7efc22af6e |
+| research/solana/validation/evidence/step2-4-5-review-20261207/verify_cpmm_exact_output_raw.py | ebbb24434e90464c4a6cec94f08a0f20ce10d61ddabe29cb5228e3d337ab6b8f |
 
 ## Remaining blockers / acceptance
 
 - Step 2: solo-rater outputs are recorded per the user's convention; the result labels are provisional and Section 6 wording must describe intra-rater test–retest. Twenty-two of 24 `e1_*` keys have no valid paper-scope measure.
-- Step 4: sensitivity covariance, same-epoch token/pool mix, hourly wall-clock panel with outcomes, and usable Alpenglow post-event panel are missing. BAM numerical source values remain descriptive/exploratory because the pretrend diagnostic fails.
-- Step 5: the bounded fixed-25-bps transaction-prestate diagnostic failed (101/170 under 0.1%; 69/170 fail), and no direct parent-slot reserve witness or pool fee configuration is present. Real R0/replay, approved interior-slot set, adaptive strategy definition/solver, R3 penalty formula, R4 observed proposer shares and calibrated latency remain missing. No empirical replay or counterfactual was run.
+- Step 4: sensitivity covariance, same-epoch token/pool mix, hourly wall-clock panel with outcomes, and usable Alpenglow sandwich-outcome panel are missing. The separate 128-slot-per-side vote/non-vote pilot is descriptive transaction composition only. BAM numerical source values remain descriptive/exploratory because the pretrend diagnostic fails.
+- Step 5: the bounded first-touch scan witnesses parent reserves for 150/150 decoded pool-slot pairs. Three additional CPMM exact-output transactions (6 vault-balance deltas) are marked out of scope by the current decoder; they must be decoded/modelled and included before observed-order replay. Actual pool fee configuration is missing; the 25-bps diagnostic fails (101/170 under 0.1%; 69/170 fail). No validated sandwich case set is available for replay. Approved interior-slot set, adaptive strategy definition/solver, R3 penalty formula, R4 observed proposer shares and calibrated latency remain missing. No empirical replay or counterfactual was run.
 - No `values.tex` changes and no HPC job/data collection occurred. The goal remains PARTIAL/BLOCKED; M4/M6 paper claims must not be treated as complete.

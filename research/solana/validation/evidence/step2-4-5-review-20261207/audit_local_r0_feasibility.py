@@ -127,6 +127,248 @@ def balance_map(meta: dict[str, Any], which: str, keys: list[str]) -> dict[str, 
     return balances
 
 
+def decode_base58(value: str) -> bytes:
+    alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+    number = 0
+    for char in value:
+        number = number * 58 + alphabet.index(char)
+    decoded = number.to_bytes((number.bit_length() + 7) // 8, "big") if number else b""
+    return b"\x00" * (len(value) - len(value.lstrip("1"))) + decoded
+
+
+def cpmm_instruction_evidence(tx: dict[str, Any], meta: dict[str, Any], keys: list[str]) -> list[dict[str, Any]]:
+    cpmm_program = "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C"
+    swap_base_output_discriminator = bytes.fromhex("37d96256a34ab4ad")
+    message = tx.get("message") or {}
+    instructions = [("top_level", None, item) for item in message.get("instructions") or []]
+    for group in meta.get("innerInstructions") or []:
+        outer_index = group.get("index")
+        instructions.extend(("inner", outer_index, item) for item in group.get("instructions") or [])
+    evidence: list[dict[str, Any]] = []
+    for location, outer_index, instruction in instructions:
+        program_index = instruction.get("programIdIndex")
+        if isinstance(program_index, int):
+            program_id = keys[program_index] if 0 <= program_index < len(keys) else None
+        else:
+            program_id = instruction.get("programId")
+        if program_id != cpmm_program:
+            continue
+        encoded_data = instruction.get("data")
+        try:
+            instruction_data = decode_base58(str(encoded_data)) if encoded_data is not None else b""
+        except (ValueError, IndexError):
+            instruction_data = b""
+        is_swap_base_output = instruction_data[:8] == swap_base_output_discriminator
+        args = instruction_data[8:] if is_swap_base_output else b""
+        evidence.append({
+            "location": location,
+            "outer_instruction_index": outer_index,
+            "program_id": program_id,
+            "discriminator_hex": instruction_data[:8].hex() if len(instruction_data) >= 8 else None,
+            "instruction_data_length": len(instruction_data),
+            "instruction_data_sha256": hashlib.sha256(instruction_data).hexdigest(),
+            "instruction_data_hex": instruction_data.hex(),
+            "classification": "SwapBaseOutput_exact_output" if is_swap_base_output else "other_or_unclassified_cpmm_instruction",
+            "max_amount_in_raw": int.from_bytes(args[:8], "little") if is_swap_base_output and len(args) >= 16 else None,
+            "amount_out_raw": int.from_bytes(args[8:16], "little") if is_swap_base_output and len(args) >= 16 else None,
+            "argument_bytes_complete": bool(is_swap_base_output and len(args) == 16),
+        })
+    return evidence
+
+
+def audit_parent_slot_reserves(
+    events_by_slot: dict[int, list[dict[str, Any]]],
+    decode_status_by_signature: dict[str, dict[str, str]],
+) -> dict[str, Any]:
+    """Derive a bounded pre-slot reserve witness from first transaction touches.
+
+    For each decoded pool in each pilot slot, scan the complete saved block
+    transaction list in order. The first transaction whose account keys touch
+    each vault supplies that vault's transaction-pre balance. Because the
+    account has not appeared earlier in the block, that balance equals its
+    parent-slot balance, provided transaction metadata/address-table resolution
+    is complete. Any unresolved first touch fails closed. We also report later
+    vault balance changes that have no decoded swap row for that pool; these
+    prevent claiming a complete observed-order replay even when the initial
+    reserve witness is available.
+    """
+    checkpoint_path = RAW_RANGE / "checkpoint.jsonl"
+    checkpoint_rows = {
+        int(item["slot"]): item
+        for item in (json.loads(line) for line in checkpoint_path.read_text(encoding="utf-8").splitlines() if line.strip())
+    }
+    pool_slot_rows: list[dict[str, Any]] = []
+    nondecoded_changes: dict[tuple[int, str], dict[str, Any]] = {}
+    integrity_errors: list[str] = []
+    payload_hash_matches = 0
+    payload_hash_total = 0
+
+    for slot, slot_events in sorted(events_by_slot.items()):
+        pools: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
+        vault_to_pool: dict[str, str] = {}
+        decoded_signatures: dict[str, set[str]] = defaultdict(set)
+        first_swap_index: dict[str, int] = {}
+        for event in slot_events:
+            pool = str(event.get("pool"))
+            decoded_signatures[pool].add(str(event.get("signature")))
+            first_swap_index[pool] = min(first_swap_index.get(pool, int(event["tx_index"])), int(event["tx_index"]))
+            for vault_field, mint_field, decimals_field in (
+                ("input_vault", "input_mint", "input_decimals"),
+                ("output_vault", "output_mint", "output_decimals"),
+            ):
+                vault = str(event.get(vault_field) or "")
+                if not vault:
+                    continue
+                spec = {"mint": event.get(mint_field), "decimals": int(event.get(decimals_field) or 0)}
+                previous = pools[pool].get(vault)
+                if previous is not None and previous != spec:
+                    integrity_errors.append(f"slot {slot} pool {pool} has conflicting mint/decimal metadata for vault {vault}")
+                pools[pool][vault] = spec
+                vault_to_pool[vault] = pool
+
+        targets = set(vault_to_pool)
+        raw_path = RAW_RANGE / "blocks" / f"slot-{slot:012d}.json.gz"
+        checkpoint = checkpoint_rows.get(slot)
+        if checkpoint is None or checkpoint.get("status") != "present" or not raw_path.is_file():
+            integrity_errors.append(f"slot {slot} has no present checkpoint row and raw block")
+            continue
+        payload_sha = sha256_gzip_payload(raw_path)
+        payload_hash_total += 1
+        if payload_sha != checkpoint.get("raw_response_sha256"):
+            integrity_errors.append(f"slot {slot} raw block payload hash differs from checkpoint")
+        else:
+            payload_hash_matches += 1
+        with gzip.open(raw_path, "rt", encoding="utf-8") as stream:
+            block = json.load(stream).get("result", {})
+
+        first_touch: dict[str, dict[str, Any]] = {}
+        unresolved_lookup_indexes: list[int] = []
+        txs = block.get("transactions") or []
+        for tx_index, wrapped in enumerate(txs):
+            tx = wrapped.get("transaction") or {}
+            message = tx.get("message") or {}
+            account_keys = message.get("accountKeys") or []
+            keys = [item.get("pubkey") if isinstance(item, dict) else item for item in account_keys]
+            meta = wrapped.get("meta")
+            loaded = (meta or {}).get("loadedAddresses") or {}
+            keys.extend(loaded.get("writable") or [])
+            keys.extend(loaded.get("readonly") or [])
+            if meta is None and (message.get("addressTableLookups") or []):
+                unresolved_lookup_indexes.append(tx_index)
+            touched = targets.intersection(key for key in keys if isinstance(key, str))
+            if not touched:
+                continue
+
+            signature = (tx.get("signatures") or [None])[0]
+            pre = balance_map(meta or {}, "preTokenBalances", keys) if meta is not None else {}
+            post = balance_map(meta or {}, "postTokenBalances", keys) if meta is not None else {}
+            for vault in sorted(touched):
+                if vault not in first_touch:
+                    balance = pre.get(vault)
+                    first_touch[vault] = {
+                        "tx_index": tx_index,
+                        "signature": signature,
+                        "meta_present": meta is not None,
+                        "balance_present": balance is not None,
+                        "pre_amount_raw": balance["amount"] if balance else None,
+                        "mint": balance["mint"] if balance else None,
+                        "decimals": balance["decimals"] if balance else None,
+                        "transaction_failed": bool(meta is not None and meta.get("err") is not None),
+                    }
+
+                before, after = pre.get(vault), post.get(vault)
+                pool = vault_to_pool[vault]
+                if (
+                    before is not None
+                    and after is not None
+                    and before["amount"] != after["amount"]
+                    and str(signature) not in decoded_signatures[pool]
+                ):
+                    key = (slot, str(signature))
+                    item = nondecoded_changes.setdefault(key, {
+                        "slot": slot,
+                        "tx_index": tx_index,
+                        "signature": signature,
+                        "affected_pools": [],
+                        "vault_balance_changes": [],
+                    })
+                    if pool not in item["affected_pools"]:
+                        item["affected_pools"].append(pool)
+                    item["vault_balance_changes"].append({
+                        "vault": vault,
+                        "mint": before["mint"],
+                        "delta_raw": after["amount"] - before["amount"],
+                    })
+
+            nondecoded_key = (slot, str(signature))
+            if nondecoded_key in nondecoded_changes:
+                item = nondecoded_changes[nondecoded_key]
+                item["parquet_decoder_row"] = decode_status_by_signature.get(str(signature))
+                item["cpmm_instruction_evidence"] = cpmm_instruction_evidence(tx, meta or {}, keys)
+
+        for pool, vault_specs in sorted(pools.items()):
+            vault_rows = []
+            for vault, spec in sorted(vault_specs.items()):
+                first = first_touch.get(vault)
+                valid = bool(
+                    first
+                    and first["meta_present"]
+                    and first["balance_present"]
+                    and first["mint"] == spec["mint"]
+                    and first["decimals"] == spec["decimals"]
+                )
+                vault_rows.append({
+                    "vault": vault,
+                    "expected_mint": spec["mint"],
+                    "expected_decimals": spec["decimals"],
+                    "first_touch": first,
+                    "valid_parent_balance_witness": valid,
+                })
+            pool_witness_valid = len(vault_rows) == 2 and all(row["valid_parent_balance_witness"] for row in vault_rows)
+            first_touch_indexes = [row["first_touch"]["tx_index"] for row in vault_rows if row["first_touch"]]
+            unknown_predecessor_lookup = bool(
+                first_touch_indexes
+                and any(index < min(first_touch_indexes) for index in unresolved_lookup_indexes)
+            )
+            pool_witness_valid = pool_witness_valid and not unknown_predecessor_lookup
+            pool_slot_rows.append({
+                "slot": slot,
+                "pool": pool,
+                "first_decoded_swap_tx_index": first_swap_index.get(pool),
+                "vaults": vault_rows,
+                "unresolved_address_table_transaction_precedes_first_touch": unknown_predecessor_lookup,
+                "parent_reserves_witnessed": pool_witness_valid,
+            })
+
+    witnessed = sum(1 for row in pool_slot_rows if row["parent_reserves_witnessed"])
+    first_touch_is_first_swap = sum(
+        1 for row in pool_slot_rows
+        if row["parent_reserves_witnessed"]
+        and all(vault["first_touch"]["tx_index"] == row["first_decoded_swap_tx_index"] for vault in row["vaults"])
+    )
+    return {
+        "method": "first transaction account-key touch per vault; take transaction preTokenBalances as parent-slot balances",
+        "assumption": "saved block transaction order and resolved address tables are complete; no earlier transaction can mutate a vault without listing it in account keys",
+        "raw_slots_hash_checked": len(events_by_slot),
+        "raw_slot_payload_hashes_match_checkpoint": payload_hash_matches == payload_hash_total,
+        "raw_payload_hash_matches": payload_hash_matches,
+        "raw_payload_hash_total": payload_hash_total,
+        "pool_slot_pairs": len(pool_slot_rows),
+        "parent_reserve_witnessed_pool_slot_pairs": witnessed,
+        "first_touch_equals_first_decoded_swap_pool_slot_pairs": first_touch_is_first_swap,
+        "pool_slot_pairs_with_earlier_first_touch": witnessed - first_touch_is_first_swap,
+        "nondecoded_vault_balance_changing_transactions": len(nondecoded_changes),
+        "nondecoded_vault_balance_change_rows": sum(len(item["vault_balance_changes"]) for item in nondecoded_changes.values()),
+        "nondecoded_vault_changes_with_exact_output_instruction": sum(
+            1 for item in nondecoded_changes.values()
+            if any(ix.get("classification") == "SwapBaseOutput_exact_output" for ix in item.get("cpmm_instruction_evidence", []))
+        ),
+        "nondecoded_balance_change_examples": list(nondecoded_changes.values())[:10],
+        "integrity_errors": integrity_errors,
+        "pool_slot_witnesses": pool_slot_rows,
+    }
+
+
 def audit_r0_pilot() -> dict[str, Any]:
     manifest_path = RUN / "manifest.json"
     qc_path = RUN / "qc.json"
@@ -175,6 +417,7 @@ def audit_r0_pilot() -> dict[str, Any]:
     swap_file = RUN / "swaps.parquet"
     all_status: Counter[str] = Counter()
     events: list[dict[str, Any]] = []
+    decode_status_by_signature: dict[str, dict[str, str]] = {}
     columns = [
         "slot", "tx_index", "signature", "protocol", "product", "pool", "decode_status",
         "input_vault", "output_vault", "input_mint", "output_mint", "input_amount_raw",
@@ -184,6 +427,13 @@ def audit_r0_pilot() -> dict[str, Any]:
     for batch in pq.ParquetFile(swap_file).iter_batches(batch_size=2048, columns=columns, use_threads=False):
         for row in batch.to_pylist():
             all_status[str(row.get("decode_status"))] += 1
+            signature = str(row.get("signature") or "")
+            if signature:
+                decode_status_by_signature[signature] = {
+                    "decode_status": str(row.get("decode_status") or ""),
+                    "protocol": str(row.get("protocol") or ""),
+                    "product": str(row.get("product") or ""),
+                }
             if str(row.get("decode_status", "")).lower() == "decoded":
                 events.append(row)
 
@@ -328,6 +578,8 @@ def audit_r0_pilot() -> dict[str, Any]:
     blocks_on_disk = list((RAW_RANGE / "blocks").glob("slot-*.json.gz"))
     if len(blocks_on_disk) != int(qc.get("present_block_count", -1)):
         integrity_errors.append("raw block file count differs from QC present count")
+    parent_state_audit = audit_parent_slot_reserves(by_slot, decode_status_by_signature)
+    integrity_errors.extend(parent_state_audit["integrity_errors"])
     r0_formula_status = (
         "PASS"
         if counts["formula_tested"] > 0
@@ -335,8 +587,21 @@ def audit_r0_pilot() -> dict[str, Any]:
         and fee_failed == 0
         else "FAIL"
     )
-    # Transaction pre-balances are not a validated parent-slot state witness, so
-    # the full R0 replay gate remains blocked even if the diagnostic passes.
+    r0_blockers = []
+    if parent_state_audit["parent_reserve_witnessed_pool_slot_pairs"] < parent_state_audit["pool_slot_pairs"]:
+        r0_blockers.append("parent-slot reserve balances were not witnessed for every decoded pool-slot pair")
+    r0_blockers.append("pool fee tier/config is unavailable in the selected dataset")
+    r0_blockers.append("fixed 25 bps diagnostic failed the 0.1% output-error threshold")
+    if parent_state_audit["nondecoded_vault_balance_changing_transactions"]:
+        r0_blockers.append(
+            f"{parent_state_audit['nondecoded_vault_balance_changing_transactions']} vault-balance-changing transactions "
+            "are not represented by decoded swap rows for the affected pool; raw CPMM SwapBaseOutput exact-output instructions "
+            "are present and the current scope/decoder has no accepted exact-output event row, so observed-order replay is incomplete"
+        )
+    r0_blockers.append("the selected pilot does not contain a validated victim/sandwich case set for paper-scope replay")
+    # The bounded raw-block scan supplies parent balances for the decoded
+    # pool-slot pairs, but fee configuration, state-changing trace coverage,
+    # formula accuracy, and case labels still gate full observed-order R0.
     full_r0_status = "BLOCKED"
     return {
         "run_id": manifest.get("run_id"),
@@ -382,12 +647,9 @@ def audit_r0_pilot() -> dict[str, Any]:
         "formula_error_w8_interior_exact_vault_delta_only": error_summary(interior_exact_delta_errors),
         "r0_fixed_25bps_formula_qc": r0_formula_status,
         "r0_formula_nonfinite_or_rejected_count": fee_failed,
+        "parent_slot_reserve_witness": parent_state_audit,
         "full_r0_replay_status": full_r0_status,
-        "full_r0_replay_blockers": [
-            "no verified parent-slot reserve state witness",
-            "pool fee tier/config is unavailable in the selected dataset",
-            "fixed 25 bps diagnostic failed the 0.1% output-error threshold",
-        ],
+        "full_r0_replay_blockers": r0_blockers,
         "full_replay_ran": False,
         "counterfactual_ran": False,
         "integrity_errors": integrity_errors,

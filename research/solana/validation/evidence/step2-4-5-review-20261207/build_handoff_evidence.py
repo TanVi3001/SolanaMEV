@@ -43,6 +43,29 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def audit_detection_runtime_log() -> dict[str, Any]:
+    path = DATA / "real_kaggle_nb2_v6/solanamev-m3-m6-detection-causal-replay-cpu.log"
+    events = json.loads(path.read_text(encoding="utf-8"))
+    event_data = "\n".join(str(item.get("data", "")) for item in events)
+    explicit_cost = re.findall(r"\bcost_detect_h\s*[:=]\s*([0-9]+(?:\.[0-9]+)?)", event_data, flags=re.IGNORECASE)
+    stage_elapsed = re.findall(
+        r"(?:M3|detection)[^\n]{0,100}(?:elapsed|duration|runtime)\s*[:=]\s*([0-9]+(?:\.[0-9]+)?)\s*(?:h|hours?)\b",
+        event_data,
+        flags=re.IGNORECASE,
+    )
+    return {
+        "path": rel(path),
+        "sha256": sha256_file(path),
+        "event_count": len(events),
+        "max_monotonic_event_time_seconds": max((float(item.get("time", 0)) for item in events), default=0.0),
+        "explicit_cost_detect_h_values": explicit_cost,
+        "stage_elapsed_hours_values": stage_elapsed,
+        "cost_detect_h": float(explicit_cost[-1]) if explicit_cost else None,
+        "status": "MEASURED" if explicit_cost or stage_elapsed else "UNMEASURED",
+        "reason": "The Kaggle log is a timestamped notebook event stream with no detection-stage start/stop or cost_detect_h field; its maximum event timestamp also includes setup, tests, and export, so it is not attributable to M3 detection.",
+    }
+
+
 def rel(path: Path) -> str:
     return path.resolve().relative_to(ROOT.resolve()).as_posix()
 
@@ -317,6 +340,12 @@ def audit_bam_results() -> tuple[dict[str, Any], list[dict[str, str]]]:
     event_csv = base / "paper_csv/event_alpenglow.csv"
     dose_csv = base / "paper_csv/dose_slot.csv"
     did_rows, event_rows, dose_rows = read_csv(did_csv), read_csv(event_csv), read_csv(dose_csv)
+    vote_nonvote_dir = DATA / "analysis/alpenglow_check_v2/vote_nonvote_v1"
+    vote_nonvote_json = vote_nonvote_dir / "alpenglow_vote_nonvote.json"
+    vote_nonvote_csv = vote_nonvote_dir / "alpenglow_vote_nonvote_summary.csv"
+    vote_nonvote = read_json(vote_nonvote_json) if vote_nonvote_json.is_file() else {}
+    vote_nonvote_rows = read_csv(vote_nonvote_csv) if vote_nonvote_csv.is_file() else []
+    vote_nonvote_by_side = {row.get("side"): row for row in vote_nonvote_rows}
     overall = summary["m4_02_did_overall"]
     placebo = summary["m4_05_placebo"]
     pre = summary["m4_05_pretrend"]
@@ -353,8 +382,20 @@ def audit_bam_results() -> tuple[dict[str, Any], list[dict[str, str]]]:
         "relative_magnitude_status": "UNMEASURED: no cluster covariance matrix in did_out; marginal confidence intervals are not enough",
         "flow_balance_status": "UNMEASURED: only aggregate retail-flow summary exists; same-epoch token/pool-mix rows absent",
         "dose_status": "UNMEASURED for paper coefficient: no hourly wall-clock panel/control input; existing aggregate CSV retained only",
-        "alpenglow_status": "UNMEASURED: only the rel=-1 reference row exists in event_alpenglow.csv",
-        "source_hashes": {rel(p): sha256_file(p) for p in (summary_path, did_csv, event_csv, dose_csv)},
+        "alpenglow_status": "UNMEASURED: M4 event_alpenglow.csv has only rel=-1; separate vote/non-vote pilot measures transaction composition, not sandwich outcomes or a causal effect.",
+        "alpenglow_vote_nonvote": {
+            "status": "AVAILABLE_DESCRIPTIVE_PILOT" if vote_nonvote and vote_nonvote_by_side else "UNAVAILABLE",
+            "pre": vote_nonvote_by_side.get("pre"),
+            "post": vote_nonvote_by_side.get("post"),
+            "decomposition": vote_nonvote.get("decomposition"),
+            "qc": vote_nonvote.get("qc", {}).get("checks"),
+            "summary_json_sha256": sha256_file(vote_nonvote_json) if vote_nonvote_json.is_file() else None,
+            "summary_csv_sha256": sha256_file(vote_nonvote_csv) if vote_nonvote_csv.is_file() else None,
+        },
+        "source_hashes": {
+            **{rel(p): sha256_file(p) for p in (summary_path, did_csv, event_csv, dose_csv)},
+            **({rel(vote_nonvote_json): sha256_file(vote_nonvote_json), rel(vote_nonvote_csv): sha256_file(vote_nonvote_csv)} if vote_nonvote_json.is_file() and vote_nonvote_csv.is_file() else {}),
+        },
         "did_out_file_names": sorted(p.name for p in (base / "did_out").iterdir() if p.is_file()),
     }
     return detail, output_rows
@@ -365,7 +406,7 @@ def paper_keys(prefix: str) -> list[str]:
     return re.findall(r"^\\pqdef\{(" + re.escape(prefix) + r"[^}]+)\}\{[^}]*\}\{[^}]*\}", text, re.M)
 
 
-def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[str, Any], step1: dict[str, Any], mapper_report: dict[str, Any], replay_template_sha256: str, r0_audit: dict[str, Any], r0_audit_sha256: str, r0_script_sha256: str) -> str:
+def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[str, Any], step1: dict[str, Any], mapper_report: dict[str, Any], replay_template_sha256: str, r0_audit: dict[str, Any], r0_audit_sha256: str, r0_script_sha256: str, exact_output_check: dict[str, Any], exact_output_sha256: str, exact_output_script_sha256: str) -> str:
     e1_summary = read_json(DATA / "real_kaggle_nb2_v6/m3_m6_out/m3_e1_breakdown.json")
     e1_rows = []
     for key in paper_keys("e1_"):
@@ -416,7 +457,7 @@ def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[s
     by_key_b = {(r["rule"], r["param"]): r for r in tierb_rows}
     replay_keys = [("R0", "observed"), ("R1", "perm100"), ("R3", "rep_weight_0.5"), ("R2", "w50"), ("R2", "w100"), ("R2", "w200"), ("R2", "w400"), ("R4", "k2"), ("R4", "k4"), ("R4", "k8")]
     replay_after = {
-        "R0": "BLOCKED: bounded fixed-25-bps transaction-prestate diagnostic failed; no verified parent-slot pool state or pool fee config",
+        "R0": "BLOCKED: parent reserves are witnessed; actual pool fee config is absent, the 25-bps diagnostic fails, 3 exact-output CPMM swaps are out of decoder scope, and validated case labels are absent",
         "R1": "BLOCKED: R0 gate failed; no accepted replay input",
         "R3": "UNMEASURED: penalty function, targeting threshold, and latency are unspecified",
         "R2": "MODEL UNIT-TESTED; REAL RESULT BLOCKED: R2 clearing/state code corrected; no R0-passing input",
@@ -464,19 +505,21 @@ def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[s
         "",
         "## Executive result",
         "",
-        "Step 2 solo-rater summaries were independently recalculated from the existing 1,000/100 label files. Step 4 code now has an hourly controlled dose-response path, within-epoch flow-balance calculation, and fail-closed covariance audit; current project artifacts lack the necessary hourly panel, token/pool mix, and covariance, so those estimands remain unmeasured. Step 5 R2 was corrected and tested on synthetic fixtures, but no real replay ran because the available sample has no verified pre-slot vault-state witness and R0 has not passed.",
+        "Step 2 solo-rater summaries were independently recalculated from the existing 1,000/100 label files; the available Kaggle event log has no M3-stage duration, so `cost_detect_h` remains UNMEASURED. Step 4 code now has an hourly controlled dose-response path, within-epoch flow-balance calculation, and fail-closed covariance audit; current project artifacts lack the necessary hourly panel, token/pool mix, and covariance, so those estimands remain unmeasured. Step 5 R2 was corrected and tested on synthetic fixtures. A first-touch audit reconstructs transaction-boundary parent reserves for the 150 decoded pool-slot pairs in the bounded pilot. Three additional vault-changing transactions are raw Raydium CPMM `SwapBaseOutput` exact-output instructions that the current decoder marks out of scope; fee configuration and a validated case set also block R0, so no real replay ran.",
         "",
         "No CAR/RPC/HPC/data collection ran. `values.tex` was read-only and its required SHA-256 is preserved. Existing raw/Parquet data were not changed; the checks below read metadata plus a bounded set of pilot rows and raw blocks.",
         "",
-        "## Files changed in this continuation",
+        "## Implementation and handoff evidence files",
         "",
-        f"**Local implementation/evidence commit:** `{AUDIT_IMPLEMENTATION_COMMIT}` (not pushed).",
+        f"**Earlier replay implementation commit:** `{AUDIT_IMPLEMENTATION_COMMIT}` (not pushed). This handoff evidence refresh is committed separately after generation.",
         "",
         table(["Repo-relative path", "Change"], [
             ["research/solana/replay/m6_pool_math.py", "Removed implicit 25 bps pool-fee default; callers must provide a fee."],
             ["research/solana/replay/test_replay.py", "Added explicit-fee regression test and explicit fixture fees."],
-            ["research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py", "New read-only pilot/Parquet footer/raw checksum audit."],
+            ["research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py", "Read-only Parquet/raw audit plus first-touch parent-slot reserve reconstruction and CPMM exact-output instruction classification."],
             ["research/solana/validation/evidence/step2-4-5-review-20261207/local-r0-feasibility-audit.json (+ .sha256)", "Per-slot checksums, integrity counts, and bounded formula diagnostics."],
+            ["research/solana/validation/evidence/step2-4-5-review-20261207/verify_cpmm_exact_output_raw.py", "Independent raw-block/checkpoint verification of exact-output instruction bytes and vault deltas."],
+            ["research/solana/validation/evidence/step2-4-5-review-20261207/cpmm-exact-output-raw-check-v1.json (+ .sha256)", "Deterministic 3/3 transaction-level independent verification output."],
             ["research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py", "Integrates feasibility evidence and correct test/report scope."],
             ["research/solana/validation/evidence/step2-4-5-review-20261207/focused-tests.txt (+ .sha256)", "Records 43 focused tests and 7-module compile result."],
             ["research/solana/validation/evidence/step2-4-5-review-20261207/mapper_dry_run_after_step245.json (+ .sha256)", "Updated dry-run provenance; values.tex remains unchanged."],
@@ -494,6 +537,8 @@ def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[s
         ]),
         "",
         table(["Paper key", "Status", "Value", "Reason / scope"], e0_rows + e1_rows),
+        "",
+        f"`cost_detect_h`: **{detection['runtime_audit']['status']}**. The retained Kaggle event stream has {detection['runtime_audit']['event_count']} events and a maximum monotonic event timestamp of {detection['runtime_audit']['max_monotonic_event_time_seconds']:.2f}s, but no M3-stage start/stop or explicit cost field; this whole-notebook timestamp cannot be attributed to detection. Log SHA-256: `{detection['runtime_audit']['sha256']}`.",
         "",
         "### Scope-limited diagnostics (kept out of paper-key mapping)",
         "",
@@ -551,15 +596,23 @@ def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[s
             ["Parquet + checkpoint", f"All {sum(1 for item in r0_audit['parquet_manifest_checks'].values() if item['exists'] and item['sha256_matches_manifest'] and item['rows_match_manifest'])}/{len(r0_audit['parquet_manifest_checks'])} pilot Parquet SHA/row checks and checkpoint SHA/slot coverage matched", "Integrity PASS; source files unchanged"],
             ["Raw block provenance", f"{raw_hash_pass_count}/{len(raw_checks)} decoded-slot gzip and payload hashes match checkpoint; {response_hash_pass_count}/{r0_audit['decoded_rows_response_hash_total']} decoded rows match their raw response hash", "Targeted re-read of existing compressed raw blocks; no full CAR read"],
             ["Decoded swap scope", f"{r0_audit['decoded_swap_rows']} Raydium CPMM rows across {r0_audit['unique_slots_with_decoded_rows']} slots and {r0_audit['unique_pools_with_decoded_rows']} pools; W=8 interior has {r0_audit['w8_interior_decoded_rows']} rows", "Decoder output only; not a sandwich label set"],
-            ["Transaction state/deltas", f"{tx_checks['signature_match']} signatures and on-chain success checks matched; {tx_checks['vault_balances_resolved']} vault pre/post states resolved; exact vault deltas {tx_checks['vault_delta_exact']}, mismatches {tx_checks['vault_delta_mismatch']}; {tx_checks['multiple_decoded_rows_same_transaction']} rows in multi-swap transactions excluded", "Balance mapping uses static plus loaded addresses; transaction pre-state is not parent-slot pool state"],
-            ["Fixed 25 bps formula diagnostic", f"{tx_checks['formula_pass_0_1pct']}/{tx_checks['formula_tested']} below 0.1% relative output error; {tx_checks['formula_fail_0_1pct']} at/above threshold; exact-delta subset {r0_audit['formula_error_exact_vault_delta_only']['pass_lt_0_1pct']}/{r0_audit['formula_error_exact_vault_delta_only']['n']} pass", "QC FAIL. 25 bps is an unverified diagnostic assumption; fee tier/config and direct parent-slot state are absent"],
+            ["Transaction state/deltas", f"{tx_checks['signature_match']} signatures and on-chain success checks matched; {tx_checks['vault_balances_resolved']} vault pre/post states resolved; exact vault deltas {tx_checks['vault_delta_exact']}, mismatches {tx_checks['vault_delta_mismatch']}; {tx_checks['multiple_decoded_rows_same_transaction']} rows in multi-swap transactions excluded", "Static plus loaded addresses reconciled; parent-slot balances are separately reconstructed from first transaction touches below"],
+            ["Parent-slot reserve witness", f"{r0_audit['parent_slot_reserve_witness']['parent_reserve_witnessed_pool_slot_pairs']}/{r0_audit['parent_slot_reserve_witness']['pool_slot_pairs']} pool-slot pairs witnessed; {r0_audit['parent_slot_reserve_witness']['first_touch_equals_first_decoded_swap_pool_slot_pairs']} at first decoded swap; {r0_audit['parent_slot_reserve_witness']['nondecoded_vault_balance_changing_transactions']} additional vault-changing transactions", "Bounded pilot PASS for initial reserve balances; exact-output swaps below remain outside the current decoded-event scope"],
+            ["Exact-output decoder gap", f"{r0_audit['parent_slot_reserve_witness']['nondecoded_vault_changes_with_exact_output_instruction']}/{r0_audit['parent_slot_reserve_witness']['nondecoded_vault_balance_changing_transactions']} transactions contain CPMM discriminator `37d96256a34ab4ad`; {r0_audit['parent_slot_reserve_witness']['nondecoded_vault_balance_change_rows']} vault deltas", "Raw data decodes as Raydium CPMM `SwapBaseOutput` with 16-byte max-in/amount-out args; parquet decoder status is out_of_scope. See [Raydium CPMM instruction reference](https://github.com/raydium-io/raydium-docs-v1/blob/main/products/cpmm/instructions.mdx)."],
+            ["Independent raw exact-output check", f"{exact_output_check['verified_transactions']}/{exact_output_check['requested_transactions']} PASS; output amounts reconcile exactly to CPMM output-vault deltas and input-vault deltas stay within instruction caps", f"Script re-read 3 saved blocks, checked signatures/status and checkpoint gzip/payload hashes. JSON SHA-256 `{exact_output_sha256}`; script SHA-256 `{exact_output_script_sha256}`."],
+            ["Fixed 25 bps formula diagnostic", f"{tx_checks['formula_pass_0_1pct']}/{tx_checks['formula_tested']} below 0.1% relative output error; {tx_checks['formula_fail_0_1pct']} at/above threshold; exact-delta subset {r0_audit['formula_error_exact_vault_delta_only']['pass_lt_0_1pct']}/{r0_audit['formula_error_exact_vault_delta_only']['n']} pass", "QC FAIL. 25 bps is an unverified diagnostic assumption; actual pool fee config is unavailable"],
             ["R0 / counterfactual", f"R0 feasibility {r0_audit['r0_fixed_25bps_formula_qc']}; full R0 {r0_audit['full_r0_replay_status']}; counterfactual ran={r0_audit['counterfactual_ran']}", "No valid replay frontier or paper-key result; counterfactual correctly not run"],
             ["Integrity errors", len(r0_audit['integrity_errors']), "Must be zero for this bounded evidence record"],
         ]),
         "",
         f"Reproduction: with Python 3.11 and PyArrow 26.0.1 available, run `python research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py`; then run the handoff builder below. The audit writes only its JSON report and SHA-256 sidecar. Per-slot raw-file hashes are retained in that JSON. Audit script SHA-256 `{r0_script_sha256}`; audit JSON SHA-256 `{r0_audit_sha256}`.",
         "",
-        "R0 remains blocked. Observed transaction pre-state balances support a bounded pricing diagnostic but do not establish a parent-slot state witness. The fixed-fee diagnostic also fails its 0.1% threshold (69/170 tested rows fail), so no observed/counterfactual replay is justified from this pilot.",
+        f"R0 remains blocked despite the bounded initial-state result: first-touch transaction pre-balances witness {r0_audit['parent_slot_reserve_witness']['parent_reserve_witnessed_pool_slot_pairs']}/{r0_audit['parent_slot_reserve_witness']['pool_slot_pairs']} decoded pool-slot reserve pairs ({r0_audit['parent_slot_reserve_witness']['first_touch_equals_first_decoded_swap_pool_slot_pairs']} at the first decoded swap). The scan finds {r0_audit['parent_slot_reserve_witness']['nondecoded_vault_balance_changing_transactions']} additional transactions ({r0_audit['parent_slot_reserve_witness']['nondecoded_vault_balance_change_rows']} vault deltas) with no decoded swap row; raw instructions identify {r0_audit['parent_slot_reserve_witness']['nondecoded_vault_changes_with_exact_output_instruction']} as CPMM `SwapBaseOutput` exact-output calls (discriminator `37d96256a34ab4ad`, 16 argument bytes), currently `out_of_scope`. The separate raw verifier passes {exact_output_check['verified_transactions']}/{exact_output_check['requested_transactions']} and matches each `amount_out` to a CPMM instruction-account vault delta. Actual fee configuration is unknown and the fixed-25-bps diagnostic fails its 0.1% threshold (69/170 tested rows fail); validated case labels are absent, so no observed/counterfactual replay is justified.",
+        "### Alpenglow transaction-composition pilot (not the causal M4 outcome)",
+        "",
+        (f"A separate saved offline pilot reports raw transactions per produced block {float(bam['alpenglow_vote_nonvote']['pre']['raw_tx_per_produced_block_mean']):.2f} PRE vs {float(bam['alpenglow_vote_nonvote']['post']['raw_tx_per_produced_block_mean']):.2f} POST; legacy vote {float(bam['alpenglow_vote_nonvote']['pre']['legacy_vote_tx_per_produced_block_mean']):.2f} vs {float(bam['alpenglow_vote_nonvote']['post']['legacy_vote_tx_per_produced_block_mean']):.2f}; non-vote {float(bam['alpenglow_vote_nonvote']['pre']['non_vote_tx_per_produced_block_mean']):.2f} vs {float(bam['alpenglow_vote_nonvote']['post']['non_vote_tx_per_produced_block_mean']):.2f}. The non-vote mean rises, so this helps explain the raw-transaction arithmetic decomposition but does not measure sandwich outcomes or identify an Alpenglow causal effect. QC checks in the saved summary report all pass; the data are a 128-requested-slot-per-side pilot and do not substitute for the approved event-study panel." if bam['alpenglow_vote_nonvote']['status'] == 'AVAILABLE_DESCRIPTIVE_PILOT' else "No saved vote/non-vote Alpenglow transaction-composition pilot was found."),
+        "",
+        f"Supplemental local summary SHA-256: `{bam['alpenglow_vote_nonvote']['summary_json_sha256']}`; summary CSV SHA-256: `{bam['alpenglow_vote_nonvote']['summary_csv_sha256']}`.",
         "",
         f"A clean CSV schema template with blank outcome cells is stored as `replay_frontier.csv` in this evidence directory (SHA-256 `{replay_template_sha256}`). Blank cells mean unmeasured; they are not zeroes.",
         "",
@@ -584,11 +637,12 @@ def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[s
         "```powershell",
         "$env:TEMP='E:\\BlockChain\\NCKH_BlockChain\\research\\solana\\data\\tmp'; $env:TMP=$env:TEMP",
         "$env:PYTHONPYCACHEPREFIX='E:\\BlockChain\\NCKH_BlockChain\\research\\solana\\data\\tmp\\pycache'",
-        "python -m py_compile research/solana/replay/m6_pool_math.py research/solana/replay/m6_replay_r0_r4.py research/solana/replay/test_replay.py research/solana/causal/m4_02_to_06_estimators.py research/solana/jobs/build_paper_values.py research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py  # 7 files PASS",
+        "python -m py_compile research/solana/replay/m6_pool_math.py research/solana/replay/m6_replay_r0_r4.py research/solana/replay/test_replay.py research/solana/causal/m4_02_to_06_estimators.py research/solana/jobs/build_paper_values.py research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py research/solana/validation/evidence/step2-4-5-review-20261207/verify_cpmm_exact_output_raw.py research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py  # 8 files PASS",
         "python -m unittest discover -s research/solana/detection -p 'test_*.py' -v  # 25 PASS",
         "python -m unittest discover -s research/solana/causal -p 'test_*.py' -v     # 9 PASS",
         "python -m unittest discover -s research/solana/replay -p 'test_*.py' -v     # 9 PASS",
         "python research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py",
+        "python research/solana/validation/evidence/step2-4-5-review-20261207/verify_cpmm_exact_output_raw.py",
         "python research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py",
         "```",
         "",
@@ -602,13 +656,13 @@ def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[s
         "",
         "## Evidence inputs / checksums",
         "",
-        table(["File (repo-relative)", "SHA-256"], [list(item) for item in sorted({**detection['source_hashes'], **scoped['pattern_source_hashes'], **bam['source_hashes'], rel(manifest): sha256_file(manifest), rel(HERE / "build_handoff_evidence.py"): sha256_file(HERE / "build_handoff_evidence.py"), rel(HERE / "audit_local_r0_feasibility.py"): r0_script_sha256, rel(HERE / "local-r0-feasibility-audit.json"): r0_audit_sha256}.items())]),
+        table(["File (repo-relative)", "SHA-256"], [list(item) for item in sorted({**detection['source_hashes'], **scoped['pattern_source_hashes'], **bam['source_hashes'], detection['runtime_audit']['path']: detection['runtime_audit']['sha256'], rel(manifest): sha256_file(manifest), rel(HERE / "build_handoff_evidence.py"): sha256_file(HERE / "build_handoff_evidence.py"), rel(HERE / "audit_local_r0_feasibility.py"): r0_script_sha256, rel(HERE / "local-r0-feasibility-audit.json"): r0_audit_sha256, rel(HERE / "verify_cpmm_exact_output_raw.py"): exact_output_script_sha256, rel(HERE / "cpmm-exact-output-raw-check-v1.json"): exact_output_sha256}.items())]),
         "",
         "## Remaining blockers / acceptance",
         "",
         "- Step 2: solo-rater outputs are recorded per the user's convention; the result labels are provisional and Section 6 wording must describe intra-rater test–retest. Twenty-two of 24 `e1_*` keys have no valid paper-scope measure.",
-        "- Step 4: sensitivity covariance, same-epoch token/pool mix, hourly wall-clock panel with outcomes, and usable Alpenglow post-event panel are missing. BAM numerical source values remain descriptive/exploratory because the pretrend diagnostic fails.",
-        "- Step 5: the bounded fixed-25-bps transaction-prestate diagnostic failed (101/170 under 0.1%; 69/170 fail), and no direct parent-slot reserve witness or pool fee configuration is present. Real R0/replay, approved interior-slot set, adaptive strategy definition/solver, R3 penalty formula, R4 observed proposer shares and calibrated latency remain missing. No empirical replay or counterfactual was run.",
+        "- Step 4: sensitivity covariance, same-epoch token/pool mix, hourly wall-clock panel with outcomes, and usable Alpenglow sandwich-outcome panel are missing. The separate 128-slot-per-side vote/non-vote pilot is descriptive transaction composition only. BAM numerical source values remain descriptive/exploratory because the pretrend diagnostic fails.",
+        "- Step 5: the bounded first-touch scan witnesses parent reserves for 150/150 decoded pool-slot pairs. Three additional CPMM exact-output transactions (6 vault-balance deltas) are marked out of scope by the current decoder; they must be decoded/modelled and included before observed-order replay. Actual pool fee configuration is missing; the 25-bps diagnostic fails (101/170 under 0.1%; 69/170 fail). No validated sandwich case set is available for replay. Approved interior-slot set, adaptive strategy definition/solver, R3 penalty formula, R4 observed proposer shares and calibrated latency remain missing. No empirical replay or counterfactual was run.",
         "- No `values.tex` changes and no HPC job/data collection occurred. The goal remains PARTIAL/BLOCKED; M4/M6 paper claims must not be treated as complete.",
         "",
     ]
@@ -619,6 +673,7 @@ def main() -> int:
     RESULTS.mkdir(parents=True, exist_ok=True)
     step1 = verify_step1_jsonl()
     detection, step2_rows = audit_detection()
+    detection["runtime_audit"] = audit_detection_runtime_log()
     scoped = audit_scoped_detection_diagnostics()
     bam, step4_rows = audit_bam_results()
     replay_template_sha256 = create_replay_frontier_template()
@@ -654,9 +709,20 @@ def main() -> int:
     r0_audit = read_json(r0_audit_path)
     r0_script_sha256 = sha256_file(HERE / "audit_local_r0_feasibility.py")
 
+    exact_output_path = HERE / "cpmm-exact-output-raw-check-v1.json"
+    exact_output_sha256 = sha256_file(exact_output_path)
+    exact_output_sidecar = exact_output_path.with_name(exact_output_path.name + ".sha256")
+    if exact_output_sha256 != exact_output_sidecar.read_text(encoding="ascii").split()[0]:
+        raise RuntimeError("independent exact-output raw-check checksum does not match sidecar")
+    exact_output_check = read_json(exact_output_path)
+    if exact_output_check.get("status") != "PASS" or exact_output_check.get("verified_transactions") != 3:
+        raise RuntimeError("independent exact-output raw check is not 3/3 PASS")
+    exact_output_script_sha256 = sha256_file(HERE / "verify_cpmm_exact_output_raw.py")
+
     report = create_report(
         detection, bam, scoped, step1, mapper_report, replay_template_sha256,
         r0_audit, r0_audit_sha256, r0_script_sha256,
+        exact_output_check, exact_output_sha256, exact_output_script_sha256,
     )
     write_checksummed(HERE / "step2-4-5-codex-handoff.md", report.encode("utf-8"), replace=True)
     test_note = (
@@ -665,7 +731,7 @@ def main() -> int:
         "causal: python -m unittest discover -s research/solana/causal -p 'test*.py' -> 9 PASS\n"
         "replay: python -m unittest discover -s research/solana/replay -p 'test*.py' -> 9 PASS\n"
         "Total: 43/43 focused tests PASS\n"
-        "py_compile: PASS (7 focused project modules and evidence scripts)\n"
+        "py_compile: PASS (8 focused project modules and evidence scripts)\n"
         "No integration replay, CAR, RPC, or HPC was run. Parquet reads were footer metadata plus selected pilot columns; 106 existing compressed raw blocks were hash-checked.\n"
     )
     write_checksummed(HERE / "focused-tests.txt", test_note.encode("utf-8"), replace=True)
