@@ -8,6 +8,21 @@ Step 2 solo-rater summaries were independently recalculated from the existing 1,
 
 No CAR/RPC/HPC/data collection ran. `values.tex` was read-only and its required SHA-256 is preserved. Existing raw/Parquet data were not changed; the checks below read metadata plus a bounded set of pilot rows and raw blocks.
 
+## Files changed in this continuation
+
+**Local implementation/evidence commit:** `281a79e458d67913771e1b8e62b84063098b9971` (not pushed).
+
+| Repo-relative path | Change |
+| --- | --- |
+| research/solana/replay/m6_pool_math.py | Removed implicit 25 bps pool-fee default; callers must provide a fee. |
+| research/solana/replay/test_replay.py | Added explicit-fee regression test and explicit fixture fees. |
+| research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py | New read-only pilot/Parquet footer/raw checksum audit. |
+| research/solana/validation/evidence/step2-4-5-review-20261207/local-r0-feasibility-audit.json (+ .sha256) | Per-slot checksums, integrity counts, and bounded formula diagnostics. |
+| research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py | Integrates feasibility evidence and correct test/report scope. |
+| research/solana/validation/evidence/step2-4-5-review-20261207/focused-tests.txt (+ .sha256) | Records 43 focused tests and 7-module compile result. |
+| research/solana/validation/evidence/step2-4-5-review-20261207/mapper_dry_run_after_step245.json (+ .sha256) | Updated dry-run provenance; values.tex remains unchanged. |
+| research/solana/validation/evidence/step2-4-5-review-20261207/step2-4-5-codex-handoff.md (+ .sha256) | Updated audit findings, blockers, and reproducibility evidence. |
+
 ## Step 2 — Detection and solo-rater evidence
 
 | Metric | Verified result | Independent check / scope |
@@ -234,7 +249,7 @@ Focused tests: 43/43 PASS. They include explicit pool-fee configuration, exact C
 | research/solana/data/step1_validation_out/imc2025_tierb_jito_reconciliation.json | 1bc2491253b9108785513ea3d06f23953d729c594d0202d5743d918efd37fa81 |
 | research/solana/detection/evidence/m3-04-kappa-summary-20261207.json | 267c1b51973e9d05e6b6ce19cdcd9fae8fb838a57d61ac865d10ea1f2bc19849 |
 | research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py | 176edd7e5554a9e1cf18ce3094ff0700684f6968a71aceea56f62a599457671a |
-| research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py | 7d849274df42e7c0db1fa2727ceb90e9a9d18170dd101be24a703eb969ae5efb |
+| research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py | c6dfa718910bc4f1eb79cf2b601cbbc469f19cf2ad8ef59039feabe3efb41bd6 |
 | research/solana/validation/evidence/step2-4-5-review-20261207/local-r0-feasibility-audit.json | 1c153377dafb2cb24a6e579c59b9e914a1a736a26af7bcf75f9fbcb171643951 |
 
 ## Remaining blockers / acceptance

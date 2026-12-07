@@ -27,6 +27,7 @@ PAPER = Path(r"E:\BlockChain\Slot_by_Slot__Solana_MEV_extracted")
 VALUES_TEX = PAPER / "data/values.tex"
 BASE_COMMIT = "b17a918"
 RUN_ID = "step245-audit-20261207-b17a918"
+AUDIT_IMPLEMENTATION_COMMIT = "281a79e458d67913771e1b8e62b84063098b9971"
 FIELDS = ["key", "value", "run", "commit", "machine"]
 
 
@@ -466,6 +467,21 @@ def create_report(detection: dict[str, Any], bam: dict[str, Any], scoped: dict[s
         "Step 2 solo-rater summaries were independently recalculated from the existing 1,000/100 label files. Step 4 code now has an hourly controlled dose-response path, within-epoch flow-balance calculation, and fail-closed covariance audit; current project artifacts lack the necessary hourly panel, token/pool mix, and covariance, so those estimands remain unmeasured. Step 5 R2 was corrected and tested on synthetic fixtures, but no real replay ran because the available sample has no verified pre-slot vault-state witness and R0 has not passed.",
         "",
         "No CAR/RPC/HPC/data collection ran. `values.tex` was read-only and its required SHA-256 is preserved. Existing raw/Parquet data were not changed; the checks below read metadata plus a bounded set of pilot rows and raw blocks.",
+        "",
+        "## Files changed in this continuation",
+        "",
+        f"**Local implementation/evidence commit:** `{AUDIT_IMPLEMENTATION_COMMIT}` (not pushed).",
+        "",
+        table(["Repo-relative path", "Change"], [
+            ["research/solana/replay/m6_pool_math.py", "Removed implicit 25 bps pool-fee default; callers must provide a fee."],
+            ["research/solana/replay/test_replay.py", "Added explicit-fee regression test and explicit fixture fees."],
+            ["research/solana/validation/evidence/step2-4-5-review-20261207/audit_local_r0_feasibility.py", "New read-only pilot/Parquet footer/raw checksum audit."],
+            ["research/solana/validation/evidence/step2-4-5-review-20261207/local-r0-feasibility-audit.json (+ .sha256)", "Per-slot checksums, integrity counts, and bounded formula diagnostics."],
+            ["research/solana/validation/evidence/step2-4-5-review-20261207/build_handoff_evidence.py", "Integrates feasibility evidence and correct test/report scope."],
+            ["research/solana/validation/evidence/step2-4-5-review-20261207/focused-tests.txt (+ .sha256)", "Records 43 focused tests and 7-module compile result."],
+            ["research/solana/validation/evidence/step2-4-5-review-20261207/mapper_dry_run_after_step245.json (+ .sha256)", "Updated dry-run provenance; values.tex remains unchanged."],
+            ["research/solana/validation/evidence/step2-4-5-review-20261207/step2-4-5-codex-handoff.md (+ .sha256)", "Updated audit findings, blockers, and reproducibility evidence."],
+        ]),
         "",
         "## Step 2 — Detection and solo-rater evidence",
         "",
