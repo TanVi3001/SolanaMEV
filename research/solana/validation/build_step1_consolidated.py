@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""Build an additive, checksum-checked Step 1 evidence summary.
+
+This script consumes existing local summaries only. It does not fetch RPC data,
+execute Dune SQL, collect CARs, or modify any source artifact.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+from pathlib import Path
+from typing import Any
+
+EXPECTED_SHA256 = {
+    "dense_gap_epoch1064.json": "7335c77dba9d4ba593aa9e1c9ede8643a451b1cd17c77d53657593c0f0f9e512",
+    "imc2025_tierb_jito_reconciliation.json": "1bc2491253b9108785513ea3d06f23953d729c594d0202d5743d918efd37fa81",
+    "tier_a_dune_preflight.json": "0ab2f86ff92673f064bb556c4e6210e8b09357137cc3b3516274aa322311ceeb",
+    "rpc_e1020/comparison_summary.json": "41c16a4ab42b5aa761818b1eb669f428306ab25e69e75d82e6fcf7e0109b2766",
+    "rpc_e1020/source_comparison.csv": "47fa8a71c1fda745632ce7c5bd020d4a856a71a63a4234ef4677e17b6338c232",
+    "rpc_e1064_c2/comparison_summary.json": "c0a5f43daf0b7832fd23713d77e19a3d8922be90ce66f87c32762d300d45357c",
+    "rpc_e1064_c2/source_comparison.csv": "1853c4a79f487bd75be53c687d1d96d89493c6998c6db899d5320f0705f82f8b",
+}
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def write_json_with_sha(path: Path, data: dict[str, Any]) -> str:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    path.write_bytes(payload)
+    digest = hashlib.sha256(payload).hexdigest()
+    path.with_name(path.name + ".sha256").write_text(f"{digest}  {path.name}\n", encoding="utf-8")
+    return digest
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def check_source_hashes(data_dir: Path) -> list[dict[str, Any]]:
+    results = []
+    for rel, expected in EXPECTED_SHA256.items():
+        path = data_dir / rel
+        actual = sha256_file(path)
+        sidecar_path = path.with_name(path.name + ".sha256")
+        sidecar = None
+        if sidecar_path.exists():
+            sidecar = sidecar_path.read_text(encoding="utf-8").strip().split()[0].lower()
+            if sidecar != actual:
+                raise ValueError(f"Sidecar checksum mismatch: {rel}")
+        if actual != expected:
+            raise ValueError(f"Closure-report checksum mismatch: {rel}")
+        results.append({
+            "path": rel,
+            "sha256": actual,
+            "expected_sha256": expected,
+            "sidecar_sha256": sidecar,
+            "verified": True,
+        })
+    return results
+
+
+def summarize_detection_inputs(nb2_summary: Path, tierb_summary: Path) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for label, path in (("tier_a", nb2_summary), ("tier_b", tierb_summary)):
+        summary = load_json(path)
+        ranges = summary.get("per_range") or []
+        epochs: set[int] = set()
+        slots = 0
+        swap_events = 0
+        for row in ranges:
+            match = re.search(r"epoch=(\d+)", str(row.get("range_dir", "")))
+            if match:
+                epochs.add(int(match.group(1)))
+            m301 = row.get("m3_01") or {}
+            ext = row.get("extractor_stats") or {}
+            slots += int(m301.get("slots_scanned") or 0)
+            swap_events += int(ext.get("swaps_from_decoded") or 0) + int(ext.get("swaps_from_token_delta") or 0)
+        summary_swaps = int(summary.get("total_swap_events") or 0)
+        if label == "tier_a" and swap_events != summary_swaps:
+            raise ValueError(f"Tier-A range swap sum {swap_events} != top-level {summary_swaps}")
+        if label == "tier_b" and swap_events != summary_swaps:
+            raise ValueError(f"Tier-B range swap sum {swap_events} != top-level {summary_swaps}")
+        result[label] = {
+            "ranges_processed": len(ranges),
+            "epochs_touched": sorted(epochs),
+            "epoch_count": len(epochs),
+            "slots_scanned_sum": slots,
+            "swap_events_sum_from_range_extractors": swap_events,
+            "top_level_swap_events": summary_swaps,
+            "swap_sum_matches_top_level": swap_events == summary_swaps,
+            "input_sha256": sha256_file(path),
+        }
+    return result
+
+
+def check_dune_config(repo_root: Path, step1_dir: Path, m3_dir: Path) -> dict[str, Any]:
+    env_present = bool(os.environ.get("DUNE_API_KEY"))
+    config_names = []
+    for path in (repo_root / ".env", repo_root / "research/solana/.env", repo_root / "research/solana/environment/.env"):
+        if not path.is_file():
+            continue
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            if re.match(r"^\s*(?:export\s+)?DUNE_API_KEY\s*=\s*\S+", line):
+                config_names.append(path.relative_to(repo_root).as_posix())
+                break
+    csv_dirs = [
+        step1_dir,
+        repo_root / "research/solana/pipeline/validation",
+        m3_dir,
+        m3_dir / "paper_csv",
+    ]
+    csv_matches = sorted({
+        p.relative_to(repo_root).as_posix()
+        for base in csv_dirs if base.exists()
+        for p in base.glob("*dune*.csv") if p.is_file()
+    })
+    return {
+        "dune_api_key_present": env_present or bool(config_names),
+        "key_source_files_with_nonempty_key_name_only": config_names,
+        "dune_csv_exports_found": csv_matches,
+        "status": "AVAILABLE" if (env_present or config_names or csv_matches) else "PENDING_DUNE_EXPORT",
+    }
+
+
+def check_dune_sql(sql_path: Path, comparator_path: Path) -> dict[str, Any]:
+    sql = sql_path.read_text(encoding="utf-8")
+    comparator = comparator_path.read_text(encoding="utf-8")
+    output_columns = ["epoch", "block_date", "dune_swap_rows", "dune_tx_count"]
+    checks = {
+        "filters_block_slot_lower_and_upper_bounds": "t.block_slot >= e.start_slot" in sql and "t.block_slot < e.end_slot" in sql,
+        "filters_month_partition": "t.block_month >= DATE" in sql and "t.block_month <  DATE" in sql,
+        "selects_expected_output_aliases": bool(all(re.search(rf"\bAS\s+{re.escape(col)}\b", sql, re.I) for col in output_columns[1:]) and re.search(r"\bSELECT\s+e\.epoch\b", sql, re.I)),
+        "comparator_accepts_dune_swap_rows": 'r.get("dune_swap_rows")' in comparator,
+    }
+    return {
+        "validation_kind": "static_source_inspection_only",
+        "sql_path": sql_path.as_posix(),
+        "comparator_path": comparator_path.as_posix(),
+        "expected_output_columns": output_columns,
+        "checks": checks,
+        "all_static_checks_pass": all(checks.values()),
+        "query_execution_or_dune_schema_validation_performed": False,
+    }
+
+
+def build_report(repo_root: Path, data_dir: Path) -> dict[str, Any]:
+    step1_dir = data_dir / "step1_validation_out"
+    m3_dir = data_dir / "real_kaggle_nb2_v6/m3_m6_out"
+    tierb_dir = data_dir / "real_hpc_tierb_bam"
+    hashes = check_source_hashes(step1_dir)
+    dense = load_json(step1_dir / "dense_gap_epoch1064.json")
+    imc = load_json(step1_dir / "imc2025_tierb_jito_reconciliation.json")
+    dune = load_json(step1_dir / "tier_a_dune_preflight.json")
+    rpc_a = load_json(step1_dir / "rpc_e1020/comparison_summary.json")
+    rpc_b = load_json(step1_dir / "rpc_e1064_c2/comparison_summary.json")
+    runs = summarize_detection_inputs(m3_dir / "m3-batch-summary.json", tierb_dir / "m3-batch-summary.json")
+    if runs["tier_a"]["epoch_count"] != 10 or runs["tier_b"]["epoch_count"] != 40:
+        raise ValueError("Observed epoch counts differ from expected 10 Tier-A / 40 Tier-B touched epochs")
+    if runs["tier_a"]["ranges_processed"] != 39 or runs["tier_b"]["ranges_processed"] != 546:
+        raise ValueError("Observed range counts differ from the closure inputs")
+
+    rpc = {}
+    for label, summary in (("e1020", rpc_a), ("e1064_c2", rpc_b)):
+        cov = summary["slot_coverage"]
+        scope = summary["scope"]
+        swap = summary["like_for_like_swap_base_input_comparison"]
+        rpc[label] = {
+            "requested_slots": scope["requested_slot_count"],
+            "local_present_blocks": cov["local_present_blocks"],
+            "public_rpc_blocks_fetched": cov["public_rpc_blocks_fetched"],
+            "transaction_count_mismatch_blocks": cov["transaction_count_mismatch_blocks"],
+            "block_time_mismatch_blocks": cov["block_time_mismatch_blocks"],
+            "local_swap_base_input_rows": swap["local_decoded_rows"],
+            "rpc_swap_base_input_rows": swap["public_rpc_successful_instruction_rows"],
+            "exact_key_overlap": swap["exact_key_overlap"],
+            "relative_difference_pct": swap["relative_difference_pct_denominator_public_rpc"],
+            "field_mismatch_rows": swap["matched_rows_with_field_mismatch"],
+            "dune_status": summary.get("dune_status"),
+            "block_check_pass": cov["local_present_blocks"] == cov["public_rpc_blocks_fetched"] == scope["requested_slot_count"] and cov["transaction_count_mismatch_blocks"] == 0 and cov["block_time_mismatch_blocks"] == 0,
+            "swap_check_pass": swap["local_decoded_rows"] == swap["public_rpc_successful_instruction_rows"] == swap["exact_key_overlap"] and swap["relative_difference_pct_denominator_public_rpc"] == 0.0 and swap["matched_rows_with_field_mismatch"] == 0,
+        }
+
+    tier_a_slots = runs["tier_a"]["slots_scanned_sum"]
+    tier_b_slots = runs["tier_b"]["slots_scanned_sum"]
+    tier_a_swaps = runs["tier_a"]["swap_events_sum_from_range_extractors"]
+    tier_b_swaps = runs["tier_b"]["swap_events_sum_from_range_extractors"]
+    dense_pair = dense["paired_2pct_subsampling_inside_10pct"]
+    imc_metrics = imc["imc2025_reproduction_metrics"]
+    dune_state = check_dune_config(repo_root, step1_dir, m3_dir)
+    if dune.get("status") != "pending_dune_api_key_or_ui_csv" or dune_state["status"] != "PENDING_DUNE_EXPORT":
+        raise ValueError("Dune state changed; do not proceed with a stale pending-only report")
+    sql_check = check_dune_sql(
+        repo_root / "research/solana/pipeline/validation/dune_tier_a_10epochs.sql",
+        repo_root / "research/solana/pipeline/validation/compare_tier_a_dune.py",
+    )
+    if not sql_check["all_static_checks_pass"]:
+        raise ValueError("Static Dune SQL/comparator compatibility checks failed")
+
+    return {
+        "schema_version": "solanamev.step1_consolidated.v1",
+        "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "inputs_are_read_only": True,
+        "source_checksums": hashes,
+        "scope_summary": runs,
+        "paper_keys": {
+            "e0_epochs_a": {"value": 10, "unit": "epochs", "status": "VERIFIED_SCOPE_COUNT", "scope": "10 distinct Tier-A event epochs touched by 39 sampled ranges; not 10 full epochs", "paper_mapping_eligible": True},
+            "e0_epochs_b": {"value": 40, "unit": "epochs", "status": "VERIFIED_SCOPE_COUNT", "scope": "40 distinct Tier-B epochs touched by 546 sampled ranges; only 34,758 scanned slots, not full 10% collection", "paper_mapping_eligible": True},
+            "e0_slots": {"value": None, "unit": "million sampled slots", "status": "UNMEASURED_TOTAL", "tier_a_reported_scanned_slots": tier_a_slots, "tier_b_reported_scanned_slots": tier_b_slots, "reason": "The two partial scopes cannot be safely summed into a unique total: range overlap/deduplication was not verified. Tier-A compute log's rounded 180,000 differs from the exact M3-reported sum 179,311 by 689.", "paper_mapping_eligible": False},
+            "e0_swaps": {"value": None, "unit": "million eligible swaps", "status": "UNMEASURED_TOTAL", "tier_a_observed_swaps": tier_a_swaps, "tier_b_observed_swaps": tier_b_swaps, "reason": "Partial Tier-A and Tier-B M3 summaries have not been deduplicated across scopes; use each count only with its stated scope.", "paper_mapping_eligible": False},
+            "e0_gb": {"value": None, "unit": "GB Parquet", "status": "UNMEASURED", "reason": "No verified aggregate Parquet byte inventory for the Step-1/2 collection is present. M1's 2,000-slot pilot size is not this dataset's total.", "paper_mapping_eligible": False},
+            "e0_dense_gap": {"value": round(float(dense_pair["e0_dense_gap_mean_abs_rel_pct_w4"]), 2), "unit": "% mean absolute relative difference", "status": "VERIFIED_BOUNDED", "w4_pct": dense_pair["e0_dense_gap_mean_abs_rel_pct_w4"], "w8_pct": dense_pair["e0_dense_gap_mean_abs_rel_pct_w8"], "p95_w4_pct": dense_pair["e0_dense_gap_p95_abs_rel_pct_w4"], "scope": "Epoch 1064; six contiguous 10,000-slot chunks (60,000 slots processed), 59,904 interior slots; comparison is bounded to this window.", "paper_mapping_eligible": True},
+            "e0_imc_repro": {"value": float(imc_metrics["e0_imc_repro_m301_pct"]), "unit": "% conditional recovery", "status": "VERIFIED_BOUNDED", "recovered": int(imc_metrics["m301_strict_confirmed_bundles"]), "confirmed_reference_bundles": int(imc_metrics["confirmed_jito_len3_avb_bundles"]), "scope": "109 Tier-B clusters / 6,934 slots across eight 2025 epochs; 4 confirmed Jito length-3 A-V-B bundles; only 0.026752% of the 120-day reference window.", "paper_mapping_eligible": True},
+            "e0_dune": {"value": None, "unit": "%", "status": "PENDING_DUNE_EXPORT", "reason": "DUNE_API_KEY is absent, no Dune CSV export found in the task-local output directories, and preflight comparison is null. Public RPC comparison is a separate source and is not substituted.", "paper_mapping_eligible": False},
+        },
+        "public_rpc_crosscheck": rpc,
+        "dune": {
+            "access_status": dune_state,
+            "preflight_status": dune.get("status"),
+            "preflight_epochs": dune.get("tier_a_epochs_covered"),
+            "sql_comparator_compatibility": sql_check,
+            "one_line_command_after_export": "python research/solana/pipeline/validation/compare_tier_a_dune.py --nb2-summary research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json --dune-csv PATH_TO_DUNE_EXPORT.csv --out-json research/solana/data/step1_validation_out/tier_a_dune_comparison.json",
+        },
+        "integrity_checks": {
+            "all_7_source_hashes_verified": len(hashes) == 7 and all(row["verified"] for row in hashes),
+            "range_swap_sums_match_top_level": all(x["swap_sum_matches_top_level"] for x in runs.values()),
+            "rpc_all_blocks_and_swap_rows_match": all(x["block_check_pass"] and x["swap_check_pass"] for x in rpc.values()),
+            "dune_static_check_pass": sql_check["all_static_checks_pass"],
+            "dune_execution_performed": False,
+        },
+        "interpretation": "Step 1 is complete only within its previously accepted M1 fallback scope; full Tier-A/B data totals, aggregate Parquet GB, and the Dune-specific comparison remain unavailable. Do not substitute the bounded counts for full-study totals.",
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[3])
+    parser.add_argument("--data-root", type=Path, default=None)
+    parser.add_argument("--output", type=Path, default=None)
+    args = parser.parse_args()
+    repo_root = args.repo_root.resolve()
+    data_root = (args.data_root or (repo_root / "research/solana/data")).resolve()
+    output = (args.output or (data_root / "step1_validation_out/step1_validation_consolidated.json")).resolve()
+    report = build_report(repo_root, data_root)
+    digest = write_json_with_sha(output, report)
+    print(json.dumps({"status": "PASS", "output": output.relative_to(repo_root).as_posix(), "sha256": digest, "hashes_verified": len(report["source_checksums"]), "rpc_windows": list(report["public_rpc_crosscheck"]), "dune_status": report["paper_keys"]["e0_dune"]["status"]}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -11,8 +11,12 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime as dt
+import hashlib
 import json
+import platform
 import re
+import subprocess
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -86,39 +90,42 @@ def collect_real_mappings(
     tierb_did_csv: Path | None,
     step1_dir: Path | None = None,
     tierb_did_summary: Path | None = None,
+    step1_summary: Path | None = None,
+    m3_validation_report: Path | None = None,
+    e1_summary: Path | None = None,
 ) -> dict[str, str]:
     mapped: dict[str, str] = {}
 
-    # 1. M3 batch summary (swaps, candidates, concentration)
-    summary_path = nb2_dir / "m3-batch-summary.json"
-    if summary_path.exists():
-        m3 = json.loads(summary_path.read_text(encoding="utf-8"))
-        swaps = int(m3.get("total_swap_events", 0))
-        cands = int(m3.get("total_w4_candidates", 0))
-        if swaps > 0:
-            mapped["e0_swaps"] = f"{swaps / 1_000_000:.2f}"
-        if cands > 0:
-            mapped["e1_heim_n"] = f"{cands:,}"
-            mapped["e1_ours_n"] = f"{cands:,}"
-        conc = m3.get("m3_06_concentration") or {}
-        by_op = conc.get("linked_operator_concentration") or conc.get("wallet_concentration") or {}
-        if "hhi" in by_op and by_op["hhi"] is not None:
-            mapped["e1_hhi_op"] = f"{float(by_op['hhi']):.2f}"
-        if "top5_share_pct" in by_op and by_op["top5_share_pct"] is not None:
-            mapped["e1_top5_op"] = f"{float(by_op['top5_share_pct']):.1f}"
-        bmb = conc.get("bundle_membership_breakdown") or {}
-        if bmb.get("outside_bundle_share_among_known") is not None:
-            mapped["e1_outside_bundle"] = f"{float(bmb['outside_bundle_share_among_known']) * 100:.1f}"
+    # 1. Paper estimates from the consolidated Step-1 evidence report only.
+    # Partial candidate counts, single-rater labels, and heuristic entity
+    # clusters are retained in their audit reports but are not silently
+    # promoted into full-study paper estimates.
+    if step1_summary and step1_summary.exists():
+        report = json.loads(step1_summary.read_text(encoding="utf-8"))
+        for key, item in (report.get("paper_keys") or {}).items():
+            value = item.get("value")
+            if item.get("paper_mapping_eligible") and value is not None:
+                if key == "e0_dense_gap":
+                    mapped[key] = f"{float(value):.2f}"
+                elif key == "e0_imc_repro":
+                    mapped[key] = f"{float(value):.1f}"
+                else:
+                    mapped[key] = str(value)
 
-    # 2. M3-04 / M3-05 manual validation
-    m305 = _compute_m3_05_metrics(labels_csv)
-    if m305:
-        mapped["e1_ours_p"] = f"{m305['precision_pct']:.1f}"
-        mapped["e1_ours_r"] = f"{m305['recall_pct']:.1f}"
-    if pass2_csv and pass2_csv.exists():
-        kappa = _compute_pass2_kappa(labels_csv, pass2_csv)
-        if kappa is not None:
-            mapped["e0_kappa"] = f"{kappa:.2f}"
+    # 2. M3 validation and e1 breakdown: map only explicitly eligible values.
+    # The current M3 report records useful provisional estimates, but marks
+    # the single-rater labels and incomplete data scopes as not paper-eligible.
+    if m3_validation_report and m3_validation_report.exists():
+        validation = json.loads(m3_validation_report.read_text(encoding="utf-8"))
+        kappa = validation.get("pass1_vs_blind_pass2", {}).get("three_class_excluding_insufficient_evidence", {}).get("cohens_kappa")
+        if validation.get("paper_mapping_eligible_e0_kappa") is True and kappa is not None:
+            mapped["e0_kappa"] = f"{float(kappa):.2f}"
+    if e1_summary and e1_summary.exists():
+        report = json.loads(e1_summary.read_text(encoding="utf-8"))
+        for key, item in (report.get("paper_keys") or {}).items():
+            value = item.get("value")
+            if item.get("paper_mapping_eligible") and value is not None:
+                mapped[key] = f"{float(value):.2f}"
 
     # 3. M4 Tier-A CSVs (dose_slot, event_alpenglow)
     paper_csv = nb2_dir / "paper_csv"
@@ -191,39 +198,9 @@ def collect_real_mappings(
             mapped[f"{key_p}_est"] = _fmt_signed(att, 2)
             mapped[f"{key_p}_ci"] = f"{half_ci:.2f}"
 
-    # 7. Step 1 validation suite outputs (dense gap, IMC-2025 repro, Tier-A preflight / Dune)
-    if step1_dir and step1_dir.exists():
-        dense_path = step1_dir / "dense_gap_epoch1064.json"
-        if dense_path.exists():
-            dense = json.loads(dense_path.read_text(encoding="utf-8"))
-            sub = dense.get("paired_2pct_subsampling_inside_10pct") or {}
-            if sub.get("e0_dense_gap_mean_abs_rel_pct_w4") is not None:
-                mapped["e0_dense_gap"] = f"{float(sub['e0_dense_gap_mean_abs_rel_pct_w4']):.2f}"
-
-        imc_path = step1_dir / "imc2025_tierb_jito_reconciliation.json"
-        if imc_path.exists():
-            imc = json.loads(imc_path.read_text(encoding="utf-8"))
-            met = imc.get("imc2025_reproduction_metrics") or {}
-            if met.get("e0_imc_repro_m301_pct") is not None:
-                mapped["e0_imc_repro"] = f"{float(met['e0_imc_repro_m301_pct']):.1f}"
-
-        dune_pf_path = step1_dir / "tier_a_dune_preflight.json"
-        if dune_pf_path.exists():
-            dpf = json.loads(dune_pf_path.read_text(encoding="utf-8"))
-            epochs_a = dpf.get("tier_a_epochs_covered") or []
-            if epochs_a:
-                mapped["e0_epochs_a"] = str(len(epochs_a))
-            # Scientific honesty: ONLY map e0_dune if an actual Dune comparison ran;
-            # never map Public RPC delta into the Dune-specific key without advisor-approved text edit.
-            comp = dpf.get("comparison")
-            if isinstance(comp, dict) and comp.get("mean_abs_rel_diff_pct") is not None:
-                mapped["e0_dune"] = f"{float(comp['mean_abs_rel_diff_pct']):.2f}"
-
-    # 8. Optional Tier-B BAM DiD summary JSON
+    # 7. Optional Tier-B BAM DiD summary JSON
     if tierb_did_summary and tierb_did_summary.exists():
         ds = json.loads(tierb_did_summary.read_text(encoding="utf-8"))
-        if ds.get("clusters_processed"):
-            mapped["e0_epochs_b"] = "40"
         if ds.get("treated_share_pct") is not None:
             mapped["e2_bam_share"] = f"{float(ds['treated_share_pct']):.1f}"
         overall = ds.get("m4_02_did_overall") or {}
@@ -251,14 +228,21 @@ def collect_real_mappings(
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
+    repo_root = Path(__file__).resolve().parents[3]
+    data_root = repo_root / "research/solana/data"
     ap.add_argument("--values-tex", type=Path, default=Path(r"E:\BlockChain\Slot_by_Slot__Solana_MEV_extracted\data\values.tex"))
-    ap.add_argument("--nb2-dir", type=Path, default=Path(r"E:\BlockChain\NCKH_BlockChain\research\solana\data\real_kaggle_nb2_v6\m3_m6_out"))
-    ap.add_argument("--m5-json", type=Path, default=Path(r"E:\BlockChain\NCKH_BlockChain\research\solana\data\real_kaggle_nb3_v9\m5_out\table4_fingerprint_results.json"))
-    ap.add_argument("--labels-csv", type=Path, default=Path(r"E:\BlockChain\NCKH_BlockChain\research\solana\data\real_kaggle_nb2_v6\m3_m6_out\labels_manual.csv"))
+    ap.add_argument("--nb2-dir", type=Path, default=data_root / "real_kaggle_nb2_v6/m3_m6_out")
+    ap.add_argument("--m5-json", type=Path, default=data_root / "real_kaggle_nb3_v9/m5_out/table4_fingerprint_results.json")
+    ap.add_argument("--labels-csv", type=Path, default=data_root / "real_kaggle_nb2_v6/m3_m6_out/labels_manual.csv")
     ap.add_argument("--pass2-csv", type=Path, default=None)
     ap.add_argument("--tierb-did-csv", type=Path, default=None)
-    ap.add_argument("--step1-dir", type=Path, default=None)
-    ap.add_argument("--tierb-did-summary", type=Path, default=None)
+    ap.add_argument("--step1-dir", type=Path, default=data_root / "step1_validation_out")
+    ap.add_argument("--step1-summary", type=Path, default=data_root / "step1_validation_out/step1_validation_consolidated.json")
+    ap.add_argument("--m3-validation-report", type=Path, default=data_root / "real_kaggle_nb2_v6/m3_m6_out/m3_04_05_validation_report.json")
+    ap.add_argument("--e1-summary", type=Path, default=data_root / "real_kaggle_nb2_v6/m3_m6_out/m3_e1_breakdown.json")
+    ap.add_argument("--tierb-did-summary", type=Path, default=data_root / "real_hpc_tierb_bam/did_out/did_bam_m4_summary.json")
+    ap.add_argument("--results-jsonl", type=Path, default=data_root / "results/step1_step2_real.jsonl")
+    ap.add_argument("--report-json", type=Path, default=data_root / "results/step1_step2_mapper_dry_run.json")
     ap.add_argument("--write", action="store_true", help="Actually write real values into values.tex (default is dry-run)")
     args = ap.parse_args()
 
@@ -273,6 +257,9 @@ def main() -> int:
         tierb_did_csv=args.tierb_did_csv,
         step1_dir=args.step1_dir,
         tierb_did_summary=args.tierb_did_summary,
+        step1_summary=args.step1_summary,
+        m3_validation_report=args.m3_validation_report,
+        e1_summary=args.e1_summary,
     )
 
     pending_groups: dict[str, list[str]] = defaultdict(list)
@@ -296,18 +283,57 @@ def main() -> int:
             pending_groups[pref].append(key)
             out_lines.append(line)
 
+    if len(keys_in_tex) != len(set(keys_in_tex)):
+        raise ValueError("Duplicate pqdef keys found in values.tex")
+
     if args.write:
         args.values_tex.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+
+    run_id = "step1_step2_mapper_" + dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    commit_result = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=repo_root, capture_output=True, text=True, check=False
+    )
+    commit = commit_result.stdout.strip() if commit_result.returncode == 0 else "UNKNOWN"
+    allowed_keys = set(keys_in_tex)
+    records = [
+        {"key": key, "value": mapped[key], "run": run_id, "commit": commit, "machine": platform.node()}
+        for key in keys_in_tex if key in mapped and key in allowed_keys and key.startswith(("e0_", "e1_"))
+    ]
+    args.results_jsonl.parent.mkdir(parents=True, exist_ok=True)
+    results_payload = "".join(
+        json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n" for row in records
+    ).encode("utf-8")
+    args.results_jsonl.write_bytes(results_payload)
+    results_sha256 = hashlib.sha256(results_payload).hexdigest()
+    args.results_jsonl.with_name(args.results_jsonl.name + ".sha256").write_text(
+        f"{results_sha256}  {args.results_jsonl.name}\n", encoding="utf-8"
+    )
 
     report = {
         "mode": "WRITE" if args.write else "DRY_RUN (values.tex untouched)",
         "total_keys": len(keys_in_tex),
         "mapped_real_count": mapped_count,
         "still_pending_count": len(keys_in_tex) - mapped_count,
+        "results_jsonl_rows": len(records),
+        "all_mapped_project_keys": mapped_count,
+        "step1_step2_mapped_rows": len(records),
+        "results_jsonl_path": args.results_jsonl.as_posix(),
+        "results_jsonl_sha256": results_sha256,
+        "results_jsonl_schema": ["key", "value", "run", "commit", "machine"],
+        "run": run_id,
+        "commit": commit,
+        "machine": platform.node(),
         "sample_mappings": sample_mappings,
         "still_pending_groups": {k: len(v) for k, v in sorted(pending_groups.items())},
     }
-    print(json.dumps(report, indent=2, ensure_ascii=False))
+    args.report_json.parent.mkdir(parents=True, exist_ok=True)
+    report_payload = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    args.report_json.write_bytes(report_payload)
+    report_sha256 = hashlib.sha256(report_payload).hexdigest()
+    args.report_json.with_name(args.report_json.name + ".sha256").write_text(
+        f"{report_sha256}  {args.report_json.name}\n", encoding="utf-8"
+    )
+    print(json.dumps({**report, "report_sha256": report_sha256}, indent=2, ensure_ascii=False))
     return 0
 
 
