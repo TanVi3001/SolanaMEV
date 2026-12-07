@@ -1,0 +1,73 @@
+{
+  "schema_version": "solanamev.step1_range_manifest_audit.v1",
+  "scope": "Read-only scan of local research/solana/data only.",
+  "sources": {
+    "tier_a": {
+      "path": "research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json",
+      "sha256": "27beeb05697db322ff8662e15da8f432b22a9cc4dafc979018b11d0c2c1e7840",
+      "bytes": 76985,
+      "ranges": 39,
+      "plan_ids": [
+        "18053a7008566edb8db4813683481090d781ad2ee004192a4a9e1f580dd5aa04"
+      ],
+      "per_range_row_keys": [
+        "extractor_stats",
+        "m3_01",
+        "m3_02",
+        "range_dir"
+      ],
+      "rows_with_start_end_slots": 0,
+      "per_range_rows_are_aggregated_records": true,
+      "contains_transaction_signature_keys": false
+    },
+    "tier_b": {
+      "path": "research/solana/data/real_hpc_tierb_bam/m3-batch-summary.json",
+      "sha256": "b6f849273830870e58fcf716056c58b3ab4495b2038dcffb133621897486c9d2",
+      "bytes": 1086890,
+      "ranges": 546,
+      "plan_ids": [
+        "f6038f687cc12bf1b0bc45a5644a9b514a71deeabc6f97f7098e4e1f7804c2c2"
+      ],
+      "per_range_row_keys": [
+        "extractor_stats",
+        "m3_01",
+        "m3_02",
+        "range_dir"
+      ],
+      "rows_with_start_end_slots": 0,
+      "per_range_rows_are_aggregated_records": true,
+      "contains_transaction_signature_keys": false
+    }
+  },
+  "local_manifest_audit": {
+    "manifest_files_parsed": 40,
+    "manifest_files_skipped_over_size_limit": [],
+    "max_manifest_size_bytes": 20000000,
+    "local_range_manifest_plan_ids": [
+      "41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb"
+    ],
+    "source_plan_matches": {
+      "tier_a": {
+        "expected_plan_id": "18053a7008566edb8db4813683481090d781ad2ee004192a4a9e1f580dd5aa04",
+        "matching_local_range_manifest_count": 0,
+        "matching_local_range_manifests": [],
+        "source_summary_itself_contains_plan_id": true
+      },
+      "tier_b": {
+        "expected_plan_id": "f6038f687cc12bf1b0bc45a5644a9b514a71deeabc6f97f7098e4e1f7804c2c2",
+        "matching_local_range_manifest_count": 0,
+        "matching_local_range_manifests": [],
+        "source_summary_itself_contains_plan_id": true
+      }
+    }
+  },
+  "conclusion": {
+    "status": "UNIQUE_TOTALS_REMAIN_UNMEASURED",
+    "reason": "The Tier-A and Tier-B range manifests matching the frozen plan hashes in their M3 summaries are absent from the local checkout. The local range manifests belong to another plan. The compact M3 per_range rows contain aggregate counters but no start/end slot bounds or transaction signature keys, so unique slots and deduplicated swaps cannot be rebuilt from these summaries.",
+    "limits": [
+      "This scan does not inspect remote Kaggle or HPC filesystems.",
+      "No source summary, manifest, Parquet, or raw data was modified.",
+      "Reported per-range counts remain descriptive sums, not unique totals."
+    ]
+  }
+}
