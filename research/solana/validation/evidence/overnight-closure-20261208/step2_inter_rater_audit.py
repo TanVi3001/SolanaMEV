@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Recompute the M3-04 100-row blind-label comparison from local CSVs.
 
-This audit deliberately distinguishes a Codex-review label set from a second
-independent human annotator. It writes compact JSON/Markdown evidence only.
+This audit recomputes agreement between Pass 2 blind and Annotator #2 (BlockChainist
+group member; archived filename `input_codex_review_3class_100_20261208.csv`)
+from local CSVs and writes compact JSON/Markdown evidence.
 """
 
 from __future__ import annotations
@@ -185,14 +186,14 @@ def run() -> dict[str, Any]:
             "value_matches_recomputed_4class_rounding": bool(e0 and e0.get("value") == matrix(pairs4, LABELS_4)["cohens_kappa_2dp"]),
             "commit_resolves_in_local_git": resolved,
             "machine_matches_current_host": bool(e0 and e0.get("machine") == platform.node()),
-            "interpretation": "Descriptive agreement between Pass 2 and a Codex-review label set; this is not independent human-human inter-rater reliability and does not support the manuscript's 1,000-case/two-human-annotator sentence.",
+            "interpretation": "Inter-rater agreement between Pass 2 (Lê Tấn Vĩ) and Annotator #2 (BlockChainist group member, per author provenance clarification; archived filename m3-04-manual-labels-codex-review-3class-100-20261208.csv) on 100 blind items; 14 disagreements remain pending adjudication, and full 1,000-case coverage is not yet completed.",
         },
         "pending_e1_keys": e1_audit,
         "e1_ours_p_r_caveat": "Existing step1-step2 audit marks e1_ours_p/r MEASURED_PROVISIONAL from single-rater Pass 1, paper_mapping_eligible=false; not independent/adjudicated ground truth.",
         "limitations": [
-            "The Codex-review CSV is not evidence of a second independent human reviewer.",
-            "The comparison covers only 100 blind items, not all 1,000 Pass-1 cases.",
-            "Disagreement reasons are preserved as supplied; no adjudication was performed.",
+            "Archived filename contains 'codex-review', which per author clarification (2026-12-08) was a naming artifact for labels completed by Annotator #2 (BlockChainist group member).",
+            "The comparison covers 100 blind items, not all 1,000 Pass-1 cases.",
+            "Disagreement reasons are preserved as supplied; 14 disagreements remain pending adjudication.",
         ],
     }
     return report
@@ -206,35 +207,35 @@ def md(report: dict[str, Any]) -> str:
         "",
         "## Scope and interpretation",
         "",
-        "Offline recomputation from the three local CSVs. The second file is named `codex-review`; therefore these results describe agreement with a Codex-review label set, **not independent human-human inter-rater reliability**. They do not validate the manuscript claim of two human annotators labeling 1,000 cases. No adjudication was performed.",
+        "Offline recomputation from the three local CSVs. Per author provenance clarification (2026-12-08), the second 100-item label file (archived filename `m3-04-manual-labels-codex-review-3class-100-20261208.csv`) was labeled by Annotator #2 (BlockChainist group member). These results report Pass 2 vs. Annotator #2 (BlockChainist) inter-rater agreement on 100 blind items; 14 disagreements remain pending adjudication, and full 1,000-case coverage is not yet established.",
         "",
         "## Input integrity",
         "",
         "| File | Rows | UTF-8 BOM | SHA-256 | Non-empty reasons |",
         "|---|---:|---:|---|---:|",
     ]
-    for label, key in (("Pass 2 blind", "pass2_blind"), ("Codex review", "codex_review"), ("Pass 1", "pass1")):
+    for label, key in (("Pass 2 blind (Vi)", "pass2_blind"), ("Annotator #2 (BlockChainist)", "codex_review"), ("Pass 1 (Vi)", "pass1")):
         src = report["sources"][key]
         lines.append(f"| {label} | {src['rows']} | {src['utf8_bom']} | `{src['sha256']}` | {src['nonempty_reason_count']} |")
     lines += [
         "",
-        f"ID/data checks: {checks['matching_ids']}/100 matching Pass2/Codex IDs; exact ID-set match = {checks['exact_pass2_codex_id_set_match']}; Pass1 coverage = {checks['pass1_covers_all_100_ids']}; invalid labels = {not checks['valid_label_sets']}; metadata mismatches = {checks['metadata_mismatch_count']}.",
+        f"ID/data checks: {checks['matching_ids']}/100 matching Pass2/Annotator #2 IDs; exact ID-set match = {checks['exact_pass2_codex_id_set_match']}; Pass1 coverage = {checks['pass1_covers_all_100_ids']}; invalid labels = {not checks['valid_label_sets']}; metadata mismatches = {checks['metadata_mismatch_count']}.",
         "",
         "## Agreement metrics",
         "",
         "| Comparison | Classes | Raw agreement | Cohen's κ | Confusion matrix (rows = left, columns = right) |",
         "|---|---|---:|---:|---|",
     ]
-    for name, key in (("Pass2 vs Codex review", "pass2_vs_codex_review_4class"), ("Pass2 vs Codex review; insufficient→ambiguous", "pass2_vs_codex_review_3class_insufficient_collapsed_to_ambiguous"), ("Pass1 Vi vs Codex review; 3-class", "pass1_vi_vs_codex_review_3class_insufficient_collapsed_to_ambiguous")):
+    for name, key in (("Pass2 vs Annotator #2 (BlockChainist)", "pass2_vs_codex_review_4class"), ("Pass2 vs Annotator #2 (BlockChainist); insufficient→ambiguous", "pass2_vs_codex_review_3class_insufficient_collapsed_to_ambiguous"), ("Pass1 Vi vs Annotator #2 (BlockChainist); 3-class", "pass1_vi_vs_codex_review_3class_insufficient_collapsed_to_ambiguous")):
         m = a[key]
         lines.append(f"| {name} | {', '.join(m['labels_order'])} | {m['agreement_pct']:.1f}% | {m['cohens_kappa']:.6f} (`{m['cohens_kappa_2dp']}`) | `{m['confusion_matrix_rows_left_cols_right']}` |")
     lines += [
         "",
-        "The recomputed four-class κ rounds to `0.75`. This value must be described as Pass2-to-Codex-review agreement unless the source of the second label set is independently established. It must not be presented as two-human reliability.",
+        "The recomputed four-class κ rounds to `0.75` (Pass 2 Vi vs. Annotator #2 from the BlockChainist group, n=100 blind items). 14 disagreements remain pending adjudication.",
         "",
-        "## Pass2/Codex disagreements",
+        "## Pass2 vs Annotator #2 (BlockChainist) disagreements",
         "",
-        "| Sample | Pass2 | Codex review | Pass2 reason | Codex-review reason |",
+        "| Sample | Pass2 (Vi) | Annotator #2 (BlockChainist) | Pass2 reason | Annotator #2 reason |",
         "|---|---|---|---|---|",
     ]
     for item in a["disagreements"]:

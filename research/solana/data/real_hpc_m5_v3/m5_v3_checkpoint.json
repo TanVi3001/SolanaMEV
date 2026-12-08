@@ -1,0 +1,1165 @@
+{
+  "trainer_version": "m5-j4-gpu-trainer-v3.1.0",
+  "raw_results": {
+    "GBDT": {
+      "in_distribution_temporal": [
+        {
+          "auprc": 0.170523,
+          "macro_f1": 0.607306,
+          "recall": 0.170132
+        },
+        {
+          "auprc": 0.215568,
+          "macro_f1": 0.601615,
+          "recall": 0.141777
+        },
+        {
+          "auprc": 0.217957,
+          "macro_f1": 0.628261,
+          "recall": 0.221172
+        },
+        {
+          "auprc": 0.238909,
+          "macro_f1": 0.608931,
+          "recall": 0.15879
+        },
+        {
+          "auprc": 0.256728,
+          "macro_f1": 0.640157,
+          "recall": 0.26465
+        }
+      ],
+      "ood_before_after_protocol_upgrade": [
+        {
+          "auprc": 0.1932,
+          "macro_f1": 0.618241,
+          "recall": 0.210983
+        },
+        {
+          "auprc": 0.323668,
+          "macro_f1": 0.692771,
+          "recall": 0.390173
+        },
+        {
+          "auprc": 0.190242,
+          "macro_f1": 0.630859,
+          "recall": 0.208092
+        },
+        {
+          "auprc": 0.223949,
+          "macro_f1": 0.618448,
+          "recall": 0.213873
+        },
+        {
+          "auprc": 0.197989,
+          "macro_f1": 0.611921,
+          "recall": 0.16763
+        }
+      ],
+      "ood_leave_one_pattern_out": [
+        {
+          "auprc": 0.168856,
+          "macro_f1": 0.546641,
+          "recall": 0.073107
+        },
+        {
+          "auprc": 0.13903,
+          "macro_f1": 0.539727,
+          "recall": 0.062852
+        },
+        {
+          "auprc": 0.161637,
+          "macro_f1": 0.551283,
+          "recall": 0.07873
+        },
+        {
+          "auprc": 0.126577,
+          "macro_f1": 0.536749,
+          "recall": 0.067044
+        },
+        {
+          "auprc": 0.13152,
+          "macro_f1": 0.514805,
+          "recall": 0.030356
+        }
+      ],
+      "ood_multi_wallet_evasive": [
+        {
+          "auprc": 0.289314,
+          "macro_f1": 0.660443,
+          "recall": 0.261538
+        },
+        {
+          "auprc": 0.241589,
+          "macro_f1": 0.650323,
+          "recall": 0.250262
+        },
+        {
+          "auprc": 0.273524,
+          "macro_f1": 0.657847,
+          "recall": 0.259714
+        },
+        {
+          "auprc": 0.282154,
+          "macro_f1": 0.653556,
+          "recall": 0.247156
+        },
+        {
+          "auprc": 0.269625,
+          "macro_f1": 0.659193,
+          "recall": 0.269939
+        }
+      ]
+    },
+    "GAT": {
+      "in_distribution_temporal": [
+        {
+          "auprc": 0.312283,
+          "macro_f1": 0.67548,
+          "recall": 0.493384,
+          "val_auprc": 0.379614,
+          "threshold": 0.8,
+          "params": 1160579.0
+        },
+        {
+          "auprc": 0.298275,
+          "macro_f1": 0.636693,
+          "recall": 0.241966,
+          "val_auprc": 0.39321,
+          "threshold": 0.88,
+          "params": 1160579.0
+        },
+        {
+          "auprc": 0.263019,
+          "macro_f1": 0.627256,
+          "recall": 0.20983,
+          "val_auprc": 0.373991,
+          "threshold": 0.88,
+          "params": 1160579.0
+        },
+        {
+          "auprc": 0.262986,
+          "macro_f1": 0.627518,
+          "recall": 0.226843,
+          "val_auprc": 0.468094,
+          "threshold": 0.88,
+          "params": 1160579.0
+        },
+        {
+          "auprc": 0.234556,
+          "macro_f1": 0.629997,
+          "recall": 0.228733,
+          "val_auprc": 0.346422,
+          "threshold": 0.88,
+          "params": 1160579.0
+        }
+      ],
+      "ood_before_after_protocol_upgrade": [
+        {
+          "auprc": 0.314281,
+          "macro_f1": 0.64179,
+          "recall": 0.283237,
+          "val_auprc": 0.439142,
+          "threshold": 0.88,
+          "params": 1160579.0
+        },
+        {
+          "auprc": 0.287647,
+          "macro_f1": 0.641947,
+          "recall": 0.286127,
+          "val_auprc": 0.378463,
+          "threshold": 0.88,
+          "params": 1160579.0
+        },
+        {
+          "auprc": 0.256295,
+          "macro_f1": 0.636966,
+          "recall": 0.248555,
+          "val_auprc": 0.386406,
+          "threshold": 0.88,
+          "params": 1160579.0
+        },
+        {
+          "auprc": 0.242604,
+          "macro_f1": 0.596379,
+          "recall": 0.130058,
+          "val_auprc": 0.462243,
+          "threshold": 0.94,
+          "params": 1160579.0
+        },
+        {
+          "auprc": 0.223279,
+          "macro_f1": 0.635309,
+          "recall": 0.242775,
+          "val_auprc": 0.376129,
+          "threshold": 0.88,
+          "params": 1160579.0
+        }
+      ],
+      "ood_leave_one_pattern_out": [
+        {
+          "auprc": 0.251096,
+          "macro_f1": 0.617586,
+          "recall": 0.219756,
+          "val_auprc": 0.203932,
+          "threshold": 0.8,
+          "params": 1160579.0
+        },
+        {
+          "auprc": 0.261054,
+          "macro_f1": 0.588068,
+          "recall": 0.139575,
+          "val_auprc": 0.311627,
+          "threshold": 0.8,
+          "params": 1160579.0
+        },
+        {
+          "auprc": 0.271002,
+          "macro_f1": 0.626903,
+          "recall": 0.240974,
+          "val_auprc": 0.240937,
+          "threshold": 0.8,
+          "params": 1160579.0
+        },
+        {
+          "auprc": 0.312316,
+          "macro_f1": 0.624429,
+          "recall": 0.202438,
+          "val_auprc": 0.203004,
+          "threshold": 0.88,
+          "params": 1160579.0
+        },
+        {
+          "auprc": 0.239611,
+          "macro_f1": 0.630768,
+          "recall": 0.270598,
+          "val_auprc": 0.205193,
+          "threshold": 0.8,
+          "params": 1160579.0
+        }
+      ],
+      "ood_multi_wallet_evasive": [
+        {
+          "auprc": 0.335386,
+          "macro_f1": 0.674926,
+          "recall": 0.347692,
+          "val_auprc": 0.403694,
+          "threshold": 0.88,
+          "params": 1160579.0
+        },
+        {
+          "auprc": 0.305952,
+          "macro_f1": 0.673825,
+          "recall": 0.363351,
+          "val_auprc": 0.445762,
+          "threshold": 0.88,
+          "params": 1160579.0
+        },
+        {
+          "auprc": 0.285527,
+          "macro_f1": 0.637619,
+          "recall": 0.241309,
+          "val_auprc": 0.428632,
+          "threshold": 0.88,
+          "params": 1160579.0
+        },
+        {
+          "auprc": 0.312057,
+          "macro_f1": 0.677968,
+          "recall": 0.342296,
+          "val_auprc": 0.480193,
+          "threshold": 0.88,
+          "params": 1160579.0
+        },
+        {
+          "auprc": 0.273718,
+          "macro_f1": 0.638332,
+          "recall": 0.231084,
+          "val_auprc": 0.406725,
+          "threshold": 0.88,
+          "params": 1160579.0
+        }
+      ]
+    },
+    "R_GCN": {
+      "in_distribution_temporal": [
+        {
+          "auprc": 0.2542,
+          "macro_f1": 0.637702,
+          "recall": 0.253308,
+          "val_auprc": 0.418864,
+          "threshold": 0.88,
+          "params": 1422209.0
+        },
+        {
+          "auprc": 0.277509,
+          "macro_f1": 0.632339,
+          "recall": 0.241966,
+          "val_auprc": 0.399826,
+          "threshold": 0.88,
+          "params": 1422209.0
+        },
+        {
+          "auprc": 0.27734,
+          "macro_f1": 0.640236,
+          "recall": 0.26087,
+          "val_auprc": 0.410031,
+          "threshold": 0.88,
+          "params": 1422209.0
+        },
+        {
+          "auprc": 0.297838,
+          "macro_f1": 0.643104,
+          "recall": 0.285444,
+          "val_auprc": 0.45679,
+          "threshold": 0.88,
+          "params": 1422209.0
+        },
+        {
+          "auprc": 0.281228,
+          "macro_f1": 0.642781,
+          "recall": 0.26087,
+          "val_auprc": 0.367831,
+          "threshold": 0.88,
+          "params": 1422209.0
+        }
+      ],
+      "ood_before_after_protocol_upgrade": [
+        {
+          "auprc": 0.268441,
+          "macro_f1": 0.641008,
+          "recall": 0.289017,
+          "val_auprc": 0.479236,
+          "threshold": 0.88,
+          "params": 1422209.0
+        },
+        {
+          "auprc": 0.276631,
+          "macro_f1": 0.645828,
+          "recall": 0.291908,
+          "val_auprc": 0.400573,
+          "threshold": 0.88,
+          "params": 1422209.0
+        },
+        {
+          "auprc": 0.295881,
+          "macro_f1": 0.64456,
+          "recall": 0.289017,
+          "val_auprc": 0.404852,
+          "threshold": 0.88,
+          "params": 1422209.0
+        },
+        {
+          "auprc": 0.294361,
+          "macro_f1": 0.644884,
+          "recall": 0.286127,
+          "val_auprc": 0.449674,
+          "threshold": 0.88,
+          "params": 1422209.0
+        },
+        {
+          "auprc": 0.330887,
+          "macro_f1": 0.649761,
+          "recall": 0.254335,
+          "val_auprc": 0.392421,
+          "threshold": 0.88,
+          "params": 1422209.0
+        }
+      ],
+      "ood_leave_one_pattern_out": [
+        {
+          "auprc": 0.309286,
+          "macro_f1": 0.645421,
+          "recall": 0.284595,
+          "val_auprc": 0.217259,
+          "threshold": 0.8,
+          "params": 1422209.0
+        },
+        {
+          "auprc": 0.323394,
+          "macro_f1": 0.615686,
+          "recall": 0.177287,
+          "val_auprc": 0.295559,
+          "threshold": 0.88,
+          "params": 1422209.0
+        },
+        {
+          "auprc": 0.277663,
+          "macro_f1": 0.576442,
+          "recall": 0.121357,
+          "val_auprc": 0.263299,
+          "threshold": 0.8,
+          "params": 1422209.0
+        },
+        {
+          "auprc": 0.334733,
+          "macro_f1": 0.629789,
+          "recall": 0.212886,
+          "val_auprc": 0.200853,
+          "threshold": 0.8,
+          "params": 1422209.0
+        },
+        {
+          "auprc": 0.322535,
+          "macro_f1": 0.652274,
+          "recall": 0.294016,
+          "val_auprc": 0.243179,
+          "threshold": 0.8,
+          "params": 1422209.0
+        }
+      ],
+      "ood_multi_wallet_evasive": [
+        {
+          "auprc": 0.351397,
+          "macro_f1": 0.6921,
+          "recall": 0.393846,
+          "val_auprc": 0.416148,
+          "threshold": 0.88,
+          "params": 1422209.0
+        },
+        {
+          "auprc": 0.299547,
+          "macro_f1": 0.675464,
+          "recall": 0.363351,
+          "val_auprc": 0.437674,
+          "threshold": 0.88,
+          "params": 1422209.0
+        },
+        {
+          "auprc": 0.27071,
+          "macro_f1": 0.653812,
+          "recall": 0.341513,
+          "val_auprc": 0.43342,
+          "threshold": 0.88,
+          "params": 1422209.0
+        },
+        {
+          "auprc": 0.317029,
+          "macro_f1": 0.680607,
+          "recall": 0.347466,
+          "val_auprc": 0.501959,
+          "threshold": 0.88,
+          "params": 1422209.0
+        },
+        {
+          "auprc": 0.339772,
+          "macro_f1": 0.690978,
+          "recall": 0.372188,
+          "val_auprc": 0.452723,
+          "threshold": 0.88,
+          "params": 1422209.0
+        }
+      ]
+    },
+    "HGT_SeqTransformer": {
+      "in_distribution_temporal": [
+        {
+          "auprc": 0.311446,
+          "macro_f1": 0.65965,
+          "recall": 0.364839,
+          "val_auprc": 0.418239,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.30551,
+          "macro_f1": 0.641498,
+          "recall": 0.26087,
+          "val_auprc": 0.386648,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.292332,
+          "macro_f1": 0.627204,
+          "recall": 0.204159,
+          "val_auprc": 0.387397,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.265475,
+          "macro_f1": 0.632136,
+          "recall": 0.251418,
+          "val_auprc": 0.447958,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.306292,
+          "macro_f1": 0.636455,
+          "recall": 0.255198,
+          "val_auprc": 0.3677,
+          "threshold": 0.88,
+          "params": 1263233.0
+        }
+      ],
+      "ood_before_after_protocol_upgrade": [
+        {
+          "auprc": 0.307387,
+          "macro_f1": 0.651315,
+          "recall": 0.312139,
+          "val_auprc": 0.456603,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.301963,
+          "macro_f1": 0.649281,
+          "recall": 0.283237,
+          "val_auprc": 0.402678,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.309788,
+          "macro_f1": 0.64581,
+          "recall": 0.286127,
+          "val_auprc": 0.389566,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.300318,
+          "macro_f1": 0.645315,
+          "recall": 0.280347,
+          "val_auprc": 0.431228,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.30747,
+          "macro_f1": 0.641444,
+          "recall": 0.289017,
+          "val_auprc": 0.378016,
+          "threshold": 0.88,
+          "params": 1263233.0
+        }
+      ],
+      "ood_leave_one_pattern_out": [
+        {
+          "auprc": 0.320607,
+          "macro_f1": 0.651077,
+          "recall": 0.274151,
+          "val_auprc": 0.202317,
+          "threshold": 0.8,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.331478,
+          "macro_f1": 0.643184,
+          "recall": 0.243606,
+          "val_auprc": 0.320007,
+          "threshold": 0.8,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.317523,
+          "macro_f1": 0.635299,
+          "recall": 0.22749,
+          "val_auprc": 0.259668,
+          "threshold": 0.8,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.33921,
+          "macro_f1": 0.608659,
+          "recall": 0.16108,
+          "val_auprc": 0.182024,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.316282,
+          "macro_f1": 0.641646,
+          "recall": 0.249783,
+          "val_auprc": 0.206169,
+          "threshold": 0.8,
+          "params": 1263233.0
+        }
+      ],
+      "ood_multi_wallet_evasive": [
+        {
+          "auprc": 0.33643,
+          "macro_f1": 0.671169,
+          "recall": 0.315897,
+          "val_auprc": 0.400214,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.278893,
+          "macro_f1": 0.671663,
+          "recall": 0.343455,
+          "val_auprc": 0.447605,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.294102,
+          "macro_f1": 0.659198,
+          "recall": 0.338446,
+          "val_auprc": 0.431989,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.279526,
+          "macro_f1": 0.657,
+          "recall": 0.280248,
+          "val_auprc": 0.451522,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.304622,
+          "macro_f1": 0.669084,
+          "recall": 0.326176,
+          "val_auprc": 0.445742,
+          "threshold": 0.88,
+          "params": 1263233.0
+        }
+      ]
+    },
+    "HGT_no_pool": {
+      "in_distribution_temporal": [
+        {
+          "auprc": 0.289545,
+          "macro_f1": 0.633649,
+          "recall": 0.26465,
+          "val_auprc": 0.395279,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.284766,
+          "macro_f1": 0.633336,
+          "recall": 0.257089,
+          "val_auprc": 0.344218,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.25415,
+          "macro_f1": 0.629027,
+          "recall": 0.245747,
+          "val_auprc": 0.351805,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.290316,
+          "macro_f1": 0.630726,
+          "recall": 0.243856,
+          "val_auprc": 0.376611,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.270603,
+          "macro_f1": 0.635192,
+          "recall": 0.274102,
+          "val_auprc": 0.333339,
+          "threshold": 0.88,
+          "params": 1263233.0
+        }
+      ],
+      "ood_before_after_protocol_upgrade": [
+        {
+          "auprc": 0.298439,
+          "macro_f1": 0.646491,
+          "recall": 0.274566,
+          "val_auprc": 0.394583,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.289406,
+          "macro_f1": 0.647741,
+          "recall": 0.306358,
+          "val_auprc": 0.344831,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.276215,
+          "macro_f1": 0.639048,
+          "recall": 0.274566,
+          "val_auprc": 0.335002,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.297752,
+          "macro_f1": 0.639,
+          "recall": 0.236994,
+          "val_auprc": 0.394475,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.291755,
+          "macro_f1": 0.648303,
+          "recall": 0.323699,
+          "val_auprc": 0.339374,
+          "threshold": 0.88,
+          "params": 1263233.0
+        }
+      ],
+      "ood_leave_one_pattern_out": [
+        {
+          "auprc": 0.259563,
+          "macro_f1": 0.552454,
+          "recall": 0.075283,
+          "val_auprc": 0.166286,
+          "threshold": 0.8,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.28049,
+          "macro_f1": 0.634779,
+          "recall": 0.28912,
+          "val_auprc": 0.208752,
+          "threshold": 0.7,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.261139,
+          "macro_f1": 0.623193,
+          "recall": 0.30187,
+          "val_auprc": 0.149866,
+          "threshold": 0.7,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.282579,
+          "macro_f1": 0.608049,
+          "recall": 0.175882,
+          "val_auprc": 0.132181,
+          "threshold": 0.8,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.22586,
+          "macro_f1": 0.61035,
+          "recall": 0.193408,
+          "val_auprc": 0.137606,
+          "threshold": 0.8,
+          "params": 1263233.0
+        }
+      ],
+      "ood_multi_wallet_evasive": [
+        {
+          "auprc": 0.275565,
+          "macro_f1": 0.648652,
+          "recall": 0.250256,
+          "val_auprc": 0.391767,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.264447,
+          "macro_f1": 0.641719,
+          "recall": 0.236649,
+          "val_auprc": 0.449279,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.247884,
+          "macro_f1": 0.631083,
+          "recall": 0.230061,
+          "val_auprc": 0.427968,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.278759,
+          "macro_f1": 0.641307,
+          "recall": 0.231644,
+          "val_auprc": 0.47124,
+          "threshold": 0.88,
+          "params": 1263233.0
+        },
+        {
+          "auprc": 0.299497,
+          "macro_f1": 0.6241,
+          "recall": 0.177914,
+          "val_auprc": 0.453578,
+          "threshold": 0.94,
+          "params": 1263233.0
+        }
+      ]
+    },
+    "HGT_no_seq": {
+      "in_distribution_temporal": [
+        {
+          "auprc": 0.265995,
+          "macro_f1": 0.687214,
+          "recall": 0.533081,
+          "val_auprc": 0.342379,
+          "threshold": 0.8,
+          "params": 960769.0
+        },
+        {
+          "auprc": 0.280271,
+          "macro_f1": 0.614212,
+          "recall": 0.175803,
+          "val_auprc": 0.332333,
+          "threshold": 0.88,
+          "params": 960769.0
+        },
+        {
+          "auprc": 0.27607,
+          "macro_f1": 0.615032,
+          "recall": 0.189036,
+          "val_auprc": 0.338182,
+          "threshold": 0.88,
+          "params": 960769.0
+        },
+        {
+          "auprc": 0.289376,
+          "macro_f1": 0.6182,
+          "recall": 0.185255,
+          "val_auprc": 0.467948,
+          "threshold": 0.88,
+          "params": 960769.0
+        },
+        {
+          "auprc": 0.238285,
+          "macro_f1": 0.604959,
+          "recall": 0.181474,
+          "val_auprc": 0.355051,
+          "threshold": 0.88,
+          "params": 960769.0
+        }
+      ],
+      "ood_before_after_protocol_upgrade": [
+        {
+          "auprc": 0.278922,
+          "macro_f1": 0.710631,
+          "recall": 0.742775,
+          "val_auprc": 0.391392,
+          "threshold": 0.8,
+          "params": 960769.0
+        },
+        {
+          "auprc": 0.275689,
+          "macro_f1": 0.623563,
+          "recall": 0.208092,
+          "val_auprc": 0.377866,
+          "threshold": 0.88,
+          "params": 960769.0
+        },
+        {
+          "auprc": 0.287485,
+          "macro_f1": 0.629777,
+          "recall": 0.239884,
+          "val_auprc": 0.354653,
+          "threshold": 0.88,
+          "params": 960769.0
+        },
+        {
+          "auprc": 0.301906,
+          "macro_f1": 0.634898,
+          "recall": 0.216763,
+          "val_auprc": 0.393785,
+          "threshold": 0.88,
+          "params": 960769.0
+        },
+        {
+          "auprc": 0.290832,
+          "macro_f1": 0.626043,
+          "recall": 0.190751,
+          "val_auprc": 0.363631,
+          "threshold": 0.88,
+          "params": 960769.0
+        }
+      ],
+      "ood_leave_one_pattern_out": [
+        {
+          "auprc": 0.267115,
+          "macro_f1": 0.572578,
+          "recall": 0.116188,
+          "val_auprc": 0.218794,
+          "threshold": 0.8,
+          "params": 960769.0
+        },
+        {
+          "auprc": 0.281518,
+          "macro_f1": 0.57084,
+          "recall": 0.111834,
+          "val_auprc": 0.264095,
+          "threshold": 0.8,
+          "params": 960769.0
+        },
+        {
+          "auprc": 0.286354,
+          "macro_f1": 0.588983,
+          "recall": 0.147455,
+          "val_auprc": 0.252967,
+          "threshold": 0.8,
+          "params": 960769.0
+        },
+        {
+          "auprc": 0.309789,
+          "macro_f1": 0.622354,
+          "recall": 0.229865,
+          "val_auprc": 0.127914,
+          "threshold": 0.8,
+          "params": 960769.0
+        },
+        {
+          "auprc": 0.293788,
+          "macro_f1": 0.582686,
+          "recall": 0.135733,
+          "val_auprc": 0.149414,
+          "threshold": 0.8,
+          "params": 960769.0
+        }
+      ],
+      "ood_multi_wallet_evasive": [
+        {
+          "auprc": 0.296181,
+          "macro_f1": 0.645788,
+          "recall": 0.244103,
+          "val_auprc": 0.3945,
+          "threshold": 0.88,
+          "params": 960769.0
+        },
+        {
+          "auprc": 0.227949,
+          "macro_f1": 0.659961,
+          "recall": 0.351832,
+          "val_auprc": 0.429558,
+          "threshold": 0.88,
+          "params": 960769.0
+        },
+        {
+          "auprc": 0.208455,
+          "macro_f1": 0.618616,
+          "recall": 0.212679,
+          "val_auprc": 0.38601,
+          "threshold": 0.88,
+          "params": 960769.0
+        },
+        {
+          "auprc": 0.260884,
+          "macro_f1": 0.681152,
+          "recall": 0.407446,
+          "val_auprc": 0.464803,
+          "threshold": 0.88,
+          "params": 960769.0
+        },
+        {
+          "auprc": 0.232061,
+          "macro_f1": 0.658292,
+          "recall": 0.347648,
+          "val_auprc": 0.416419,
+          "threshold": 0.88,
+          "params": 960769.0
+        }
+      ]
+    },
+    "Seq_only": {
+      "in_distribution_temporal": [
+        {
+          "auprc": 0.248423,
+          "macro_f1": 0.634768,
+          "recall": 0.275992,
+          "val_auprc": 0.340304,
+          "threshold": 0.88,
+          "params": 286593.0
+        },
+        {
+          "auprc": 0.211851,
+          "macro_f1": 0.598426,
+          "recall": 0.185255,
+          "val_auprc": 0.280433,
+          "threshold": 0.88,
+          "params": 286593.0
+        },
+        {
+          "auprc": 0.263256,
+          "macro_f1": 0.625732,
+          "recall": 0.251418,
+          "val_auprc": 0.298724,
+          "threshold": 0.88,
+          "params": 286593.0
+        },
+        {
+          "auprc": 0.23777,
+          "macro_f1": 0.640577,
+          "recall": 0.347826,
+          "val_auprc": 0.345431,
+          "threshold": 0.88,
+          "params": 286593.0
+        },
+        {
+          "auprc": 0.253613,
+          "macro_f1": 0.634359,
+          "recall": 0.270321,
+          "val_auprc": 0.26494,
+          "threshold": 0.88,
+          "params": 286593.0
+        }
+      ],
+      "ood_before_after_protocol_upgrade": [
+        {
+          "auprc": 0.252084,
+          "macro_f1": 0.632769,
+          "recall": 0.263006,
+          "val_auprc": 0.376459,
+          "threshold": 0.88,
+          "params": 286593.0
+        },
+        {
+          "auprc": 0.180751,
+          "macro_f1": 0.602782,
+          "recall": 0.193642,
+          "val_auprc": 0.305196,
+          "threshold": 0.88,
+          "params": 286593.0
+        },
+        {
+          "auprc": 0.247153,
+          "macro_f1": 0.644177,
+          "recall": 0.33526,
+          "val_auprc": 0.316081,
+          "threshold": 0.88,
+          "params": 286593.0
+        },
+        {
+          "auprc": 0.244925,
+          "macro_f1": 0.628675,
+          "recall": 0.291908,
+          "val_auprc": 0.322196,
+          "threshold": 0.88,
+          "params": 286593.0
+        },
+        {
+          "auprc": 0.224534,
+          "macro_f1": 0.612991,
+          "recall": 0.210983,
+          "val_auprc": 0.292498,
+          "threshold": 0.88,
+          "params": 286593.0
+        }
+      ],
+      "ood_leave_one_pattern_out": [
+        {
+          "auprc": 0.243343,
+          "macro_f1": 0.583789,
+          "recall": 0.126632,
+          "val_auprc": 0.131808,
+          "threshold": 0.8,
+          "params": 286593.0
+        },
+        {
+          "auprc": 0.220705,
+          "macro_f1": 0.620628,
+          "recall": 0.269614,
+          "val_auprc": 0.139858,
+          "threshold": 0.7,
+          "params": 286593.0
+        },
+        {
+          "auprc": 0.259246,
+          "macro_f1": 0.627369,
+          "recall": 0.643323,
+          "val_auprc": 0.086886,
+          "threshold": 0.6,
+          "params": 286593.0
+        },
+        {
+          "auprc": 0.238718,
+          "macro_f1": 0.620546,
+          "recall": 0.375272,
+          "val_auprc": 0.094957,
+          "threshold": 0.7,
+          "params": 286593.0
+        },
+        {
+          "auprc": 0.276204,
+          "macro_f1": 0.629204,
+          "recall": 0.418474,
+          "val_auprc": 0.111592,
+          "threshold": 0.6,
+          "params": 286593.0
+        }
+      ],
+      "ood_multi_wallet_evasive": [
+        {
+          "auprc": 0.296993,
+          "macro_f1": 0.68266,
+          "recall": 0.485128,
+          "val_auprc": 0.420651,
+          "threshold": 0.88,
+          "params": 286593.0
+        },
+        {
+          "auprc": 0.2655,
+          "macro_f1": 0.670806,
+          "recall": 0.397906,
+          "val_auprc": 0.418699,
+          "threshold": 0.88,
+          "params": 286593.0
+        },
+        {
+          "auprc": 0.270584,
+          "macro_f1": 0.667875,
+          "recall": 0.369121,
+          "val_auprc": 0.408926,
+          "threshold": 0.88,
+          "params": 286593.0
+        },
+        {
+          "auprc": 0.290716,
+          "macro_f1": 0.678192,
+          "recall": 0.453981,
+          "val_auprc": 0.472507,
+          "threshold": 0.88,
+          "params": 286593.0
+        },
+        {
+          "auprc": 0.273668,
+          "macro_f1": 0.666504,
+          "recall": 0.379346,
+          "val_auprc": 0.384702,
+          "threshold": 0.88,
+          "params": 286593.0
+        }
+      ]
+    }
+  },
+  "elapsed_by_key": {
+    "GBDT::in_distribution_temporal": 6.02,
+    "GBDT::ood_before_after_protocol_upgrade": 4.32,
+    "GBDT::ood_leave_one_pattern_out": 3.84,
+    "GBDT::ood_multi_wallet_evasive": 4.48,
+    "GAT::in_distribution_temporal": 1828.98,
+    "GAT::ood_before_after_protocol_upgrade": 2067.25,
+    "GAT::ood_leave_one_pattern_out": 1625.94,
+    "GAT::ood_multi_wallet_evasive": 1497.73,
+    "R_GCN::in_distribution_temporal": 1485.86,
+    "R_GCN::ood_before_after_protocol_upgrade": 1118.6,
+    "R_GCN::ood_leave_one_pattern_out": 802.88,
+    "R_GCN::ood_multi_wallet_evasive": 1261.07,
+    "HGT_SeqTransformer::in_distribution_temporal": 1518.65,
+    "HGT_SeqTransformer::ood_before_after_protocol_upgrade": 1414.9,
+    "HGT_SeqTransformer::ood_leave_one_pattern_out": 1108.02,
+    "HGT_SeqTransformer::ood_multi_wallet_evasive": 1300.62,
+    "HGT_no_pool::in_distribution_temporal": 1742.15,
+    "HGT_no_pool::ood_before_after_protocol_upgrade": 1415.55,
+    "HGT_no_pool::ood_leave_one_pattern_out": 1036.68,
+    "HGT_no_pool::ood_multi_wallet_evasive": 1351.15,
+    "HGT_no_seq::in_distribution_temporal": 597.39,
+    "HGT_no_seq::ood_before_after_protocol_upgrade": 565.27,
+    "HGT_no_seq::ood_leave_one_pattern_out": 402.7,
+    "HGT_no_seq::ood_multi_wallet_evasive": 506.25,
+    "Seq_only::in_distribution_temporal": 914.92,
+    "Seq_only::ood_before_after_protocol_upgrade": 1110.33,
+    "Seq_only::ood_leave_one_pattern_out": 931.23,
+    "Seq_only::ood_multi_wallet_evasive": 973.68
+  }
+}

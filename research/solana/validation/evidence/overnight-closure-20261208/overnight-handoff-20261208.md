@@ -14,7 +14,7 @@ Offline closure work for Steps 2–6 is documented and committed locally. This i
 | Step | Mapper before → after | Evidence and status |
 |---|---:|---|
 | 1 — E0 | 8/8 → 8/8 | Values are bounded. The 0.27% comparison uses the authorized Solana Public RPC fallback, not Dune. The 4/4 IMC reconciliation is a narrow confirmed-bundle sample, not population recall. |
-| 2 — E1 / labels | 11/25 → 11/25 | 100 matched Pass-2/Codex-review IDs; 86% agreement; four-class kappa 0.753521 (rounded 0.75). Pass-1 vs Codex-review: 91%, kappa 0.841130. The Codex-review CSV is not an independent human annotator. No human-human reliability or adjudication claim is supported; 14 disagreements remain. |
+| 2 — E1 / labels | 11/25 → 11/25 | 100 matched Pass-2 (Vi) vs Annotator #2 (BlockChainist) IDs; 86% agreement; four-class kappa 0.753521 (rounded 0.75). Pass-1 vs Annotator #2: 91%, kappa 0.841130. Per author provenance clarification (2026-12-08), the second label set (archived filename `...codex-review...`) was performed by a second member of the BlockChainist group; 14 disagreements remain pending adjudication. |
 | 3 — M5 | 0/27 → 17/27 | v3.1.0 produced 28 summaries (7 models × 4 splits) over 5 seeds. 195,560 wallets; job 307834 is task-supplied, not embedded in the JSON; H200 MIG 2g.35gb; 28,596.46 sec = 7.9435 GPU-hours; peak GPU VRAM 6,193.52 MB, not host RAM. Independent check matched all 28 summaries and six paired tests. |
 | 4 — Causal | 57/61 → 57/61 | Bounded estimates retained; four dose outcomes remain pending. Findings are not cleared as causal claims for publication. e2_balance=12.991122 is a retail swaps-per-slot gap, not token-mix balance, and is withheld from the demo mapping. |
 | 5 — Replay | 36/38 → 36/38 | Bounded R0–R4 evidence reported. R1/R3 adaptive outputs are absent. Victim-loss USD needs independent token-amount and price provenance before publication. |
@@ -58,7 +58,7 @@ Two additional cost proposals exist in source JSONL but remain **CONFLICT_UNMEAS
 
 ## Recommended review actions
 
-1. Have a human reviewer adjudicate the 14 label disagreements; recruit a genuinely separate second human annotator before reporting human-human kappa.
+1. Have the two annotators (Vi and BlockChainist Annotator #2) adjudicate the 14 label disagreements and complete `unflagged_swaps_200_for_human.csv` for full Table 3 precision/recall.
 2. Reconcile the causal and replay runtime scopes before promoting either cost key.
 3. Add matching heuristic/SandWatch implementations or leave those baselines unavailable; never substitute unrelated models.
 4. Obtain the missing outcomes/evidence above, then rerun the dry-run mapper and claim audit. Keep values.tex unchanged until the paper owner reviews each claim and scope.

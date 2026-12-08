@@ -36,14 +36,23 @@
 - Across the six paired temporal-OOD tests, raw `p` values are `0.0625–0.3125` and Holm-adjusted `p` values are `0.375–0.50`; the observed means do not establish statistical superiority.
 
 ### Step 2 label audit
-- Pass 2 blind vs. the `codex-review` 100-row label file: 100/100 IDs, no metadata mismatches, 86.0% raw agreement, four-class Cohen's `κ = 0.753521` (rounded `0.75`), 14 disagreements.
-- This is **Pass 2 vs. a Codex-review label set**, not independent human-human inter-rater reliability. The manuscript statement about two human annotators labeling 1,000 cases remains unsupported by this audit.
-- Codex-review input SHA-256: `f24d6be1d2565ef5aa0f47c000b380fccebe4bc3b5b8238e439fa46ed302cadb`.
+- Pass 2 blind vs. Annotator #2 (BlockChainist group member) 100-row label file (archived CSV `m3-04-manual-labels-codex-review-3class-100-20261208.csv`): 100/100 IDs, no metadata mismatches, 86.0% raw agreement, four-class Cohen's `κ = 0.753521` (rounded `0.75`), 14 disagreements.
+- Author provenance update (2026-12-08): the second 100-row label set was completed by a second annotator from the **BlockChainist** group (`codex-review` was an archival filename artifact). The 14 disagreements remain pending adjudication, and the 1,000-case manuscript extension requires full two-rater/unflagged coverage.
+- Annotator #2 (BlockChainist) input SHA-256: `f24d6be1d2565ef5aa0f47c000b380fccebe4bc3b5b8238e439fa46ed302cadb`.
 
 ### Approved result mapper
 - Dry-run count before M5 v3.1.0: `112/165` paper keys mapped.
 - Dry-run count after adding 17 directly supported Step 3 values: `129/165`; `values.tex` remains read-only and unchanged.
-- Step 4/5 approved result files still contain 57/36 rows respectively; their hashes and sidecars are recorded in the overnight closure evidence.
+- The original Step 4/5 closure snapshot contained 57/36 approved result rows. The latest Step 4 result file contains 59 rows after the two supported launchpad snipe rows were added; Step 5 remains at 36 rows. Current files and sidecars are listed in the refreshed manifest.
 - The saved M5 checkpoint was independently recomputed offline: all 28 model/split summaries (five seed rows each) and all six temporal-OOD paired Wilcoxon/Holm tests match the result JSON. The recomputation validates stored arithmetic, not training replication or label validity.
 - Step 4/5 runtime claims `cost_causal_h` and `cost_replay_h` are excluded from the demo as UNMEASURED until their JSONL values are reconciled with closure elapsed-time fields. The Step 4 `e2_balance` value is a retail-swaps-per-slot flow difference, not token-mix balance, and is excluded from the demo's token-mix claim.
 - Mapper coverage is syntactic only and not a paper-readiness score. Step 1's `e0_dune` comparison is against Solana Public RPC, not a Dune query engine; revise the manuscript label before finalizing.
+
+### Offline closure audit (2026-12-08, v3)
+- A fresh dry-run with the pinned project Python 3.11.9 runtime mapped **145/165** approved-result keys. The 14 E1 keys are all mapped (`0` E1 pending); the remaining 20 keys are grouped as `cost=8`, `e2=2`, `e3=2`, and `fp=8`. These are syntactic mappings, not a scientific readiness score.
+- The updated approved Step 2 result JSONL now carries the eight P/R keys from `step2_union_pr_report.json`; an offline rerun from the retained inputs reproduced that report byte-for-byte, its three source hashes match, and its eight values match the JSONL rows. Its recorded annotation coverage is 299/301; broader candidate/ground-truth limits remain.
+- The approved-result dry-run left the extracted paper's `values.tex` unchanged at SHA-256 `5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55`.
+- `e2_tip50_est` and `e2_tip50_ci` remain `UNMEASURED_BLOCKED`: `hourly_panel_546.jsonl` contains 2,426 rows with `tip_share_pct` null in all 2,426, and no separate tip/fee numerator or denominator fields. The Step 4 closure likewise marks `tip_share_pct` unmeasured.
+- `e3_rand_adapt` and `e3_rep_adapt` remain `UNMEASURED_BLOCKED`: R1/R3 adaptive frontier cells are null, the result JSONL has no adaptive keys, the replay source lacks an explicit adaptive optimizer, and R3's penalty/targeting rule is unspecified. The prior replay audit records no validated empirical case set for replay.
+- The eight pending compute keys remain unmeasured: `cost_detect_h`, `cost_fetch_h`, `cost_fp_1g_h`, `cost_fp_cpu_h`, `cost_graph_h`, `cost_peak_ram`, `cost_total_days`, and `cost_total_days_gpu`. `cost_fp_2g_h=7.9435` GPU-hours remains supported by the M5 result artifact. The `cost_causal_h` (1.13 h vs 871.07 s) and `cost_replay_h` (0.2422 h vs 0.38 s) discrepancies remain flagged `CONFLICT_UNMEASURED`; retained local evidence does not establish matching timing scopes.
+- The refreshed curated Drive manifest includes the Step 2 P/R report and sidecar, the updated Step 2 approved JSONL and sidecar, and the compact v3 closure evidence. CAR, Parquet, HPC bulk trees, secrets, and temporary outputs remain excluded.

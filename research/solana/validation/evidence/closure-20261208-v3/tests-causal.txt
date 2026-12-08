@@ -1,0 +1,14 @@
+test_empty_or_all_zero_launchpad_outcome_is_unmeasured (test_causal.TestM4CausalPipeline.test_empty_or_all_zero_launchpad_outcome_is_unmeasured) ... ok
+test_flow_balance_requires_and_uses_same_epoch_mix (test_causal.TestM4CausalPipeline.test_flow_balance_requires_and_uses_same_epoch_mix) ... ok
+test_m4_02_staggered_did_bam_and_csv_schema (test_causal.TestM4CausalPipeline.test_m4_02_staggered_did_bam_and_csv_schema) ... ok
+test_m4_03_dose_response_5_levels_and_csv_schema (test_causal.TestM4CausalPipeline.test_m4_03_dose_response_5_levels_and_csv_schema) ... ok
+test_m4_04_alpenglow_event_study_and_m4_05_pretrend (test_causal.TestM4CausalPipeline.test_m4_04_alpenglow_event_study_and_m4_05_pretrend) ... ok
+test_m4_06_leader_heatmap_anonymized_L01_L12 (test_causal.TestM4CausalPipeline.test_m4_06_leader_heatmap_anonymized_L01_L12) ... ok
+test_panel_regime_and_period_mapping (test_causal.TestM4CausalPipeline.test_panel_regime_and_period_mapping) ... ok
+test_relative_magnitude_fails_closed_without_covariance (test_causal.TestM4CausalPipeline.test_relative_magnitude_fails_closed_without_covariance) ... ok
+test_wall_clock_dose_response_has_controls_fes_and_cluster_bootstrap (test_causal.TestM4CausalPipeline.test_wall_clock_dose_response_has_controls_fes_and_cluster_bootstrap) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.179s
+
+OK

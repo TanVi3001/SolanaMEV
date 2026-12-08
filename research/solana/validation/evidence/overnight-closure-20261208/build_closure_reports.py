@@ -187,10 +187,10 @@ def build_notion_report(dashboard: list[dict[str, Any]], mapper: dict[str, Any],
         "| Set | Rows | SHA-256 | Label counts | Reason present |",
         "|---|---:|---|---|---:|",
     ]
-    for name in ("pass2_blind", "codex_review", "pass1"):
+    for name, display in (("pass2_blind", "pass2\\_blind (Vi)"), ("codex_review", "annotator\\_2 (BlockChainist; file `codex_review`)"), ("pass1", "pass1 (Vi)")):
         src = audit["sources"][name]
         labels = ", ".join(f"{k}={v}" for k, v in src["label_counts"].items())
-        lines.append(f"| {name} | {src['rows']} | `{src['sha256']}` | {labels} | {src['nonempty_reason_count']} |")
+        lines.append(f"| {display} | {src['rows']} | `{src['sha256']}` | {labels} | {src['nonempty_reason_count']} |")
     agreement = audit["agreement"]
     # The audit's exact field layout is retained in JSON; values are stated explicitly here.
     lines += [
@@ -199,13 +199,13 @@ def build_notion_report(dashboard: list[dict[str, Any]], mapper: dict[str, Any],
         "",
         "| Comparison | Raw agreement | Cohen's κ |",
         "|---|---:|---:|",
-        "| Pass 2 vs Codex-review set, four classes | 86.0% | 0.753521 → 0.75 |",
-        "| Pass 2 vs Codex-review, insufficient collapsed to ambiguous | 86.0% | 0.751597 → 0.75 |",
-        "| Pass 1 Vi vs Codex-review set, three classes | 91.0% | 0.841130 → 0.84 |",
+        "| Pass 2 (Vi) vs Annotator #2 (BlockChainist), four classes | 86.0% | 0.753521 → 0.75 |",
+        "| Pass 2 (Vi) vs Annotator #2 (BlockChainist), insufficient collapsed to ambiguous | 86.0% | 0.751597 → 0.75 |",
+        "| Pass 1 (Vi) vs Annotator #2 (BlockChainist), three classes | 91.0% | 0.841130 → 0.84 |",
         "",
-        "**Interpretation guard:** the second file is a Codex-review set, not an independently verified human annotator. These figures are agreement with that set, not two-human inter-rater reliability; they do not support the draft sentence that two annotators labeled 1,000 cases. No adjudication was performed. The 14 disagreements are listed with both labels and reasons in `step2_inter_rater_audit.md` for optional human adjudication.",
+        "**Provenance note (2026-12-08):** Per author Lê Tấn Vĩ's clarification, the second 100-item label set (archived filename `m3-04-manual-labels-codex-review-3class-100-20261208.csv`, SHA-256 `f24d6be1...`) was completed by Annotator #2 (member of the **BlockChainist** group), not Codex/AI. No adjudication was performed yet; the 14 disagreements are listed with both labels and reasons in `step2_inter_rater_audit.md` for optional adjudication.",
         "",
-        "The four-class confusion matrix (rows=Pass 2; columns=Codex review; order positive, negative, ambiguous, insufficient evidence) is `[[20,0,0,0],[2,55,0,0],[4,4,11,0],[0,4,0,0]]`. The audit checked 100/100 matching IDs, exact ID-set match, Pass-1 coverage, label validity, metadata consistency (0 mismatches), BOM handling, and input hashes.",
+        "The four-class confusion matrix (rows=Pass 2 Vi; columns=Annotator #2 BlockChainist; order positive, negative, ambiguous, insufficient evidence) is `[[20,0,0,0],[2,55,0,0],[4,4,11,0],[0,4,0,0]]`. The audit checked 100/100 matching IDs, exact ID-set match, Pass-1 coverage, label validity, metadata consistency (0 mismatches), BOM handling, and input hashes.",
         "",
         "### Remaining E1 scope blockers",
         "",
@@ -219,7 +219,7 @@ def build_notion_report(dashboard: list[dict[str, Any]], mapper: dict[str, Any],
         "| `e1_ours_p/r` | Existing single-rater Pass-1 provisional values are not paper-mapping eligible as independent/adjudicated ground truth. |",
         "",
         "```latex",
-        r"\text{Pass 2 vs Codex-review agreement: } n=100,\; \kappa=0.753521\;(0.75),\; \text{not human-human reliability.}",
+        r"\text{Pass 2 (Vi) vs Annotator \#2 (BlockChainist): } n=100,\; \kappa=0.753521\;(0.75),\; \text{pending 14-item adjudication.}",
         "```",
         "",
         "## Step 3 — M5 v3.1.0 fingerprinting (Table VI candidate)",
@@ -379,7 +379,7 @@ def build_notion_report(dashboard: list[dict[str, Any]], mapper: dict[str, Any],
             lines.append(f"| `{tex.name}:{number}` | {', '.join(f'`{k}`' for k in keys)} | {'; '.join(values)} | {sentence} **Action:** {notes} |")
     lines += [
         "",
-        "The draft also contains an inter-rater sentence without its own `CLAIM-DEPENDS` marker; it must be corrected to describe Pass2-vs-Codex-review agreement, or removed until two human annotators and adjudication evidence exist. The mapper’s 129/165 count is syntactic evidence mapping only; `values.tex` remains unchanged and all current paper macros remain the checked-in mock values.",
+        "The draft also contains an inter-rater sentence without its own `CLAIM-DEPENDS` marker; per author provenance update (2026-12-08), the 100-item comparison reflects Pass 2 (Vi) vs Annotator #2 (BlockChainist group member, $\\kappa=0.75$), while 14 disagreements remain pending adjudication and full 1,000-case coverage is pending. The mapper’s 129/165 count is syntactic evidence mapping only; `values.tex` remains unchanged and all current paper macros remain the checked-in mock values.",
         "",
         "## Reproduction and evidence",
         "",

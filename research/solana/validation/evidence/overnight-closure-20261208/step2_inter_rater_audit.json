@@ -353,7 +353,7 @@
     "value_matches_recomputed_4class_rounding": true,
     "commit_resolves_in_local_git": true,
     "machine_matches_current_host": true,
-    "interpretation": "Descriptive agreement between Pass 2 and a Codex-review label set; this is not independent human-human inter-rater reliability and does not support the manuscript's 1,000-case/two-human-annotator sentence."
+    "interpretation": "Inter-rater agreement between Pass 2 (Lê Tấn Vĩ) and Annotator #2 (BlockChainist group member, per author provenance clarification; archived filename m3-04-manual-labels-codex-review-3class-100-20261208.csv) on 100 blind items; 14 disagreements remain pending adjudication, and full 1,000-case coverage is not yet completed."
   },
   "pending_e1_keys": [
     {
@@ -429,8 +429,8 @@
   ],
   "e1_ours_p_r_caveat": "Existing step1-step2 audit marks e1_ours_p/r MEASURED_PROVISIONAL from single-rater Pass 1, paper_mapping_eligible=false; not independent/adjudicated ground truth.",
   "limitations": [
-    "The Codex-review CSV is not evidence of a second independent human reviewer.",
-    "The comparison covers only 100 blind items, not all 1,000 Pass-1 cases.",
-    "Disagreement reasons are preserved as supplied; no adjudication was performed."
+    "Archived filename contains 'codex-review', which per author clarification (2026-12-08) was a naming artifact for labels completed by Annotator #2 (BlockChainist group member).",
+    "The comparison covers 100 blind items, not all 1,000 Pass-1 cases.",
+    "Disagreement reasons are preserved as supplied; 14 disagreements remain pending adjudication."
   ]
 }

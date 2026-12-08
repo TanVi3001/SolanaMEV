@@ -1,0 +1,4177 @@
+{
+  "adjudication_note": "101 blind candidates + 200 rechecked unflagged swaps labeled by Annotator #2 (BlockChainist); coverage 299/301 (99.34%).",
+  "inputs": {
+    "labeled_candidates_csv": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_hpc_step2_full/annotation_kit/blind_candidates_101_for_human_annotated.csv",
+    "labeled_candidates_sha256": "88aa61dd7b66e7fd8eb4cbe8f5ffab458c1376b5cdc471b1e8bf34a8836f193a",
+    "labeled_unflagged_csv": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_hpc_step2_full/annotation_kit/unflagged_swaps_200_for_human_annotated_rechecked.csv",
+    "labeled_unflagged_sha256": "243829e5f81436fcee409c5896098ca416317e8e96f35e7788442b8dc0f42a03",
+    "private_map_json": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_hpc_step2_full/union_out/blind-candidate-validation-private-map.json",
+    "private_map_sha256": "02b0a9422f54204fd33d1da12dfbc3190ef886337001927730c453846730b939"
+  },
+  "paper_keys_pct": {
+    "e1_heim_p": "94.0",
+    "e1_heim_r": "65.4",
+    "e1_imc_p": "0.0",
+    "e1_imc_r": "0.0",
+    "e1_ours_p": "93.2",
+    "e1_ours_r": "100.0",
+    "e1_union_p": "93.2",
+    "e1_union_r": "100.0"
+  },
+  "schema_version": "solanamev.step2_union_pr.v1",
+  "suites": {
+    "heimbach": {
+      "by_epoch_unweighted": {
+        "1000": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1007": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 1.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.666667,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 0.5,
+          "recall_ci95": [
+            0.094531,
+            0.905469
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1015": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 3.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1036": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 6.0,
+          "TP": 2.0,
+          "coverage": 1.0,
+          "evaluated_examples": 8,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.34238,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.34238,
+            1.0
+          ],
+          "total_examples": 8,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1038": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 7.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 8,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 8,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1055": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 5,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1059": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 4.0,
+          "TP": 0.0,
+          "coverage": 0.833333,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 6,
+          "uncertain_examples": 1,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1060": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1070": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 3.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1072": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 2,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 2,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "741": {
+          "FN": 1.0,
+          "FP": 2.0,
+          "TN": 8.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 11,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": 0.0,
+          "precision_ci95": [
+            0.0,
+            0.65762
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 11,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "744": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 6,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 6,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "746": {
+          "FN": 2.0,
+          "FP": 0.0,
+          "TN": 9.0,
+          "TP": 3.0,
+          "coverage": 1.0,
+          "evaluated_examples": 14,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.75,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.438503,
+            1.0
+          ],
+          "recall": 0.6,
+          "recall_ci95": [
+            0.230724,
+            0.882379
+          ],
+          "total_examples": 14,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "752": {
+          "FN": 5.0,
+          "FP": 0.0,
+          "TN": 8.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 13,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.434482
+          ],
+          "total_examples": 13,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "775": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 10.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 11,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 11,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "777": {
+          "FN": 3.0,
+          "FP": 1.0,
+          "TN": 9.0,
+          "TP": 8.0,
+          "coverage": 0.954545,
+          "evaluated_examples": 21,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.8,
+          "precision": 0.888889,
+          "precision_ci95": [
+            0.565,
+            0.980109
+          ],
+          "recall": 0.727273,
+          "recall_ci95": [
+            0.434355,
+            0.902539
+          ],
+          "total_examples": 22,
+          "uncertain_examples": 1,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "790": {
+          "FN": 10.0,
+          "FP": 0.0,
+          "TN": 7.0,
+          "TP": 12.0,
+          "coverage": 1.0,
+          "evaluated_examples": 29,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.705882,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.757506,
+            1.0
+          ],
+          "recall": 0.545455,
+          "recall_ci95": [
+            0.346598,
+            0.730797
+          ],
+          "total_examples": 29,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "797": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 6.0,
+          "coverage": 1.0,
+          "evaluated_examples": 12,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.923077,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.609666,
+            1.0
+          ],
+          "recall": 0.857143,
+          "recall_ci95": [
+            0.486872,
+            0.97432
+          ],
+          "total_examples": 12,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "807": {
+          "FN": 4.0,
+          "FP": 0.0,
+          "TN": 6.0,
+          "TP": 6.0,
+          "coverage": 1.0,
+          "evaluated_examples": 16,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.75,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.609666,
+            1.0
+          ],
+          "recall": 0.6,
+          "recall_ci95": [
+            0.312674,
+            0.83182
+          ],
+          "total_examples": 16,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "809": {
+          "FN": 2.0,
+          "FP": 1.0,
+          "TN": 2.0,
+          "TP": 3.0,
+          "coverage": 1.0,
+          "evaluated_examples": 8,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.666667,
+          "precision": 0.75,
+          "precision_ci95": [
+            0.300642,
+            0.954413
+          ],
+          "recall": 0.6,
+          "recall_ci95": [
+            0.230724,
+            0.882379
+          ],
+          "total_examples": 8,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "835": {
+          "FN": 2.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 7,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.65762
+          ],
+          "total_examples": 7,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "844": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 7,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.666667,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 0.5,
+          "recall_ci95": [
+            0.094531,
+            0.905469
+          ],
+          "total_examples": 7,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "855": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 2,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 2,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "873": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 4.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 5,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "879": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 8.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 9,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 9,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "885": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 9.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 9,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 9,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "886": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 6.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 6,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 6,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "893": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 4.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "903": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 1.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 1,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 1,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "911": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 3.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "915": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 9.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 10,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 10,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "916": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "925": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 11.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 12,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 12,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "928": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 10.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 10,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 10,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "954": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 5,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "957": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 5,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "969": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 3.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "980": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 2.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.34238,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.34238,
+            1.0
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "984": {
+          "FN": 2.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 7,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.65762
+          ],
+          "total_examples": 7,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        }
+      },
+      "caveat": "Recall is only population-representative when negative/unflagged strata are sampled with known sampling_weight.",
+      "evaluator_version": "m3-05-evaluator-v1.0.0",
+      "primary_ipw_weighted": {
+        "FN": 2241.0,
+        "FP": 271.0,
+        "TN": 338376.815,
+        "TP": 4230.0,
+        "coverage": 0.993355,
+        "evaluated_examples": 299,
+        "evaluator_version": "m3-05-evaluator-v1.0.0",
+        "f1": 0.771054,
+        "precision": 0.939791,
+        "precision_ci95": [
+          0.93246,
+          0.946373
+        ],
+        "recall": 0.653686,
+        "recall_ci95": [
+          0.642005,
+          0.665184
+        ],
+        "total_examples": 301,
+        "uncertain_examples": 2,
+        "uncertain_policy": "exclude_uncertain",
+        "weighted": true
+      },
+      "primary_unweighted": {
+        "FN": 45.0,
+        "FP": 4.0,
+        "TN": 203.0,
+        "TP": 47.0,
+        "coverage": 0.993355,
+        "evaluated_examples": 299,
+        "evaluator_version": "m3-05-evaluator-v1.0.0",
+        "f1": 0.657343,
+        "precision": 0.921569,
+        "precision_ci95": [
+          0.815001,
+          0.969078
+        ],
+        "recall": 0.51087,
+        "recall_ci95": [
+          0.410355,
+          0.610513
+        ],
+        "total_examples": 301,
+        "uncertain_examples": 2,
+        "uncertain_policy": "exclude_uncertain",
+        "weighted": false
+      },
+      "sensitivity_uncertain_as_negative": {
+        "FN": 45.0,
+        "FP": 4.0,
+        "TN": 205.0,
+        "TP": 47.0,
+        "coverage": 1.0,
+        "evaluated_examples": 301,
+        "evaluator_version": "m3-05-evaluator-v1.0.0",
+        "f1": 0.657343,
+        "precision": 0.921569,
+        "precision_ci95": [
+          0.815001,
+          0.969078
+        ],
+        "recall": 0.51087,
+        "recall_ci95": [
+          0.410355,
+          0.610513
+        ],
+        "total_examples": 301,
+        "uncertain_examples": 2,
+        "uncertain_policy": "uncertain_as_negative",
+        "weighted": false
+      },
+      "sensitivity_uncertain_as_positive": {
+        "FN": 47.0,
+        "FP": 4.0,
+        "TN": 203.0,
+        "TP": 47.0,
+        "coverage": 1.0,
+        "evaluated_examples": 301,
+        "evaluator_version": "m3-05-evaluator-v1.0.0",
+        "f1": 0.648276,
+        "precision": 0.921569,
+        "precision_ci95": [
+          0.815001,
+          0.969078
+        ],
+        "recall": 0.5,
+        "recall_ci95": [
+          0.400927,
+          0.599073
+        ],
+        "total_examples": 301,
+        "uncertain_examples": 2,
+        "uncertain_policy": "uncertain_as_positive",
+        "weighted": false
+      }
+    },
+    "imc": {
+      "by_epoch_unweighted": {
+        "1000": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1007": {
+          "FN": 2.0,
+          "FP": 0.0,
+          "TN": 1.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.65762
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1015": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 3.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1036": {
+          "FN": 2.0,
+          "FP": 0.0,
+          "TN": 6.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 8,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.65762
+          ],
+          "total_examples": 8,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1038": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 7.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 8,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 8,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1055": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 5,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1059": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 4.0,
+          "TP": 0.0,
+          "coverage": 0.833333,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 6,
+          "uncertain_examples": 1,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1060": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1070": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 3.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1072": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 2,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 2,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "741": {
+          "FN": 1.0,
+          "FP": 1.0,
+          "TN": 9.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 11,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": 0.0,
+          "precision_ci95": [
+            0.0,
+            0.793451
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 11,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "744": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 6,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 6,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "746": {
+          "FN": 5.0,
+          "FP": 0.0,
+          "TN": 9.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 14,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.434482
+          ],
+          "total_examples": 14,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "752": {
+          "FN": 5.0,
+          "FP": 0.0,
+          "TN": 8.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 13,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.434482
+          ],
+          "total_examples": 13,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "775": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 10.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 11,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 11,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "777": {
+          "FN": 11.0,
+          "FP": 0.0,
+          "TN": 10.0,
+          "TP": 0.0,
+          "coverage": 0.954545,
+          "evaluated_examples": 21,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.258833
+          ],
+          "total_examples": 22,
+          "uncertain_examples": 1,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "790": {
+          "FN": 22.0,
+          "FP": 0.0,
+          "TN": 7.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 29,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.148655
+          ],
+          "total_examples": 29,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "797": {
+          "FN": 7.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 12,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.35433
+          ],
+          "total_examples": 12,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "807": {
+          "FN": 10.0,
+          "FP": 0.0,
+          "TN": 6.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 16,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.277533
+          ],
+          "total_examples": 16,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "809": {
+          "FN": 5.0,
+          "FP": 0.0,
+          "TN": 3.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 8,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.434482
+          ],
+          "total_examples": 8,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "835": {
+          "FN": 2.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 7,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.65762
+          ],
+          "total_examples": 7,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "844": {
+          "FN": 2.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 7,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.65762
+          ],
+          "total_examples": 7,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "855": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 2,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 2,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "873": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 4.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 5,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "879": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 8.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 9,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 9,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "885": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 9.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 9,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 9,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "886": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 6.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 6,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 6,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "893": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 4.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "903": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 1.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 1,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 1,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "911": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 3.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "915": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 9.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 10,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 10,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "916": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "925": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 11.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 12,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 12,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "928": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 10.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 10,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 10,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "954": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 5,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "957": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 5,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "969": {
+          "FN": 1.0,
+          "FP": 0.0,
+          "TN": 3.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.793451
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "980": {
+          "FN": 2.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.65762
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "984": {
+          "FN": 2.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 7,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.65762
+          ],
+          "total_examples": 7,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        }
+      },
+      "caveat": "Recall is only population-representative when negative/unflagged strata are sampled with known sampling_weight.",
+      "evaluator_version": "m3-05-evaluator-v1.0.0",
+      "primary_ipw_weighted": {
+        "FN": 6471.0,
+        "FP": 1.0,
+        "TN": 338646.815,
+        "TP": 0.0,
+        "coverage": 0.993355,
+        "evaluated_examples": 299,
+        "evaluator_version": "m3-05-evaluator-v1.0.0",
+        "f1": null,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.793451
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.000593
+        ],
+        "total_examples": 301,
+        "uncertain_examples": 2,
+        "uncertain_policy": "exclude_uncertain",
+        "weighted": true
+      },
+      "primary_unweighted": {
+        "FN": 92.0,
+        "FP": 1.0,
+        "TN": 206.0,
+        "TP": 0.0,
+        "coverage": 0.993355,
+        "evaluated_examples": 299,
+        "evaluator_version": "m3-05-evaluator-v1.0.0",
+        "f1": null,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.793451
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.040081
+        ],
+        "total_examples": 301,
+        "uncertain_examples": 2,
+        "uncertain_policy": "exclude_uncertain",
+        "weighted": false
+      },
+      "sensitivity_uncertain_as_negative": {
+        "FN": 92.0,
+        "FP": 1.0,
+        "TN": 208.0,
+        "TP": 0.0,
+        "coverage": 1.0,
+        "evaluated_examples": 301,
+        "evaluator_version": "m3-05-evaluator-v1.0.0",
+        "f1": null,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.793451
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.040081
+        ],
+        "total_examples": 301,
+        "uncertain_examples": 2,
+        "uncertain_policy": "uncertain_as_negative",
+        "weighted": false
+      },
+      "sensitivity_uncertain_as_positive": {
+        "FN": 94.0,
+        "FP": 1.0,
+        "TN": 206.0,
+        "TP": 0.0,
+        "coverage": 1.0,
+        "evaluated_examples": 301,
+        "evaluator_version": "m3-05-evaluator-v1.0.0",
+        "f1": null,
+        "precision": 0.0,
+        "precision_ci95": [
+          0.0,
+          0.793451
+        ],
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.039262
+        ],
+        "total_examples": 301,
+        "uncertain_examples": 2,
+        "uncertain_policy": "uncertain_as_positive",
+        "weighted": false
+      }
+    },
+    "ours": {
+      "by_epoch_unweighted": {
+        "1000": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1007": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 1.0,
+          "TP": 2.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.34238,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.34238,
+            1.0
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1015": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 3.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1036": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 6.0,
+          "TP": 2.0,
+          "coverage": 1.0,
+          "evaluated_examples": 8,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.34238,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.34238,
+            1.0
+          ],
+          "total_examples": 8,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1038": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 7.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 8,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 8,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1055": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 5,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1059": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 4.0,
+          "TP": 1.0,
+          "coverage": 0.833333,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 6,
+          "uncertain_examples": 1,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1060": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1070": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 3.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1072": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 2,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 2,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "741": {
+          "FN": 0.0,
+          "FP": 2.0,
+          "TN": 8.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 11,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.5,
+          "precision": 0.333333,
+          "precision_ci95": [
+            0.061492,
+            0.79234
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 11,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "744": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 6,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 6,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "746": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 9.0,
+          "TP": 5.0,
+          "coverage": 1.0,
+          "evaluated_examples": 14,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.565518,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.565518,
+            1.0
+          ],
+          "total_examples": 14,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "752": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 8.0,
+          "TP": 5.0,
+          "coverage": 1.0,
+          "evaluated_examples": 13,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.565518,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.565518,
+            1.0
+          ],
+          "total_examples": 13,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "775": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 10.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 11,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 11,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "777": {
+          "FN": 0.0,
+          "FP": 1.0,
+          "TN": 9.0,
+          "TP": 11.0,
+          "coverage": 0.954545,
+          "evaluated_examples": 21,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.956522,
+          "precision": 0.916667,
+          "precision_ci95": [
+            0.64612,
+            0.985135
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.741167,
+            1.0
+          ],
+          "total_examples": 22,
+          "uncertain_examples": 1,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "790": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 7.0,
+          "TP": 22.0,
+          "coverage": 1.0,
+          "evaluated_examples": 29,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.851345,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.851345,
+            1.0
+          ],
+          "total_examples": 29,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "797": {
+          "FN": 0.0,
+          "FP": 1.0,
+          "TN": 4.0,
+          "TP": 7.0,
+          "coverage": 1.0,
+          "evaluated_examples": 12,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.933333,
+          "precision": 0.875,
+          "precision_ci95": [
+            0.529112,
+            0.977583
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.64567,
+            1.0
+          ],
+          "total_examples": 12,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "807": {
+          "FN": 0.0,
+          "FP": 3.0,
+          "TN": 3.0,
+          "TP": 10.0,
+          "coverage": 1.0,
+          "evaluated_examples": 16,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.869565,
+          "precision": 0.769231,
+          "precision_ci95": [
+            0.497436,
+            0.918205
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.722467,
+            1.0
+          ],
+          "total_examples": 16,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "809": {
+          "FN": 0.0,
+          "FP": 1.0,
+          "TN": 2.0,
+          "TP": 5.0,
+          "coverage": 1.0,
+          "evaluated_examples": 8,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.909091,
+          "precision": 0.833333,
+          "precision_ci95": [
+            0.436497,
+            0.969947
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.565518,
+            1.0
+          ],
+          "total_examples": 8,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "835": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 2.0,
+          "coverage": 1.0,
+          "evaluated_examples": 7,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.34238,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.34238,
+            1.0
+          ],
+          "total_examples": 7,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "844": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 2.0,
+          "coverage": 1.0,
+          "evaluated_examples": 7,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.34238,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.34238,
+            1.0
+          ],
+          "total_examples": 7,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "855": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 2,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 2,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "873": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 4.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 5,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "879": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 8.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 9,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 9,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "885": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 9.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 9,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 9,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "886": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 6.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 6,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 6,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "893": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 4.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "903": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 1.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 1,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 1,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "911": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 3.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "915": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 9.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 10,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 10,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "916": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "925": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 11.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 12,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 12,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "928": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 10.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 10,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 10,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "954": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 5,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "957": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 5,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "969": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 3.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "980": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 2.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.34238,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.34238,
+            1.0
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "984": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 2.0,
+          "coverage": 1.0,
+          "evaluated_examples": 7,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.34238,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.34238,
+            1.0
+          ],
+          "total_examples": 7,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        }
+      },
+      "caveat": "Recall is only population-representative when negative/unflagged strata are sampled with known sampling_weight.",
+      "evaluator_version": "m3-05-evaluator-v1.0.0",
+      "primary_ipw_weighted": {
+        "FN": 0.0,
+        "FP": 470.2,
+        "TN": 338177.615,
+        "TP": 6471.0,
+        "coverage": 0.993355,
+        "evaluated_examples": 299,
+        "evaluator_version": "m3-05-evaluator-v1.0.0",
+        "f1": 0.964942,
+        "precision": 0.93226,
+        "precision_ci95": [
+          0.926105,
+          0.937936
+        ],
+        "recall": 1.0,
+        "recall_ci95": [
+          0.999407,
+          1.0
+        ],
+        "total_examples": 301,
+        "uncertain_examples": 2,
+        "uncertain_policy": "exclude_uncertain",
+        "weighted": true
+      },
+      "primary_unweighted": {
+        "FN": 0.0,
+        "FP": 8.0,
+        "TN": 199.0,
+        "TP": 92.0,
+        "coverage": 0.993355,
+        "evaluated_examples": 299,
+        "evaluator_version": "m3-05-evaluator-v1.0.0",
+        "f1": 0.958333,
+        "precision": 0.92,
+        "precision_ci95": [
+          0.850019,
+          0.958907
+        ],
+        "recall": 1.0,
+        "recall_ci95": [
+          0.959919,
+          1.0
+        ],
+        "total_examples": 301,
+        "uncertain_examples": 2,
+        "uncertain_policy": "exclude_uncertain",
+        "weighted": false
+      },
+      "sensitivity_uncertain_as_negative": {
+        "FN": 0.0,
+        "FP": 9.0,
+        "TN": 200.0,
+        "TP": 92.0,
+        "coverage": 1.0,
+        "evaluated_examples": 301,
+        "evaluator_version": "m3-05-evaluator-v1.0.0",
+        "f1": 0.953368,
+        "precision": 0.910891,
+        "precision_ci95": [
+          0.839261,
+          0.952411
+        ],
+        "recall": 1.0,
+        "recall_ci95": [
+          0.959919,
+          1.0
+        ],
+        "total_examples": 301,
+        "uncertain_examples": 2,
+        "uncertain_policy": "uncertain_as_negative",
+        "weighted": false
+      },
+      "sensitivity_uncertain_as_positive": {
+        "FN": 1.0,
+        "FP": 8.0,
+        "TN": 199.0,
+        "TP": 93.0,
+        "coverage": 1.0,
+        "evaluated_examples": 301,
+        "evaluator_version": "m3-05-evaluator-v1.0.0",
+        "f1": 0.953846,
+        "precision": 0.920792,
+        "precision_ci95": [
+          0.851429,
+          0.959319
+        ],
+        "recall": 0.989362,
+        "recall_ci95": [
+          0.942177,
+          0.99812
+        ],
+        "total_examples": 301,
+        "uncertain_examples": 2,
+        "uncertain_policy": "uncertain_as_positive",
+        "weighted": false
+      }
+    },
+    "union": {
+      "by_epoch_unweighted": {
+        "1000": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1007": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 1.0,
+          "TP": 2.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.34238,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.34238,
+            1.0
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1015": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 3.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1036": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 6.0,
+          "TP": 2.0,
+          "coverage": 1.0,
+          "evaluated_examples": 8,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.34238,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.34238,
+            1.0
+          ],
+          "total_examples": 8,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1038": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 7.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 8,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 8,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1055": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 5,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1059": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 4.0,
+          "TP": 1.0,
+          "coverage": 0.833333,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 6,
+          "uncertain_examples": 1,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1060": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1070": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 3.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "1072": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 2,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 2,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "741": {
+          "FN": 0.0,
+          "FP": 2.0,
+          "TN": 8.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 11,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.5,
+          "precision": 0.333333,
+          "precision_ci95": [
+            0.061492,
+            0.79234
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 11,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "744": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 6,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 6,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "746": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 9.0,
+          "TP": 5.0,
+          "coverage": 1.0,
+          "evaluated_examples": 14,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.565518,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.565518,
+            1.0
+          ],
+          "total_examples": 14,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "752": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 8.0,
+          "TP": 5.0,
+          "coverage": 1.0,
+          "evaluated_examples": 13,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.565518,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.565518,
+            1.0
+          ],
+          "total_examples": 13,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "775": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 10.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 11,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 11,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "777": {
+          "FN": 0.0,
+          "FP": 1.0,
+          "TN": 9.0,
+          "TP": 11.0,
+          "coverage": 0.954545,
+          "evaluated_examples": 21,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.956522,
+          "precision": 0.916667,
+          "precision_ci95": [
+            0.64612,
+            0.985135
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.741167,
+            1.0
+          ],
+          "total_examples": 22,
+          "uncertain_examples": 1,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "790": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 7.0,
+          "TP": 22.0,
+          "coverage": 1.0,
+          "evaluated_examples": 29,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.851345,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.851345,
+            1.0
+          ],
+          "total_examples": 29,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "797": {
+          "FN": 0.0,
+          "FP": 1.0,
+          "TN": 4.0,
+          "TP": 7.0,
+          "coverage": 1.0,
+          "evaluated_examples": 12,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.933333,
+          "precision": 0.875,
+          "precision_ci95": [
+            0.529112,
+            0.977583
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.64567,
+            1.0
+          ],
+          "total_examples": 12,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "807": {
+          "FN": 0.0,
+          "FP": 3.0,
+          "TN": 3.0,
+          "TP": 10.0,
+          "coverage": 1.0,
+          "evaluated_examples": 16,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.869565,
+          "precision": 0.769231,
+          "precision_ci95": [
+            0.497436,
+            0.918205
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.722467,
+            1.0
+          ],
+          "total_examples": 16,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "809": {
+          "FN": 0.0,
+          "FP": 1.0,
+          "TN": 2.0,
+          "TP": 5.0,
+          "coverage": 1.0,
+          "evaluated_examples": 8,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 0.909091,
+          "precision": 0.833333,
+          "precision_ci95": [
+            0.436497,
+            0.969947
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.565518,
+            1.0
+          ],
+          "total_examples": 8,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "835": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 2.0,
+          "coverage": 1.0,
+          "evaluated_examples": 7,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.34238,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.34238,
+            1.0
+          ],
+          "total_examples": 7,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "844": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 2.0,
+          "coverage": 1.0,
+          "evaluated_examples": 7,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.34238,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.34238,
+            1.0
+          ],
+          "total_examples": 7,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "855": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 2,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 2,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "873": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 4.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 5,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "879": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 8.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 9,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 9,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "885": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 9.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 9,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 9,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "886": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 6.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 6,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 6,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "893": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 4.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "903": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 1.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 1,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 1,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "911": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 3.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "915": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 9.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 10,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 10,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "916": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 3,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 3,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "925": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 11.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 12,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 12,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "928": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 10.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 10,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 10,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "954": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 5,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "957": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 0.0,
+          "coverage": 1.0,
+          "evaluated_examples": 5,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": null,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "recall": null,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "total_examples": 5,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "969": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 3.0,
+          "TP": 1.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.206549,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.206549,
+            1.0
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "980": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 2.0,
+          "TP": 2.0,
+          "coverage": 1.0,
+          "evaluated_examples": 4,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.34238,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.34238,
+            1.0
+          ],
+          "total_examples": 4,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        },
+        "984": {
+          "FN": 0.0,
+          "FP": 0.0,
+          "TN": 5.0,
+          "TP": 2.0,
+          "coverage": 1.0,
+          "evaluated_examples": 7,
+          "evaluator_version": "m3-05-evaluator-v1.0.0",
+          "f1": 1.0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.34238,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.34238,
+            1.0
+          ],
+          "total_examples": 7,
+          "uncertain_examples": 0,
+          "uncertain_policy": "exclude_uncertain",
+          "weighted": false
+        }
+      },
+      "caveat": "Recall is only population-representative when negative/unflagged strata are sampled with known sampling_weight.",
+      "evaluator_version": "m3-05-evaluator-v1.0.0",
+      "primary_ipw_weighted": {
+        "FN": 0.0,
+        "FP": 470.2,
+        "TN": 338177.615,
+        "TP": 6471.0,
+        "coverage": 0.993355,
+        "evaluated_examples": 299,
+        "evaluator_version": "m3-05-evaluator-v1.0.0",
+        "f1": 0.964942,
+        "precision": 0.93226,
+        "precision_ci95": [
+          0.926105,
+          0.937936
+        ],
+        "recall": 1.0,
+        "recall_ci95": [
+          0.999407,
+          1.0
+        ],
+        "total_examples": 301,
+        "uncertain_examples": 2,
+        "uncertain_policy": "exclude_uncertain",
+        "weighted": true
+      },
+      "primary_unweighted": {
+        "FN": 0.0,
+        "FP": 8.0,
+        "TN": 199.0,
+        "TP": 92.0,
+        "coverage": 0.993355,
+        "evaluated_examples": 299,
+        "evaluator_version": "m3-05-evaluator-v1.0.0",
+        "f1": 0.958333,
+        "precision": 0.92,
+        "precision_ci95": [
+          0.850019,
+          0.958907
+        ],
+        "recall": 1.0,
+        "recall_ci95": [
+          0.959919,
+          1.0
+        ],
+        "total_examples": 301,
+        "uncertain_examples": 2,
+        "uncertain_policy": "exclude_uncertain",
+        "weighted": false
+      },
+      "sensitivity_uncertain_as_negative": {
+        "FN": 0.0,
+        "FP": 9.0,
+        "TN": 200.0,
+        "TP": 92.0,
+        "coverage": 1.0,
+        "evaluated_examples": 301,
+        "evaluator_version": "m3-05-evaluator-v1.0.0",
+        "f1": 0.953368,
+        "precision": 0.910891,
+        "precision_ci95": [
+          0.839261,
+          0.952411
+        ],
+        "recall": 1.0,
+        "recall_ci95": [
+          0.959919,
+          1.0
+        ],
+        "total_examples": 301,
+        "uncertain_examples": 2,
+        "uncertain_policy": "uncertain_as_negative",
+        "weighted": false
+      },
+      "sensitivity_uncertain_as_positive": {
+        "FN": 1.0,
+        "FP": 8.0,
+        "TN": 199.0,
+        "TP": 93.0,
+        "coverage": 1.0,
+        "evaluated_examples": 301,
+        "evaluator_version": "m3-05-evaluator-v1.0.0",
+        "f1": 0.953846,
+        "precision": 0.920792,
+        "precision_ci95": [
+          0.851429,
+          0.959319
+        ],
+        "recall": 0.989362,
+        "recall_ci95": [
+          0.942177,
+          0.99812
+        ],
+        "total_examples": 301,
+        "uncertain_examples": 2,
+        "uncertain_policy": "uncertain_as_positive",
+        "weighted": false
+      }
+    }
+  },
+  "tool_version": "step2-union-pr-eval-v1.0.0"
+}

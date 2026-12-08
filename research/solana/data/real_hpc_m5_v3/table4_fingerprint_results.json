@@ -1,0 +1,299 @@
+{
+  "trainer_version": "m5-j4-gpu-trainer-v3.1.0",
+  "device": "cuda",
+  "cuda_name": "NVIDIA H200 MIG 2g.35gb",
+  "bundle_schema": "solanamev.m5_graph_bundle.v1",
+  "n_wallets": 195560,
+  "compute_budget": {
+    "elapsed_seconds": 28596.46,
+    "cost_fp_gpu_h": 7.9435,
+    "peak_vram_mb": 6193.52,
+    "param_budget_cap": 5000000
+  },
+  "summary": [
+    {
+      "model": "GBDT",
+      "split": "in_distribution_temporal",
+      "auprc_mean": 0.219937,
+      "auprc_lo": 0.179807,
+      "auprc_hi": 0.260067,
+      "macro_f1_mean": 0.617254,
+      "recall_mean": 0.191304
+    },
+    {
+      "model": "GBDT",
+      "split": "ood_before_after_protocol_upgrade",
+      "auprc_mean": 0.22581,
+      "auprc_lo": 0.155895,
+      "auprc_hi": 0.295725,
+      "macro_f1_mean": 0.634448,
+      "recall_mean": 0.23815
+    },
+    {
+      "model": "GBDT",
+      "split": "ood_leave_one_pattern_out",
+      "auprc_mean": 0.145524,
+      "auprc_lo": 0.122284,
+      "auprc_hi": 0.168764,
+      "macro_f1_mean": 0.537841,
+      "recall_mean": 0.062418
+    },
+    {
+      "model": "GBDT",
+      "split": "ood_multi_wallet_evasive",
+      "auprc_mean": 0.271241,
+      "auprc_lo": 0.248576,
+      "auprc_hi": 0.293906,
+      "macro_f1_mean": 0.656272,
+      "recall_mean": 0.257722
+    },
+    {
+      "model": "GAT",
+      "split": "in_distribution_temporal",
+      "auprc_mean": 0.274224,
+      "auprc_lo": 0.235691,
+      "auprc_hi": 0.312757,
+      "macro_f1_mean": 0.639389,
+      "recall_mean": 0.280151
+    },
+    {
+      "model": "GAT",
+      "split": "ood_before_after_protocol_upgrade",
+      "auprc_mean": 0.264821,
+      "auprc_lo": 0.219798,
+      "auprc_hi": 0.309845,
+      "macro_f1_mean": 0.630478,
+      "recall_mean": 0.23815
+    },
+    {
+      "model": "GAT",
+      "split": "ood_leave_one_pattern_out",
+      "auprc_mean": 0.267016,
+      "auprc_lo": 0.232405,
+      "auprc_hi": 0.301627,
+      "macro_f1_mean": 0.617551,
+      "recall_mean": 0.214668
+    },
+    {
+      "model": "GAT",
+      "split": "ood_multi_wallet_evasive",
+      "auprc_mean": 0.302528,
+      "auprc_lo": 0.272746,
+      "auprc_hi": 0.33231,
+      "macro_f1_mean": 0.660534,
+      "recall_mean": 0.305146
+    },
+    {
+      "model": "R_GCN",
+      "split": "in_distribution_temporal",
+      "auprc_mean": 0.277623,
+      "auprc_lo": 0.258284,
+      "auprc_hi": 0.296962,
+      "macro_f1_mean": 0.639232,
+      "recall_mean": 0.260492
+    },
+    {
+      "model": "R_GCN",
+      "split": "ood_before_after_protocol_upgrade",
+      "auprc_mean": 0.29324,
+      "auprc_lo": 0.26336,
+      "auprc_hi": 0.32312,
+      "macro_f1_mean": 0.645208,
+      "recall_mean": 0.282081
+    },
+    {
+      "model": "R_GCN",
+      "split": "ood_leave_one_pattern_out",
+      "auprc_mean": 0.313522,
+      "auprc_lo": 0.286231,
+      "auprc_hi": 0.340813,
+      "macro_f1_mean": 0.623922,
+      "recall_mean": 0.218028
+    },
+    {
+      "model": "R_GCN",
+      "split": "ood_multi_wallet_evasive",
+      "auprc_mean": 0.315691,
+      "auprc_lo": 0.275742,
+      "auprc_hi": 0.35564,
+      "macro_f1_mean": 0.678592,
+      "recall_mean": 0.363673
+    },
+    {
+      "model": "HGT_SeqTransformer",
+      "split": "in_distribution_temporal",
+      "auprc_mean": 0.296211,
+      "auprc_lo": 0.273149,
+      "auprc_hi": 0.319273,
+      "macro_f1_mean": 0.639389,
+      "recall_mean": 0.267297
+    },
+    {
+      "model": "HGT_SeqTransformer",
+      "split": "ood_before_after_protocol_upgrade",
+      "auprc_mean": 0.305385,
+      "auprc_lo": 0.300375,
+      "auprc_hi": 0.310395,
+      "macro_f1_mean": 0.646633,
+      "recall_mean": 0.290173
+    },
+    {
+      "model": "HGT_SeqTransformer",
+      "split": "ood_leave_one_pattern_out",
+      "auprc_mean": 0.32502,
+      "auprc_lo": 0.31268,
+      "auprc_hi": 0.33736,
+      "macro_f1_mean": 0.635973,
+      "recall_mean": 0.231222
+    },
+    {
+      "model": "HGT_SeqTransformer",
+      "split": "ood_multi_wallet_evasive",
+      "auprc_mean": 0.298715,
+      "auprc_lo": 0.269333,
+      "auprc_hi": 0.328096,
+      "macro_f1_mean": 0.665623,
+      "recall_mean": 0.320844
+    },
+    {
+      "model": "HGT_no_pool",
+      "split": "in_distribution_temporal",
+      "auprc_mean": 0.277876,
+      "auprc_lo": 0.258698,
+      "auprc_hi": 0.297054,
+      "macro_f1_mean": 0.632386,
+      "recall_mean": 0.257089
+    },
+    {
+      "model": "HGT_no_pool",
+      "split": "ood_before_after_protocol_upgrade",
+      "auprc_mean": 0.290713,
+      "auprc_lo": 0.279569,
+      "auprc_hi": 0.301858,
+      "macro_f1_mean": 0.644117,
+      "recall_mean": 0.283237
+    },
+    {
+      "model": "HGT_no_pool",
+      "split": "ood_leave_one_pattern_out",
+      "auprc_mean": 0.261926,
+      "auprc_lo": 0.233625,
+      "auprc_hi": 0.290228,
+      "macro_f1_mean": 0.605765,
+      "recall_mean": 0.207113
+    },
+    {
+      "model": "HGT_no_pool",
+      "split": "ood_multi_wallet_evasive",
+      "auprc_mean": 0.27323,
+      "auprc_lo": 0.249626,
+      "auprc_hi": 0.296835,
+      "macro_f1_mean": 0.637372,
+      "recall_mean": 0.225305
+    },
+    {
+      "model": "HGT_no_seq",
+      "split": "in_distribution_temporal",
+      "auprc_mean": 0.269999,
+      "auprc_lo": 0.245639,
+      "auprc_hi": 0.29436,
+      "macro_f1_mean": 0.627923,
+      "recall_mean": 0.25293
+    },
+    {
+      "model": "HGT_no_seq",
+      "split": "ood_before_after_protocol_upgrade",
+      "auprc_mean": 0.286967,
+      "auprc_lo": 0.274089,
+      "auprc_hi": 0.299845,
+      "macro_f1_mean": 0.644982,
+      "recall_mean": 0.319653
+    },
+    {
+      "model": "HGT_no_seq",
+      "split": "ood_leave_one_pattern_out",
+      "auprc_mean": 0.287713,
+      "auprc_lo": 0.268191,
+      "auprc_hi": 0.307235,
+      "macro_f1_mean": 0.587488,
+      "recall_mean": 0.148215
+    },
+    {
+      "model": "HGT_no_seq",
+      "split": "ood_multi_wallet_evasive",
+      "auprc_mean": 0.245106,
+      "auprc_lo": 0.202701,
+      "auprc_hi": 0.287511,
+      "macro_f1_mean": 0.652762,
+      "recall_mean": 0.312742
+    },
+    {
+      "model": "Seq_only",
+      "split": "in_distribution_temporal",
+      "auprc_mean": 0.242983,
+      "auprc_lo": 0.218541,
+      "auprc_hi": 0.267424,
+      "macro_f1_mean": 0.626772,
+      "recall_mean": 0.266162
+    },
+    {
+      "model": "Seq_only",
+      "split": "ood_before_after_protocol_upgrade",
+      "auprc_mean": 0.229889,
+      "auprc_lo": 0.193371,
+      "auprc_hi": 0.266408,
+      "macro_f1_mean": 0.624279,
+      "recall_mean": 0.25896
+    },
+    {
+      "model": "Seq_only",
+      "split": "ood_leave_one_pattern_out",
+      "auprc_mean": 0.247643,
+      "auprc_lo": 0.221493,
+      "auprc_hi": 0.273793,
+      "macro_f1_mean": 0.616307,
+      "recall_mean": 0.366663
+    },
+    {
+      "model": "Seq_only",
+      "split": "ood_multi_wallet_evasive",
+      "auprc_mean": 0.279492,
+      "auprc_lo": 0.262589,
+      "auprc_hi": 0.296396,
+      "macro_f1_mean": 0.673207,
+      "recall_mean": 0.417096
+    }
+  ],
+  "wilcoxon_holm_vs_hgt": [
+    {
+      "baseline": "GBDT",
+      "raw_p": 0.125,
+      "holm_p": 0.5
+    },
+    {
+      "baseline": "GAT",
+      "raw_p": 0.125,
+      "holm_p": 0.5
+    },
+    {
+      "baseline": "R_GCN",
+      "raw_p": 0.3125,
+      "holm_p": 0.5
+    },
+    {
+      "baseline": "HGT_no_pool",
+      "raw_p": 0.0625,
+      "holm_p": 0.375
+    },
+    {
+      "baseline": "HGT_no_seq",
+      "raw_p": 0.125,
+      "holm_p": 0.5
+    },
+    {
+      "baseline": "Seq_only",
+      "raw_p": 0.0625,
+      "holm_p": 0.375
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {"key":"e0_kappa","value":"0.75","run":"inter-rater-20261208","commit":"b17a918","machine":"LAPTOP-40H784NV"}
-{"key":"e1_ours_p","value":"73.3","run":"step245-audit-20261207-b17a918","commit":"b17a918","machine":"LAPTOP-40H784NV"}
-{"key":"e1_ours_r","value":"100.0","run":"step245-audit-20261207-b17a918","commit":"b17a918","machine":"LAPTOP-40H784NV"}
+{"key":"e1_ours_p","value":"93.2","run":"step2-union-pr-eval-20261208","commit":"94f9802","machine":"LAPTOP-40H784NV"}
+{"key":"e1_ours_r","value":"100.0","run":"step2-union-pr-eval-20261208","commit":"94f9802","machine":"LAPTOP-40H784NV"}
 {"key":"e1_ours_n","value":"6,456","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
 {"key":"e1_share_same","value":"1.33","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
 {"key":"e1_share_cross","value":"19.02","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
@@ -17,3 +17,9 @@
 {"key":"e1_ours_loss","value":"0.035355","run":"e1-loss-lower-bound-audit-20261208-v2","commit":"d5cd089","machine":"HPC-UIT artifacts audited on LAPTOP-40H784NV"}
 {"key":"e1_heim_loss","value":"0.022525","run":"e1-loss-lower-bound-audit-20261208-v2","commit":"d5cd089","machine":"HPC-UIT artifacts audited on LAPTOP-40H784NV"}
 {"key":"e1_union_loss","value":"0.035355","run":"e1-loss-lower-bound-audit-20261208-v2","commit":"d5cd089","machine":"HPC-UIT artifacts audited on LAPTOP-40H784NV"}
+{"key":"e1_heim_p","value":"94.0","run":"step2-union-pr-eval-20261208","commit":"94f9802","machine":"LAPTOP-40H784NV"}
+{"key":"e1_heim_r","value":"65.4","run":"step2-union-pr-eval-20261208","commit":"94f9802","machine":"LAPTOP-40H784NV"}
+{"key":"e1_imc_p","value":"0.0","run":"step2-union-pr-eval-20261208","commit":"94f9802","machine":"LAPTOP-40H784NV"}
+{"key":"e1_imc_r","value":"0.0","run":"step2-union-pr-eval-20261208","commit":"94f9802","machine":"LAPTOP-40H784NV"}
+{"key":"e1_union_p","value":"93.2","run":"step2-union-pr-eval-20261208","commit":"94f9802","machine":"LAPTOP-40H784NV"}
+{"key":"e1_union_r","value":"100.0","run":"step2-union-pr-eval-20261208","commit":"94f9802","machine":"LAPTOP-40H784NV"}

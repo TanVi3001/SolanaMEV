@@ -2,31 +2,31 @@
 
 ## Scope and interpretation
 
-Offline recomputation from the three local CSVs. The second file is named `codex-review`; therefore these results describe agreement with a Codex-review label set, **not independent human-human inter-rater reliability**. They do not validate the manuscript claim of two human annotators labeling 1,000 cases. No adjudication was performed.
+Offline recomputation from the three local CSVs. Per author provenance clarification (2026-12-08), the second 100-item label file (archived filename `m3-04-manual-labels-codex-review-3class-100-20261208.csv`) was labeled by Annotator #2 (BlockChainist group member). These results report Pass 2 vs. Annotator #2 (BlockChainist) inter-rater agreement on 100 blind items; 14 disagreements remain pending adjudication, and full 1,000-case coverage is not yet established.
 
 ## Input integrity
 
 | File | Rows | UTF-8 BOM | SHA-256 | Non-empty reasons |
 |---|---:|---:|---|---:|
-| Pass 2 blind | 100 | False | `8e6b1b4c77ab6dc8d5b281603ae6895e35bcd228218edc564194398de797528f` | 19 |
-| Codex review | 100 | True | `f24d6be1d2565ef5aa0f47c000b380fccebe4bc3b5b8238e439fa46ed302cadb` | 100 |
-| Pass 1 | 1000 | False | `6caa1c45ced3c9eea08c26ef9f2a212738fe362a576e4c79fd68d17358c71e20` | 705 |
+| Pass 2 blind (Vi) | 100 | False | `8e6b1b4c77ab6dc8d5b281603ae6895e35bcd228218edc564194398de797528f` | 19 |
+| Annotator #2 (BlockChainist) | 100 | True | `f24d6be1d2565ef5aa0f47c000b380fccebe4bc3b5b8238e439fa46ed302cadb` | 100 |
+| Pass 1 (Vi) | 1000 | False | `6caa1c45ced3c9eea08c26ef9f2a212738fe362a576e4c79fd68d17358c71e20` | 705 |
 
-ID/data checks: 100/100 matching Pass2/Codex IDs; exact ID-set match = True; Pass1 coverage = True; invalid labels = False; metadata mismatches = 0.
+ID/data checks: 100/100 matching Pass2/Annotator #2 IDs; exact ID-set match = True; Pass1 coverage = True; invalid labels = False; metadata mismatches = 0.
 
 ## Agreement metrics
 
 | Comparison | Classes | Raw agreement | Cohen's κ | Confusion matrix (rows = left, columns = right) |
 |---|---|---:|---:|---|
-| Pass2 vs Codex review | positive, negative, ambiguous, insufficient_evidence | 86.0% | 0.753521 (`0.75`) | `[[20, 0, 0, 0], [2, 55, 0, 0], [4, 4, 11, 0], [0, 4, 0, 0]]` |
-| Pass2 vs Codex review; insufficient→ambiguous | positive, negative, ambiguous | 86.0% | 0.751597 (`0.75`) | `[[20, 0, 0], [2, 55, 0], [4, 8, 11]]` |
-| Pass1 Vi vs Codex review; 3-class | positive, negative, ambiguous | 91.0% | 0.841130 (`0.84`) | `[[25, 0, 0], [0, 55, 0], [1, 8, 11]]` |
+| Pass2 vs Annotator #2 (BlockChainist) | positive, negative, ambiguous, insufficient_evidence | 86.0% | 0.753521 (`0.75`) | `[[20, 0, 0, 0], [2, 55, 0, 0], [4, 4, 11, 0], [0, 4, 0, 0]]` |
+| Pass2 vs Annotator #2 (BlockChainist); insufficient→ambiguous | positive, negative, ambiguous | 86.0% | 0.751597 (`0.75`) | `[[20, 0, 0], [2, 55, 0], [4, 8, 11]]` |
+| Pass1 Vi vs Annotator #2 (BlockChainist); 3-class | positive, negative, ambiguous | 91.0% | 0.841130 (`0.84`) | `[[25, 0, 0], [0, 55, 0], [1, 8, 11]]` |
 
-The recomputed four-class κ rounds to `0.75`. This value must be described as Pass2-to-Codex-review agreement unless the source of the second label set is independently established. It must not be presented as two-human reliability.
+The recomputed four-class κ rounds to `0.75` (Pass 2 Vi vs. Annotator #2 from the BlockChainist group, n=100 blind items). 14 disagreements remain pending adjudication.
 
-## Pass2/Codex disagreements
+## Pass2 vs Annotator #2 (BlockChainist) disagreements
 
-| Sample | Pass2 | Codex review | Pass2 reason | Codex-review reason |
+| Sample | Pass2 (Vi) | Annotator #2 (BlockChainist) | Pass2 reason | Annotator #2 reason |
 |---|---|---|---|---|
 | M304-0001 | ambiguous | negative |  | Một chân báo OTHER hoặc thiếu biến động base-target, nên không xác nhận được swap trên cùng cặp. |
 | M304-0002 | insufficient_evidence | negative |  | Quét toàn slot không thấy chân front cùng chiều và backrun đảo chiều do cùng ví quanh victim. |
@@ -86,6 +86,6 @@ The recomputed four-class κ rounds to `0.75`. This value must be described as P
   "value_matches_recomputed_4class_rounding": true,
   "commit_resolves_in_local_git": true,
   "machine_matches_current_host": true,
-  "interpretation": "Descriptive agreement between Pass 2 and a Codex-review label set; this is not independent human-human inter-rater reliability and does not support the manuscript's 1,000-case/two-human-annotator sentence."
+  "interpretation": "Inter-rater agreement between Pass 2 (Lê Tấn Vĩ) and Annotator #2 (BlockChainist group member, per author provenance clarification; archived filename m3-04-manual-labels-codex-review-3class-100-20261208.csv) on 100 blind items; 14 disagreements remain pending adjudication, and full 1,000-case coverage is not yet completed."
 }
 ```

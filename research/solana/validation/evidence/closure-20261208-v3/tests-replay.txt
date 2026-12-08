@@ -1,0 +1,14 @@
+test_cpmm_r0_accuracy_under_0_1_pct (test_replay.TestM6Replay.test_cpmm_r0_accuracy_under_0_1_pct) ... ok
+test_fba_reductions_monotone_for_nested_batch_fixture_and_limits_fail (test_replay.TestM6Replay.test_fba_reductions_monotone_for_nested_batch_fixture_and_limits_fail) ... ok
+test_fba_same_batch_round_trip_has_zero_pre_fee_profit (test_replay.TestM6Replay.test_fba_same_batch_round_trip_has_zero_pre_fee_profit) ... ok
+test_fba_two_sided_internal_crossing_clears_at_one_price (test_replay.TestM6Replay.test_fba_two_sided_internal_crossing_clears_at_one_price) ... ok
+test_fba_unmatched_flow_price_matches_cpmm_trade (test_replay.TestM6Replay.test_fba_unmatched_flow_price_matches_cpmm_trade) ... ok
+test_pool_requires_explicit_fee_configuration (test_replay.TestM6Replay.test_pool_requires_explicit_fee_configuration) ... ok
+test_r0_accuracy_rejects_nonpositive_values (test_replay.TestM6Replay.test_r0_accuracy_rejects_nonpositive_values) ... ok
+test_r0_to_r4_frontier_and_exact_m7_row_order (test_replay.TestM6Replay.test_r0_to_r4_frontier_and_exact_m7_row_order) ... ok
+test_replay_csv_enforces_static_adaptive_bound_and_keeps_missing_blank (test_replay.TestM6Replay.test_replay_csv_enforces_static_adaptive_bound_and_keeps_missing_blank) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.033s
+
+OK

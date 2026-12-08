@@ -1,0 +1,934 @@
+{
+  "mode": "DRY_RUN_ONLY (values.tex untouched; legacy CSV and M5 v9/v10 artifacts ignored)",
+  "total_keys": 165,
+  "mapped_approved_result_count": 145,
+  "still_pending_count": 20,
+  "approved_result_schema": [
+    "key",
+    "value",
+    "run",
+    "commit",
+    "machine"
+  ],
+  "approved_result_rows": 145,
+  "input_result_files": [
+    {
+      "path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/results/step1_step2_real.jsonl",
+      "exists": true,
+      "rows": 8,
+      "sha256": "ee85e9e4f3818cc3960ddd5463d2e3003708a581a4b5f5a5aa79095457ebb289"
+    },
+    {
+      "path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/results/step2_e1_real.jsonl",
+      "exists": true,
+      "rows": 25,
+      "sha256": "f883e2316bd05f0c21acc737e43d9ed16175028a9b1d794c47ebac0165acdb2c"
+    },
+    {
+      "path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/results/step3_m5_real.jsonl",
+      "exists": true,
+      "rows": 17,
+      "sha256": "3d006c92943204a592a0126f26ccee561322da056fcfe11dbcbdbd4374eb8d8b"
+    },
+    {
+      "path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/results/step4_causal_real.jsonl",
+      "exists": true,
+      "rows": 59,
+      "sha256": "cbc9087369b41e4545a4300f8d32453a4365903f0f5b37f02f675e3c273b221d"
+    },
+    {
+      "path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/results/step5_replay_real.jsonl",
+      "exists": true,
+      "rows": 36,
+      "sha256": "d6a0cec37de2eeff61a4566d5bfe4d78dd02713ff917aa536ce2cf9d8e710587"
+    }
+  ],
+  "values_tex_path": "E:/BlockChain/Slot_by_Slot__Solana_MEV_extracted/data/values.tex",
+  "values_tex_sha256_before": "5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55",
+  "values_tex_sha256_after": "5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55",
+  "values_tex_unchanged": true,
+  "would_write_values_tex": false,
+  "run": "step245_mapper_1f3346f61be5",
+  "commit": "94f9802b5acfc98ad86056258bca5d52d7b758d8",
+  "working_tree_dirty": true,
+  "mapper_source_sha256": "df11b4a9ba4a386560fff839b8861fe90b4a1e9194c5e043420213dfdecd54b5",
+  "machine": "LAPTOP-40H784NV",
+  "proposed_mappings": [
+    {
+      "key": "cost_causal_h",
+      "current_tag": "mock",
+      "current_value": "1.5",
+      "proposed_value": "1.13"
+    },
+    {
+      "key": "cost_fp_2g_h",
+      "current_tag": "mock",
+      "current_value": "9",
+      "proposed_value": "7.94"
+    },
+    {
+      "key": "cost_replay_h",
+      "current_tag": "mock",
+      "current_value": "9.0",
+      "proposed_value": "0.24"
+    },
+    {
+      "key": "e0_dense_gap",
+      "current_tag": "mock",
+      "current_value": "2.9",
+      "proposed_value": "11.09"
+    },
+    {
+      "key": "e0_dune",
+      "current_tag": "mock",
+      "current_value": "0.8",
+      "proposed_value": "0.27"
+    },
+    {
+      "key": "e0_epochs_a",
+      "current_tag": "mock",
+      "current_value": "20",
+      "proposed_value": "10"
+    },
+    {
+      "key": "e0_epochs_b",
+      "current_tag": "mock",
+      "current_value": "296",
+      "proposed_value": "40"
+    },
+    {
+      "key": "e0_gb",
+      "current_tag": "mock",
+      "current_value": "41",
+      "proposed_value": "36.5"
+    },
+    {
+      "key": "e0_imc_repro",
+      "current_tag": "mock",
+      "current_value": "96.4",
+      "proposed_value": "100.0"
+    },
+    {
+      "key": "e0_kappa",
+      "current_tag": "mock",
+      "current_value": "0.87",
+      "proposed_value": "0.75"
+    },
+    {
+      "key": "e0_slots",
+      "current_tag": "mock",
+      "current_value": "0.44",
+      "proposed_value": "0.21"
+    },
+    {
+      "key": "e0_swaps",
+      "current_tag": "mock",
+      "current_value": "131.8",
+      "proposed_value": "3.25"
+    },
+    {
+      "key": "e1_heim_loss",
+      "current_tag": "mock",
+      "current_value": "39.3",
+      "proposed_value": "0.022525"
+    },
+    {
+      "key": "e1_heim_n",
+      "current_tag": "mock",
+      "current_value": "2,417",
+      "proposed_value": "4,501"
+    },
+    {
+      "key": "e1_heim_p",
+      "current_tag": "mock",
+      "current_value": "93.8",
+      "proposed_value": "94.0"
+    },
+    {
+      "key": "e1_heim_r",
+      "current_tag": "mock",
+      "current_value": "71.5",
+      "proposed_value": "65.4"
+    },
+    {
+      "key": "e1_hhi_op",
+      "current_tag": "mock",
+      "current_value": "0.21",
+      "proposed_value": "0.077"
+    },
+    {
+      "key": "e1_imc_loss",
+      "current_tag": "mock",
+      "current_value": "21.6",
+      "proposed_value": "0.000014"
+    },
+    {
+      "key": "e1_imc_n",
+      "current_tag": "mock",
+      "current_value": "1,284",
+      "proposed_value": "1"
+    },
+    {
+      "key": "e1_imc_p",
+      "current_tag": "mock",
+      "current_value": "97.1",
+      "proposed_value": "0.0"
+    },
+    {
+      "key": "e1_imc_r",
+      "current_tag": "mock",
+      "current_value": "38.4",
+      "proposed_value": "0.0"
+    },
+    {
+      "key": "e1_leader_top",
+      "current_tag": "mock",
+      "current_value": "29.4",
+      "proposed_value": "3.1"
+    },
+    {
+      "key": "e1_ours_loss",
+      "current_tag": "mock",
+      "current_value": "45.2",
+      "proposed_value": "0.035355"
+    },
+    {
+      "key": "e1_ours_n",
+      "current_tag": "mock",
+      "current_value": "2,811",
+      "proposed_value": "6,456"
+    },
+    {
+      "key": "e1_ours_p",
+      "current_tag": "mock",
+      "current_value": "95.6",
+      "proposed_value": "93.2"
+    },
+    {
+      "key": "e1_ours_r",
+      "current_tag": "mock",
+      "current_value": "83.1",
+      "proposed_value": "100.0"
+    },
+    {
+      "key": "e1_outside_bundle",
+      "current_tag": "mock",
+      "current_value": "58.7",
+      "proposed_value": "97.0"
+    },
+    {
+      "key": "e1_share_cross",
+      "current_tag": "mock",
+      "current_value": "31.6",
+      "proposed_value": "19.0"
+    },
+    {
+      "key": "e1_share_evasive",
+      "current_tag": "mock",
+      "current_value": "14.2",
+      "proposed_value": "79.7"
+    },
+    {
+      "key": "e1_share_same",
+      "current_tag": "mock",
+      "current_value": "54.2",
+      "proposed_value": "1.3"
+    },
+    {
+      "key": "e1_snipe_first",
+      "current_tag": "mock",
+      "current_value": "34.8",
+      "proposed_value": "0.90"
+    },
+    {
+      "key": "e1_top5_op",
+      "current_tag": "mock",
+      "current_value": "68.3",
+      "proposed_value": "60.0"
+    },
+    {
+      "key": "e1_union_loss",
+      "current_tag": "mock",
+      "current_value": "46.8",
+      "proposed_value": "0.035355"
+    },
+    {
+      "key": "e1_union_n",
+      "current_tag": "mock",
+      "current_value": "2,903",
+      "proposed_value": "6,991"
+    },
+    {
+      "key": "e1_union_p",
+      "current_tag": "mock",
+      "current_value": "92.4",
+      "proposed_value": "93.2"
+    },
+    {
+      "key": "e1_union_r",
+      "current_tag": "mock",
+      "current_value": "84.9",
+      "proposed_value": "100.0"
+    },
+    {
+      "key": "e2_alpen_ci",
+      "current_tag": "mock",
+      "current_value": "1.4",
+      "proposed_value": "6.55"
+    },
+    {
+      "key": "e2_alpen_est",
+      "current_tag": "mock",
+      "current_value": "$+$0.6",
+      "proposed_value": "$+$12.69"
+    },
+    {
+      "key": "e2_balance",
+      "current_tag": "mock",
+      "current_value": "0.6",
+      "proposed_value": "13.0"
+    },
+    {
+      "key": "e2_bam_base",
+      "current_tag": "mock",
+      "current_value": "14.8",
+      "proposed_value": "135.6"
+    },
+    {
+      "key": "e2_bam_ci",
+      "current_tag": "mock",
+      "current_value": "1.6",
+      "proposed_value": "52.61"
+    },
+    {
+      "key": "e2_bam_est",
+      "current_tag": "mock",
+      "current_value": "$-$3.1",
+      "proposed_value": "$-$23.98"
+    },
+    {
+      "key": "e2_bam_mbar",
+      "current_tag": "mock",
+      "current_value": "0.8",
+      "proposed_value": "0.00"
+    },
+    {
+      "key": "e2_bam_placebo_ci",
+      "current_tag": "mock",
+      "current_value": "1.4",
+      "proposed_value": "553.8"
+    },
+    {
+      "key": "e2_bam_placebo_est",
+      "current_tag": "mock",
+      "current_value": "$+$0.2",
+      "proposed_value": "$-$342.6"
+    },
+    {
+      "key": "e2_bam_pretrend",
+      "current_tag": "mock",
+      "current_value": "0.41",
+      "proposed_value": "0.139"
+    },
+    {
+      "key": "e2_bam_share",
+      "current_tag": "mock",
+      "current_value": "31",
+      "proposed_value": "82.4"
+    },
+    {
+      "key": "e2_cross50_ci",
+      "current_tag": "mock",
+      "current_value": "0.7",
+      "proposed_value": "10.38"
+    },
+    {
+      "key": "e2_cross50_est",
+      "current_tag": "mock",
+      "current_value": "$+$1.4",
+      "proposed_value": "$-$21.64"
+    },
+    {
+      "key": "e2_same50_ci",
+      "current_tag": "mock",
+      "current_value": "0.6",
+      "proposed_value": "0.75"
+    },
+    {
+      "key": "e2_same50_est",
+      "current_tag": "mock",
+      "current_value": "$-$0.9",
+      "proposed_value": "$+$0.11"
+    },
+    {
+      "key": "e2_snipe50_ci",
+      "current_tag": "mock",
+      "current_value": "1.3",
+      "proposed_value": "0.78"
+    },
+    {
+      "key": "e2_snipe50_est",
+      "current_tag": "mock",
+      "current_value": "$-$2.6",
+      "proposed_value": "$+$0.73"
+    },
+    {
+      "key": "e3_fba100_adapt",
+      "current_tag": "mock",
+      "current_value": "61.8",
+      "proposed_value": "50.8"
+    },
+    {
+      "key": "e3_fba100_fail",
+      "current_tag": "mock",
+      "current_value": "1.2",
+      "proposed_value": "0.2"
+    },
+    {
+      "key": "e3_fba100_lat",
+      "current_tag": "mock",
+      "current_value": "50",
+      "proposed_value": "50"
+    },
+    {
+      "key": "e3_fba100_static",
+      "current_tag": "mock",
+      "current_value": "79.4",
+      "proposed_value": "50.8"
+    },
+    {
+      "key": "e3_fba200_adapt",
+      "current_tag": "mock",
+      "current_value": "72.0",
+      "proposed_value": "50.8"
+    },
+    {
+      "key": "e3_fba200_fail",
+      "current_tag": "mock",
+      "current_value": "1.6",
+      "proposed_value": "0.2"
+    },
+    {
+      "key": "e3_fba200_lat",
+      "current_tag": "mock",
+      "current_value": "100",
+      "proposed_value": "100"
+    },
+    {
+      "key": "e3_fba200_static",
+      "current_tag": "mock",
+      "current_value": "86.1",
+      "proposed_value": "50.8"
+    },
+    {
+      "key": "e3_fba400_adapt",
+      "current_tag": "mock",
+      "current_value": "78.4",
+      "proposed_value": "47.3"
+    },
+    {
+      "key": "e3_fba400_fail",
+      "current_tag": "mock",
+      "current_value": "2.3",
+      "proposed_value": "0.2"
+    },
+    {
+      "key": "e3_fba400_lat",
+      "current_tag": "mock",
+      "current_value": "200",
+      "proposed_value": "200"
+    },
+    {
+      "key": "e3_fba400_static",
+      "current_tag": "mock",
+      "current_value": "90.3",
+      "proposed_value": "47.3"
+    },
+    {
+      "key": "e3_fba50_adapt",
+      "current_tag": "mock",
+      "current_value": "47.5",
+      "proposed_value": "51.6"
+    },
+    {
+      "key": "e3_fba50_fail",
+      "current_tag": "mock",
+      "current_value": "0.9",
+      "proposed_value": "0.2"
+    },
+    {
+      "key": "e3_fba50_lat",
+      "current_tag": "mock",
+      "current_value": "25",
+      "proposed_value": "25"
+    },
+    {
+      "key": "e3_fba50_static",
+      "current_tag": "mock",
+      "current_value": "68.2",
+      "proposed_value": "51.6"
+    },
+    {
+      "key": "e3_mcp2_adapt",
+      "current_tag": "mock",
+      "current_value": "29.0",
+      "proposed_value": "45.9"
+    },
+    {
+      "key": "e3_mcp2_fail",
+      "current_tag": "mock",
+      "current_value": "0.3",
+      "proposed_value": "0.0"
+    },
+    {
+      "key": "e3_mcp2_lat",
+      "current_tag": "mock",
+      "current_value": "30",
+      "proposed_value": "30"
+    },
+    {
+      "key": "e3_mcp2_static",
+      "current_tag": "mock",
+      "current_value": "41.2",
+      "proposed_value": "49.7"
+    },
+    {
+      "key": "e3_mcp4_adapt",
+      "current_tag": "mock",
+      "current_value": "44.2",
+      "proposed_value": "68.8"
+    },
+    {
+      "key": "e3_mcp4_fail",
+      "current_tag": "mock",
+      "current_value": "0.4",
+      "proposed_value": "0.0"
+    },
+    {
+      "key": "e3_mcp4_lat",
+      "current_tag": "mock",
+      "current_value": "30",
+      "proposed_value": "30"
+    },
+    {
+      "key": "e3_mcp4_static",
+      "current_tag": "mock",
+      "current_value": "66.8",
+      "proposed_value": "73.9"
+    },
+    {
+      "key": "e3_mcp8_adapt",
+      "current_tag": "mock",
+      "current_value": "52.7",
+      "proposed_value": "80.7"
+    },
+    {
+      "key": "e3_mcp8_fail",
+      "current_tag": "mock",
+      "current_value": "0.6",
+      "proposed_value": "0.0"
+    },
+    {
+      "key": "e3_mcp8_lat",
+      "current_tag": "mock",
+      "current_value": "30",
+      "proposed_value": "30"
+    },
+    {
+      "key": "e3_mcp8_static",
+      "current_tag": "mock",
+      "current_value": "79.5",
+      "proposed_value": "86.3"
+    },
+    {
+      "key": "e3_rand_fail",
+      "current_tag": "mock",
+      "current_value": "0.4",
+      "proposed_value": "0.2"
+    },
+    {
+      "key": "e3_rand_lat",
+      "current_tag": "mock",
+      "current_value": "0",
+      "proposed_value": "0"
+    },
+    {
+      "key": "e3_rand_static",
+      "current_tag": "mock",
+      "current_value": "41.5",
+      "proposed_value": "61.1"
+    },
+    {
+      "key": "e3_rep_fail",
+      "current_tag": "mock",
+      "current_value": "0.1",
+      "proposed_value": "0.0"
+    },
+    {
+      "key": "e3_rep_lat",
+      "current_tag": "mock",
+      "current_value": "0",
+      "proposed_value": "0"
+    },
+    {
+      "key": "e3_rep_static",
+      "current_tag": "mock",
+      "current_value": "22.7",
+      "proposed_value": "0.0"
+    },
+    {
+      "key": "e3_slots",
+      "current_tag": "mock",
+      "current_value": "0.31",
+      "proposed_value": "0.0245"
+    },
+    {
+      "key": "f2_m1_ci",
+      "current_tag": "mock",
+      "current_value": "0.00",
+      "proposed_value": "0.00"
+    },
+    {
+      "key": "f2_m1_est",
+      "current_tag": "mock",
+      "current_value": "0.0",
+      "proposed_value": "0.0"
+    },
+    {
+      "key": "f2_m2_ci",
+      "current_tag": "mock",
+      "current_value": "1.10",
+      "proposed_value": "8.14"
+    },
+    {
+      "key": "f2_m2_est",
+      "current_tag": "mock",
+      "current_value": "0.2",
+      "proposed_value": "$-$9.02"
+    },
+    {
+      "key": "f2_m3_ci",
+      "current_tag": "mock",
+      "current_value": "1.10",
+      "proposed_value": "18.30"
+    },
+    {
+      "key": "f2_m3_est",
+      "current_tag": "mock",
+      "current_value": "$-$0.4",
+      "proposed_value": "$-$1.81"
+    },
+    {
+      "key": "f2_m4_ci",
+      "current_tag": "mock",
+      "current_value": "1.10",
+      "proposed_value": "30.67"
+    },
+    {
+      "key": "f2_m4_est",
+      "current_tag": "mock",
+      "current_value": "0.1",
+      "proposed_value": "$+$14.80"
+    },
+    {
+      "key": "f2_m5_ci",
+      "current_tag": "mock",
+      "current_value": "1.10",
+      "proposed_value": "129.16"
+    },
+    {
+      "key": "f2_m5_est",
+      "current_tag": "mock",
+      "current_value": "$-$0.2",
+      "proposed_value": "$-$93.50"
+    },
+    {
+      "key": "f2_m6_ci",
+      "current_tag": "mock",
+      "current_value": "1.10",
+      "proposed_value": "89.50"
+    },
+    {
+      "key": "f2_m6_est",
+      "current_tag": "mock",
+      "current_value": "0.3",
+      "proposed_value": "$+$47.48"
+    },
+    {
+      "key": "f2_p0_ci",
+      "current_tag": "mock",
+      "current_value": "1.20",
+      "proposed_value": "96.77"
+    },
+    {
+      "key": "f2_p0_est",
+      "current_tag": "mock",
+      "current_value": "$-$1.8",
+      "proposed_value": "$+$36.44"
+    },
+    {
+      "key": "f2_p1_ci",
+      "current_tag": "mock",
+      "current_value": "1.25",
+      "proposed_value": "74.26"
+    },
+    {
+      "key": "f2_p1_est",
+      "current_tag": "mock",
+      "current_value": "$-$2.6",
+      "proposed_value": "$+$21.32"
+    },
+    {
+      "key": "f2_p2_ci",
+      "current_tag": "mock",
+      "current_value": "1.30",
+      "proposed_value": "87.27"
+    },
+    {
+      "key": "f2_p2_est",
+      "current_tag": "mock",
+      "current_value": "$-$3.0",
+      "proposed_value": "$-$116.47"
+    },
+    {
+      "key": "f2_p3_ci",
+      "current_tag": "mock",
+      "current_value": "1.35",
+      "proposed_value": "183.72"
+    },
+    {
+      "key": "f2_p3_est",
+      "current_tag": "mock",
+      "current_value": "$-$3.3",
+      "proposed_value": "$+$87.66"
+    },
+    {
+      "key": "f2_p4_ci",
+      "current_tag": "mock",
+      "current_value": "1.40",
+      "proposed_value": "99.81"
+    },
+    {
+      "key": "f2_p4_est",
+      "current_tag": "mock",
+      "current_value": "$-$3.5",
+      "proposed_value": "$+$74.23"
+    },
+    {
+      "key": "f2_p5_ci",
+      "current_tag": "mock",
+      "current_value": "1.45",
+      "proposed_value": "158.65"
+    },
+    {
+      "key": "f2_p5_est",
+      "current_tag": "mock",
+      "current_value": "$-$3.6",
+      "proposed_value": "$+$130.28"
+    },
+    {
+      "key": "f2_p6_ci",
+      "current_tag": "mock",
+      "current_value": "1.50",
+      "proposed_value": "70.66"
+    },
+    {
+      "key": "f2_p6_est",
+      "current_tag": "mock",
+      "current_value": "$-$3.9",
+      "proposed_value": "$-$50.21"
+    },
+    {
+      "key": "f3_cross_200",
+      "current_tag": "mock",
+      "current_value": "9.2",
+      "proposed_value": "31.8"
+    },
+    {
+      "key": "f3_cross_250",
+      "current_tag": "mock",
+      "current_value": "7.7",
+      "proposed_value": "51.5"
+    },
+    {
+      "key": "f3_cross_300",
+      "current_tag": "mock",
+      "current_value": "6.4",
+      "proposed_value": "52.9"
+    },
+    {
+      "key": "f3_cross_350",
+      "current_tag": "mock",
+      "current_value": "4.9",
+      "proposed_value": "50.9"
+    },
+    {
+      "key": "f3_cross_400",
+      "current_tag": "mock",
+      "current_value": "3.6",
+      "proposed_value": "21.1"
+    },
+    {
+      "key": "f3_evasive_200",
+      "current_tag": "mock",
+      "current_value": "2.5",
+      "proposed_value": "16.4"
+    },
+    {
+      "key": "f3_evasive_250",
+      "current_tag": "mock",
+      "current_value": "2.3",
+      "proposed_value": "34.8"
+    },
+    {
+      "key": "f3_evasive_300",
+      "current_tag": "mock",
+      "current_value": "2.2",
+      "proposed_value": "27.0"
+    },
+    {
+      "key": "f3_evasive_350",
+      "current_tag": "mock",
+      "current_value": "2.0",
+      "proposed_value": "39.6"
+    },
+    {
+      "key": "f3_evasive_400",
+      "current_tag": "mock",
+      "current_value": "1.9",
+      "proposed_value": "15.5"
+    },
+    {
+      "key": "f3_same_200",
+      "current_tag": "mock",
+      "current_value": "6.2",
+      "proposed_value": "5.2"
+    },
+    {
+      "key": "f3_same_250",
+      "current_tag": "mock",
+      "current_value": "7.3",
+      "proposed_value": "5.9"
+    },
+    {
+      "key": "f3_same_300",
+      "current_tag": "mock",
+      "current_value": "8.1",
+      "proposed_value": "5.4"
+    },
+    {
+      "key": "f3_same_350",
+      "current_tag": "mock",
+      "current_value": "9.0",
+      "proposed_value": "9.4"
+    },
+    {
+      "key": "f3_same_400",
+      "current_tag": "mock",
+      "current_value": "9.8",
+      "proposed_value": "2.6"
+    },
+    {
+      "key": "fp_hgt_f1",
+      "current_tag": "mock",
+      "current_value": "78.4",
+      "proposed_value": "62.8"
+    },
+    {
+      "key": "fp_hgt_in",
+      "current_tag": "mock",
+      "current_value": "0.87",
+      "proposed_value": "0.270"
+    },
+    {
+      "key": "fp_hgt_ood",
+      "current_tag": "mock",
+      "current_value": "0.76",
+      "proposed_value": "0.287"
+    },
+    {
+      "key": "fp_hgt_unseen",
+      "current_tag": "mock",
+      "current_value": "47.9",
+      "proposed_value": "14.8"
+    },
+    {
+      "key": "fp_ours_f1",
+      "current_tag": "mock",
+      "current_value": "82.7",
+      "proposed_value": "63.9"
+    },
+    {
+      "key": "fp_ours_in",
+      "current_tag": "mock",
+      "current_value": "0.91",
+      "proposed_value": "0.296"
+    },
+    {
+      "key": "fp_ours_ood",
+      "current_tag": "mock",
+      "current_value": "0.84",
+      "proposed_value": "0.305"
+    },
+    {
+      "key": "fp_ours_unseen",
+      "current_tag": "mock",
+      "current_value": "58.6",
+      "proposed_value": "23.1"
+    },
+    {
+      "key": "fp_seq_f1",
+      "current_tag": "mock",
+      "current_value": "74.9",
+      "proposed_value": "62.7"
+    },
+    {
+      "key": "fp_seq_in",
+      "current_tag": "mock",
+      "current_value": "0.83",
+      "proposed_value": "0.243"
+    },
+    {
+      "key": "fp_seq_ood",
+      "current_tag": "mock",
+      "current_value": "0.73",
+      "proposed_value": "0.230"
+    },
+    {
+      "key": "fp_seq_unseen",
+      "current_tag": "mock",
+      "current_value": "41.0",
+      "proposed_value": "36.7"
+    },
+    {
+      "key": "fp_xgb_f1",
+      "current_tag": "mock",
+      "current_value": "72.8",
+      "proposed_value": "61.7"
+    },
+    {
+      "key": "fp_xgb_in",
+      "current_tag": "mock",
+      "current_value": "0.82",
+      "proposed_value": "0.220"
+    },
+    {
+      "key": "fp_xgb_ood",
+      "current_tag": "mock",
+      "current_value": "0.66",
+      "proposed_value": "0.226"
+    },
+    {
+      "key": "fp_xgb_unseen",
+      "current_tag": "mock",
+      "current_value": "31.5",
+      "proposed_value": "6.2"
+    }
+  ],
+  "still_pending_groups": {
+    "cost": 8,
+    "e2": 2,
+    "e3": 2,
+    "fp": 8
+  }
+}

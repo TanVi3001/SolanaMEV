@@ -1,0 +1,494 @@
+{
+  "schema_version": "solanamev.offline_closure_audit.v1",
+  "generated_at_utc": "2026-12-08T13:50:39.829333+00:00",
+  "scope": "Offline metadata/result audit. No network, RPC/CAR fetch, full raw Parquet scan, HPC job, or values.tex write.",
+  "base_git_head": "94f9802b5acfc98ad86056258bca5d52d7b758d8",
+  "immutable_values_tex": {
+    "path": "E:/BlockChain/Slot_by_Slot__Solana_MEV_extracted/data/values.tex",
+    "sha256": "5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55",
+    "expected_sha256": "5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55",
+    "unchanged_from_required_digest": true
+  },
+  "step4_tip_share": {
+    "status": "UNMEASURED_BLOCKED",
+    "paper_keys": [
+      "e2_tip50_est",
+      "e2_tip50_ci"
+    ],
+    "panel_path": "research/solana/data/real_hpc_step2_full/hourly_panel_546.jsonl",
+    "panel_rows": 2426,
+    "panel_columns": [
+      "cross_per_10k",
+      "log_volume_per_hour",
+      "same_per_10k",
+      "slot_ms",
+      "snipe_first_slot_pct",
+      "sol_volatility_per_hour",
+      "timestamp_unix",
+      "tip_share_pct",
+      "validator_id"
+    ],
+    "tip_or_fee_columns": [
+      "tip_share_pct"
+    ],
+    "tip_share_pct_nonmissing_rows": 0,
+    "tip_share_pct_missing_rows": 2426,
+    "closure_outcome": {
+      "status": "UNMEASURED",
+      "reason": "outcome column is absent or entirely missing"
+    },
+    "causal_source": {
+      "path": "research/solana/causal/m4_02_to_06_estimators.py",
+      "exists": true,
+      "bytes": 27046,
+      "sha256": "a622a1de30285b23164c458d66dc23fca8d0443937a3d73a81379e933bb7a087"
+    },
+    "estimator_source_has_tip_share_outcome": true,
+    "closure_runner_source": {
+      "path": "research/solana/jobs/run_step245_hpc_closure.py",
+      "exists": true,
+      "bytes": 43557,
+      "sha256": "69672849fd3bf35f7b6237cbee2c405ad2dbcc1edd87bd131ab71cac5441564d"
+    },
+    "closure_runner_emits_null_tip_share": true,
+    "paper_result_keys_present": [],
+    "reason": "The retained 2,426-row hourly panel has tip_share_pct null in every row and has no separate tip-amount or fee-amount columns; the closure marks tip_share_pct UNMEASURED. The numerator/denominator cannot be reconstructed from these retained fields."
+  },
+  "step5_adaptive_replay": {
+    "status": "UNMEASURED_BLOCKED",
+    "paper_keys": [
+      "e3_rand_adapt",
+      "e3_rep_adapt"
+    ],
+    "r1_r3_frontier_rows": [
+      {
+        "rule": "R1",
+        "param": "perm100",
+        "latency_ms": 0.0,
+        "loss_red_static": 61.13,
+        "loss_red_adaptive": null,
+        "fail_rate_pct": 0.23
+      },
+      {
+        "rule": "R3",
+        "param": "top10pct_leader_50pct_downweight",
+        "latency_ms": 0.0,
+        "loss_red_static": 0.0,
+        "loss_red_adaptive": null,
+        "fail_rate_pct": 0.0
+      }
+    ],
+    "adaptive_paper_result_keys_present": [],
+    "replay_code_sha256": "e46ebfacfda3efa185bf20840c3d0b7b20a71dac7bcb71da2626bf47f0293908",
+    "code_documents_missing_optimizer_or_rule": true,
+    "prior_case_audit_documents_no_validated_case_set": true,
+    "r0_summary": {
+      "decoded_pool_slots_checked": 28086,
+      "decoded_pool_slots_passed_02pct": 24500,
+      "verified_sandwich_slots": 187
+    },
+    "reason": "R1 and R3 adaptive values are null in the closure and absent from the approved result JSONL. The replay implementation requires an explicit adaptive strategy set/optimizer; R3's penalty/targeting rule is unspecified. The retained prior audit also records no validated sandwich case set for empirical replay.",
+    "runner_timing_scopes": {
+      "step4_elapsed_seconds": "Unified runner timer begins at process t_start and is recorded after Step 4; it includes prior stages, so it is not an isolated causal-only runtime.",
+      "replay_elapsed_seconds": "Replay timer begins at t_rep immediately before R0/replay evaluation and ends after frontier output; this is narrower than full job wall time.",
+      "runner_contains_step4_start_timer": true,
+      "runner_contains_replay_start_timer": true,
+      "runner_computes_replay_cost_from_replay_timer": true
+    }
+  },
+  "step6_compute_budget": {
+    "status": "PARTIAL_WITH_UNMEASURED_AND_SCOPE_CONFLICTS",
+    "eight_pending_cost_keys": [
+      {
+        "key": "cost_detect_h",
+        "status": "UNMEASURED_BLOCKED",
+        "value": null,
+        "reason": "The 503.92-second Step 2 summary is an integrated run (sampling/filtering, extraction, Jito, loss valuation and launchpad analysis); no stage-specific decode/detect timer is recorded."
+      },
+      {
+        "key": "cost_fetch_h",
+        "status": "UNMEASURED_BLOCKED",
+        "value": null,
+        "reason": "No full Tier-A/B fetch wall-time measurement is isolated; the integrated Step 2 elapsed time is not a fetch-only runtime."
+      },
+      {
+        "key": "cost_fp_1g_h",
+        "status": "UNMEASURED_BLOCKED",
+        "value": null,
+        "reason": "No measured trainer run on H200 MIG 1g.18gb is present."
+      },
+      {
+        "key": "cost_fp_cpu_h",
+        "status": "UNMEASURED_BLOCKED",
+        "value": null,
+        "reason": "No measured CPU-only run of the same fingerprint training protocol is present; GPU runtime is not extrapolated."
+      },
+      {
+        "key": "cost_graph_h",
+        "status": "UNMEASURED_BLOCKED",
+        "value": null,
+        "reason": "No isolated temporal-graph construction runtime is recorded."
+      },
+      {
+        "key": "cost_peak_ram",
+        "status": "UNMEASURED_BLOCKED",
+        "value": null,
+        "reason": "No host-process peak RSS / RAM measurement is available; the 6,193.52 MB datum is GPU VRAM and is not host RAM."
+      },
+      {
+        "key": "cost_total_days",
+        "status": "UNMEASURED_BLOCKED",
+        "value": null,
+        "reason": "Full-study CPU wall-time is not measured, and multiple stage-specific costs are missing."
+      },
+      {
+        "key": "cost_total_days_gpu",
+        "status": "UNMEASURED_BLOCKED",
+        "value": null,
+        "reason": "Full-study mixed CPU/GPU wall-time is not measured, and multiple stage-specific costs are missing."
+      }
+    ],
+    "cost_audit_prior_source_hashes_all_match": true,
+    "prior_cost_audit_source_checks": [
+      {
+        "path": "research/solana/data/real_hpc_step2_full/step2_full_hpc_summary.json",
+        "exists": true,
+        "bytes": 6628,
+        "sha256": "44a4d920f5848fd93cb898a6736a8e7c9c59bb9b26a5090ad21ac4aef339af6d",
+        "expected_sha256": "44a4d920f5848fd93cb898a6736a8e7c9c59bb9b26a5090ad21ac4aef339af6d",
+        "hash_matches_prior_audit": true
+      },
+      {
+        "path": "research/solana/data/step245_real_out/step2_e1_closure.json",
+        "exists": true,
+        "bytes": 823,
+        "sha256": "ccb076014ead605c11109429be9331af4c08da2dbada6849929adc11c5065312",
+        "expected_sha256": "ccb076014ead605c11109429be9331af4c08da2dbada6849929adc11c5065312",
+        "hash_matches_prior_audit": true
+      },
+      {
+        "path": "research/solana/data/step245_real_out/step4_causal_closure.json",
+        "exists": true,
+        "bytes": 11861,
+        "sha256": "c1daa8795e0d7218cff2a646aac7217fd7eb31bfab779715e5aff0dea0ad7fcd",
+        "expected_sha256": "c1daa8795e0d7218cff2a646aac7217fd7eb31bfab779715e5aff0dea0ad7fcd",
+        "hash_matches_prior_audit": true
+      },
+      {
+        "path": "research/solana/data/step245_real_out/step5_replay_closure.json",
+        "exists": true,
+        "bytes": 2333,
+        "sha256": "98d4f368463f7645c4b6910688c7b7d964c3726568fca8a73e0c702f9676f185",
+        "expected_sha256": "98d4f368463f7645c4b6910688c7b7d964c3726568fca8a73e0c702f9676f185",
+        "hash_matches_prior_audit": true
+      },
+      {
+        "path": "research/solana/data/real_hpc_tierb_bam/tierb_bam_timing.csv",
+        "exists": true,
+        "bytes": 2988,
+        "sha256": "5444bc0b4d3e5faccd709d5e5978477700d028f0f414c26668a1d685cec88262",
+        "expected_sha256": "5444bc0b4d3e5faccd709d5e5978477700d028f0f414c26668a1d685cec88262",
+        "hash_matches_prior_audit": true
+      },
+      {
+        "path": "research/solana/jobs/run_step2_full_hpc.py",
+        "exists": true,
+        "bytes": 51357,
+        "sha256": "addb3ecac2e1df6fa4c773918e942ac57c77e1d41d9ebbada08a44e1288e51db",
+        "expected_sha256": "addb3ecac2e1df6fa4c773918e942ac57c77e1d41d9ebbada08a44e1288e51db",
+        "hash_matches_prior_audit": true
+      },
+      {
+        "path": "research/solana/jobs/run_step2_full_hpc.sbatch",
+        "exists": true,
+        "bytes": 1519,
+        "sha256": "f3252284d8e287dbbd0279959ef1e929a3885ea5eccc3b9dc5f4ab4c4b5cfcc4",
+        "expected_sha256": "f3252284d8e287dbbd0279959ef1e929a3885ea5eccc3b9dc5f4ab4c4b5cfcc4",
+        "hash_matches_prior_audit": true
+      },
+      {
+        "path": "research/solana/jobs/output_safety.py",
+        "exists": true,
+        "bytes": 692,
+        "sha256": "3c4686708165bd5ddaae8b84bee52ddecfd1de3daadd17527cdc9f8e5ff1e957",
+        "expected_sha256": "3c4686708165bd5ddaae8b84bee52ddecfd1de3daadd17527cdc9f8e5ff1e957",
+        "hash_matches_prior_audit": true
+      },
+      {
+        "path": "research/solana/data/real_hpc_m5_v3/table4_fingerprint_results.json",
+        "exists": true,
+        "bytes": 7462,
+        "sha256": "411d7c1301b8cb6e9d26bd21f7456e67704842972b52fc8f82108e24dac52482",
+        "expected_sha256": "411d7c1301b8cb6e9d26bd21f7456e67704842972b52fc8f82108e24dac52482",
+        "hash_matches_prior_audit": true
+      },
+      {
+        "path": "research/solana/validation/evidence/overnight-closure-20261208/m5_v310_ingestion_audit.json",
+        "exists": true,
+        "bytes": 10325,
+        "sha256": "263312c9582f4176fed6b266d9bbed630bf6d1b4c382ae701a9193baa141f0dc",
+        "expected_sha256": "263312c9582f4176fed6b266d9bbed630bf6d1b4c382ae701a9193baa141f0dc",
+        "hash_matches_prior_audit": true
+      },
+      {
+        "path": "research/solana/data/results/step3_m5_real.jsonl",
+        "exists": true,
+        "bytes": 2992,
+        "sha256": "3d006c92943204a592a0126f26ccee561322da056fcfe11dbcbdbd4374eb8d8b",
+        "expected_sha256": "3d006c92943204a592a0126f26ccee561322da056fcfe11dbcbdbd4374eb8d8b",
+        "hash_matches_prior_audit": true
+      },
+      {
+        "path": "research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m5_graph_bundle.json.gz",
+        "exists": true,
+        "bytes": 67373076,
+        "sha256": "80ac7ce3b97739e7f764250d46795643d4b8109135d5b031f3d8c21d01e5a6c3",
+        "expected_sha256": "80ac7ce3b97739e7f764250d46795643d4b8109135d5b031f3d8c21d01e5a6c3",
+        "hash_matches_prior_audit": true
+      },
+      {
+        "path": "research/solana/data/results/step4_causal_real.jsonl",
+        "exists": true,
+        "bytes": 8584,
+        "sha256": "cbc9087369b41e4545a4300f8d32453a4365903f0f5b37f02f675e3c273b221d",
+        "expected_sha256": "cbc9087369b41e4545a4300f8d32453a4365903f0f5b37f02f675e3c273b221d",
+        "hash_matches_prior_audit": true
+      },
+      {
+        "path": "research/solana/data/results/step5_replay_real.jsonl",
+        "exists": true,
+        "bytes": 5251,
+        "sha256": "d6a0cec37de2eeff61a4566d5bfe4d78dd02713ff917aa536ce2cf9d8e710587",
+        "expected_sha256": "d6a0cec37de2eeff61a4566d5bfe4d78dd02713ff917aa536ce2cf9d8e710587",
+        "hash_matches_prior_audit": true
+      }
+    ],
+    "measured_cost_fp_2g_h": {
+      "key": "cost_fp_2g_h",
+      "status": "MEASURED_EXISTING",
+      "value_hours": 7.94,
+      "source_exact_hours": 7.9435,
+      "reason": "M5 v3.1.0 result records elapsed 28,596.46 seconds on H200 MIG 2g.35gb; existing result row is formatted to 2 decimals."
+    },
+    "runtime_conflicts": {
+      "cost_causal_h": {
+        "approved_result_hours": 1.13,
+        "closure_elapsed_seconds": 871.07,
+        "closure_elapsed_hours": 0.24196389,
+        "status": "CONFLICT_UNMEASURED"
+      },
+      "cost_replay_h": {
+        "approved_result_hours": 0.2422,
+        "closure_replay_elapsed_seconds": 0.38,
+        "closure_replay_elapsed_hours": 0.00010556,
+        "closure_cost_hours": 0.0001,
+        "status": "CONFLICT_UNMEASURED"
+      }
+    }
+  },
+  "step2_pr_and_mapper": {
+    "p_r_report": {
+      "path": "research/solana/data/real_hpc_step2_full/union_pr_out/step2_union_pr_report.json",
+      "exists": true,
+      "bytes": 107266,
+      "sha256": "626cf3d596339ab2c7d896604e576a6e9a85c48e3d591d216c19503baa64a899"
+    },
+    "p_r_report_sidecar_valid": true,
+    "p_r_recomputed_report": {
+      "path": "research/solana/validation/evidence/closure-20261208-v3/recomputed-union-pr/step2_union_pr_report.json",
+      "exists": true,
+      "bytes": 107266,
+      "sha256": "626cf3d596339ab2c7d896604e576a6e9a85c48e3d591d216c19503baa64a899"
+    },
+    "p_r_recomputed_sidecar_valid": true,
+    "p_r_recomputed_report_byte_identical": true,
+    "p_r_report_inputs": [
+      {
+        "path": "research/solana/data/real_hpc_step2_full/annotation_kit/blind_candidates_101_for_human_annotated.csv",
+        "exists": true,
+        "bytes": 54179,
+        "sha256": "88aa61dd7b66e7fd8eb4cbe8f5ffab458c1376b5cdc471b1e8bf34a8836f193a",
+        "expected_sha256": "88aa61dd7b66e7fd8eb4cbe8f5ffab458c1376b5cdc471b1e8bf34a8836f193a",
+        "hash_matches_report": true
+      },
+      {
+        "path": "research/solana/data/real_hpc_step2_full/annotation_kit/unflagged_swaps_200_for_human_annotated_rechecked.csv",
+        "exists": true,
+        "bytes": 75207,
+        "sha256": "243829e5f81436fcee409c5896098ca416317e8e96f35e7788442b8dc0f42a03",
+        "expected_sha256": "243829e5f81436fcee409c5896098ca416317e8e96f35e7788442b8dc0f42a03",
+        "hash_matches_report": true
+      },
+      {
+        "path": "research/solana/data/real_hpc_step2_full/union_out/blind-candidate-validation-private-map.json",
+        "exists": true,
+        "bytes": 24921,
+        "sha256": "02b0a9422f54204fd33d1da12dfbc3190ef886337001927730c453846730b939",
+        "expected_sha256": "02b0a9422f54204fd33d1da12dfbc3190ef886337001927730c453846730b939",
+        "hash_matches_report": true
+      }
+    ],
+    "p_r_input_hashes_valid": true,
+    "reported_annotated_coverage": "101 blind candidates + 200 rechecked unflagged swaps labeled by Annotator #2 (BlockChainist); coverage 299/301 (99.34%).",
+    "p_r_paper_keys_pct": {
+      "e1_heim_p": "94.0",
+      "e1_heim_r": "65.4",
+      "e1_imc_p": "0.0",
+      "e1_imc_r": "0.0",
+      "e1_ours_p": "93.2",
+      "e1_ours_r": "100.0",
+      "e1_union_p": "93.2",
+      "e1_union_r": "100.0"
+    },
+    "p_r_values_match_approved_jsonl": true,
+    "step2_e1_result": {
+      "path": "research/solana/data/results/step2_e1_real.jsonl",
+      "exists": true,
+      "bytes": 3421,
+      "sha256": "f883e2316bd05f0c21acc737e43d9ed16175028a9b1d794c47ebac0165acdb2c"
+    },
+    "step2_e1_sidecar_valid": true,
+    "mapper_dry_run": {
+      "path": "research/solana/validation/evidence/closure-20261208-v3/mapper_dry_run.json",
+      "sidecar_valid": true,
+      "mapped_approved_result_count": 145,
+      "total_keys": 165,
+      "still_pending_count": 20,
+      "still_pending_groups": {
+        "cost": 8,
+        "e2": 2,
+        "e3": 2,
+        "fp": 8
+      },
+      "e1_pending_count": 0,
+      "values_tex_unchanged": true,
+      "values_tex_sha256_before": "5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55",
+      "values_tex_sha256_after": "5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55"
+    }
+  },
+  "unit_test_suites": {
+    "detection": {
+      "path": "research/solana/validation/evidence/closure-20261208-v3/tests-detection.txt",
+      "sha256": "12524fec316e4e09ef87ea367b8ca7ef4ba13e354082dabc5cbea997a5163802",
+      "tests_run": 51,
+      "passed": true
+    },
+    "causal": {
+      "path": "research/solana/validation/evidence/closure-20261208-v3/tests-causal.txt",
+      "sha256": "19cbff0a6a23201d4d1feb24614cd527336afd9ceafd4014d8251d33b55331a4",
+      "tests_run": 9,
+      "passed": true
+    },
+    "replay": {
+      "path": "research/solana/validation/evidence/closure-20261208-v3/tests-replay.txt",
+      "sha256": "49eba42b996cdde0d3e1d3cf98e534e7e50bb5af1246cc56b80c3aa56ca53769",
+      "tests_run": 9,
+      "passed": true
+    },
+    "jobs": {
+      "path": "research/solana/validation/evidence/closure-20261208-v3/tests-jobs.txt",
+      "sha256": "3fcfe6deebd0564b111d37b9283c18bc40d293d2e37a519f8542fac514765001",
+      "tests_run": 9,
+      "passed": true
+    }
+  },
+  "all_unit_test_suites_pass": true,
+  "all_inputs": [
+    {
+      "path": "research/solana/data/real_hpc_step2_full/hourly_panel_546.jsonl",
+      "exists": true,
+      "bytes": 688809,
+      "sha256": "e803657a212ff5ed730e276451d4d70552d10a79fe05882af3bfde4991669056"
+    },
+    {
+      "path": "research/solana/data/step245_real_out/step4_causal_closure.json",
+      "exists": true,
+      "bytes": 11861,
+      "sha256": "c1daa8795e0d7218cff2a646aac7217fd7eb31bfab779715e5aff0dea0ad7fcd"
+    },
+    {
+      "path": "research/solana/data/step245_real_out/step5_replay_closure.json",
+      "exists": true,
+      "bytes": 2333,
+      "sha256": "98d4f368463f7645c4b6910688c7b7d964c3726568fca8a73e0c702f9676f185"
+    },
+    {
+      "path": "research/solana/data/results/step4_causal_real.jsonl",
+      "exists": true,
+      "bytes": 8584,
+      "sha256": "cbc9087369b41e4545a4300f8d32453a4365903f0f5b37f02f675e3c273b221d"
+    },
+    {
+      "path": "research/solana/data/results/step5_replay_real.jsonl",
+      "exists": true,
+      "bytes": 5251,
+      "sha256": "d6a0cec37de2eeff61a4566d5bfe4d78dd02713ff917aa536ce2cf9d8e710587"
+    },
+    {
+      "path": "research/solana/causal/m4_02_to_06_estimators.py",
+      "exists": true,
+      "bytes": 27046,
+      "sha256": "a622a1de30285b23164c458d66dc23fca8d0443937a3d73a81379e933bb7a087"
+    },
+    {
+      "path": "research/solana/replay/m6_replay_r0_r4.py",
+      "exists": true,
+      "bytes": 9829,
+      "sha256": "e46ebfacfda3efa185bf20840c3d0b7b20a71dac7bcb71da2626bf47f0293908"
+    },
+    {
+      "path": "research/solana/jobs/run_step245_hpc_closure.py",
+      "exists": true,
+      "bytes": 43557,
+      "sha256": "69672849fd3bf35f7b6237cbee2c405ad2dbcc1edd87bd131ab71cac5441564d"
+    },
+    {
+      "path": "research/solana/validation/evidence/step2-4-5-review-20261207/step2-4-5-codex-handoff.md",
+      "exists": true,
+      "bytes": 38914,
+      "sha256": "9e9fc46d3c13662ba420567f03a3122b2f27aa4b03418561aa96ba7146318450"
+    },
+    {
+      "path": "research/solana/validation/evidence/closure-20261208-v2/cost_ledger_audit.json",
+      "exists": true,
+      "bytes": 6769,
+      "sha256": "a47bdb063575225fa72edffdcefffd8221773224aa161e9ad425c1685240c757"
+    },
+    {
+      "path": "research/solana/validation/evidence/closure-20261208-v3/mapper_dry_run.json",
+      "exists": true,
+      "bytes": 21449,
+      "sha256": "98dbebfd6a485857b7ee748f8cdbd052c00acc640dccb6266a0b6bbb7bda4f9c"
+    },
+    {
+      "path": "research/solana/data/real_hpc_step2_full/union_pr_out/step2_union_pr_report.json",
+      "exists": true,
+      "bytes": 107266,
+      "sha256": "626cf3d596339ab2c7d896604e576a6e9a85c48e3d591d216c19503baa64a899"
+    },
+    {
+      "path": "research/solana/validation/evidence/closure-20261208-v3/recomputed-union-pr/step2_union_pr_report.json",
+      "exists": true,
+      "bytes": 107266,
+      "sha256": "626cf3d596339ab2c7d896604e576a6e9a85c48e3d591d216c19503baa64a899"
+    },
+    {
+      "path": "research/solana/data/results/step2_e1_real.jsonl",
+      "exists": true,
+      "bytes": 3421,
+      "sha256": "f883e2316bd05f0c21acc737e43d9ed16175028a9b1d794c47ebac0165acdb2c"
+    },
+    {
+      "path": "research/solana/data/results/step1_step2_real.jsonl",
+      "exists": true,
+      "bytes": 1272,
+      "sha256": "ee85e9e4f3818cc3960ddd5463d2e3003708a581a4b5f5a5aa79095457ebb289"
+    },
+    {
+      "path": "research/solana/data/results/step3_m5_real.jsonl",
+      "exists": true,
+      "bytes": 2992,
+      "sha256": "3d006c92943204a592a0126f26ccee561322da056fcfe11dbcbdbd4374eb8d8b"
+    }
+  ]
+}

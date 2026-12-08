@@ -1,0 +1,8 @@
+python=Python 3.11.9
+file_count=6
+PASS research/solana/pipeline/alpenglow_pre_post_qc.py
+PASS research/solana/validation/evidence/closure-20261208-v3/audit_step4_step5_step6.py
+PASS research/solana/validation/evidence/closure-20261208-v3/refresh_curated_manifest.py
+PASS research/solana/validation/evidence/overnight-closure-20261208/build_closure_reports.py
+PASS research/solana/validation/evidence/overnight-closure-20261208/render_demo_from_verified_artifacts.py
+PASS research/solana/validation/evidence/overnight-closure-20261208/step2_inter_rater_audit.py

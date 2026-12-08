@@ -201,18 +201,18 @@ def main() -> None:
         "\\subtitle{12/2026 Spec Dashboard (\\colorbox{realbg}{\\textcolor{realfg}{\\textbf{Green = REAL}}} \\quad \\colorbox{mockbg}{\\textcolor{mockfg}{Yellow = MOCK Placeholder}})}",
         "\\subtitle{Verified evidence dashboard (green = approved artifact value; yellow = UNMEASURED)}",
     )
-    text = text.replace("Manual annot. $\\kappa$ (\\texttt{e0\\_kappa})", "Pass2 vs Codex-review $\\kappa$ (n=100)")
+    text = text.replace("Manual annot. $\\kappa$ (\\texttt{e0\\_kappa})", "Vi vs Annotator \\#2 (BlockChainist) $\\kappa$ (n=100)")
     text = text.replace(
         "      \\end{tabular}\n    \\end{column}\n    \\begin{column}{0.50\\textwidth}",
         "      \\end{tabular}\n"
-        "      \\tiny Not independent human-human reliability; see the label-audit caveat.\n"
+        "      \\tiny 100-item inter-rater (Vi vs BlockChainist); 14 disagreements pending adjudication.\n"
         "    \\end{column}\n"
         "    \\begin{column}{0.50\\textwidth}",
         1,
     )
     text = text.replace(
-        "\\tiny Not independent human-human reliability; see the label-audit caveat.\\n    \\end{column}",
-        "\\tiny Not independent human-human reliability; see the label-audit caveat.\n    \\end{column}",
+        "\\tiny 100-item inter-rater (Vi vs BlockChainist); 14 disagreements pending adjudication.\\n    \\end{column}",
+        "\\tiny 100-item inter-rater (Vi vs BlockChainist); 14 disagreements pending adjudication.\n    \\end{column}",
     )
     text = text.replace(
         "      \\end{tabular}\n    \\end{column}\n  \\end{columns}\n\\end{frame}\n\n% --- Slide 3: Frame 2 - Table V Detection ---",
@@ -222,11 +222,11 @@ def main() -> None:
         1,
     )
     text = text.replace("\\textbf{Ours (Full $W=8$ + Graph)}", "\\textbf{Ours (full detector; provisional labels)}")
-    text = text.replace("\\vspace{10pt}\n  \\begin{block}{Market Structure \\& Concentration Metrics}", "\\vspace{5pt}\n  \\begin{alertblock}{Label audit caveat}\n    \\scriptsize The 0.75 value is Pass-2 vs. Codex-review agreement on 100 cases (86\\% raw agreement), not two-human inter-rater reliability; the 1,000-case manuscript claim remains unverified. Precision/recall are provisional single-rater Pass-1 estimates.\n  \\end{alertblock}\n  \\begin{block}{Market Structure \\& Concentration Metrics}")
+    text = text.replace("\\vspace{10pt}\n  \\begin{block}{Market Structure \\& Concentration Metrics}", "\\vspace{5pt}\n  \\begin{alertblock}{Label audit note}\n    \\scriptsize The 0.75 value is Pass-2 (Vi) vs. Annotator \\#2 (BlockChainist group member) agreement on 100 cases (86\\% raw agreement); 14 items remain pending adjudication. Precision/recall are provisional single-rater Pass-1 estimates.\n  \\end{alertblock}\n  \\begin{block}{Market Structure \\& Concentration Metrics}")
     text = text.replace("\\begin{block}{Pipeline Status (2026-12-05)}", "\\begin{block}{Verified local evidence status (2026-12-08)}")
     status_list = (
         "\\begin{itemize}\n"
-        "      \\item \\textbf{Step 1 / Step 2:} approved result sets present; 100-case Pass2/Codex-review audit gives $\\kappa=0.75$ with 14 disagreements (not independent-human reliability).\n"
+        "      \\item \\textbf{Step 1 / Step 2:} approved result sets present; 100-case Pass2 (Vi) vs Annotator \\#2 (BlockChainist) gives $\\kappa=0.75$ (14 items pending adjudication).\n"
         "      \\item \\textbf{Step 3 M5 v3.1.0:} 7 models $\\times$ 4 splits, 195,560 wallets, H200 MIG 2g.35gb; 7.94 GPU-h.\n"
         "      \\item \\textbf{Steps 4 / 5:} approved JSONL files contain 57 causal and 36 replay keys; scope and missing paper metrics remain documented in evidence.\n"
         "    \\end{itemize}"
