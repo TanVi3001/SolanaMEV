@@ -11,4 +11,6 @@ research/solana/validation/evidence/overnight-closure-20261208/input_codex_revie
 research/solana/detection/evidence/m3-04-manual-labels-pass1-1000-20261206.csv -text !eol whitespace=cr-at-eol
 research/solana/detection/evidence/m3-04-manual-labels-pass2-blind-100-20261207.csv -text !eol whitespace=cr-at-eol
 research/solana/validation/evidence/closure-20261208-v3/*.txt -text !eol whitespace=cr-at-eol
+research/solana/data/real_hpc_step2_full/annotation_kit/blind_candidates_101_for_human_annotated.csv -text !eol whitespace=cr-at-eol
+research/solana/data/real_hpc_step2_full/annotation_kit/unflagged_swaps_200_for_human_annotated_rechecked.csv -text !eol whitespace=cr-at-eol
 *.gz binary

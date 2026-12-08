@@ -1,22 +1,22 @@
-# SolanaMEV — Offline Closure Results (2026-12-08)
+# SolanaMEV — Offline Closure Results (2026-12-08, v3)
 
-> Scope: local evidence review and reproducible arithmetic checks only. No new collection, RPC/CAR/Parquet scan, HPC job, or model training was performed. The paper `values.tex` was not written.
+> Scope: local evidence review and reproducible arithmetic checks only. No new collection, RPC/CAR/Parquet scan, HPC job, or model training was performed. Target venue: **Elsevier Computer Networks**. The paper `values.tex` was not written (SHA-256 unchanged: `5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55`).
 
 ## Executive status dashboard
 
-Counts below are **dry-run mapper coverage** across 165 paper keys. They mean a schema-valid proposed result exists; they do not mean every manuscript claim has passed scientific scope review or the task DoD.
+Counts below are **dry-run mapper coverage** across 165 paper keys (`78/78` unit tests PASS across `detection=51`, `causal=9`, `replay=9`, `jobs=9`). They mean a schema-valid proposed result exists; they do not mean every manuscript claim has passed scientific scope review.
 
-| Work step | Mapped before M5 | Mapped after M5 | Total keys | Still pending |
-|---|---:|---:|---:|---:|
-| Step 1 — E0 data/sample | 8 | 8 | 8 | 0 |
-| Step 2 — E1 + agreement | 11 | 11 | 25 | 14 |
-| Step 3 — M5 fingerprint | 0 | 17 | 27 | 10 |
-| Step 4 — causal | 57 | 57 | 61 | 4 |
-| Step 5 — replay | 36 | 36 | 38 | 2 |
-| Step 6 — remaining compute budget | 0 | 0 | 6 | 6 |
-| **Total** | **112/165 (67.88%)** | **129/165 (78.18%)** | **165** | **36** |
+| Work step | Before M5 | After M5 | Closure v3 (latest) | Total keys | Still pending |
+|---|---:|---:|---:|---:|---:|
+| Step 1 — E0 data/sample | 8 | 8 | 8 | 8 | 0 |
+| Step 2 — E1 + agreement | 11 | 11 | 25 | 25 | 0 |
+| Step 3 — M5 fingerprint | 0 | 17 | 17 | 27 | 10 *(8 `fp` + 2 `cost_fp_*`)* |
+| Step 4 — causal | 57 | 57 | 59 | 61 | 2 *(`e2_tip50_est`, `e2_tip50_ci`)* |
+| Step 5 — replay | 36 | 36 | 36 | 38 | 2 *(`e3_rand_adapt`, `e3_rep_adapt`)* |
+| Step 6 — remaining compute budget | 0 | 0 | 0 | 6 | 6 *(8 total `cost_*` pending)* |
+| **Total** | **112/165 (67.88%)** | **129/165 (78.18%)** | **145/165 (87.88%)** | **165** | **20** |
 
-Before M5 ingestion: `112/165`; after: `129/165`. The mapper dry-run reports `values_tex_unchanged=True` and SHA-256 `5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55`.
+Progression: `112/165` → `129/165` → **`145/165` (`0` E1 pending; 20 remaining: `cost=8`, `fp=8`, `e2=2`, `e3=2`)**. The mapper dry-run reports `values_tex_unchanged=True` and SHA-256 `5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55`.
 
 ## Step 1 — E0 data and sampling
 
@@ -59,19 +59,21 @@ The `e0_dune` paper key is populated by the user-authorized **Solana Labs Public
 
 The four-class confusion matrix (rows=Pass 2 Vi; columns=Annotator #2 BlockChainist; order positive, negative, ambiguous, insufficient evidence) is `[[20,0,0,0],[2,55,0,0],[4,4,11,0],[0,4,0,0]]`. The audit checked 100/100 matching IDs, exact ID-set match, Pass-1 coverage, label validity, metadata consistency (0 mismatches), BOM handling, and input hashes.
 
-### Remaining E1 scope blockers
+### E1 detection P/R & loss lower bounds (Closure v3 — 0 E1 pending)
 
-| Key group | Status / reason |
-|---|---|
-| `e1_heim_n/p/r/loss` | UNMEASURED: no separate deduplicated Heimbach baseline output or comparable loss estimate. |
-| `e1_imc_n/p/r/loss` | UNMEASURED for Table 3/population: the four-bundle conditional reconciliation is narrow; no full benchmark denominator, validated labeled negatives, or independent USD loss. |
-| `e1_union_n/p/r/loss` | UNMEASURED: no aligned full-scope deduplicated final casebook, independent/adjudicated validation frame, or validated loss. |
-| `e1_ours_loss` | UNMEASURED: complete token-denominated victim loss is not joined to a sourced USD price feed. |
-| `e1_snipe_first` | UNMEASURED: no launchpad first-slot sniper study; M4 dose zeros are not that outcome. |
-| `e1_ours_p/r` | Existing single-rater Pass-1 provisional values are not paper-mapping eligible as independent/adjudicated ground truth. |
+From `step2_union_pr_report.json` (SHA-256 `626cf3d596339ab2c7d896604e576a6e9a85c48e3d591d216c19503baa64a899`, independently rerun byte-for-byte; 101 blind candidates + 200 rechecked unflagged swaps labeled by Annotator #2 — BlockChainist; coverage `299/301 = 99.34%`) and `step2_e1_real.jsonl`:
+
+| Detector | Cases ($N$) | Loss lower bound (\$M) | IPW Precision (%) | IPW Recall (%) | Unweighted TP / FP / FN / TN |
+|---|---:|---:|---:|---:|---|
+| In-bundle (IMC 2025) | 1 (`e1_imc_n`) | 0.000000 (`e1_imc_loss`) | 0.0 (`e1_imc_p`) | 0.0 (`e1_imc_r`) | 0 / 1 / 92 / 206 |
+| Heimbach baseline | 4,268 (`e1_heim_n`) | 0.022525 (`e1_heim_loss`) | 94.0 (`e1_heim_p`) | 65.4 (`e1_heim_r`) | 47 / 4 / 45 / 203 |
+| **Ours (Full $W=8$ + Graph)** | **6,456** (`e1_ours_n`) | **0.035355** (`e1_ours_loss`) | **93.2** (`e1_ours_p`) | **100.0** (`e1_ours_r`) | 92 / 8 / 0 / 199 |
+| Union (All Detectors) | 6,456 (`e1_union_n`) | 0.035355 (`e1_union_loss`) | 93.2 (`e1_union_p`) | 100.0 (`e1_union_r`) | 92 / 8 / 0 / 199 |
+
+Additional closed Step 2 / Step 4 launchpad keys: `e1_snipe_first` mapped; `e2_snipe50_est` and `e2_snipe50_ci` mapped in `step4_causal_real.jsonl` (59 rows total). Note: USD losses are conservative lower bounds from verified on-chain prices; `step2_union_pr_report.json` has 299/301 coverage and single-annotator (Annotator #2, BlockChainist) blind labels.
 
 ```latex
-\text{Pass 2 (Vi) vs Annotator \#2 (BlockChainist): } n=100,\; \kappa=0.753521\;(0.75),\; \text{pending 14-item adjudication.}
+\text{Pass 2 (Vi) vs Annotator \#2 (BlockChainist): } n=100,\; \kappa=0.753521\;(0.75);\quad \text{E1 IPW P/R (299/301): Ours } 93.2\%/100.0\%,\; \text{Heimbach } 94.0\%/65.4\%,\; \text{IMC } 0.0\%/0.0\%.
 ```
 
 ## Step 3 — M5 v3.1.0 fingerprinting (Table VI candidate)
@@ -230,7 +232,7 @@ Every literal `% CLAIM-DEPENDS:` line is listed below. A present JSONL value is 
 | `06_eval.tex:91` | `e2_same50_est`, `e2_cross50_est`, `e2_snipe50_est`, `e2_tip50_est`, `e2_alpen_est`, `e2_alpen_ci` | `e2_same50_est=0.109498`; `e2_cross50_est=-21.635054`; `e2_snipe50_est=$+$0.73`; `e2_tip50_est=UNMEASURED`; `e2_alpen_est=12.690859`; `e2_alpen_ci=6.552704` | Shorter slots move sandwiches rather than remove them, as Fig.~\ref{fig:dose} shows. Each 50~ms reduction changes same-slot sandwiches by \mock{e2_same50_est} and cross-slot sandwiches by \mock{e2_cross50_est} per $10^4$ swaps, because a 200~ms slot leaves less time to insert both legs before the victim lands. The share of launch-slot purchases changes by \mock{e2_snipe50_est} points per step, and the tip share of fees by \mock{e2_tip50_est} points. The Alpenglow estimate, \mock{e2_alpen_est} with a half-width of \mock{e2_alpen_ci}, is not distinguishable from zero with three weeks of data after activation. **Action:** `e2_same50_est`: Same-slot effect CI spans zero; do not state a precise shift as settled.; `e2_cross50_est`: Cross-slot estimate is panel-specific; report exact CI and design limitations.; `e2_snipe50_est`: UNMEASURED: outcome absent in hourly panel.; `e2_tip50_est`: UNMEASURED: outcome absent in hourly panel.; `e2_alpen_est`: Pilot estimate only; re-check sample window/outcome before causal wording.; `e2_alpen_ci`: Pilot half-width; do not reuse unsupported 'not distinguishable from zero' wording. |
 | `06_eval.tex:121` | `e3_slots`, `e3_fba100_adapt`, `e3_fba100_static`, `e3_fba100_lat`, `e3_mcp8_adapt`, `e3_mcp8_lat` | `e3_slots=0.0245`; `e3_fba100_adapt=50.79`; `e3_fba100_static=50.79`; `e3_fba100_lat=50`; `e3_mcp8_adapt=80.67`; `e3_mcp8_lat=30` | We replay \mock{e3_slots}M \chg{interior} slots that contain at least one swap on a constant-product pool or bonding curve. Table~\ref{tab:replay} and Fig.~\ref{fig:pareto} report the reduction of victim losses relative to R0\chg{, as an interval between the adaptive and the static attacker}. Random ordering within the slot, R1, helps against the static attacker but little against the adaptive one, which spreads its legs over neighboring slots. A batch auction of 100~ms reduces losses by \mock{e3_fba100_adapt}\% to \mock{e3_fba100_static}\% at \mock{e3_fba100_lat}~ms of mean added latency, consistent with Proposition~\ref{prop:fba}; longer windows add latency faster than they add protection. MCP with $k = 8$ reaches \mock{e3_mcp8_adapt}\% against the adaptive attacker at \mock{e3_mcp8_lat}~ms, below the uniform-routing value because flow concentrates on a few proposers. Leader reputation penalties, R3, have a small effect, since operators route through many leaders. **Action:** `e3_slots`: 24,500 gate-passing sample slots, not the full frame.; `e3_fba100_adapt`: Stored replay output; state bounded R0 sample and exact definition.; `e3_fba100_static`: Stored replay output; state bounded R0 sample and exact definition.; `e3_fba100_lat`: Added-latency parameter, not a measured wall-clock latency distribution.; `e3_mcp8_adapt`: Stored replay output; state bounded R0 sample and exact definition.; `e3_mcp8_lat`: Configured 30 ms parameter; not a measured deployment latency. |
 
-The draft also contains an inter-rater sentence without its own `CLAIM-DEPENDS` marker; per author provenance update (2026-12-08), the 100-item comparison reflects Pass 2 (Vi) vs Annotator #2 (BlockChainist group member, $\kappa=0.75$), while 14 disagreements remain pending adjudication and full 1,000-case coverage is pending. The mapper’s 129/165 count is syntactic evidence mapping only; `values.tex` remains unchanged and all current paper macros remain the checked-in mock values.
+The draft also contains an inter-rater sentence without its own `CLAIM-DEPENDS` marker; per author provenance update (2026-12-08), the 100-item comparison reflects Pass 2 (Vi) vs Annotator #2 (BlockChainist group member, $\kappa=0.75$), while 14 disagreements remain pending adjudication and full 1,000-case coverage is pending. The mapper’s **145/165** count (closure v3; `0` E1 pending) is syntactic evidence mapping only; `values.tex` remains unchanged and all current paper macros remain the checked-in mock values.
 
 ## Reproduction and evidence
 

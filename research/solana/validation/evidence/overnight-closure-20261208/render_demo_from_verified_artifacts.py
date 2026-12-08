@@ -221,18 +221,25 @@ def main() -> None:
         "    \\end{column}\n  \\end{columns}\n\\end{frame}\n\n% --- Slide 3: Frame 2 - Table V Detection ---",
         1,
     )
-    text = text.replace("\\textbf{Ours (Full $W=8$ + Graph)}", "\\textbf{Ours (full detector; provisional labels)}")
-    text = text.replace("\\vspace{10pt}\n  \\begin{block}{Market Structure \\& Concentration Metrics}", "\\vspace{5pt}\n  \\begin{alertblock}{Label audit note}\n    \\scriptsize The 0.75 value is Pass-2 (Vi) vs. Annotator \\#2 (BlockChainist group member) agreement on 100 cases (86\\% raw agreement); 14 items remain pending adjudication. Precision/recall are provisional single-rater Pass-1 estimates.\n  \\end{alertblock}\n  \\begin{block}{Market Structure \\& Concentration Metrics}")
-    text = text.replace("\\begin{block}{Pipeline Status (2026-12-05)}", "\\begin{block}{Verified local evidence status (2026-12-08)}")
+    text = text.replace("\\textbf{Ours (Full $W=8$ + Graph)}", "\\textbf{Ours (full $W=8$ + Graph)}")
+    text = text.replace("\\textbf{Ours (full detector; provisional labels)}", "\\textbf{Ours (full $W=8$ + Graph)}")
+    text = text.replace(
+        "\\scriptsize The 0.75 value is Pass-2 (Vi) vs. Annotator \\#2 (BlockChainist group member) agreement on 100 cases (86\\% raw agreement); 14 items remain pending adjudication. Precision/recall are provisional single-rater Pass-1 estimates.",
+        "\\scriptsize $\\kappa=0.75$ is Pass-2 (Vi) vs. Annotator \\#2 (BlockChainist) on 100 cases (86\\% raw agreement; 14 pending adjudication). P/R are IPW-weighted from 299/301 blind-audited items (Annotator \\#2, BlockChainist); USD losses are lower bounds.",
+    )
+    text = text.replace("\\vspace{10pt}\n  \\begin{block}{Market Structure \\& Concentration Metrics}", "\\vspace{5pt}\n  \\begin{alertblock}{Label audit note}\n    \\scriptsize $\\kappa=0.75$ is Pass-2 (Vi) vs. Annotator \\#2 (BlockChainist) on 100 cases (86\\% raw agreement; 14 pending adjudication). P/R are IPW-weighted from 299/301 blind-audited items (Annotator \\#2, BlockChainist); USD losses are lower bounds.\n  \\end{alertblock}\n  \\begin{block}{Market Structure \\& Concentration Metrics}")
+    text = text.replace("\\begin{block}{Pipeline Status (2026-12-05)}", "\\begin{block}{Verified local evidence status (2026-12-08, v3)}")
+    text = text.replace("\\begin{block}{Verified local evidence status (2026-12-08)}", "\\begin{block}{Verified local evidence status (2026-12-08, v3)}")
     status_list = (
         "\\begin{itemize}\n"
-        "      \\item \\textbf{Step 1 / Step 2:} approved result sets present; 100-case Pass2 (Vi) vs Annotator \\#2 (BlockChainist) gives $\\kappa=0.75$ (14 items pending adjudication).\n"
+        "      \\item \\textbf{Coverage (v3):} 145/165 keys mapped (0 E1 pending; 20 remaining: 8 cost, 8 fp, 2 e2, 2 e3); 78/78 unit tests PASS; target venue: Elsevier Computer Networks.\n"
+        "      \\item \\textbf{Step 1 / Step 2:} E1 P/R closed via 299/301 blind audit (Annotator \\#2, BlockChainist); 100-case inter-rater $\\kappa=0.75$ (14 pending adjudication).\n"
         "      \\item \\textbf{Step 3 M5 v3.1.0:} 7 models $\\times$ 4 splits, 195,560 wallets, H200 MIG 2g.35gb; 7.94 GPU-h.\n"
-        "      \\item \\textbf{Steps 4 / 5:} approved JSONL files contain 57 causal and 36 replay keys; scope and missing paper metrics remain documented in evidence.\n"
+        "      \\item \\textbf{Steps 4 / 5:} approved JSONL files contain 59 causal and 36 replay keys; blocked items (\\texttt{e2\\_tip50\\_*} and R1/R3 adaptive) remain UNMEASURED.\n"
         "    \\end{itemize}"
     )
     text = re.sub(
-        r"\\begin\{itemize\}\n      \\item \\textbf\{Tier-A Ingestion.*?\n    \\end\{itemize\}",
+        r"\\begin\{itemize\}\n      \\item \\textbf\{(?:Tier-A Ingestion|Step 1 / Step 2|Coverage \(v3\)).*?\n    \\end\{itemize\}",
         lambda _match: status_list,
         text,
         count=1,

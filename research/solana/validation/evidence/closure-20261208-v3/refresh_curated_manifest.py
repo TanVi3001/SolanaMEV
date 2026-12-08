@@ -23,6 +23,8 @@ ADDITIONS = [
     "research/solana/data/results/step2_e1_real.jsonl.sha256",
     "research/solana/data/real_hpc_step2_full/union_pr_out/step2_union_pr_report.json",
     "research/solana/data/real_hpc_step2_full/union_pr_out/step2_union_pr_report.json.sha256",
+    "research/solana/data/real_hpc_step2_full/annotation_kit/blind_candidates_101_for_human_annotated.csv",
+    "research/solana/data/real_hpc_step2_full/annotation_kit/unflagged_swaps_200_for_human_annotated_rechecked.csv",
     "research/solana/validation/evidence/closure-20261208-v3/audit_step4_step5_step6.py",
     "research/solana/validation/evidence/closure-20261208-v3/audit_step4_step5_step6.json",
     "research/solana/validation/evidence/closure-20261208-v3/audit_step4_step5_step6.json.sha256",
