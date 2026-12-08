@@ -228,6 +228,7 @@ def main() -> None:
         "\\scriptsize $\\kappa=0.75$ is Pass-2 (Vi) vs. Annotator \\#2 (BlockChainist) on 100 cases (86\\% raw agreement; 14 pending adjudication). P/R are IPW-weighted from 299/301 blind-audited items (Annotator \\#2, BlockChainist); USD losses are lower bounds.",
     )
     text = text.replace("\\vspace{10pt}\n  \\begin{block}{Market Structure \\& Concentration Metrics}", "\\vspace{5pt}\n  \\begin{alertblock}{Label audit note}\n    \\scriptsize $\\kappa=0.75$ is Pass-2 (Vi) vs. Annotator \\#2 (BlockChainist) on 100 cases (86\\% raw agreement; 14 pending adjudication). P/R are IPW-weighted from 299/301 blind-audited items (Annotator \\#2, BlockChainist); USD losses are lower bounds.\n  \\end{alertblock}\n  \\begin{block}{Market Structure \\& Concentration Metrics}")
+    text = text.replace("\\texttt{cost\\_peak_ram}", "\\texttt{cost\\_peak\\_ram}")
     text = text.replace("\\begin{block}{Pipeline Status (2026-12-05)}", "\\begin{block}{Verified local evidence status (2026-12-08, v4)}")
     text = text.replace("\\begin{block}{Verified local evidence status (2026-12-08)}", "\\begin{block}{Verified local evidence status (2026-12-08, v4)}")
     text = text.replace("\\begin{block}{Verified local evidence status (2026-12-08, v3)}", "\\begin{block}{Verified local evidence status (2026-12-08, v4)}")
@@ -236,15 +237,15 @@ def main() -> None:
         "  \\begin{block}{Verified local evidence status (2026-12-08, v4)}\n    \\scriptsize",
     )
     status_list = (
-        "\\begin{itemize}\n"
-        "      \\item \\textbf{Coverage (v4):} 162/165 keys mapped (98.18\\%; 0 scientific keys pending; only 3 hardware cost keys left: \\texttt{cost\\_fp\\_1g\\_h}, \\texttt{cost\\_fp\\_cpu\\_h}, \\texttt{cost\\_total\\_days}); target: Elsevier Computer Networks.\n"
+        "\\begin{itemize}\\setlength{\\itemsep}{1pt}\\setlength{\\parskip}{0pt}\n"
+        "      \\item \\textbf{Coverage (v4):} 162/165 keys mapped (98.18\\%; 0 scientific keys pending; 3 hardware cost keys left: \\texttt{cost\\_fp\\_1g\\_h}, \\texttt{cost\\_fp\\_cpu\\_h}, \\texttt{cost\\_total\\_days}); target: Elsevier Computer Networks.\n"
         "      \\item \\textbf{Step 1 / Step 2:} E0 (8/8) + E1 (25/25) closed via 299/301 blind audit (Annotator \\#2, BlockChainist) \\& Slurm \\texttt{sacct} ledger; inter-rater $\\kappa=0.75$ (14 pending adjudication).\n"
         "      \\item \\textbf{Step 3 M5 v3.1.0 + Baselines:} 7-model H200 suite (7.94 GPU-h) + Heuristic (job 326862) + SandWatch H200 (job 327156); 0 \\texttt{fp} keys pending.\n"
         "      \\item \\textbf{Steps 4 / 5:} 61/61 causal (incl.\\ \\texttt{e2\\_tip50} job 327289) and 38/38 replay (incl.\\ R1/R3 adaptive job 326862); 0 E2/E3 keys pending.\n"
         "    \\end{itemize}"
     )
     text = re.sub(
-        r"\\begin\{itemize\}\n      \\item \\textbf\{(?:Tier-A Ingestion|Step 1 / Step 2|Coverage \(v3\)|Coverage \(v4\)).*?\n    \\end\{itemize\}",
+        r"\\begin\{itemize\}(?:\\setlength[^\n]*)?\n      \\item \\textbf\{(?:Tier-A Ingestion|Step 1 / Step 2|Coverage \(v3\)|Coverage \(v4\)).*?\n    \\end\{itemize\}",
         lambda _match: status_list,
         text,
         count=1,

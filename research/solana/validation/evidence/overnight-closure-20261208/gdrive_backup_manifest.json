@@ -2,7 +2,7 @@
   "manifest_version": "solanamev-curated-evidence-v1",
   "generated_for": "Google Drive upload after user review",
   "generated_from_repository": "E:/BlockChain/NCKH_BlockChain",
-  "generated_from_git_head": "a6984a20c7d3f077a4372ca0c34c61e3df3d7392",
+  "generated_from_git_head": "59af38c0710ee08677e85ff3a0a1114fc9dc924a",
   "generated_worktree_context": "Inventory refreshed from the current working tree before the closure commit; file-level SHA-256 values identify the exact included bytes.",
   "scope": "Curated small code, reports, exact source metadata, approved result JSONLs, compact P/R report, and closure evidence only.",
   "excluded": [
@@ -22,8 +22,8 @@
   "artifacts": [
     {
       "path": "E:/BlockChain/Slot_by_Slot__Solana_MEV_extracted/demo_frame_overleaf.tex",
-      "bytes": 18693,
-      "sha256": "b0404b2d359a32d3b9ff758cd8ee98eac89abc7d65f7dccbefb8e11a6f48ee91",
+      "bytes": 18738,
+      "sha256": "eda70c5f12770305e4e17d1b49cb1b66e09a160e9818a5c739e5108184f7bdad",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {
@@ -431,13 +431,13 @@
     {
       "path": "research/solana/validation/evidence/overnight-closure-20261208/demo_tex_validation.json",
       "bytes": 869,
-      "sha256": "743c6d7e9305d2fca79a275c8f58a8f667d76a4b9fd0f7c9a3ed004ecc64d419",
+      "sha256": "36411d2d84472dedabd84e41338a1118d796f04390a3fab544869d166ba633a6",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {
       "path": "research/solana/validation/evidence/overnight-closure-20261208/demo_tex_validation.json.sha256",
       "bytes": 92,
-      "sha256": "5cb4db3047e0745e1be4fca2d1b02ed03958e61ebef4209d545b23698902d5d0",
+      "sha256": "c7230cd6221fdfa4ea36fea1fc8413a0b83d84a907987e50e0a8311d91ffa5a9",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {
@@ -586,8 +586,8 @@
     },
     {
       "path": "research/solana/validation/evidence/overnight-closure-20261208/render_demo_from_verified_artifacts.py",
-      "bytes": 15276,
-      "sha256": "cd28cdbaa0077b8e0d6d3a0df470b300fb6d6ae7d83b1ff494028b5bf608840f",
+      "bytes": 15431,
+      "sha256": "eb2160e999153e04a4e5e0164c69d44a61f1a62478cda946c7c54505e1bf26c3",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {

@@ -10,7 +10,7 @@
   "values_tex_unchanged": true,
   "demo_line_count": 427,
   "demo_path": "E:/BlockChain/Slot_by_Slot__Solana_MEV_extracted/demo_frame_overleaf.tex",
-  "demo_sha256": "b0404b2d359a32d3b9ff758cd8ee98eac89abc7d65f7dccbefb8e11a6f48ee91",
+  "demo_sha256": "eda70c5f12770305e4e17d1b49cb1b66e09a160e9818a5c739e5108184f7bdad",
   "forced_unmeasured_key_overrides": {
     "e2_balance": "stored metric is swap-count/slot flow, not token-mix balance",
     "cost_causal_h": "JSONL runtime is not reconciled with the closure's 871.07-second elapsed field",
