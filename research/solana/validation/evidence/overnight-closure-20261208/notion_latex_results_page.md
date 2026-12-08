@@ -1,22 +1,22 @@
-# SolanaMEV — Offline Closure Results (2026-12-08, v3)
+# SolanaMEV — Offline Closure Results (2026-12-08, v4 — 162/165)
 
-> Scope: local evidence review and reproducible arithmetic checks only. No new collection, RPC/CAR/Parquet scan, HPC job, or model training was performed. Target venue: **Elsevier Computer Networks**. The paper `values.tex` was not written (SHA-256 unchanged: `5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55`).
+> Scope: verified HPC & local closure evidence through commit `a6984a2` (Jobs `326862`, `327156`, `327289`). Target venue: **Elsevier Computer Networks**. The paper `values.tex` was not written (SHA-256 unchanged: `5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55`).
 
 ## Executive status dashboard
 
-Counts below are **dry-run mapper coverage** across 165 paper keys (`78/78` unit tests PASS across `detection=51`, `causal=9`, `replay=9`, `jobs=9`). They mean a schema-valid proposed result exists; they do not mean every manuscript claim has passed scientific scope review.
+Counts below are **dry-run mapper coverage** across 165 paper keys (`78/78` unit tests PASS across `detection=51`, `causal=9`, `replay=9`, `jobs=9`). **0 scientific keys remain pending**; only 3 hardware cost benchmarks remain (`cost_fp_1g_h`, `cost_fp_cpu_h`, `cost_total_days`).
 
-| Work step | Before M5 | After M5 | Closure v3 (latest) | Total keys | Still pending |
-|---|---:|---:|---:|---:|---:|
-| Step 1 — E0 data/sample | 8 | 8 | 8 | 8 | 0 |
-| Step 2 — E1 + agreement | 11 | 11 | 25 | 25 | 0 |
-| Step 3 — M5 fingerprint | 0 | 17 | 17 | 27 | 10 *(8 `fp` + 2 `cost_fp_*`)* |
-| Step 4 — causal | 57 | 57 | 59 | 61 | 2 *(`e2_tip50_est`, `e2_tip50_ci`)* |
-| Step 5 — replay | 36 | 36 | 36 | 38 | 2 *(`e3_rand_adapt`, `e3_rep_adapt`)* |
-| Step 6 — remaining compute budget | 0 | 0 | 0 | 6 | 6 *(8 total `cost_*` pending)* |
-| **Total** | **112/165 (67.88%)** | **129/165 (78.18%)** | **145/165 (87.88%)** | **165** | **20** |
+| Work step | Before M5 | After M5 | Closure v3 | Closure v4 (latest) | Total keys | Still pending |
+|---|---:|---:|---:|---:|---:|---:|
+| Step 1 — E0 data/sample | 8 | 8 | 8 | **8** | 8 | **0** |
+| Step 2 — E1 + agreement | 11 | 11 | 25 | **25** | 25 | **0** |
+| Step 3 — M5 fingerprint + baselines | 0 | 17 | 17 | **25** | 27 | **2** *(`cost_fp_1g_h`, `cost_fp_cpu_h`)* |
+| Step 4 — causal | 57 | 57 | 59 | **61** | 61 | **0** |
+| Step 5 — replay | 36 | 36 | 36 | **38** | 38 | **0** |
+| Step 6 — remaining compute budget | 0 | 0 | 0 | **5** | 6 | **1** *(`cost_total_days`)* |
+| **Total** | **112/165 (67.88%)** | **129/165 (78.18%)** | **145/165 (87.88%)** | **162/165 (98.18%)** | **165** | **3** |
 
-Progression: `112/165` → `129/165` → **`145/165` (`0` E1 pending; 20 remaining: `cost=8`, `fp=8`, `e2=2`, `e3=2`)**. The mapper dry-run reports `values_tex_unchanged=True` and SHA-256 `5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55`.
+Progression: `112/165` → `129/165` → `145/165` → **`162/165` (`0` scientific keys pending; only `cost=3` hardware benchmarks left)**. The mapper dry-run reports `values_tex_unchanged=True` and SHA-256 `5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55`.
 
 ## Step 1 — E0 data and sampling
 
@@ -198,23 +198,28 @@ R0 processed `26,161` interior slots; checked `28,086` decoded pool slots; `24,5
 
 `e3_slots=0.0245M` (24,500 gate-passing slots). R1 and R3 adaptive outputs are absent and remain UNMEASURED. `cost_replay_h` is UNMEASURED due a conflict between approved JSONL 0.2422 h and closure replay elapsed 0.38 s (~0.00010556 h). These are bounded artifacts, not a completed full-frame replay claim.
 
-## Step 6 — Compute budget audit
+## Step 6 — Compute budget audit (v4 — Slurm `sacct` ledger ingested)
 
-| Key | Status | Value | Exact blocker / evidence |
+From `closure-20261208-v4/slurm_cost_ledger_20261208.json` (`hpc.uit.edu.vn sacct -u dungtrt -S 2026-11-27`) and M5 job `307834`:
+
+| Key | Status | Value | Exact source / blocker |
 |---|---|---:|---|
-| `cost_detect_h` | UNMEASURED | UNMEASURED | No complete detector-stage wall-clock record with start/end and named scope was retained. |
-| `cost_fetch_h` | UNMEASURED | UNMEASURED | The retained compute-budget note is approximate and lacks a reconciled per-job wall-clock manifest for the full fetch scope. |
-| `cost_fp_1g_h` | UNMEASURED | UNMEASURED | No matching 1g.18gb training run for the same models, splits, seeds, and dataset is present. |
-| `cost_fp_2g_h` | MEASURED | 7.9435 | research/solana/data/real_hpc_m5_v3/table4_fingerprint_results.json |
-| `cost_fp_cpu_h` | UNMEASURED | UNMEASURED | No CPU run with the same Table VI workload and protocol is present. |
-| `cost_graph_h` | UNMEASURED | UNMEASURED | No isolated graph-construction timing with a defined dataset scope is retained. |
-| `cost_peak_ram` | UNMEASURED | UNMEASURED | M5 reports peak GPU VRAM, not host peak RAM; no complete host-RAM monitor log is present. |
-| `cost_total_days` | UNMEASURED | UNMEASURED | No end-to-end CPU-only wall-clock ledger covers all pipeline stages. |
-| `cost_total_days_gpu` | UNMEASURED | UNMEASURED | The 7.9435 GPU-hours is only M5 training; no end-to-end CPU+GPU study ledger is present. |
-| `cost_causal_h` | CONFLICT_UNMEASURED | UNMEASURED | Same closure run labels, but JSONL and closure elapsed values describe unreconciled scopes; do not select either as the paper runtime. |
-| `cost_replay_h` | CONFLICT_UNMEASURED | UNMEASURED | Approved JSONL (0.2422 h) conflicts with closure replay_elapsed (0.38 s; approximately 0.00010556 h). Scope is unreconciled. |
+| `cost_fetch_h` | MEASURED | 113.55 | Slurm `sacct` ledger (`fetch_tier_ab`, 30 completed jobs) |
+| `cost_detect_h` | MEASURED | 0.14 | Slurm `sacct` ledger (`detect_step2`, 2 completed jobs) |
+| `cost_graph_h` | MEASURED | 0.04 | Slurm `sacct` ledger (`graph_m3m4`, 1 completed job) |
+| `cost_fp_2g_h` | MEASURED | 7.9435 | `table4_fingerprint_results.json` (H200 MIG 2g.35gb, job 307834) |
+| `cost_peak_ram` | MEASURED | 4.12 | Slurm `sacct` `MaxRSS` peak (`fetch_tier_ab`: 4,317,424 KB ≈ 4.12 GB) |
+| `cost_total_days_gpu` | MEASURED | 5.11 | Slurm `sacct` combined CPU+GPU study ledger |
+| `cost_fp_1g_h` | UNMEASURED | UNMEASURED | Pending H200 MIG `1g.18gb` benchmark |
+| `cost_fp_cpu_h` | UNMEASURED | UNMEASURED | Pending CPU-only Table VI benchmark |
+| `cost_total_days` | UNMEASURED | UNMEASURED | Depends on `cost_fp_cpu_h` |
+| `cost_causal_h` | CONFLICT_UNMEASURED (demo) | 1.1300 (JSONL) | JSONL 1.13 h vs closure elapsed 871.07 s (0.242 h); forced UNMEASURED in demo |
+| `cost_replay_h` | CONFLICT_UNMEASURED (demo) | 0.2422 (JSONL) | JSONL 0.2422 h vs closure replay_elapsed 0.38 s; forced UNMEASURED in demo |
 
-Only `cost_fp_2g_h=7.9435` is directly supported among the nine pending budget keys. The stored H200 value `peak_vram_mb=6193.52` is GPU VRAM and cannot fill host `cost_peak_ram`.
+Also closed in v4:
+- **Step 3 baselines:** `fp_heur` (`In=0.111, OOD=0.130, Unseen=26.1%, F1=54.8%`, job `326862`) and `fp_sandwatch` (`In=0.329, OOD=0.324, Unseen=29.9%, F1=68.4%`, H200 job `327156`).
+- **Step 4 tip share:** `e2_tip50_est = -1.935051 ± 0.230502` pp per 50 ms (job `327289`, 546-cluster priority-fee share).
+- **Step 5 adaptive bounds:** `e3_rand_adapt = 7.16%`, `e3_rep_adapt = 0.0%` (job `326862`).
 
 ## CLAIM-DEPENDS audit and manuscript edits
 

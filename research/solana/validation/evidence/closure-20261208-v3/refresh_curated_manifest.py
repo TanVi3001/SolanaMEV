@@ -43,6 +43,22 @@ ADDITIONS = [
     "research/solana/validation/evidence/closure-20261208-v3/recomputed-union-pr/step2_union_pr_report.json",
     "research/solana/validation/evidence/closure-20261208-v3/recomputed-union-pr/step2_union_pr_report.json.sha256",
     "research/solana/validation/evidence/closure-20261208-v3/refresh_curated_manifest.py",
+    "research/solana/data/real_hpc_m5_v3/table4_sandwatch_results.json",
+    "research/solana/data/real_hpc_m5_v3/table4_sandwatch_results.json.sha256",
+    "research/solana/data/real_hpc_m5_v3/step3_m5_sandwatch_real.jsonl",
+    "research/solana/data/real_hpc_m5_v3/step3_m5_sandwatch_real.jsonl.sha256",
+    "research/solana/data/step245_real_out/adaptive_run_326862/step5_replay_closure.json",
+    "research/solana/data/step245_real_out/adaptive_run_326862/step5_replay_closure.json.sha256",
+    "research/solana/data/step245_real_out/adaptive_run_326862/replay_frontier_real.csv",
+    "research/solana/data/step245_real_out/adaptive_run_326862/replay_frontier_real.csv.sha256",
+    "research/solana/validation/evidence/closure-20261208-v4/slurm_cost_ledger_20261208.json",
+    "research/solana/validation/evidence/closure-20261208-v4/slurm_cost_ledger_20261208.json.sha256",
+    "research/solana/validation/evidence/closure-20261208-v4/sacct_solmev_20261208.txt",
+    "research/solana/validation/evidence/closure-20261208-v4/sacct_solmev_20261208.txt.sha256",
+    "research/solana/validation/evidence/closure-20261208-v4/step4_tip50_closure.json",
+    "research/solana/validation/evidence/closure-20261208-v4/step4_tip50_closure.json.sha256",
+    "research/solana/validation/evidence/closure-20261208-v4/tip50_327289.out",
+    "research/solana/validation/evidence/closure-20261208-v4/tip50_327289.err",
 ]
 
 
