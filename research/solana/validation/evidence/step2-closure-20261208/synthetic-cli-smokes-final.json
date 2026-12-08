@@ -1,0 +1,62 @@
+{
+  "network_access": false,
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "runs": {
+    "baseline_detectors": {
+      "cli_summary": {
+        "heimbach_n": 1,
+        "imc_n": 1,
+        "imc_status": "COMPLETE_BUNDLE_METADATA_COVERAGE",
+        "status": "COMPLETE"
+      },
+      "idempotent": true,
+      "status": "PASS"
+    },
+    "baseline_missing_jito_metadata": {
+      "cli_summary": {
+        "heimbach_n": 1,
+        "imc_n": null,
+        "imc_status": "BLOCKED_MISSING_HISTORICAL_JITO_BUNDLE_METADATA",
+        "status": "PARTIAL_IMC_BLOCKED"
+      },
+      "idempotent": true,
+      "imc_casebook_written": false,
+      "status": "BLOCKED_AS_EXPECTED",
+      "summary_sha256": "a14b8ef521839c45043d6a8020d104679d9f2635574ead414a2d85be3aed3afa"
+    },
+    "e1_loss": {
+      "cli_summary": {
+        "case_count": 1,
+        "paper_key_value_usd_m": "0.000002",
+        "priced_case_count": 1,
+        "status": "COMPLETE_PRICED"
+      },
+      "idempotent": true,
+      "report_sha256": "01bf98ef4b5311cda5d65d8250a8614d1ca945840ca2d91d7451f4fa4db47449",
+      "status": "PASS"
+    },
+    "launchpad_detector": {
+      "cli_summary": {
+        "complete": 1,
+        "e1_snipe_first": 100.0,
+        "launches": 1,
+        "status": "MEASURED_CANDIDATE_RATE"
+      },
+      "idempotent": true,
+      "report_sha256": "0fdebb4d02744287a0d19f6b3658c4acf54ec61b35009ee77a7e96f5a6f72552",
+      "status": "PASS"
+    },
+    "union_builder": {
+      "cli_summary": {
+        "sample_n": 1,
+        "status": "COMPLETE",
+        "union_n": 1
+      },
+      "idempotent": true,
+      "status": "PASS",
+      "summary_sha256": "b54d316ac0c6938a1d6210e843bf5b92bbc40b0f17b19a898f4a56bc715b4f83"
+    }
+  },
+  "schema_version": "solanamev.step2_synthetic_cli_smokes.v1",
+  "synthetic_only": true
+}

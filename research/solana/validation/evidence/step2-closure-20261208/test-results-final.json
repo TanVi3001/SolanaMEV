@@ -1,0 +1,71 @@
+{
+  "hpc_or_network_data_run": false,
+  "mapper_dry_run": {
+    "mapped": 129,
+    "pending": 36,
+    "pending_groups": {
+      "cost": 8,
+      "e1": 14,
+      "e2": 4,
+      "e3": 2,
+      "fp": 8
+    },
+    "report": "research/solana/validation/evidence/step2-closure-20261208/mapper-dry-run-final.json",
+    "report_sha256": "3bb7de953049660756a35ca57be46d50033377fd30965a17ba7c7ca4c5bc036d",
+    "total": 165,
+    "values_tex_sha256": "5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55",
+    "values_tex_unchanged": true
+  },
+  "paper_values_written": false,
+  "py_compile": {
+    "artifact": "research/solana/validation/evidence/step2-closure-20261208/py_compile-final-20261208.txt",
+    "file_count": 8,
+    "sha256": "723e6fe2839958e7e34f337c815f2ca49ee061409c4f5db1da16717c880550ad",
+    "status": "PASS"
+  },
+  "python": "3.11.9",
+  "research_result_jsonl_updated": false,
+  "schema_version": "solanamev.step2_goal_validation.v1",
+  "source_audit": {
+    "artifact": "research/solana/validation/evidence/step2-closure-20261208/source-audit.json",
+    "invalid_footer_count": 25,
+    "launch_fields": [],
+    "parquet_files": 166,
+    "parquet_footer_rows": 33274171,
+    "price_fields": [],
+    "readable_parquet_footers": 141,
+    "sha256": "2d4346c714c1223d4017ba7197ad21a3ee4d94c1c0f38a2d58154339d3c22133",
+    "status": "AUDIT_COMPLETE_WITH_INPUT_GAPS"
+  },
+  "status": "PASS",
+  "suites": {
+    "causal": {
+      "log_path": "research/solana/validation/evidence/step2-closure-20261208/causal-tests-final.txt",
+      "log_sha256": "7b78feeac71f16f3880f6fc8bd8cb7b1f8b8053f2610b8355bf9cb05b784b771",
+      "status": "PASS",
+      "tests": 9
+    },
+    "detection": {
+      "log_path": "research/solana/validation/evidence/step2-closure-20261208/detection-tests-final.txt",
+      "log_sha256": "f2157abe06b828a29efd0200322a1d3728abc62c975bf454f9b8f2966cf86e41",
+      "status": "PASS",
+      "tests": 45
+    },
+    "replay": {
+      "log_path": "research/solana/validation/evidence/step2-closure-20261208/replay-tests-final.txt",
+      "log_sha256": "00a1bf4020f7d61ff0cd3388e11517033c3372370a0b7582ac211c413e5ffedc",
+      "status": "PASS",
+      "tests": 9
+    }
+  },
+  "synthetic_cli_smokes": {
+    "all_idempotent": true,
+    "artifact": "research/solana/validation/evidence/step2-closure-20261208/synthetic-cli-smokes-final.json",
+    "expected_blocked_group": "baseline_missing_jito_metadata",
+    "groups": 5,
+    "sha256": "35dfb178e83dec55886ef6695c678e492e8ecf88f1d6cf662a4dc6123495e603",
+    "status": "PASS"
+  },
+  "test_total": 63,
+  "unittest_command": "python -m unittest discover -s . -p \"test_*.py\" -v"
+}

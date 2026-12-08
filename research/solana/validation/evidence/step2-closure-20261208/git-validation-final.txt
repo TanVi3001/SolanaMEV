@@ -1,0 +1,9 @@
+final_validation_run=2026-12-08 local commit package
+git_diff_cached_check=PASS
+git_diff_worktree_check=PASS
+whitespace_errors=0
+working_tree_line_ending_warnings=1
+warning_scope=existing user-modified sidecar outside this commit; CRLF-to-LF normalization notice only
+staged_file_scope_guard=PASS; staged_files=29; unexpected_staged_files=0
+checksums_manifest_entries=18; checksum_validation=PASS
+values_tex_unchanged=true; sha256=5b27501917481ae14635217a49809c82af859e1abeaf1deada56c7529413db55

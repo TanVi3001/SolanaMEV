@@ -1,0 +1,769 @@
+{
+  "compact_inputs": [
+    {
+      "path": "research/solana/data/real_hpc_tierb_bam/m3-batch-summary.json",
+      "sha256": "b6f849273830870e58fcf716056c58b3ab4495b2038dcffb133621897486c9d2",
+      "size_bytes": 1086890,
+      "summary": {
+        "contains_casebook_rows": false,
+        "per_range_count": 546,
+        "per_range_first_keys": [
+          "extractor_stats",
+          "m3_01",
+          "m3_02",
+          "range_dir"
+        ],
+        "ranges_processed": 546,
+        "total_swap_events": 464140,
+        "total_w4_candidates": 13516
+      }
+    },
+    {
+      "path": "research/solana/data/real_hpc_tierb_bam/tierb_bam_m3_batch_summary.json",
+      "sha256": "b6f849273830870e58fcf716056c58b3ab4495b2038dcffb133621897486c9d2",
+      "size_bytes": 1086890
+    },
+    {
+      "path": "research/solana/data/step245_real_out/step2_e1_closure.json",
+      "sha256": "ccb076014ead605c11109429be9331af4c08da2dbada6849929adc11c5065312",
+      "size_bytes": 823,
+      "summary": {
+        "keys_present": [
+          "case_level_jito_bundle",
+          "closure_version",
+          "concentration_linked_entity",
+          "generated_at_utc",
+          "leader_concentration",
+          "partition_exact",
+          "tierb_w8_dedup_cases",
+          "total_elapsed_seconds"
+        ],
+        "tierb_w8_dedup_cases": 6456
+      }
+    },
+    {
+      "path": "research/solana/data/step245_real_out/step4_causal_closure.json",
+      "sha256": "c1daa8795e0d7218cff2a646aac7217fd7eb31bfab779715e5aff0dea0ad7fcd",
+      "size_bytes": 11861,
+      "summary": {
+        "hourly_panel_rows": 2426,
+        "retained_hourly_panel_rows": false
+      }
+    },
+    {
+      "path": "research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3_e1_breakdown.json",
+      "sha256": "077d4cf32fdcd4b4097e69e893f47beb3b24ee9a694c12ce991d31545363f372",
+      "size_bytes": 38726,
+      "summary": {
+        "e1_heim_n": {
+          "reason": "No separately implemented and deduplicated Heimbach baseline output is present; H3/cross-slot heuristic counts are not equivalent to its benchmark count.",
+          "status": "UNMEASURED",
+          "unit": "detected cases",
+          "value": null
+        },
+        "e1_imc_n": {
+          "observed_bounded_reference_bundles": 4,
+          "reason": "The bounded 4-bundle reconciliation is not the full benchmark sample/Table 3 population.",
+          "status": "UNMEASURED_FOR_TABLE3",
+          "unit": "cases",
+          "value": null
+        },
+        "e1_ours_loss": {
+          "reason": "No complete token-denominated victim loss joined to a sourced USD price feed.",
+          "status": "UNMEASURED",
+          "unit": "USD M",
+          "value": null
+        },
+        "e1_snipe_first": {
+          "reason": "No launchpad first-slot sniper detector output; zeroes in M4 dose CSV are not an observed launchpad study.",
+          "status": "UNMEASURED",
+          "unit": "%",
+          "value": null
+        },
+        "e1_union_n": {
+          "reason": "No aligned, deduplicated final union casebook or full-scope output.",
+          "status": "UNMEASURED",
+          "unit": "cases",
+          "value": null
+        }
+      }
+    },
+    {
+      "path": "research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3_04_05_validation_report.json",
+      "sha256": "9175c6de1978c8c04ea1ffaef28050537b103ad6ff1ca302912f511ef11a60b9",
+      "size_bytes": 9772,
+      "summary": {
+        "adjudicated_labels_nonempty": 0,
+        "independent_second_annotator_labels_nonempty": 0,
+        "m3_04": "BLOCKED_MISSING_INDEPENDENT_SECOND_ANNOTATOR_LABELS",
+        "m3_05": "PROVISIONAL_METRICS_ONLY_PENDING_INDEPENDENT_OR_ADJUDICATED_REFERENCE_LABELS",
+        "pass1_n": 1000,
+        "pass2_n": 100
+      }
+    },
+    {
+      "path": "research/solana/data/real_hpc_tierb_bam/paper_csv/dose_slot.csv",
+      "sha256": "9ded505728ce8a7a77573ba870668e85b825ae2b7a740b3ca29f4cdde96f2cbc",
+      "size_bytes": 601,
+      "summary": {
+        "all_zero": true,
+        "rows": 5,
+        "slot_ms": [
+          "400",
+          "350",
+          "300",
+          "250",
+          "200"
+        ],
+        "snipe_first_slot_pct": [
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0"
+        ]
+      }
+    }
+  ],
+  "directory_inventory": {
+    "analysis": {
+      "exists": true,
+      "file_count": 7,
+      "total_bytes": 39524
+    },
+    "derived": {
+      "exists": true,
+      "file_count": 877,
+      "total_bytes": 6419224748
+    },
+    "raw": {
+      "exists": true,
+      "file_count": 3575,
+      "total_bytes": 3385936668
+    },
+    "real_hpc_tierb_bam": {
+      "exists": true,
+      "file_count": 10,
+      "total_bytes": 2183196
+    },
+    "real_kaggle_nb2_v6": {
+      "exists": true,
+      "file_count": 18,
+      "total_bytes": 71141792
+    },
+    "step245_real_out": {
+      "exists": true,
+      "file_count": 4,
+      "total_bytes": 15401
+    }
+  },
+  "duplicate_batch_summary_check": {
+    "same_sha256": true,
+    "same_size": true
+  },
+  "filename_matches": [
+    "research/solana/data/derived/epoch=1019/slot_range=440639872-440639999/run=20261114T043805429601Z/swaps.parquet",
+    "research/solana/data/derived/epoch=1019/slot_range=440639872-440639999/run=20261114T043951063245Z/swaps.parquet",
+    "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r1-fixed-20261114/swaps.parquet",
+    "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r1-resume4-20261114/swaps.parquet",
+    "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r1-retry-20261114/swaps.parquet",
+    "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r2-20261114/swaps.parquet",
+    "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r2-resume4-20261114/swaps.parquet",
+    "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-cacheindex-smoke-retry-20261114/swaps.parquet",
+    "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-cacheindex-smoke2-20261114/swaps.parquet",
+    "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T185308822163Z/swaps.parquet",
+    "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T185450255843Z/swaps.parquet",
+    "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T185927399284Z/swaps.parquet",
+    "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T190207668271Z/swaps.parquet",
+    "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T213006408043Z/swaps.parquet",
+    "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T213943766014Z/public_rpc/rpc_swap_instructions.csv",
+    "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T213943766014Z/public_rpc_batch_probe/rpc_swap_instructions.csv",
+    "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T213943766014Z/public_rpc_json_probe/rpc_swap_instructions.csv",
+    "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T213943766014Z/public_rpc_probe/rpc_swap_instructions.csv",
+    "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T213943766014Z/swaps.parquet",
+    "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/swaps.parquet",
+    "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r1-20261114/swaps.parquet",
+    "research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r2-20261114/swaps.parquet",
+    "research/solana/data/derived/j1_ranges/.staging/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/r-26ceeeb3a9ce2bd2.attempt=1.411.b67f5ead.tmp/swaps.parquet",
+    "research/solana/data/derived/j1_ranges/.staging/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/r-26ceeeb3a9ce2bd2.attempt=2.439.c6470519.tmp/swaps.parquet",
+    "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q1/epoch=741/range=r-0532870b9e4dc290/swaps.parquet",
+    "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q1/epoch=741/range=r-26ceeeb3a9ce2bd2/swaps.parquet",
+    "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q1/epoch=741/range=r-6eb63b1ce0c92e9a/swaps.parquet",
+    "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q2/epoch=835/range=r-3c1d3c9450a33629/swaps.parquet",
+    "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q2/epoch=835/range=r-4449455a751181e9/swaps.parquet",
+    "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q2/epoch=835/range=r-b8350721271e73ba/swaps.parquet",
+    "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q3/epoch=911/range=r-529782743282a759/swaps.parquet",
+    "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q3/epoch=911/range=r-91445573e488786a/swaps.parquet",
+    "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q3/epoch=911/range=r-e6efa54ba455af48/swaps.parquet",
+    "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q4/epoch=1000/range=r-314790c42c186fda/swaps.parquet",
+    "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q4/epoch=1000/range=r-3fa8be6ac445af7d/swaps.parquet",
+    "research/solana/data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q4/epoch=1000/range=r-d310518406025826/swaps.parquet"
+  ],
+  "findings": {
+    "launchpad_or_first_slot_fields_in_local_parquet": false,
+    "per_range_summary_contains_case_rows": false,
+    "sourced_historical_usd_series_in_local_parquet": false,
+    "status": "AUDIT_COMPLETE_WITH_INPUT_GAPS"
+  },
+  "parquet_footer_audit": {
+    "error_files": [
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1019/slot_range=440639872-440639999/run=20261114T043805429601Z/errors.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1019/slot_range=440639872-440639999/run=20261114T043805429601Z/instructions.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1019/slot_range=440639872-440639999/run=20261114T043805429601Z/slots.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1019/slot_range=440639872-440639999/run=20261114T043805429601Z/swaps.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1019/slot_range=440639872-440639999/run=20261114T043805429601Z/transactions.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1019/slot_range=440639872-440639999/run=20261114T043951063245Z/errors.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1019/slot_range=440639872-440639999/run=20261114T043951063245Z/instructions.parquet",
+        "size_bytes": 17208976
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1019/slot_range=440639872-440639999/run=20261114T043951063245Z/slots.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1019/slot_range=440639872-440639999/run=20261114T043951063245Z/swaps.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1019/slot_range=440639872-440639999/run=20261114T043951063245Z/transactions.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-cacheindex-smoke-retry-20261114/errors.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-cacheindex-smoke-retry-20261114/instructions.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-cacheindex-smoke-retry-20261114/slots.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-cacheindex-smoke-retry-20261114/swaps.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-cacheindex-smoke-retry-20261114/transactions.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T213006408043Z/errors.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T213006408043Z/instructions.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T213006408043Z/slots.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T213006408043Z/swaps.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T213006408043Z/transactions.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/j1_ranges/.staging/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/r-26ceeeb3a9ce2bd2.attempt=2.439.c6470519.tmp/errors.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/j1_ranges/.staging/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/r-26ceeeb3a9ce2bd2.attempt=2.439.c6470519.tmp/instructions.parquet",
+        "size_bytes": 3941786
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/j1_ranges/.staging/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/r-26ceeeb3a9ce2bd2.attempt=2.439.c6470519.tmp/slots.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/j1_ranges/.staging/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/r-26ceeeb3a9ce2bd2.attempt=2.439.c6470519.tmp/swaps.parquet",
+        "size_bytes": 4
+      },
+      {
+        "error_type": "ArrowInvalid",
+        "path": "research/solana/data/derived/j1_ranges/.staging/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/r-26ceeeb3a9ce2bd2.attempt=2.439.c6470519.tmp/transactions.parquet",
+        "size_bytes": 4
+      }
+    ],
+    "files_seen": 166,
+    "launch_like_fields": [],
+    "metadata_only": true,
+    "price_like_fields": [],
+    "readable_files": 141,
+    "schema_fields_union": [
+      "accounts_json",
+      "archived_block_observed",
+      "block_height",
+      "block_status",
+      "block_time_unix",
+      "cluster_id",
+      "cluster_inclusion_probability",
+      "cohort_id",
+      "compute_units_consumed",
+      "data_base58",
+      "decode_reason",
+      "decode_status",
+      "detail",
+      "epoch",
+      "epoch_inclusion_probability",
+      "error_code",
+      "failed_transaction_count",
+      "fee_lamports",
+      "fee_payer",
+      "fetch_error",
+      "first_assigned_slot",
+      "inner_instruction_count",
+      "inner_instruction_index",
+      "input_amount_raw",
+      "input_authority",
+      "input_decimals",
+      "input_mint",
+      "input_token_account",
+      "input_vault",
+      "instruction_data_base58",
+      "instruction_level",
+      "instruction_name",
+      "is_buffer",
+      "last_assigned_slot",
+      "log_messages_json",
+      "minimum_output_amount_raw",
+      "node_pubkey",
+      "outer_instruction_count",
+      "outer_instruction_index",
+      "output_amount_raw",
+      "output_decimals",
+      "output_mint",
+      "output_token_account",
+      "output_vault",
+      "parent_slot",
+      "parsed_json",
+      "pool",
+      "post_balances_lamports_json",
+      "post_token_balances_json",
+      "pre_balances_lamports_json",
+      "pre_token_balances_json",
+      "product",
+      "program_id",
+      "program_ids_json",
+      "program_role",
+      "protocol",
+      "protocol_fee_amount_raw",
+      "raw_block_path",
+      "raw_response_sha256",
+      "sampling_probability",
+      "scheduled_slots",
+      "scheduled_slots_with_archived_block",
+      "scheduled_slots_without_archived_block",
+      "signature",
+      "slot",
+      "slot_index",
+      "source_car_cid",
+      "stack_height",
+      "stage",
+      "successful_transaction_count",
+      "transaction_count",
+      "transaction_error_json",
+      "transaction_fee_lamports",
+      "transaction_status",
+      "transaction_version",
+      "tx_index",
+      "vintage_captured_at_epoch",
+      "vintage_epoch_stakes_key",
+      "vote_pubkey"
+    ],
+    "status": "FOOTERS_AUDITED",
+    "swap_schema_examples": [
+      {
+        "fields": [
+          "cluster_id",
+          "cluster_inclusion_probability",
+          "cohort_id",
+          "decode_reason",
+          "decode_status",
+          "epoch",
+          "epoch_inclusion_probability",
+          "fee_payer",
+          "inner_instruction_index",
+          "input_amount_raw",
+          "input_authority",
+          "input_decimals",
+          "input_mint",
+          "input_token_account",
+          "input_vault",
+          "instruction_data_base58",
+          "instruction_level",
+          "instruction_name",
+          "is_buffer",
+          "minimum_output_amount_raw",
+          "outer_instruction_index",
+          "output_amount_raw",
+          "output_decimals",
+          "output_mint",
+          "output_token_account",
+          "output_vault",
+          "pool",
+          "product",
+          "program_id",
+          "program_role",
+          "protocol",
+          "protocol_fee_amount_raw",
+          "raw_block_path",
+          "raw_response_sha256",
+          "sampling_probability",
+          "signature",
+          "slot",
+          "transaction_fee_lamports",
+          "tx_index"
+        ],
+        "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r1-fixed-20261114/swaps.parquet"
+      },
+      {
+        "fields": [
+          "cluster_id",
+          "cluster_inclusion_probability",
+          "cohort_id",
+          "decode_reason",
+          "decode_status",
+          "epoch",
+          "epoch_inclusion_probability",
+          "fee_payer",
+          "inner_instruction_index",
+          "input_amount_raw",
+          "input_authority",
+          "input_decimals",
+          "input_mint",
+          "input_token_account",
+          "input_vault",
+          "instruction_data_base58",
+          "instruction_level",
+          "instruction_name",
+          "is_buffer",
+          "minimum_output_amount_raw",
+          "outer_instruction_index",
+          "output_amount_raw",
+          "output_decimals",
+          "output_mint",
+          "output_token_account",
+          "output_vault",
+          "pool",
+          "product",
+          "program_id",
+          "program_role",
+          "protocol",
+          "protocol_fee_amount_raw",
+          "raw_block_path",
+          "raw_response_sha256",
+          "sampling_probability",
+          "signature",
+          "slot",
+          "transaction_fee_lamports",
+          "tx_index"
+        ],
+        "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r1-resume4-20261114/swaps.parquet"
+      },
+      {
+        "fields": [
+          "cluster_id",
+          "cluster_inclusion_probability",
+          "cohort_id",
+          "decode_reason",
+          "decode_status",
+          "epoch",
+          "epoch_inclusion_probability",
+          "fee_payer",
+          "inner_instruction_index",
+          "input_amount_raw",
+          "input_authority",
+          "input_decimals",
+          "input_mint",
+          "input_token_account",
+          "input_vault",
+          "instruction_data_base58",
+          "instruction_level",
+          "instruction_name",
+          "is_buffer",
+          "minimum_output_amount_raw",
+          "outer_instruction_index",
+          "output_amount_raw",
+          "output_decimals",
+          "output_mint",
+          "output_token_account",
+          "output_vault",
+          "pool",
+          "product",
+          "program_id",
+          "program_role",
+          "protocol",
+          "protocol_fee_amount_raw",
+          "raw_block_path",
+          "raw_response_sha256",
+          "sampling_probability",
+          "signature",
+          "slot",
+          "transaction_fee_lamports",
+          "tx_index"
+        ],
+        "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r1-retry-20261114/swaps.parquet"
+      },
+      {
+        "fields": [
+          "cluster_id",
+          "cluster_inclusion_probability",
+          "cohort_id",
+          "decode_reason",
+          "decode_status",
+          "epoch",
+          "epoch_inclusion_probability",
+          "fee_payer",
+          "inner_instruction_index",
+          "input_amount_raw",
+          "input_authority",
+          "input_decimals",
+          "input_mint",
+          "input_token_account",
+          "input_vault",
+          "instruction_data_base58",
+          "instruction_level",
+          "instruction_name",
+          "is_buffer",
+          "minimum_output_amount_raw",
+          "outer_instruction_index",
+          "output_amount_raw",
+          "output_decimals",
+          "output_mint",
+          "output_token_account",
+          "output_vault",
+          "pool",
+          "product",
+          "program_id",
+          "program_role",
+          "protocol",
+          "protocol_fee_amount_raw",
+          "raw_block_path",
+          "raw_response_sha256",
+          "sampling_probability",
+          "signature",
+          "slot",
+          "transaction_fee_lamports",
+          "tx_index"
+        ],
+        "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r2-20261114/swaps.parquet"
+      },
+      {
+        "fields": [
+          "cluster_id",
+          "cluster_inclusion_probability",
+          "cohort_id",
+          "decode_reason",
+          "decode_status",
+          "epoch",
+          "epoch_inclusion_probability",
+          "fee_payer",
+          "inner_instruction_index",
+          "input_amount_raw",
+          "input_authority",
+          "input_decimals",
+          "input_mint",
+          "input_token_account",
+          "input_vault",
+          "instruction_data_base58",
+          "instruction_level",
+          "instruction_name",
+          "is_buffer",
+          "minimum_output_amount_raw",
+          "outer_instruction_index",
+          "output_amount_raw",
+          "output_decimals",
+          "output_mint",
+          "output_token_account",
+          "output_vault",
+          "pool",
+          "product",
+          "program_id",
+          "program_role",
+          "protocol",
+          "protocol_fee_amount_raw",
+          "raw_block_path",
+          "raw_response_sha256",
+          "sampling_probability",
+          "signature",
+          "slot",
+          "transaction_fee_lamports",
+          "tx_index"
+        ],
+        "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r2-resume4-20261114/swaps.parquet"
+      },
+      {
+        "fields": [
+          "cluster_id",
+          "cluster_inclusion_probability",
+          "cohort_id",
+          "decode_reason",
+          "decode_status",
+          "epoch",
+          "epoch_inclusion_probability",
+          "fee_payer",
+          "inner_instruction_index",
+          "input_amount_raw",
+          "input_authority",
+          "input_decimals",
+          "input_mint",
+          "input_token_account",
+          "input_vault",
+          "instruction_data_base58",
+          "instruction_level",
+          "instruction_name",
+          "is_buffer",
+          "minimum_output_amount_raw",
+          "outer_instruction_index",
+          "output_amount_raw",
+          "output_decimals",
+          "output_mint",
+          "output_token_account",
+          "output_vault",
+          "pool",
+          "product",
+          "program_id",
+          "program_role",
+          "protocol",
+          "protocol_fee_amount_raw",
+          "raw_block_path",
+          "raw_response_sha256",
+          "sampling_probability",
+          "signature",
+          "slot",
+          "transaction_fee_lamports",
+          "tx_index"
+        ],
+        "path": "research/solana/data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-cacheindex-smoke2-20261114/swaps.parquet"
+      },
+      {
+        "fields": [
+          "decode_reason",
+          "decode_status",
+          "epoch",
+          "fee_payer",
+          "inner_instruction_index",
+          "input_amount_raw",
+          "input_authority",
+          "input_decimals",
+          "input_mint",
+          "input_token_account",
+          "input_vault",
+          "instruction_data_base58",
+          "instruction_level",
+          "instruction_name",
+          "minimum_output_amount_raw",
+          "outer_instruction_index",
+          "output_amount_raw",
+          "output_decimals",
+          "output_mint",
+          "output_token_account",
+          "output_vault",
+          "pool",
+          "product",
+          "program_id",
+          "program_role",
+          "protocol",
+          "protocol_fee_amount_raw",
+          "raw_block_path",
+          "raw_response_sha256",
+          "signature",
+          "slot",
+          "transaction_fee_lamports",
+          "tx_index"
+        ],
+        "path": "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T185308822163Z/swaps.parquet"
+      },
+      {
+        "fields": [
+          "decode_reason",
+          "decode_status",
+          "epoch",
+          "fee_payer",
+          "inner_instruction_index",
+          "input_amount_raw",
+          "input_authority",
+          "input_decimals",
+          "input_mint",
+          "input_token_account",
+          "input_vault",
+          "instruction_data_base58",
+          "instruction_level",
+          "instruction_name",
+          "minimum_output_amount_raw",
+          "outer_instruction_index",
+          "output_amount_raw",
+          "output_decimals",
+          "output_mint",
+          "output_token_account",
+          "output_vault",
+          "pool",
+          "product",
+          "program_id",
+          "program_role",
+          "protocol",
+          "protocol_fee_amount_raw",
+          "raw_block_path",
+          "raw_response_sha256",
+          "signature",
+          "slot",
+          "transaction_fee_lamports",
+          "tx_index"
+        ],
+        "path": "research/solana/data/derived/epoch=1064/slot_range=459648000-459649999/run=20261112T185450255843Z/swaps.parquet"
+      }
+    ],
+    "total_rows_from_footers": 33274171
+  },
+  "schema_version": "solanamev.step2_local_source_audit.v1",
+  "scope": "local read-only metadata and compact summary audit; no data ingest, row-group scan, RPC, CAR, HPC job, or write to research inputs"
+}
