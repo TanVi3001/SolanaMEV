@@ -1,0 +1,88 @@
+{
+  "source": "hpc.uit.edu.vn sacct -u dungtrt -S 2026-11-27",
+  "sacct_sha256": "d952be9cff14856b4417620a7fa6478fa7d93333bc16abaaa7d2a6d02faa675d",
+  "stages": {
+    "other_solmev-j1-setup": {
+      "jobs": 1,
+      "completed": 1,
+      "sec_completed": 53,
+      "sec_all": 53,
+      "max_rss_kb": 58712
+    },
+    "fetch_tier_ab": {
+      "jobs": 65,
+      "completed": 30,
+      "sec_completed": 408771,
+      "sec_all": 555327,
+      "max_rss_kb": 4317424
+    },
+    "other_solmev-gdrive-bak": {
+      "jobs": 1,
+      "completed": 1,
+      "sec_completed": 4201,
+      "sec_all": 4201,
+      "max_rss_kb": 317184
+    },
+    "graph_m3m4": {
+      "jobs": 2,
+      "completed": 1,
+      "sec_completed": 159,
+      "sec_all": 160,
+      "max_rss_kb": 1324548
+    },
+    "m5_h200": {
+      "jobs": 3,
+      "completed": 1,
+      "sec_completed": 28622,
+      "sec_all": 49653,
+      "max_rss_kb": 3658516
+    },
+    "causal_did": {
+      "jobs": 1,
+      "completed": 1,
+      "sec_completed": 3198,
+      "sec_all": 3198,
+      "max_rss_kb": 1052736
+    },
+    "other_solmev_step1_val": {
+      "jobs": 1,
+      "completed": 0,
+      "sec_completed": 0,
+      "sec_all": 0,
+      "max_rss_kb": 0
+    },
+    "detect_step2": {
+      "jobs": 2,
+      "completed": 2,
+      "sec_completed": 1040,
+      "sec_all": 1040,
+      "max_rss_kb": 1240740
+    },
+    "rem_cpu_326862": {
+      "jobs": 1,
+      "completed": 1,
+      "sec_completed": 434,
+      "sec_all": 434,
+      "max_rss_kb": 1443120
+    },
+    "sandwatch_327156": {
+      "jobs": 2,
+      "completed": 1,
+      "sec_completed": 359,
+      "sec_all": 366,
+      "max_rss_kb": 2872552
+    }
+  },
+  "measured_cost_keys": {
+    "cost_fetch_h": "113.55",
+    "cost_detect_h": "0.14",
+    "cost_graph_h": "0.04",
+    "cost_peak_ram": "4.12",
+    "cost_total_days_gpu": "5.11"
+  },
+  "unmeasured_cost_keys": [
+    "cost_fp_1g_h",
+    "cost_fp_cpu_h",
+    "cost_total_days"
+  ]
+}

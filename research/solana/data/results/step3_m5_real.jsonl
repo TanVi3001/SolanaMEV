@@ -19,3 +19,7 @@
 {"key":"fp_heur_ood","value":"0.130","run":"m5-heur-hpc-326862","commit":"a6b9fdc","machine":"h200node01"}
 {"key":"fp_heur_unseen","value":"26.1","run":"m5-heur-hpc-326862","commit":"a6b9fdc","machine":"h200node01"}
 {"key":"fp_heur_f1","value":"54.8","run":"m5-heur-hpc-326862","commit":"a6b9fdc","machine":"h200node01"}
+{"key":"fp_sandwatch_in","value":"0.329","run":"m5-sandwatch-hpc-327156","commit":"d0291be","machine":"h200node01"}
+{"key":"fp_sandwatch_ood","value":"0.324","run":"m5-sandwatch-hpc-327156","commit":"d0291be","machine":"h200node01"}
+{"key":"fp_sandwatch_unseen","value":"29.9","run":"m5-sandwatch-hpc-327156","commit":"d0291be","machine":"h200node01"}
+{"key":"fp_sandwatch_f1","value":"68.4","run":"m5-sandwatch-hpc-327156","commit":"d0291be","machine":"h200node01"}

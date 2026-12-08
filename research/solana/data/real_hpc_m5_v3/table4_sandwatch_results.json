@@ -1,0 +1,222 @@
+{
+  "device": "cuda",
+  "elapsed_seconds": 353.2609,
+  "n_seeds": 5,
+  "n_wallets": 195560,
+  "paper_keys": {
+    "fp_sandwatch_f1": "68.4",
+    "fp_sandwatch_in": "0.329",
+    "fp_sandwatch_ood": "0.324",
+    "fp_sandwatch_unseen": "29.9"
+  },
+  "peak_vram_mb": 1675.78,
+  "per_seed": {
+    "in_distribution_temporal": [
+      {
+        "auprc": 0.328712,
+        "macro_f1": 0.705529,
+        "recall": 0.758034,
+        "seed": 42,
+        "threshold": 0.8
+      },
+      {
+        "auprc": 0.325551,
+        "macro_f1": 0.706034,
+        "recall": 0.765595,
+        "seed": 102,
+        "threshold": 0.8
+      },
+      {
+        "auprc": 0.328179,
+        "macro_f1": 0.698639,
+        "recall": 0.765595,
+        "seed": 202,
+        "threshold": 0.8
+      },
+      {
+        "auprc": 0.340187,
+        "macro_f1": 0.72684,
+        "recall": 0.68431,
+        "seed": 302,
+        "threshold": 0.88
+      },
+      {
+        "auprc": 0.323442,
+        "macro_f1": 0.582021,
+        "recall": 0.109641,
+        "seed": 402,
+        "threshold": 0.88
+      }
+    ],
+    "ood_before_after_protocol_upgrade": [
+      {
+        "auprc": 0.327986,
+        "macro_f1": 0.704085,
+        "recall": 0.739884,
+        "seed": 42,
+        "threshold": 0.8
+      },
+      {
+        "auprc": 0.321477,
+        "macro_f1": 0.732874,
+        "recall": 0.656069,
+        "seed": 102,
+        "threshold": 0.88
+      },
+      {
+        "auprc": 0.323412,
+        "macro_f1": 0.710811,
+        "recall": 0.736994,
+        "seed": 202,
+        "threshold": 0.8
+      },
+      {
+        "auprc": 0.331857,
+        "macro_f1": 0.700906,
+        "recall": 0.739884,
+        "seed": 302,
+        "threshold": 0.8
+      },
+      {
+        "auprc": 0.315313,
+        "macro_f1": 0.732044,
+        "recall": 0.618497,
+        "seed": 402,
+        "threshold": 0.88
+      }
+    ],
+    "ood_leave_one_pattern_out": [
+      {
+        "auprc": 0.145231,
+        "macro_f1": 0.555738,
+        "recall": 0.151001,
+        "seed": 42,
+        "threshold": 0.5
+      },
+      {
+        "auprc": 0.202954,
+        "macro_f1": 0.641466,
+        "recall": 0.631556,
+        "seed": 102,
+        "threshold": 0.6
+      },
+      {
+        "auprc": 0.120576,
+        "macro_f1": 0.538052,
+        "recall": 0.166594,
+        "seed": 202,
+        "threshold": 0.5
+      },
+      {
+        "auprc": 0.187534,
+        "macro_f1": 0.604077,
+        "recall": 0.37919,
+        "seed": 302,
+        "threshold": 0.5
+      },
+      {
+        "auprc": 0.167982,
+        "macro_f1": 0.552635,
+        "recall": 0.166956,
+        "seed": 402,
+        "threshold": 0.5
+      }
+    ],
+    "ood_multi_wallet_evasive": [
+      {
+        "auprc": 0.282598,
+        "macro_f1": 0.632734,
+        "recall": 0.210256,
+        "seed": 42,
+        "threshold": 0.88
+      },
+      {
+        "auprc": 0.228033,
+        "macro_f1": 0.603286,
+        "recall": 0.150785,
+        "seed": 102,
+        "threshold": 0.94
+      },
+      {
+        "auprc": 0.226237,
+        "macro_f1": 0.61707,
+        "recall": 0.186094,
+        "seed": 202,
+        "threshold": 0.88
+      },
+      {
+        "auprc": 0.258309,
+        "macro_f1": 0.624896,
+        "recall": 0.194416,
+        "seed": 302,
+        "threshold": 0.88
+      },
+      {
+        "auprc": 0.24016,
+        "macro_f1": 0.624293,
+        "recall": 0.205521,
+        "seed": 402,
+        "threshold": 0.88
+      }
+    ]
+  },
+  "runner_version": "m5-sandwatch-homognn-v1.0.0",
+  "summary": [
+    {
+      "auprc_hi": 0.337272,
+      "auprc_lo": 0.321156,
+      "auprc_mean": 0.329214,
+      "macro_f1_hi": 0.755674,
+      "macro_f1_lo": 0.611951,
+      "macro_f1_mean": 0.683813,
+      "model": "SandWatch_HomoGNN",
+      "n_seeds": 5,
+      "recall_hi": 0.971105,
+      "recall_lo": 0.262165,
+      "recall_mean": 0.616635,
+      "split": "in_distribution_temporal"
+    },
+    {
+      "auprc_hi": 0.331857,
+      "auprc_lo": 0.316161,
+      "auprc_mean": 0.324009,
+      "macro_f1_hi": 0.735166,
+      "macro_f1_lo": 0.697122,
+      "macro_f1_mean": 0.716144,
+      "model": "SandWatch_HomoGNN",
+      "n_seeds": 5,
+      "recall_hi": 0.769344,
+      "recall_lo": 0.627187,
+      "recall_mean": 0.698266,
+      "split": "ood_before_after_protocol_upgrade"
+    },
+    {
+      "auprc_hi": 0.205667,
+      "auprc_lo": 0.124044,
+      "auprc_mean": 0.164855,
+      "macro_f1_hi": 0.631951,
+      "macro_f1_lo": 0.524836,
+      "macro_f1_mean": 0.578394,
+      "model": "SandWatch_HomoGNN",
+      "n_seeds": 5,
+      "recall_hi": 0.55795,
+      "recall_lo": 0.040168,
+      "recall_mean": 0.299059,
+      "split": "ood_leave_one_pattern_out"
+    },
+    {
+      "auprc_hi": 0.276403,
+      "auprc_lo": 0.217732,
+      "auprc_mean": 0.247067,
+      "macro_f1_hi": 0.634219,
+      "macro_f1_lo": 0.606693,
+      "macro_f1_mean": 0.620456,
+      "model": "SandWatch_HomoGNN",
+      "n_seeds": 5,
+      "recall_hi": 0.21868,
+      "recall_lo": 0.160149,
+      "recall_mean": 0.189414,
+      "split": "ood_multi_wallet_evasive"
+    }
+  ]
+}

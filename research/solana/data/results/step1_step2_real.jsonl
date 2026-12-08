@@ -6,3 +6,8 @@
 {"key":"e0_imc_repro","value":"100.0","run":"step1_step2_mapper_20261207T121435Z","commit":"6873af03b9db04f5968ce43f23f782052e6b4cd6","machine":"LAPTOP-40H784NV"}
 {"key":"e0_slots","value":"0.21","run":"step1_step2_mapper_20261207T121435Z","commit":"6873af03b9db04f5968ce43f23f782052e6b4cd6","machine":"LAPTOP-40H784NV"}
 {"key":"e0_swaps","value":"3.25","run":"step1_step2_mapper_20261207T121435Z","commit":"6873af03b9db04f5968ce43f23f782052e6b4cd6","machine":"LAPTOP-40H784NV"}
+{"key":"cost_fetch_h","value":"113.55","run":"slurm-sacct-ledger-20261208","commit":"d0291be","machine":"hpc-uit-login01"}
+{"key":"cost_detect_h","value":"0.14","run":"slurm-sacct-ledger-20261208","commit":"d0291be","machine":"hpc-uit-login01"}
+{"key":"cost_graph_h","value":"0.04","run":"slurm-sacct-ledger-20261208","commit":"d0291be","machine":"hpc-uit-login01"}
+{"key":"cost_peak_ram","value":"4.12","run":"slurm-sacct-ledger-20261208","commit":"d0291be","machine":"hpc-uit-login01"}
+{"key":"cost_total_days_gpu","value":"5.11","run":"slurm-sacct-ledger-20261208","commit":"d0291be","machine":"hpc-uit-login01"}
