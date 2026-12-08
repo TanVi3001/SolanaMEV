@@ -57,3 +57,5 @@
 {"key":"e2_snipe50_est","value":"$+$0.73","run":"step2-full-hpc-320388-20261208","commit":"d5cd089","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
 {"key":"e2_snipe50_ci","value":"0.78","run":"step2-full-hpc-320388-20261208","commit":"d5cd089","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
 {"key":"cost_causal_h","value":"1.1300","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
+{"key":"e2_tip50_est","value":"-1.935051","run":"step4-tip50-hpc-327289","commit":"b556844","machine":"h200node01"}
+{"key":"e2_tip50_ci","value":"0.230502","run":"step4-tip50-hpc-327289","commit":"b556844","machine":"h200node01"}

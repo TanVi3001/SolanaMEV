@@ -6,7 +6,7 @@ Curated artifacts: **88**. Missing candidates: **0**. Excluded candidates: **0**
 
 | Local path | Bytes | SHA-256 |
 |---|---:|---|
-| `E:/BlockChain/Slot_by_Slot__Solana_MEV_extracted/demo_frame_overleaf.tex` | 18543 | `6607072a218c9aa1d0b580ef879093f666fbaaa8e8731dd1bc7989c9b8998cc7` |
+| `E:/BlockChain/Slot_by_Slot__Solana_MEV_extracted/demo_frame_overleaf.tex` | 18540 | `dc2a13e0f0b9f8c2355f8fce7e0dbbc0ac54be57c818835e807f380a60e888bc` |
 | `research/solana/VERSIONS.md` | 7403 | `4ddbaf93667cf686ea48cec4b71b477df73fa4e39421616676cbc5eb634b357d` |
 | `research/solana/data/real_hpc_m5_v3/m5_v3_checkpoint.json` | 29628 | `d7d381e2994f05f9ad9f2e9d09f8537097c1181463153d1856768d78a8d0bd64` |
 | `research/solana/data/real_hpc_m5_v3/table4_fingerprint_results.json` | 7462 | `411d7c1301b8cb6e9d26bd21f7456e67704842972b52fc8f82108e24dac52482` |
@@ -20,8 +20,8 @@ Curated artifacts: **88**. Missing candidates: **0**. Excluded candidates: **0**
 | `research/solana/data/results/step2_e1_real.jsonl.sha256` | 87 | `998f229c1d2b170f911d2dd5660d1db8de072fa77ba9a60d0bcb881ffb002d53` |
 | `research/solana/data/results/step3_m5_real.jsonl` | 3886 | `51a74a1113f6ca34fb20a45fa0dcb8c77146712633a7c14a363a32fd204072ec` |
 | `research/solana/data/results/step3_m5_real.jsonl.sha256` | 86 | `f37fd891be438591eb6ff35f77c4ced4c158fd9517f0f353b742b93ee56ae7de` |
-| `research/solana/data/results/step4_causal_real.jsonl` | 8584 | `cbc9087369b41e4545a4300f8d32453a4365903f0f5b37f02f675e3c273b221d` |
-| `research/solana/data/results/step4_causal_real.jsonl.sha256` | 91 | `487cd4bd47443ea83b96f0c74a563003a73f0bff3a5b248bbeee736089b04d2c` |
+| `research/solana/data/results/step4_causal_real.jsonl` | 8814 | `6e80da0ba0ddc1614e87c4a2e09ae5c7946926039e88370d47a5e8827836f227` |
+| `research/solana/data/results/step4_causal_real.jsonl.sha256` | 90 | `38ef40d72a06f800b24de6a81d066ab3fd5ef78d8894763d710c0f2c2a12e01d` |
 | `research/solana/data/results/step5_replay_real.jsonl` | 5483 | `1d8304546ff5ba5a0feda7d9a82c9f38d5c2a7c70358a6d1ffae6925c3bd7629` |
 | `research/solana/data/results/step5_replay_real.jsonl.sha256` | 90 | `d7ba0fac937f31a9d734d8a339714dcee968c6eec92927a27891365699c11169` |
 | `research/solana/data/step245_real_out/step4_causal_closure.json` | 11861 | `c1daa8795e0d7218cff2a646aac7217fd7eb31bfab779715e5aff0dea0ad7fcd` |
@@ -58,8 +58,8 @@ Curated artifacts: **88**. Missing candidates: **0**. Excluded candidates: **0**
 | `research/solana/validation/evidence/overnight-closure-20261208/cost_audit.md.sha256` | 80 | `cf1a3484ee8f15c6abbddfc01f72107fe9770ad96b7bd0b7778a4814c7ccd792` |
 | `research/solana/validation/evidence/overnight-closure-20261208/demo_render_execution.txt` | 960 | `2182fbeb387af0cabcb908be260c1580495c18665183b3d47e16bb568b725ef8` |
 | `research/solana/validation/evidence/overnight-closure-20261208/demo_render_execution.txt.sha256` | 92 | `26097325754ef0a59728fe185c7b71cb339a0dc344ea8a70a089485121d5e82f` |
-| `research/solana/validation/evidence/overnight-closure-20261208/demo_tex_validation.json` | 869 | `50eb3f4406d51e3a9c5f56eccb1fdfc340116b88c436247f5a701bebd75ffcc8` |
-| `research/solana/validation/evidence/overnight-closure-20261208/demo_tex_validation.json.sha256` | 92 | `8d3f9d7883b537399fe0bf5029311c565ebe119131b4c15dd9c6165854e42b75` |
+| `research/solana/validation/evidence/overnight-closure-20261208/demo_tex_validation.json` | 869 | `4ad777ef3fadea97a94816946ded1fce7f2e3f17eaeb547ee434059f08b4751f` |
+| `research/solana/validation/evidence/overnight-closure-20261208/demo_tex_validation.json.sha256` | 92 | `45beace32a808286a20a8c5f9cbedfbb48248ce60d92d9696eafe949a0b0460b` |
 | `research/solana/validation/evidence/overnight-closure-20261208/final_validation.txt` | 1233 | `52bd96ae08c8ff74f1cf9ba6deaaf7a42af9561772c7de1a9da41e1b488ae12a` |
 | `research/solana/validation/evidence/overnight-closure-20261208/final_validation.txt.sha256` | 87 | `841fbf699fa193733a9645bd649e6a3c33923200e32d0af775d8c55374752665` |
 | `research/solana/validation/evidence/overnight-closure-20261208/git_precommit_checks.txt` | 7205 | `dcc5f604217f83a4e8e5ddaa9aa93d6d3b31856e19d0aa2f9ca9386f6e14e27a` |

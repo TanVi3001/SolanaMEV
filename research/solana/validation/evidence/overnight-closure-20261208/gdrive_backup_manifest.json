@@ -2,7 +2,7 @@
   "manifest_version": "solanamev-curated-evidence-v1",
   "generated_for": "Google Drive upload after user review",
   "generated_from_repository": "E:/BlockChain/NCKH_BlockChain",
-  "generated_from_git_head": "d0291be08d427a8a56ff757cd322137fbcbe6b07",
+  "generated_from_git_head": "b556844398ad542c2163cc08892b7b73d4d12d6f",
   "generated_worktree_context": "Inventory refreshed from the current working tree before the closure commit; file-level SHA-256 values identify the exact included bytes.",
   "scope": "Curated small code, reports, exact source metadata, approved result JSONLs, compact P/R report, and closure evidence only.",
   "excluded": [
@@ -22,8 +22,8 @@
   "artifacts": [
     {
       "path": "E:/BlockChain/Slot_by_Slot__Solana_MEV_extracted/demo_frame_overleaf.tex",
-      "bytes": 18543,
-      "sha256": "6607072a218c9aa1d0b580ef879093f666fbaaa8e8731dd1bc7989c9b8998cc7",
+      "bytes": 18540,
+      "sha256": "dc2a13e0f0b9f8c2355f8fce7e0dbbc0ac54be57c818835e807f380a60e888bc",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {
@@ -106,14 +106,14 @@
     },
     {
       "path": "research/solana/data/results/step4_causal_real.jsonl",
-      "bytes": 8584,
-      "sha256": "cbc9087369b41e4545a4300f8d32453a4365903f0f5b37f02f675e3c273b221d",
+      "bytes": 8814,
+      "sha256": "6e80da0ba0ddc1614e87c4a2e09ae5c7946926039e88370d47a5e8827836f227",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {
       "path": "research/solana/data/results/step4_causal_real.jsonl.sha256",
-      "bytes": 91,
-      "sha256": "487cd4bd47443ea83b96f0c74a563003a73f0bff3a5b248bbeee736089b04d2c",
+      "bytes": 90,
+      "sha256": "38ef40d72a06f800b24de6a81d066ab3fd5ef78d8894763d710c0f2c2a12e01d",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {
@@ -335,13 +335,13 @@
     {
       "path": "research/solana/validation/evidence/overnight-closure-20261208/demo_tex_validation.json",
       "bytes": 869,
-      "sha256": "50eb3f4406d51e3a9c5f56eccb1fdfc340116b88c436247f5a701bebd75ffcc8",
+      "sha256": "4ad777ef3fadea97a94816946ded1fce7f2e3f17eaeb547ee434059f08b4751f",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {
       "path": "research/solana/validation/evidence/overnight-closure-20261208/demo_tex_validation.json.sha256",
       "bytes": 92,
-      "sha256": "8d3f9d7883b537399fe0bf5029311c565ebe119131b4c15dd9c6165854e42b75",
+      "sha256": "45beace32a808286a20a8c5f9cbedfbb48248ce60d92d9696eafe949a0b0460b",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {

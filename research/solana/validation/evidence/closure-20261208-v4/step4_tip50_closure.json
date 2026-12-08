@@ -1,0 +1,32 @@
+{
+  "runner_version": "step4-tip50-priority-fee-share-v1.0.0",
+  "slurm_job_id": "327289",
+  "machine": "h200node01",
+  "definition": "On-ledger priority-fee share of total transaction fees: 100 * sum(max(0, fee_lamports - 5000)) / sum(fee_lamports)",
+  "tx_files_scanned": 546,
+  "total_txs_scanned": 3134517,
+  "hourly_panel_rows": 2426,
+  "hourly_panel_matched": 2426,
+  "validator_clusters": 557,
+  "n_boot": 999,
+  "seed": 20261207,
+  "tip_share_pct_outcome": {
+    "status": "ESTIMATED",
+    "estimate_per_50ms": -1.935051,
+    "ci95": [
+      -2.157881,
+      -1.696877
+    ],
+    "ci95_half_width": 0.230502,
+    "n_rows": 2426,
+    "validator_clusters": 557
+  },
+  "paper_keys": {
+    "e2_tip50_est": "-1.935051",
+    "e2_tip50_ci": "0.230502"
+  },
+  "source_logs": {
+    "tip50_327289.out": "aa0bd774389885347d1f139806daa91fde464d8fb565ef019a8f79d29ecd1f10",
+    "tip50_327289.err": "51a0593a279acf714a4ee63205a694b3fa0e7cfafece33da9fc0ba98b97a9520"
+  }
+}
