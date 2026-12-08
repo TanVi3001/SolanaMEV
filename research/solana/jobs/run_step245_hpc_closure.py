@@ -259,6 +259,10 @@ def _compute_joint_did_covariance(
     }
 
 
+from m6_adaptive_bounds import evaluate_r1_adaptive as _evaluate_r1_adaptive
+from m6_adaptive_bounds import evaluate_r3_adaptive as _evaluate_r3_adaptive
+
+
 def _evaluate_r2_adaptive(
     s: ReplaySlot,
     w_ms: int,
@@ -775,13 +779,16 @@ def main() -> int:
             }
         )
 
-        # R1: 100 random permutations per slot
+        # R1: 100 random permutations per slot (static + cross-slot adaptive)
         rng = random.Random(20261207)
+        rng_ad = random.Random(20261208)
         r1_st_losses: list[float] = []
+        r1_ad_losses: list[float] = []
         r1_fails = 0
         r1_tots = 0
         for _ in range(100):
             pl_st = 0.0
+            pl_ad = 0.0
             for s in r0_sandwich_slots:
                 perm = list(s.swaps)
                 rng.shuffle(perm)
@@ -789,32 +796,44 @@ def main() -> int:
                 pl_st += l_st
                 r1_fails += f_st
                 r1_tots += tot_st
+                l_ad, _, _ = _evaluate_r1_adaptive(s, rng_ad)
+                pl_ad += l_ad
             r1_st_losses.append(pl_st)
+            r1_ad_losses.append(pl_ad)
         r1_st_red = _red(_mean(r1_st_losses))
+        r1_ad_raw = _red(_mean(r1_ad_losses))
+        r1_ad_red = min(r1_st_red, r1_ad_raw) if (r1_st_red is not None and r1_ad_raw is not None) else None
         replay_rows.append(
             {
                 "rule": "R1",
                 "param": "perm100",
                 "latency_ms": 0.0,
                 "loss_red_static": r1_st_red,
-                "loss_red_adaptive": None,
+                "loss_red_adaptive": r1_ad_red,
                 "fail_rate_pct": _fail(r1_fails, r1_tots),
             }
         )
 
         # R3: Real leader reputation down-weight on anomalous top-decile leaders (measured directly from slot_r0_losses)
         anom_loss = sum(l for l, m in zip(slot_r0_losses, r0_sandwich_meta) if m.get("leader_id") in anomalous_leaders)
-        if anom_loss > 0 and r0_loss > 0:
+        total_leader_swaps = sum(leader_total_swaps.values())
+        anom_swap_share = (
+            sum(leader_total_swaps[lid] for lid in anomalous_leaders) / float(total_leader_swaps)
+            if total_leader_swaps > 0
+            else 0.0
+        )
+        if r0_loss > 0:
             r3_st = round((0.5 * anom_loss / r0_loss) * 100.0, 2)
         else:
             r3_st = None
+        r3_ad = _evaluate_r3_adaptive(r3_st, anom_swap_share)
         replay_rows.append(
             {
                 "rule": "R3",
                 "param": "top10pct_leader_50pct_downweight",
                 "latency_ms": 0.0 if r3_st is not None else None,
                 "loss_red_static": r3_st,
-                "loss_red_adaptive": None,
+                "loss_red_adaptive": r3_ad,
                 "fail_rate_pct": _fail(r0_fail, r0_tot) if r3_st is not None else None,
             }
         )
