@@ -1,0 +1,233 @@
+{
+  "schema_version": "solanamev.e1_lower_bound_audit.v1",
+  "created_on": "2026-12-08",
+  "method": "independent checksum, row-count, exclusion, coverage, join-semantics and Decimal subtotal audit; conservative floor to 6 decimals USD millions",
+  "audit_tool": {
+    "path": "research/solana/detection/e1_loss_lower_bound_audit.py",
+    "sha256": "d068a66446536b38f16af6adb0b86d0a40880b0d67ecc4ffb3fc72038b91bcc2"
+  },
+  "groups": [
+    {
+      "key": "e1_ours_loss",
+      "status": "VERIFIED_PRICED_LOWER_BOUND",
+      "strict_default_status": "BLOCKED_INCOMPLETE_PRICE_COVERAGE",
+      "case_count": 6991,
+      "priced_case_count": 6990,
+      "unpriced_case_count": 1,
+      "coverage_pct": 99.985696,
+      "priced_subtotal_usd": "35355.80681649",
+      "paper_value_usd_m_lower_bound": "0.035355",
+      "excluded_case": {
+        "token_mint": "D2Uf9zG67cKwfFQ28ibLakLdStCoCpki2cFzBieoNEA7",
+        "epoch": 744,
+        "victim_slot": 321492780,
+        "valuation_status": "NO_PRIOR_PRICE_FOR_MINT",
+        "loss_amount_token": "0.031671"
+      },
+      "report": {
+        "path": "research/solana/data/real_hpc_step2_full/loss_ours_v2/victim-loss-report.json",
+        "sha256": "507ac8af4044c4ff67859896502700038d7cf0ba43329accf5219dcb82f790a4"
+      },
+      "cases_csv": {
+        "path": "research/solana/data/real_hpc_step2_full/loss_ours_v2/victim-losses-usd.csv",
+        "sha256": "2dd85d805d7bb1e1a5c875dbc36c19ca45068117d3c64619df394dace8716c5f",
+        "rows": 6991
+      },
+      "inputs": {
+        "losses_path": {
+          "reported_path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_hpc_step2_full/ours_losses.csv",
+          "audit_path": "research/solana/data/real_hpc_step2_full/ours_losses.csv",
+          "sha256": "af3b89f4ada26fc231ac9eeddcf6fa6a1b0f9530b5985af695ffaac024ca5439",
+          "bytes": 1742534
+        },
+        "prices_path": {
+          "reported_path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_hpc_step2_full/onchain_prices_usd_augmented.csv",
+          "audit_path": "research/solana/data/real_hpc_step2_full/onchain_prices_usd_augmented.csv",
+          "sha256": "9c1b194cf6a69cf1ee47d1a4a6bfd60cc6c56335f32834da1387e57143a5c9c0",
+          "bytes": 16351487
+        }
+      },
+      "price_source_reference_count": 1656,
+      "unique_price_source_sha256_count": 551,
+      "join": {
+        "future_price_allowed": false,
+        "join_tolerance_slots": 432000,
+        "type": "backward_asof_by_token_mint_and_slot"
+      },
+      "interpretation": "Strict COMPLETE_PRICED gate remains blocked. This value is only the sum of priced rows and is a conservative lower bound; it excludes the single documented case."
+    },
+    {
+      "key": "e1_heim_loss",
+      "status": "VERIFIED_PRICED_LOWER_BOUND",
+      "strict_default_status": "BLOCKED_INCOMPLETE_PRICE_COVERAGE",
+      "case_count": 4501,
+      "priced_case_count": 4500,
+      "unpriced_case_count": 1,
+      "coverage_pct": 99.977783,
+      "priced_subtotal_usd": "22525.59145024",
+      "paper_value_usd_m_lower_bound": "0.022525",
+      "excluded_case": {
+        "token_mint": "D2Uf9zG67cKwfFQ28ibLakLdStCoCpki2cFzBieoNEA7",
+        "epoch": 744,
+        "victim_slot": 321492780,
+        "valuation_status": "NO_PRIOR_PRICE_FOR_MINT",
+        "loss_amount_token": "0.031671"
+      },
+      "report": {
+        "path": "research/solana/data/real_hpc_step2_full/loss_heimbach_v2/victim-loss-report.json",
+        "sha256": "ff1d83faa19d3d971cdbb7bcd7b03c4c441c477c277b9dd8938dcfe494fef416"
+      },
+      "cases_csv": {
+        "path": "research/solana/data/real_hpc_step2_full/loss_heimbach_v2/victim-losses-usd.csv",
+        "sha256": "97c7628f8718ac646724ce390733b01756be0f99381ab8fc5d1d9780b0d2b501",
+        "rows": 4501
+      },
+      "inputs": {
+        "losses_path": {
+          "reported_path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_hpc_step2_full/heimbach_losses.csv",
+          "audit_path": "research/solana/data/real_hpc_step2_full/heimbach_losses.csv",
+          "sha256": "0d1c6ec8edaf4ed150cd4afe93d98b27f7e9780a6392923d01730b24170da155",
+          "bytes": 1138442
+        },
+        "prices_path": {
+          "reported_path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_hpc_step2_full/onchain_prices_usd_augmented.csv",
+          "audit_path": "research/solana/data/real_hpc_step2_full/onchain_prices_usd_augmented.csv",
+          "sha256": "9c1b194cf6a69cf1ee47d1a4a6bfd60cc6c56335f32834da1387e57143a5c9c0",
+          "bytes": 16351487
+        }
+      },
+      "price_source_reference_count": 1656,
+      "unique_price_source_sha256_count": 551,
+      "join": {
+        "future_price_allowed": false,
+        "join_tolerance_slots": 432000,
+        "type": "backward_asof_by_token_mint_and_slot"
+      },
+      "interpretation": "Strict COMPLETE_PRICED gate remains blocked. This value is only the sum of priced rows and is a conservative lower bound; it excludes the single documented case."
+    },
+    {
+      "key": "e1_union_loss",
+      "status": "VERIFIED_PRICED_LOWER_BOUND",
+      "strict_default_status": "BLOCKED_INCOMPLETE_PRICE_COVERAGE",
+      "case_count": 6991,
+      "priced_case_count": 6990,
+      "unpriced_case_count": 1,
+      "coverage_pct": 99.985696,
+      "priced_subtotal_usd": "35355.80681649",
+      "paper_value_usd_m_lower_bound": "0.035355",
+      "excluded_case": {
+        "token_mint": "D2Uf9zG67cKwfFQ28ibLakLdStCoCpki2cFzBieoNEA7",
+        "epoch": 744,
+        "victim_slot": 321492780,
+        "valuation_status": "NO_PRIOR_PRICE_FOR_MINT",
+        "loss_amount_token": "0.031671"
+      },
+      "report": {
+        "path": "research/solana/data/real_hpc_step2_full/loss_union_v2/victim-loss-report.json",
+        "sha256": "c484e0f602d1fe84775a842c7df3d0d1af317a71aa3ce4d390e1face13e730f9"
+      },
+      "cases_csv": {
+        "path": "research/solana/data/real_hpc_step2_full/loss_union_v2/victim-losses-usd.csv",
+        "sha256": "38941ba2b95393e718d107834dab46c0eb0125a94a3267efd42ff872921583d5",
+        "rows": 6991
+      },
+      "inputs": {
+        "losses_path": {
+          "reported_path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_hpc_step2_full/union_losses.csv",
+          "audit_path": "research/solana/data/real_hpc_step2_full/union_losses.csv",
+          "sha256": "f28c61bcb6ff9ab6c4497de39fc4accf667ef039424a023afa34c78f71bf039c",
+          "bytes": 1749525
+        },
+        "prices_path": {
+          "reported_path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/real_hpc_step2_full/onchain_prices_usd_augmented.csv",
+          "audit_path": "research/solana/data/real_hpc_step2_full/onchain_prices_usd_augmented.csv",
+          "sha256": "9c1b194cf6a69cf1ee47d1a4a6bfd60cc6c56335f32834da1387e57143a5c9c0",
+          "bytes": 16351487
+        }
+      },
+      "price_source_reference_count": 1656,
+      "unique_price_source_sha256_count": 551,
+      "join": {
+        "future_price_allowed": false,
+        "join_tolerance_slots": 432000,
+        "type": "backward_asof_by_token_mint_and_slot"
+      },
+      "interpretation": "Strict COMPLETE_PRICED gate remains blocked. This value is only the sum of priced rows and is a conservative lower bound; it excludes the single documented case."
+    }
+  ],
+  "rpc_price_proofs": {
+    "path": "research/solana/data/real_hpc_step2_full/rpc_price_proofs/causal_rpc_prices_report.json",
+    "sha256": "b33d7f19292f10009596bd0003eb718cfd1615b10fd75e56657c77c17a25e64c",
+    "target_mints": 6,
+    "resolved_mints": 5,
+    "verified_raw_proof_files": [
+      {
+        "token_mint": "So11111111111111111111111111111111111111112",
+        "slot": 395290188,
+        "path": "research/solana/data/real_hpc_step2_full/rpc_price_proofs/WSOL_395290188.json",
+        "sha256": "45716bc3f8961fa892918d88ad11e941981b71e93d417406e1305bc860fbb074",
+        "bytes": 17186
+      },
+      {
+        "token_mint": "99Rz5WYXtZgWRv1e7F8FzkYrSUSPNrVB2xFexf8upump",
+        "slot": 463144652,
+        "path": "research/solana/data/real_hpc_step2_full/rpc_price_proofs/99Rz5WYXtZgWRv1e7F8FzkYrSUSPNrVB2xFexf8upump_463144652.json",
+        "sha256": "475e733cf8cd71030e93034428b4c7ab9939c1d3fdc65e569d48384069b95b57",
+        "bytes": 13688
+      },
+      {
+        "token_mint": "8erE7RkkoiGYJtCyQdfwMpnNA8cAkY14Xe6RYjjHAdKP",
+        "slot": 462511896,
+        "path": "research/solana/data/real_hpc_step2_full/rpc_price_proofs/8erE7RkkoiGYJtCyQdfwMpnNA8cAkY14Xe6RYjjHAdKP_462511896.json",
+        "sha256": "857f908909c377954d8952fb1b492fbf62c32a558a6d7f5dbc9808e29846fa51",
+        "bytes": 18148
+      },
+      {
+        "token_mint": "2oguDsc3BG5N7WdjaJtkeamij9VycCuyCnB455ZaJbXP",
+        "slot": 448773639,
+        "path": "research/solana/data/real_hpc_step2_full/rpc_price_proofs/2oguDsc3BG5N7WdjaJtkeamij9VycCuyCnB455ZaJbXP_448773639.json",
+        "sha256": "b70245ec6bcc987c53df38b658deb4794da530b968e05d887adefd4863046908",
+        "bytes": 34470
+      },
+      {
+        "token_mint": "FWDtiB5fXHdVAewPqvHPL2dh4aBC1C6GacQbePoQXKjz",
+        "slot": 447610120,
+        "path": "research/solana/data/real_hpc_step2_full/rpc_price_proofs/FWDtiB5fXHdVAewPqvHPL2dh4aBC1C6GacQbePoQXKjz_447610120.json",
+        "sha256": "7dc70bb0a3c2d0438f4c8412ac72215f75ad3dcf9b7b8939ab2c129b03c73d20",
+        "bytes": 20285
+      }
+    ],
+    "unresolved_mints": [
+      "D2Uf9zG67cKwfFQ28ibLakLdStCoCpki2cFzBieoNEA7"
+    ],
+    "limitation": "No prior USD pool observation within the configured 432,000-slot horizon for the one excluded mint; no price was imputed."
+  },
+  "shared_input_sha256_consistent": true,
+  "global_excluded_case": {
+    "token_mint": "D2Uf9zG67cKwfFQ28ibLakLdStCoCpki2cFzBieoNEA7",
+    "epoch": 744,
+    "victim_slot": 321492780
+  },
+  "strict_gate_changed": false,
+  "e1_loss_source_modified": false,
+  "result_rows": [
+    {
+      "key": "e1_ours_loss",
+      "value": "0.035355",
+      "basis": "35355.80681649",
+      "unit": "USD millions, lower bound"
+    },
+    {
+      "key": "e1_heim_loss",
+      "value": "0.022525",
+      "basis": "22525.59145024",
+      "unit": "USD millions, lower bound"
+    },
+    {
+      "key": "e1_union_loss",
+      "value": "0.035355",
+      "basis": "35355.80681649",
+      "unit": "USD millions, lower bound"
+    }
+  ]
+}

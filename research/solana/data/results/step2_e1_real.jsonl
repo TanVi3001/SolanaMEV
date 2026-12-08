@@ -9,3 +9,11 @@
 {"key":"e1_hhi_op","value":"0.077","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
 {"key":"e1_top5_op","value":"59.99","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
 {"key":"e1_leader_top","value":"3.06","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
+{"key":"e1_heim_n","value":"4,501","run":"step2-full-hpc-320388-20261208","commit":"d5cd089","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
+{"key":"e1_imc_n","value":"1","run":"step2-full-hpc-320388-20261208","commit":"d5cd089","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
+{"key":"e1_imc_loss","value":"0.000014","run":"step2-full-hpc-320388-20261208","commit":"d5cd089","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
+{"key":"e1_union_n","value":"6,991","run":"step2-full-hpc-320388-20261208","commit":"d5cd089","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
+{"key":"e1_snipe_first","value":"0.90","run":"step2-full-hpc-320388-20261208","commit":"d5cd089","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
+{"key":"e1_ours_loss","value":"0.035355","run":"e1-loss-lower-bound-audit-20261208-v2","commit":"d5cd089","machine":"HPC-UIT artifacts audited on LAPTOP-40H784NV"}
+{"key":"e1_heim_loss","value":"0.022525","run":"e1-loss-lower-bound-audit-20261208-v2","commit":"d5cd089","machine":"HPC-UIT artifacts audited on LAPTOP-40H784NV"}
+{"key":"e1_union_loss","value":"0.035355","run":"e1-loss-lower-bound-audit-20261208-v2","commit":"d5cd089","machine":"HPC-UIT artifacts audited on LAPTOP-40H784NV"}

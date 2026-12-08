@@ -1,0 +1,159 @@
+{
+  "schema_version": "solanamev.fp_baseline_audit.v1",
+  "audit_tool": {
+    "path": "research/solana/validation/evidence/closure-20261208-v2/build_fp_cost_audits.py",
+    "exists": true,
+    "bytes": 18656,
+    "sha256": "6cc807088f66af4abeee972649f2e9e8870780732b39396f5fa2a38f94296683"
+  },
+  "scope": "remaining eight Step 3 baseline keys only; no training or bundle decompression performed",
+  "status": "BLOCKED_BASELINE_SPECIFICATION_AND_IMPLEMENTATION_MISSING",
+  "requested_keys": [
+    {
+      "key": "fp_heur_in",
+      "status": "UNMEASURED_BLOCKED",
+      "reason": "BLOCKED: the paper states only a generic 'Heuristics' row and does not specify a deterministic feature rule, threshold, or calibration protocol; the committed trainer contains no heuristic classifier. Choosing one now would invent a baseline."
+    },
+    {
+      "key": "fp_heur_ood",
+      "status": "UNMEASURED_BLOCKED",
+      "reason": "BLOCKED: the paper states only a generic 'Heuristics' row and does not specify a deterministic feature rule, threshold, or calibration protocol; the committed trainer contains no heuristic classifier. Choosing one now would invent a baseline."
+    },
+    {
+      "key": "fp_heur_f1",
+      "status": "UNMEASURED_BLOCKED",
+      "reason": "BLOCKED: the paper states only a generic 'Heuristics' row and does not specify a deterministic feature rule, threshold, or calibration protocol; the committed trainer contains no heuristic classifier. Choosing one now would invent a baseline."
+    },
+    {
+      "key": "fp_heur_unseen",
+      "status": "UNMEASURED_BLOCKED",
+      "reason": "BLOCKED: the paper states only a generic 'Heuristics' row and does not specify a deterministic feature rule, threshold, or calibration protocol; the committed trainer contains no heuristic classifier. Choosing one now would invent a baseline."
+    },
+    {
+      "key": "fp_sandwatch_in",
+      "status": "UNMEASURED_BLOCKED",
+      "reason": "BLOCKED: no SandWatch implementation, compatible model weights, or faithful reproduction protocol is present in the repository artifacts; GAT/R-GCN/other local models are not SandWatch and cannot be substituted."
+    },
+    {
+      "key": "fp_sandwatch_ood",
+      "status": "UNMEASURED_BLOCKED",
+      "reason": "BLOCKED: no SandWatch implementation, compatible model weights, or faithful reproduction protocol is present in the repository artifacts; GAT/R-GCN/other local models are not SandWatch and cannot be substituted."
+    },
+    {
+      "key": "fp_sandwatch_f1",
+      "status": "UNMEASURED_BLOCKED",
+      "reason": "BLOCKED: no SandWatch implementation, compatible model weights, or faithful reproduction protocol is present in the repository artifacts; GAT/R-GCN/other local models are not SandWatch and cannot be substituted."
+    },
+    {
+      "key": "fp_sandwatch_unseen",
+      "status": "UNMEASURED_BLOCKED",
+      "reason": "BLOCKED: no SandWatch implementation, compatible model weights, or faithful reproduction protocol is present in the repository artifacts; GAT/R-GCN/other local models are not SandWatch and cannot be substituted."
+    }
+  ],
+  "verified_m5_run": {
+    "trainer_version": "m5-j4-gpu-trainer-v3.1.0",
+    "reported_job_id": 307834,
+    "source_commit": "31cbe7b236f52f33cc2c8b03889f6039a9d7593c",
+    "device": "NVIDIA H200 MIG 2g.35gb",
+    "n_wallets": 195560,
+    "model_count": 7,
+    "split_count": 4,
+    "summary_rows": 28,
+    "elapsed_seconds": 28596.46,
+    "cost_fp_2g_h": 7.9435,
+    "peak_vram_mb": 6193.52,
+    "host_ram_observed": false,
+    "models": [
+      "GAT",
+      "GBDT",
+      "HGT_SeqTransformer",
+      "HGT_no_pool",
+      "HGT_no_seq",
+      "R_GCN",
+      "Seq_only"
+    ],
+    "splits": [
+      "in_distribution_temporal",
+      "ood_before_after_protocol_upgrade",
+      "ood_leave_one_pattern_out",
+      "ood_multi_wallet_evasive"
+    ]
+  },
+  "already_mapped_fp_keys": [
+    "fp_hgt_f1",
+    "fp_hgt_in",
+    "fp_hgt_ood",
+    "fp_hgt_unseen",
+    "fp_ours_f1",
+    "fp_ours_in",
+    "fp_ours_ood",
+    "fp_ours_unseen",
+    "fp_seq_f1",
+    "fp_seq_in",
+    "fp_seq_ood",
+    "fp_seq_unseen",
+    "fp_xgb_f1",
+    "fp_xgb_in",
+    "fp_xgb_ood",
+    "fp_xgb_unseen"
+  ],
+  "bundle": {
+    "path": "research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m5_graph_bundle.json.gz",
+    "exists": true,
+    "bytes": 67373076,
+    "sha256": "80ac7ce3b97739e7f764250d46795643d4b8109135d5b031f3d8c21d01e5a6c3",
+    "gzip_isize_mod_2_32": 200724371,
+    "wallet_count_in_m3_graph_summary": 195560,
+    "declared_wallet_count_matches_trainer": true,
+    "exact_input_binding_to_job_307834": "BLOCKED: result JSON and prior ingestion audit do not record the bundle SHA-256; matching wallet count does not prove byte-identical input."
+  },
+  "evidence_files": [
+    {
+      "path": "research/solana/data/real_hpc_m5_v3/table4_fingerprint_results.json",
+      "exists": true,
+      "bytes": 7462,
+      "sha256": "411d7c1301b8cb6e9d26bd21f7456e67704842972b52fc8f82108e24dac52482"
+    },
+    {
+      "path": "research/solana/validation/evidence/overnight-closure-20261208/m5_v310_ingestion_audit.json",
+      "exists": true,
+      "bytes": 10325,
+      "sha256": "263312c9582f4176fed6b266d9bbed630bf6d1b4c382ae701a9193baa141f0dc"
+    },
+    {
+      "path": "research/solana/jobs/ingest_m5_v310_results.py",
+      "exists": true,
+      "bytes": 9793,
+      "sha256": "2d1f2ee916fdcd1c934e55773a902784a9d36d5e7a9df4b989db74f0fb08b48f"
+    },
+    {
+      "path": "research/solana/jobs/kaggle/m5_gpu_trainer.py",
+      "exists": true,
+      "bytes": 37782,
+      "sha256": "0bc17d801850d3c0dc4f05f32538919afd1e680385372590191104cf6bfa79e2"
+    },
+    {
+      "path": "research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json",
+      "exists": true,
+      "bytes": 76985,
+      "sha256": "27beeb05697db322ff8662e15da8f432b22a9cc4dafc979018b11d0c2c1e7840"
+    },
+    {
+      "path": "E:/BlockChain/Slot_by_Slot__Solana_MEV_extracted/sections/06_eval.tex",
+      "exists": true,
+      "bytes": 12798,
+      "sha256": "bf70e910cdd2492ef43ca26578f44cee618041ff6b463864bee7113cf05e8146"
+    }
+  ],
+  "m3_batch_summary_sidecar_verified": true,
+  "paper_reference": {
+    "path": "E:/BlockChain/Slot_by_Slot__Solana_MEV_extracted/sections/06_eval.tex",
+    "table": "Table 4",
+    "rows": [
+      "Heuristics",
+      "SandWatch-style GNN"
+    ],
+    "limitations": "Paper row names alone do not specify a reproducible heuristic threshold or SandWatch model configuration."
+  },
+  "interpretation": "Do not create fp_heur_* or fp_sandwatch_* results. No proxy is relabeled as either baseline."
+}

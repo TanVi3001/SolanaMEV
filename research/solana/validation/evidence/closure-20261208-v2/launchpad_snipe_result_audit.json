@@ -1,0 +1,84 @@
+{
+  "schema_version": "solanamev.launchpad_snipe_result_audit.v1",
+  "audit_tool": {
+    "path": "research/solana/validation/evidence/closure-20261208-v2/build_fp_cost_audits.py",
+    "exists": true,
+    "bytes": 18656,
+    "sha256": "6cc807088f66af4abeee972649f2e9e8870780732b39396f5fa2a38f94296683"
+  },
+  "status": "SOURCE_AND_DERIVED_COUNTS_VERIFIED_ESTIMATOR_NOT_RERUN",
+  "source_panel": {
+    "path": "research/solana/data/real_hpc_step2_full/hourly_panel_546.jsonl",
+    "exists": true,
+    "bytes": 688809,
+    "sha256": "e803657a212ff5ed730e276451d4d70552d10a79fe05882af3bfde4991669056",
+    "sha256_sidecar_verified": true,
+    "rows": 2426
+  },
+  "merged_panel": {
+    "path": "research/solana/data/real_hpc_step2_full/launchpad_out/hourly-panel-with-first-slot.jsonl",
+    "exists": true,
+    "bytes": 937835,
+    "sha256": "63208d9a656d43983e30bc024a45e5eaa024902982a277567fcdef700a84c63f",
+    "sha256_sidecar_verified": true,
+    "rows": 2426
+  },
+  "hourly_csv": {
+    "path": "research/solana/data/real_hpc_step2_full/launchpad_out/launch-first-slot-hourly.csv",
+    "exists": true,
+    "bytes": 147401,
+    "sha256": "42c680a556fda80b984f48a011d911be9c8200383228328d06ce1f3799bf3044",
+    "sha256_sidecar_verified": true,
+    "rows": 872,
+    "nonzero_snipe_rows": 11,
+    "unique_validators": 316
+  },
+  "coverage_manifest": {
+    "path": "research/solana/data/real_hpc_step2_full/launch_coverage_manifest.json",
+    "exists": true,
+    "bytes": 39725,
+    "sha256": "54609bbbe9a987fdca60b76fb16c1dd7cda90cb3f3e0ad34ea884253c546ddd1",
+    "sha256_sidecar_verified": true,
+    "coverage_complete": true,
+    "hourly_panel_coverage_complete": true
+  },
+  "report": {
+    "path": "research/solana/data/real_hpc_step2_full/launchpad_out/launch-first-slot-report.json",
+    "exists": true,
+    "bytes": 44758,
+    "sha256": "9acbed57778d65c025ffbbbf400bec9ff829b2ef7a5cfd0c8909b6f13cc756e0",
+    "sha256_sidecar_verified": true,
+    "report_sha256": "9acbed57778d65c025ffbbbf400bec9ff829b2ef7a5cfd0c8909b6f13cc756e0"
+  },
+  "estimator": {
+    "status": "ESTIMATED",
+    "n_rows": 872,
+    "validator_clusters": 316,
+    "estimate_per_50ms": 0.733503,
+    "ci95": [
+      -0.050546,
+      1.517114
+    ],
+    "recomputed_half_width": 0.78383,
+    "reported_half_width": 0.78383
+  },
+  "result_rows": {
+    "e2_snipe50_est": {
+      "key": "e2_snipe50_est",
+      "value": "$+$0.73",
+      "run": "step2-full-hpc-320388-20261208",
+      "commit": "d5cd089",
+      "machine": "hpc-uit-login01+LAPTOP-40H784NV"
+    },
+    "e2_snipe50_ci": {
+      "key": "e2_snipe50_ci",
+      "value": "0.78",
+      "run": "step2-full-hpc-320388-20261208",
+      "commit": "d5cd089",
+      "machine": "hpc-uit-login01+LAPTOP-40H784NV"
+    }
+  },
+  "limitations": [
+    "Full estimator was not rerun because this task prioritizes the specified Step 2, M5-baseline and cost closure; saved source and derived files, counts, source hashes, report hash and formatted result rows were independently checked."
+  ]
+}

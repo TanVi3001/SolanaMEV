@@ -1,0 +1,80 @@
+test_approved_result_loader_rejects_duplicate_keys_across_files (test_build_paper_values_m5.M5IngestionTests.test_approved_result_loader_rejects_duplicate_keys_across_files) ... ok
+test_approved_result_loader_rejects_non_paper_key (test_build_paper_values_m5.M5IngestionTests.test_approved_result_loader_rejects_non_paper_key) ... ok
+test_cli_accepts_step3_jsonl_and_maps_it_in_dry_run (test_build_paper_values_m5.M5IngestionTests.test_cli_accepts_step3_jsonl_and_maps_it_in_dry_run) ... ok
+test_m5_ingestion_fails_closed_on_missing_split (test_build_paper_values_m5.M5IngestionTests.test_m5_ingestion_fails_closed_on_missing_split) ... ok
+test_semantic_ingestion_emits_only_exact_model_keys (test_build_paper_values_m5.M5IngestionTests.test_semantic_ingestion_emits_only_exact_model_keys) ... ok
+test_accepts_existing_empty_directory (test_run_step2_full_hpc_safety.OutputDirectorySafetyTests.test_accepts_existing_empty_directory) ... ok
+test_creates_missing_directory (test_run_step2_full_hpc_safety.OutputDirectorySafetyTests.test_creates_missing_directory) ... ok
+test_refuses_existing_files_without_modifying_them (test_run_step2_full_hpc_safety.OutputDirectorySafetyTests.test_refuses_existing_files_without_modifying_them) ... ok
+test_refuses_non_directory_output_path (test_run_step2_full_hpc_safety.OutputDirectorySafetyTests.test_refuses_non_directory_output_path) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.267s
+
+OK
+{
+  "mode": "DRY_RUN_ONLY (values.tex untouched; legacy CSV and M5 v9/v10 artifacts ignored)",
+  "total_keys": 1,
+  "mapped_approved_result_count": 1,
+  "still_pending_count": 0,
+  "approved_result_schema": [
+    "key",
+    "value",
+    "run",
+    "commit",
+    "machine"
+  ],
+  "approved_result_rows": 1,
+  "input_result_files": [
+    {
+      "path": "C:/TEMP/tmpsk6ifzjk/step1.jsonl",
+      "exists": false,
+      "rows": 0,
+      "sha256": null
+    },
+    {
+      "path": "C:/TEMP/tmpsk6ifzjk/step2.jsonl",
+      "exists": false,
+      "rows": 0,
+      "sha256": null
+    },
+    {
+      "path": "C:/TEMP/tmpsk6ifzjk/step3.jsonl",
+      "exists": true,
+      "rows": 1,
+      "sha256": "62d7d760f6ba8629f486cd7a770e08efba62773fbfa541d7d78f976085ea5a2f"
+    },
+    {
+      "path": "C:/TEMP/tmpsk6ifzjk/step4.jsonl",
+      "exists": false,
+      "rows": 0,
+      "sha256": null
+    },
+    {
+      "path": "C:/TEMP/tmpsk6ifzjk/step5.jsonl",
+      "exists": false,
+      "rows": 0,
+      "sha256": null
+    }
+  ],
+  "values_tex_path": "C:/TEMP/tmpsk6ifzjk/values.tex",
+  "values_tex_sha256_before": "4651e788905c4443387f2f129ec88fc9adf4f92799bfcc393d104174045cf579",
+  "values_tex_sha256_after": "4651e788905c4443387f2f129ec88fc9adf4f92799bfcc393d104174045cf579",
+  "values_tex_unchanged": true,
+  "would_write_values_tex": false,
+  "run": "step245_mapper_2a98b5bceb8c",
+  "commit": "d5cd0894fed4d33f366e036f5017f20e6cd534c7",
+  "working_tree_dirty": true,
+  "mapper_source_sha256": "df11b4a9ba4a386560fff839b8861fe90b4a1e9194c5e043420213dfdecd54b5",
+  "machine": "LAPTOP-40H784NV",
+  "proposed_mappings": [
+    {
+      "key": "fp_ours_in",
+      "current_tag": "mock",
+      "current_value": "0.1",
+      "proposed_value": "0.296"
+    }
+  ],
+  "still_pending_groups": {},
+  "report_sha256": "8233c98b240ff634b083d43978ce7ecc8d355dc72d4e22fd68e264cf7bd1a486"
+}

@@ -1,0 +1,181 @@
+{
+  "schema_version": "solanamev.cost_ledger_audit.v1",
+  "audit_tool": {
+    "path": "research/solana/validation/evidence/closure-20261208-v2/build_fp_cost_audits.py",
+    "exists": true,
+    "bytes": 18656,
+    "sha256": "6cc807088f66af4abeee972649f2e9e8870780732b39396f5fa2a38f94296683"
+  },
+  "scope": "all Table 4 compute keys; only eight pending keys are candidates for new ingestion",
+  "status": "PARTIAL_MEASUREMENTS_WITH_UNRESOLVED_COST_CONFLICTS",
+  "sources": [
+    {
+      "path": "research/solana/data/real_hpc_step2_full/step2_full_hpc_summary.json",
+      "exists": true,
+      "bytes": 6628,
+      "sha256": "44a4d920f5848fd93cb898a6736a8e7c9c59bb9b26a5090ad21ac4aef339af6d"
+    },
+    {
+      "path": "research/solana/data/step245_real_out/step2_e1_closure.json",
+      "exists": true,
+      "bytes": 823,
+      "sha256": "ccb076014ead605c11109429be9331af4c08da2dbada6849929adc11c5065312"
+    },
+    {
+      "path": "research/solana/data/step245_real_out/step4_causal_closure.json",
+      "exists": true,
+      "bytes": 11861,
+      "sha256": "c1daa8795e0d7218cff2a646aac7217fd7eb31bfab779715e5aff0dea0ad7fcd"
+    },
+    {
+      "path": "research/solana/data/step245_real_out/step5_replay_closure.json",
+      "exists": true,
+      "bytes": 2333,
+      "sha256": "98d4f368463f7645c4b6910688c7b7d964c3726568fca8a73e0c702f9676f185"
+    },
+    {
+      "path": "research/solana/data/real_hpc_tierb_bam/tierb_bam_timing.csv",
+      "exists": true,
+      "bytes": 2988,
+      "sha256": "5444bc0b4d3e5faccd709d5e5978477700d028f0f414c26668a1d685cec88262"
+    },
+    {
+      "path": "research/solana/jobs/run_step2_full_hpc.py",
+      "exists": true,
+      "bytes": 51357,
+      "sha256": "addb3ecac2e1df6fa4c773918e942ac57c77e1d41d9ebbada08a44e1288e51db"
+    },
+    {
+      "path": "research/solana/jobs/run_step2_full_hpc.sbatch",
+      "exists": true,
+      "bytes": 1519,
+      "sha256": "f3252284d8e287dbbd0279959ef1e929a3885ea5eccc3b9dc5f4ab4c4b5cfcc4"
+    },
+    {
+      "path": "research/solana/jobs/output_safety.py",
+      "exists": true,
+      "bytes": 692,
+      "sha256": "3c4686708165bd5ddaae8b84bee52ddecfd1de3daadd17527cdc9f8e5ff1e957"
+    },
+    {
+      "path": "research/solana/data/real_hpc_m5_v3/table4_fingerprint_results.json",
+      "exists": true,
+      "bytes": 7462,
+      "sha256": "411d7c1301b8cb6e9d26bd21f7456e67704842972b52fc8f82108e24dac52482"
+    },
+    {
+      "path": "research/solana/validation/evidence/overnight-closure-20261208/m5_v310_ingestion_audit.json",
+      "exists": true,
+      "bytes": 10325,
+      "sha256": "263312c9582f4176fed6b266d9bbed630bf6d1b4c382ae701a9193baa141f0dc"
+    },
+    {
+      "path": "research/solana/data/results/step3_m5_real.jsonl",
+      "exists": true,
+      "bytes": 2992,
+      "sha256": "3d006c92943204a592a0126f26ccee561322da056fcfe11dbcbdbd4374eb8d8b"
+    },
+    {
+      "path": "research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m5_graph_bundle.json.gz",
+      "exists": true,
+      "bytes": 67373076,
+      "sha256": "80ac7ce3b97739e7f764250d46795643d4b8109135d5b031f3d8c21d01e5a6c3"
+    },
+    {
+      "path": "research/solana/data/results/step4_causal_real.jsonl",
+      "exists": true,
+      "bytes": 8584,
+      "sha256": "cbc9087369b41e4545a4300f8d32453a4365903f0f5b37f02f675e3c273b221d"
+    },
+    {
+      "path": "research/solana/data/results/step5_replay_real.jsonl",
+      "exists": true,
+      "bytes": 5251,
+      "sha256": "d6a0cec37de2eeff61a4566d5bfe4d78dd02713ff917aa536ce2cf9d8e710587"
+    }
+  ],
+  "keys": [
+    {
+      "key": "cost_detect_h",
+      "status": "UNMEASURED_BLOCKED",
+      "value": null,
+      "reason": "The 503.92-second Step 2 summary is an integrated run (sampling/filtering, extraction, Jito, loss valuation and launchpad analysis); no stage-specific decode/detect timer is recorded."
+    },
+    {
+      "key": "cost_fetch_h",
+      "status": "UNMEASURED_BLOCKED",
+      "value": null,
+      "reason": "No full Tier-A/B fetch wall-time measurement is isolated; the integrated Step 2 elapsed time is not a fetch-only runtime."
+    },
+    {
+      "key": "cost_fp_1g_h",
+      "status": "UNMEASURED_BLOCKED",
+      "value": null,
+      "reason": "No measured trainer run on H200 MIG 1g.18gb is present."
+    },
+    {
+      "key": "cost_fp_cpu_h",
+      "status": "UNMEASURED_BLOCKED",
+      "value": null,
+      "reason": "No measured CPU-only run of the same fingerprint training protocol is present; GPU runtime is not extrapolated."
+    },
+    {
+      "key": "cost_graph_h",
+      "status": "UNMEASURED_BLOCKED",
+      "value": null,
+      "reason": "No isolated temporal-graph construction runtime is recorded."
+    },
+    {
+      "key": "cost_peak_ram",
+      "status": "UNMEASURED_BLOCKED",
+      "value": null,
+      "reason": "No host-process peak RSS / RAM measurement is available; the 6,193.52 MB datum is GPU VRAM and is not host RAM."
+    },
+    {
+      "key": "cost_total_days",
+      "status": "UNMEASURED_BLOCKED",
+      "value": null,
+      "reason": "Full-study CPU wall-time is not measured, and multiple stage-specific costs are missing."
+    },
+    {
+      "key": "cost_total_days_gpu",
+      "status": "UNMEASURED_BLOCKED",
+      "value": null,
+      "reason": "Full-study mixed CPU/GPU wall-time is not measured, and multiple stage-specific costs are missing."
+    },
+    {
+      "key": "cost_fp_2g_h",
+      "status": "MEASURED_EXISTING",
+      "value_hours": 7.94,
+      "source_exact_hours": 7.9435,
+      "reason": "M5 v3.1.0 result records elapsed 28,596.46 seconds on H200 MIG 2g.35gb; existing result row is formatted to 2 decimals."
+    },
+    {
+      "key": "cost_causal_h",
+      "status": "CONFLICT_UNRESOLVED",
+      "existing_result_value_hours": 1.13,
+      "closure_elapsed_seconds": 871.07,
+      "closure_elapsed_hours": 0.24196389,
+      "reason": "The existing result and closure runtime do not agree; the closure may cover a different scope. Preserve both and do not ingest a replacement."
+    },
+    {
+      "key": "cost_replay_h",
+      "status": "CONFLICT_UNRESOLVED",
+      "existing_result_value_hours": 0.2422,
+      "closure_elapsed_seconds": 0.38,
+      "closure_elapsed_hours": 0.00010556,
+      "reason": "The existing result and recorded replay closure runtime differ by orders of magnitude; run scope/provenance is not reconciled. Preserve both and do not overwrite."
+    }
+  ],
+  "integrated_step2_timing": {
+    "elapsed_seconds": 503.92,
+    "clusters_processed": 546,
+    "scope": "integrated closure; runner emits multiple subcommands; no per-stage timing fields"
+  },
+  "measurement_rules": [
+    "No extrapolation from cost_fp_2g_h to CPU or MIG 1g.",
+    "GPU VRAM is not host RAM.",
+    "Unmeasured totals remain null.",
+    "Conflicting existing values are not overwritten."
+  ]
+}
