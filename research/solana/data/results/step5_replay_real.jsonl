@@ -34,3 +34,5 @@
 {"key":"e3_mcp8_adapt","value":"80.67","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
 {"key":"e3_mcp8_lat","value":"30","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
 {"key":"e3_mcp8_fail","value":"0.0","run":"step245-hpc-closure-v1.0.0-20261207","commit":"3124764","machine":"hpc-uit-login01+LAPTOP-40H784NV"}
+{"key":"e3_rand_adapt","value":"7.16","run":"step245-hpc-adaptive-326862","commit":"a6b9fdc","machine":"h200node01"}
+{"key":"e3_rep_adapt","value":"0.0","run":"step245-hpc-adaptive-326862","commit":"a6b9fdc","machine":"h200node01"}

@@ -2,7 +2,7 @@
   "manifest_version": "solanamev-curated-evidence-v1",
   "generated_for": "Google Drive upload after user review",
   "generated_from_repository": "E:/BlockChain/NCKH_BlockChain",
-  "generated_from_git_head": "7b43d8ffc2451bed02e7012977d0d9465313d1d6",
+  "generated_from_git_head": "a6b9fdc088999f5e9b48622625c07e578fe802b6",
   "generated_worktree_context": "Inventory refreshed from the current working tree before the closure commit; file-level SHA-256 values identify the exact included bytes.",
   "scope": "Curated small code, reports, exact source metadata, approved result JSONLs, compact P/R report, and closure evidence only.",
   "excluded": [
@@ -22,8 +22,8 @@
   "artifacts": [
     {
       "path": "E:/BlockChain/Slot_by_Slot__Solana_MEV_extracted/demo_frame_overleaf.tex",
-      "bytes": 18628,
-      "sha256": "223fbd3f979c84504a12046ecfe0bfb0fe22d3e2af95ed48c8eea4426707990d",
+      "bytes": 18593,
+      "sha256": "06d852cf80d1678d4c1a14873fef37233aa604dba4e19554d44a780230606d30",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {
@@ -94,14 +94,14 @@
     },
     {
       "path": "research/solana/data/results/step3_m5_real.jsonl",
-      "bytes": 2992,
-      "sha256": "3d006c92943204a592a0126f26ccee561322da056fcfe11dbcbdbd4374eb8d8b",
+      "bytes": 3419,
+      "sha256": "330557e90ba4a448e89bb93e7f66f43845cd4e0c312b7a2fd94419960f82d8b8",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {
       "path": "research/solana/data/results/step3_m5_real.jsonl.sha256",
-      "bytes": 87,
-      "sha256": "3377b007c9129a202071299c350c2dbe56c69a47e334f37f2e41e2a4504a6d5e",
+      "bytes": 86,
+      "sha256": "e958a1dc12cbc2a2b563e513ae1181b6d89df226e3ac4e8a0cf61c570ef2eb3e",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {
@@ -118,14 +118,14 @@
     },
     {
       "path": "research/solana/data/results/step5_replay_real.jsonl",
-      "bytes": 5251,
-      "sha256": "d6a0cec37de2eeff61a4566d5bfe4d78dd02713ff917aa536ce2cf9d8e710587",
+      "bytes": 5483,
+      "sha256": "1d8304546ff5ba5a0feda7d9a82c9f38d5c2a7c70358a6d1ffae6925c3bd7629",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {
       "path": "research/solana/data/results/step5_replay_real.jsonl.sha256",
-      "bytes": 91,
-      "sha256": "76b560c092f1c520708a4d6c398bfa46ad8e68f71746168c4a3aa43dee4d4710",
+      "bytes": 90,
+      "sha256": "d7ba0fac937f31a9d734d8a339714dcee968c6eec92927a27891365699c11169",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {
@@ -335,13 +335,13 @@
     {
       "path": "research/solana/validation/evidence/overnight-closure-20261208/demo_tex_validation.json",
       "bytes": 869,
-      "sha256": "43dfaa5e618f352e6b92e67d444e5e04edb206937de58d050a5497a4a6c233ea",
+      "sha256": "a46ba63282e9ec74a990ff1052864537d2d1441bf1dee73777eda9ab93dc6ff9",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {
       "path": "research/solana/validation/evidence/overnight-closure-20261208/demo_tex_validation.json.sha256",
       "bytes": 92,
-      "sha256": "30a0cbada533c3af00038e26d53ce973f16433890fb0bd06d859b15e56c7b110",
+      "sha256": "10e1eae62d7e555a16f145618aeb479e9ebd79fe2f790256d1e64d3e4123800c",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {
