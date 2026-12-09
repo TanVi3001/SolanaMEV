@@ -23,3 +23,4 @@
 {"key":"fp_sandwatch_ood","value":"0.324","run":"m5-sandwatch-hpc-327156","commit":"d0291be","machine":"h200node01"}
 {"key":"fp_sandwatch_unseen","value":"29.9","run":"m5-sandwatch-hpc-327156","commit":"d0291be","machine":"h200node01"}
 {"key":"fp_sandwatch_f1","value":"68.4","run":"m5-sandwatch-hpc-327156","commit":"d0291be","machine":"h200node01"}
+{"key":"cost_fp_1g_h","value":"11.81","run":"m5-j4-gpu-trainer-v3.1.0-1g-job327290","commit":"8f74c39","machine":"HPC-UIT NVIDIA H200 MIG 1g.18gb"}

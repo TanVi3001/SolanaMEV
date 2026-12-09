@@ -1,0 +1,19 @@
+{
+  "slurm_job_id": "327290",
+  "job_name": "solmev_m5_1g",
+  "machine": "hpc-uit-h200node01",
+  "cuda_name": "NVIDIA H200 MIG 1g.18gb",
+  "trainer_version": "m5-j4-gpu-trainer-v3.1.0",
+  "n_wallets": 195560,
+  "summary_rows": 28,
+  "elapsed_seconds": 42510.72,
+  "cost_fp_gpu_h": 11.8085,
+  "cost_fp_1g_h_rounded": "11.81",
+  "peak_vram_mb": 6193.52,
+  "sacct_state": "COMPLETED",
+  "sacct_exit_code": "0:0",
+  "sacct_elapsed": "11:48:54",
+  "sacct_max_rss_kb": 3646220,
+  "hpc_result_path": "/home/dungtrt/solanamev/data/closure_remaining_20261208/m5_1g_bench/table4_fingerprint_results.json",
+  "hpc_result_sha256": "0ffc041653f9050023a578e8f1e00d59f9966eedfd4eafbe7f102bfe8106d97f"
+}

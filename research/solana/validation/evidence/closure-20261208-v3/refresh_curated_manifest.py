@@ -66,6 +66,8 @@ ADDITIONS = [
     "research/solana/validation/evidence/closure-20261208-v4/step2_14_disagreements_adjudication.json.sha256",
     "research/solana/validation/evidence/closure-20261208-v4/step2_14_disagreements_adjudication.md",
     "research/solana/validation/evidence/closure-20261208-v4/step2_14_disagreements_adjudication.md.sha256",
+    "research/solana/validation/evidence/closure-20261208-v4/m5_1g_327290_closure.json",
+    "research/solana/validation/evidence/closure-20261208-v4/m5_1g_327290_closure.json.sha256",
 ]
 
 

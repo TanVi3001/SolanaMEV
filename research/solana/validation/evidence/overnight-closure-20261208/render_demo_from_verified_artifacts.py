@@ -238,9 +238,9 @@ def main() -> None:
     )
     status_list = (
         "\\begin{itemize}\\setlength{\\itemsep}{1pt}\\setlength{\\parskip}{0pt}\n"
-        "      \\item \\textbf{Coverage (v4):} 162/165 keys mapped (98.18\\%; 0 scientific keys pending; 3 hardware cost keys left: \\texttt{cost\\_fp\\_1g\\_h}, \\texttt{cost\\_fp\\_cpu\\_h}, \\texttt{cost\\_total\\_days}); target: Elsevier Computer Networks.\n"
-        "      \\item \\textbf{Step 1 / Step 2:} E0 (8/8) + E1 (25/25) closed via 299/301 blind audit (Annotator \\#2, BlockChainist) \\& Slurm \\texttt{sacct} ledger; inter-rater $\\kappa=0.75$ (14 pending adjudication).\n"
-        "      \\item \\textbf{Step 3 M5 v3.1.0 + Baselines:} 7-model H200 suite (7.94 GPU-h) + Heuristic (job 326862) + SandWatch H200 (job 327156); 0 \\texttt{fp} keys pending.\n"
+        "      \\item \\textbf{Coverage (v4):} 163/165 keys mapped (98.79\\%; 0 scientific keys pending; 2 CPU-only cost keys left: \\texttt{cost\\_fp\\_cpu\\_h}, \\texttt{cost\\_total\\_days}); target: Elsevier Computer Networks.\n"
+        "      \\item \\textbf{Step 1 / Step 2:} E0 (8/8) + E1 (25/25) closed via 299/301 blind audit (Annotator \\#2, BlockChainist), 14/14 adjudication \\& Slurm \\texttt{sacct}; $\\kappa=0.75$.\n"
+        "      \\item \\textbf{Step 3 M5 v3.1.0 + Baselines:} H200 2g.35gb (7.94 h), H200 1g.18gb (11.81 h, job 327290), Heuristic (326862), SandWatch (327156); 0 \\texttt{fp} keys pending.\n"
         "      \\item \\textbf{Steps 4 / 5:} 61/61 causal (incl.\\ \\texttt{e2\\_tip50} job 327289) and 38/38 replay (incl.\\ R1/R3 adaptive job 326862); 0 E2/E3 keys pending.\n"
         "    \\end{itemize}"
     )
