@@ -748,11 +748,19 @@ def run_experiment(
     epochs: int = 100,
     hidden: int = 128,
     patience: int = 15,
+    models_filter: set[str] | None = None,
+    splits_filter: set[str] | None = None,
+    device_choice: str = "auto",
 ) -> dict[str, Any]:
     import time
     t_exp_start = time.monotonic()
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    if torch.cuda.is_available():
+    if device_choice == "cpu":
+        device = torch.device("cpu")
+    elif device_choice == "cuda":
+        device = torch.device("cuda")
+    else:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if device.type == "cuda" and torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats()
     data_full = prepare_tensors(bundle, ablation="full")
 
@@ -769,6 +777,20 @@ def run_experiment(
         models_to_run.append(("HGT_no_tip", "HGT_SeqTransformer", "no_tip_edge", True))
     if data_full["n_fund_edges"] > 0:
         models_to_run.append(("HGT_no_fund", "HGT_SeqTransformer", "no_fund_edge", True))
+
+    if models_filter:
+        known = {m[0] for m in models_to_run}
+        unknown = models_filter - known
+        if unknown:
+            raise ValueError(f"Unknown --models entries: {sorted(unknown)}; valid: {sorted(known)}")
+        models_to_run = [m for m in models_to_run if m[0] in models_filter]
+
+    splits_to_run = list(OOD_SPLITS)
+    if splits_filter:
+        unknown_s = splits_filter - set(OOD_SPLITS)
+        if unknown_s:
+            raise ValueError(f"Unknown --splits entries: {sorted(unknown_s)}; valid: {OOD_SPLITS}")
+        splits_to_run = [s for s in OOD_SPLITS if s in splits_filter]
 
     out_dir.mkdir(parents=True, exist_ok=True)
     checkpoint_path = out_dir / "m5_v3_checkpoint.json"
@@ -791,7 +813,7 @@ def run_experiment(
             tensor_cache[abl] = prepare_tensors(bundle, ablation=abl)
         d = tensor_cache[abl]
         raw_results.setdefault(label, {})
-        for split in OOD_SPLITS:
+        for split in splits_to_run:
             existing_rows = raw_results[label].get(split)
             if isinstance(existing_rows, list) and len(existing_rows) == len(DEFAULT_SEEDS):
                 mean_auprc = float(np.mean([r["auprc"] for r in existing_rows]))
@@ -851,8 +873,10 @@ def run_experiment(
 
     summary_rows: list[dict[str, Any]] = []
     for label, _, _, _ in models_to_run:
-        for split in OOD_SPLITS:
-            rows = raw_results[label][split]
+        for split in splits_to_run:
+            rows = raw_results.get(label, {}).get(split)
+            if not rows:
+                continue
             auprc_ci = mean_and_ci95([r["auprc"] for r in rows])
             f1_ci = mean_and_ci95([r["macro_f1"] for r in rows])
             rec_ci = mean_and_ci95([r["recall"] for r in rows])
@@ -866,35 +890,43 @@ def run_experiment(
                 "recall_mean": rec_ci["mean"],
             })
 
-    # Pairwise Wilcoxon + Holm-Bonferroni vs HGT_SeqTransformer on temporal OOD
-    ref_scores = [r["auprc"] for r in raw_results["HGT_SeqTransformer"]["ood_before_after_protocol_upgrade"]]
-    comp_labels = [m for m, _, _, _ in models_to_run if m != "HGT_SeqTransformer"]
-    p_vals = [
-        wilcoxon_signed_rank_exact_two_sided(
-            ref_scores,
-            [r["auprc"] for r in raw_results[m]["ood_before_after_protocol_upgrade"]],
-        )
-        for m in comp_labels
-    ]
-    adj_p = holm_bonferroni(p_vals)
-    stat_tests = [
-        {"baseline": m, "raw_p": p, "holm_p": ap}
-        for m, p, ap in zip(comp_labels, p_vals, adj_p)
-    ]
+    # Pairwise Wilcoxon + Holm-Bonferroni vs HGT_SeqTransformer on temporal OOD (when full suite ran)
+    stat_tests: list[dict[str, Any]] = []
+    if "ood_before_after_protocol_upgrade" in raw_results.get("HGT_SeqTransformer", {}):
+        ref_scores = [r["auprc"] for r in raw_results["HGT_SeqTransformer"]["ood_before_after_protocol_upgrade"]]
+        comp_labels = [
+            m for m, _, _, _ in models_to_run
+            if m != "HGT_SeqTransformer" and "ood_before_after_protocol_upgrade" in raw_results.get(m, {})
+        ]
+        if comp_labels:
+            p_vals = [
+                wilcoxon_signed_rank_exact_two_sided(
+                    ref_scores,
+                    [r["auprc"] for r in raw_results[m]["ood_before_after_protocol_upgrade"]],
+                )
+                for m in comp_labels
+            ]
+            adj_p = holm_bonferroni(p_vals)
+            stat_tests = [
+                {"baseline": m, "raw_p": p, "holm_p": ap}
+                for m, p, ap in zip(comp_labels, p_vals, adj_p)
+            ]
 
     out_dir.mkdir(parents=True, exist_ok=True)
     elapsed_sec = round(sum(elapsed_by_key.values()), 2) if elapsed_by_key else round(time.monotonic() - t_exp_start, 2)
     peak_vram_mb = (
         round(torch.cuda.max_memory_allocated() / (1024 * 1024), 2)
-        if torch.cuda.is_available()
+        if device.type == "cuda" and torch.cuda.is_available()
         else 0.0
     )
     report = {
         "trainer_version": TRAINER_VERSION,
         "device": str(device),
-        "cuda_name": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
+        "cuda_name": torch.cuda.get_device_name(0) if device.type == "cuda" and torch.cuda.is_available() else "cpu",
         "bundle_schema": bundle.get("schema_version"),
         "n_wallets": data_full["n_wallets"],
+        "models_filter": sorted(models_filter) if models_filter else None,
+        "splits_filter": sorted(splits_filter) if splits_filter else None,
         "compute_budget": {
             "elapsed_seconds": elapsed_sec,
             "cost_fp_gpu_h": round(elapsed_sec / 3600.0, 4),
@@ -917,6 +949,9 @@ def main() -> int:
     parser.add_argument("--epochs", type=int, default=100)
     parser.add_argument("--hidden", type=int, default=128)
     parser.add_argument("--patience", type=int, default=15)
+    parser.add_argument("--models", type=str, default=None, help="Optional comma-separated model labels to run")
+    parser.add_argument("--splits", type=str, default=None, help="Optional comma-separated split names to run")
+    parser.add_argument("--device", type=str, choices=["auto", "cpu", "cuda"], default="auto")
     parser.add_argument("--synthetic-smoke", action="store_true")
     args = parser.parse_args()
 
@@ -924,7 +959,18 @@ def main() -> int:
         bundle = make_synthetic_bundle()
     else:
         bundle = load_graph_bundle(args.bundle)
-    report = run_experiment(bundle, args.out_dir, epochs=args.epochs, hidden=args.hidden, patience=args.patience)
+    models_filter = {m.strip() for m in args.models.split(",") if m.strip()} if args.models else None
+    splits_filter = {s.strip() for s in args.splits.split(",") if s.strip()} if args.splits else None
+    report = run_experiment(
+        bundle,
+        args.out_dir,
+        epochs=args.epochs,
+        hidden=args.hidden,
+        patience=args.patience,
+        models_filter=models_filter,
+        splits_filter=splits_filter,
+        device_choice=args.device,
+    )
     print(json.dumps({
         "device": report["device"],
         "cuda_name": report["cuda_name"],
