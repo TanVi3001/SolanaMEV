@@ -59,6 +59,13 @@ ADDITIONS = [
     "research/solana/validation/evidence/closure-20261208-v4/step4_tip50_closure.json.sha256",
     "research/solana/validation/evidence/closure-20261208-v4/tip50_327289.out",
     "research/solana/validation/evidence/closure-20261208-v4/tip50_327289.err",
+    "research/solana/validation/evidence/closure-20261208-v4/adjudicate_14_disagreements.py",
+    "research/solana/validation/evidence/closure-20261208-v4/step2_100item_adjudicated.csv",
+    "research/solana/validation/evidence/closure-20261208-v4/step2_100item_adjudicated.csv.sha256",
+    "research/solana/validation/evidence/closure-20261208-v4/step2_14_disagreements_adjudication.json",
+    "research/solana/validation/evidence/closure-20261208-v4/step2_14_disagreements_adjudication.json.sha256",
+    "research/solana/validation/evidence/closure-20261208-v4/step2_14_disagreements_adjudication.md",
+    "research/solana/validation/evidence/closure-20261208-v4/step2_14_disagreements_adjudication.md.sha256",
 ]
 
 

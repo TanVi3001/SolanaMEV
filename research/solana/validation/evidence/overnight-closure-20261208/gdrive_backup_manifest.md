@@ -2,7 +2,7 @@
 
 Upload only the hashed compact artifacts below after review. CAR/Parquet, raw blocks, secrets, bulk HPC trees, and temporary outputs are excluded.
 
-Curated artifacts: **104**. Missing candidates: **0**. Excluded candidates: **0**.
+Curated artifacts: **111**. Missing candidates: **0**. Excluded candidates: **0**.
 
 | Local path | Bytes | SHA-256 |
 |---|---:|---|
@@ -54,15 +54,22 @@ Curated artifacts: **104**. Missing candidates: **0**. Excluded candidates: **0*
 | `research/solana/validation/evidence/closure-20261208-v3/py_compile-final.txt` | 569 | `88bd7d00f0f4441b7b3e9bf2291ba169d2fcb453a6733508569da57c1aec22c7` |
 | `research/solana/validation/evidence/closure-20261208-v3/recomputed-union-pr/step2_union_pr_report.json` | 107266 | `626cf3d596339ab2c7d896604e576a6e9a85c48e3d591d216c19503baa64a899` |
 | `research/solana/validation/evidence/closure-20261208-v3/recomputed-union-pr/step2_union_pr_report.json.sha256` | 94 | `c8da67f11ee74d2fe9c254c9e2ba62ea2176689bcac5b6f429683167d5555431` |
-| `research/solana/validation/evidence/closure-20261208-v3/refresh_curated_manifest.py` | 9631 | `480f6e6ea3cb5621e0f70caa80d290eb7a7e8de2b0b79e0e3f1fa2c5d2b6ddf5` |
+| `research/solana/validation/evidence/closure-20261208-v3/refresh_curated_manifest.py` | 10344 | `bda3a09e4eea264fec1b792c73d12c703deebda366a0a328fe50c339ee1f4a72` |
 | `research/solana/validation/evidence/closure-20261208-v3/tests-causal.txt` | 1406 | `19cbff0a6a23201d4d1feb24614cd527336afd9ceafd4014d8251d33b55331a4` |
 | `research/solana/validation/evidence/closure-20261208-v3/tests-detection.txt` | 8117 | `12524fec316e4e09ef87ea367b8ca7ef4ba13e354082dabc5cbea997a5163802` |
 | `research/solana/validation/evidence/closure-20261208-v3/tests-jobs.txt` | 3912 | `3fcfe6deebd0564b111d37b9283c18bc40d293d2e37a519f8542fac514765001` |
 | `research/solana/validation/evidence/closure-20261208-v3/tests-replay.txt` | 1366 | `49eba42b996cdde0d3e1d3cf98e534e7e50bb5af1246cc56b80c3aa56ca53769` |
+| `research/solana/validation/evidence/closure-20261208-v4/adjudicate_14_disagreements.py` | 13347 | `bf143591370b298d41fd2a4a8ba919dc50ec8854ad402b9234031c352e2a696f` |
 | `research/solana/validation/evidence/closure-20261208-v4/sacct_solmev_20261208.txt` | 39259 | `d952be9cff14856b4417620a7fa6478fa7d93333bc16abaaa7d2a6d02faa675d` |
 | `research/solana/validation/evidence/closure-20261208-v4/sacct_solmev_20261208.txt.sha256` | 92 | `c1b99b2764a684264a652852179291dd9b598d0fc62f609f137fd365c8c1bc2c` |
 | `research/solana/validation/evidence/closure-20261208-v4/slurm_cost_ledger_20261208.json` | 1936 | `9283a648f2172fa03593fbb582f88c80e40d42cebd9fea56a13d5a7e945b21fe` |
 | `research/solana/validation/evidence/closure-20261208-v4/slurm_cost_ledger_20261208.json.sha256` | 98 | `b93767bf4c664b91d4fedc8242b559fc74b5d01f6329c43cb8bbc5257b992fbe` |
+| `research/solana/validation/evidence/closure-20261208-v4/step2_100item_adjudicated.csv` | 38423 | `24ce678d0b8e428c373754341e9e517697d1b3e773d6f007507081aa7c29745b` |
+| `research/solana/validation/evidence/closure-20261208-v4/step2_100item_adjudicated.csv.sha256` | 96 | `c133f10b643b1ec60ea796dc01f89b44e4ad0ced06f40c2d7b9205a1d7237af9` |
+| `research/solana/validation/evidence/closure-20261208-v4/step2_14_disagreements_adjudication.json` | 11552 | `6df294e48acedb91a4f9c434f63cadd6be88bda6e0c30caf23a71b0e3402bc43` |
+| `research/solana/validation/evidence/closure-20261208-v4/step2_14_disagreements_adjudication.json.sha256` | 107 | `ae1ceaec738d734ee1b3af37794290c5cd1bdf70a2f6e765017bdafaab2363ce` |
+| `research/solana/validation/evidence/closure-20261208-v4/step2_14_disagreements_adjudication.md` | 4487 | `8d27cda7f2f4f0a415f419b08203122aacb60490d2c89a4febc4f6ab863cd509` |
+| `research/solana/validation/evidence/closure-20261208-v4/step2_14_disagreements_adjudication.md.sha256` | 105 | `293bed27ec56709648f2e14670fa5a313d6ac9946c8c816fe038d93f157bffd9` |
 | `research/solana/validation/evidence/closure-20261208-v4/step4_tip50_closure.json` | 966 | `d7b7fc7b183ed5d1704b08de8f792d72dfad994a17faf7767383994102f5a49b` |
 | `research/solana/validation/evidence/closure-20261208-v4/step4_tip50_closure.json.sha256` | 91 | `a717a4ae2a3afd1c4ff3b0b79aaeb7adcea93045a4edca93a364ba95028aa023` |
 | `research/solana/validation/evidence/closure-20261208-v4/tip50_327289.err` | 1855 | `51a0593a279acf714a4ee63205a694b3fa0e7cfafece33da9fc0ba98b97a9520` |

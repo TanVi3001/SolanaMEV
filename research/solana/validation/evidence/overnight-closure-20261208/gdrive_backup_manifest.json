@@ -2,7 +2,7 @@
   "manifest_version": "solanamev-curated-evidence-v1",
   "generated_for": "Google Drive upload after user review",
   "generated_from_repository": "E:/BlockChain/NCKH_BlockChain",
-  "generated_from_git_head": "59af38c0710ee08677e85ff3a0a1114fc9dc924a",
+  "generated_from_git_head": "f5cfa9fd7afc40897dbb9189a00a7a0a37ddbad4",
   "generated_worktree_context": "Inventory refreshed from the current working tree before the closure commit; file-level SHA-256 values identify the exact included bytes.",
   "scope": "Curated small code, reports, exact source metadata, approved result JSONLs, compact P/R report, and closure evidence only.",
   "excluded": [
@@ -18,7 +18,7 @@
   "compact_artifact_limit_bytes": 5242880,
   "missing_candidates": [],
   "rejected_candidates": [],
-  "artifact_count": 104,
+  "artifact_count": 111,
   "artifacts": [
     {
       "path": "E:/BlockChain/Slot_by_Slot__Solana_MEV_extracted/demo_frame_overleaf.tex",
@@ -310,8 +310,8 @@
     },
     {
       "path": "research/solana/validation/evidence/closure-20261208-v3/refresh_curated_manifest.py",
-      "bytes": 9631,
-      "sha256": "480f6e6ea3cb5621e0f70caa80d290eb7a7e8de2b0b79e0e3f1fa2c5d2b6ddf5",
+      "bytes": 10344,
+      "sha256": "bda3a09e4eea264fec1b792c73d12c703deebda366a0a328fe50c339ee1f4a72",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {
@@ -339,6 +339,12 @@
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {
+      "path": "research/solana/validation/evidence/closure-20261208-v4/adjudicate_14_disagreements.py",
+      "bytes": 13347,
+      "sha256": "bf143591370b298d41fd2a4a8ba919dc50ec8854ad402b9234031c352e2a696f",
+      "classification": "compact code/docs/derived evidence; no raw block archive"
+    },
+    {
       "path": "research/solana/validation/evidence/closure-20261208-v4/sacct_solmev_20261208.txt",
       "bytes": 39259,
       "sha256": "d952be9cff14856b4417620a7fa6478fa7d93333bc16abaaa7d2a6d02faa675d",
@@ -360,6 +366,42 @@
       "path": "research/solana/validation/evidence/closure-20261208-v4/slurm_cost_ledger_20261208.json.sha256",
       "bytes": 98,
       "sha256": "b93767bf4c664b91d4fedc8242b559fc74b5d01f6329c43cb8bbc5257b992fbe",
+      "classification": "compact code/docs/derived evidence; no raw block archive"
+    },
+    {
+      "path": "research/solana/validation/evidence/closure-20261208-v4/step2_100item_adjudicated.csv",
+      "bytes": 38423,
+      "sha256": "24ce678d0b8e428c373754341e9e517697d1b3e773d6f007507081aa7c29745b",
+      "classification": "compact code/docs/derived evidence; no raw block archive"
+    },
+    {
+      "path": "research/solana/validation/evidence/closure-20261208-v4/step2_100item_adjudicated.csv.sha256",
+      "bytes": 96,
+      "sha256": "c133f10b643b1ec60ea796dc01f89b44e4ad0ced06f40c2d7b9205a1d7237af9",
+      "classification": "compact code/docs/derived evidence; no raw block archive"
+    },
+    {
+      "path": "research/solana/validation/evidence/closure-20261208-v4/step2_14_disagreements_adjudication.json",
+      "bytes": 11552,
+      "sha256": "6df294e48acedb91a4f9c434f63cadd6be88bda6e0c30caf23a71b0e3402bc43",
+      "classification": "compact code/docs/derived evidence; no raw block archive"
+    },
+    {
+      "path": "research/solana/validation/evidence/closure-20261208-v4/step2_14_disagreements_adjudication.json.sha256",
+      "bytes": 107,
+      "sha256": "ae1ceaec738d734ee1b3af37794290c5cd1bdf70a2f6e765017bdafaab2363ce",
+      "classification": "compact code/docs/derived evidence; no raw block archive"
+    },
+    {
+      "path": "research/solana/validation/evidence/closure-20261208-v4/step2_14_disagreements_adjudication.md",
+      "bytes": 4487,
+      "sha256": "8d27cda7f2f4f0a415f419b08203122aacb60490d2c89a4febc4f6ab863cd509",
+      "classification": "compact code/docs/derived evidence; no raw block archive"
+    },
+    {
+      "path": "research/solana/validation/evidence/closure-20261208-v4/step2_14_disagreements_adjudication.md.sha256",
+      "bytes": 105,
+      "sha256": "293bed27ec56709648f2e14670fa5a313d6ac9946c8c816fe038d93f157bffd9",
       "classification": "compact code/docs/derived evidence; no raw block archive"
     },
     {
