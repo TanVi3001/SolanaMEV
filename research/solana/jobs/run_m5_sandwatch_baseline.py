@@ -43,6 +43,7 @@ from m5_02_to_05_eval_harness import (  # noqa: E402
 )
 from m5_gpu_trainer import (  # noqa: E402
     _split_train_val,
+    split_fit_val,
     _tune_threshold,
     load_graph_bundle,
     make_split_masks,
@@ -51,7 +52,7 @@ from m5_gpu_trainer import (  # noqa: E402
     set_seed,
 )
 
-RUNNER_VERSION = "m5-sandwatch-homognn-v1.0.0"
+RUNNER_VERSION = "m5-sandwatch-homognn-v1.1.0"  # v1.1.0: --lr/--patience flags, records val AUPRC; defaults unchanged
 
 
 class HomoGraphSAGEConv(nn.Module):
@@ -131,9 +132,12 @@ def run_one_seed(
     epochs: int = 60,
     hidden: int = 96,
     patience: int = 12,
+    lr: float = 2e-3,
+    split_name: str | None = None,
+    val_mode: str = "random",
 ) -> dict[str, float]:
     set_seed(seed)
-    fit_mask, val_mask = _split_train_val(train_mask, data["y"], seed)
+    fit_mask, val_mask = split_fit_val(data, train_mask, seed, split_name=split_name, val_mode=val_mode)
     fit_idx = torch.from_numpy(np.where(fit_mask)[0]).long().to(device)
     val_idx = np.where(val_mask)[0]
     te_idx = np.where(test_mask)[0]
@@ -150,7 +154,7 @@ def run_one_seed(
     ei = data["edge_index"].to(device)
 
     model = SandWatchHomoGNN(n_nodes=int(data["total_nodes"]), tab_dim=tab.size(1), hidden=hidden).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-4)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(1, epochs))
 
     n_pos = int(data["y"][fit_mask].sum())
@@ -210,6 +214,7 @@ def run_one_seed(
         "macro_f1": m["macro_f1"],
         "recall": m["recall_pos"],
         "threshold": float(best_thr),
+        "val_auprc": float(best_val_auprc),
     }
 
 
@@ -221,6 +226,9 @@ def main() -> int:
     ap.add_argument("--run-id", type=str, default="m5-sandwatch-v1.0.0")
     ap.add_argument("--epochs", type=int, default=60)
     ap.add_argument("--hidden", type=int, default=96)
+    ap.add_argument("--patience", type=int, default=12)
+    ap.add_argument("--lr", type=float, default=2e-3)
+    ap.add_argument("--val-mode", type=str, choices=["random", "temporal"], default="random")
     args = ap.parse_args()
 
     t0 = time.monotonic()
@@ -246,6 +254,10 @@ def main() -> int:
                 device=device,
                 epochs=args.epochs,
                 hidden=args.hidden,
+                patience=args.patience,
+                lr=args.lr,
+                split_name=split_name,
+                val_mode=args.val_mode,
             )
             rows.append({"seed": int(seed), **res})
             print(f"[SandWatch] split={split_name} seed={seed} auprc={res['auprc']:.4f} f1={res['macro_f1']:.4f} rec={res['recall']:.4f}", flush=True)
@@ -284,6 +296,8 @@ def main() -> int:
         "n_seeds": len(DEFAULT_SEEDS),
         "elapsed_seconds": elapsed,
         "peak_vram_mb": peak_vram_mb,
+        "config": {"epochs": args.epochs, "hidden": args.hidden, "patience": args.patience, "lr": args.lr, "val_mode": args.val_mode},
+        "val_auprc_mean_by_split": {k: float(np.mean([r["val_auprc"] for r in v])) for k, v in per_seed.items()},
         "summary": summary,
         "per_seed": per_seed,
         "paper_keys": paper_keys,

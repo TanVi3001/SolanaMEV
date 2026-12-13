@@ -1,0 +1,50 @@
+{
+  "network_access": false,
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "runs": {
+    "baseline_detectors": {
+      "cli_summary": {
+        "heimbach_n": 1,
+        "imc_n": 1,
+        "imc_status": "COMPLETE_BUNDLE_METADATA_COVERAGE",
+        "status": "COMPLETE"
+      },
+      "idempotent": true,
+      "status": "PASS"
+    },
+    "e1_loss": {
+      "cli_summary": {
+        "case_count": 1,
+        "paper_key_value_usd_m": "0.000002",
+        "priced_case_count": 1,
+        "status": "COMPLETE_PRICED"
+      },
+      "idempotent": true,
+      "report_sha256": "0b24bafb51cb9122ff33b684b3c90d433250ee807ca8a860900e7d9a526163f6",
+      "status": "PASS"
+    },
+    "launchpad_detector": {
+      "cli_summary": {
+        "complete": 1,
+        "e1_snipe_first": 100.0,
+        "launches": 1,
+        "status": "MEASURED_CANDIDATE_RATE"
+      },
+      "idempotent": true,
+      "report_sha256": "23094d9308cfe8506d15fc941b64e7d107889b2037bb2968e3d5ff4b0fa7bbdc",
+      "status": "PASS"
+    },
+    "union_builder": {
+      "cli_summary": {
+        "sample_n": 1,
+        "status": "COMPLETE",
+        "union_n": 1
+      },
+      "idempotent": true,
+      "status": "PASS",
+      "summary_sha256": "b54d316ac0c6938a1d6210e843bf5b92bbc40b0f17b19a898f4a56bc715b4f83"
+    }
+  },
+  "schema_version": "solanamev.step2_synthetic_cli_smokes.v1",
+  "synthetic_only": true
+}

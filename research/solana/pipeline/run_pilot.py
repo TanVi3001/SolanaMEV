@@ -206,7 +206,8 @@ def fetch_block_with_retries(
                 [slot, {
                     "encoding": "json",
                     "transactionDetails": "full",
-                    "rewards": False,
+                    # Opt-in (RQ2 extension, 2026-12-13): block rewards carry the leader's fee reward.
+                    "rewards": os.environ.get("SOLMEV_CAPTURE_LEADER") == "1",
                     "maxSupportedTransactionVersion": max_version,
                 }],
                 timeout=request_timeout,
@@ -521,6 +522,10 @@ def run(args: argparse.Namespace) -> int:
                     compact_dex_mode=compact_dex_mode,
                 )
                 block_row["raw_response_sha256"] = response_sha
+                if os.environ.get("SOLMEV_CAPTURE_LEADER") == "1":
+                    fee = [r.get("pubkey") for r in (result.get("rewards") or []) if r.get("rewardType") == "Fee"]
+                    with (output_dir / "leaders.jsonl").open("a", encoding="utf-8") as lf:
+                        lf.write(json.dumps({"slot": slot, "leader": fee[0] if fee else None, "fee_rewards": len(fee)}) + "\n")
                 for row in (block_row, *tx_rows, *instruction_rows, *swap_rows, *errors):
                     row.update(row_tier_b_metadata)
                 sinks["slots"].add([block_row])

@@ -1,0 +1,92 @@
+{
+  "schema_version": "solanamev.step1.imc2025_repro.v1",
+  "generated_at_utc": "2026-12-07T08:19:15.966959+00:00",
+  "elapsed_seconds": 1980.82,
+  "extractor_version": "1.0.0",
+  "m3_01_version": "m3-01-imc2025-v1.0.0",
+  "tierb_2025_scope": {
+    "clusters": 109,
+    "epochs": [
+      741,
+      744,
+      746,
+      752,
+      775,
+      777,
+      790,
+      797
+    ],
+    "slots_scanned": 6934,
+    "swaps_extracted": 139543
+  },
+  "jito_explorer_api_coverage": {
+    "candidate_sigs_queried": 2504,
+    "sigs_resolved_by_api": 2504,
+    "sigs_in_jito_bundle": 2193,
+    "unique_jito_bundles_fetched": 1380,
+    "jito_length3_bundles_fetched": 11
+  },
+  "imc2025_reproduction_metrics": {
+    "confirmed_jito_len3_avb_bundles": 4,
+    "m301_strict_confirmed_bundles": 4,
+    "m302_w1_sameslot_in_len3_bundles": 10,
+    "detector_union_recovered_len3_bundles": 10,
+    "e0_imc_repro_m301_pct": 100.0,
+    "e0_imc_repro_union_pct": 250.0,
+    "m301_strict_candidate_rows": 2,
+    "m301_strict_ambiguous_rows": 2,
+    "m301_unrestricted_rows": 6,
+    "m302_same_slot_in_bundle_rows": 11
+  },
+  "reconcile_against_imc2025": {
+    "schema_version": "solanamev.m3_03.imc2025_reconciliation.v1",
+    "tool_version": "m3-03-imc2025-reconcile-v1.0.0",
+    "generated_at_utc": "2026-12-07T08:19:15.966736+00:00",
+    "reproducibility_status": "PARTIAL_OR_SOURCE_LIMITED_NOT_FULL_REPLICATION",
+    "published_benchmark": {
+      "citation": "Gerzon et al., ACM IMC 2025",
+      "doi": "10.1145/3730567.3764493",
+      "window_start_utc": "2025-02-09",
+      "window_end_utc": "2025-06-09",
+      "window_days": 120,
+      "approx_window_slots_at_400ms": 25920000,
+      "published_sandwich_cases": 521903,
+      "published_victim_loss_usd_lower_bound": 7700000.0,
+      "published_fx_date": "2025-09-12",
+      "published_bundle_share_pct": 0.038,
+      "source_channel": "Jito Explorer API off-ledger bundleIds (length-3 bundles)"
+    },
+    "observed_run": {
+      "run_label": "tierb_109_clusters_feb_jun_2025_with_jito_api",
+      "slots_observed": 6934,
+      "epochs_covered": [
+        741,
+        744,
+        746,
+        752,
+        775,
+        777,
+        790,
+        797
+      ],
+      "has_jito_bundle_api_metadata": true,
+      "m3_01_in_bundle_candidates": 4,
+      "m3_01_ledger_proxy_ambiguous": 6,
+      "m3_02_w4_candidates": 0,
+      "observed_victim_loss_sol": null,
+      "sol_usd_rate_used": null
+    },
+    "normalized_comparison": {
+      "window_slot_coverage_fraction": 0.00026752,
+      "published_cases_per_1k_slots": 20.1351,
+      "observed_m301_in_bundle_per_1k_slots": 0.5769,
+      "observed_m302_w4_ledger_per_1k_slots": 0.0,
+      "observed_victim_loss_usd": null
+    },
+    "discrepancy_causes": [
+      "PARTIAL_WINDOW_COVERAGE: Observed 6,934 slots (0.0268% of ~25,920,000 slots in the 120-day IMC 2025 window).",
+      "VICTIM_LOSS_USD_NOT_COMPUTED: Requires full pool-state price-impact replay (M6) or decoded USD valuation across all DEXs."
+    ],
+    "integrity_rule": "Published IMC 2025 numbers (521,903 cases; >$7.7M) are reference benchmarks only and are never reported as SolanaMEV observed results."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "closure_version": "step245-hpc-closure-v1.1.0",
+  "generated_at_utc": "2026-12-11T15:16:38.531427+00:00",
+  "tierb_w8_dedup_cases": 6456,
+  "partition_exact": {
+    "same_count": 86,
+    "cross_count": 1228,
+    "evasive_count": 5142,
+    "e1_share_same_pct": 1.33,
+    "e1_share_cross_pct": 19.02,
+    "e1_share_evasive_pct": 79.65
+  },
+  "case_level_jito_bundle": {
+    "confirmed_in_bundle": 21,
+    "confirmed_out_of_bundle": 622,
+    "unknown": 5813,
+    "known_denominator": 643,
+    "e1_outside_bundle_pct": 96.73
+  },
+  "concentration_linked_entity": {
+    "cases": 6456,
+    "unique_entities": 807,
+    "e1_hhi_op": 0.077,
+    "e1_top5_op_pct": 59.99
+  },
+  "leader_concentration": {
+    "resolved_cases": 2518,
+    "unique_leaders": 274,
+    "e1_leader_top_pct": 3.06
+  },
+  "total_elapsed_seconds": 420.74
+}

@@ -1,0 +1,188 @@
+{
+ "sol_cases": 282,
+ "attackers": 116,
+ "r0_observed_loss_sol": 75.636,
+ "victim_tolerance": 0.0,
+ "r3_flagged_leaders": 17,
+ "r3_leaders": 843,
+ "r3_cases_in_flagged_leader_slots": 101,
+ "rules": {
+  "R0": {
+   "static_loss_sol": 75.636,
+   "static_reduction": 0.0,
+   "static_reduction_ci95_by_attacker": [
+    0.0,
+    0.0
+   ],
+   "adaptive_loss_sol": 75.306,
+   "adaptive_reduction": 0.004,
+   "adaptive_reduction_ci95_by_attacker": [
+    0.001,
+    0.012
+   ],
+   "adaptive_attacker_profit_sol": 41.015,
+   "adaptive_no_trade_cases": 0,
+   "adaptive_alpha_median": 1,
+   "adaptive_victim_reverts": 16.0
+  },
+  "R1": {
+   "static_loss_sol": 8.516,
+   "static_reduction": 0.887,
+   "static_reduction_ci95_by_attacker": [
+    0.826,
+    0.947
+   ],
+   "adaptive_loss_sol": 14.112,
+   "adaptive_reduction": 0.813,
+   "adaptive_reduction_ci95_by_attacker": [
+    0.776,
+    0.839
+   ],
+   "adaptive_attacker_profit_sol": 13.029,
+   "adaptive_no_trade_cases": 117,
+   "adaptive_alpha_median": 0.75,
+   "adaptive_victim_reverts": 10.7
+  },
+  "R2_w50": {
+   "static_loss_sol": 4.424,
+   "static_reduction": 0.942,
+   "static_reduction_ci95_by_attacker": [
+    0.917,
+    0.967
+   ],
+   "adaptive_loss_sol": 54.602,
+   "adaptive_reduction": 0.278,
+   "adaptive_reduction_ci95_by_attacker": [
+    0.193,
+    0.34
+   ],
+   "adaptive_attacker_profit_sol": 39.311,
+   "adaptive_no_trade_cases": 60,
+   "adaptive_alpha_median": 2,
+   "adaptive_victim_reverts": 34.0
+  },
+  "R2_w100": {
+   "static_loss_sol": 4.163,
+   "static_reduction": 0.945,
+   "static_reduction_ci95_by_attacker": [
+    0.919,
+    0.97
+   ],
+   "adaptive_loss_sol": 53.744,
+   "adaptive_reduction": 0.289,
+   "adaptive_reduction_ci95_by_attacker": [
+    0.201,
+    0.35
+   ],
+   "adaptive_attacker_profit_sol": 39.769,
+   "adaptive_no_trade_cases": 66,
+   "adaptive_alpha_median": 2,
+   "adaptive_victim_reverts": 26.0
+  },
+  "R2_w200": {
+   "static_loss_sol": 3.962,
+   "static_reduction": 0.948,
+   "static_reduction_ci95_by_attacker": [
+    0.924,
+    0.974
+   ],
+   "adaptive_loss_sol": 53.069,
+   "adaptive_reduction": 0.298,
+   "adaptive_reduction_ci95_by_attacker": [
+    0.206,
+    0.366
+   ],
+   "adaptive_attacker_profit_sol": 48.368,
+   "adaptive_no_trade_cases": 72,
+   "adaptive_alpha_median": 2,
+   "adaptive_victim_reverts": 17.0
+  },
+  "R2_w400": {
+   "static_loss_sol": 3.607,
+   "static_reduction": 0.952,
+   "static_reduction_ci95_by_attacker": [
+    0.927,
+    0.979
+   ],
+   "adaptive_loss_sol": 49.332,
+   "adaptive_reduction": 0.348,
+   "adaptive_reduction_ci95_by_attacker": [
+    0.214,
+    0.433
+   ],
+   "adaptive_attacker_profit_sol": 46.111,
+   "adaptive_no_trade_cases": 73,
+   "adaptive_alpha_median": 2,
+   "adaptive_victim_reverts": 18.0
+  },
+  "R4_k2": {
+   "static_loss_sol": 38.06,
+   "static_reduction": 0.497,
+   "static_reduction_ci95_by_attacker": [
+    0.484,
+    0.512
+   ],
+   "adaptive_loss_sol": 32.048,
+   "adaptive_reduction": 0.576,
+   "adaptive_reduction_ci95_by_attacker": [
+    0.544,
+    0.602
+   ],
+   "adaptive_attacker_profit_sol": 18.535,
+   "adaptive_no_trade_cases": 1,
+   "adaptive_alpha_median": 1,
+   "adaptive_victim_reverts": 23.9
+  },
+  "R4_k4": {
+   "static_loss_sol": 19.4,
+   "static_reduction": 0.744,
+   "static_reduction_ci95_by_attacker": [
+    0.734,
+    0.753
+   ],
+   "adaptive_loss_sol": 16.402,
+   "adaptive_reduction": 0.783,
+   "adaptive_reduction_ci95_by_attacker": [
+    0.756,
+    0.806
+   ],
+   "adaptive_attacker_profit_sol": 9.61,
+   "adaptive_no_trade_cases": 1,
+   "adaptive_alpha_median": 1,
+   "adaptive_victim_reverts": 26.2
+  },
+  "R4_k8": {
+   "static_loss_sol": 9.082,
+   "static_reduction": 0.88,
+   "static_reduction_ci95_by_attacker": [
+    0.868,
+    0.889
+   ],
+   "adaptive_loss_sol": 7.7,
+   "adaptive_reduction": 0.898,
+   "adaptive_reduction_ci95_by_attacker": [
+    0.881,
+    0.914
+   ],
+   "adaptive_attacker_profit_sol": 4.558,
+   "adaptive_no_trade_cases": 3,
+   "adaptive_alpha_median": 1,
+   "adaptive_victim_reverts": 22.8
+  },
+  "R3": {
+   "static_loss_sol": 60.293,
+   "static_reduction": 0.203,
+   "static_reduction_ci95_by_attacker": [
+    0.082,
+    0.383
+   ],
+   "adaptive_loss_sol": 72.386,
+   "adaptive_reduction": 0.043,
+   "adaptive_reduction_ci95_by_attacker": [
+    0.012,
+    0.092
+   ]
+  }
+ },
+ "runtime_s": 67.6
+}

@@ -1,0 +1,84 @@
+{
+ "rule": "m3-09-strict-v1.0.0",
+ "split": "dev",
+ "ranges": 22,
+ "events": 11624056,
+ "reps": 3,
+ "sha256": {
+  "detection/m3_09_strict_round_trip.py": "4967c1274c5a1e130f96c041dddfbe9b1255c7a3832a80f48bb258ea086226e2",
+  "validation/evaluate_strict_rule.py": "1748a6b033c387e1460c62dcf7a10c9ef2f4b7386f420ba7f8eaeb53baa23530"
+ },
+ "pass": false,
+ "table": [
+  {
+   "tier": "same_slot_adjacent",
+   "observed": 237,
+   "label_mean": 11.666666666666666,
+   "label_max": 14,
+   "order_mean": 122,
+   "order_max": 134,
+   "attackers": 123,
+   "pools": 87,
+   "epochs": 10,
+   "exactly_one_swap_inside": 36,
+   "victim_next_tx": 67,
+   "victim_price_worse": 235
+  },
+  {
+   "tier": "same_slot_distant",
+   "observed": 1005,
+   "label_mean": 36,
+   "label_max": 47,
+   "order_mean": 279.6666666666667,
+   "order_max": 302,
+   "attackers": 267,
+   "pools": 174,
+   "epochs": 10,
+   "exactly_one_swap_inside": 241,
+   "victim_next_tx": 0,
+   "victim_price_worse": 969
+  },
+  {
+   "tier": "span_1",
+   "observed": 2733,
+   "label_mean": 88,
+   "label_max": 95,
+   "order_mean": 738.6666666666666,
+   "order_max": 756,
+   "attackers": 597,
+   "pools": 344,
+   "epochs": 10,
+   "exactly_one_swap_inside": 309,
+   "victim_next_tx": 105,
+   "victim_price_worse": 2552
+  },
+  {
+   "tier": "span_2_4",
+   "observed": 10816,
+   "label_mean": 371.3333333333333,
+   "label_max": 383,
+   "order_mean": 2195,
+   "order_max": 2248,
+   "attackers": 3264,
+   "pools": 1117,
+   "epochs": 10,
+   "exactly_one_swap_inside": 551,
+   "victim_next_tx": 379,
+   "victim_price_worse": 9475
+  },
+  {
+   "tier": "span_5_8",
+   "observed": 24746,
+   "label_mean": 718,
+   "label_max": 724,
+   "order_mean": 2713.6666666666665,
+   "order_max": 2738,
+   "attackers": 6506,
+   "pools": 1548,
+   "epochs": 10,
+   "exactly_one_swap_inside": 486,
+   "victim_next_tx": 625,
+   "victim_price_worse": 19598
+  }
+ ]
+}

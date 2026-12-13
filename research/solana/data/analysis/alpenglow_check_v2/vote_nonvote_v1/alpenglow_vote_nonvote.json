@@ -1,0 +1,307 @@
+{
+  "classification": {
+    "failed_transactions": "Included in raw, vote, and non-vote transaction counts; success/failure are also reported separately.",
+    "legacy_vote_discriminants_u32_le": [
+      2,
+      6,
+      8,
+      9,
+      12,
+      13,
+      14,
+      15
+    ],
+    "observed_vote_instruction_levels": {
+      "pre:outer": 80585
+    },
+    "observed_vote_instruction_variants": {
+      "pre:14": 80585
+    },
+    "references": [
+      "https://solana.com/docs/rpc/json-structures",
+      "https://github.com/anza-xyz/solana-sdk/blob/master/vote-interface/src/instruction.rs",
+      "https://github.com/anza-xyz/agave/blob/master/runtime-transaction/src/transaction_meta.rs"
+    ],
+    "rule": "A legacy vote transaction contains at least one Vote Program instruction whose four-byte little-endian enum discriminant is a historical Tower vote variant. Every other transaction is in the non-vote remainder; recognized Vote Program account-management variants are counted separately.",
+    "transactions_with_vote_and_management_instructions": {
+      "post": 0,
+      "pre": 0
+    },
+    "unknown_variants": 0,
+    "vote_program_id": "Vote111111111111111111111111111111111111111",
+    "vote_program_management_only_transactions": {
+      "post": 0,
+      "pre": 0
+    }
+  },
+  "decomposition": {
+    "algebra_reconciles": true,
+    "legacy_vote_tx_per_produced_block_mean_pre_minus_post": 649.87903226,
+    "non_vote_change_relative_percent": 34.3763,
+    "non_vote_offset_to_raw_drop_tx_per_block": 111.95591398,
+    "non_vote_tx_per_produced_block_mean_pre_minus_post": -111.95591398,
+    "raw_drop_relative_percent": 55.1401,
+    "raw_tx_per_produced_block_mean_pre_minus_post": 537.92311828,
+    "vote_change_relative_percent": -100.0,
+    "vote_component_share_of_net_raw_drop_percent": 120.8126
+  },
+  "limitations": [
+    "This is a 128-requested-slot-per-side descriptive pilot, not a causal estimate.",
+    "The arithmetic decomposition shows how the observed raw-count difference partitions under this classification; it does not prove why transaction composition changed.",
+    "Legacy on-chain Tower vote instructions are measured. Off-chain Alpenglow consensus messages are not present in these block transaction Parquets and are not measured.",
+    "The supplied handoff boundary and research window are not independently validated here; M2-01 and S-01 remain pending, and no estimand or window is approved.",
+    "The saved Parquets report schema metadata version(s) 1.0.0, while current schemas.py reports 1.1.0. Required fields and row-level joins reconcile, but this version mismatch limits direct provenance equivalence with the current pipeline source.",
+    "Non-vote includes failed non-vote transactions and Vote Program management instructions; it is not a measure of successful economic actions, DEX activity, or user demand.",
+    "Index-absent slots are not counted as produced blocks; this output does not infer downtime from them."
+  ],
+  "qc": {
+    "checks": {
+      "complete_slot_coverage_and_status_reconciled": true,
+      "existing_raw_report_independent_comparison": {
+        "comparisons": {
+          "post": {
+            "failed_transactions": {
+              "current": 20555,
+              "existing_report": 20555,
+              "match": true
+            },
+            "produced_blocks": {
+              "current": 120,
+              "existing_report": 120,
+              "match": true
+            },
+            "raw_tx_per_produced_block_mean": {
+              "current": 437.63333333,
+              "existing_report": 437.63333333,
+              "match": true
+            },
+            "raw_tx_per_produced_block_median": {
+              "current": 420.0,
+              "existing_report": 420.0,
+              "match": true
+            },
+            "successful_transactions": {
+              "current": 31961,
+              "existing_report": 31961,
+              "match": true
+            },
+            "transactions": {
+              "current": 52516,
+              "existing_report": 52516,
+              "match": true
+            }
+          },
+          "pre": {
+            "failed_transactions": {
+              "current": 9412,
+              "existing_report": 9412,
+              "match": true
+            },
+            "produced_blocks": {
+              "current": 124,
+              "existing_report": 124,
+              "match": true
+            },
+            "raw_tx_per_produced_block_mean": {
+              "current": 975.55645161,
+              "existing_report": 975.55645161,
+              "match": true
+            },
+            "raw_tx_per_produced_block_median": {
+              "current": 941.5,
+              "existing_report": 941.5,
+              "match": true
+            },
+            "successful_transactions": {
+              "current": 111557,
+              "existing_report": 111557,
+              "match": true
+            },
+            "transactions": {
+              "current": 120969,
+              "existing_report": 120969,
+              "match": true
+            }
+          }
+        },
+        "matched": true,
+        "path": "/repo/research/solana/data/analysis/alpenglow_check_v2/alpenglow_pre_post.json",
+        "provided": true,
+        "sha256": "5085e5ab809551e085262fd49f817cba13255e715147b9f4fb147e59f3adc827"
+      },
+      "instruction_counts_reconcile_to_transactions": true,
+      "manifest_sha256_and_row_counts_match_all_five_parquets": true,
+      "program_ids_json_matches_vote_instruction_rows": true,
+      "source_qc_totals_match_observed": true,
+      "transaction_indices_contiguous_per_block": true,
+      "transaction_signatures_unique": true,
+      "transaction_success_failure_reconcile_to_slots": true,
+      "transactions_reconcile_to_slots_per_block": true,
+      "unknown_vote_variants": 0,
+      "vote_and_non_vote_partition_reconciles_per_block": true
+    },
+    "input_evidence": {
+      "manifest_path": "/repo/research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/manifest.json",
+      "manifest_sha256": "963d28c5c962e4ddb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1",
+      "parquet": {
+        "errors": {
+          "path": "/repo/research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/errors.parquet",
+          "rows": 0,
+          "schema_version": "1.0.0",
+          "sha256": "fa94c6ee2b245bed7b3fb3ffd648e8bd43e55707607b692455c7c4e9ddd45c35"
+        },
+        "instructions": {
+          "path": "/repo/research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/instructions.parquet",
+          "rows": 680831,
+          "schema_version": "1.0.0",
+          "sha256": "84693c117412983d7c11e4810fb73a67b3a9dad2b77584ead41089a9fc704ada"
+        },
+        "slots": {
+          "path": "/repo/research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/slots.parquet",
+          "rows": 256,
+          "schema_version": "1.0.0",
+          "sha256": "3691e53bb29e5d093d40aa2e72f97ffc4d8a0d0c4120e8a96c78300952094ae3"
+        },
+        "swaps": {
+          "path": "/repo/research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/swaps.parquet",
+          "rows": 60986,
+          "schema_version": "1.0.0",
+          "sha256": "bf21939268b33e08ff28ce3162560318b7173f561a7d379c2242ffe91e0f2ea1"
+        },
+        "transactions": {
+          "path": "/repo/research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/transactions.parquet",
+          "rows": 173485,
+          "schema_version": "1.0.0",
+          "sha256": "d2b01fe12b731c52022e9df6fc264cfa2ad61a71d233eeadcc1e3a340f82df02"
+        }
+      },
+      "qc_path": "/repo/research/solana/data/derived/epoch=1064/slot_range=459652872-459653127/run=20261113T163855900320Z/qc.json",
+      "qc_sha256": "5e3a5460a6078043c3a20b64593bf425d89ec99715d88be75d400c7d1e8dcce3"
+    },
+    "observed_totals": {
+      "decoded_swap_count": 176,
+      "duplicate_signature_count": 0,
+      "fetch_error_count": 0,
+      "instruction_count": 680831,
+      "parse_or_qc_error_count": 0,
+      "present_block_count": 244,
+      "registered_pool_or_curve_instruction_count": 60986,
+      "skipped_slot_count": 12,
+      "slot_count_processed": 256,
+      "slot_count_requested": 256,
+      "transaction_count": 173485
+    },
+    "source_qc_expected_totals": {
+      "decoded_swap_count": 176,
+      "duplicate_signature_count": 0,
+      "fetch_error_count": 0,
+      "instruction_count": 680831,
+      "parse_or_qc_error_count": 0,
+      "present_block_count": 244,
+      "registered_pool_or_curve_instruction_count": 60986,
+      "skipped_slot_count": 12,
+      "slot_count_processed": 256,
+      "slot_count_requested": 256,
+      "transaction_count": 173485
+    },
+    "source_qc_status": "complete"
+  },
+  "results": {
+    "post": {
+      "failed_legacy_votes": 0,
+      "failed_non_vote": 20555,
+      "fetch_error_slots": 0,
+      "index_absent_slots": 8,
+      "legacy_vote_share_of_raw_transactions_percent": 0.0,
+      "legacy_vote_transactions": 0,
+      "legacy_vote_tx_per_produced_block_mean": 0.0,
+      "legacy_vote_tx_per_produced_block_median": 0.0,
+      "legacy_vote_tx_per_requested_slot": 0.0,
+      "non_vote_transactions": 52516,
+      "non_vote_tx_per_produced_block_mean": 437.63333333,
+      "non_vote_tx_per_produced_block_median": 420.0,
+      "non_vote_tx_per_requested_slot": 410.28125,
+      "produced_blocks": 120,
+      "raw_tx_per_produced_block_mean": 437.63333333,
+      "raw_tx_per_produced_block_median": 420.0,
+      "raw_tx_per_requested_slot": 410.28125,
+      "requested_slots": 128,
+      "side": "post",
+      "successful_legacy_votes": 0,
+      "successful_non_vote": 31961,
+      "transactions": 52516,
+      "transactions_with_vote_and_management_instructions": 0,
+      "vote_program_management_only_transactions": 0
+    },
+    "pre": {
+      "failed_legacy_votes": 92,
+      "failed_non_vote": 9320,
+      "fetch_error_slots": 0,
+      "index_absent_slots": 4,
+      "legacy_vote_share_of_raw_transactions_percent": 66.61624052,
+      "legacy_vote_transactions": 80585,
+      "legacy_vote_tx_per_produced_block_mean": 649.87903226,
+      "legacy_vote_tx_per_produced_block_median": 649.5,
+      "legacy_vote_tx_per_requested_slot": 629.5703125,
+      "non_vote_transactions": 40384,
+      "non_vote_tx_per_produced_block_mean": 325.67741935,
+      "non_vote_tx_per_produced_block_median": 302.0,
+      "non_vote_tx_per_requested_slot": 315.5,
+      "produced_blocks": 124,
+      "raw_tx_per_produced_block_mean": 975.55645161,
+      "raw_tx_per_produced_block_median": 941.5,
+      "raw_tx_per_requested_slot": 945.0703125,
+      "requested_slots": 128,
+      "side": "pre",
+      "successful_legacy_votes": 80493,
+      "successful_non_vote": 31064,
+      "transactions": 120969,
+      "transactions_with_vote_and_management_instructions": 0,
+      "vote_program_management_only_transactions": 0
+    }
+  },
+  "schema_and_pipeline_provenance": {
+    "current_source_code_hashes": {
+      "run_pilot_py": {
+        "path": "/repo/research/solana/pipeline/run_pilot.py",
+        "sha256": "1b2acdd4d7cfc42b5bff264dd66c05afd9c93aab651f43220d50ebddf0bab6b8"
+      },
+      "schemas_py": {
+        "path": "/repo/research/solana/pipeline/schemas.py",
+        "sha256": "302ca667f1db427740dd13861eee304772df2e29699ac4cd743ecab27d99aa4f"
+      }
+    },
+    "run_pilot_behavior_reviewed": "run_pilot.py builds program_ids_json from deduplicated program IDs seen in outer and inner instruction rows and writes a separate row for each instruction with level/program/data; the separate instructions Parquet is the classifier input, while program_ids_json is used only as a consistency check.",
+    "schema_compatibility": {
+      "current_schemas_py_version": "1.1.0",
+      "interpretation": "The stored run was written with schema metadata version(s) listed above. Current schemas.py is version 1.1.0. This analysis only relies on fields verified present in the saved Parquets; the metadata-version mismatch is a provenance caveat, not a failed row-level reconciliation.",
+      "metadata_matches_current_source": false,
+      "required_instruction_fields_present": {
+        "data_base58": true,
+        "instruction_level": true,
+        "program_id": true
+      },
+      "required_transaction_fields_present": {
+        "inner_instruction_count": true,
+        "outer_instruction_count": true,
+        "program_ids_json": true,
+        "transaction_status": true
+      },
+      "stored_parquet_metadata_versions": [
+        "1.0.0"
+      ],
+      "transactions_has_explicit_vote_boolean": false
+    }
+  },
+  "scope": {
+    "data_source": "Existing local Parquet run only; no RPC, CAR, network fetch, HPC, or collection pipeline run.",
+    "denominator": "Produced blocks for per-block results; 128 requested slots per side also reported to expose skipped-slot sensitivity.",
+    "end_exclusive": 459653128,
+    "epoch": 1064,
+    "handoff_boundary_supplied_for_pilot": 459653000,
+    "purpose": "Descriptively test whether the raw transaction/block decline is arithmetically attributable to legacy on-chain vote transactions disappearing, while measuring non-vote activity separately.",
+    "start_inclusive": 459652872,
+    "window_note": "Boundary/window are the supplied pilot configuration; this output does not independently verify protocol activation or approve the research window/estimand."
+  },
+  "title": "Alpenglow handoff pilot: legacy vote and non-vote transaction decomposition"
+}

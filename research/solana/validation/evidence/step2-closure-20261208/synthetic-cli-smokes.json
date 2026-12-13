@@ -1,0 +1,31 @@
+{
+  "network_access": false,
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "runs": {
+    "baseline_detectors": {
+      "idempotent": true,
+      "status": "PASS",
+      "stdout": "{\"status\": \"COMPLETE\", \"heimbach_n\": 1, \"imc_n\": 1, \"summary\": \"E:/TEMP/solmev-step2-smoke-24o8g7q_/baseline-out/baseline-summary.json\"}"
+    },
+    "e1_loss": {
+      "idempotent": true,
+      "report_sha256": "7d4c0d7687953d73b00454194c1a8e0fd1b159364acce6a6053b17a538244052",
+      "status": "PASS",
+      "stdout": "{\"status\": \"COMPLETE_PRICED\", \"case_count\": 1, \"priced_case_count\": 1, \"paper_key_value_usd_m\": \"0.000002\", \"report\": \"E:/TEMP/solmev-step2-smoke-24o8g7q_/loss-out/victim-loss-report.json\"}"
+    },
+    "launchpad_detector": {
+      "idempotent": true,
+      "report_sha256": "7605fe8a2b484cce5f0e2a7833613785057ff0823d8ae88e18e000f157ca6608",
+      "status": "PASS",
+      "stdout": "{\"status\": \"MEASURED_CANDIDATE_RATE\", \"launches\": 1, \"complete\": 1, \"e1_snipe_first\": 100.0, \"report\": \"E:/TEMP/solmev-step2-smoke-24o8g7q_/launch-out/launch-first-slot-report.json\"}"
+    },
+    "union_builder": {
+      "idempotent": true,
+      "status": "PASS",
+      "stdout": "{\"status\": \"COMPLETE\", \"union_n\": 1, \"sample_n\": 1, \"summary\": \"E:/TEMP/solmev-step2-smoke-24o8g7q_/union-out/union-summary.json\"}",
+      "summary_sha256": "085c2417b38cad980b08d77ddd67c2f38a9539d482d10ea1aa6dbe0f0ba00155"
+    }
+  },
+  "schema_version": "solanamev.step2_synthetic_cli_smokes.v1",
+  "synthetic_only": true
+}

@@ -35,7 +35,8 @@ sys.path.insert(0, str(SOLANA_ROOT / "detection"))
 sys.path.insert(0, str(SOLANA_ROOT / "causal"))
 sys.path.insert(0, str(SOLANA_ROOT / "replay"))
 
-from m3_02_cross_slot import M302Config, detect_cross_slot_and_evasive
+from m3_02_cross_slot import M302Config
+from pipeline_select import detect_cross_slot_and_evasive, extract_swaps_from_range_dir, pipeline_info
 from m3_06_concentration import _UnionFind
 from m4_01_panel import build_leader_epoch_panel, slot_time_ms_for_epoch
 from m4_02_to_06_estimators import (
@@ -53,9 +54,8 @@ from m6_replay_r0_r4 import (
     write_replay_frontier_csv,
 )
 from run_tierb_bam_did import discover_j1_range_dirs, load_bam_adoption_map
-from swap_extractor import extract_swaps_from_range_dir
 
-CLOSURE_VERSION = "step245-hpc-closure-v1.0.0"
+CLOSURE_VERSION = "step245-hpc-closure-v1.2.0"  # v1.2.0: replay losses in USD, not raw token units
 WSOL_MINT = "So11111111111111111111111111111111111111112"
 USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 Z_95 = 1.959963984540054
@@ -261,6 +261,8 @@ def _compute_joint_did_covariance(
 
 from m6_adaptive_bounds import evaluate_r1_adaptive as _evaluate_r1_adaptive
 from m6_adaptive_bounds import evaluate_r3_adaptive as _evaluate_r3_adaptive
+from m6_mcp_replay import MCP_REPLAY_VERSION, evaluate_mcp_slot
+from m6_usd_units import UNITS_VERSION, slot_in_micro_usd
 
 
 def _evaluate_r2_adaptive(
@@ -326,6 +328,7 @@ def main() -> int:
 
     t_start = time.monotonic()
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    (args.out_dir / "pipeline_info.json").write_text(json.dumps(pipeline_info(), indent=2) + "\n", encoding="utf-8")
 
     range_dirs = discover_j1_range_dirs(args.j1_root)
     print(f"[CLOSURE] Found {len(range_dirs)} finalized Tier-B ranges", flush=True)
@@ -681,6 +684,18 @@ def main() -> int:
             )
 
     mbar_res = _compute_joint_did_covariance(y_all, cohort_by_leader, did_rows)
+    # The breakdown value 0.0 only holds when the overall DiD interval already covers zero.
+    def _find(d: Any, key: str) -> Any:
+        if isinstance(d, dict):
+            if key in d:
+                return d[key]
+            return next((x for x in (_find(v, key) for v in d.values()) if x is not None), None)
+        return None
+
+    did_sum = json.loads(args.did_summary.read_text(encoding="utf-8"))
+    ci_lo, ci_hi = _find(did_sum, "post_ci_lo"), _find(did_sum, "post_ci_hi")
+    if ci_lo is None or ci_hi is None or not ci_lo <= 0.0 <= ci_hi:
+        mbar_res["mbar_overall_did"] = None
     balance_res = compute_within_epoch_flow_balance(balance_rows)
 
     hourly_rows: list[dict[str, Any]] = []
@@ -744,23 +759,30 @@ def main() -> int:
 
     replay_rows: list[dict[str, Any]] = []
     r0_victim_losses_usd: list[float] = []
+    # Losses are summed over pools below, so every slot is first expressed in micro-USD.
+    n_sandwich_slots_all = len(r0_sandwich_slots)
+    slot_r0_losses: list[float] = []
+    priced: list[tuple[ReplaySlot, dict[str, Any]]] = []
+    for s, meta in zip(r0_sandwich_slots, r0_sandwich_meta):
+        pxs = epoch_sol_prices.get(meta["epoch"])
+        u = slot_in_micro_usd(s, meta["base_mint"], meta["quote_mint"], statistics.median(pxs) if pxs else None)
+        if u is not None:
+            priced.append((u, meta))
+    r0_sandwich_slots = [x[0] for x in priced]
+    r0_sandwich_meta = [x[1] for x in priced]
     if r0_sandwich_slots:
         t_rep = time.monotonic()
         r0_loss = 0.0
         r0_fail = 0
         r0_tot = 0
-        slot_r0_losses: list[float] = []
         for s, meta in zip(r0_sandwich_slots, r0_sandwich_meta):
             loss, fail, tot = _execute_sequence(s.initial_pool, s.swaps)
             r0_loss += loss
             r0_fail += fail
             r0_tot += tot
             slot_r0_losses.append(loss)
-            if meta["quote_mint"] == USDC_MINT and loss > 0:
+            if loss > 0:
                 r0_victim_losses_usd.append(loss / 1e6)
-            elif meta["quote_mint"] == WSOL_MINT and loss > 0 and epoch_sol_prices.get(meta["epoch"]):
-                sol_usd = statistics.median(epoch_sol_prices[meta["epoch"]])
-                r0_victim_losses_usd.append((loss / 1e9) * sol_usd)
 
         def _red(loss_v: float) -> float | None:
             return round((1.0 - loss_v / r0_loss) * 100.0, 2) if r0_loss > 0 else None
@@ -782,27 +804,25 @@ def main() -> int:
         # R1: 100 random permutations per slot (static + cross-slot adaptive)
         rng = random.Random(20261207)
         rng_ad = random.Random(20261208)
-        r1_st_losses: list[float] = []
-        r1_ad_losses: list[float] = []
+        # v1.1.0: the adaptive attacker best-responds per slot, i.e. keeps the
+        # observed strategy in a slot when spreading legs would extract less.
+        n_sl = len(r0_sandwich_slots)
+        r1_st_slot = [0.0] * n_sl
+        r1_ad_slot = [0.0] * n_sl
         r1_fails = 0
         r1_tots = 0
         for _ in range(100):
-            pl_st = 0.0
-            pl_ad = 0.0
-            for s in r0_sandwich_slots:
+            for si, s in enumerate(r0_sandwich_slots):
                 perm = list(s.swaps)
                 rng.shuffle(perm)
                 l_st, f_st, tot_st = _execute_sequence(s.initial_pool, perm)
-                pl_st += l_st
+                r1_st_slot[si] += l_st / 100.0
                 r1_fails += f_st
                 r1_tots += tot_st
                 l_ad, _, _ = _evaluate_r1_adaptive(s, rng_ad)
-                pl_ad += l_ad
-            r1_st_losses.append(pl_st)
-            r1_ad_losses.append(pl_ad)
-        r1_st_red = _red(_mean(r1_st_losses))
-        r1_ad_raw = _red(_mean(r1_ad_losses))
-        r1_ad_red = min(r1_st_red, r1_ad_raw) if (r1_st_red is not None and r1_ad_raw is not None) else None
+                r1_ad_slot[si] += l_ad / 100.0
+        r1_st_red = _red(sum(r1_st_slot))
+        r1_ad_red = _red(sum(max(a, b) for a, b in zip(r1_st_slot, r1_ad_slot)))
         replay_rows.append(
             {
                 "rule": "R1",
@@ -850,17 +870,18 @@ def main() -> int:
                     buckets[int(sw.arrival_ms // w_ms)].append(sw)
                 sim_p = s.initial_pool.clone()
                 cln_p = s.initial_pool.clone()
+                slot_st_loss = 0.0
                 for b in sorted(buckets):
                     ls, fl, tt = _execute_fba_batch(sim_p, cln_p, buckets[b])
-                    r2_st_loss += ls
+                    slot_st_loss += ls
                     r2_st_fail += fl
                     r2_st_tot += tt
+                r2_st_loss += slot_st_loss
                 lad, _, _ = _evaluate_r2_adaptive(s, w_ms, float(meta["slot_ms"]))
-                r2_ad_loss += lad
+                # Per-slot best response of the adaptive attacker (v1.1.0).
+                r2_ad_loss += max(slot_st_loss, lad)
             st_red = _red(r2_st_loss)
             ad_red = _red(r2_ad_loss)
-            if st_red is not None and ad_red is not None:
-                ad_red = min(st_red, ad_red)
             replay_rows.append(
                 {
                     "rule": "R2",
@@ -872,29 +893,36 @@ def main() -> int:
                 }
             )
 
-        # R4: Concurrent proposers k in {2, 4, 8} driven by real empirical validator flow shares
+        # R4: multiple concurrent proposers, replayed on every R0-verified slot
+        # (replay/m6_mcp_replay.py). Weights are the empirical slot shares of the
+        # top-k leaders; 100 routing draws per slot; latency is not modelled.
         for k in (2, 4, 8):
             top_shares = leader_shares[:k]
             s_sum = sum(top_shares)
-            if s_sum <= 0:
+            if len(top_shares) < k or s_sum <= 0:
                 continue
             weights = [sh / s_sum for sh in top_shares]
-            p_max = max(weights)
-            # Probability all 3 attacker+victim transactions route to distinct/same proposers under static proportional routing:
-            # Static loss survives only when frontrun, victim, and backrun land on same proposer (sum w_i^3?
-            # Or frontrun/victim share proposer weighted: E[loss] = sum(w_i^2) for pair alignment).
-            same_proposer_prob = sum(w * w for w in weights)
-            st_r4 = round((1.0 - same_proposer_prob) * 100.0, 2)
-            # Adaptive attacker targets the highest-share proposer (captures p_max probability of victim flow)
-            ad_r4 = round(min(st_r4, (1.0 - p_max) * 100.0), 2)
+            rng_mcp = random.Random(20261211 + k)
+            r4_st_loss = 0.0
+            r4_ad_loss = 0.0
+            r4_fail = 0
+            r4_tot = 0
+            for s in r0_sandwich_slots:
+                res = evaluate_mcp_slot(s, weights, rng_mcp, draws=100)
+                r4_st_loss += res["loss_static"]
+                r4_ad_loss += res["loss_adaptive"]
+                r4_fail += int(res["fail"])
+                r4_tot += int(res["total"])
             replay_rows.append(
                 {
                     "rule": "R4",
                     "param": f"k{k}",
-                    "latency_ms": 30.0,
-                    "loss_red_static": st_r4,
-                    "loss_red_adaptive": ad_r4,
-                    "fail_rate_pct": _fail(r0_fail, r0_tot),
+                    "latency_ms": None,
+                    "loss_red_static": _red(r4_st_loss),
+                    "loss_red_adaptive": _red(r4_ad_loss),
+                    "fail_rate_pct": _fail(r4_fail, r4_tot),
+                    "weights": [round(w, 6) for w in weights],
+                    "replay_version": MCP_REPLAY_VERSION,
                 }
             )
 
@@ -910,7 +938,14 @@ def main() -> int:
         "r0_decoded_pool_slots_checked": r0_decoded_slots_checked,
         "r0_decoded_pool_slots_passed_02pct": r0_decoded_slots_passed,
         "r0_pass_rate_pct": round((r0_decoded_slots_passed / r0_decoded_slots_checked) * 100.0, 2) if r0_decoded_slots_checked else 0.0,
-        "r0_verified_sandwich_slots": len(r0_sandwich_slots),
+        "r0_verified_sandwich_slots": n_sandwich_slots_all,
+        "r0_sandwich_slots_priced": len(r0_sandwich_slots),
+        "loss_unit": "USD at each pool's price before the slot",
+        "loss_units_version": UNITS_VERSION,
+        "slot_losses_usd": [
+            {"epoch": m["epoch"], "slot": m["slot"], "pool": m["pool"], "loss_usd": round(x / 1e6, 6)}
+            for x, m in zip(slot_r0_losses, r0_sandwich_meta)
+        ],
         "e3_slots_millions": round(r0_decoded_slots_passed / 1_000_000.0, 4),
         "r0_sandwich_slots_total_interior_millions": round(total_interior_slots / 1_000_000.0, 4),
         "r0_victim_loss_observed_usd": round(sum(r0_victim_losses_usd), 2),

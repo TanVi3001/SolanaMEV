@@ -37,7 +37,8 @@ SOLANA_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SOLANA_ROOT / "detection"))
 sys.path.insert(0, str(SOLANA_ROOT / "causal"))
 
-from m3_02_cross_slot import M302Config, detect_cross_slot_and_evasive
+from m3_02_cross_slot import M302Config
+from pipeline_select import detect_cross_slot_and_evasive, extract_swaps_from_range_dir, pipeline_info
 from m4_01_panel import build_leader_epoch_panel, period_label_for_epoch
 from m4_02_to_06_estimators import (
     _cluster_wild_bootstrap_ci,
@@ -46,7 +47,6 @@ from m4_02_to_06_estimators import (
     write_did_bam_csv,
     write_leader_heat_csv,
 )
-from swap_extractor import extract_swaps_from_range_dir
 
 DEFAULT_RPC = "https://api.mainnet-beta.solana.com"
 SCRIPT_VERSION = "m4-tierb-bam-did-v1.0.0"
@@ -293,6 +293,8 @@ def main() -> int:
     args = ap.parse_args()
 
     t0 = time.time()
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    (args.out_dir / "pipeline_info.json").write_text(json.dumps(pipeline_info(), indent=2) + "\n", encoding="utf-8")
     range_dirs = discover_j1_range_dirs(args.j1_root)
     if not range_dirs:
         raise FileNotFoundError(f"No finalized clusters under {args.j1_root}")

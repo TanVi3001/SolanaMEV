@@ -1,0 +1,109 @@
+{
+  "descriptive_differences": {
+    "decoded_cpmm_per_produced_block": {
+      "post_minus_pre": -0.04193548,
+      "relative_change_percent": -5.652173
+    },
+    "decoded_cpmm_per_registered_candidate": {
+      "post_minus_pre": -0.00036506,
+      "relative_change_percent": -11.884702
+    },
+    "decoded_cpmm_per_requested_slot": {
+      "post_minus_pre": -0.0625,
+      "relative_change_percent": -8.695652
+    },
+    "median_transactions_per_produced_block": {
+      "post_minus_pre": -521.5,
+      "relative_change_percent": -55.390335
+    },
+    "produced_blocks_per_requested_slot": {
+      "post_minus_pre": -0.03125,
+      "relative_change_percent": -3.225806
+    },
+    "transactions_per_produced_block": {
+      "post_minus_pre": -537.92311828,
+      "relative_change_percent": -55.140132
+    },
+    "transactions_per_requested_slot": {
+      "post_minus_pre": -534.7890625,
+      "relative_change_percent": -56.587225
+    }
+  },
+  "integrity": {
+    "all_sha256_and_metadata_rows_match_manifest": true,
+    "data_source": "saved local Parquet only; no RPC/CAR calls",
+    "manifest_sha256": "963d28c5c962e4ddb51c75ed248c0e6299308aabd48e4b0082b2457ac89ea8b1",
+    "qc_totals_match": true,
+    "slot_coverage_exact": true,
+    "transaction_counts_reconcile_per_slot": true,
+    "unique_signatures": 173485
+  },
+  "limitations": [
+    "Only 128 requested slots per side: descriptive engineering result; no causal estimate",
+    "Decoded CPMM instruction candidates are not all network DEX swaps and not sandwich labels",
+    "Index-absent slots should not be interpreted as proven network downtime without independent evidence",
+    "All recorded transactions are counted, including vote and failed transactions; a separate filtered outcome requires a new definition"
+  ],
+  "metrics": [
+    {
+      "decoded_cpmm_instructions": 92,
+      "decoded_cpmm_per_produced_block": 0.74193548,
+      "decoded_cpmm_per_registered_candidate": 0.00307168,
+      "decoded_cpmm_per_requested_slot": 0.71875,
+      "failed_decode_candidates": 69,
+      "failed_transactions": 9412,
+      "fetch_error_slots": 0,
+      "index_absent_slots": 4,
+      "median_transactions_per_produced_block": 941.5,
+      "out_of_scope_candidates": 10,
+      "produced_blocks": 124,
+      "produced_blocks_per_requested_slot": 0.96875,
+      "registered_dex_candidates": 29951,
+      "requested_slots": 128,
+      "side": "pre",
+      "successful_transactions": 111557,
+      "transactions": 120969,
+      "transactions_per_produced_block": 975.55645161,
+      "transactions_per_requested_slot": 945.0703125,
+      "unknown_decode_candidates": 0,
+      "unknown_status_transactions": 0,
+      "unsupported_candidates": 29780
+    },
+    {
+      "decoded_cpmm_instructions": 84,
+      "decoded_cpmm_per_produced_block": 0.7,
+      "decoded_cpmm_per_registered_candidate": 0.00270662,
+      "decoded_cpmm_per_requested_slot": 0.65625,
+      "failed_decode_candidates": 71,
+      "failed_transactions": 20555,
+      "fetch_error_slots": 0,
+      "index_absent_slots": 8,
+      "median_transactions_per_produced_block": 420.0,
+      "out_of_scope_candidates": 1,
+      "produced_blocks": 120,
+      "produced_blocks_per_requested_slot": 0.9375,
+      "registered_dex_candidates": 31035,
+      "requested_slots": 128,
+      "side": "post",
+      "successful_transactions": 31961,
+      "transactions": 52516,
+      "transactions_per_produced_block": 437.63333333,
+      "transactions_per_requested_slot": 410.28125,
+      "unknown_decode_candidates": 0,
+      "unknown_status_transactions": 0,
+      "unsupported_candidates": 30879
+    }
+  ],
+  "scope": "M2-01 engineering feasibility pilot ONLY; not full Tier-A; not a MEV/causal-effect claim",
+  "units": {
+    "block_presence_denominator": "128 requested slots per side",
+    "primary": "produced block",
+    "swap_definition": "instruction candidate with decode_status=decoded and protocol=Raydium and product=CPMM"
+  },
+  "window": {
+    "end_exclusive": 459653128,
+    "epoch": 1064,
+    "handoff": 459653000,
+    "start_inclusive": 459652872
+  }
+}

@@ -1,0 +1,380 @@
+{
+    "schema_version":  "solanamev.s05_hpc_followup.v1",
+    "report_created_at_utc":  "2026-11-16T16:14:29Z",
+    "notion_status_change":  false,
+    "repository_audit":  {
+                             "repository":  "E:/BlockChain/NCKH_BlockChain",
+                             "branch":  "main",
+                             "head":  "83a77e1",
+                             "head_matches_origin_main":  true,
+                             "preexisting_untracked_paths_preserved":  [
+                                                                           "research/solana/data/analysis/",
+                                                                           "research/solana/pipeline/alpenglow_pre_post_qc.py",
+                                                                           "research/solana/pipeline/evidence/m2-drive-storage/drive_storage_probe_result_v1.json"
+                                                                       ],
+                             "phase_a_status":  "PASS"
+                         },
+    "evidence_provenance":  {
+                                "hpc_results_source":  "user-pasted PuTTY terminal output",
+                                "hpc_results_received_date":  "2026-11-16",
+                                "remote_commands_executed_by_codex":  false,
+                                "hpc_terminal_connected_to_codex":  false,
+                                "credentials_read_or_used":  false
+                            },
+    "hpc_observations_user_provided":  {
+                                           "login_node":  "login01",
+                                           "ssh_login_reported_successfully":  true,
+                                           "slurm_version":  "25.05.8",
+                                           "account_association":  "uit",
+                                           "shared_filesystems":  {
+                                                                      "home_available_human":  "2.4T",
+                                                                      "datastore_available_human":  "81T",
+                                                                      "user_datastore_directory_present":  true,
+                                                                      "personal_or_project_quota_verified":  false
+                                                                  },
+                                           "quota_tools":  {
+                                                               "quota":  "unavailable",
+                                                               "lfs_quota":  "unavailable"
+                                                           },
+                                           "partition_inventory":  {
+                                                                       "source":  "sinfo user-provided output",
+                                                                       "partitions_up":  [
+                                                                                             "defq",
+                                                                                             "full",
+                                                                                             "large",
+                                                                                             "normal",
+                                                                                             "small"
+                                                                                         ],
+                                                                       "gres_profiles_seen":  [
+                                                                                                  "1g.18gb",
+                                                                                                  "2g.35gb",
+                                                                                                  "3g.71gb",
+                                                                                                  "7g.141gb"
+                                                                                              ],
+                                                                       "account_partition_authorization_verified":  false
+                                                                   },
+                                           "qos":  [
+                                                       {
+                                                           "name":  "mig1-18",
+                                                           "max_wall":  "3-00:00:00",
+                                                           "max_jobs":  3,
+                                                           "max_submit_jobs":  50,
+                                                           "max_per_job":  {
+                                                                               "cpu":  4,
+                                                                               "memory":  "56G",
+                                                                               "mig_profile":  "1g.18gb",
+                                                                               "mig_count":  1
+                                                                           },
+                                                           "max_per_user":  {
+                                                                                "cpu":  12,
+                                                                                "memory":  "168G",
+                                                                                "mig_profile":  "1g.18gb",
+                                                                                "mig_count":  3
+                                                                            },
+                                                           "max_tres_mins":  null,
+                                                           "group_tres":  null,
+                                                           "group_tres_mins":  null
+                                                       },
+                                                       {
+                                                           "name":  "mig2-35",
+                                                           "max_wall":  "3-00:00:00",
+                                                           "max_jobs":  5,
+                                                           "max_submit_jobs":  50,
+                                                           "max_per_job":  {
+                                                                               "cpu":  8,
+                                                                               "memory":  "64G",
+                                                                               "mig_profile":  "2g.35gb",
+                                                                               "mig_count":  1
+                                                                           },
+                                                           "max_per_user":  {
+                                                                                "cpu":  24,
+                                                                                "memory":  "192G",
+                                                                                "mig_profile":  "2g.35gb",
+                                                                                "mig_count":  5
+                                                                            },
+                                                           "max_tres_mins":  null,
+                                                           "group_tres":  null,
+                                                           "group_tres_mins":  null
+                                                       },
+                                                       {
+                                                           "name":  "mig3-71",
+                                                           "max_wall":  "3-00:00:00",
+                                                           "max_jobs":  3,
+                                                           "max_submit_jobs":  50,
+                                                           "max_per_job":  {
+                                                                               "cpu":  16,
+                                                                               "memory":  "128G",
+                                                                               "mig_profile":  "3g.71gb",
+                                                                               "mig_count":  1
+                                                                           },
+                                                           "max_per_user":  {
+                                                                                "cpu":  48,
+                                                                                "memory":  "384G",
+                                                                                "mig_profile":  "3g.71gb",
+                                                                                "mig_count":  3
+                                                                            },
+                                                           "max_tres_mins":  null,
+                                                           "group_tres":  null,
+                                                           "group_tres_mins":  null
+                                                       },
+                                                       {
+                                                           "name":  "mig7-141",
+                                                           "max_wall":  "3-00:00:00",
+                                                           "max_jobs":  3,
+                                                           "max_submit_jobs":  50,
+                                                           "max_per_job":  {
+                                                                               "cpu":  32,
+                                                                               "memory":  "256G",
+                                                                               "mig_profile":  "7g.141gb",
+                                                                               "mig_count":  1
+                                                                           },
+                                                           "max_per_user":  {
+                                                                                "cpu":  96,
+                                                                                "memory":  "768G",
+                                                                                "mig_profile":  "7g.141gb",
+                                                                                "mig_count":  3
+                                                                            },
+                                                           "max_tres_mins":  null,
+                                                           "group_tres":  null,
+                                                           "group_tres_mins":  null
+                                                       }
+                                                   ],
+                                           "python":  {
+                                                          "python3_version":  "3.12.13",
+                                                          "python311_in_path":  false,
+                                                          "uv_in_path":  false
+                                                      },
+                                           "apptainer":  {
+                                                             "binary_in_path":  false,
+                                                             "singularity_in_path":  false,
+                                                             "module_avail_candidate_seen":  false,
+                                                             "module_spider_result":  "Invalid command \u0027spider\u0027",
+                                                             "cluster_runtime_verified":  false,
+                                                             "module_system":  "Environment Modules 4.6.0; spider subcommand unavailable"
+                                                         },
+                                           "current_user_queue_checked":  true,
+                                           "small_normal_partition_details_checked":  true,
+                                           "slurm_job_submitted":  false,
+                                           "gpu_or_mig_allocation_tested":  false,
+                                           "m2_collection_started":  false,
+                                           "current_user_queue":  {
+                                                                      "job_id":  "42457",
+                                                                      "partition":  "normal",
+                                                                      "state":  "PENDING",
+                                                                      "running_jobs_observed":  0,
+                                                                      "user_scoped_only":  true
+                                                                  },
+                                           "small_normal_allowed_account":  "uit",
+                                           "small_normal_allowed_qos":  [
+                                                                            "mig1-18",
+                                                                            "mig2-35",
+                                                                            "mig3-71",
+                                                                            "mig7-141",
+                                                                            "mig1-18-unlimited",
+                                                                            "mig2-35-unlimited",
+                                                                            "mig3-71-unlimited",
+                                                                            "mig7-141-unlimited"
+                                                                        ],
+                                           "account_wide_queue_checked":  true,
+                                           "account_wide_queue":  {
+                                                                      "account":  "uit",
+                                                                      "jobs_seen":  1,
+                                                                      "running_or_completing":  0,
+                                                                      "one_job":  {
+                                                                                      "job_id":  "42458",
+                                                                                      "partition":  "normal",
+                                                                                      "state":  "PENDING",
+                                                                                      "elapsed":  "0:00"
+                                                                                  },
+                                                                      "source_user_provided":  true
+                                                                  }
+                                       },
+    "phase_status":  {
+                         "A_audit":  "PASS",
+                         "B_read_only":  "PARTIAL_QUOTA_RUNTIME_UNKNOWN",
+                         "C_cpu_smoke":  "PASS_USER_PROVIDED",
+                         "D_mig_smoke":  "JOB_FAILED_VALIDATOR_FALSE_NEGATIVE_MIG_VISIBLE",
+                         "E_quota_runtime":  "PARTIAL_RUNTIME_BLOCKED_QUOTA_UNKNOWN",
+                         "F_evidence":  "PASS_UPDATED_WITH_MIG_ALLOCATION_EVIDENCE_AND_VALIDATOR_FAILURE",
+                         "G_notion":  "UPDATED_NO_STATUS_CHANGE_WITH_MIG_RESULT"
+                     },
+    "prepared_script":  {
+                            "path":  "research/solana/validation/s05-hpc-readonly-followup.sh",
+                            "status":  "PREPARED_NOT_EXECUTED",
+                            "checks":  [
+                                           "current_user_slurm_queue",
+                                           "small_partition_details",
+                                           "normal_partition_details",
+                                           "module_command_help"
+                                       ],
+                            "writes_files":  false,
+                            "submits_jobs":  false,
+                            "requests_gpus":  false
+                        },
+    "dod":  {
+                "quota_and_limits_or_clear_blocker":  "PASS",
+                "slurm_job_works":  "PASS_USER_PROVIDED",
+                "mig_configuration_if_permission":  "PASS_USER_PROVIDED_ALLOCATION_AND_VISIBLE_MIG; JOB_EXIT_6_VALIDATOR_FALSE_NEGATIVE",
+                "solanamev_hpc_runtime_or_viable_alternative":  "BLOCKED_PYTHON_3_11_PIN_MISMATCH; UV_AND_APPTAINER_UNAVAILABLE",
+                "reproducible_logs_and_scripts":  "PARTIAL_VALIDATOR_FIXED_LOCALLY; CORRECTED_JOB_NOT_RUN",
+                "representative_pilot_for_48_60_mig_gpu_hours":  "BLOCKED",
+                "final_report_against_gvhd_rules":  "PASS",
+                "fully_evidenced_count":  4,
+                "partial_count":  1,
+                "blocked_count":  2,
+                "total":  7
+            },
+    "notion_page":  "https://app.notion.com/p/41696678cf8c81e09b89f8efb261b692",
+    "next_safe_step":  "Do not submit a second job under the current one-job rule. Retain the verified MIG allocation/visibility evidence and report the exit-6 validator defect.",
+    "prepared_cpu_smoke":  {
+                               "batch_script":  "research/solana/validation/s05-cpu-smoke-20261116.sbatch",
+                               "guarded_submitter":  "research/solana/validation/s05-submit-cpu-smoke-once-20261116.sh",
+                               "status":  "PREPARED_NOT_SUBMITTED",
+                               "account":  "uit",
+                               "partition":  "small",
+                               "qos":  "mig1-18",
+                               "tasks":  1,
+                               "cpus":  1,
+                               "memory":  "256M",
+                               "walltime":  "00:02:00",
+                               "gpu_requested":  false,
+                               "slurm_job_submitted":  false,
+                               "account_queue_snapshot_jobs":  1,
+                               "account_queue_snapshot_active":  0
+                           },
+    "latest_followup_2026_11_17":  {
+                                       "source":  "User-pasted PuTTY and PowerShell output",
+                                       "remote_commands_executed_by_codex":  false,
+                                       "hpc_terminal_connected_to_codex":  false,
+                                       "cpu_smoke":  {
+                                                         "job_id":  "42466",
+                                                         "state":  "COMPLETED",
+                                                         "exit_code":  "0:0",
+                                                         "partition":  "small",
+                                                         "account":  "uit",
+                                                         "qos":  "mig1-18",
+                                                         "elapsed":  "00:00:00",
+                                                         "requested_cpus":  1,
+                                                         "allocated_cpus":  2,
+                                                         "requested_memory":  "256M",
+                                                         "compute_host":  "h200node01",
+                                                         "python_version":  "3.12.13",
+                                                         "smoke_status":  "PASS",
+                                                         "result_file_status":  "PASS",
+                                                         "stderr_empty":  true,
+                                                         "account_queue_at_submit_jobs":  0,
+                                                         "account_queue_at_submit_running":  0
+                                                     },
+                                       "slurm_config":  {
+                                                            "select_type":  "select/cons_tres",
+                                                            "select_type_parameters":  "CR_CORE_MEMORY",
+                                                            "task_plugin":  "task/cgroup",
+                                                            "sockets":  2,
+                                                            "cores_per_socket":  56,
+                                                            "threads_per_core":  2,
+                                                            "cputot":  224,
+                                                            "cpualloc_observed_node_wide":  156,
+                                                            "cpu_allocation_explanation":  "whole-core allocation counts both logical threads; confirmed by config/topology and Slurm documentation"
+                                                        },
+                                       "mig_smoke":  {
+                                                         "status":  "PREPARED_NOT_EXECUTED",
+                                                         "gres":  "gpu:1g.18gb:1",
+                                                         "account":  "uit",
+                                                         "partition":  "small",
+                                                         "qos":  "mig1-18",
+                                                         "requested_cpus":  1,
+                                                         "memory":  "256M",
+                                                         "walltime":  "00:02:00",
+                                                         "batch_script":  "research/solana/validation/s05-mig-smoke-20261117.sbatch",
+                                                         "guarded_submitter":  "research/solana/validation/s05-submit-mig-smoke-once-20261117.sh",
+                                                         "remote_root":  "/datastore/dungtrt/solanamev-s05-mig-smoke-20261117",
+                                                         "checks_live_queue_partition_qos_gres":  true,
+                                                         "retries":  false,
+                                                         "requires_slurm_gpu_environment":  true,
+                                                         "requires_nvidia_smi_mig_device":  true,
+                                                         "not_executed_by_codex":  true,
+                                                         "local_bash_syntax_runtime_verified":  false
+                                                     },
+                                       "remaining_unknowns":  [
+                                                                  "personal/project quota",
+                                                                  "scratch and retention",
+                                                                  "Apptainer or approved runtime",
+                                                                  "MIG allocation and visibility",
+                                                                  "representative 48-60 MIG GPU-hour pilot"
+                                                              ]
+                                   },
+    "artifact_validation":  {
+                                "date":  "2026-11-17",
+                                "environment":  "Windows PowerShell; local-only",
+                                "json_parse":  "PASS",
+                                "report_followup_marker_unique":  true,
+                                "sha256_sidecars_verified":  4,
+                                "sha256_sidecars_total":  4,
+                                "powershell_exit_code":  0,
+                                "bash_syntax_runtime":  "UNVERIFIED_NO_LOCAL_BASH",
+                                "remote_transfer_or_submission":  "NOT_PERFORMED"
+                            },
+    "latest_mig_submission_2026_11_17":  {
+                                             "source":  "user-provided screenshot",
+                                             "remote_commands_executed_by_codex":  false,
+                                             "initial_powershell_text_in_bash_attempt":  "FAILED_BEFORE_TRANSFER",
+                                             "pscp_transfer":  "PASS_USER_PROVIDED",
+                                             "files_transferred":  4,
+                                             "remote_sha256":  "PASS_USER_PROVIDED",
+                                             "guard_queue_submitted_or_pending":  0,
+                                             "guard_queue_running_or_completing":  0,
+                                             "partition":  "small",
+                                             "account":  "uit",
+                                             "qos":  "mig1-18",
+                                             "smallest_mig_gres":  "visible",
+                                             "job_id":  "42471",
+                                             "stdout":  "/datastore/dungtrt/solanamev-s05-mig-smoke-20261117/logs/mig-42471.out",
+                                             "stderr":  "/datastore/dungtrt/solanamev-s05-mig-smoke-20261117/logs/mig-42471.err",
+                                             "nvidia_smi_mig_visibility":  "NOT_YET_VERIFIED",
+                                             "job_state":  "FAILED",
+                                             "exit_code":  "6:0",
+                                             "cuda_visible_devices":  "MIG-d786d081-93a0-54a6-9564-8203656e6ec8",
+                                             "slurm_job_gpus":  "26",
+                                             "nvidia_smi_mig_visible":  true,
+                                             "visible_mig_profile":  "1g.18gb",
+                                             "cuda_uuid_matches_nvidia_smi_uuid":  true,
+                                             "failure_cause":  "validator regex rejected aligned multi-space nvidia-smi output",
+                                             "corrected_local_regex":  "MIG[[:space:]]+[^[:space:]]+[[:space:]]+Device[[:space:]]+[0-9]+",
+                                             "local_regex_semantics_check":  "PASS_POWERSHELL",
+                                             "exact_grep_runtime":  "UNVERIFIED_NO_LOCAL_GREP_OR_BASH",
+                                             "result_file":  "NOT_CREATED",
+                                             "full_nvidia_smi":  "NOT_REACHED",
+                                             "remote_script_is_corrected_version":  false,
+                                             "resubmission":  "NO_RETEST_UNDER_CURRENT_ONE_JOB_RULE",
+                                             "status":  "JOB_FAILED_VALIDATOR_FALSE_NEGATIVE_MIG_VISIBLE"
+                                         },
+    "latest_phase_e_2026_11_17":  {
+                                      "source":  "user-provided PuTTY output",
+                                      "remote_commands_executed_by_codex":  false,
+                                      "module_candidates_seen":  [
+                                                                     "python3",
+                                                                     "python312"
+                                                                 ],
+                                      "python311_module_seen":  false,
+                                      "uv_module_seen":  false,
+                                      "apptainer_module_seen":  false,
+                                      "singularity_module_seen":  false,
+                                      "commands_available":  {
+                                                                 "python311":  false,
+                                                                 "apptainer":  false,
+                                                                 "python3_12":  "/cm/local/apps/python3/bin/python3.12",
+                                                                 "singularity":  false,
+                                                                 "python3_11":  false,
+                                                                 "uv":  false
+                                                             },
+                                      "observed_python_version":  "3.12.13",
+                                      "project_requires_python":  "==3.11.*",
+                                      "runtime_compatibility":  "BLOCKED",
+                                      "personal_quota":  "UNKNOWN",
+                                      "scratch_retention":  "UNKNOWN",
+                                      "module_loads":  0,
+                                      "installs":  0,
+                                      "jobs_submitted":  0,
+                                      "status":  "PARTIAL_RUNTIME_BLOCKED_QUOTA_UNKNOWN"
+                                  }
+}

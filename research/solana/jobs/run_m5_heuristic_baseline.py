@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Pure-stdlib CPU rule-based heuristic baseline for Table VI (`fp_heur_*`).
+"""CPU rule-based heuristic baseline for Table VI (`fp_heur_*`).
 
 Evaluates a transparent, non-learned domain-heuristic bot score on the exact
 same M5 graph bundle schema, 4 OOD/temporal splits, 5 seeds, and metric helpers
-as `m5_gpu_trainer.py` (v3.1.0), using only Python stdlib so it runs both on
-the pinned local `.venv` and on HPC-UIT CPU nodes without GPU/PyTorch.
+as `m5_gpu_trainer.py` (v3.1.0). Since v1.1.0 the train/test masks come from
+`m5_gpu_trainer.make_split_masks`, so the run needs numpy and torch importable.
 
 Outputs:
   - `table4_heuristic_results.json` (+ `.sha256`)
@@ -39,7 +39,7 @@ from m5_02_to_05_eval_harness import (  # noqa: E402
     mean_and_ci95,
 )
 
-RUNNER_VERSION = "m5-heuristic-baseline-v1.0.0"
+RUNNER_VERSION = "m5-heuristic-baseline-v1.1.0"
 
 # Signed domain-prior weights over the 12 tabular wallet features (no ML fitting):
 #   0: +log1p(seq_len)      (high tx activity)
@@ -298,6 +298,46 @@ def _split_train_val(tr_idx: list[int], y: list[int], seed: int, val_frac: float
     return fit_idx, val_idx
 
 
+def _m5_split_api():
+    """Import the exact split helpers of m5_gpu_trainer (needs numpy/torch)."""
+    sys.path.insert(0, str(SOLANA_ROOT / "jobs" / "kaggle"))
+    import numpy as np  # noqa: PLC0415
+    from m5_gpu_trainer import _split_train_val as m5_tv  # noqa: PLC0415
+    from m5_gpu_trainer import make_split_masks  # noqa: PLC0415
+    return np, make_split_masks, m5_tv
+
+
+def build_split_indices_m5(data: dict[str, Any], split_name: str, seed: int) -> tuple[list[int], list[int]]:
+    """v1.1.0: same train/test masks as the neural models (m5_gpu_trainer.make_split_masks).
+
+    v1.0.0 used build_split_indices(), whose held-out splits put only the group's
+    positives plus 30% of all negatives in the test set; that test set differs
+    from the one every other Table VI model is scored on.
+    """
+    np, make_split_masks, _ = _m5_split_api()
+    arr = {
+        "n_wallets": data["n_wallets"],
+        "y": np.asarray(data["y"], dtype=np.int64),
+        "min_slots": np.asarray(data["min_slots"], dtype=np.int64),
+        "max_slots": np.asarray(data["max_slots"], dtype=np.int64),
+        "seq_lens": np.asarray(data["seq_lens"], dtype=np.float64),
+        "pool_deg": np.asarray(data["pool_deg"], dtype=np.float64),
+        "tip_deg": np.asarray(data["tip_deg"], dtype=np.float64),
+        "fund_deg": np.asarray(data["fund_deg"], dtype=np.float64),
+    }
+    tr, te = make_split_masks(arr, split_name, seed)
+    return [int(i) for i in np.where(tr)[0]], [int(i) for i in np.where(te)[0]]
+
+
+def _split_train_val_m5(tr_idx: list[int], y: list[int], seed: int) -> tuple[list[int], list[int]]:
+    np, _, m5_tv = _m5_split_api()
+    n = len(y)
+    mask = np.zeros(n, dtype=bool)
+    mask[tr_idx] = True
+    fit, val = m5_tv(mask, np.asarray(y, dtype=np.int64), seed)
+    return [int(i) for i in np.where(fit)[0]], [int(i) for i in np.where(val)[0]]
+
+
 def _tune_threshold(y_val: list[int], scores_val: list[float]) -> float:
     best_thr, best_f1 = 0.5, -1.0
     for thr in (0.15, 0.25, 0.35, 0.45, 0.50, 0.60, 0.70, 0.80, 0.88, 0.94):
@@ -348,8 +388,8 @@ def evaluate_bundle(
     for split_name in OOD_SPLITS:
         rows: list[dict[str, float]] = []
         for seed in seeds:
-            tr_idx, te_idx = build_split_indices(data, split_name, seed)
-            fit_idx, val_idx = _split_train_val(tr_idx, y, seed)
+            tr_idx, te_idx = build_split_indices_m5(data, split_name, seed)
+            fit_idx, val_idx = _split_train_val_m5(tr_idx, y, seed)
             probs = score_heuristic(tab_feats, fit_idx)
             best_thr = _tune_threshold([y[i] for i in val_idx], [probs[i] for i in val_idx])
             y_true = [y[i] for i in te_idx]
@@ -452,7 +492,7 @@ def main() -> int:
     ap.add_argument("--bundle", type=Path, default=None, help="Path to m5_graph_bundle.json.gz")
     ap.add_argument("--synthetic", action="store_true", help="Run on synthetic smoke bundle")
     ap.add_argument("--out-dir", type=Path, required=True)
-    ap.add_argument("--run-id", type=str, default="m5-heur-v1.0.0")
+    ap.add_argument("--run-id", type=str, default="m5-heur-v1.1.0")
     args = ap.parse_args()
 
     if args.synthetic:

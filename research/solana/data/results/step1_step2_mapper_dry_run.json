@@ -1,0 +1,106 @@
+{
+  "mode": "DRY_RUN (values.tex untouched)",
+  "total_keys": 165,
+  "mapped_real_count": 91,
+  "still_pending_count": 74,
+  "results_jsonl_rows": 4,
+  "all_mapped_project_keys": 91,
+  "step1_step2_mapped_rows": 4,
+  "results_jsonl_path": "E:/BlockChain/NCKH_BlockChain/research/solana/data/results/step1_step2_real.jsonl",
+  "results_jsonl_sha256": "2b8bf422523f1e14835ad0abc6d062e0a62be4a98964d126dbacfd41ede04322",
+  "results_jsonl_schema": [
+    "key",
+    "value",
+    "run",
+    "commit",
+    "machine"
+  ],
+  "run": "step1_step2_mapper_20261207T112519Z",
+  "commit": "13dc735011ed11e8c9f8493642c67f42b8baaea5",
+  "machine": "LAPTOP-40H784NV",
+  "sample_mappings": [
+    {
+      "key": "e0_dense_gap",
+      "old_mock": "2.9",
+      "new_real": "11.09"
+    },
+    {
+      "key": "e0_epochs_a",
+      "old_mock": "20",
+      "new_real": "10"
+    },
+    {
+      "key": "e0_epochs_b",
+      "old_mock": "296",
+      "new_real": "40"
+    },
+    {
+      "key": "e0_imc_repro",
+      "old_mock": "96.4",
+      "new_real": "100.0"
+    },
+    {
+      "key": "e2_alpen_ci",
+      "old_mock": "1.4",
+      "new_real": "6.55"
+    },
+    {
+      "key": "e2_alpen_est",
+      "old_mock": "$+$0.6",
+      "new_real": "$+$12.69"
+    },
+    {
+      "key": "e2_balance",
+      "old_mock": "0.6",
+      "new_real": "12.6"
+    },
+    {
+      "key": "e2_bam_base",
+      "old_mock": "14.8",
+      "new_real": "135.6"
+    },
+    {
+      "key": "e2_bam_ci",
+      "old_mock": "1.6",
+      "new_real": "52.61"
+    },
+    {
+      "key": "e2_bam_est",
+      "old_mock": "$-$3.1",
+      "new_real": "$-$23.98"
+    },
+    {
+      "key": "e2_bam_placebo_ci",
+      "old_mock": "1.4",
+      "new_real": "553.8"
+    },
+    {
+      "key": "e2_bam_placebo_est",
+      "old_mock": "$+$0.2",
+      "new_real": "$-$342.6"
+    },
+    {
+      "key": "e2_bam_pretrend",
+      "old_mock": "0.41",
+      "new_real": "0.139"
+    },
+    {
+      "key": "e2_bam_share",
+      "old_mock": "31",
+      "new_real": "82.4"
+    },
+    {
+      "key": "e3_fba100_adapt",
+      "old_mock": "61.8",
+      "new_real": "37.3"
+    }
+  ],
+  "still_pending_groups": {
+    "cost": 11,
+    "e0": 5,
+    "e1": 24,
+    "e2": 9,
+    "e3": 1,
+    "fp": 24
+  }
+}

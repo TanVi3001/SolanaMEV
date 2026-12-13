@@ -42,7 +42,20 @@ from m5_02_to_05_eval_harness import (
     wilcoxon_signed_rank_exact_two_sided,
 )
 
-TRAINER_VERSION = "m5-j4-gpu-trainer-v3.1.0"
+TRAINER_VERSION = "m5-j4-gpu-trainer-v3.2.0"
+# v3.2.0 adds --struct-init and --lr. Defaults (struct_init="id", lr=3e-3) reproduce v3.1.0 exactly.
+#   id       : one free ID embedding per non-wallet node (v3.1.0). Nodes that first appear after the
+#              temporal cutoff keep their random initialisation, so test wallets receive untrained input.
+#   shared   : one embedding per node type (program, pool, ...); fully inductive.
+#   type_id0 : type embedding plus a zero-initialised ID residual with row dropout during training, so
+#              nodes never seen in training fall back to the type embedding.
+STRUCT_INIT_CHOICES = ("id", "shared", "type_id0")
+# v3.2.0 also adds --val-mode. "random" (default, = v3.1.0): stratified 15% of the training wallets.
+# "temporal": on the two temporal splits the validation set mirrors the test construction inside the
+# training period (fit = wallets whose last slot <= the 85th percentile of training last slots,
+# val = training wallets whose first slot is after that cut); pattern splits keep the random split.
+VAL_MODE_CHOICES = ("random", "temporal")
+TEMPORAL_SPLITS = ("in_distribution_temporal", "ood_before_after_protocol_upgrade")
 
 
 def set_seed(seed: int) -> None:
@@ -203,6 +216,12 @@ def prepare_tensors(
             elif key == "wallet__swap__pool":
                 pool_deg[int(s_idx)] += 1.0
 
+    struct_type = np.zeros(max(1, total_nodes - n_wallets), dtype=np.int64)
+    type_names = [nt for nt in bundle["node_to_idx"] if nt != "wallet"]
+    for t_i, nt in enumerate(type_names):
+        lo = node_offsets[nt] - n_wallets
+        struct_type[lo : lo + len(bundle["node_to_idx"][nt])] = t_i
+
     tab_feats[:, 9] = np.log1p(pool_deg)
     tab_feats[:, 10] = np.log1p(tip_deg)
     tab_feats[:, 11] = np.log1p(fund_deg)
@@ -229,6 +248,8 @@ def prepare_tensors(
         "pool_deg": pool_deg,
         "tip_deg": tip_deg,
         "fund_deg": fund_deg,
+        "struct_type": torch.from_numpy(struct_type),
+        "n_struct_types": max(1, len(type_names)),
         "n_pool_edges": edge_counts.get("wallet__swap__pool", 0),
         "n_tip_edges": edge_counts.get("wallet__tip__tip_account", 0),
         "n_fund_edges": edge_counts.get("funder__fund__wallet", 0),
@@ -375,9 +396,17 @@ class TemporalGraphClassifier(nn.Module):
         num_relations: int = 8,
         num_layers: int = 2,
         use_seq: bool = True,
+        struct_init: str = "id",
+        struct_type: torch.Tensor | None = None,
+        n_struct_types: int = 1,
+        id_dropout: float = 0.3,
     ) -> None:
         super().__init__()
+        if struct_init not in STRUCT_INIT_CHOICES:
+            raise ValueError(f"struct_init must be one of {STRUCT_INIT_CHOICES}")
         self.arch = arch
+        self.struct_init = struct_init
+        self.id_dropout = id_dropout
         self.n_wallets = n_wallets
         self.total_nodes = total_nodes
         self.use_seq = use_seq
@@ -407,8 +436,16 @@ class TemporalGraphClassifier(nn.Module):
         # wallets stay strictly inductive so unseen val/test wallets never rely on untrained IDs.
         n_struct = max(1, total_nodes - n_wallets)
         struct_dim = hidden if (n_struct * hidden) <= 2_500_000 else max(16, min(64, 2_500_000 // n_struct))
-        self.struct_emb = nn.Embedding(n_struct, struct_dim)
-        self.struct_proj = nn.Identity() if struct_dim == hidden else nn.Linear(struct_dim, hidden)
+        if struct_type is None:
+            struct_type = torch.zeros(n_struct, dtype=torch.long)
+        self.register_buffer("struct_type", struct_type.long().clone(), persistent=False)
+        if struct_init in ("shared", "type_id0"):
+            self.type_emb = nn.Embedding(max(1, n_struct_types), hidden)
+        if struct_init in ("id", "type_id0"):
+            self.struct_emb = nn.Embedding(n_struct, struct_dim)
+            if struct_init == "type_id0":
+                nn.init.zeros_(self.struct_emb.weight)
+            self.struct_proj = nn.Identity() if struct_dim == hidden else nn.Linear(struct_dim, hidden)
 
         if arch == "HGT_SeqTransformer":
             self.gnn_layers = nn.ModuleList([HGTLayer(hidden, num_relations) for _ in range(num_layers)])
@@ -447,7 +484,7 @@ class TemporalGraphClassifier(nn.Module):
             w_init = self.wallet_init(h_tab)
 
         if self.total_nodes > self.n_wallets:
-            s_init = self.struct_proj(self.struct_emb.weight).to(w_init.dtype)
+            s_init = self._struct_init_features().to(w_init.dtype)
             x = torch.cat([w_init, s_init], dim=0)
         else:
             x = w_init
@@ -464,6 +501,22 @@ class TemporalGraphClassifier(nn.Module):
             parts.append(h_seq.float())
         parts.append(h_tab.float())
         return self.head(torch.cat(parts, dim=-1)).squeeze(-1)
+
+
+def _struct_init_features_impl(self: "TemporalGraphClassifier") -> torch.Tensor:
+    if self.struct_init == "id":
+        return self.struct_proj(self.struct_emb.weight)
+    t = self.type_emb(self.struct_type)
+    if self.struct_init == "shared":
+        return t
+    idv = self.struct_proj(self.struct_emb.weight)
+    if self.training and self.id_dropout > 0:
+        keep = (torch.rand(idv.size(0), 1, device=idv.device) >= self.id_dropout).to(idv.dtype)
+        idv = idv * keep
+    return t + idv
+
+
+TemporalGraphClassifier._struct_init_features = _struct_init_features_impl  # type: ignore[attr-defined]
 
 
 def _withhold_pattern_split(
@@ -550,6 +603,29 @@ def _tune_threshold(y_val: list[int], scores_val: list[float]) -> float:
     return best_thr
 
 
+def split_fit_val(
+    data: dict[str, Any],
+    train_mask: np.ndarray,
+    seed: int,
+    *,
+    split_name: str | None = None,
+    val_mode: str = "random",
+) -> tuple[np.ndarray, np.ndarray]:
+    """Fit/validation split inside train_mask; never touches test wallets."""
+    if val_mode not in VAL_MODE_CHOICES:
+        raise ValueError(f"val_mode must be one of {VAL_MODE_CHOICES}")
+    y = data["y"]
+    if val_mode == "temporal" and split_name in TEMPORAL_SPLITS:
+        max_s = data["max_slots"]
+        min_s = data["min_slots"]
+        cut = int(np.quantile(max_s[train_mask], 0.85))
+        fit_mask = train_mask & (max_s <= cut)
+        val_mask = train_mask & (min_s > cut)
+        if (y[val_mask] == 1).sum() >= 10 and (y[fit_mask] == 1).sum() >= 10 and (y[val_mask] == 0).sum() >= 10:
+            return fit_mask, val_mask
+    return _split_train_val(train_mask, y, seed)
+
+
 def _split_train_val(train_mask: np.ndarray, y: np.ndarray, seed: int, val_frac: float = 0.15) -> tuple[np.ndarray, np.ndarray]:
     """Stratified train/val split strictly inside train_mask (zero test leakage)."""
     tr_indices = np.where(train_mask)[0]
@@ -581,6 +657,10 @@ def run_one_neural(
     hidden: int,
     patience: int,
     device: torch.device,
+    lr: float = 3e-3,
+    struct_init: str = "id",
+    split_name: str | None = None,
+    val_mode: str = "random",
 ) -> dict[str, float]:
     set_seed(seed)
     model = TemporalGraphClassifier(
@@ -590,13 +670,16 @@ def run_one_neural(
         tab_dim=data["tab_feats"].shape[1],
         hidden=hidden,
         use_seq=use_seq,
+        struct_init=struct_init,
+        struct_type=data.get("struct_type"),
+        n_struct_types=int(data.get("n_struct_types", 1)),
     ).to(device)
     param_count = sum(p.numel() for p in model.parameters())
     assert_param_budget(param_count)
     if param_count >= 5_000_000:
         raise AssertionError(f"Model param_count={param_count:,} exceeds 12/2026 <5M budget")
 
-    fit_mask, val_mask = _split_train_val(train_mask, data["y"], seed)
+    fit_mask, val_mask = split_fit_val(data, train_mask, seed, split_name=split_name, val_mode=val_mode)
 
     # Leak-free signed log1p + z-score normalization on sequence tokens fit strictly on fit_mask
     seq_np = data["seq"].numpy().astype(np.float32, copy=True)
@@ -632,7 +715,7 @@ def run_one_neural(
     n_neg = max(1, int((y_fit == 0).sum()))
     pos_weight = torch.tensor([min(25.0, n_neg / n_pos)], device=device, dtype=torch.float32)
 
-    opt = torch.optim.AdamW(model.parameters(), lr=3e-3, weight_decay=1e-4)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(1, epochs), eta_min=1e-4)
 
     best_val_auprc = -1.0
@@ -713,8 +796,16 @@ def run_one_neural(
     }
 
 
-def run_gbdt(data: dict[str, Any], train_mask: np.ndarray, test_mask: np.ndarray, seed: int) -> dict[str, float]:
-    fit_mask, val_mask = _split_train_val(train_mask, data["y"], seed)
+def run_gbdt(
+    data: dict[str, Any],
+    train_mask: np.ndarray,
+    test_mask: np.ndarray,
+    seed: int,
+    *,
+    split_name: str | None = None,
+    val_mode: str = "random",
+) -> dict[str, float]:
+    fit_mask, val_mask = split_fit_val(data, train_mask, seed, split_name=split_name, val_mode=val_mode)
     X_fit, y_fit = data["tab_feats"][fit_mask], data["y"][fit_mask]
     X_val, y_val = data["tab_feats"][val_mask], data["y"][val_mask]
     X_te, y_te = data["tab_feats"][test_mask], data["y"][test_mask]
@@ -751,6 +842,9 @@ def run_experiment(
     models_filter: set[str] | None = None,
     splits_filter: set[str] | None = None,
     device_choice: str = "auto",
+    lr: float = 3e-3,
+    struct_init: str = "id",
+    val_mode: str = "random",
 ) -> dict[str, Any]:
     import time
     t_exp_start = time.monotonic()
@@ -830,7 +924,7 @@ def run_experiment(
             for seed in DEFAULT_SEEDS:
                 tr_m, te_m = make_split_masks(d, split, seed)
                 if arch == "gbdt":
-                    res = run_gbdt(d, tr_m, te_m, seed)
+                    res = run_gbdt(d, tr_m, te_m, seed, split_name=split, val_mode=val_mode)
                 else:
                     res = run_one_neural(
                         d,
@@ -843,6 +937,10 @@ def run_experiment(
                         hidden=hidden,
                         patience=patience,
                         device=device,
+                        lr=lr,
+                        struct_init=struct_init,
+                        split_name=split,
+                        val_mode=val_mode,
                     )
                 seed_rows.append(res)
             raw_results[label][split] = seed_rows
@@ -925,6 +1023,11 @@ def run_experiment(
         "cuda_name": torch.cuda.get_device_name(0) if device.type == "cuda" and torch.cuda.is_available() else "cpu",
         "bundle_schema": bundle.get("schema_version"),
         "n_wallets": data_full["n_wallets"],
+        "config": {"epochs": epochs, "hidden": hidden, "patience": patience, "lr": lr, "struct_init": struct_init, "val_mode": val_mode},
+        "val_summary": [
+            {"model": lb, "split": sp, "val_auprc_mean": float(np.mean([r.get("val_auprc", float("nan")) for r in rows]))}
+            for lb, by in raw_results.items() for sp, rows in by.items() if rows and "val_auprc" in rows[0]
+        ],
         "models_filter": sorted(models_filter) if models_filter else None,
         "splits_filter": sorted(splits_filter) if splits_filter else None,
         "compute_budget": {
@@ -952,6 +1055,9 @@ def main() -> int:
     parser.add_argument("--models", type=str, default=None, help="Optional comma-separated model labels to run")
     parser.add_argument("--splits", type=str, default=None, help="Optional comma-separated split names to run")
     parser.add_argument("--device", type=str, choices=["auto", "cpu", "cuda"], default="auto")
+    parser.add_argument("--lr", type=float, default=3e-3)
+    parser.add_argument("--struct-init", type=str, choices=list(STRUCT_INIT_CHOICES), default="id")
+    parser.add_argument("--val-mode", type=str, choices=list(VAL_MODE_CHOICES), default="random")
     parser.add_argument("--synthetic-smoke", action="store_true")
     args = parser.parse_args()
 
@@ -970,6 +1076,9 @@ def main() -> int:
         models_filter=models_filter,
         splits_filter=splits_filter,
         device_choice=args.device,
+        lr=args.lr,
+        struct_init=args.struct_init,
+        val_mode=args.val_mode,
     )
     print(json.dumps({
         "device": report["device"],

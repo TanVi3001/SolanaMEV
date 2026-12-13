@@ -1,0 +1,62 @@
+{
+ "note": "Do persistent round-trip wallets enter right before someone else's swap in the same direction?\n\nWallets: those kept by structure + profit 60 % + density 25 % + count >= 3 (evaluate_heimbach_structure.py).\nEvery round trip of these wallets with 99-101 % resold is used, with or without a victim, so the set is not selected\non the outcome. Outcome: another wallet's swap in the pool within 5 transactions after the last entry swap (same slot),\nin the entry direction (\"same\") or against it (\"opp\"). Reference: the same question asked after up to 40 other swaps\nof other wallets in the same direction as the entry, at most 60 swaps away in the same pool.\nIntervals: bootstrap over wallets.\n",
+ "persistent_wallets": 226,
+ "table": [
+  {
+   "span": "0",
+   "round_trips": 221,
+   "wallets": 63,
+   "same": 0.7194570135746606,
+   "opp": 0.01809954751131222,
+   "ref_same": 0.08022169718752079,
+   "ref_opp": 0.04556914184133216,
+   "excess_same": 0.6392353163871398,
+   "ci95": [
+    0.40736521973224094,
+    0.7617985682631154
+   ]
+  },
+  {
+   "span": "1",
+   "round_trips": 181,
+   "wallets": 94,
+   "same": 0.12154696132596685,
+   "opp": 0.022099447513812154,
+   "ref_same": 0.09005774369391101,
+   "ref_opp": 0.04529242171815252,
+   "excess_same": 0.03148921763205584,
+   "ci95": [
+    -0.02603000102022881,
+    0.10527791104251309
+   ]
+  },
+  {
+   "span": "2-4",
+   "round_trips": 651,
+   "wallets": 185,
+   "same": 0.09370199692780339,
+   "opp": 0.03840245775729647,
+   "ref_same": 0.08835306356920396,
+   "ref_opp": 0.03667423711979682,
+   "excess_same": 0.005348933358599428,
+   "ci95": [
+    -0.025356232739947818,
+    0.040082052423489015
+   ]
+  },
+  {
+   "span": "5-8",
+   "round_trips": 419,
+   "wallets": 155,
+   "same": 0.07159904534606205,
+   "opp": 0.045346062052505964,
+   "ref_same": 0.06367560991559564,
+   "ref_opp": 0.035987591449010675,
+   "excess_same": 0.007923435430466419,
+   "ci95": [
+    -0.014764353297628145,
+    0.03381393163173255
+   ]
+  }
+ ]
+}

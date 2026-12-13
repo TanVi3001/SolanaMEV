@@ -42,8 +42,11 @@ SOLANA_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SOLANA_ROOT / "detection"))
 sys.path.insert(0, str(SOLANA_ROOT / "causal"))
 
-from m3_01_in_bundle import M301Config, detect_in_bundle_sandwiches, evaluate_triplet  # noqa: E402
-from m3_02_cross_slot import M302Config, detect_cross_slot_and_evasive  # noqa: E402
+from m3_01_in_bundle import M301Config, evaluate_triplet  # noqa: E402
+from m3_02_cross_slot import M302Config  # noqa: E402
+from pipeline_select import (  # noqa: E402
+    detect_cross_slot_and_evasive, detect_in_bundle_sandwiches, extract_swaps_from_range_dir, pipeline_info,
+)
 from m3_07_baseline_casebook import (  # noqa: E402
     canonical_case_key,
     deduplicate_cases,
@@ -52,7 +55,7 @@ from m3_07_baseline_casebook import (  # noqa: E402
 )
 from m4_01_panel import slot_time_ms_for_epoch  # noqa: E402
 from run_tierb_bam_did import discover_j1_range_dirs  # noqa: E402
-from swap_extractor import SwapEvent, extract_swaps_from_range_dir  # noqa: E402
+from swap_extractor import SwapEvent  # noqa: E402
 
 RUNNER_VERSION = "step2-full-hpc-v1.0.0"
 WSOL_MINT = "So11111111111111111111111111111111111111112"
@@ -550,6 +553,7 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
 
     ensure_empty_output_directory(args.out_dir)
+    (args.out_dir / "pipeline_info.json").write_text(json.dumps(pipeline_info(), indent=2) + "\n", encoding="utf-8")
     turn_leader = load_turn_leader_map(args.turn_leader_cache)
     raw_range_dirs = discover_j1_range_dirs(args.j1_root)
     dated_dirs: list[tuple[int, str, Path]] = []

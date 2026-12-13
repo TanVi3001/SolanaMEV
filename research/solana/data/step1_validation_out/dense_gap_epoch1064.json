@@ -1,0 +1,116 @@
+{
+  "schema_version": "solanamev.step1.dense_gap.v1",
+  "generated_at_utc": "2026-12-07T07:46:15.007105+00:00",
+  "elapsed_seconds": 374.23,
+  "epoch": 1064,
+  "scope_note": "Measured directly on 6 contiguous 10,000-slot decoded chunks of Tier-A epoch 1064 (slots 459,848,000..459,907,999; 13.89% of epoch) using identical Lemma-1 interior filtering and M3-02 (W=4, W=8) detectors.",
+  "full_dense_window": {
+    "chunks_processed": 6,
+    "virtual_64slot_clusters": 936,
+    "interior_slots": 59904,
+    "epoch_fraction_pct": 13.87,
+    "interior_swaps": 657611,
+    "w4_cases": 2130,
+    "w8_cases": 4370,
+    "m301_cases": 0,
+    "w4_rate_per_10k": 32.39,
+    "w8_rate_per_10k": 66.4527
+  },
+  "dense_10pct_reference": {
+    "clusters_64slot": 675,
+    "slots_target": 43200,
+    "epoch_fraction_pct": 10.0,
+    "swaps": 480700,
+    "w4_cases": 1461,
+    "w8_cases": 2988,
+    "w4_rate_per_10k": 30.3932,
+    "w8_rate_per_10k": 62.1594
+  },
+  "paired_2pct_subsampling_inside_10pct": {
+    "n_draws": 200,
+    "clusters_per_draw": 135,
+    "slots_per_draw": 8640,
+    "mean_2pct_w4_rate_per_10k": 30.1938,
+    "std_2pct_w4_rate_per_10k": 4.2137,
+    "e0_dense_gap_mean_abs_rel_pct_w4": 11.09,
+    "e0_dense_gap_p95_abs_rel_pct_w4": 27.28,
+    "e0_dense_gap_mean_abs_rel_pct_w8": 8.95
+  },
+  "nb2_v6_sparse_e1064_comparison": {
+    "clusters": 4,
+    "slots_scanned": 19633,
+    "epoch_fraction_pct": 4.54,
+    "swaps": 255786,
+    "w4_cases": 1336,
+    "w4_rate_per_10k": 52.2312,
+    "abs_rel_diff_vs_dense10_pct": 71.85
+  },
+  "chunk_summaries": [
+    {
+      "range": "range=r-10f821e1dd809c8a",
+      "slot_start_interior": 459888008,
+      "slot_end_interior": 459897991,
+      "interior_slots": 9984,
+      "interior_swaps": 95594,
+      "w4_cases": 262,
+      "w8_cases": 519,
+      "m301_cases": 0,
+      "w4_rate_per_10k": 27.4076
+    },
+    {
+      "range": "range=r-1548f59b83d5853a",
+      "slot_start_interior": 459858008,
+      "slot_end_interior": 459867991,
+      "interior_slots": 9984,
+      "interior_swaps": 120739,
+      "w4_cases": 396,
+      "w8_cases": 763,
+      "m301_cases": 0,
+      "w4_rate_per_10k": 32.798
+    },
+    {
+      "range": "range=r-190e19100e46c580",
+      "slot_start_interior": 459868008,
+      "slot_end_interior": 459877991,
+      "interior_slots": 9984,
+      "interior_swaps": 105532,
+      "w4_cases": 420,
+      "w8_cases": 901,
+      "m301_cases": 0,
+      "w4_rate_per_10k": 39.7984
+    },
+    {
+      "range": "range=r-56225819ed3be7e1",
+      "slot_start_interior": 459848008,
+      "slot_end_interior": 459857991,
+      "interior_slots": 9984,
+      "interior_swaps": 130395,
+      "w4_cases": 334,
+      "w8_cases": 687,
+      "m301_cases": 0,
+      "w4_rate_per_10k": 25.6145
+    },
+    {
+      "range": "range=r-726a7e77cfdaa8e3",
+      "slot_start_interior": 459898008,
+      "slot_end_interior": 459907991,
+      "interior_slots": 9984,
+      "interior_swaps": 92838,
+      "w4_cases": 193,
+      "w8_cases": 426,
+      "m301_cases": 0,
+      "w4_rate_per_10k": 20.7889
+    },
+    {
+      "range": "range=r-cb10e02676572440",
+      "slot_start_interior": 459878008,
+      "slot_end_interior": 459887991,
+      "interior_slots": 9984,
+      "interior_swaps": 112513,
+      "w4_cases": 525,
+      "w8_cases": 1074,
+      "m301_cases": 0,
+      "w4_rate_per_10k": 46.6613
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"key":"fp_heur_in","value":"0.112","run":"m5-heur-v1.1.0-hpc-370600","commit":"unknown","machine":"h200node01"}
+{"key":"fp_heur_ood","value":"0.130","run":"m5-heur-v1.1.0-hpc-370600","commit":"unknown","machine":"h200node01"}
+{"key":"fp_heur_unseen","value":"49.6","run":"m5-heur-v1.1.0-hpc-370600","commit":"unknown","machine":"h200node01"}
+{"key":"fp_heur_f1","value":"54.8","run":"m5-heur-v1.1.0-hpc-370600","commit":"unknown","machine":"h200node01"}

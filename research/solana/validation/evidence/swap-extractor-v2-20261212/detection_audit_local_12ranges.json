@@ -1,0 +1,326 @@
+{
+  "generated_at_utc": "2026-12-12T02:32:55.204130+00:00",
+  "versions": {
+    "extractor": "2.1.0",
+    "grouping": "m3-02-by-pool-v1.0.0",
+    "rules": "m3-02-heimbach-v1.0.0"
+  },
+  "sha256": {
+    "detection/swap_extractor_v2.py": "356d222b993dda7bcae81ead228564821b64c1dc250c05609b6e449ec2dcdf57",
+    "detection/m3_02_by_pool.py": "b4bffe31ef65836fa047fae804087bf81376f6622e48e2502eb3fd08a409f417",
+    "detection/m3_02_cross_slot.py": "143a13c9ecb895a7618dbcbc2aae3ff5bfc123cca344612c4bf2105e79a00709",
+    "jobs/run_detection_v2_audit.py": "a2d18bef5e050911d529e439b5ac1b047c5968c62797869d3830539f5fd00fd4"
+  },
+  "j1_root": "data\\derived\\j1_ranges",
+  "ranges": 12,
+  "reps": 10,
+  "seed": 20261212,
+  "events_interior": 61379,
+  "events_without_pool": 0,
+  "cases_w8": 2890,
+  "table": [
+    {
+      "window": 0,
+      "pattern": "H1",
+      "victims": 19,
+      "order_placebo_mean": 11.0,
+      "wallet_placebo_mean": 3.5
+    },
+    {
+      "window": 0,
+      "pattern": "H2",
+      "victims": 0,
+      "order_placebo_mean": 0.1,
+      "wallet_placebo_mean": 0.0
+    },
+    {
+      "window": 0,
+      "pattern": "H1H2",
+      "victims": 19,
+      "order_placebo_mean": 11.1,
+      "wallet_placebo_mean": 3.5
+    },
+    {
+      "window": 0,
+      "pattern": "H3",
+      "victims": 150,
+      "order_placebo_mean": 225.8,
+      "wallet_placebo_mean": null
+    },
+    {
+      "window": 1,
+      "pattern": "H1",
+      "victims": 37,
+      "order_placebo_mean": 22.2,
+      "wallet_placebo_mean": 8.4
+    },
+    {
+      "window": 1,
+      "pattern": "H2",
+      "victims": 0,
+      "order_placebo_mean": 0.1,
+      "wallet_placebo_mean": 0.0
+    },
+    {
+      "window": 1,
+      "pattern": "H1H2",
+      "victims": 37,
+      "order_placebo_mean": 22.3,
+      "wallet_placebo_mean": 8.4
+    },
+    {
+      "window": 1,
+      "pattern": "H3",
+      "victims": 348,
+      "order_placebo_mean": 499.3,
+      "wallet_placebo_mean": null
+    },
+    {
+      "window": 2,
+      "pattern": "H1",
+      "victims": 58,
+      "order_placebo_mean": 42.4,
+      "wallet_placebo_mean": 11.5
+    },
+    {
+      "window": 2,
+      "pattern": "H2",
+      "victims": 0,
+      "order_placebo_mean": 0.2,
+      "wallet_placebo_mean": 0.0
+    },
+    {
+      "window": 2,
+      "pattern": "H1H2",
+      "victims": 58,
+      "order_placebo_mean": 42.5,
+      "wallet_placebo_mean": 11.5
+    },
+    {
+      "window": 2,
+      "pattern": "H3",
+      "victims": 552,
+      "order_placebo_mean": 786.7,
+      "wallet_placebo_mean": null
+    },
+    {
+      "window": 4,
+      "pattern": "H1",
+      "victims": 106,
+      "order_placebo_mean": 84.2,
+      "wallet_placebo_mean": 24.4
+    },
+    {
+      "window": 4,
+      "pattern": "H2",
+      "victims": 0,
+      "order_placebo_mean": 0.4,
+      "wallet_placebo_mean": 0.3
+    },
+    {
+      "window": 4,
+      "pattern": "H1H2",
+      "victims": 106,
+      "order_placebo_mean": 84.5,
+      "wallet_placebo_mean": 24.7
+    },
+    {
+      "window": 4,
+      "pattern": "H3",
+      "victims": 1047,
+      "order_placebo_mean": 1372.0,
+      "wallet_placebo_mean": null
+    },
+    {
+      "window": 8,
+      "pattern": "H1",
+      "victims": 189,
+      "order_placebo_mean": 165.9,
+      "wallet_placebo_mean": 50.0
+    },
+    {
+      "window": 8,
+      "pattern": "H2",
+      "victims": 2,
+      "order_placebo_mean": 1.7,
+      "wallet_placebo_mean": 1.1
+    },
+    {
+      "window": 8,
+      "pattern": "H1H2",
+      "victims": 191,
+      "order_placebo_mean": 167.2,
+      "wallet_placebo_mean": 51.1
+    },
+    {
+      "window": 8,
+      "pattern": "H3",
+      "victims": 1988,
+      "order_placebo_mean": 2407.4,
+      "wallet_placebo_mean": null
+    }
+  ],
+  "h3_ratio_hist": {
+    "0.50": 1,
+    "0.52": 1,
+    "0.54": 1,
+    "0.58": 4,
+    "0.60": 1,
+    "0.62": 6,
+    "0.64": 9,
+    "0.66": 10,
+    "0.68": 11,
+    "0.70": 7,
+    "0.72": 13,
+    "0.74": 28,
+    "0.76": 35,
+    "0.78": 27,
+    "0.80": 45,
+    "0.82": 51,
+    "0.84": 49,
+    "0.86": 91,
+    "0.88": 103,
+    "0.90": 125,
+    "0.92": 153,
+    "0.94": 212,
+    "0.96": 339,
+    "0.98": 488,
+    "1.00": 1374,
+    "1.02": 1510,
+    "1.04": 1589,
+    "1.06": 1655,
+    "1.08": 1567,
+    "1.10": 1496,
+    "1.12": 1585,
+    "1.14": 1478,
+    "1.16": 1485,
+    "1.18": 1417,
+    "1.20": 1445,
+    "1.22": 1393,
+    "1.24": 1402,
+    "1.26": 1347,
+    "1.28": 1276,
+    "1.30": 1309,
+    "1.32": 1269,
+    "1.34": 1226,
+    "1.36": 1194,
+    "1.38": 1148,
+    "1.40": 1175,
+    "1.42": 1121,
+    "1.44": 1118,
+    "1.46": 1097,
+    "1.48": 1056
+  },
+  "h3_ratio_fine": {
+    "0.990": 18,
+    "0.991": 22,
+    "0.992": 28,
+    "0.993": 25,
+    "0.994": 17,
+    "0.995": 42,
+    "0.996": 40,
+    "0.997": 27,
+    "0.998": 25,
+    "0.999": 41,
+    "1.000": 49,
+    "1.001": 49,
+    "1.002": 51,
+    "1.003": 50,
+    "1.004": 57,
+    "1.005": 67,
+    "1.006": 60,
+    "1.007": 57,
+    "1.008": 76,
+    "1.009": 83,
+    "1.010": 1,
+    "exact": 3
+  },
+  "extraction_stats": {
+    "transactions_total": 1112578,
+    "dex_transactions": 85731,
+    "curve_only_native_sol": 8938,
+    "transactions_with_leg": 72913,
+    "transactions_failed": 123363,
+    "dex_tx_without_leg": 3880,
+    "out_of_order_rows": 301,
+    "opposite_delta_wallet_skipped": 231,
+    "shared_authority_unmatched": 444,
+    "trading_account_owners": 35,
+    "trading_account_legs_dropped": 562,
+    "legs_with_trading_account": 519,
+    "legs_shared_tracked": 34152,
+    "legs_total": 81800,
+    "legs_multi_hop": 14810,
+    "legs_vault_owner": 46328,
+    "legs_decoded": 1320
+  },
+  "by_epoch": {
+    "741": {
+      "W0:H3": 96,
+      "W0:H1": 19,
+      "W0:H1H2": 19,
+      "W1:H3": 213,
+      "W1:H1": 32,
+      "W1:H1H2": 32,
+      "W2:H3": 321,
+      "W2:H1": 39,
+      "W2:H1H2": 39,
+      "W4:H3": 588,
+      "W4:H1": 52,
+      "W4:H1H2": 52,
+      "W8:H3": 1052,
+      "W8:H1": 71,
+      "W8:H1H2": 71,
+      "events": 18360
+    },
+    "835": {
+      "W0:H3": 5,
+      "W1:H3": 10,
+      "W2:H3": 19,
+      "W2:H1": 4,
+      "W2:H1H2": 4,
+      "W4:H3": 50,
+      "W4:H1": 6,
+      "W4:H1H2": 6,
+      "W8:H3": 113,
+      "W8:H1": 14,
+      "W8:H1H2": 14,
+      "events": 12603
+    },
+    "911": {
+      "W0:H3": 43,
+      "W1:H3": 98,
+      "W2:H3": 152,
+      "W2:H1": 7,
+      "W2:H1H2": 7,
+      "W4:H1": 28,
+      "W4:H1H2": 28,
+      "W4:H3": 276,
+      "W8:H3": 508,
+      "W8:H1": 48,
+      "W8:H1H2": 48,
+      "events": 14945,
+      "W1:H1": 2,
+      "W1:H1H2": 2
+    },
+    "1000": {
+      "W0:H3": 6,
+      "W1:H3": 27,
+      "W1:H1": 3,
+      "W1:H1H2": 3,
+      "W2:H3": 60,
+      "W2:H1": 8,
+      "W2:H1H2": 8,
+      "W4:H1": 20,
+      "W4:H1H2": 20,
+      "W4:H3": 133,
+      "W8:H3": 315,
+      "W8:H1": 56,
+      "W8:H1H2": 58,
+      "W8:H2": 2,
+      "events": 15471
+    }
+  },
+  "note": "Candidates, not adjudicated sandwiches. The placebo mean estimates how many victims the rule flags by chance.",
+  "elapsed_seconds": 92.1
+}

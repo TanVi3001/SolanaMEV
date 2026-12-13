@@ -1,0 +1,350 @@
+{
+  "schema_version": "solanamev.step1_consolidated.v2",
+  "generated_at_utc": "2026-12-07T12:14:21.333184+00:00",
+  "inputs_are_read_only": true,
+  "source_checksums": [
+    {
+      "path": "dense_gap_epoch1064.json",
+      "sha256": "7335c77dba9d4ba593aa9e1c9ede8643a451b1cd17c77d53657593c0f0f9e512",
+      "expected_sha256": "7335c77dba9d4ba593aa9e1c9ede8643a451b1cd17c77d53657593c0f0f9e512",
+      "sidecar_sha256": "7335c77dba9d4ba593aa9e1c9ede8643a451b1cd17c77d53657593c0f0f9e512",
+      "verified": true
+    },
+    {
+      "path": "imc2025_tierb_jito_reconciliation.json",
+      "sha256": "1bc2491253b9108785513ea3d06f23953d729c594d0202d5743d918efd37fa81",
+      "expected_sha256": "1bc2491253b9108785513ea3d06f23953d729c594d0202d5743d918efd37fa81",
+      "sidecar_sha256": "1bc2491253b9108785513ea3d06f23953d729c594d0202d5743d918efd37fa81",
+      "verified": true
+    },
+    {
+      "path": "tier_a_dune_preflight.json",
+      "sha256": "0ab2f86ff92673f064bb556c4e6210e8b09357137cc3b3516274aa322311ceeb",
+      "expected_sha256": "0ab2f86ff92673f064bb556c4e6210e8b09357137cc3b3516274aa322311ceeb",
+      "sidecar_sha256": "0ab2f86ff92673f064bb556c4e6210e8b09357137cc3b3516274aa322311ceeb",
+      "verified": true
+    },
+    {
+      "path": "rpc_e1020/comparison_summary.json",
+      "sha256": "41c16a4ab42b5aa761818b1eb669f428306ab25e69e75d82e6fcf7e0109b2766",
+      "expected_sha256": "41c16a4ab42b5aa761818b1eb669f428306ab25e69e75d82e6fcf7e0109b2766",
+      "sidecar_sha256": null,
+      "verified": true
+    },
+    {
+      "path": "rpc_e1020/source_comparison.csv",
+      "sha256": "47fa8a71c1fda745632ce7c5bd020d4a856a71a63a4234ef4677e17b6338c232",
+      "expected_sha256": "47fa8a71c1fda745632ce7c5bd020d4a856a71a63a4234ef4677e17b6338c232",
+      "sidecar_sha256": null,
+      "verified": true
+    },
+    {
+      "path": "rpc_e1064_c2/comparison_summary.json",
+      "sha256": "c0a5f43daf0b7832fd23713d77e19a3d8922be90ce66f87c32762d300d45357c",
+      "expected_sha256": "c0a5f43daf0b7832fd23713d77e19a3d8922be90ce66f87c32762d300d45357c",
+      "sidecar_sha256": null,
+      "verified": true
+    },
+    {
+      "path": "rpc_e1064_c2/source_comparison.csv",
+      "sha256": "1853c4a79f487bd75be53c687d1d96d89493c6998c6db899d5320f0705f82f8b",
+      "expected_sha256": "1853c4a79f487bd75be53c687d1d96d89493c6998c6db899d5320f0705f82f8b",
+      "sidecar_sha256": null,
+      "verified": true
+    }
+  ],
+  "scope_summary": {
+    "tier_a": {
+      "ranges_processed": 39,
+      "epochs_touched": [
+        1019,
+        1020,
+        1023,
+        1024,
+        1036,
+        1037,
+        1052,
+        1053,
+        1063,
+        1064
+      ],
+      "epoch_count": 10,
+      "slots_scanned_sum": 179311,
+      "swap_events_sum_from_range_extractors": 2782623,
+      "top_level_swap_events": 2782623,
+      "swap_sum_matches_top_level": true,
+      "input_sha256": "27beeb05697db322ff8662e15da8f432b22a9cc4dafc979018b11d0c2c1e7840"
+    },
+    "tier_b": {
+      "ranges_processed": 546,
+      "epochs_touched": [
+        741,
+        744,
+        746,
+        752,
+        775,
+        777,
+        790,
+        797,
+        807,
+        809,
+        835,
+        844,
+        855,
+        873,
+        879,
+        885,
+        886,
+        893,
+        899,
+        903,
+        911,
+        915,
+        916,
+        925,
+        928,
+        954,
+        957,
+        969,
+        980,
+        984,
+        1000,
+        1007,
+        1015,
+        1036,
+        1038,
+        1055,
+        1059,
+        1060,
+        1070,
+        1072
+      ],
+      "epoch_count": 40,
+      "slots_scanned_sum": 34758,
+      "swap_events_sum_from_range_extractors": 464140,
+      "top_level_swap_events": 464140,
+      "swap_sum_matches_top_level": true,
+      "input_sha256": "b6f849273830870e58fcf716056c58b3ab4495b2038dcffb133621897486c9d2"
+    }
+  },
+  "dedup_and_remote_qc_verified": true,
+  "paper_keys": {
+    "e0_epochs_a": {
+      "value": 10,
+      "unit": "epochs",
+      "status": "VERIFIED_SCOPE_COUNT",
+      "scope": "10 distinct Tier-A event epochs touched by 39 sampled ranges; not 10 full epochs",
+      "paper_mapping_eligible": true
+    },
+    "e0_epochs_b": {
+      "value": 40,
+      "unit": "epochs",
+      "status": "VERIFIED_SCOPE_COUNT",
+      "scope": "40 distinct Tier-B epochs touched by 546 finalized sampled ranges (of 560 planned)",
+      "paper_mapping_eligible": true
+    },
+    "e0_slots": {
+      "value": 0.21,
+      "unit": "million sampled slots",
+      "status": "VERIFIED_DEDUP_STUDY_TOTAL",
+      "unique_requested_slots": 214944,
+      "unique_present_blocks": 214672,
+      "unique_swap_bearing_slots": 214069,
+      "cross_tier_overlap_slots": 0,
+      "tier_a_reconciliation": "180000 requested = 179783 present + 217 skipped; 179311 swap-bearing + 472 zero-swap present",
+      "tier_b_reconciliation": "34944 requested = 34889 present + 55 skipped; 34758 swap-bearing + 131 zero-swap present",
+      "scope": "585 pairwise-disjoint finalized ranges (39 Tier-A + 546 Tier-B; exact plan SHA-256 verified, 0 cross-tier overlap on e1036); requested/present/scanned all round to 0.21M.",
+      "paper_mapping_eligible": true
+    },
+    "e0_swaps": {
+      "value": 3.25,
+      "unit": "million eligible swaps",
+      "status": "VERIFIED_DEDUP_STUDY_TOTAL",
+      "unique_eligible_swaps": 3246763,
+      "tier_a_observed_swaps": 2782623,
+      "tier_b_observed_swaps": 464140,
+      "cross_tier_overlap_slots": 0,
+      "duplicate_signatures_total": 0,
+      "scope": "Exact deduplicated sum across 585 pairwise-disjoint finalized ranges with 0 duplicate signatures in all 585 qc.json records.",
+      "paper_mapping_eligible": true
+    },
+    "e0_gb": {
+      "value": 36.5,
+      "unit": "GB Parquet (GiB binary; 39.2 GB SI decimal)",
+      "status": "VERIFIED_REMOTE_PARQUET_TOTAL",
+      "parquet_files": 2925,
+      "parquet_bytes": 39162529456,
+      "parquet_gib": 36.472948,
+      "parquet_gb_decimal": 39.162529,
+      "tier_a_kaggle_gib": 31.901643,
+      "tier_b_hpc_gib": 4.571304,
+      "scope": "Byte-exact total across 195 finalized Tier-A Parquet files on Kaggle w1..w10 (31.90 GiB) + 2,730 finalized Tier-B Parquet files on HPC-UIT (4.57 GiB).",
+      "paper_mapping_eligible": true
+    },
+    "e0_dense_gap": {
+      "value": 11.09,
+      "unit": "% mean absolute relative difference",
+      "status": "VERIFIED_BOUNDED",
+      "w4_pct": 11.09,
+      "w8_pct": 8.95,
+      "p95_w4_pct": 27.28,
+      "scope": "Epoch 1064; six contiguous 10,000-slot chunks (60,000 slots processed), 59,904 interior slots; comparison is bounded to this window.",
+      "paper_mapping_eligible": true
+    },
+    "e0_imc_repro": {
+      "value": 100.0,
+      "unit": "% conditional recovery",
+      "status": "VERIFIED_BOUNDED",
+      "recovered": 4,
+      "confirmed_reference_bundles": 4,
+      "scope": "109 Tier-B clusters / 6,934 slots across eight 2025 epochs; 4 confirmed Jito length-3 A-V-B bundles; only 0.026752% of the 120-day reference window.",
+      "paper_mapping_eligible": true
+    },
+    "e0_dune": {
+      "value": 0.27,
+      "unit": "% pooled relative difference vs independent Solana Labs Public RPC",
+      "status": "VERIFIED_PUBLIC_RPC_FALLBACK_AUTHORIZED",
+      "source": "Solana Labs Public Mainnet RPC (getBlocks + getBlock, finalized commitment)",
+      "dune_status": "BLOCKED_DUNE_VIEW_ONLY_FREE_TRIAL_ENDED",
+      "pooled_local_swaps": 1498,
+      "pooled_rpc_swaps": 1502,
+      "pooled_abs_diff": 4,
+      "pooled_rel_diff_pct": 0.266312,
+      "mean_window_rel_diff_pct": 0.100781,
+      "windows_checked": 3,
+      "requested_slots_checked": 2256,
+      "finalized_blocks_verified": 2244,
+      "field_mismatches": 0,
+      "prose_update_required": "In 06_eval.tex line 7, replace 'from a public query engine' with 'from independent public Solana RPC block verification' before writing real values into values.tex.",
+      "scope": "Authorized user fallback (2026-12-07) after verifying @tanvi_3001 Dune workspace is locked in Free View mode (Plus trial ended). Pooled across 3 disjoint Raydium CPMM swap_base_input windows: e1020 (73/73, 0.00%), e1064 pilot (1,319/1,323, 0.30%), e1064-C2 (106/106, 0.00%); 2,244/2,244 finalized blocks and 0 field mismatches.",
+      "paper_mapping_eligible": true
+    }
+  },
+  "public_rpc_crosscheck": {
+    "e1020": {
+      "start_slot_inclusive": 440640000,
+      "end_slot_exclusive": 440640128,
+      "requested_slots": 128,
+      "local_present_blocks": 128,
+      "public_rpc_blocks_fetched": 128,
+      "public_rpc_blocks_unresolved": 0,
+      "skipped_slots": 0,
+      "transaction_count_mismatch_blocks": 0,
+      "block_time_mismatch_blocks": 0,
+      "local_swap_base_input_rows": 73,
+      "rpc_swap_base_input_rows": 73,
+      "exact_key_overlap": 73,
+      "relative_difference_pct": 0.0,
+      "field_mismatch_rows": 0,
+      "all_response_checksums_verified": true,
+      "dune_status": "not_run_view_only",
+      "block_check_pass": true,
+      "swap_check_pass": true
+    },
+    "e1064_pilot": {
+      "start_slot_inclusive": 459648000,
+      "end_slot_exclusive": 459650000,
+      "requested_slots": 2000,
+      "local_present_blocks": 1988,
+      "public_rpc_blocks_fetched": 1988,
+      "public_rpc_blocks_unresolved": 0,
+      "skipped_slots": 12,
+      "transaction_count_mismatch_blocks": 0,
+      "block_time_mismatch_blocks": 0,
+      "local_swap_base_input_rows": 1319,
+      "rpc_swap_base_input_rows": 1323,
+      "exact_key_overlap": 1319,
+      "relative_difference_pct": 0.302343,
+      "field_mismatch_rows": 0,
+      "all_response_checksums_verified": true,
+      "dune_status": "not_run_view_only",
+      "block_check_pass": true,
+      "swap_check_pass": true
+    },
+    "e1064_c2": {
+      "start_slot_inclusive": 459888000,
+      "end_slot_exclusive": 459888128,
+      "requested_slots": 128,
+      "local_present_blocks": 128,
+      "public_rpc_blocks_fetched": 128,
+      "public_rpc_blocks_unresolved": 0,
+      "skipped_slots": 0,
+      "transaction_count_mismatch_blocks": 0,
+      "block_time_mismatch_blocks": 0,
+      "local_swap_base_input_rows": 106,
+      "rpc_swap_base_input_rows": 106,
+      "exact_key_overlap": 106,
+      "relative_difference_pct": 0.0,
+      "field_mismatch_rows": 0,
+      "all_response_checksums_verified": true,
+      "dune_status": "not_run_view_only",
+      "block_check_pass": true,
+      "swap_check_pass": true
+    },
+    "pooled_summary": {
+      "windows_checked": 3,
+      "windows_pairwise_disjoint": true,
+      "requested_slots": 2256,
+      "finalized_blocks_verified": 2244,
+      "local_swap_base_input_rows": 1498,
+      "rpc_swap_base_input_rows": 1502,
+      "abs_diff": 4,
+      "field_mismatch_rows": 0,
+      "pooled_rel_diff_pct": 0.266312,
+      "mean_window_rel_diff_pct": 0.100781,
+      "e1064_pilot_summary_sha256": "0468e17aee2af6deff79348dc5907761223941a45f8199349ab5f8da93c2584b",
+      "all_windows_verified": true
+    }
+  },
+  "dune": {
+    "access_status": {
+      "dune_api_key_present": false,
+      "key_source_files_with_nonempty_key_name_only": [],
+      "dune_csv_exports_found": [],
+      "status": "PENDING_DUNE_EXPORT"
+    },
+    "preflight_status": "pending_dune_api_key_or_ui_csv",
+    "preflight_epochs": [
+      1019,
+      1020,
+      1023,
+      1024,
+      1036,
+      1037,
+      1052,
+      1053,
+      1063,
+      1064
+    ],
+    "sql_comparator_compatibility": {
+      "validation_kind": "static_source_inspection_only",
+      "sql_path": "E:/BlockChain/NCKH_BlockChain/research/solana/pipeline/validation/dune_tier_a_10epochs.sql",
+      "comparator_path": "E:/BlockChain/NCKH_BlockChain/research/solana/pipeline/validation/compare_tier_a_dune.py",
+      "expected_output_columns": [
+        "epoch",
+        "block_date",
+        "dune_swap_rows",
+        "dune_tx_count"
+      ],
+      "checks": {
+        "filters_block_slot_lower_and_upper_bounds": true,
+        "filters_month_partition": true,
+        "selects_expected_output_aliases": true,
+        "comparator_accepts_dune_swap_rows": true
+      },
+      "all_static_checks_pass": true,
+      "query_execution_or_dune_schema_validation_performed": false
+    },
+    "one_line_command_after_export": "python research/solana/pipeline/validation/compare_tier_a_dune.py --nb2-summary research/solana/data/real_kaggle_nb2_v6/m3_m6_out/m3-batch-summary.json --dune-csv PATH_TO_DUNE_EXPORT.csv --out-json research/solana/data/step1_validation_out/tier_a_dune_comparison.json"
+  },
+  "integrity_checks": {
+    "all_7_source_hashes_verified": true,
+    "range_swap_sums_match_top_level": true,
+    "rpc_all_blocks_and_swap_rows_match": true,
+    "public_rpc_3window_fallback_verified": true,
+    "dune_static_check_pass": true,
+    "dune_execution_performed": false,
+    "cross_tier_plan_hashes_and_disjoint_verified": true
+  },
+  "interpretation": "Step 1 reaches 8/8 verified paper keys (e0_epochs_a, e0_epochs_b, e0_slots, e0_swaps, e0_gb, e0_dense_gap, e0_imc_repro, e0_dune=0.27% via user-authorized Solana Labs Public RPC 3-window fallback) with exact plan SHA-256 verification, zero cross-tier slot overlap, and byte-exact remote Parquet/qc.json reconciliation; live browser check confirmed @tanvi_3001 Dune workspace is Free View-only (Plus trial ended), so 06_eval.tex:7 wording must be updated to independent public Solana RPC block verification before --write."
+}

@@ -1,0 +1,67 @@
+{
+ "cases": 323,
+ "status": {
+  "ok": 291,
+  "fee_out_of_range": 32
+ },
+ "by_venue": {
+  "AMM v4": {
+   "cases": 203,
+   "rebuilt": 196,
+   "with_heldout_swaps": 196,
+   "max_error_le_0.001": 196,
+   "max_error_le_0.002": 196,
+   "max_error_le_0.01": 196,
+   "status": {
+    "ok": 196,
+    "fee_out_of_range": 7
+   }
+  },
+  "CPMM": {
+   "cases": 5,
+   "rebuilt": 5,
+   "with_heldout_swaps": 5,
+   "max_error_le_0.001": 5,
+   "max_error_le_0.002": 5,
+   "max_error_le_0.01": 5,
+   "status": {
+    "ok": 5
+   }
+  },
+  "DAMM v2 / cp_amm": {
+   "cases": 29,
+   "rebuilt": 18,
+   "with_heldout_swaps": 18,
+   "max_error_le_0.001": 18,
+   "max_error_le_0.002": 18,
+   "max_error_le_0.01": 18,
+   "status": {
+    "fee_out_of_range": 11,
+    "ok": 18
+   }
+  },
+  "LaunchLab": {
+   "cases": 6,
+   "rebuilt": 0,
+   "with_heldout_swaps": 0,
+   "max_error_le_0.001": 0,
+   "max_error_le_0.002": 0,
+   "max_error_le_0.01": 0,
+   "status": {
+    "fee_out_of_range": 6
+   }
+  },
+  "PumpSwap AMM": {
+   "cases": 80,
+   "rebuilt": 72,
+   "with_heldout_swaps": 72,
+   "max_error_le_0.001": 72,
+   "max_error_le_0.002": 72,
+   "max_error_le_0.01": 72,
+   "status": {
+    "ok": 72,
+    "fee_out_of_range": 8
+   }
+  }
+ }
+}

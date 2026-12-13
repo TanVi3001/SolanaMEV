@@ -1,0 +1,473 @@
+{
+  "closure_version": "step245-hpc-closure-v1.1.0",
+  "generated_at_utc": "2026-12-11T15:16:35.895206+00:00",
+  "rambachan_roth": {
+    "covariance_audit": {
+      "status": "INPUTS_AVAILABLE",
+      "reason": "covariance shape and symmetry validated; RR optimization still requires a specified constraint variant"
+    },
+    "event_bins": [
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "covariance_matrix": [
+      [
+        2818.073796,
+        -320.586749,
+        -29.704366,
+        24.220378,
+        5.437457,
+        262.606515,
+        3.440491,
+        132.381131,
+        616.350216,
+        35.555126,
+        40.468406,
+        928.21918
+      ],
+      [
+        -320.586749,
+        7644.879593,
+        85.219764,
+        10.308013,
+        -4.766851,
+        -116.689915,
+        -211.467214,
+        -84.097923,
+        124.361141,
+        241.475518,
+        331.936195,
+        -252.633171
+      ],
+      [
+        -29.704366,
+        85.219764,
+        168.605189,
+        11.059992,
+        -1.109743,
+        -25.921016,
+        31.438016,
+        154.204292,
+        -94.576163,
+        -43.749334,
+        -45.909022,
+        0.240149
+      ],
+      [
+        24.220378,
+        10.308013,
+        11.059992,
+        140.514036,
+        1.086117,
+        212.221979,
+        -68.941914,
+        6.887202,
+        56.0367,
+        237.970549,
+        -74.834943,
+        -18.83381
+      ],
+      [
+        5.437457,
+        -4.766851,
+        -1.109743,
+        1.086117,
+        16.00901,
+        10.787244,
+        2.727563,
+        -4.171735,
+        -6.107661,
+        21.990194,
+        -42.983501,
+        14.797464
+      ],
+      [
+        262.606515,
+        -116.689915,
+        -25.921016,
+        212.221979,
+        10.787244,
+        2864.944284,
+        -224.417532,
+        45.53204,
+        0.129566,
+        889.01039,
+        -299.50207,
+        916.256798
+      ],
+      [
+        3.440491,
+        -211.467214,
+        31.438016,
+        -68.941914,
+        2.727563,
+        -224.417532,
+        1664.795522,
+        -124.489272,
+        -287.779471,
+        -8.517604,
+        111.715644,
+        55.89401
+      ],
+      [
+        132.381131,
+        -84.097923,
+        154.204292,
+        6.887202,
+        -4.171735,
+        45.53204,
+        -124.489272,
+        1427.371339,
+        -58.987822,
+        71.778871,
+        -153.623886,
+        177.348363
+      ],
+      [
+        616.350216,
+        124.361141,
+        -94.576163,
+        56.0367,
+        -6.107661,
+        0.129566,
+        -287.779471,
+        -58.987822,
+        14627.907608,
+        379.368333,
+        139.495603,
+        431.566016
+      ],
+      [
+        35.555126,
+        241.475518,
+        -43.749334,
+        237.970549,
+        21.990194,
+        889.01039,
+        -8.517604,
+        71.778871,
+        379.368333,
+        3681.781988,
+        -138.418804,
+        103.522502
+      ],
+      [
+        40.468406,
+        331.936195,
+        -45.909022,
+        -74.834943,
+        -42.983501,
+        -299.50207,
+        111.715644,
+        -153.623886,
+        139.495603,
+        -138.418804,
+        8025.908224,
+        -719.442246
+      ],
+      [
+        928.21918,
+        -252.633171,
+        0.240149,
+        -18.83381,
+        14.797464,
+        916.256798,
+        55.89401,
+        177.348363,
+        431.566016,
+        103.522502,
+        -719.442246,
+        3379.949183
+      ]
+    ],
+    "max_pre_deviation_abs": 93.5025,
+    "post_avg_att": 26.1785,
+    "post_avg_se": 27.9524,
+    "post_avg_ci95": [
+      -28.6072,
+      80.9642
+    ],
+    "mbar_post_avg": 0.0,
+    "mbar_rel_p2": 0.1512,
+    "mbar_overall_did": 0.0
+  },
+  "within_epoch_balance": {
+    "status": "ESTIMATED",
+    "epochs": [
+      {
+        "epoch": 873,
+        "bam_n": 1,
+        "control_n": 44,
+        "retail_swaps_per_slot_difference_pct": -31.272372274650184,
+        "token_mix_tvd_pct": 55.81617086193745,
+        "pool_mix_tvd_pct": 14.187643020594965
+      },
+      {
+        "epoch": 879,
+        "bam_n": 2,
+        "control_n": 38,
+        "retail_swaps_per_slot_difference_pct": 16.6692510466739,
+        "token_mix_tvd_pct": 43.25177967746218,
+        "pool_mix_tvd_pct": 15.402253066560451
+      },
+      {
+        "epoch": 885,
+        "bam_n": 1,
+        "control_n": 44,
+        "retail_swaps_per_slot_difference_pct": -16.69734420194584,
+        "token_mix_tvd_pct": 52.65312701482914,
+        "pool_mix_tvd_pct": 22.20502901353965
+      },
+      {
+        "epoch": 886,
+        "bam_n": 3,
+        "control_n": 39,
+        "retail_swaps_per_slot_difference_pct": -2.815611067000562,
+        "token_mix_tvd_pct": 44.16655423637345,
+        "pool_mix_tvd_pct": 15.653669724770644
+      },
+      {
+        "epoch": 893,
+        "bam_n": 5,
+        "control_n": 32,
+        "retail_swaps_per_slot_difference_pct": -7.9837753510140494,
+        "token_mix_tvd_pct": 43.83091964762413,
+        "pool_mix_tvd_pct": 16.481469122619682
+      },
+      {
+        "epoch": 899,
+        "bam_n": 7,
+        "control_n": 35,
+        "retail_swaps_per_slot_difference_pct": 20.141065830721008,
+        "token_mix_tvd_pct": 36.995337995338,
+        "pool_mix_tvd_pct": 16.139083139083137
+      },
+      {
+        "epoch": 903,
+        "bam_n": 1,
+        "control_n": 33,
+        "retail_swaps_per_slot_difference_pct": -66.96558915537017,
+        "token_mix_tvd_pct": 59.75728155339806,
+        "pool_mix_tvd_pct": 37.5
+      },
+      {
+        "epoch": 911,
+        "bam_n": 13,
+        "control_n": 13,
+        "retail_swaps_per_slot_difference_pct": -12.08494208494208,
+        "token_mix_tvd_pct": 33.99772696199071,
+        "pool_mix_tvd_pct": 12.231963813690637
+      },
+      {
+        "epoch": 915,
+        "bam_n": 19,
+        "control_n": 8,
+        "retail_swaps_per_slot_difference_pct": 26.239924134660978,
+        "token_mix_tvd_pct": 44.028473636266206,
+        "pool_mix_tvd_pct": 13.344295895402421
+      },
+      {
+        "epoch": 916,
+        "bam_n": 19,
+        "control_n": 13,
+        "retail_swaps_per_slot_difference_pct": 24.63488564342796,
+        "token_mix_tvd_pct": 35.64254757866968,
+        "pool_mix_tvd_pct": 9.234030525720748
+      },
+      {
+        "epoch": 925,
+        "bam_n": 20,
+        "control_n": 8,
+        "retail_swaps_per_slot_difference_pct": -10.206711409395968,
+        "token_mix_tvd_pct": 36.126451939471444,
+        "pool_mix_tvd_pct": 7.4144820971867
+      },
+      {
+        "epoch": 928,
+        "bam_n": 26,
+        "control_n": 9,
+        "retail_swaps_per_slot_difference_pct": -4.712810818670937,
+        "token_mix_tvd_pct": 25.8722403362665,
+        "pool_mix_tvd_pct": 9.07182982401006
+      },
+      {
+        "epoch": 954,
+        "bam_n": 19,
+        "control_n": 18,
+        "retail_swaps_per_slot_difference_pct": 10.452607009353997,
+        "token_mix_tvd_pct": 30.227668070133824,
+        "pool_mix_tvd_pct": 9.790913044337701
+      },
+      {
+        "epoch": 957,
+        "bam_n": 11,
+        "control_n": 15,
+        "retail_swaps_per_slot_difference_pct": -10.83765675104934,
+        "token_mix_tvd_pct": 32.949151925456796,
+        "pool_mix_tvd_pct": 11.351459561767491
+      },
+      {
+        "epoch": 969,
+        "bam_n": 10,
+        "control_n": 25,
+        "retail_swaps_per_slot_difference_pct": -0.4721669980119228,
+        "token_mix_tvd_pct": 36.816818352251424,
+        "pool_mix_tvd_pct": 19.084091761257117
+      },
+      {
+        "epoch": 980,
+        "bam_n": 17,
+        "control_n": 27,
+        "retail_swaps_per_slot_difference_pct": -1.074053816887951,
+        "token_mix_tvd_pct": 31.184834401419355,
+        "pool_mix_tvd_pct": 9.699942914752206
+      },
+      {
+        "epoch": 984,
+        "bam_n": 20,
+        "control_n": 30,
+        "retail_swaps_per_slot_difference_pct": 23.616600790513843,
+        "token_mix_tvd_pct": 28.050221186380824,
+        "pool_mix_tvd_pct": 7.246181404934794
+      },
+      {
+        "epoch": 1000,
+        "bam_n": 18,
+        "control_n": 26,
+        "retail_swaps_per_slot_difference_pct": 5.124973745011565,
+        "token_mix_tvd_pct": 30.85310977871923,
+        "pool_mix_tvd_pct": 3.9619909285654447
+      },
+      {
+        "epoch": 1007,
+        "bam_n": 15,
+        "control_n": 28,
+        "retail_swaps_per_slot_difference_pct": 4.412153236459707,
+        "token_mix_tvd_pct": 31.4975636389859,
+        "pool_mix_tvd_pct": 2.9030297411173294
+      },
+      {
+        "epoch": 1015,
+        "bam_n": 16,
+        "control_n": 23,
+        "retail_swaps_per_slot_difference_pct": 3.7779365904365836,
+        "token_mix_tvd_pct": 26.900286524354573,
+        "pool_mix_tvd_pct": 6.118620082707031
+      },
+      {
+        "epoch": 1036,
+        "bam_n": 10,
+        "control_n": 28,
+        "retail_swaps_per_slot_difference_pct": 9.830963841934404,
+        "token_mix_tvd_pct": 35.410841956483615,
+        "pool_mix_tvd_pct": 19.803842675222757
+      },
+      {
+        "epoch": 1038,
+        "bam_n": 20,
+        "control_n": 26,
+        "retail_swaps_per_slot_difference_pct": -14.978718637992838,
+        "token_mix_tvd_pct": 30.09867217569038,
+        "pool_mix_tvd_pct": 17.983596507916374
+      },
+      {
+        "epoch": 1055,
+        "bam_n": 18,
+        "control_n": 31,
+        "retail_swaps_per_slot_difference_pct": 2.3897336778231315,
+        "token_mix_tvd_pct": 25.107334735788417,
+        "pool_mix_tvd_pct": 4.44359661578577
+      },
+      {
+        "epoch": 1059,
+        "bam_n": 24,
+        "control_n": 24,
+        "retail_swaps_per_slot_difference_pct": -1.6757296637443213,
+        "token_mix_tvd_pct": 27.669501980286853,
+        "pool_mix_tvd_pct": 4.106051090119074
+      },
+      {
+        "epoch": 1060,
+        "bam_n": 20,
+        "control_n": 22,
+        "retail_swaps_per_slot_difference_pct": 16.518743109151043,
+        "token_mix_tvd_pct": 28.569879455673092,
+        "pool_mix_tvd_pct": 3.1605660792666335
+      },
+      {
+        "epoch": 1070,
+        "bam_n": 20,
+        "control_n": 25,
+        "retail_swaps_per_slot_difference_pct": 4.9305987155583155,
+        "token_mix_tvd_pct": 28.444651506711065,
+        "pool_mix_tvd_pct": 9.995528454269081
+      },
+      {
+        "epoch": 1072,
+        "bam_n": 21,
+        "control_n": 22,
+        "retail_swaps_per_slot_difference_pct": -0.24338624338625625,
+        "token_mix_tvd_pct": 27.414585127763424,
+        "pool_mix_tvd_pct": 5.015790984783236
+      }
+    ],
+    "mean_abs_retail_swaps_per_slot_difference_pct": 12.991122,
+    "mean_token_mix_tvd_pct": 35.679027,
+    "mean_pool_mix_tvd_pct": 11.982628
+  },
+  "wall_clock_dose_response": {
+    "status": "ESTIMATED_WITH_UNMEASURED_OUTCOMES",
+    "dose_definition": "one unit = a 50ms reduction from 400ms",
+    "controls": [
+      "log_volume_per_hour",
+      "sol_volatility_per_hour"
+    ],
+    "fixed_effects": [
+      "UTC hour of day",
+      "UTC day of week"
+    ],
+    "cluster": "validator_id; Rademacher wild cluster bootstrap",
+    "outcomes": {
+      "same_per_10k": {
+        "status": "ESTIMATED",
+        "estimate_per_50ms": 0.109498,
+        "ci95": [
+          -0.637984,
+          0.776448
+        ],
+        "n_rows": 2426,
+        "validator_clusters": 557
+      },
+      "cross_per_10k": {
+        "status": "ESTIMATED",
+        "estimate_per_50ms": -21.635054,
+        "ci95": [
+          -31.02828,
+          -11.259897
+        ],
+        "n_rows": 2426,
+        "validator_clusters": 557
+      },
+      "snipe_first_slot_pct": {
+        "status": "UNMEASURED",
+        "reason": "outcome column is absent or entirely missing"
+      },
+      "tip_share_pct": {
+        "status": "UNMEASURED",
+        "reason": "outcome column is absent or entirely missing"
+      }
+    }
+  },
+  "hourly_panel_rows": 2426,
+  "elapsed_seconds": 418.1
+}

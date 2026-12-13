@@ -1,0 +1,120 @@
+{
+  "closure_version": "step245-hpc-closure-v1.1.0",
+  "generated_at_utc": "2026-12-11T15:16:38.501085+00:00",
+  "total_interior_slots": 26161,
+  "r0_decoded_pool_slots_checked": 28086,
+  "r0_decoded_pool_slots_passed_02pct": 24500,
+  "r0_pass_rate_pct": 87.23,
+  "r0_verified_sandwich_slots": 187,
+  "e3_slots_millions": 0.0245,
+  "r0_sandwich_slots_total_interior_millions": 0.0262,
+  "r0_victim_loss_observed_usd": 1576991334.53,
+  "r0_victim_loss_usd_cases": 173,
+  "replay_frontier_rows": [
+    {
+      "rule": "R0",
+      "param": "observed",
+      "latency_ms": 0.0,
+      "loss_red_static": 0.0,
+      "loss_red_adaptive": 0.0,
+      "fail_rate_pct": 0.0
+    },
+    {
+      "rule": "R1",
+      "param": "perm100",
+      "latency_ms": 0.0,
+      "loss_red_static": 61.13,
+      "loss_red_adaptive": 7.15,
+      "fail_rate_pct": 0.23
+    },
+    {
+      "rule": "R3",
+      "param": "top10pct_leader_50pct_downweight",
+      "latency_ms": 0.0,
+      "loss_red_static": 0.0,
+      "loss_red_adaptive": 0.0,
+      "fail_rate_pct": 0.0
+    },
+    {
+      "rule": "R2",
+      "param": "w50",
+      "latency_ms": 25.0,
+      "loss_red_static": 51.6,
+      "loss_red_adaptive": 51.6,
+      "fail_rate_pct": 0.25
+    },
+    {
+      "rule": "R2",
+      "param": "w100",
+      "latency_ms": 50.0,
+      "loss_red_static": 50.79,
+      "loss_red_adaptive": 50.79,
+      "fail_rate_pct": 0.25
+    },
+    {
+      "rule": "R2",
+      "param": "w200",
+      "latency_ms": 100.0,
+      "loss_red_static": 50.79,
+      "loss_red_adaptive": 50.78,
+      "fail_rate_pct": 0.25
+    },
+    {
+      "rule": "R2",
+      "param": "w400",
+      "latency_ms": 200.0,
+      "loss_red_static": 47.33,
+      "loss_red_adaptive": 47.33,
+      "fail_rate_pct": 0.25
+    },
+    {
+      "rule": "R4",
+      "param": "k2",
+      "latency_ms": null,
+      "loss_red_static": 48.69,
+      "loss_red_adaptive": 44.55,
+      "fail_rate_pct": 0.06,
+      "weights": [
+        0.540881,
+        0.459119
+      ],
+      "replay_version": "m6-mcp-replay-v1.0.0"
+    },
+    {
+      "rule": "R4",
+      "param": "k4",
+      "latency_ms": null,
+      "loss_red_static": 77.86,
+      "loss_red_adaptive": 70.17,
+      "fail_rate_pct": 0.04,
+      "weights": [
+        0.311594,
+        0.264493,
+        0.257246,
+        0.166667
+      ],
+      "replay_version": "m6-mcp-replay-v1.0.0"
+    },
+    {
+      "rule": "R4",
+      "param": "k8",
+      "latency_ms": null,
+      "loss_red_static": 90.89,
+      "loss_red_adaptive": 81.39,
+      "fail_rate_pct": 0.03,
+      "weights": [
+        0.193258,
+        0.164045,
+        0.159551,
+        0.103371,
+        0.101124,
+        0.094382,
+        0.094382,
+        0.089888
+      ],
+      "replay_version": "m6-mcp-replay-v1.0.0"
+    }
+  ],
+  "replay_elapsed_seconds": 2.6,
+  "cost_replay_h": 0.0007
+}

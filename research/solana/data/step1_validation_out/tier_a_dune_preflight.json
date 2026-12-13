@@ -1,0 +1,112 @@
+{
+  "schema_version": "solanamev.step1.tier_a_dune.v1",
+  "generated_at_utc": "2026-12-07T07:28:36.398955+00:00",
+  "dune_key_present": false,
+  "tier_a_epochs_covered": [
+    1019,
+    1020,
+    1023,
+    1024,
+    1036,
+    1037,
+    1052,
+    1053,
+    1063,
+    1064
+  ],
+  "local_scaled_swaps_by_epoch": {
+    "1019": {
+      "clusters": 4,
+      "slots_scanned": 16976,
+      "swaps_decoded": 12772,
+      "swaps_delta": 223269,
+      "swaps_total": 236041,
+      "sampling_fraction": 0.039296,
+      "scaled_full_epoch_swaps": 6006698
+    },
+    "1020": {
+      "clusters": 3,
+      "slots_scanned": 14957,
+      "swaps_decoded": 15643,
+      "swaps_delta": 260335,
+      "swaps_total": 275978,
+      "sampling_fraction": 0.034623,
+      "scaled_full_epoch_swaps": 7971017
+    },
+    "1023": {
+      "clusters": 4,
+      "slots_scanned": 16968,
+      "swaps_decoded": 20513,
+      "swaps_delta": 366101,
+      "swaps_total": 386614,
+      "sampling_fraction": 0.039278,
+      "scaled_full_epoch_swaps": 9843072
+    },
+    "1024": {
+      "clusters": 4,
+      "slots_scanned": 19951,
+      "swaps_decoded": 14967,
+      "swaps_delta": 292167,
+      "swaps_total": 307134,
+      "sampling_fraction": 0.046183,
+      "scaled_full_epoch_swaps": 6650388
+    },
+    "1036": {
+      "clusters": 4,
+      "slots_scanned": 16969,
+      "swaps_decoded": 33551,
+      "swaps_delta": 189940,
+      "swaps_total": 223491,
+      "sampling_fraction": 0.03928,
+      "scaled_full_epoch_swaps": 5689676
+    },
+    "1037": {
+      "clusters": 4,
+      "slots_scanned": 19973,
+      "swaps_decoded": 84143,
+      "swaps_delta": 211583,
+      "swaps_total": 295726,
+      "sampling_fraction": 0.046234,
+      "scaled_full_epoch_swaps": 6396317
+    },
+    "1052": {
+      "clusters": 4,
+      "slots_scanned": 16977,
+      "swaps_decoded": 18023,
+      "swaps_delta": 303376,
+      "swaps_total": 321399,
+      "sampling_fraction": 0.039299,
+      "scaled_full_epoch_swaps": 8178381
+    },
+    "1053": {
+      "clusters": 4,
+      "slots_scanned": 19952,
+      "swaps_decoded": 18421,
+      "swaps_delta": 224980,
+      "swaps_total": 243401,
+      "sampling_fraction": 0.046185,
+      "scaled_full_epoch_swaps": 5270110
+    },
+    "1063": {
+      "clusters": 4,
+      "slots_scanned": 16955,
+      "swaps_decoded": 14373,
+      "swaps_delta": 222680,
+      "swaps_total": 237053,
+      "sampling_fraction": 0.039248,
+      "scaled_full_epoch_swaps": 6039923
+    },
+    "1064": {
+      "clusters": 4,
+      "slots_scanned": 19633,
+      "swaps_decoded": 13898,
+      "swaps_delta": 241888,
+      "swaps_total": 255786,
+      "sampling_fraction": 0.045447,
+      "scaled_full_epoch_swaps": 5628256
+    }
+  },
+  "status": "pending_dune_api_key_or_ui_csv",
+  "sql_ready_path": "/home/dungtrt/solanamev/repo/research/solana/pipeline/validation/dune_tier_a_10epochs.sql",
+  "comparison": null
+}

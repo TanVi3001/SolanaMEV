@@ -1,0 +1,18 @@
+{
+ "cases": 291,
+ "sol_cases": 282,
+ "attackers": 116,
+ "cases_with_positive_loss": 282,
+ "r0_loss_sol": 75.636,
+ "attacker_profit_sol": 32.535,
+ "median_case_loss_sol": 0.078,
+ "top_case_share": 0.268,
+ "top5_share": 0.396,
+ "r1_static_loss_sol": 7.858,
+ "r1_static_reduction": 0.896,
+ "r1_reduction_ci95_by_attacker": [
+  0.847,
+  0.949
+ ],
+ "bam_era_cases": 34
+}

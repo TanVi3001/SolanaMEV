@@ -1,0 +1,593 @@
+{
+  "window": 8,
+  "pooled": {
+    "v1": {
+      "H1:cases": 76,
+      "H1:direction_mismatch": 2,
+      "H1:no_common_listed_pool": 36,
+      "H1:same_pool": 37,
+      "H1:unknown": 1,
+      "H3:cases": 68,
+      "H3:direction_mismatch": 1,
+      "H3:no_common_listed_pool": 10,
+      "H3:same_pool": 57,
+      "cases": 144,
+      "events": 14152,
+      "swap_transactions": 14090,
+      "victims": 86,
+      "victims_H1": 46,
+      "victims_H3": 40
+    },
+    "v2": {
+      "H1:cases": 349,
+      "H1:no_common_listed_pool": 7,
+      "H1:same_pool": 341,
+      "H1:unknown": 1,
+      "H2:cases": 3,
+      "H2:same_pool": 2,
+      "H2:unknown": 1,
+      "H3:cases": 3131,
+      "H3:no_common_listed_pool": 22,
+      "H3:same_pool": 3103,
+      "H3:unknown": 6,
+      "cases": 3483,
+      "events": 90275,
+      "swap_transactions": 78459,
+      "victims": 2679,
+      "victims_H1": 329,
+      "victims_H2": 2,
+      "victims_H3": 2348
+    },
+    "dropped": {
+      "direction_mismatch": 3,
+      "no_common_listed_pool": 17,
+      "same_pool": 21,
+      "unknown": 1
+    },
+    "x": {
+      "kept": 44,
+      "new": 2635
+    }
+  },
+  "ranges": [
+    {
+      "epoch": 1020,
+      "range": "data/derived/epoch=1020/slot_range=440640000-440640127/run=m2-01-boundary-r2-resume4-20261114",
+      "seconds": {
+        "v1_all": 1.1,
+        "v2_extract": 2.6,
+        "v2_detect": 0.1
+      },
+      "v1": {
+        "events": 1663,
+        "cases": 7,
+        "H3:cases": 2,
+        "H3:no_common_listed_pool": 2,
+        "H1:cases": 5,
+        "H1:no_common_listed_pool": 1,
+        "H1:same_pool": 3,
+        "H1:direction_mismatch": 1,
+        "victims": 7,
+        "victims_H3": 2,
+        "victims_H1": 5,
+        "swap_transactions": 1659
+      },
+      "v2": {
+        "events": 12627,
+        "cases": 208,
+        "H3:cases": 175,
+        "H3:same_pool": 170,
+        "H1:cases": 33,
+        "H1:same_pool": 33,
+        "H3:no_common_listed_pool": 5,
+        "victims": 199,
+        "victims_H3": 166,
+        "victims_H1": 33,
+        "swap_transactions": 10962
+      },
+      "victims_v1_kept_in_v2": 1,
+      "victims_v1_dropped": {
+        "same_pool": 2,
+        "no_common_listed_pool": 3,
+        "direction_mismatch": 1
+      },
+      "new_victims": 198
+    },
+    {
+      "epoch": 1064,
+      "range": "data/derived/epoch=1064/slot_range=459652872-459653127/run=m2-01-sequential-r2-20261114",
+      "seconds": {
+        "v1_all": 1.2,
+        "v2_extract": 7.9,
+        "v2_detect": 0.7
+      },
+      "v1": {
+        "events": 3141,
+        "cases": 13,
+        "H1:cases": 6,
+        "H1:unknown": 1,
+        "H3:cases": 7,
+        "H3:same_pool": 2,
+        "H3:no_common_listed_pool": 5,
+        "H1:same_pool": 4,
+        "H1:direction_mismatch": 1,
+        "victims": 9,
+        "victims_H1": 6,
+        "victims_H3": 3,
+        "swap_transactions": 3138
+      },
+      "v2": {
+        "events": 16269,
+        "cases": 385,
+        "H3:cases": 265,
+        "H3:same_pool": 247,
+        "H1:cases": 119,
+        "H1:same_pool": 111,
+        "H1:no_common_listed_pool": 7,
+        "H3:no_common_listed_pool": 12,
+        "H3:unknown": 6,
+        "H2:cases": 1,
+        "H2:unknown": 1,
+        "H1:unknown": 1,
+        "victims": 344,
+        "victims_H3": 237,
+        "victims_H1": 107,
+        "swap_transactions": 12978
+      },
+      "victims_v1_kept_in_v2": 4,
+      "victims_v1_dropped": {
+        "same_pool": 1,
+        "no_common_listed_pool": 2,
+        "direction_mismatch": 1,
+        "unknown": 1
+      },
+      "new_victims": 340
+    },
+    {
+      "epoch": 741,
+      "range": "data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q1/epoch=741/range=r-0532870b9e4dc290",
+      "seconds": {
+        "v1_all": 0.5,
+        "v2_extract": 1.9,
+        "v2_detect": 1.1
+      },
+      "v1": {
+        "events": 1150,
+        "cases": 27,
+        "H1:cases": 13,
+        "H1:same_pool": 6,
+        "H3:cases": 14,
+        "H3:same_pool": 13,
+        "H1:no_common_listed_pool": 7,
+        "H3:no_common_listed_pool": 1,
+        "victims": 11,
+        "victims_H1": 8,
+        "victims_H3": 3,
+        "swap_transactions": 1140
+      },
+      "v2": {
+        "events": 5622,
+        "cases": 381,
+        "H3:cases": 358,
+        "H3:same_pool": 357,
+        "H1:cases": 23,
+        "H1:same_pool": 23,
+        "H3:no_common_listed_pool": 1,
+        "victims": 284,
+        "victims_H3": 264,
+        "victims_H1": 20,
+        "swap_transactions": 4933
+      },
+      "victims_v1_kept_in_v2": 4,
+      "victims_v1_dropped": {
+        "no_common_listed_pool": 5,
+        "same_pool": 2
+      },
+      "new_victims": 280
+    },
+    {
+      "epoch": 741,
+      "range": "data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q1/epoch=741/range=r-26ceeeb3a9ce2bd2",
+      "seconds": {
+        "v1_all": 1.0,
+        "v2_extract": 3.0,
+        "v2_detect": 2.1
+      },
+      "v1": {
+        "events": 1315,
+        "cases": 10,
+        "H3:cases": 5,
+        "H3:direction_mismatch": 1,
+        "H1:cases": 5,
+        "H1:same_pool": 5,
+        "H3:same_pool": 4,
+        "victims": 7,
+        "victims_H3": 2,
+        "victims_H1": 5,
+        "swap_transactions": 1306
+      },
+      "v2": {
+        "events": 6491,
+        "cases": 632,
+        "H3:cases": 602,
+        "H3:same_pool": 599,
+        "H1:cases": 30,
+        "H1:same_pool": 30,
+        "H3:no_common_listed_pool": 3,
+        "victims": 406,
+        "victims_H3": 378,
+        "victims_H1": 28,
+        "swap_transactions": 5500
+      },
+      "victims_v1_kept_in_v2": 4,
+      "victims_v1_dropped": {
+        "same_pool": 2,
+        "direction_mismatch": 1
+      },
+      "new_victims": 402
+    },
+    {
+      "epoch": 741,
+      "range": "data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q1/epoch=741/range=r-6eb63b1ce0c92e9a",
+      "seconds": {
+        "v1_all": 0.6,
+        "v2_extract": 2.4,
+        "v2_detect": 1.9
+      },
+      "v1": {
+        "events": 1386,
+        "cases": 18,
+        "H1:cases": 7,
+        "H1:same_pool": 7,
+        "H3:cases": 11,
+        "H3:same_pool": 10,
+        "H3:no_common_listed_pool": 1,
+        "victims": 15,
+        "victims_H1": 7,
+        "victims_H3": 8,
+        "swap_transactions": 1385
+      },
+      "v2": {
+        "events": 6247,
+        "cases": 596,
+        "H3:cases": 573,
+        "H3:same_pool": 573,
+        "H1:cases": 23,
+        "H1:same_pool": 23,
+        "victims": 407,
+        "victims_H3": 384,
+        "victims_H1": 23,
+        "swap_transactions": 5467
+      },
+      "victims_v1_kept_in_v2": 5,
+      "victims_v1_dropped": {
+        "same_pool": 9,
+        "no_common_listed_pool": 1
+      },
+      "new_victims": 402
+    },
+    {
+      "epoch": 835,
+      "range": "data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q2/epoch=835/range=r-3c1d3c9450a33629",
+      "seconds": {
+        "v1_all": 1.0,
+        "v2_extract": 4.4,
+        "v2_detect": 0.1
+      },
+      "v1": {
+        "events": 762,
+        "cases": 20,
+        "H3:cases": 20,
+        "H3:same_pool": 20,
+        "victims": 16,
+        "victims_H3": 16,
+        "swap_transactions": 759
+      },
+      "v2": {
+        "events": 3705,
+        "cases": 74,
+        "H3:cases": 70,
+        "H3:same_pool": 70,
+        "H1:cases": 4,
+        "H1:same_pool": 4,
+        "victims": 62,
+        "victims_H3": 58,
+        "victims_H1": 4,
+        "swap_transactions": 3430
+      },
+      "victims_v1_kept_in_v2": 15,
+      "victims_v1_dropped": {
+        "same_pool": 1
+      },
+      "new_victims": 47
+    },
+    {
+      "epoch": 835,
+      "range": "data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q2/epoch=835/range=r-4449455a751181e9",
+      "seconds": {
+        "v1_all": 0.5,
+        "v2_extract": 3.5,
+        "v2_detect": 0.2
+      },
+      "v1": {
+        "events": 934,
+        "cases": 10,
+        "H3:cases": 5,
+        "H3:same_pool": 5,
+        "H1:cases": 5,
+        "H1:same_pool": 5,
+        "victims": 6,
+        "victims_H3": 3,
+        "victims_H1": 3,
+        "swap_transactions": 932
+      },
+      "v2": {
+        "events": 4833,
+        "cases": 49,
+        "H3:cases": 41,
+        "H3:same_pool": 40,
+        "H1:cases": 8,
+        "H1:same_pool": 8,
+        "H3:no_common_listed_pool": 1,
+        "victims": 26,
+        "victims_H3": 20,
+        "victims_H1": 6,
+        "swap_transactions": 3974
+      },
+      "victims_v1_kept_in_v2": 5,
+      "victims_v1_dropped": {
+        "same_pool": 1
+      },
+      "new_victims": 21
+    },
+    {
+      "epoch": 835,
+      "range": "data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q2/epoch=835/range=r-b8350721271e73ba",
+      "seconds": {
+        "v1_all": 0.8,
+        "v2_extract": 3.6,
+        "v2_detect": 0.1
+      },
+      "v1": {
+        "events": 745,
+        "cases": 30,
+        "H1:cases": 29,
+        "H1:same_pool": 2,
+        "H3:cases": 1,
+        "H3:same_pool": 1,
+        "H1:no_common_listed_pool": 27,
+        "victims": 7,
+        "victims_H1": 6,
+        "victims_H3": 1,
+        "swap_transactions": 736
+      },
+      "v2": {
+        "events": 4065,
+        "cases": 40,
+        "H3:cases": 36,
+        "H3:same_pool": 36,
+        "H1:cases": 4,
+        "H1:same_pool": 4,
+        "victims": 36,
+        "victims_H3": 32,
+        "victims_H1": 4,
+        "swap_transactions": 3644
+      },
+      "victims_v1_kept_in_v2": 3,
+      "victims_v1_dropped": {
+        "no_common_listed_pool": 4
+      },
+      "new_victims": 33
+    },
+    {
+      "epoch": 911,
+      "range": "data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q3/epoch=911/range=r-529782743282a759",
+      "seconds": {
+        "v1_all": 0.6,
+        "v2_extract": 2.1,
+        "v2_detect": 0.2
+      },
+      "v1": {
+        "events": 528,
+        "cases": 2,
+        "H3:cases": 1,
+        "H3:same_pool": 1,
+        "H1:cases": 1,
+        "H1:same_pool": 1,
+        "victims": 2,
+        "victims_H3": 1,
+        "victims_H1": 1,
+        "swap_transactions": 528
+      },
+      "v2": {
+        "events": 4939,
+        "cases": 160,
+        "H3:cases": 146,
+        "H3:same_pool": 146,
+        "H1:cases": 14,
+        "H1:same_pool": 14,
+        "victims": 141,
+        "victims_H3": 127,
+        "victims_H1": 14,
+        "swap_transactions": 4423
+      },
+      "victims_v1_kept_in_v2": 2,
+      "victims_v1_dropped": {},
+      "new_victims": 139
+    },
+    {
+      "epoch": 911,
+      "range": "data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q3/epoch=911/range=r-91445573e488786a",
+      "seconds": {
+        "v1_all": 0.6,
+        "v2_extract": 3.1,
+        "v2_detect": 0.8
+      },
+      "v1": {
+        "events": 564,
+        "cases": 4,
+        "H3:cases": 2,
+        "H3:no_common_listed_pool": 1,
+        "H1:cases": 2,
+        "H1:same_pool": 2,
+        "H3:same_pool": 1,
+        "victims": 3,
+        "victims_H3": 1,
+        "victims_H1": 2,
+        "swap_transactions": 563
+      },
+      "v2": {
+        "events": 4864,
+        "cases": 222,
+        "H3:cases": 208,
+        "H3:same_pool": 208,
+        "H1:cases": 14,
+        "H1:same_pool": 14,
+        "victims": 163,
+        "victims_H3": 150,
+        "victims_H1": 13,
+        "swap_transactions": 4445
+      },
+      "victims_v1_kept_in_v2": 1,
+      "victims_v1_dropped": {
+        "no_common_listed_pool": 1,
+        "same_pool": 1
+      },
+      "new_victims": 162
+    },
+    {
+      "epoch": 911,
+      "range": "data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q3/epoch=911/range=r-e6efa54ba455af48",
+      "seconds": {
+        "v1_all": 1.3,
+        "v2_extract": 6.1,
+        "v2_detect": 1.7
+      },
+      "v1": {
+        "events": 543,
+        "cases": 2,
+        "H1:cases": 2,
+        "H1:same_pool": 2,
+        "victims": 2,
+        "victims_H1": 2,
+        "swap_transactions": 528
+      },
+      "v2": {
+        "events": 5142,
+        "cases": 333,
+        "H3:cases": 312,
+        "H3:same_pool": 312,
+        "H1:cases": 21,
+        "H1:same_pool": 21,
+        "victims": 243,
+        "victims_H3": 222,
+        "victims_H1": 21,
+        "swap_transactions": 4646
+      },
+      "victims_v1_kept_in_v2": 0,
+      "victims_v1_dropped": {
+        "same_pool": 2
+      },
+      "new_victims": 243
+    },
+    {
+      "epoch": 1000,
+      "range": "data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q4/epoch=1000/range=r-314790c42c186fda",
+      "seconds": {
+        "v1_all": 1.5,
+        "v2_extract": 4.4,
+        "v2_detect": 0.3
+      },
+      "v1": {
+        "events": 373,
+        "cases": 0,
+        "swap_transactions": 370
+      },
+      "v2": {
+        "events": 4858,
+        "cases": 134,
+        "H1:cases": 25,
+        "H1:same_pool": 25,
+        "H3:cases": 108,
+        "H3:same_pool": 108,
+        "H2:cases": 1,
+        "H2:same_pool": 1,
+        "victims": 118,
+        "victims_H1": 25,
+        "victims_H3": 92,
+        "victims_H2": 1,
+        "swap_transactions": 4528
+      },
+      "victims_v1_kept_in_v2": 0,
+      "victims_v1_dropped": {},
+      "new_victims": 118
+    },
+    {
+      "epoch": 1000,
+      "range": "data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q4/epoch=1000/range=r-3fa8be6ac445af7d",
+      "seconds": {
+        "v1_all": 0.7,
+        "v2_extract": 4.5,
+        "v2_detect": 0.3
+      },
+      "v1": {
+        "events": 568,
+        "cases": 1,
+        "H1:cases": 1,
+        "H1:no_common_listed_pool": 1,
+        "victims": 1,
+        "victims_H1": 1,
+        "swap_transactions": 566
+      },
+      "v2": {
+        "events": 5429,
+        "cases": 143,
+        "H1:cases": 14,
+        "H1:same_pool": 14,
+        "H3:cases": 128,
+        "H3:same_pool": 128,
+        "H2:cases": 1,
+        "H2:same_pool": 1,
+        "victims": 131,
+        "victims_H1": 14,
+        "victims_H3": 116,
+        "victims_H2": 1,
+        "swap_transactions": 4838
+      },
+      "victims_v1_kept_in_v2": 0,
+      "victims_v1_dropped": {
+        "no_common_listed_pool": 1
+      },
+      "new_victims": 131
+    },
+    {
+      "epoch": 1000,
+      "range": "data/derived/j1_ranges/plan=41c36a38d84f3b74ddb63f17093ce235031a750a2b009feb41735ce5b20e39fb/stratum=tier-b-time-q4/epoch=1000/range=r-d310518406025826",
+      "seconds": {
+        "v1_all": 0.7,
+        "v2_extract": 2.1,
+        "v2_detect": 0.1
+      },
+      "v1": {
+        "events": 480,
+        "cases": 0,
+        "swap_transactions": 480
+      },
+      "v2": {
+        "events": 5184,
+        "cases": 126,
+        "H3:cases": 109,
+        "H3:same_pool": 109,
+        "H1:cases": 17,
+        "H1:same_pool": 17,
+        "victims": 119,
+        "victims_H3": 102,
+        "victims_H1": 17,
+        "swap_transactions": 4691
+      },
+      "victims_v1_kept_in_v2": 0,
+      "victims_v1_dropped": {},
+      "new_victims": 119
+    }
+  ]
+}
