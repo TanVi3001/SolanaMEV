@@ -13,7 +13,7 @@
 # RQ2 confirmatory fetch. Each worker job claims units from a shared queue (atomic mkdir) and runs PAR at a time.
 # Resubmitting is safe: done units are skipped by j1 checkpoints; stale claims of a dead job are cleared by rq2c_reset.sh.
 set -uo pipefail
-PAR=${PAR:-10}; P=/datastore/dungtrt/solmev-py312/bin/python; R=/home/dungtrt/solanamev/repo/research/solana
+PAR=${PAR:-4}; P=/datastore/dungtrt/solmev-py312/bin/python; R=/home/dungtrt/solanamev/repo/research/solana
 B=/datastore/dungtrt/solanamev_rq2c; PLAN=$B/plan.json; CL=$B/claims; mkdir -p $CL $B/logs
 export SOLMEV_CAPTURE_LEADER=1
 N=$($P $R/pipeline/j1_jobs.py count --plan $PLAN)

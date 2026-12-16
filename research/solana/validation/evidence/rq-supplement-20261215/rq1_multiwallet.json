@@ -1,0 +1,657 @@
+{
+ "files": 546,
+ "reps": 5,
+ "code_sha256": "98a065476469f4c19fcc5360ea032196ada42786c88cf02b82ff487d486316d3",
+ "table": [
+  {
+   "group": "dev",
+   "kind": "opp",
+   "amount": "near",
+   "link": "none",
+   "span": "s1",
+   "observed": 1,
+   "label_mean": 2.8,
+   "order_mean": 275.4
+  },
+  {
+   "group": "dev",
+   "kind": "opp",
+   "amount": "near",
+   "link": "none",
+   "span": "s2_4",
+   "observed": 1,
+   "label_mean": 4,
+   "order_mean": 301.2
+  },
+  {
+   "group": "dev",
+   "kind": "opp",
+   "amount": "near",
+   "link": "none",
+   "span": "s5_8",
+   "observed": 1,
+   "label_mean": 3.6,
+   "order_mean": 115.4
+  },
+  {
+   "group": "dev",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "adjacent",
+   "observed": 0,
+   "label_mean": 84,
+   "order_mean": 1
+  },
+  {
+   "group": "dev",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "distant",
+   "observed": 0,
+   "label_mean": 42.2,
+   "order_mean": 1.8
+  },
+  {
+   "group": "dev",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "s1",
+   "observed": 1,
+   "label_mean": 129,
+   "order_mean": 5.4
+  },
+  {
+   "group": "dev",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "s2_4",
+   "observed": 10,
+   "label_mean": 362.6,
+   "order_mean": 18.8
+  },
+  {
+   "group": "dev",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "s5_8",
+   "observed": 23,
+   "label_mean": 384.4,
+   "order_mean": 22.4
+  },
+  {
+   "group": "dev",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "adjacent",
+   "observed": 316,
+   "label_mean": 355.8,
+   "order_mean": 666
+  },
+  {
+   "group": "dev",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "distant",
+   "observed": 325,
+   "label_mean": 330.8,
+   "order_mean": 777.8
+  },
+  {
+   "group": "dev",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "s1",
+   "observed": 969,
+   "label_mean": 969.2,
+   "order_mean": 1932.6
+  },
+  {
+   "group": "dev",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "s2_4",
+   "observed": 3655,
+   "label_mean": 3776,
+   "order_mean": 5870
+  },
+  {
+   "group": "dev",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "s5_8",
+   "observed": 5783,
+   "label_mean": 6450.4,
+   "order_mean": 7266.8
+  },
+  {
+   "group": ">=920",
+   "kind": "opp",
+   "amount": "near",
+   "link": "none",
+   "span": "s1",
+   "observed": 1,
+   "label_mean": 3.2,
+   "order_mean": 275.6
+  },
+  {
+   "group": ">=920",
+   "kind": "opp",
+   "amount": "near",
+   "link": "none",
+   "span": "s2_4",
+   "observed": 4,
+   "label_mean": 7.2,
+   "order_mean": 256.6
+  },
+  {
+   "group": ">=920",
+   "kind": "opp",
+   "amount": "near",
+   "link": "none",
+   "span": "s5_8",
+   "observed": 1,
+   "label_mean": 8.4,
+   "order_mean": 85
+  },
+  {
+   "group": ">=920",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "adjacent",
+   "observed": 1,
+   "label_mean": 9.2,
+   "order_mean": 0.2
+  },
+  {
+   "group": ">=920",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "distant",
+   "observed": 2,
+   "label_mean": 52,
+   "order_mean": 0.6
+  },
+  {
+   "group": ">=920",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "s1",
+   "observed": 3,
+   "label_mean": 128.2,
+   "order_mean": 1.6
+  },
+  {
+   "group": ">=920",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "s2_4",
+   "observed": 19,
+   "label_mean": 376.4,
+   "order_mean": 7.2
+  },
+  {
+   "group": ">=920",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "s5_8",
+   "observed": 24,
+   "label_mean": 382.2,
+   "order_mean": 14.6
+  },
+  {
+   "group": ">=920",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "adjacent",
+   "observed": 94,
+   "label_mean": 95.4,
+   "order_mean": 198.2
+  },
+  {
+   "group": ">=920",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "distant",
+   "observed": 251,
+   "label_mean": 248.4,
+   "order_mean": 515.4
+  },
+  {
+   "group": ">=920",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "s1",
+   "observed": 860,
+   "label_mean": 854.6,
+   "order_mean": 1443
+  },
+  {
+   "group": ">=920",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "s2_4",
+   "observed": 3169,
+   "label_mean": 3382.8,
+   "order_mean": 4788.4
+  },
+  {
+   "group": ">=920",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "s5_8",
+   "observed": 4673,
+   "label_mean": 5703.4,
+   "order_mean": 5651.6
+  },
+  {
+   "group": "epoch<780",
+   "kind": "opp",
+   "amount": "near",
+   "link": "none",
+   "span": "s1",
+   "observed": 0,
+   "label_mean": 0.4,
+   "order_mean": 105.2
+  },
+  {
+   "group": "epoch<780",
+   "kind": "opp",
+   "amount": "near",
+   "link": "none",
+   "span": "s2_4",
+   "observed": 2,
+   "label_mean": 0.4,
+   "order_mean": 75.8
+  },
+  {
+   "group": "epoch<780",
+   "kind": "opp",
+   "amount": "near",
+   "link": "none",
+   "span": "s5_8",
+   "observed": 1,
+   "label_mean": 0,
+   "order_mean": 20.4
+  },
+  {
+   "group": "epoch<780",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "adjacent",
+   "observed": 0,
+   "label_mean": 114.2,
+   "order_mean": 1.4
+  },
+  {
+   "group": "epoch<780",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "distant",
+   "observed": 0,
+   "label_mean": 16.8,
+   "order_mean": 3.2
+  },
+  {
+   "group": "epoch<780",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "s1",
+   "observed": 2,
+   "label_mean": 56.6,
+   "order_mean": 4.2
+  },
+  {
+   "group": "epoch<780",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "s2_4",
+   "observed": 5,
+   "label_mean": 95.8,
+   "order_mean": 7.8
+  },
+  {
+   "group": "epoch<780",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "s5_8",
+   "observed": 1,
+   "label_mean": 117,
+   "order_mean": 11.6
+  },
+  {
+   "group": "epoch<780",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "adjacent",
+   "observed": 386,
+   "label_mean": 458.6,
+   "order_mean": 830.4
+  },
+  {
+   "group": "epoch<780",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "distant",
+   "observed": 203,
+   "label_mean": 203.8,
+   "order_mean": 559.2
+  },
+  {
+   "group": "epoch<780",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "s1",
+   "observed": 683,
+   "label_mean": 678.8,
+   "order_mean": 1404.6
+  },
+  {
+   "group": "epoch<780",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "s2_4",
+   "observed": 2268,
+   "label_mean": 2286.4,
+   "order_mean": 3621
+  },
+  {
+   "group": "epoch<780",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "s5_8",
+   "observed": 3635,
+   "label_mean": 3693,
+   "order_mean": 4406.6
+  },
+  {
+   "group": "780-919",
+   "kind": "opp",
+   "amount": "near",
+   "link": "none",
+   "span": "s1",
+   "observed": 0,
+   "label_mean": 1.4,
+   "order_mean": 183.6
+  },
+  {
+   "group": "780-919",
+   "kind": "opp",
+   "amount": "near",
+   "link": "none",
+   "span": "s2_4",
+   "observed": 5,
+   "label_mean": 2.2,
+   "order_mean": 262.2
+  },
+  {
+   "group": "780-919",
+   "kind": "opp",
+   "amount": "near",
+   "link": "none",
+   "span": "s5_8",
+   "observed": 3,
+   "label_mean": 1.2,
+   "order_mean": 116.2
+  },
+  {
+   "group": "780-919",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "adjacent",
+   "observed": 1,
+   "label_mean": 50.4,
+   "order_mean": 1
+  },
+  {
+   "group": "780-919",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "distant",
+   "observed": 0,
+   "label_mean": 9.8,
+   "order_mean": 2.6
+  },
+  {
+   "group": "780-919",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "s1",
+   "observed": 0,
+   "label_mean": 63.8,
+   "order_mean": 6.2
+  },
+  {
+   "group": "780-919",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "s2_4",
+   "observed": 5,
+   "label_mean": 290.6,
+   "order_mean": 19.2
+  },
+  {
+   "group": "780-919",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "s5_8",
+   "observed": 20,
+   "label_mean": 345,
+   "order_mean": 22.4
+  },
+  {
+   "group": "780-919",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "adjacent",
+   "observed": 162,
+   "label_mean": 166.4,
+   "order_mean": 306
+  },
+  {
+   "group": "780-919",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "distant",
+   "observed": 177,
+   "label_mean": 183.4,
+   "order_mean": 453.4
+  },
+  {
+   "group": "780-919",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "s1",
+   "observed": 479,
+   "label_mean": 497.4,
+   "order_mean": 976.2
+  },
+  {
+   "group": "780-919",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "s2_4",
+   "observed": 1875,
+   "label_mean": 1925.6,
+   "order_mean": 3278.8
+  },
+  {
+   "group": "780-919",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "s5_8",
+   "observed": 2995,
+   "label_mean": 3203.2,
+   "order_mean": 4227.6
+  },
+  {
+   "group": "holdout",
+   "kind": "opp",
+   "amount": "near",
+   "link": "none",
+   "span": "s1",
+   "observed": 0,
+   "label_mean": 2.2,
+   "order_mean": 289
+  },
+  {
+   "group": "holdout",
+   "kind": "opp",
+   "amount": "near",
+   "link": "none",
+   "span": "s2_4",
+   "observed": 10,
+   "label_mean": 5.8,
+   "order_mean": 293.4
+  },
+  {
+   "group": "holdout",
+   "kind": "opp",
+   "amount": "near",
+   "link": "none",
+   "span": "s5_8",
+   "observed": 4,
+   "label_mean": 6,
+   "order_mean": 106.2
+  },
+  {
+   "group": "holdout",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "adjacent",
+   "observed": 2,
+   "label_mean": 89.8,
+   "order_mean": 1.6
+  },
+  {
+   "group": "holdout",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "distant",
+   "observed": 2,
+   "label_mean": 36.4,
+   "order_mean": 4.6
+  },
+  {
+   "group": "holdout",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "s1",
+   "observed": 4,
+   "label_mean": 119.6,
+   "order_mean": 6.6
+  },
+  {
+   "group": "holdout",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "s2_4",
+   "observed": 19,
+   "label_mean": 400.2,
+   "order_mean": 15.4
+  },
+  {
+   "group": "holdout",
+   "kind": "victim",
+   "amount": "exact",
+   "link": "none",
+   "span": "s5_8",
+   "observed": 22,
+   "label_mean": 459.8,
+   "order_mean": 26.2
+  },
+  {
+   "group": "holdout",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "adjacent",
+   "observed": 326,
+   "label_mean": 364.6,
+   "order_mean": 668.6
+  },
+  {
+   "group": "holdout",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "distant",
+   "observed": 306,
+   "label_mean": 304.8,
+   "order_mean": 750.2
+  },
+  {
+   "group": "holdout",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "s1",
+   "observed": 1053,
+   "label_mean": 1061.6,
+   "order_mean": 1891.2
+  },
+  {
+   "group": "holdout",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "s2_4",
+   "observed": 3657,
+   "label_mean": 3818.8,
+   "order_mean": 5818.2
+  },
+  {
+   "group": "holdout",
+   "kind": "victim",
+   "amount": "near",
+   "link": "none",
+   "span": "s5_8",
+   "observed": 5520,
+   "label_mean": 6149.2,
+   "order_mean": 7019
+  }
+ ]
+}

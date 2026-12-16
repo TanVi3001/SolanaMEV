@@ -1,0 +1,26 @@
+{
+ "std": {
+  "set_hit1_strict_ties": 0.75,
+  "wallet_macro_hit1": 0.7351024548589977,
+  "ci": [
+   0.6291545952525869,
+   0.8350173970379388
+  ],
+  "n_wallets": 53,
+  "largest_wallet_sets": 100,
+  "largest_wallet_hit1": 0.99,
+  "hit1_without_largest": 0.5625
+ },
+ "hard": {
+  "set_hit1_strict_ties": 0.6577777777777778,
+  "wallet_macro_hit1": 0.6696975259763278,
+  "ci": [
+   0.5513356051590498,
+   0.7802256810969369
+  ],
+  "n_wallets": 52,
+  "largest_wallet_sets": 98,
+  "largest_wallet_hit1": 0.8367346938775511,
+  "hit1_without_largest": 0.5196850393700787
+ }
+}

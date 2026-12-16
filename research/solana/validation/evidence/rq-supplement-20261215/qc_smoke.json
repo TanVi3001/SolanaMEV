@@ -1,0 +1,28 @@
+{
+ "plan_sha256": "b5311512ba68248ce7bc7f459cc5959fb9d6c084e5468c95074dd9404f937e38",
+ "clusters": 3,
+ "passed": 3,
+ "failed": [],
+ "transactions": 54091,
+ "swap_rows": 67140,
+ "epochs": {
+  "742": {
+   "clusters": 1,
+   "passed": 1,
+   "transactions": 17425,
+   "swap_rows": 24041
+  },
+  "850": {
+   "clusters": 1,
+   "passed": 1,
+   "transactions": 14772,
+   "swap_rows": 17702
+  },
+  "919": {
+   "clusters": 1,
+   "passed": 1,
+   "transactions": 21894,
+   "swap_rows": 25397
+  }
+ }
+}
