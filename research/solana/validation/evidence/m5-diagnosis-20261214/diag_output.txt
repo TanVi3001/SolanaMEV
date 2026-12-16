@@ -1,0 +1,22 @@
+n 195560 pos 2855 prev 0.0146 epochs 1019 1064 programs [np.str_('Raydium')]
+ label 0 seqlen p10/50/90/99 [  1.   2.  10. 102.] len1 0.452 pooldeg p50/90 [0. 2.] no-pool 0.761
+ label 1 seqlen p10/50/90/99 [4.00000e+00 7.60000e+01 4.15200e+02 6.05752e+03] len1 0.012 pooldeg p50/90 [ 0. 12.] no-pool 0.719
+ seq feature std [8.51138193e+05 2.39700000e-01 1.83770000e+00 0.00000000e+00] unique fee vals 282458 failed mean 0.0
+ share wallets with constant fee 0.593
+temporal70                   train n=136892 pos=1363 (0.0100) | test n=43416 pos=529 (0.0122) | AUPRC seqlen 0.342 pooldeg 0.015 poolprior 0.012 random 0.012
+temporal75                   train n=146670 pos=1435 (0.0098) | test n=33436 pos=346 (0.0103) | AUPRC seqlen 0.335 pooldeg 0.015 poolprior 0.010 random 0.010
+lopo(seqlen>=q90=11)         train n=148336 pos=550 (0.0037) | test n=47224 pos=2305 (0.0488) | AUPRC seqlen 0.375 pooldeg 0.078 poolprior 0.090 random 0.049
+multiwallet(pooldeg>=3)      train n=155748 pos=1869 (0.0120) | test n=39812 pos=986 (0.0248) | AUPRC seqlen 0.214 pooldeg 0.119 poolprior 0.142 random 0.025
+P(label=1 | number of txs):
+  [1,2) n= 87226 pos rate=0.0004
+  [2,3) n= 37659 pos rate=0.0036
+  [3,5) n= 26957 pos rate=0.0058
+  [5,10) n= 20995 pos rate=0.0138
+  [10,30) n= 14139 pos rate=0.0336
+  [30,100) n=  5246 pos rate=0.0814
+  [100,300) n=  2204 pos rate=0.3485
+  [300,1e+09) n=  1134 pos rate=0.5026
+GBDT temporal70 length only     AUPRC 0.329
+GBDT temporal70 all 12 tab      AUPRC 0.232
+GBDT temporal70 all but length  AUPRC 0.080
+among wallets with >=10 txs: test prev 0.160, AUPRC length 0.377, GBDT non-length 0.210

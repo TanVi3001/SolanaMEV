@@ -1,0 +1,313 @@
+{
+ "criterion": "main class observed >= 10 and > 5.0 x max(label mean, order mean)",
+ "reps": 5,
+ "events_dirs": [
+  "data\\derived\\m5_v2\\events"
+ ],
+ "files": 546,
+ "sha256": {
+  "detection/m3_09_strict_round_trip.py": "4967c1274c5a1e130f96c041dddfbe9b1255c7a3832a80f48bb258ea086226e2",
+  "validation/evaluate_strict_rule.py": "1748a6b033c387e1460c62dcf7a10c9ef2f4b7386f420ba7f8eaeb53baa23530",
+  "validation/strict_controls_by_epoch.py": "e6f204cf420cae496a580233b70faf94ddc054c90145a1d1853c895af4b64792"
+ },
+ "pass_bands": [
+  "0-779",
+  "780-919"
+ ],
+ "table": [
+  {
+   "band": "0-779",
+   "ranges": 83,
+   "events": 542051,
+   "same_slot_adjacent": {
+    "observed": 244,
+    "label_mean": 15.4,
+    "order_mean": 19,
+    "label_max": 18,
+    "order_max": 21
+   },
+   "same_slot_distant": {
+    "observed": 27,
+    "label_mean": 1,
+    "order_mean": 21.2,
+    "label_max": 2,
+    "order_max": 26
+   },
+   "span_1": {
+    "observed": 78,
+    "label_mean": 4.4,
+    "order_mean": 37.6,
+    "label_max": 6,
+    "order_max": 46
+   },
+   "span_2_4": {
+    "observed": 161,
+    "label_mean": 13.4,
+    "order_mean": 117,
+    "label_max": 17,
+    "order_max": 125
+   },
+   "span_5_8": {
+    "observed": 246,
+    "label_mean": 31.2,
+    "order_mean": 139.8,
+    "label_max": 37,
+    "order_max": 148
+   },
+   "pass": true,
+   "ratio_to_control": 12.842105263157896
+  },
+  {
+   "band": "780-919",
+   "ranges": 231,
+   "events": 1426145,
+   "same_slot_adjacent": {
+    "observed": 65,
+    "label_mean": 4.8,
+    "order_mean": 11.2,
+    "label_max": 8,
+    "order_max": 17
+   },
+   "same_slot_distant": {
+    "observed": 21,
+    "label_mean": 1.6,
+    "order_mean": 26,
+    "label_max": 4,
+    "order_max": 31
+   },
+   "span_1": {
+    "observed": 88,
+    "label_mean": 2.8,
+    "order_mean": 53.4,
+    "label_max": 5,
+    "order_max": 65
+   },
+   "span_2_4": {
+    "observed": 398,
+    "label_mean": 20.4,
+    "order_mean": 208.4,
+    "label_max": 24,
+    "order_max": 227
+   },
+   "span_5_8": {
+    "observed": 625,
+    "label_mean": 27.2,
+    "order_mean": 249.6,
+    "label_max": 35,
+    "order_max": 286
+   },
+   "pass": true,
+   "ratio_to_control": 5.803571428571429
+  },
+  {
+   "band": "920-939",
+   "ranges": 28,
+   "events": 166955,
+   "same_slot_adjacent": {
+    "observed": 1,
+    "label_mean": 0,
+    "order_mean": 0.4,
+    "label_max": 0,
+    "order_max": 2
+   },
+   "same_slot_distant": {
+    "observed": 1,
+    "label_mean": 0,
+    "order_mean": 2.2,
+    "label_max": 0,
+    "order_max": 4
+   },
+   "span_1": {
+    "observed": 6,
+    "label_mean": 0.2,
+    "order_mean": 6.8,
+    "label_max": 1,
+    "order_max": 9
+   },
+   "span_2_4": {
+    "observed": 45,
+    "label_mean": 2.2,
+    "order_mean": 24.8,
+    "label_max": 3,
+    "order_max": 33
+   },
+   "span_5_8": {
+    "observed": 80,
+    "label_mean": 2.4,
+    "order_mean": 34.2,
+    "label_max": 5,
+    "order_max": 39
+   },
+   "pass": false,
+   "ratio_to_control": 2.5
+  },
+  {
+   "band": "940-963",
+   "ranges": 27,
+   "events": 182984,
+   "same_slot_adjacent": {
+    "observed": 3,
+    "label_mean": 0,
+    "order_mean": 2,
+    "label_max": 0,
+    "order_max": 3
+   },
+   "same_slot_distant": {
+    "observed": 6,
+    "label_mean": 0.4,
+    "order_mean": 9.6,
+    "label_max": 1,
+    "order_max": 13
+   },
+   "span_1": {
+    "observed": 21,
+    "label_mean": 3.4,
+    "order_mean": 20.4,
+    "label_max": 4,
+    "order_max": 26
+   },
+   "span_2_4": {
+    "observed": 156,
+    "label_mean": 10.8,
+    "order_mean": 64.2,
+    "label_max": 14,
+    "order_max": 80
+   },
+   "span_5_8": {
+    "observed": 352,
+    "label_mean": 16.6,
+    "order_mean": 80.2,
+    "label_max": 21,
+    "order_max": 88
+   },
+   "pass": false,
+   "ratio_to_control": 1.5
+  },
+  {
+   "band": "964-999",
+   "ranges": 41,
+   "events": 291778,
+   "same_slot_adjacent": {
+    "observed": 2,
+    "label_mean": 0.8,
+    "order_mean": 1.6,
+    "label_max": 1,
+    "order_max": 4
+   },
+   "same_slot_distant": {
+    "observed": 6,
+    "label_mean": 0.8,
+    "order_mean": 9.4,
+    "label_max": 2,
+    "order_max": 13
+   },
+   "span_1": {
+    "observed": 20,
+    "label_mean": 1.8,
+    "order_mean": 18.2,
+    "label_max": 4,
+    "order_max": 21
+   },
+   "span_2_4": {
+    "observed": 214,
+    "label_mean": 12.2,
+    "order_mean": 91.8,
+    "label_max": 17,
+    "order_max": 97
+   },
+   "span_5_8": {
+    "observed": 467,
+    "label_mean": 20,
+    "order_mean": 116.4,
+    "label_max": 26,
+    "order_max": 126
+   },
+   "pass": false,
+   "ratio_to_control": 1.25
+  },
+  {
+   "band": "1000-1039",
+   "ranges": 68,
+   "events": 520789,
+   "same_slot_adjacent": {
+    "observed": 6,
+    "label_mean": 1,
+    "order_mean": 4.4,
+    "label_max": 2,
+    "order_max": 5
+   },
+   "same_slot_distant": {
+    "observed": 34,
+    "label_mean": 1.2,
+    "order_mean": 17.8,
+    "label_max": 2,
+    "order_max": 27
+   },
+   "span_1": {
+    "observed": 97,
+    "label_mean": 4.6,
+    "order_mean": 42,
+    "label_max": 7,
+    "order_max": 49
+   },
+   "span_2_4": {
+    "observed": 331,
+    "label_mean": 14.4,
+    "order_mean": 149.4,
+    "label_max": 19,
+    "order_max": 168
+   },
+   "span_5_8": {
+    "observed": 635,
+    "label_mean": 22.2,
+    "order_mean": 184.4,
+    "label_max": 25,
+    "order_max": 215
+   },
+   "pass": false,
+   "ratio_to_control": 1.3636363636363635
+  },
+  {
+   "band": "1040-1084",
+   "ranges": 68,
+   "events": 317965,
+   "same_slot_adjacent": {
+    "observed": 2,
+    "label_mean": 0,
+    "order_mean": 2.8,
+    "label_max": 0,
+    "order_max": 6
+   },
+   "same_slot_distant": {
+    "observed": 13,
+    "label_mean": 0.2,
+    "order_mean": 7.4,
+    "label_max": 1,
+    "order_max": 11
+   },
+   "span_1": {
+    "observed": 39,
+    "label_mean": 2,
+    "order_mean": 12.8,
+    "label_max": 4,
+    "order_max": 17
+   },
+   "span_2_4": {
+    "observed": 139,
+    "label_mean": 6.8,
+    "order_mean": 47,
+    "label_max": 9,
+    "order_max": 60
+   },
+   "span_5_8": {
+    "observed": 208,
+    "label_mean": 8.8,
+    "order_mean": 57.6,
+    "label_max": 11,
+    "order_max": 64
+   },
+   "pass": false,
+   "ratio_to_control": 0.7142857142857143
+  }
+ ]
+}

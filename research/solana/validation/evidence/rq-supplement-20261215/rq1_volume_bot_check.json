@@ -1,0 +1,7522 @@
+[
+{
+"set": "main",
+"epoch": 1015,
+"wallet": "9asBCQqp2o5BicHWPJZJ1RBh8hKQR76rejKgkQkzNwPy",
+"entry": "26oRzzBZVhCfYegTcp4vnt3VjM6XkJ8cRWBjmeb5sKydLLxk4hUmwnJnfieniuszz1rjsn8xsqwCMocNTXQYfLRe",
+"bundle3": false,
+"fees": [
+31239,
+48699,
+86692
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 3.00000000201996,
+"profit": 0.042393696085952434,
+"profit_raw": 41974786,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 1015,
+"wallet": "kEFiAX3jo5NmemysQov342TZ9mGh6yp92GDRjhA8XDf",
+"entry": "5w2R1ABHggFQtf4aLMwP9HNnP61tcSkCiXYryfJKQ3riBkVTnk33J6NZ1SHhCihZAdw2SZzTeupzkKzjAc5fEWWs",
+"bundle3": false,
+"fees": [
+105000,
+233751,
+105000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.20698257072684315,
+"profit": 0.05866780746706353,
+"profit_raw": 111750889,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 1070,
+"wallet": "AoAiEdrd1VQQtuayXXvd6s313mww2s6RTZkgUjUgsfSz",
+"entry": "jgydAJVrPbpebcdBzENM2KkMAJvC9byaDwNyfVLtirHNpGb2VmYnoPQRA6B4hBTFvu98bK7ixft3hAyWD71rYpc",
+"bundle3": false,
+"fees": [
+5045,
+7000,
+5036
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.5942270041755462,
+"profit": 0.10362198312455602,
+"profit_raw": 23923,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "HorTzMJF4F4bVggh91zTvsMghucuNXvyVvLWd1eY1k1q",
+"entry": "2riWewsZoSgD7ah272DSJXDtfMZAZBvP4JtKmasMwQA8CDUEhBZEi9MBPW7GzLYf7333854ScyxLBtuQ36x6BnPt",
+"bundle3": true,
+"fees": [
+5000,
+1000000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.05536336319061102,
+"profit": 0.008037981034227258,
+"profit_raw": 213445086,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "5Yw22bjBi5JnGykFL7ZQ8jdTxHeLUaM4KDKTzepdpdnY",
+"entry": "3NpWEhMVXLF2wc2QQWmE538ginCEigNYmWJZ7VZYyD7U62gamhwc2PiiYW1XZbgFrfyNSuMoc7uH68Wtmk5AZ3Dt",
+"bundle3": true,
+"fees": [
+5000,
+65000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.6823447561744083,
+"profit": 0.010686090105205416,
+"profit_raw": 25355606,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "BRH3QLasguFf5A3igeSo8fwzR9rQoYFfVxCQZuJ5NaxB",
+"entry": "4xJU2JPw99Z2cCci2GYqKjo18kNyxVWaYX6QC7Vi8hYmB9PPwA9Y3BUxDuDp88aq7Qe9VLAAiuyLKUCbZto8h4nt",
+"bundle3": true,
+"fees": [
+5000,
+6005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.06544297702049003,
+"profit": 0.0046761118271578805,
+"profit_raw": 71453226,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "EccVPJQzATTVLXMbCLx8mhsis4P2QNRa5GKCmbLiC8zD",
+"entry": "3mWWd36e3UhujtxDGD1SyZXabX83Dj5sfQpJGSeMhwXmS9CboJirthf8qh9DC96YisE6SnRRmM7xg1aaK6CFRtmh",
+"bundle3": true,
+"fees": [
+5000,
+50005002,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.011860951496664836,
+"profit": 0.002495696453932644,
+"profit_raw": 210412837,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "3tJDwJk1JBXvd8goaiT349n7WSaJh4BXt22CzUxzoDFz",
+"entry": "3HxprXrkRs8KJ5EPBHofxRyVpKFmWbuCLYvyQiXziZP1wCUkyRabonDXEs4VKnn6BfDyD82YcGmoVUypPJMZq1yT",
+"bundle3": true,
+"fees": [
+5000,
+200011065,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.06599440784286169,
+"profit": 0.02286059220747488,
+"profit_raw": 2743503521,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "8E3iZR2YEjG1hcD6xwMSGHDbA1hFqP9S9P2N7DwQAUET",
+"entry": "4D1htQYh4fFxhngeZFop7xJX1fR4s2w5yhfDJ6AtzHCRXhYaZRy86BwGyavjDcRtGbkkGKu9u2M4Sy2AMLzhuJCe",
+"bundle3": true,
+"fees": [
+5000,
+3005000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.05213869498491689,
+"profit": 0.004727904404894636,
+"profit_raw": 108815253,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "4t9Vvtp93pMyTuWSLnS42p34JGHFCC3kHJbmk8CoybXW",
+"entry": "24VSezWJCBVjTyPgVVWpMkFsq2Gspd921xDJRmBKpmpGAQWRhPzwqg9LipmMphdbP9nG8Ay9HUYw6eJvVfsoxw6J",
+"bundle3": true,
+"fees": [
+5000,
+12584,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 4.1291552013962625e-05,
+"profit": 2.7855280988619186e-05,
+"profit_raw": 33730,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "ErcR4SM4utQeJLG9zoqH5VeTBiXQX2vvkK6cruk67hHw",
+"entry": "4CHkggXxmpjzATJ5NtM8LBy81AT7RkBwQFQKyEKx3eujzQDfvp5T3ktRw595TvTZ4gHQgSPtJzjN9XooYHWKvDL5",
+"bundle3": true,
+"fees": [
+5000,
+11203,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 6.0766838169400165e-05,
+"profit": 4.8508951573868764e-05,
+"profit_raw": 39914,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "BDRXUiuYmjEkgojQNnRD6hM5T3hdvM8N1EBasJuV1g9T",
+"entry": "r7LWrWv1ekTgdfsEotUh7famgEi7Qk8CrGuGhBRaDUpAxnTgQzvHzQusavqukFanxE355bMJH1Jxd6E5YTTg267",
+"bundle3": true,
+"fees": [
+5000,
+6005000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.14708750031412743,
+"profit": 0.023292086341649993,
+"profit_raw": 316710615,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "2XZoBsDwKa1DomB4pjk2YWCkWxNADB9PMpsR8fyE1HHbkSMYsdHh5CZCBaJBxKLPAqnQh376fbqKUPVCUUqGHggE",
+"bundle3": true,
+"fees": [
+5000,
+246283,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.0361571914127822,
+"profit": 0.0007901382598888049,
+"profit_raw": 6500135,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "47jkHkLVzAcSdvzc6yowyM8UmrfwU45ErP1mZrtHLVwDrZ1drcJzmvNo74Udq3FhTnpW5xE7d3dCmVvsTJUyzaXA",
+"bundle3": true,
+"fees": [
+5000,
+10005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.543212247723757,
+"profit": 0.224929130588124,
+"profit_raw": 1749046232,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "3K9DccyS41cjPdZLXNoKyerVDtXqsCacoLBMAf7iiLLH7gJm7heehBwcrF5r2hjBJAxvT361mHG1iNmRx58CwzPB",
+"bundle3": true,
+"fees": [
+5000,
+366921,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.06654528543084749,
+"profit": 0.00039084355254941186,
+"profit_raw": 5873347,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "5iSvzziQBbUBuzgzCdvMsJn6qyLRrKAUFC1s13bCbX6WBDD3dEnb9rJZGF93fPDFnRLwkuf5mnYFEddxfziXeggj",
+"bundle3": true,
+"fees": [
+5000,
+269315,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.6362569117860841,
+"profit": 0.02528638517439276,
+"profit_raw": 23845448,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "9ck7jExZE5Bh5DT4vggZxoBN8aRe4MNtFf6AzjRuz5Jj",
+"entry": "BtRzZXPVP5MQmyyMLdDVnLETewfHFaRZSPtK41qir3P4dGoH2bK96KPEV9tnVAfTeo3u511pXqB9DMUsPgQxec2",
+"bundle3": true,
+"fees": [
+5000,
+1005000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.07931559246588364,
+"profit": 0.005419523549995562,
+"profit_raw": 136657204,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "GzhY5gkEdYEBmPfqssGPAqDd1qbQQNXPF3NMFfUfz5Es",
+"entry": "39zSvDvJ4mTkbSPjSNTm31BJpfGbhnwqQ9MZpx5JJMzxTbWGXGuszxwRuTDJyYB1yWRmimFE6fdb3eq9v21JeS9M",
+"bundle3": true,
+"fees": [
+5000,
+55000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.20273608617852598,
+"profit": 0.01649897501461259,
+"profit_raw": 126995894,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "9qUrF84dYu3XWymsQtSsAh3jW8zkehuqFnFcXdXPQBWs",
+"entry": "32TTDSxAacTaR37Ym93wP7VoEDBH7q5PJWa1gQMV1o7FRLfhmQ3jBES41wbzet35qDKwaNi47hr43wTakHCHBd5e",
+"bundle3": true,
+"fees": [
+5000,
+668707,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 0.4504042914906694,
+"profit": 0.044083968793810546,
+"profit_raw": 48448838,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "GzhY5gkEdYEBmPfqssGPAqDd1qbQQNXPF3NMFfUfz5Es",
+"entry": "5g94pCPtstuTEGYHj6XanNgaFMN9zFUQ8dXxtpo1YBRwCgerUsX8AuN5HsptBLnBxZtToCHWSH5bDZD6ar33BJge",
+"bundle3": true,
+"fees": [
+5000,
+1007002,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.006602113965492324,
+"profit": 0.0012338076380125269,
+"profit_raw": 18220740,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "4D7UkZfkMk72L44aRgtTyZwRe26S9NBDe7fbU6Kupury3xgCPqT767yTNDSoguxDNNmv5MH3NcjVA672V1Hwa5kr",
+"bundle3": true,
+"fees": [
+5000,
+262857,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.2099892045971326,
+"profit": 0.041847682760181595,
+"profit_raw": 85727991,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "3KsnwGhswr425xUkCix2u7MY8AjiS28xX2wWEdrSWPvqxYr4pL82o5we6uGxzN7iomLo3nAWWQ68PToX3GLY4ZLv",
+"bundle3": true,
+"fees": [
+5000,
+289505,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 4.585880507159096,
+"profit": 0.041654098366306416,
+"profit_raw": 99914309,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "5v4qXWMU6XZN64cUr3p17UU7KEZtW9yAL1HdyfSBbYZy",
+"entry": "3pMd2fvsWK9PcJ1WfnbyfUUNj8C6vEK6CPbumxYSvfTVtfoarGcJumRGEZbBTuXHpzFYrkKv3ffK4wehw9mFJv7m",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.0247342805616668,
+"profit": 0.021839823760834463,
+"profit_raw": 42263025,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "5v4qXWMU6XZN64cUr3p17UU7KEZtW9yAL1HdyfSBbYZy",
+"entry": "3mWkGLfz8hXf9mEfj28FFvCYbwz7UXazbFbm7n1QJMmUdLydM5mafQAZtLqaxUToYmAde9TmdakxkNonzQjQsz6b",
+"bundle3": true,
+"fees": [
+5000,
+323577,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.7719501735686264,
+"profit": 0.018565480677072796,
+"profit_raw": 122769360,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "GJgFLVg1AXsgAgE71DCcZrHCuAX3zKJuf7CHundkQbPk",
+"entry": "2ZgPX5jKe3jpigXyGeC6E4ptmYQahXTMnTg87fDVKSZV69tKGYAmadhZrh8BHCBHo2PXiWrTeRfpSqhcqTn3tQEe",
+"bundle3": true,
+"fees": [
+5000,
+5005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.03205119544525374,
+"profit": 0.003011776605421843,
+"profit_raw": 46983842,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "GiqJBEJd1ZkZP2tcyBC25ZDAVAJZo5JXmKVMr5u4zz3u",
+"entry": "5p5cJopKhEpL19Mc2zBeiy3YBDj8aGNVtX7rqXz8i2h7eun5u7f8w7TVkrxxFs2XpKGvi6rhtWGpjzB9Sgbgfojf",
+"bundle3": true,
+"fees": [
+5000,
+10005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.13453116201008267,
+"profit": 0.011065571489141028,
+"profit_raw": 82252850,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "FTEYvDV5pcy8awBGmsbav5uz1ygnpWToArjDgPG9ny5j",
+"entry": "4y2gEDmmCSsJ9sKDggNS4x9134YpuvC8nd44xvWdy5zqxj1Rxz3fottBnJUMNzPC2ukqhjJmHVG9QYc2NHkYyRML",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.3082667626270257,
+"profit": 0.008819040371214884,
+"profit_raw": 28712002,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "EAeWh36yPMaZ3hvRNdW9WWkbNFLA6BjhbqQAj9aVGZBQ",
+"entry": "5t8ubPRjhwKK3GouxAXd61HDHyZNLN7WzzCvZQkYwnNsNKoY8r8n4FjcK43zGeCw1rBLEbZvHeFg58kK1gXYom1y",
+"bundle3": true,
+"fees": [
+5000,
+3005000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.03647097211127727,
+"profit": 0.00201195465166087,
+"profit_raw": 30892914,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "F1EegY5nf9ZoMuy3ZnNBd1sfk8DzrQjUsUbZLsbWbAL2",
+"entry": "3eAcsj92EqWgEewtrZuUxVehXVompbC9BAXSzkEKZLv5CVan8wWyF4tV1wCkzFQY3jNdBEzDN5jriqM7V7zpR1Yy",
+"bundle3": true,
+"fees": [
+5000,
+1005000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 1.2750069227457126,
+"profit": 0.05095911076131381,
+"profit_raw": 39967713,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "BpYTBNq4tWqn9WYPft4QXYARZS1sUCohHTDdc5RAwyyN",
+"entry": "5THkMPBm5Bxvu5BtaprcpXssF8NWJwLSNkYmBqYLwfaz6RuiSoKqMQW864QiqTvnKwEMccwRXrYgnKXpuL9wQnm2",
+"bundle3": false,
+"fees": [
+1466075,
+1466075,
+110000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.8,
+"profit": 0.0311603402,
+"profit_raw": 155801701,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "HzeUH6jcPVspNsYqCEcNqKKW9VB6TuK6SG58BXMFR2SP",
+"entry": "3B7iJay5yksX3ZZcXmRcVukAnKos7koZCiXJqa8gx9jeXNUs1Dwu5N6ZRhnfELieJuWrbkM3xLTuDUhKym1XoyTp",
+"bundle3": false,
+"fees": [
+110000,
+110000,
+110000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.0,
+"profit": 0.0156532428,
+"profit_raw": 78266214,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "G3maHAnUiBp7oXDeTA75paSGzbWYbisYgwDBtJTwgdwk",
+"entry": "5xfM7k9ezV37W9mCF7CwPmRwubX47q2Mpdcw4TKPZZmwDow1jLgXLR194ptDLdyD8RQg9z2tCuyU5Hgxpc4qdBDj",
+"bundle3": false,
+"fees": [
+1466075,
+943350,
+110000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.8,
+"profit": 0.0431779136,
+"profit_raw": 215889568,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "D3m6cLpTp58138c2uQHgpZrjBi9ghxLJfVECgDBgrMA7",
+"entry": "4RrWHzmr2oei7ZjioxwcY496KZwjNbvhm2kfPdyW63hW3E81XUP96QEWxYBZvF93yEH42Ln2j1vWszM5KX4yK7Vi",
+"bundle3": false,
+"fees": [
+943350,
+231316,
+75000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 1.75,
+"profit": 0.01986314275,
+"profit_raw": 79452571,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "JAzx1skkswbZqoMLebjHcH2kfNFoupRB813BHw9J3B19",
+"entry": "2kiQ7hpizYw5N9gnGmGyJmCP9TU5zfwqNxZ6g7EFS8sQo3GKv9Sju4c6TVqNM4XDytffW35ZirmX6JKCndwf86oi",
+"bundle3": true,
+"fees": [
+5000,
+4005000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.43667113127244267,
+"profit": 0.0024868072471224494,
+"profit_raw": 11275942,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "DqvYwqQGmhifpKXdijQBuLp2KMNGTy5i8mCh6pLt5HQc",
+"entry": "4ERQKiSzs1GFDqttC3A9DkBmMMtuBb341aWRmthon8uWwvzYpq4mJiTAL8ou8isXxKDr9BxQHTEkCLYHYWY6AUBY",
+"bundle3": true,
+"fees": [
+5000,
+2105000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 2.798090281196206,
+"profit": 0.01876981748104084,
+"profit_raw": 53128005,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "DUtRufQHGndaLqn3osZy1vqXf6TZv5gz5F1Q2wb9qXHv",
+"entry": "5XSKrfTLWGJWYTKubgwDGMah5vY3Kfbmb2BgX539u9A5j9pVF9hPnZp73EUaxS1TXWfHphHLzfTnKXoQU1SreHph",
+"bundle3": true,
+"fees": [
+5000,
+1005001,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.5887503741574862,
+"profit": 0.02745973746522208,
+"profit_raw": 233203567,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "CzXASxP6GjXhw6epNJYZMcx1sRMx8Gtgz7bq3rMgcnTW",
+"entry": "56YhjyNMT24MVV5m7gCnFe5WWHoibXNrtJa3QdWCvC37FsXPvCEXXxfT7a68tpRKDaFuf6LgzaXNbfJrkutq1JwG",
+"bundle3": true,
+"fees": [
+5000,
+941167,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 1.2747003604977423,
+"profit": 0.06907553046516138,
+"profit_raw": 2386440722,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "5cAU2WxGezqUVyTTuy5hePwLuPTAWyd3dZFb6CafgXuhG799Muci66tgLD5R2zRTZki64dAp246DExeNTwJmnYDH",
+"bundle3": true,
+"fees": [
+5000,
+122284,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.42457482156633414,
+"profit": 0.03836609749749192,
+"profit_raw": 38856336,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "B2fGSorC7JNESmZZyeqBhG7TQFzGEKBADQDTijsN3y1X",
+"entry": "GLYxaMpT3nBk33DxD3R2Bb3y5fH2T6xEz1gLxTE8F6GyvpuXmXBv17TUfc5k8nX8qhCdUuzbc9sCKS5HbPB8Rje",
+"bundle3": true,
+"fees": [
+5000,
+5005000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 0.5853053007632951,
+"profit": 8.482428808108565e-05,
+"profit_raw": 163202331,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "3fveAoNFPLN6GUEH4W52RgknG3DKyXNz9FrgqJXTwuoaFrgUXnDtQY7JqR3eXfQdWKSLhfp2bDGnFDPxEJEsnNcZ",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.2577347954404598,
+"profit": 0.016899759760421327,
+"profit_raw": 395305208,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "46Hnra52umjpvmUGDMkieyWTMJ3JcpgGoD9sxEUTv4638rSosLHzCV2QEMNfMnzwzRodbgF2jTLULGDF31ZjVASM",
+"bundle3": true,
+"fees": [
+5000,
+1015735,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.7480313020714826,
+"profit": 0.016944623627622692,
+"profit_raw": 197503122,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "5SLhLB9wJWabhx8E6S52rgyet5FB5prvCj8NwgiGLm4q",
+"entry": "qnF9Wj846UiN8hnS84qyvPy7S7dgpVWhCiHQsraWSNbYZJqtUqYS6aU5dyLXfLBueTK2jQkTZYKgoaCznqsTDeD",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.36264696781989314,
+"profit": 0.009751086780181993,
+"profit_raw": 25793840,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "9csrrQzC1mqgr2Zj4S7kjQYzcX4B5i7ZYNUurDqVG6KyS7wjXbV2KkhJthRrMEX3kRXo8HEmtk3d4Fj84iqdpJN",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.5671060210178359,
+"profit": 0.050408118783070825,
+"profit_raw": 176721125,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "DeHEaosv8UHaE4MFV2jMsY6xB5fDKi1qrJzrLQgPM3Zp",
+"entry": "DD82tDmjA2CLqnKSdZ7VGSR8hCojSawJvY6tAu4fgzVLSc6vP2RQAjAgX2CzPAKpu51igNvtNARb5qcQUnopdnf",
+"bundle3": true,
+"fees": [
+5000,
+6000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 0.19575814716896342,
+"profit": 0.019866049269535696,
+"profit_raw": 101482618,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "5UTAusE14xiKfGbandXhu8V4cFknKkYergV35WMsCXfm",
+"entry": "4FaCmUCxe421EncsfbGJHdkrR3EKgiecK4X68DmxzJ1Ftb2xf7gBsDuDeBa2NdGnZ22SPK8J8qJf7DUXkXTbywdg",
+"bundle3": true,
+"fees": [
+5000,
+324186,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.4855470482886003,
+"profit": 0.014663900982402235,
+"profit_raw": 80175147,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "64PNvXv3T4PXERpM48JXzwdHcocPMrGX39ypyXcLNUMN",
+"entry": "5MkKsDU2bJrBuVsWSqayH7zqD6dmn3D3CLprkNu1k3rHeTQmA9W1g6rBxyxcRnuGW3x8tDWSDd9z3HJXRiNo1rgG",
+"bundle3": true,
+"fees": [
+5000,
+9550,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 0.03635692024891402,
+"profit": 0.026840859942963265,
+"profit_raw": 36913,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "8mTkkuEMF3FDa4V3rUKNZVLVWJNA8B8NFpjdhs9TpfZH",
+"entry": "N8HD41nKZZLrJ2SL3shsKjn12YDXXVWbNA5ovbG2JGpEbBkdWicH5nfSo978WfeQo3fki4h11yoW9mkT22geZLh",
+"bundle3": true,
+"fees": [
+5000,
+5000000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.014915951281321045,
+"profit": 0.003863139144030086,
+"profit_raw": 128201939,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "4BnEfpE6aNkdkfQHJspJXsrMA8h4VBrFgpoTkVr4H41xL6diMZUmDcsDMyngF1S8smbqMi6cuDnc4tpDo8QwLDkd",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.0805821771990545,
+"profit": 0.002056157689836098,
+"profit_raw": 64965454,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "4K7Ue1GBufJ2i9SPDLs2acXB5PQXzxqYyuH52BxtqpDXKDJ7EYG8L5C5RtCZet5yoVoY4hhNH11b5Bey2xAe3xyU",
+"bundle3": true,
+"fees": [
+5000,
+3005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.39546065066415026,
+"profit": 0.10387856246856579,
+"profit_raw": 1313386835,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "3UZ2tnELnkD2QzhDW7kbdpU3Z6YCM7empG3Q7caPiU3K7yyUtCfeZzBVUCGrTByJqKuS9oosrnFwZLSPicavqf5J",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.8240293259913885,
+"profit": 0.0331580774451744,
+"profit_raw": 33404239,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "5Mh5yBZ1VJ9M9i2wLQ2rgZHyh2Ece4PzmyMhUgpP8ozMtmLw4U8xVwz3xXuWQrmBRzPd6MfTv2xiEn1AsfSaRjmu",
+"bundle3": true,
+"fees": [
+5000,
+905000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.09339239628838367,
+"profit": 0.002170374774580362,
+"profit_raw": 13422004,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "3WGF3f8WAu5b3kKK2mfCeYKUkW11oaa2ma76mwbhT3Ceskk6u2rjWCLTKonA1LPTCiGgXyWWH3kbHeKwcgzXNDnW",
+"bundle3": true,
+"fees": [
+5000,
+905000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.20982944321033814,
+"profit": 0.010287699612234337,
+"profit_raw": 45404124,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "3GuJSorrjVcC5GAnwVgtsx4kX3jZzQyaAy2nNakS18sfLmxoGM6psrPbc2BJhbtSgsHLcoQLvaKRuKWmbGmN13UK",
+"bundle3": true,
+"fees": [
+5000,
+143254,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.912402721913149,
+"profit": 0.004138136979232108,
+"profit_raw": 22484385,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "AtTjQKXo1CYTa2MuxPARtr382ZyhPU5YX4wMMpvaa1oy",
+"entry": "5G6G6F5Pfny7kB4uPFjfEDvsomhQmrWzb5NEzQ32cm9NNUNPDAfXqQdJWzXMu37cRUAFpT2UKRMhY5Y1Q3z5Yi7h",
+"bundle3": true,
+"fees": [
+5000,
+2005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.04802721931051047,
+"profit": 0.0047084897892123246,
+"profit_raw": 98037943,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "JBtSLDLEatZA3MpzEc1vhW3fRKRDNpi3fT3rWS4n2NRx",
+"entry": "5iDGRqPeSgVbaKkF2rTX8mdx8dZiWBGt7aCJoaC5xwC9vW3bdtmp9WTMd4sFQ6QWZQi7RjDt2UHa1aGjz9BmCfBz",
+"bundle3": true,
+"fees": [
+5000,
+17600,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.001834507197799061,
+"profit": 0.0013120395478658884,
+"profit_raw": 35760,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "DQ97nu7t7fbhAtZUyam8EzNsxUzw5bgEE5seBfevPwRK",
+"entry": "48SE7wc6ptDcsioV4mkAnDMMeX93q85MurZZvonxae2uApMT1HuRVRvDStKpA55KP6fY7M4YVx4fcEn5Npw8x7UB",
+"bundle3": true,
+"fees": [
+8334,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.09483699250930475,
+"profit": 0.006614584359592522,
+"profit_raw": 24315698,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "DQ97nu7t7fbhAtZUyam8EzNsxUzw5bgEE5seBfevPwRK",
+"entry": "2ea5eacn6adTcZ5mmmxfXiX87AGLdUnuvMsvWnErKT5G4PSVhtBtWrzBFjPyhWy3NrZiXFxCtUtEgBJmxTQaHdER",
+"bundle3": false,
+"fees": [
+8334,
+305001,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.26040963633242575,
+"profit": 0.020284903650591254,
+"profit_raw": 134901691,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "DQ97nu7t7fbhAtZUyam8EzNsxUzw5bgEE5seBfevPwRK",
+"entry": "4e3z1dpyv25dBCdtFbtJrsceVAfHr5ziv6Dko8ggkuyr1yJWr6iCy7YWUbYH8T1JHuy2mSwpAjzwqfEepLiZkkFw",
+"bundle3": false,
+"fees": [
+8334,
+153850,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 2.38788597268281,
+"profit": 0.023938838352870393,
+"profit_raw": 15903847,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "DQ97nu7t7fbhAtZUyam8EzNsxUzw5bgEE5seBfevPwRK",
+"entry": "4dAZYWhGA4Kx5wCocB2BVp6dvNqcXj6TN1kNmpdjR1rQmN3qZij1aXugaFdGvmEGfFhHkjBCQX3roe1fkWsMCnb6",
+"bundle3": false,
+"fees": [
+8334,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.7958863469165174,
+"profit": 0.015128263595072857,
+"profit_raw": 37443352,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "C4mGhQ5TfNAGFKLWEWVUfozT8wtupfCVhv8BpmWsV8HJ",
+"entry": "4S9qeA1RGwyYZgpVUYWJs9GFnXyg6ZahY4whfc6Kr7rKocSNkeux6A4ApMuFV85DUHcnjYPX67VKxfdWPhqzHdq5",
+"bundle3": false,
+"fees": [
+110417,
+75000,
+110417
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.0132450331125828,
+"profit": 0.027935462582781456,
+"profit_raw": 84365097,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "AsVekBUgesJKRpbVCThFpq7WZMpPsVjFETbk2qAoqo1XP9ftbgcVgnGQbyRpaERTZ5XgfaTALoSVE8JLj5fYCu2",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.6779587736545302,
+"profit": 0.05707402525976852,
+"profit_raw": 298928629,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "4YywdpLkzKCwCf8chUGbSM9oAHzagEEeTnjXatuM2NHhMijDSBayXUVv6LT9DHkeHer7tk9KVfp9TNoAXHbSdunU",
+"bundle3": true,
+"fees": [
+5000,
+261408,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.915154422702609,
+"profit": 0.04163822533815106,
+"profit_raw": 31127170,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "4gjm1oZ6yuJHtKAt15uTduW4WR87grd6qRzE3zvxUnSUxSaCimUTmoMBEscsJtZfeb7tyyosT4NkrPjzCozyf8gi",
+"bundle3": true,
+"fees": [
+5000,
+167341,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.47566568886254046,
+"profit": 0.006973990633647346,
+"profit_raw": 8940507,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "2zDJcYXaPXUXkHJFB3aEaR1qBpG4TaxkZSJYg6v19WRXZEhC8WKqjPuEZ8PWWsdArqzjfxKtpmQPj1mXeStZKfKi",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.9501434156331053,
+"profit": 0.00911865809965916,
+"profit_raw": 26306343,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "5MHn1bykuuADzx8wTthNbKzY2r2TkPRmjQWvYb8QVY9rtwtS3Jv3QjXSRpFDL5FUvpiW5sV5EijbpyeQPTZnx9Ny",
+"bundle3": true,
+"fees": [
+5000,
+180960,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 2.093234923299879,
+"profit": 0.04891115964384503,
+"profit_raw": 23952991,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "GarWUNUsUuGta5ooYacgKYdTDjrgKyDthmmAfMTLQf47",
+"entry": "224wDN7aQACUk1bVKMdZPrBBydXVpo5ypvgU5DNAWSUMcPAaRm8oy4qqgJChHyq2wzsu3tNtgUug8mbAC2Hkz6P4",
+"bundle3": false,
+"fees": [
+63500,
+63500,
+63500
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.0,
+"profit": 0.0039070653333333335,
+"profit_raw": 5860598,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "3m2V6xEq85ffQdbDYze3kpaAEUfqXKqaiWrxEg5Etbsz",
+"entry": "4x5o2qGUnSMjeMQXgGJrQdA3BrKMffH5uHm2zjSnwc6xwgbr4TnkDYCReQA2PafhK6P3acX9K1PgrkJB9qZpjFxZ",
+"bundle3": true,
+"fees": [
+5000,
+150442,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 3.8222689241515906,
+"profit": 0.04176610043668283,
+"profit_raw": 40086407,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "JHYHRSQjQzGF2Vyhc1hjLUDuXLaamVUq9ksPMpbQfmY7TAwKYQmJ7o8AZpniESzKPsHwFRPRGtCB6MmffGb1YCi",
+"bundle3": true,
+"fees": [
+5000,
+110783,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.06376789743839954,
+"profit": 0.0025606232356710276,
+"profit_raw": 23888427,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "58b71TjazEis4u5zQWvUkiMRbHwtVWYw3LExq7oasTUeq9qqAJoCxSBVYyFW2rw9RT66SSaa4dTrATCtviMu5Bsr",
+"bundle3": true,
+"fees": [
+5000,
+6005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.9546376582236741,
+"profit": 0.023091353551110007,
+"profit_raw": 36282908,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "Vaq8yoqQe2oWAnj1WU7XxfXF2BtehTWS1MJJuj3nkA5QkKJ4EocwoWaNdNnHvNX6xPLzg3XV4i1JChfFyBe7mUw",
+"bundle3": true,
+"fees": [
+5000,
+80001,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.366872152855372,
+"profit": 0.011562562723766573,
+"profit_raw": 22565990,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "EDrRGdV9agoKLSFJ4NLHkhTALNGBrLbeXNxPExN5H41z",
+"entry": "5zi31HPknCYkyAVWcs3FUF29i7dWsQFnUHuy6xXZyWu9haYEbwBZdmveJiAF8Wg3oeE832uCFwsfHqZGusR5FCjC",
+"bundle3": false,
+"fees": [
+110000,
+110000,
+184025
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.75,
+"profit": 0.0157017905,
+"profit_raw": 31403581,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "FrYHezVCeqC1nphAwhYvQMFjhme933umjcEtHYFNbrwp",
+"entry": "4o4FuBvo37BNYvyfcbfQwaJKpEyJBWwT3UJhEqu8DWJ3VGDegKZ1W2RgZDeLY7y8U4UHgs9j34jCeYhxazETTTpo",
+"bundle3": true,
+"fees": [
+5000,
+83627,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 4.117334331876201,
+"profit": 0.00016730851890600613,
+"profit_raw": 124463738,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "2KgiqLkpNQcGsBu5w9MnvLKeFvJ6Q7YBZpVR3nSG8zVh",
+"entry": "2kcXRwRMRTaf7Q8zCrNgLMdBo6RKzcdGGJRusw1utGhdpANCG1WFoip43UJtW1vVDxihrnZRx7M57wPvXhapkbTU",
+"bundle3": true,
+"fees": [
+5000,
+80001,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.22655264951893234,
+"profit": 0.020001590589250353,
+"profit_raw": 43768142,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "54hvefHKnuxfKR8mJ5GsYHZUiy52ziuurKhT1UzSjVJm",
+"entry": "4hZVnzbA5rHLmBK58rvqjeXLUZnjZHd1M9nAb3vDgdDSR3oy9LmeNqJvXJjSRWUMfgBNF8K7cAdLTHxrDS1tFQUG",
+"bundle3": true,
+"fees": [
+5000,
+17500,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 19.025875190258752,
+"profit": 12.472222222222221,
+"profit_raw": 32777,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "GPSMu3RjrVHkto53AK6rLc8MSaZzWHJPsd9kYS8NVSru",
+"entry": "5z3pLYbovnZXb2zbwZtVDZZtFE93UMRbe4u2f27QiYsMsRTobnuXqbKykGMR8C5tP2jLZJYhJQ88bCNNjiCBHZ6a",
+"bundle3": true,
+"fees": [
+5000,
+80001,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.2710593867269857,
+"profit": 0.003077391485692015,
+"profit_raw": 21994457,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "5te1vQVB8io7ariws9XJyjjScpCViNpbG8gUzthZanGK",
+"entry": "4Gd6NeTUiru1sniCHv5MKpg6D4jFSTifC35HY72iFavVvY9WvmXBdNfrgvgBSm7QWQRCm6wrjLJZyNc6sYN7wK8v",
+"bundle3": true,
+"fees": [
+5000,
+226000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 0.07261761847822527,
+"profit": 0.011267041942062843,
+"profit_raw": 172187006,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "GfEWv3fprDTZxNJcQ48B2EM1PSRuHuYTqAGus8XomtSj",
+"entry": "ijrtvAq3b3SPVg97cupRa5EUjPReJp4CvA2BqoCjYRJE32YzoTj5WY9v3uSvErhJBK6dn8ZtG8KLpvNyWbDFCA7",
+"bundle3": true,
+"fees": [
+5000,
+226000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.05638383971231927,
+"profit": 0.007956009477733273,
+"profit_raw": 122439189,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "5DVNor63im3ztJDU8uRYb5XLBytw5oY1fSpB9DSsePrAwNfGprESe8163Pvn6RGBWFq5Gv4PY5NgWh94h7jTqDoC",
+"bundle3": true,
+"fees": [
+5000,
+407751,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.13688980990871769,
+"profit": 0.020256882271586747,
+"profit_raw": 295958951,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "5V8JbwqiJGSSCXWCzf45vEdynSbEwTjrap8uLoe31EZjvhvyY2pUnstLdo68ifzjFrSMGJyQayP3nGmvFoJTsAUN",
+"bundle3": true,
+"fees": [
+5000,
+1160000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.5565624366464494,
+"profit": 0.03834732224037387,
+"profit_raw": 73907711,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "FwLHNRUUpS7kZfMdga4caEYzBMCn5v229uah93iFZ3r9JbQ2P9dkC5Taka5K4FVkxEXswrZ9nmzLRF7B5bGwznn",
+"bundle3": true,
+"fees": [
+5000,
+6005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.08761692516996336,
+"profit": 0.007971456280781825,
+"profit_raw": 90980781,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "3tB52pEnA9knry3uJpWBDXkFJiBAYTDr1W2V2fA5tf6ZbQBFzxFTySN8vqJ6mBo4mtWy85x3UZqPQ6kxYQmogsnM",
+"bundle3": true,
+"fees": [
+5000,
+15877,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.1848677204810718,
+"profit": 0.006507144126815258,
+"profit_raw": 29874656,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "4oCq4VGT4doJauU9Kj5oDDZkN7FuDnCNpH8hWhQ3NA7KDHPTjchXe4UfJDHNSauAU16t7bSXbze3Rb6RtCVS8ST",
+"bundle3": true,
+"fees": [
+5000,
+505001,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.02531060533240077,
+"profit": 0.0013672603220719756,
+"profit_raw": 27009633,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "bJiAdQA8Y43MSFpWRQrM1xXpom865ZUkYYHwwztte4bWVNvS15Gc2KG7WFA7sf1rygHs6gcDnsUqD5FQhbpN8Ec",
+"bundle3": true,
+"fees": [
+5000,
+27804,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.2298555023217037,
+"profit": 0.0048329437065032675,
+"profit_raw": 54633425,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "4ov2Z94LcrDZqqZMiHE4eB3Q9TNW7Hhbi5giKqKJhCNpZkDyAGK9ZDTqwPDuSYGHTkqZKkWPfw9DXwcdC6G3hjWF",
+"bundle3": true,
+"fees": [
+5000,
+317105,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.12926909322119792,
+"profit": 0.012803223361034817,
+"profit_raw": 49521595,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "4z7iTWWh6oLBcWu3DTfTcjEwejgjQSoLsBHccZUqguhjRaDFjeTFBZbhKNk7VFnqsjtwzePsvADVCkXefJpvf95b",
+"bundle3": true,
+"fees": [
+5000,
+27673,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 4.77556140073128,
+"profit": 0.10863516797579967,
+"profit_raw": 45496292,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "GHPCChGqtKf4sFaN1wPPCapcweKXBBngB3hF7D6nT29e",
+"entry": "8oeAD8vRND21imxi1dMdqu8js48jtgsFL8Cmd3yaWmHAzGurJpcuxwDDdA5i134iW8JxS12hui9RCz3tmm97L9a",
+"bundle3": false,
+"fees": [
+10000,
+5000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.05776991330529191,
+"profit": 0.0010238142903225421,
+"profit_raw": 3544455,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "AMcYPbAH8nFx7xNeVGhZXNJET2Kq4x9eDSBMxzqH6md4",
+"entry": "3XoWB9fXLrcpj56tJrp98fb8afoqjDXx56x6gfMUs96DWVEGBp5eoMbbffj9MyXaSvBsHCLwoTshdzsNzmR6i1DV",
+"bundle3": true,
+"fees": [
+5000,
+122284,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.5487773017176352,
+"profit": 0.041002587557233273,
+"profit_raw": 44829756,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "GHPCChGqtKf4sFaN1wPPCapcweKXBBngB3hF7D6nT29e",
+"entry": "2GwqJraoknJFuu3b8heDxfA1Nq7ELH1ELUnwKCdgmKDUHdGvi9CJfJoyjggmAs7ewL8MSrTi6DK5J1GZPJ3aVV1k",
+"bundle3": false,
+"fees": [
+10000,
+23334,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.8800511174681084,
+"profit": 0.003292984326513815,
+"profit_raw": 621990,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "GHPCChGqtKf4sFaN1wPPCapcweKXBBngB3hF7D6nT29e",
+"entry": "3NVubfJzyf9JcjNcBaHvQEia4JMTvbxoK683KYztfwCC51NRinTPcWbT5xgN65AoMJqovwnJxd9t9WxzjaS7aypR",
+"bundle3": false,
+"fees": [
+10000,
+1005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.7116912637347905,
+"profit": 0.045067415976025677,
+"profit_raw": 78987520,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "GHPCChGqtKf4sFaN1wPPCapcweKXBBngB3hF7D6nT29e",
+"entry": "3dTkV4N3wfNiyY8ydz1tpGVvGvLHixRapk7vtHkUBCtsQcjkjBfaX8yqUwtNSu1vZi4UeLeYVMg1KkNwf5VgV8Hc",
+"bundle3": false,
+"fees": [
+10000,
+7437,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.17385768062421406,
+"profit": 0.001358930492666404,
+"profit_raw": 4986824,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "GHPCChGqtKf4sFaN1wPPCapcweKXBBngB3hF7D6nT29e",
+"entry": "TR81NTQNTcRPjWRozpciqBhpS32zj7JRt5gwRynLQ2n3Px5EnxNUff9qEkoTXs1Sd4Yo4rScXhsxJZUBQjAANvW",
+"bundle3": false,
+"fees": [
+10000,
+25908,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.292070362849572,
+"profit": 0.007918972935381066,
+"profit_raw": 5510496,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "9wvbSaoMLiAWxHLVa4Hjf3axnatC5owm8gFfGgNv55VT",
+"entry": "5vGpVvtA5C6FkeRLLptHwzkCqku1nSyQP94KANUWpdUAzrsdyFTMdoN1R1RALniKEQCPhJtHj8La1MZc5B13wBxW",
+"bundle3": true,
+"fees": [
+5000,
+20572,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.25746779549582977,
+"profit": 4.025482434502889e-05,
+"profit_raw": 20684716,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "4m86JGJB9vqtkgSiuQ8FYViPuDHRZLjZwvi114EcZu3j",
+"entry": "4CSSaEuM1Jd9nJGpGLsmPbbwgfLNSopuiWoWtMtgGZmJQ4rN9PFpi3yCJg6rmydNxRzS3pbKN2NYBcDTXjCW5jwK",
+"bundle3": true,
+"fees": [
+5000,
+30234,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 0.14260910356917852,
+"profit": 0.007051596752326687,
+"profit_raw": 950695370,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "7RtZpBQCBAQ8kSxafQFMwa61zvNSQdXRsiT9z9THmxvj",
+"entry": "2eJM9MDdhBh5Jj6W1fEVnNUTNGd4kVd4NktmuKepDYGaUXUqigRr7Fs35Srfj8MxN96Mqcb6KT9k5mLGqBgnDGiQ",
+"bundle3": true,
+"fees": [
+5000,
+2005001,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.09169799348083514,
+"profit": 0.002502077702253987,
+"profit_raw": 24011740,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "G1eGHux7i68SMBww61BFa2MQ8jt8SiQKQujCqBhFr7ds",
+"entry": "45eTffrhgqPGQteFn6rb8vNDqh9crYAacRaKnmfceQ8ua6tkXSSK9fWkY9wwe7tzt58CHroCvb7JP5t6dbhG599G",
+"bundle3": true,
+"fees": [
+5000,
+1005001,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.6341678511067185,
+"profit": 0.011305363551778963,
+"profit_raw": 17827084,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "BKJCoF4cFTrBhw1pk97r3Qsng4yot3gJg8qWpLASNJb",
+"entry": "Uy2VgYQBhT7w4ZuiMMbpmyi9KM6a8RHNDNEwzoY1mcpJwqNAPz8ZBzieZvg3SMjzXQjTv65asjmmUAc7E9YXPPL",
+"bundle3": true,
+"fees": [
+5000,
+25001,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.01307234888881312,
+"profit": 0.0021892268893461053,
+"profit_raw": 66988019,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 752,
+"wallet": "9rdVnLgw5wcDapPDubxvPH8uV3j1VEnuvnbtNtCc7TsE",
+"entry": "5YnQBagFoJ2GDgK5mGwF7YX3SMua63ztTkMRgHV4aJFcJvy9uCyTsmjB4Apcp2sR9d8dXKwK6VpfTo5CkTCNX3bf",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": true,
+"size": 4.4249612924941095,
+"profit": 0.003867907101985863,
+"profit_raw": 2872888,
+"venue": "AMM v4",
+"susp": true
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "5TPpA7d7bWJuyxknFGWF1EGcGZkBhvKkAefNxcXcSVru",
+"entry": "27kYrz5aYn1j62fvLMRCRa5QGCARG3VddCHMwwvhKLLzBxdHw1pBBSCLu3aNmeQ1kGjvxeFQU3kupb5HhAHM73wS",
+"bundle3": true,
+"fees": [
+5000,
+129975,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 8.47008663420152,
+"profit": 0.00016893662506625425,
+"profit_raw": 25452894,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "Cgf2xi66rxKMQJYwcSajdxDkDX2kfUSNw2CrgFWTSSq",
+"entry": "62qpweHCAq2Px7PkP3NKVtPcbCrczPXC2DkpP9gNVuVHbehUXZr3vBsxSTj5ZpECHYQWttXrM9bPvxQ5tWQScbEn",
+"bundle3": true,
+"fees": [
+5000,
+2126791,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.012225250313018118,
+"profit": 0.002777163859014385,
+"profit_raw": 65012391,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "CHpTicvMjk9Jx7PHCRoYYGiHRXWLe3awwjMagFZdbUdG",
+"entry": "qDZHYGRHASVefcdmqa3bs6Jd1CqgJuVjp6EWd5RPFTu6o3XY8KjvACzY5FkX8xCFauciGxn7S36KkXYjNVvjqpA",
+"bundle3": true,
+"fees": [
+5000,
+1005000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.9101012028253631,
+"profit": 0.025335816482382246,
+"profit_raw": 137800380,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "BFBWYMjpCEkSSLaE61W2xzUQTyyHmdRQpU1NvQV6FxPr",
+"entry": "2PzgbmaPd1Xf4hSPJLnuWban2a6yabX4NcKdWv9S61yh3Gjj1GFo4sgxvLUqk46QGkUVHSXRqydK4jBxbjb4UhFU",
+"bundle3": true,
+"fees": [
+5000,
+132819,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.07153089987209879,
+"profit": 0.001659654816599566,
+"profit_raw": 23004712,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "93JfU1wiPWCLPKWK8EMJiwem1AJN9iBfdLBXx5DoHEZE",
+"entry": "5QffLu1NZDWRP1jy44MH2fsk6d2LiWGtRAuMGYji9Ebmq4you41qA72DtyoF4irz2m53ZA4AG9WK6k2yw9v4Lxgo",
+"bundle3": true,
+"fees": [
+5000,
+6005000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.0297140924673404,
+"profit": 0.0021442700967476327,
+"profit_raw": 68555235,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "Ch3T93fwgMQi8Vpiv9Rv8zJudivQfARbxLhiLDwpmbhF",
+"entry": "2YSS8LdFTxQAGQiUyb1chFEWktfRpbGMxPykMZCxkEnJ4YfrsH1GS9QaXdc2VTC9PtLWRMYf9RXJSt7soS26d58H",
+"bundle3": true,
+"fees": [
+5000,
+97883,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.1537151330748425,
+"profit": 0.004534377519234932,
+"profit_raw": 29247838,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "GfEWv3fprDTZxNJcQ48B2EM1PSRuHuYTqAGus8XomtSj",
+"entry": "3Pi7LxCWRYyWvoUzZtNnvmK2dC2QWzbjJExnugrySDbTY45nwpZJ3owLsHDdRDwhatHhHDUujW7WBhs4QzgdqZ3n",
+"bundle3": true,
+"fees": [
+5000,
+102993,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.1892352194344417,
+"profit": 0.018902143993944572,
+"profit_raw": 99037990,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 775,
+"wallet": "FyenZLQDoQv8DDkZKA12Ko6AoCJoNL44pv173Bc5S4w4",
+"entry": "2zUPF3P87r16pdPKReeftohF5QngKu9KCv75G8xBsBhgu4eBMmHhyeiqAmiFMNmGp3hoFzuCx6foKoDezcA8aFaU",
+"bundle3": true,
+"fees": [
+5000,
+5020,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 100.0548507326737,
+"profit": 0.003969358188332713,
+"profit_raw": 19828,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 775,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "g9Xpaw5AZ9DbtjTP8KFwhpEh8fE92ahTSLm4muZYEvsgfstgrKDzrMJWytcEZFpgmJ22iNkbvGzkcsdzsTeeySm",
+"bundle3": true,
+"fees": [
+5000,
+17000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.04096071150813144,
+"profit": 0.01309165405375507,
+"profit_raw": 539049148,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 775,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "5SQXh9436X7SJz45g7kAVk5AWzq2B1JyE3Qu2LgkB8x8r1JwXvxSDdRrznw9pw8bMhXXu47SGJSZSDFV5DTzGfiy",
+"bundle3": true,
+"fees": [
+5000,
+545000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.0272243030649654,
+"profit": 0.004760240078966203,
+"profit_raw": 135218528,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 775,
+"wallet": "6uPqSzGFJBNiR8r4niAW75yo6qisoeWYtvMRCtMd2jFx",
+"entry": "cKgAF1LzEH7gQWaqLLSSfsu1VxqnjiaTn1whxyi31aLWrraoGxQCL5YkeM6AS6HP1rrEvNhUPCsg2L2fH4J4jb3",
+"bundle3": true,
+"fees": [
+5000,
+2005000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 0.13685249069598665,
+"profit": 0.0067218127841744656,
+"profit_raw": 146540837,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 775,
+"wallet": "54QwgJSDURarKYC1Vp2Br8587mLu4V2EJCVt2e5uCC4A",
+"entry": "2qVHzERxZ1mc1v81bz3nimBjAqvcvUm3dpjfK7JKsre4XHC1kLXTGs4rx1cE9xMfEx8dodDfU3kvQ1YnUf3y9peC",
+"bundle3": true,
+"fees": [
+5000,
+15000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.051689105163982056,
+"profit": 0.002444247493792241,
+"profit_raw": 15590749,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 775,
+"wallet": "FPQCekRKmRwUPe2t9gRE3CT6QMJWtkYDw7AgoWscLB9T",
+"entry": "5gRYUAVMZr5kuNxrH7pUh3F5LXQoz9XBHJwRVQFMmEFAnCaik9uAmZH6yPS1D2LzPsLrBdaZRGXJE7PKVLAEScqa",
+"bundle3": true,
+"fees": [
+5000,
+505000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 0.3792674700742511,
+"profit": 0.002620280506895743,
+"profit_raw": 2071603,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 775,
+"wallet": "EBRrij8tJnajGYeVeqnrEpzqzRRw5tMgS6ekTyMN6wAP",
+"entry": "2sbppRY82qHtu3gPQGdRhANJ44qYku1BQhxGJsSkFmi1ox3XwmpPobBv86wKXYpY8s2njBtwHV6sWfgdPMfnsYKu",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 1.4436143661776688,
+"profit": 0.0014801821620974477,
+"profit_raw": 465770,
+"venue": "CLMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "BZauLRxbcRK3YLxdGDkPVADEy7gB6WRQG985po79QyD6",
+"entry": "23V9MtmRmQ1xQazKZXd59TCrbAFe1CL1QU4tfeSBwVtjwyiHopoRhCkM8S4rgqgJ5c4qDj2BDmWUtSoPxGC8bX9b",
+"bundle3": true,
+"fees": [
+5000,
+10000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 1.2902699214701203,
+"profit": 0.008692380309845652,
+"profit_raw": 1763221,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 790,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "61V3FuiKaCQWVhLHy6RGxjqpRaW9RAAF1C8HfJ5V2M9aMYiL7YYzBZwFV2xeg1GhCfLAAGGKoaWe117A1Uk6gCw",
+"bundle3": true,
+"fees": [
+5000,
+8005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.4162718728929652,
+"profit": 0.07699493914644102,
+"profit_raw": 1198892826,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 790,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "2mESUQhr5DtDE19EKmWVq7D1aDu8hUbbZ7kZm56HNpkB2ssEf6q624G2f57yLYocB3EzMmpTWzNMp4zVu2YKpMYa",
+"bundle3": true,
+"fees": [
+5000,
+17882,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 7.669694910336705,
+"profit": 0.060346872001651404,
+"profit_raw": 29726826,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 790,
+"wallet": "GqsWQXukPxkPfo71uNM9UxR2LsD1uUhcm4qjY8DmVSam",
+"entry": "6gMWuwR9AMFXsz2azV44jtL9kN3mcixPN2fXJv14MwaZsVp3hgRUZvqMtBYKN1rFmqJwAbXNhyLqoYaW5M7H6GL",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 1.789387186465072,
+"profit": 0.005536777749371253,
+"profit_raw": 11418985846,
+"venue": "CLMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 797,
+"wallet": "8QKeertKJ3PmVPRA6iFx87LMa5MnPZJThasJF4FyPKY1",
+"entry": "5t37s9kY5i5jCfXDmE4sonAzJwzWdUFLMmHv758LsGRmkBout4Nrvj1kJHGBC5GP9qAZ3L6jMZcXU1JctKPJSFZM",
+"bundle3": false,
+"fees": [
+10000,
+5350,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.6493275575580371,
+"profit": 0.022001095514483135,
+"profit_raw": 44143274,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 797,
+"wallet": "8QKeertKJ3PmVPRA6iFx87LMa5MnPZJThasJF4FyPKY1",
+"entry": "zMVZmaUMUUKSmJnixmXdoUr5VtudjLm13HxMvcpsWMDtHkWB54m1oHDYBGZNenu6fJ7gfQED7GmxcQ1hUAuRpmQ",
+"bundle3": false,
+"fees": [
+10000,
+68869,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.8742410814697313,
+"profit": 0.02497154600409282,
+"profit_raw": 28506414,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 797,
+"wallet": "8QKeertKJ3PmVPRA6iFx87LMa5MnPZJThasJF4FyPKY1",
+"entry": "4cs1Xwxk6q65E2ZrFcaZiT9RoQCNjycxtHFEBaDnj3ApkKhCmLKfbbC4KhLFtzNzWSmTByZ6Z5zw8fmDKyBdw671",
+"bundle3": false,
+"fees": [
+10000,
+1005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.5614400013524018,
+"profit": 0.006960783154341064,
+"profit_raw": 10359015,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 797,
+"wallet": "8QKeertKJ3PmVPRA6iFx87LMa5MnPZJThasJF4FyPKY1",
+"entry": "MPyyRA1UieTxSAgNgD5gpYyjUaWvDsdF5D2gu6aEw5HwwYvH5ipV6LiT4QSnmSrWk1q7yiQMN7pij8BcSQ4TxNh",
+"bundle3": false,
+"fees": [
+10000,
+13005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.2564661781142412,
+"profit": 0.023447987585022208,
+"profit_raw": 204547623,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 807,
+"wallet": "8QKeertKJ3PmVPRA6iFx87LMa5MnPZJThasJF4FyPKY1",
+"entry": "5AwBDaD9uW536RDRG5qdJNeAZueZkaidUqgtRn9pBT673dAy36rPY1665TPhVojihVFfZUC28nZfqPfoxykzEPm1",
+"bundle3": false,
+"fees": [
+5000,
+144679,
+100000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.09898590737402872,
+"profit": 0.010304489389987338,
+"profit_raw": 85428857,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 807,
+"wallet": "8QKeertKJ3PmVPRA6iFx87LMa5MnPZJThasJF4FyPKY1",
+"entry": "5yS8qYngfBGdbWWso3xXGxKmf2s8HMf6o8nREcsxv5NUDnYbJBw2uKPdz2S3TCg43ZLeFtZKMvXSYpc6wE6onQoJ",
+"bundle3": false,
+"fees": [
+5000,
+7505001,
+100000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.10823927127701517,
+"profit": 0.03203296957828405,
+"profit_raw": 221575901,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 807,
+"wallet": "HwGqFnPY6H2sGFoDUMYqr63geoR6Tb8yrfnKGLMnARzj",
+"entry": "4bVckGcmX6gQHx7DzzEKWfwFDTHvKJUgjvo4WE5xUM1HvTBmTSdqMQ42e8w7Vs4D7SDfpb7yXGxjAPELntxKCpkq",
+"bundle3": false,
+"fees": [
+5000,
+42500,
+100000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 3.026211475993247,
+"profit": 0.015313499713288704,
+"profit_raw": 2837132,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 807,
+"wallet": "HwGqFnPY6H2sGFoDUMYqr63geoR6Tb8yrfnKGLMnARzj",
+"entry": "3Fc2gDhJmANyCjPHTAwLkctEQ3vxrHVwSS64NcqkYSfv51YsPa2tc3dqC2aP4Rcxy16J4GesAQNzzGbST6Xzrtf4",
+"bundle3": false,
+"fees": [
+5000,
+14702,
+100000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.2965580069164795,
+"profit": 0.004863776229074289,
+"profit_raw": 29462175,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 807,
+"wallet": "HwGqFnPY6H2sGFoDUMYqr63geoR6Tb8yrfnKGLMnARzj",
+"entry": "21rVR4c1neXazaPNEY27yZrvopRrkSTzcU8Lq61q7L9xgXqGjwpKPfVa4tU3WTZhocWKhBFocGokDpNnbFjfMkyL",
+"bundle3": false,
+"fees": [
+5000,
+55000,
+100000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 13.266153876772252,
+"profit": 0.1261244363281401,
+"profit_raw": 28777615,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 809,
+"wallet": "2Yw4RiwscBEEKPksbiMF8sUqQxTyDtEZaT4644kxPd2w",
+"entry": "2fwrkJsnmLWKi2YFmEdQzWgfmH5bKrGC4Da7o5tuxPVyHwmxEeMZZPdp4A7JBJHnpvoWGfovyBKxd3bFxFrvsD3V",
+"bundle3": true,
+"fees": [
+5000,
+23000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 2.974511672224869,
+"profit": 0.959564078132444,
+"profit_raw": 32226,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 809,
+"wallet": "Ae2y1DPKA2VVj3W36MPndoMLNKC3Lo6f5XcCaRcVRF39",
+"entry": "3PPMY4SEcaKLFLobatueYM5Nc6P7SnH93Je1gmraU4PKy3YXBxJRJuix1UjwAju1TY6MYQHsoRttso7rwxURBziB",
+"bundle3": true,
+"fees": [
+5000,
+15000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.3708697848753932,
+"profit": 0.008389717874779042,
+"profit_raw": 12227789,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 809,
+"wallet": "Ae2y1DPKA2VVj3W36MPndoMLNKC3Lo6f5XcCaRcVRF39",
+"entry": "3FM9Tg1PKh1MDAsVvfJ4fUbnY8x6cir6tTFJtNya1LLbimAw4665z4W153Uiy6k5FKM8LhKEwK4zFA47SBgQVg6s",
+"bundle3": true,
+"fees": [
+5000,
+19691,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.4793607953672471,
+"profit": 0.0034553100670838203,
+"profit_raw": 10362320,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 809,
+"wallet": "2ERBJfKFP9kW18D7JSKtttrVpq3gNPPGzzEX39pFGAsw",
+"entry": "2TMbk7JPpg47D2Lv3T5wYvje1ex3wVCPVPGZqTZifU7MBqrwyWnUHP7Ktw3RCyYJTQJ9Pgcj3seLhwk9xkWMgUeZ",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 0.8029975021730903,
+"profit": 0.014522712169087177,
+"profit_raw": 32222358,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 809,
+"wallet": "By7T8KK4oUMk8eVbY2TndA5t7pw74Y2rsb39kXzvSH7k",
+"entry": "4YUZSNUtPCkKUphfkvrm2NFraZZGKp1ARXgtgBdvvcF9nPoQPv4cBnL95KVGMNat7hGLTMJWAjv4rc3p51ArhqLA",
+"bundle3": true,
+"fees": [
+5000,
+41000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 0.15401755879240536,
+"profit": 0.008492426840808101,
+"profit_raw": 34042139,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 893,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "5B3M2H7zGsLPy97njSTZwXQVTsq32cmNC3RtaW1AT9ATyeFD2AFgGnkevdNX6Bg5d2vETsZRWsM1BKcyDf8HV4ZS",
+"bundle3": false,
+"fees": [
+5000,
+5611,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 25.252770897748405,
+"profit": 0.0018971431064286923,
+"profit_raw": 17395,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 893,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "2asNcDGspsRMTGWpbvz9GA83BFLrvVkEAXNWSX33eTjfs7FhdJVh8xsHJq7pw3bDfCeKFWAH8BBYUFM2gNjhBrcm",
+"bundle3": false,
+"fees": [
+5000,
+5620,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 31.699613180996582,
+"profit": 0.003286331404352433,
+"profit_raw": 34272,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 893,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "3uuy6FKYJxKZQPRiQsRV9GbcMHuvh989sMnzZ9aHFgHzMB3f9MJWAZAZr1ja1My44vYwrWJXGMgDgvGJdXEH2fXQ",
+"bundle3": false,
+"fees": [
+5000,
+7000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.7055854833966195,
+"profit": 0.0022464471989218577,
+"profit_raw": 1195652,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 893,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "Ar9ZEnTrXr1ossAtT3D8HJx3PcjCD9frVGsjdgmTBGgEqkBWtM5fFwKHm6prASwp97wN1rb8GNEBWMbExYsxuiL",
+"bundle3": false,
+"fees": [
+5000,
+7000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.5363705494486044,
+"profit": 0.00334954245133767,
+"profit_raw": 1498759,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 893,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "5md6MijjXrTryTFELTMNyPu4LH4M4DsxZu3E7SyHD3iXf5M9QphsjKpiC1CvtQCz2rCL5ayyqVjyXEosfZZSDPoK",
+"bundle3": false,
+"fees": [
+5000,
+7000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 2.6688578798605134,
+"profit": 0.005898084930700376,
+"profit_raw": 972385,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 893,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "21borzTN1dNjgJijfTTh8yJQf3USB2Fih31iLBoGXL2ojoxahMo5TyxEXZyZDGZC3HUJNKhZEDAtYiWqQuYSSkaf",
+"bundle3": false,
+"fees": [
+5000,
+5567,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 54.2619422487891,
+"profit": 0.007492309361870824,
+"profit_raw": 67659,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 893,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "5n1HYRvb6j38BoqYhoejfLwd5BgEgQjiPLqECvYmRF1F2rWyVqi1YpTPjEbQE13E6Fk4QJjsgqD9UJ2nyPGFHMkx",
+"bundle3": false,
+"fees": [
+5000,
+5540,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 66.6318724969625,
+"profit": 0.00995738101334525,
+"profit_raw": 100721,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 893,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "2EDLYX6jaJSRMbMD6Chkhgc62nkS1vXQdXtARUWBJprs63AveTyYmoCa4x3gNyfig3tcYC72yNovAjkBzj3rqkPn",
+"bundle3": false,
+"fees": [
+5000,
+7000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.37272381504351737,
+"profit": 0.0008639776672498369,
+"profit_raw": 379896,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 893,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "4CJPgkj3pcaEHYe36udAkHRfJdG5YHmMKjTYDZnYQTMnFLS7zR6KxmrnhsgmBS3bb99Sn7KdjVDZEV5aeZJbDjcK",
+"bundle3": false,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 0.24104061476367764,
+"profit": 0.002823699967640495,
+"profit_raw": 2953761,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 893,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "2H3nnrrty4cEXsM6CCLZF3KifivAjoRpu3u92EDEvXAPfRGQJztQANcYhknrzsDPeNHZaj6tqKYYcCr9ijYkaZL3",
+"bundle3": false,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": true,
+"size": 0.3145336385591411,
+"profit": 0.004297668243546376,
+"profit_raw": 4191759,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "4DDPdCZigYfLKFy9KihA3ShVMb6gxqh65m55m6hc42NcwaBt27q9FMttSChXhE5NYmS7S5iRoMmP3EhC57msvDXf",
+"bundle3": false,
+"fees": [
+5000,
+11700,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 2.247663674074401,
+"profit": 0.006317575966023165,
+"profit_raw": 10378115,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "3WoZKytstFZF5E3tLcCWogs2Q4XL9caWGGWk28v488k16nJSdVRXh768R13vwnqi7p1KVKqfFpsVwf57SBJ9Uagu",
+"bundle3": false,
+"fees": [
+5000,
+11700,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 9.516354460616531,
+"profit": 0.03808457367941674,
+"profit_raw": 19795574,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "4EVKDQc6fQ1f5owKway9JsRBQz8M7uH9d4vgiEMKi9vFX8Wg3ESR6u8yqjJzFB5QBLRQsbdhi4h9eG578DPWqf1c",
+"bundle3": false,
+"fees": [
+5000,
+11700,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.707265140559301,
+"profit": 0.002667042131901744,
+"profit_raw": 1718525,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "3oAj2BzBuadXBKqu8f7Kv5aTvBC24zTH24AUndbdwE6zZNhoxE9Js113cctFxc5KNPi1vnx5x4UUH2YAxWMBxQ2V",
+"bundle3": false,
+"fees": [
+5000,
+11700,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.8938015130469839,
+"profit": 0.004068565063444098,
+"profit_raw": 4272022,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "66typHMc44mJHx9c8BTLxRiHw3VD3JMnB9GSqVUUqCbNzuVDZ1N2gVJSrroGTKLRpGgk4GgPbyLjWNXYp89U4nUs",
+"bundle3": false,
+"fees": [
+5000,
+11700,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.1600356065296626,
+"profit": 0.0002121062005320253,
+"profit_raw": 162714,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "2hBcD23e44muMZfWyZtKNLgLxBgNMqmVMQ4cYq61zEqX8SJTTLkYwS3gjPa2Zo9UVvmfmg1tX4FNnzQYUTWTC2G6",
+"bundle3": false,
+"fees": [
+5000,
+11700,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.3681327347159966,
+"profit": 0.001144603760575133,
+"profit_raw": 866191,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "2dqpiZ78hYBujwwKnPuy5XFKSuA1ifdTQwV6ef6q1CmerBjz8LAbV6Z6JFZXtuuuSRxHyYtib2MXgWhEgzYPzN3q",
+"bundle3": false,
+"fees": [
+5000,
+11700,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.2751129208253371,
+"profit": 0.0007248774768089512,
+"profit_raw": 469469,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "uPWUUCJYyMe6KVuo2ZGdKVdFAxgNM62JYMie9RzSASvpzhijMv2gDkZbkhUpbWtPWFexS2nbhigtbyNnSZZXsM4",
+"bundle3": false,
+"fees": [
+5000,
+11700,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 4.4532959960176575,
+"profit": 0.014298683959149882,
+"profit_raw": 9194605,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "39CkxwcmzwZC5g1WUAkx9h8sxsWh3vfo1DSn9qZmtQAVMmodnC7mkY2sVNdddkrdpL2Ft29aeKRu69HS6qUFREV",
+"bundle3": false,
+"fees": [
+5000,
+11700,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.1115728400740774,
+"profit": 1.4194614934217672e-06,
+"profit_raw": 1637,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "5D7Hi6d5Ww2F1wCG9Lxfx8hXN24234G1jKrb8cwDZvFfePBgnnk3mkVmDL2ea8v8f1pJoqLNqvw87SEoNgo61qTP",
+"bundle3": false,
+"fees": [
+5000,
+7000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.4574238045228869,
+"profit": 0.002566237318138769,
+"profit_raw": 1800873,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "4oPpeeRfu5LqJkLpSr8ham2H6ha7kn5yi8qxyXY35TS8jvDS2dkhGRNurq7zXiFvVV3QTnivRAXoRa3kVzPdNMS1",
+"bundle3": false,
+"fees": [
+5000,
+7000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.2841366875716998,
+"profit": 0.0008351114532289446,
+"profit_raw": 817075,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "2XnXsBtjWJzpqJbgo6V1KAC76E3dGzFkJxsT6CUyHC43KXGks1bXAZS8x6sF1myrHqQsdWTWAAxbERu3oL3NbnEd",
+"bundle3": false,
+"fees": [
+5000,
+7000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.5629820873853807,
+"profit": 0.00361933806973399,
+"profit_raw": 1864372,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "33Yeoti1X5yiqmowawG1q6TSe9TqhkkmMo77Yh64YuF5TjCZUU1phGo6NDuzrQ5LJtTKh17TtNmp3tAPTC7KEj7Y",
+"bundle3": false,
+"fees": [
+5000,
+6320,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.0460283596460855,
+"profit": 0.00038571677522384956,
+"profit_raw": 1159481,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "4m29WMLsyoHzzfwWj7oupXwWCwmTZ7UqETP3fbv4zEDFhxbkLr2ZXZdTWCQ7dGPeXhEwSdA25NbxE3nweDp2rnzt",
+"bundle3": false,
+"fees": [
+5000,
+6320,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.14368835557390747,
+"profit": 0.0016419883129829402,
+"profit_raw": 1983025,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "2WxJHyuS7ssoFY81hCxw3zaFcfnGSUW9ySeuu9nWwdoxgLkZXceoy2Z4fzLPovFt9zp3fi6PcKxRywdPh48SrYZG",
+"bundle3": false,
+"fees": [
+5000,
+15100,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.173495091688082,
+"profit": 0.001003444154805534,
+"profit_raw": 1214815,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "5eVnV7KwSxX5BNaYGtCB74yodAEz74z1Yn9DSCPa6qFK6wBo7c3ebZyoR8aSgXXLhFEtkq8ZXVMdaNYEsLsah7yk",
+"bundle3": false,
+"fees": [
+5000,
+6320,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.055656306595396686,
+"profit": 0.0005561654581409146,
+"profit_raw": 1339205,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "5dHj4xRLGcGNDYyCxzvkD58VAm1oBjQxvkrv7dXq8eHd81y2ndovCs9Fdc8jsJKQ5K8P1MDS1SDDJkYU1P5jNpoU",
+"bundle3": false,
+"fees": [
+5000,
+5200,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 24.059851995557644,
+"profit": 0.0094488455238052,
+"profit_raw": 195598,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "HwGqFnPY6H2sGFoDUMYqr63geoR6Tb8yrfnKGLMnARzj",
+"entry": "3MteUBf6HPUWrv1GZ6w3UpesPmSvnfSpyCEbN2h1hYiKfyVX3BzkUcAs5sqvBPpSUzWuHJQYbSzzGNhjayYFZuNx",
+"bundle3": false,
+"fees": [
+5000,
+5806,
+100000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.4660506021240887,
+"profit": 0.014599701077018322,
+"profit_raw": 29964684,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "KKKzQmS38mSxHu7AaasGghGgVqoEt2DS8M5AcBMVK3j",
+"entry": "5coCHMGJW5MQNJFwfte2kZ1qvK4d5i2iUEb63wquzASF8qCsyf9dsqmpLXJr4751J1BQc7W9voMS1P7pHawKBzQS",
+"bundle3": false,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": true,
+"size": 0.40396167912133585,
+"profit": 0.006090036754659044,
+"profit_raw": 4064199,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 916,
+"wallet": "HwGqFnPY6H2sGFoDUMYqr63geoR6Tb8yrfnKGLMnARzj",
+"entry": "4PdXHNuVSZgfH69oQbQebnA2DDPn6raKHP1p8uYwtRtzGYGPHvESjzr5PkLLz6yWjY4uaZPfF7hVzkUyemFxLHvc",
+"bundle3": false,
+"fees": [
+5000,
+5100,
+100000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 68.50680840871475,
+"profit": 0.2632692601257156,
+"profit_raw": 38429649,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 925,
+"wallet": "MeskxyRYaBhYERcNP2zLVTqFVR43TMX4MihyH7AU4XN",
+"entry": "3xVZFpNSyD2mgJ7n8QbucuYS4yDqN6p2tqw5aKBNXMATiAuyinnoeNZAAooDVyFVZGnsUocNWXhy9LdnY6cSmooD",
+"bundle3": false,
+"fees": [
+905000,
+605000,
+905000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 1.0,
+"profit": 0.06297485322606451,
+"profit_raw": 62352572,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 957,
+"wallet": "6KB3A3mMTvg4BcNFYZjM1tzqUCxjmqfpnydcPqESeT2V",
+"entry": "3vxuBARMvh1L1gUsrFvoh1kjCnFwU72fwAoRRJdMqqgxNuEJbdQwwA3s5fbrvcs7vjEzR9aRJp2HrqcLWaPQzB4P",
+"bundle3": false,
+"fees": [
+930942,
+446568,
+832723
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 2.0000000006716565,
+"profit": 0.06308358117039709,
+"profit_raw": 93922360,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 957,
+"wallet": "DULT2ijn8FaUagyqTCbuidDiADUxXK9aJV1Ghi6EfhE5",
+"entry": "3S683Fcj5a9FzDsPcYNiyE6QiUDeewFBV8e5pfBFW7jWM1LEwTwV9vV4gi2NZEyntTcbAxaHLuV1Ym3LwTTmhY4z",
+"bundle3": false,
+"fees": [
+446568,
+6600,
+393743
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.25422727445158333,
+"profit": 0.04457139499128085,
+"profit_raw": 132720766,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 984,
+"wallet": "Hxx7SFc1iiZwDnAhsWvar7SiAkPot59gpRoKgvTwJGBH",
+"entry": "4Sd6ffGxeFC8C1CwazDT5DaEknkSuYC3z6d42xb9nAbEQYfAxNtNg555mUjv5PemvSWBZWJj6usMH7HD9qPFWycP",
+"bundle3": false,
+"fees": [
+6852,
+8000,
+8836
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.5999999993940119,
+"profit": 0.0702375116331521,
+"profit_raw": 69543465,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 984,
+"wallet": "DU1m1TFr1JCLSKyHRWfoNKZxmBFAGvCohh26U1rm2qEX",
+"entry": "YbYEB94k9VjhVWiqZHPW4H3muURSrYYxBVnRuKaKzj7VGKGNGdKkJua2225VYVHwWvoQxvPYHPnmTx49J9uLLgM",
+"bundle3": false,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": true,
+"size": 1.1277113790406206,
+"profit": 0.056928106845644116,
+"profit_raw": 165201322872,
+"venue": "DAMM v2 / cp_amm",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 1007,
+"wallet": "49JtQw2YnwjTFMiZdTAJAeiU8g5awdYudfKcJXjMZ4qe",
+"entry": "UvySvigxwxU1W8qADGMFPMAyiznJxfqnTDLmec6uiqftWxY7KuvKfrjnRFZeNkx5BFT61B3jMFHLzFMf2SLtk55",
+"bundle3": false,
+"fees": [
+7500,
+15000,
+7500
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.1315789453750394,
+"profit": 0.013421172945451455,
+"profit_raw": 10099300,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 1038,
+"wallet": "2C8JXQZW8n1T8d2pDTvG4ZuoBaRFWE6xcyueNJznJzA1",
+"entry": "Js1Ru557FcHCfUGipq55MhMRpYCcXrzxvNLGiVHqQrxzbRk7fc5nSkp3sLUnZjrcX1nA5Go38K87kZWGZPU7mkv",
+"bundle3": false,
+"fees": [
+25000,
+25000,
+25000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.0,
+"profit": 0.08735287098879861,
+"profit_raw": 12973455,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 1038,
+"wallet": "4Tgv97BH4BKqF5oWjqrztwRXMoToPgkEg7ySXenTy9So",
+"entry": "2gizvo3oNevbe3Q8M7vLMgSpw8QhMt9esigswwhxnUdykb5V7AUpMeYjYdzgmDBRQadDnL8zpeRQvy3w1EGySdzB",
+"bundle3": false,
+"fees": [
+25000,
+25000,
+25000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.0,
+"profit": 0.07838039007664711,
+"profit_raw": 11640882,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 1038,
+"wallet": "5gkRWgusPdMyXjHpdYeSb13dCPLXR4gmv7in6jYwFYiY",
+"entry": "2gQ4wF9MTRpBTP8wU55XTmq6e7oLNBvgseM4m7FLDLnvi6DjwEGmWKj66YL2Q5bHscCtmuwHFCAjStjW2D9QTQpj",
+"bundle3": false,
+"fees": [
+25000,
+25000,
+25000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.0,
+"profit": 0.08748009480830801,
+"profit_raw": 12992350,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 1055,
+"wallet": "AhdtDQrMdDiaNvyLHhJNmhjeNcZQZB8ye7KMbK6QcyFg",
+"entry": "2VzzCowk6iVGV3ZUkvAwspKsQSEhqvdYeSRbUsNvA9MDZCQB8vfAGe3jE3ZkpiXPVsUqxEriJWVBZCzim8rfuyw5",
+"bundle3": false,
+"fees": [
+14225,
+13453,
+13484
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.3204843084949667,
+"profit": 0.047516918389451254,
+"profit_raw": 35628885,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "66ckCmxY7iFZnBHG9WGZxsyFroqrY1eXPhDVQNwaxdmVXUJxxY5G2i5GFKLjDQoXCLqG2tqwYVB47ykWLh4JGV2M",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": true,
+"size": 0.7335622323107953,
+"profit": 0.05643457208777126,
+"profit_raw": 107705110,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "31ABymMTrXUP5sPqb6xiHTKMnbMpbStreini8wQfSzv6qvX4i2iXHhgx3p6SQB3ks5dk5pqfX27Nq2r1C4MeuRZr",
+"bundle3": true,
+"fees": [
+5000,
+131095,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.1723402278151772,
+"profit": 0.003898346658299367,
+"profit_raw": 6976065,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "2Jmmbqj8ZtxR7Fj5EvmK4xhk1yKucBN1FwVhN3NSnbGCEdHBaasrmG6cWC6yNViNdZyzWMcyMxTjEbEV8EWLqYr5",
+"bundle3": true,
+"fees": [
+5000,
+905000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.033547350625930575,
+"profit": 0.0005231207077816718,
+"profit_raw": 5279823,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "Ckkd91oSzEdu1ZbjAU3XyNpzUmH4QCbtq4DsTer1G64hBt5Eq1REPmEMuNgChTr73bfyf67YFT3YXsb8VNJFXNp",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.33421979297512655,
+"profit": 0.0033804279876695482,
+"profit_raw": 8079292,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "4hjZQnmd2UrPG55XRBfVmCcpJH9G337oJ8Jg2cqBH5CmcbFQuvURw5Qz3qBWEW4U23KRoFrBHys9vy3tN2LXseRQ",
+"bundle3": true,
+"fees": [
+5000,
+1000000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.0475612049138538,
+"profit": 0.002068916312036418,
+"profit_raw": 10767347,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "5t883bgsZUN7g1ca38hphkLqouikmyxsLNzB7K9LymesyCgSsE98qkx5Tbj7oFnZ4iehk2Wc5jLJwRR4buBgdySs",
+"bundle3": true,
+"fees": [
+5000,
+426650,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.4806476941925926,
+"profit": 0.02432160699478674,
+"profit_raw": 37780558,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "4t9Vvtp93pMyTuWSLnS42p34JGHFCC3kHJbmk8CoybXW",
+"entry": "47sSSb5zsHyRn3EREhCyGRL7LW5JRZw1ugLto3NU5NCmNaUfYAfayAK54UmeqyvJWSUV9fz2cLP2eUCVLKGbDXQs",
+"bundle3": true,
+"fees": [
+5000,
+9550,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.0005563716971981756,
+"profit": 0.00044141417712308855,
+"profit_raw": 39669,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "5cJXm2dkqGYRyq4zrU1agzqxWu4YKjf1MWX2w6ZqLfPjfJ1ZbyjWqVqYabZ1TotymPtrxe8MmDCKwdcoaeofSd1p",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.25180895406434245,
+"profit": 0.004248818361284399,
+"profit_raw": 22250581,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "5WxfuQt3nokEvqXRRNH1eUArBAViWrhdRg2oBDNoUFQnbT6dFsGrt5Cif51abZdzmHxuwDf6cSkgqQUczdeGNBpU",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.253627945892041,
+"profit": 0.002936196431731102,
+"profit_raw": 22907139,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "2ipPhPtc4MbgyDocugujNwrcPY1GMuqFVoHNrv4W6mYGfKZdbXng9imcwqVZqdjoBUW5K3rmhn79RnenzSkXFZHq",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.0941267881494981,
+"profit": 0.0038326246891943593,
+"profit_raw": 7355887,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "4aFFyNkxwX6zxhj4N8kVpJyVfjHQmA3eHMEsmmPDFM1sFkryKdtnFNt37zGf8naqiwVyGtjFE3pj3JBVdPJPaw8s",
+"bundle3": true,
+"fees": [
+5000,
+15000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.0820952428396551,
+"profit": 0.0016657251198839993,
+"profit_raw": 10145077,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "LfKPUn4N8TiEcePgct3ey17ApMJrWA35CxKN43zjGrP",
+"entry": "4CYoePA23AUZawiSZTa5F8SoDnqWzb4x6uw84JSPp6UfJYC5Bm3U3RMCVbBSYhF2pX4na7EPdgGZV49EMSPscmKp",
+"bundle3": true,
+"fees": [
+5000,
+961039,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.8899836396771467,
+"profit": 0.00570200130876874,
+"profit_raw": 12704805,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "FyenZLQDoQv8DDkZKA12Ko6AoCJoNL44pv173Bc5S4w4",
+"entry": "YDJoF1LcWHBVGbXCLEUUrSFCRKsyFGET7V94QJvwtP1Ti6HKQ7PWfYXzP4Bnq48iwY6oLUmMBdsGaZGdsXyCoK6",
+"bundle3": true,
+"fees": [
+5000,
+10566,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.001452087740601137,
+"profit": 0.0011616411507260976,
+"profit_raw": 39999,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "4igAdEr3zeQSsoYAd4HBhsxMckkndKrJZrhhiV5M9Zx14j6oaA4N3A9i2oAvj1L3LoAK5dAqcwFg7pWH4ya53yx3",
+"bundle3": true,
+"fees": [
+5000,
+10005001,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.17814064428465998,
+"profit": 0.007778143015977942,
+"profit_raw": 43662933,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "GzhY5gkEdYEBmPfqssGPAqDd1qbQQNXPF3NMFfUfz5Es",
+"entry": "3MuZqfBdXCicjyPwN7QzbjPsuxYxoaCDLioDESxaVALXZhgkVgaQVfHu1zMTc4LwRYWr1N3SqbwRWbANxbEYH2L2",
+"bundle3": true,
+"fees": [
+5000,
+23001,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.1263175223167782,
+"profit": 0.0037155798921831478,
+"profit_raw": 38957772,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "3d6TdN189oLMjcam1MKbAzRyBqRumKadsPhRBckR72rM",
+"entry": "3WTMwBUxajV73LymbbV3ynaTfsnVAiWSfEwvXKdVTd74Cmwww4u96HWRyckT6PDkPAfYxZLk1so2zcAYkduUrVjy",
+"bundle3": true,
+"fees": [
+5000,
+1005001,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 0.05896914836961167,
+"profit": 0.0025327953611225485,
+"profit_raw": 171804778,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "GzhY5gkEdYEBmPfqssGPAqDd1qbQQNXPF3NMFfUfz5Es",
+"entry": "5mHVhSDM7LXKRWXC3HtzeH4ZgurG2H7YzyMVCuTqivZXM2to3DHhXJsmRePx21uHnRHF7kN1y9iXTaBQHk29f9zs",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.04341372704333888,
+"profit": 0.0008605451688573092,
+"profit_raw": 10538313,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "6ubsNyEKuKM73c64LpLkvdokyvDM2UHFDoaPPGs5HuxT",
+"entry": "5Gm5q2eawCMDwCoautVecB2Tu2N7zcJZqRVHkMu2MPR7S3v9gXDqAyoVaRdSn7pgyK4x3nszh9nxA15y2v7UjSbH",
+"bundle3": true,
+"fees": [
+5000,
+1005001,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.6495584724907872,
+"profit": 0.048571192719221716,
+"profit_raw": 224327115,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "GzhY5gkEdYEBmPfqssGPAqDd1qbQQNXPF3NMFfUfz5Es",
+"entry": "VaqhY5xUZoCWf4Psx77S6CEivocFcYDB9P3MjWtfS6Gf4evsq1Td2X3zisgR4ycwqPU7suFTh6vazjVv4dTf7kX",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 0.26524545280287715,
+"profit": 0.008394405950001713,
+"profit_raw": 12421680,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "2LkyVRgWTmPU6Q2vgbkVPB7cUQ8XUsBVaSt5cyhXkQxAVWa77UcP1hmkX8PLuGor51WfAWcqsuSEmpXeqW4SkWjG",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 0.35550640263093003,
+"profit": 0.008400260346228046,
+"profit_raw": 9273028,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "GzhY5gkEdYEBmPfqssGPAqDd1qbQQNXPF3NMFfUfz5Es",
+"entry": "5fmHC9zUDiZHDkVVDgrJ75E4FG2YCbuk6PYw2QT3TsDnGud7BDNdCg94TSnnAnBPBvdWaUQHPVE8jQ7npEEEDWnn",
+"bundle3": true,
+"fees": [
+5000,
+83499,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.07301876578037082,
+"profit": 0.008155960596407793,
+"profit_raw": 55794921,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "6MfondxaNmeA1LVzFkMbriXkYAQU9PpppQrQY7FnH94A",
+"entry": "4YKZquy4F8RFmroVmE8PwPfKo789EsBaZX4h5c9zvVsvkz9Ry1XKADUrGGVfThujJ2t74zCyRZBLkfaZQ6q2wW3z",
+"bundle3": true,
+"fees": [
+5000,
+83499,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.19701293989595578,
+"profit": 0.010113123571837617,
+"profit_raw": 41449683,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "DvQZqYmVunH1GDjqZCWsDppoJsMS7PSvPedDSxqbzqKX",
+"entry": "2oUHgFeJjL4Z5aGxQ5URvNJzmaFXdMqwCBnqtMu2bDHL9uGybotfmfNDoHRRUxPmKZ8tx94BC4jfxTsPRpG3utVj",
+"bundle3": true,
+"fees": [
+5000,
+83499,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 0.16893847786032268,
+"profit": 0.007126958398758541,
+"profit_raw": 25890017,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "EJg7P6h3wfyis6N6m8FcrLPUT5YHCchMBCqvj4ZRn9c",
+"entry": "2wv3kna9ws9P4ArYga7drLqKe6w5KZwTtYKsNkGRaf68DbSC7bqaJ194BAXCrYZv89ecERavPRmEC3h7eGxQ7xi7",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.04576031862156176,
+"profit": 0.003921299096843814,
+"profit_raw": 41670165,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "8MqRTAQnjhDYH7TWS1b1DjFog4CLZfySWE5cZeotG2VW",
+"entry": "2xRTcfKmWRgWmEdCU6dwo6fPoqDFDdJ3BwCcvLgZ5uY1fWyrDD9DfuZtQ9RnTSfQkKTguN4b7zYqAkZFTq2kXUn8",
+"bundle3": true,
+"fees": [
+5000,
+187716,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.05113559565489494,
+"profit": 0.004641130964649801,
+"profit_raw": 72609006,
+"venue": "CPMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "DjPq1S5ztc1kES886MwUHL9tgy99FHPTv9HY6pi6DLb3",
+"entry": "56RG32sJGunoaTtDaSojAYwDmw47WNJSbVP3BiAEXBJtzqfe2WG9piRwNoUwLmqbVC9QELz9W28jpuL9cArKBpdn",
+"bundle3": true,
+"fees": [
+5000,
+106076,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.15628419899032936,
+"profit": 0.00744553544528628,
+"profit_raw": 47236051,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 741,
+"wallet": "GzhY5gkEdYEBmPfqssGPAqDd1qbQQNXPF3NMFfUfz5Es",
+"entry": "2CF9QWTR9FSttnXJ3dwiyjeSbY25EbD5n2gVh3dijPuomropfbxQfKXSkBiTa1sGH69c5xJLRBKdtwosuq8UXTxh",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 17.285766435813667,
+"profit": 0.09196834834379171,
+"profit_raw": 74863932,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "G3maHAnUiBp7oXDeTA75paSGzbWYbisYgwDBtJTwgdwk",
+"entry": "2iZXo3d2g3FxVimM34g6of5a39DHqM1pwiMQxeFn52eeVFKT1eQAYCX9cRb7fBqEpAWbtdaaMkiuwuCEZX1NBVMo",
+"bundle3": false,
+"fees": [
+57500,
+12005000,
+57500
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.07135117149873878,
+"profit": 0.2102583435454139,
+"profit_raw": 541981826958,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "dGaMoCZVW9Fb4nAMGQDc3kCAsiw16oM7VXWnDyjhHPyew3KxSKmZn5X9quT7gupVD8dUJKbrcTNqffw9hoNzrKT",
+"bundle3": true,
+"fees": [
+5000,
+505000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.029909259835552288,
+"profit": 0.00289857470879039,
+"profit_raw": 47971581,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "5debDagtBmXuhPcqwyp4e584c5emKaeJBiXmz6q7CsaAYkcPBWtGBEVhS9zvDaPBiS6Kwhbe7hqiKDdqcCyJncfZ",
+"bundle3": true,
+"fees": [
+5000,
+5505000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.6897922092105936,
+"profit": 0.03754934391988698,
+"profit_raw": 134728437,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "51iSgjLzimhmyFDDeCi7BZGboDtpKbx2GEvnxRUNsPF66PWXsg4LJkf4z2bR7D7YSDakbvhDPzDrSDJzejA46VC9",
+"bundle3": true,
+"fees": [
+5000,
+10005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.49952405680883294,
+"profit": 0.03958829820006363,
+"profit_raw": 237756106,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "Dbiqe62Wbc7WspGNVovmbWdSNHe31CX91zBvYTs7KyAn",
+"entry": "4izhskg7Dqdf8emximgG1nMe8jP4bsceo9KEVD1gYowSiva2b1ZNndGrgmKGy69yPMwNLUnAWVdUSKCi7ZuYcj1u",
+"bundle3": true,
+"fees": [
+5000,
+238896,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 0.5604582885135657,
+"profit": 0.015461953808488976,
+"profit_raw": 55176109,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "3b5h3nNsHQAY3cY8TZJbgqbbyMtcXcyqSc9cmce2HREpH7YTzZsD1wkDchbR2A1uHHkj8NFYTiNgYo2c2L2A8MWR",
+"bundle3": true,
+"fees": [
+5000,
+493140,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.06955240437475131,
+"profit": 0.006162561400406615,
+"profit_raw": 175700026,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "pw1MSaSFjjiNULWSBksoHBvRgJmKWdBf5bpcbqFvqQudnGUUyVtgfFdKCFdXmWmxbipAwMMvtotqj3SPZEyDTXM",
+"bundle3": true,
+"fees": [
+5000,
+1005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.20140792063942717,
+"profit": 0.015480951544599277,
+"profit_raw": 76863668,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "5dU2XWEaYRtYmHHJ3b3SMrxGzjqQyRkZczHpGExaFQjMgDUJoP9X5jWcRC1tSJoENzF8pfZVPy4Rm8D2WBem9irE",
+"bundle3": true,
+"fees": [
+5000,
+8005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.06451149887935594,
+"profit": 0.008442958011544864,
+"profit_raw": 97174867,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 744,
+"wallet": "3sDLPg1xXHnTJfA1BNMr5U62bCFfBtfTNoK6s5Jqbhkt",
+"entry": "2QQjVK5rzKwkujnFTyri1JKUsogkFfTZ2iibEjo5AsK11mVWACUpXHrXR7vkKvpVhE93JkwjANZKDWysLPUKg66Z",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 0.6460905293565312,
+"profit": 0.004298880481614356,
+"profit_raw": 2214940,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "EJwfZ8uFtY38ZUEu5R3cmTnEtpCDHBeTbB3VrNfedzRi",
+"entry": "5s1WCBULnTJLqvHe34bXtaYabRijFduuoGfm5iKF2njMYdJ4KYHfC2mkf616s9W9tZcjYmZ2CMz1j1tZ5uPVjQ8e",
+"bundle3": true,
+"fees": [
+5000,
+17600,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.006643780172727654,
+"profit": 0.0052475233316272105,
+"profit_raw": 39492,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "4gqJC7PW6jkrwhVVpj56pDhFMXar11ajZzMUADyXmdot",
+"entry": "5MioDyS3zJDwdERRmcB2DbDCjedGf1gFZX2EUpHssGCqZ4Ah5FbjGQC5wPu8MiJUR696mc3bHLce8uPoSXvVrMaz",
+"bundle3": true,
+"fees": [
+5000,
+25005000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 0.2188313910123853,
+"profit": 0.012227665269389284,
+"profit_raw": 167631324,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "C65pcPN7nCRv9fAWsbbri6b95QXvyVLJ1MntDj6v3idu",
+"entry": "2avmEkjAuwDF5HiQKJnsSp4PweCFBB21x3mgddn2ceYqBxv7sjFAUq9UVaAuGJXfHFMJQzPkCRp58BhmrEPen1UR",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 1.0892734030080484,
+"profit": 0.008956351175681875,
+"profit_raw": 47453615,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "F9vhG5n6FbqQfiiRkJ3SBf2e3wBJU9nHJGqcDjw2fTvA",
+"entry": "3NWTGPUHnqkHvtJ1sWmoJhoUz7iic3LtGfaspAVXfbxVDUCdXKwxvM8MmfeKo7X7wxBXUsFC8wKT3HhyxpKq66EZ",
+"bundle3": true,
+"fees": [
+5000,
+11005001,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.10913058851652942,
+"profit": 0.0036502223837759926,
+"profit_raw": 167241029,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "GHWw9uPQ1o6KNBqDRWh1aE3AQZi5osL4inxXRVCLjWC1",
+"entry": "2bVrWr1u32J2T45wwhyckSm9C7hpQrPm5XHFpTr25ziedXtHK23iTyXzKae7zTWFW9GeheHr3EVUNMFKhpRtSu4o",
+"bundle3": true,
+"fees": [
+5000,
+229981,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.4278964597994755,
+"profit": 0.007156958877409399,
+"profit_raw": 84577087,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "AAwyi2i91K8DkwS2WqySJy2B33wnf2jYKRtcDMem1Gfw",
+"entry": "5a4JGfHrVcTfXeu4d9RZDMf92sgknYq3tE8um3yGbBsmfBZYpsekXzBetBaUHuTsqGZMa62Nvui4gaBTppJDGSVz",
+"bundle3": true,
+"fees": [
+5000,
+555264,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 1.1274691929540335,
+"profit": 0.02643005716677251,
+"profit_raw": 141715787,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "GHPCChGqtKf4sFaN1wPPCapcweKXBBngB3hF7D6nT29e",
+"entry": "5ecYkH4rC8zzNUM4aFiCtmsnZyN87MugrNH5jLrndWJVLRFWkrWiymN4t4xQi4QF5kbnmkmMAoygNhpWakuHX7Wu",
+"bundle3": true,
+"fees": [
+10000,
+1005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.06489297846746497,
+"profit": 0.0011218266579148535,
+"profit_raw": 3457467,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "Nr5XBT4DZ3iBwau55vHFRc1spCMNrdnmd9bEx4pM3ib",
+"entry": "41EWDyHF7m9tCLPR5CkeKgfAEayy58hcMyzUuVFmRt8SA72Tn4tCehCqDL4nvjjRZjwwuK1ucJSNRqUbMCiYb1iQ",
+"bundle3": true,
+"fees": [
+5000,
+226000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.08591817090571885,
+"profit": 0.0037680321169054802,
+"profit_raw": 18637589,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "CLFAjVWPTQDSNXKofQ1tyK1H7QD3bAL6emqF2omsUXq6",
+"entry": "62d3fYJ9U7NwCwWxv2SEXvaD1boToWwjfw2ujpm3yVtvQQiK7xUHKCgVhVzfmmuXpYSzc6wprU9quAdBYerwxF8a",
+"bundle3": true,
+"fees": [
+5000,
+24940,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 1.6205747711467193,
+"profit": 0.0030842285821360504,
+"profit_raw": 1056382,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 744,
+"wallet": "3q5Fk6ddJgpZ7xUJzDyGp3LNPDxAXno7PDQUXoY6snpv",
+"entry": "XyKCnP8MdDas9wQvBpz2PFg1yKezPyiczFwS4tTg2oekFn9syxhc4xYRfcfg6jgszmyYLBgDsvEBC5SrUCosdKH",
+"bundle3": true,
+"fees": [
+5000,
+105000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.07989582697590586,
+"profit": 0.014137625706298505,
+"profit_raw": 88475370,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "2FTQ9bDZnHFqf1Uququx8Yt2Rk1Fw1AiWUmmw3j5RRP3CkHiU1Dg21vQh3ZHEXVPg1SHTCQ2uDokMMZk4dtMKj42",
+"bundle3": true,
+"fees": [
+5000,
+392507,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.246684441311936,
+"profit": 0.01432488763282363,
+"profit_raw": 57576092,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "3PUvtBCYU5hRJ2MaG7DNqF1XMtm61JCaPAukwo1XFEbUfFaeUmc2y8eJxysWM2Z9qUkogXMKZnEXfSpvwDYZPkUE",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.8523304978562383,
+"profit": 0.03584577273140858,
+"profit_raw": 27557411,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "2x1Y7jwpCLVDq4r39Gh9JRoKSTcmy6o7Fv1X8ApL3EhBg63T4g9YYGzF4MPRZGRGzdVzn5RLDAgAGdox6zL4BbuH",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.3837604213715361,
+"profit": 0.017548591559418965,
+"profit_raw": 170565831,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "BV3QUx7n8RsipA8hJ7AESYqzD3HfFNF3uBKrYMKTqgv3",
+"entry": "5qyQ93EQc53uiYm7ZufVgz7PzbVNhKtJ3JedBBdSd9ThysxzjzSfNv4GuSEtFPXaV97SM398eeuktpfVh6XYsrZi",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.1692465846757849,
+"profit": 0.009578615353348117,
+"profit_raw": 56114557,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "5meSr7nPQWyTcjvh67Bj5UmAChJCjzGhV3kTK2hqbAAUrigDRGWHt5cGy7dEeX1HGDYSWuXujfskFKfFyH1163P3",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 501.4500626246695,
+"profit": 453.36658625968363,
+"profit_raw": 19546447,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "JBtSLDLEatZA3MpzEc1vhW3fRKRDNpi3fT3rWS4n2NRx",
+"entry": "3Mh49BoE7D7frn3qs17T8i7pwDtD2nsqwf1YSXFNU7vFb641XEzBDv4X8bYde5kaMXwqzfCJSPeRzGi847jDmSWQ",
+"bundle3": true,
+"fees": [
+5000,
+17600,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.08112076448208448,
+"profit": 0.025663365051552246,
+"profit_raw": 15818,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "2b5Ze1k5K4QicVeDVQMdEXrxKYPpMQKi73m1b98MUjVZAW6e24ifaPYPxh76mnAA3qhpczpawGv5iSUmG4noLRZu",
+"bundle3": true,
+"fees": [
+5000,
+1397178,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.5398408501151709,
+"profit": 0.04207425283795383,
+"profit_raw": 154551556,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "GHPCChGqtKf4sFaN1wPPCapcweKXBBngB3hF7D6nT29e",
+"entry": "4AGsdHxkQPsPzdM2hWgiABxezXemBsJVvncwFvf6Fc6YiWx1PCg53vX2sYurL4DyH3BEZFoCVawMaC93mDjZNHnA",
+"bundle3": true,
+"fees": [
+10000,
+57500,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.615448224325708,
+"profit": 0.015780004667764483,
+"profit_raw": 38459786,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "2jDoURnQZxGf2GuAYArJqeiDZfm693d48WrQ6oSHmn5VdmbyeA3dk8rELrZvFR7HVW69ZHRuQAR551kyje2QqR4f",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 17001.028806584363,
+"profit": 16188.90877914952,
+"profit_raw": 94413716,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "Fnv53Eu2K5wzjm2CwTWo6fvfzZ29XBg26FqPqpVRCQMi",
+"entry": "5PzWMhRnFyEmZe2PUvBtW3LRM455kyN4Udzimcr5BbaNe2iicX7DUCCDNMV4owLy9NAS36QVbHvpcqBqMV1FhQp6",
+"bundle3": false,
+"fees": [
+57500,
+57500,
+57500
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.25,
+"profit": 0.08372190416666667,
+"profit_raw": 100466285,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "2Fq8wXAGTLNTCGZR4XLsAo11qfW4JauzXqkc2Q2L32Ke",
+"entry": "5NUoMdtusMtLSoVaxFDLSW1uyK7GsfyQJjoVv8r57zv3AVNva2HCDnejHfhTAzZyH8hJLsg8uVKJvHeHtv73RcWp",
+"bundle3": false,
+"fees": [
+57500,
+57500,
+57500
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.8,
+"profit": 0.056398286,
+"profit_raw": 84597429,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "HWkVhuwWCeav2Hsd8pCZqLcA5e1iJe6k5ppCmVzw2tTF",
+"entry": "2urTyVEKi5jEtSnwdy2mKLp8Aqv7heGnxyzLpvhvA218B2t3BAFQDbwmwK3jyW4g9Js1nwGPJAvNd1VWuK4QZnDq",
+"bundle3": true,
+"fees": [
+5000,
+2005001,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.08990358612929149,
+"profit": 0.005591072285414734,
+"profit_raw": 62189647,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "2L48PPopMqGnuktigp7CR28wyB1cTTX5qoKUJQYoaCxu",
+"entry": "5VUCB4TbyjKEGVa86T8pc7jgTSFtxDAJbyRKE7Ntuz7oeFzyTJwNAjWYvAmEpf4cRV2u4tAoTPMhB9x5kXVxsDRk",
+"bundle3": false,
+"fees": [
+57500,
+57500,
+57500
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.0,
+"profit": 0.027491056666666666,
+"profit_raw": 41236585,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "GG72C83kH9L3q83CHpzfN4ZF3XBXbeSnS59aHJ7zFBaZ",
+"entry": "24Jah3yma5y5MyRECHgKzKvjhdGe2sTDHGwqQwGu94SNPwSJqyRZzii4PdWvUMgcCvrx4KBQm3BKV65hfk5Ed9hk",
+"bundle3": false,
+"fees": [
+57500,
+57500,
+57500
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.8,
+"profit": 0.017721919333333332,
+"profit_raw": 26582879,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "GHPCChGqtKf4sFaN1wPPCapcweKXBBngB3hF7D6nT29e",
+"entry": "ZYGzRqr1nC8ksecJTJMemEDM86kMoPtEzibzShELfCSkG88dU55D1QMyMn5ANQvM37h1zdo7Pe171jggXJVcV6W",
+"bundle3": true,
+"fees": [
+10000,
+190088,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 8.575847656733599,
+"profit": 0.08315680455238111,
+"profit_raw": 1442131,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "2ccEppetsKiiZB8ogt6eXKoyA7v2LA8fTC2VLjtzdySkzMKVrpXd4uUX7bToFkxZZ74pzEqbeYNceLmggtY1sRrd",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.7412994663718211,
+"profit": 0.023555570376440415,
+"profit_raw": 124993532,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "JAJZ8FRKjjb35g5B9QVBkxTADdM3MtPTW3zXrrXNAMJn",
+"entry": "4V61wTa1XSoN4XAv2LQe9GzZMpVFaBgbr4ZpnfRcPeiKHNy7stFGCjcPrjhJxZvDwyzdcL1szWvKtcWnPbw2aWse",
+"bundle3": true,
+"fees": [
+5000,
+8005000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.1754177993013748,
+"profit": 0.01554317132037812,
+"profit_raw": 175441029,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "GiqJBEJd1ZkZP2tcyBC25ZDAVAJZo5JXmKVMr5u4zz3u",
+"entry": "31rHKSvfzKMRtkFjMLy7znP3vSwBL8KaqDfftMKCgtfDhZHbJwuFYhEsktDgTbgRCwFCK85rMfmfzS5rXYXC7yEF",
+"bundle3": true,
+"fees": [
+5000,
+242879,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.19851149695448447,
+"profit": 0.004181297146408784,
+"profit_raw": 125305270,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "3xCHBanGXnkG7KY6PnAQmbtfz53fRnErRJqurGUaLjNe",
+"entry": "FMAMU4g42gukweaXgPjRgLB7anVgdRVRneQpYHWu1S9tM6aqsNSPNbjevavv23ZbiaFiB2ireXrx6DiV6UXWn6J",
+"bundle3": true,
+"fees": [
+5000,
+57501,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.26139013287248547,
+"profit": 0.003153975374772775,
+"profit_raw": 60330804,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "BUhsUMy1yiNWMJSM7W89i8VyeeJJxin1Q3AqoRtV5R1A",
+"entry": "5ZNU8gLdA425aSmYmCfCYK7MQD1gtPd5YKCpa8VmPB25xZRmuRvZwJ2ZUxxAVF7E36uQ17vWngkpr4oyJidsAxGR",
+"bundle3": true,
+"fees": [
+5000,
+36162,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.13750659546110056,
+"profit": 0.004070734460186873,
+"profit_raw": 170005147,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "GHPCChGqtKf4sFaN1wPPCapcweKXBBngB3hF7D6nT29e",
+"entry": "aTPJd5KRmNVdMPTA5fsgDZ4Bpb12WJbz4czaaXfrm7bXSRmxQ7Kv7EE1z583XZ3wyuQ2xJBVTsPvmoyZvpWGzUY",
+"bundle3": true,
+"fees": [
+10000,
+265882,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.12650407821979923,
+"profit": 0.004592347884933196,
+"profit_raw": 152468295,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "5gQNungB5pLXE99qxwa1SkCpkq8cLzCbmJTiyEsne6iT5XP1NAJUxTdgLs5NwGTPLdQsNVzm8PsPWSE4oNciak64",
+"bundle3": true,
+"fees": [
+5000,
+10005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.2710037624471628,
+"profit": 0.019982469520126174,
+"profit_raw": 15564584,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "Cgf2xi66rxKMQJYwcSajdxDkDX2kfUSNw2CrgFWTSSq",
+"entry": "5r6MX8XeaBm8WpsJQWdRfyipSB3MUCbm9t3KxcS71DUcpvvHyaxyDzqBVt8SbJ9uiPG46E52hsXVeFDCN4GXfQ6x",
+"bundle3": true,
+"fees": [
+5000,
+1005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.5170679438079139,
+"profit": 0.020233633797302333,
+"profit_raw": 77480330,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "FZUAkRGWmDZA462YDMuR8RY7RLEfo4xSLALUMb5RqpZa",
+"entry": "4wC1MHB5dB5Q61z3i41x2VoTCWQQwWLh8C3tEMLuH9bxKmSSjEfyUxBwPUs8oHiS1YnvmC7838ZoHF1wbTxEvkzN",
+"bundle3": true,
+"fees": [
+5000,
+3005000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.09095917460173965,
+"profit": 0.007691398744272757,
+"profit_raw": 84558801,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "6o5JEK1FMjWSfxvE8EixmKbV5cTr2BWbYnqL4nQuNoVC",
+"entry": "3Jz68reqJj8FwRz7BwpmdTRjsDZUDN3Fjcv4nXx5KQWaHh93Nx7RByGL11iojKHSvkbGzgemmd9Wv5rEbq1urF1c",
+"bundle3": true,
+"fees": [
+5000,
+805000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.11100843431823608,
+"profit": 0.003933109795901931,
+"profit_raw": 104455656,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "57Dvef5iueWnRBrdciXtGzQpiK4ani4xHGu9665jP5dh",
+"entry": "2xYpXMrrtkdRRWEQvhbEoUh9W2q9zrstF96mp9zBLmRQ74pq2tCJbsc2uR4UZPUr2z8EZkzfQ12h5eWHcM56oZze",
+"bundle3": true,
+"fees": [
+5000,
+1005001,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.07691443105471299,
+"profit": 0.0034777935265134625,
+"profit_raw": 45216398,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "GBxUYZUrerFbUiJfe2dBXaujFmRYZ4TEVjdQrYBHSfii",
+"entry": "2JVxk9F8uNnZu6ogUgVH3kKXGNrWbryuGLPs9QaxwXbwi12fvphLW4Nc555G4z3kkj4w7qbyBAqQf337chdZx6pN",
+"bundle3": true,
+"fees": [
+5000,
+30000000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.3155766878773702,
+"profit": 0.013225917493873767,
+"profit_raw": 62299679,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 746,
+"wallet": "7eqdZs7aFpagXu4WVyjFjdMHpYRLjEdaTRDarPdpWGAr",
+"entry": "4437Rh1PgRsK7f8kQ9H5pgDVXs8pfzyvXJr1H7eBEbjb693N63zykCGBNAtrBfmtaBHY5tbbRPSph8jUDc7CniEV",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": true,
+"size": 0.6954052533323364,
+"profit": 0.0031189647141761276,
+"profit_raw": 1100285340,
+"venue": "AMM v4",
+"susp": true
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "5g4k9PEAMSJ7H71WnmJq5KcfF82ssjKLEbUfaFP9L7tW8JtpeuE2LuW9HMoqeQ8mjjB1bKb3P8zQKHhHhrQK1qVv",
+"bundle3": true,
+"fees": [
+5000,
+166825,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 61970.07386363636,
+"profit": 61069.71590909091,
+"profit_raw": 10748270,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "C59J29QwnBVrQFPKyCm4222V4rRCKzorUKQSyXFFBHUk",
+"entry": "2CW3XBitzXMt7PXshx9iyWDvyLmjhQWLfhUMmZiyKCr8o7QoNxrkQRWz3ZAhyqNiPCbB76p6mG7SeJcbBYLFbioC",
+"bundle3": true,
+"fees": [
+5000,
+1500000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.4964139668320766,
+"profit": 0.00022595051093293335,
+"profit_raw": 4383751353,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "5Yw22bjBi5JnGykFL7ZQ8jdTxHeLUaM4KDKTzepdpdnY",
+"entry": "PHuLEEKmRZaqrP3CTyEALvdWgpaeEw3Hy8r2UxhYjhhHxXo8dRPinVdSqXVbT5jB7HAx8V6RHnoCMWMFoGdzoLt",
+"bundle3": true,
+"fees": [
+5000,
+6005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.09445105216134445,
+"profit": 0.006684187242391544,
+"profit_raw": 35384398,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "7ifpBUyNEWFsyNpDaFxuStWwZ5zP6FMfvGk3ydaEVfue",
+"entry": "5VtDSYdwNGuBME3tb6cP1ovCkWYynb114HDDPXWzutnZfvPwgKnak5kBJ87ojTEanMpfmDPiBrsY1Daqz2bdSoQs",
+"bundle3": false,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": false,
+"size": 3.0767119191678227,
+"profit": 0.07120870756921871,
+"profit_raw": 357619748,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "6aQBxzJYsPdRvFkzXZQ8GkwPVt6X2BCYJCvywFt7u4w",
+"entry": "3FPRcLp9d7goRJNQ2PJeAGCBHF51xdHB1RWbAgjDzW81FSwpAVeLBHKdvBHdG6JHvi5ig9G6p4krW64H1sQaTNEc",
+"bundle3": true,
+"fees": [
+5000,
+246665,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.36294189135705185,
+"profit": 0.019874742629220222,
+"profit_raw": 54294662,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 746,
+"wallet": "4e9g3YD3Zh2wCPtiXwG7UrAoSMcZdn3nVEtYgWk8QShm",
+"entry": "gVNYFWDXRxGkXLL6xbW9VocqbBK7D2TKj3ttqUrB3CcjDLtNzSPpCahSobRrmRSKgKXrfoEgcVZQH7qu6YvxdVY",
+"bundle3": true,
+"fees": [
+5000,
+1005001,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.5252618198400124,
+"profit": 0.02313102928181532,
+"profit_raw": 70459427,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "GozuSuoER18LAnFprdMqKc8KX56hv216TaFmQE1xxz2a",
+"entry": "31vSkJyGrypBizguqeKRj1jQFYj2Qo5gr9G4275BfNjDYDfBYuEeosfBsGYoNx52EVBHor8ZjEWKjoNqBAMeS7Yz",
+"bundle3": true,
+"fees": [
+5000,
+1005001,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 0.11681505422312367,
+"profit": 0.010352886390539988,
+"profit_raw": 88626303,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "Fxe6V21E8Prk7bK5G34XEndbQtz8maecGekquMALTUy5",
+"entry": "g7iKfT3C4YYkC9WgydBThJkfj22cD13B2eLceHvQ8bqyW3sDEHk7uMyhEwiTe6En8RJJEgxyvFPr9HqCM9XPMVM",
+"bundle3": true,
+"fees": [
+5000,
+369966,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.1795133629347322,
+"profit": 0.0032874248309334993,
+"profit_raw": 24283013,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "7XcKqzGf6bkugPLr82fgobzYicsSpxjqRvUkuv82PBL2",
+"entry": "4hAkhdAPtbwKyjCQ516fegJefcHyyrjZWJ5WnzpkBJwMxHujyZaN3BXRkA3xszSXkKHfkbeRoyPZfpcVstLiise9",
+"bundle3": true,
+"fees": [
+5000,
+6005000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.07311540391872863,
+"profit": 0.008113319816783022,
+"profit_raw": 55482972,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "Ec88XZDGjRUGM1jzwLgi6E6fMmtR8NyQhpYdu7JokShh",
+"entry": "5pVmUvrjrkEP7s9qjWMQvGXS3yZBPbNYHnp4vVv7TUK6YbS2MWWf4tWgBbAmQLofcv89VFZ6zkCxKxX4do3KD6Gk",
+"bundle3": true,
+"fees": [
+5000,
+11951,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 3.2828219382498567,
+"profit": 0.04654468984292266,
+"profit_raw": 21267384,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "BRH3QLasguFf5A3igeSo8fwzR9rQoYFfVxCQZuJ5NaxB",
+"entry": "4SyGC1jmRdvnhgPHRp5jthzdgQgSv3mL4uJT8pD4HNLtFqufcsgwq5Gp85Vq3zA7iTmVmtNYPQtWi8jLXrHaCdup",
+"bundle3": true,
+"fees": [
+5000,
+17964,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.5545103165838471,
+"profit": 4.583963687795643e-05,
+"profit_raw": 41433222,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "2JogXQxTvRpbuvkSykdarcRF2xz3nSuNT3Dw2EQnvTtu",
+"entry": "j4vKpEati5B5L1cZj2cjTx6UsEADkg132Zy8qwud1voH7F45mDuAKYEBVtYo7FaxazfGH7RtSxSXsgHbNzMgzSV",
+"bundle3": true,
+"fees": [
+5000,
+77273,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": false,
+"size": 1.0547794761845557,
+"profit": 0.013964493950466525,
+"profit_raw": 33516636,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "CJhx27P9LmBuSUDxmNMybobo4qqpXuE5tVjm5N3xUqo5",
+"entry": "3DgUMCZixJbQm4Luoc6tppUDpw782f9mx1DNP2aRBZmpG53GMpnNasvbnrj9NPMYs5ZRJfN5C6fEK2ABcUaiaXAj",
+"bundle3": true,
+"fees": [
+5000,
+500001,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.06354048325256792,
+"profit": 0.005238930381347603,
+"profit_raw": 41225138,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "HoeB96D7kuxKFhSkmNKjKDXMPq6t6xFyRyLk6hpmz8nN",
+"entry": "2ffQDRxGPtQ9be4j99LAQoAtVzv3Fbxu79cE3JDNQ9ncQU5Q6NMagWTtBSpiqtNigJtRNeUnrNY3isxiWDSo3mC7",
+"bundle3": true,
+"fees": [
+5000,
+1500001,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.3236159604738055,
+"profit": 0.009051853940013802,
+"profit_raw": 27970975,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "3GqLbbfgCMRG1wcoa5tP6trVnRHGi4dXZ8AhRXCPdBfU",
+"entry": "5mN13xvQ6QCzdME4UHo65gbJG3CEKDJbvo7nsiHPkNJjY2PyoYpzC2oqGiigFtWAGpoQmqCndmdjy8jFskKixuxZ",
+"bundle3": true,
+"fees": [
+5000,
+76832,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.3727639738065131,
+"profit": 0.016591733005519516,
+"profit_raw": 57371194,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "4BuDdA6WmTiAxfN8QC7nMrSNQFUSXa8etkThay3WW5vs",
+"entry": "58cXsfug3DGUffJucaT5Nu6VqE3Gr8KtSFXTeDmsA6MfbejkV24dc4Tm8A7kgpWQFsHJsK2wqDosscWPqKcEhX79",
+"bundle3": true,
+"fees": [
+5000,
+120009,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 235.3526957131433,
+"profit": 0.00023011860171377198,
+"profit_raw": 684432446,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "H7dSJVNKhzzY9HdASqKXMBtcFz3hhbDShdJeQJeAKnLG",
+"entry": "oxMsPHXtTjvMuYpfy3gLqWsSVKNuGuwoyrYZV4fw1sSfZaRVdxocUFhhLFr4FvFgby3vMAxmUFyT9eUagjqegi2",
+"bundle3": true,
+"fees": [
+5000,
+152039,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.28192138033302716,
+"profit": 0.013299189730229944,
+"profit_raw": 46772425,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 752,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "47u4ZjD2X2ZLzefg4kL2ttdfL9atKYBNFsHosaDDoZFoRRhaKo6ReZUtvNPsgYCp8wRpULW3g7wunGZ4QU3riTLX",
+"bundle3": true,
+"fees": [
+5000,
+1005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.08610408389431204,
+"profit": 0.0038559013243972817,
+"profit_raw": 18360564,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 775,
+"wallet": "CkrWdzJpPNzgiTT5sMJ77sFcuBiyUEiXsVFthyqvvRNR",
+"entry": "FkGTdaxbt2csHrdCJUEUhnbzPMDXcsXphEafwn2nV8mSowiZqkiKUsCKsG24EA8CjawYyEhYXppLVncr53HJP7t",
+"bundle3": false,
+"fees": [
+68525,
+68525,
+68525
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.0,
+"profit": 0.04309833133732535,
+"profit_raw": 64776792,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 775,
+"wallet": "tT4iDKLyWJ1KZHJrEtxhUYR22Pej8pmMdK9rTtQAhaY",
+"entry": "472rtPRCShSn976pLkCEbsJirZ5kCXZsRaFKhYQ5eKLwMjyvgNsRQzxBNDKCZ5YGzC8rnWA4NKtGpEDUtJy7hPM9",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 0.574550876986542,
+"profit": 0.00015687365773392893,
+"profit_raw": 86487,
+"venue": "CLMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 775,
+"wallet": "AtTjQKXo1CYTa2MuxPARtr382ZyhPU5YX4wMMpvaa1oy",
+"entry": "334oBNjC87eZLBcX2dMcCzajbnqRk4v7JWcs7A72sgGcv1sfDGz44boKpcXnyQkhyo6Qagni5cwtimqqjHDjXNQJ",
+"bundle3": false,
+"fees": [
+5000,
+227062,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.4945274760772638,
+"profit": 0.0577842602939271,
+"profit_raw": 577524543,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 775,
+"wallet": "AtTjQKXo1CYTa2MuxPARtr382ZyhPU5YX4wMMpvaa1oy",
+"entry": "4xEgJVnGPsRevrLs5WHoionYBqcqyXF7YDWEJfuZ6uWNEnyyS5phunQ4Dmxx4ZGZZKQSzmC6zRyG9ttfH2DzNKgE",
+"bundle3": false,
+"fees": [
+5000,
+87094,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.8427992765416208,
+"profit": 0.005850330977757753,
+"profit_raw": 6732704,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 775,
+"wallet": "7aMesbFwdi3HP2v6YsSaXo3fdXjEvfeGaMKzNGNEDqTk",
+"entry": "Ziib2Uq7SC6EAZMFAahwQcXiJTRLrFnzMLTwLvZMZRGgEQqvRbQLNDhLRPNh9N1mmNYNJStZGSPCiWX9sGsB835",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 0.8032514334436696,
+"profit": 0.0029499596153548676,
+"profit_raw": 1487670,
+"venue": "CLMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 775,
+"wallet": "HwDZKcndVwLxizpxASTZPCszZbp1ZkM22TdhbKPUkuZM",
+"entry": "2btaTZS2CaB8nikqwQHU3Fy6kS18QmURA1HcUcyamfTQ7adsPNLBnW5QYadBfcUgaXdXhaSV4dj7iEZWGWtmmgFf",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 1.1356071464746416,
+"profit": 0.0017489846476218215,
+"profit_raw": 81361661,
+"venue": "CLMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "4SdMWYVrXNDEf869aiGKV92cB8rzGRmcb899hJ3m3KF8nKGqdM1APj8biPENoHN16c3M66TgyN4s6rbwmcqYKj3m",
+"bundle3": true,
+"fees": [
+5000,
+1216760,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.13962825875390028,
+"profit": 0.009639629649436942,
+"profit_raw": 41461241,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "2gGWNALSBPYyTP1SkSogWvX8xb28bhJqwEEbWBZyvErJMyNpnHanWS9oeh2bQfcvJELcwDELMRdmJmq8GeckSCw8",
+"bundle3": true,
+"fees": [
+5000,
+10005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.1811048798567629,
+"profit": 0.01969746164687906,
+"profit_raw": 119356677,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "DwYVzJaAW683T474NP2nAe7S84cLrbhsUWqCcKko9Lr8",
+"entry": "4fswBfLLWcLHC7KWyhukfizT3xmWVDCEB1tXV3wAS1yzKensEC9fKieCDianrTyNq8JMNgSb6hhm6RCKBt5mDzvg",
+"bundle3": false,
+"fees": [
+10000,
+105000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.5349615650872785,
+"profit": 0.007632830731807804,
+"profit_raw": 2466386,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "3t2Twdy5CEQEEru4dTAn86qfjR5eMUYHBFAfGDd1TZAGbAchUUzjnt5bVpYnzgEuXq7JA9PWA7in3STEsRPRZacz",
+"bundle3": true,
+"fees": [
+5000,
+1004999,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 2.271690042575278,
+"profit": 0.06488347881912926,
+"profit_raw": 85213816,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "5bWN2pJSRLfW4Xb1fGvZUMhgd3yJmmX6sj1HNmb7A1DuymMApLGzxWroi4S7M6f5v5SgzsSycH7GT6h8yHrAroD4",
+"bundle3": true,
+"fees": [
+5000,
+151070,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.9986611354432655,
+"profit": 0.018931054344556556,
+"profit_raw": 48490191,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "DwYVzJaAW683T474NP2nAe7S84cLrbhsUWqCcKko9Lr8",
+"entry": "5nGDU9yE2DNk3Mj2rDP97mxEKbry53xTKvnFsCJZ7MCgwScEa8ApptRCc9ZntZdb4CsUYNA5SguFVSYYQN3SEtw2",
+"bundle3": false,
+"fees": [
+10000,
+11000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.09180676142569522,
+"profit": 0.0019959882162300015,
+"profit_raw": 2526509,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "DwYVzJaAW683T474NP2nAe7S84cLrbhsUWqCcKko9Lr8",
+"entry": "39Hs9vW9pf2AVd99HrYGHVL1UYoMiEEsbFCyW3ErMNMPZUSVgqjqswYhMk5nTrg2yzkrLd29XrmTBwViQKUo3FPA",
+"bundle3": false,
+"fees": [
+10000,
+35001,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.057009797633297984,
+"profit": 0.0034234469520393724,
+"profit_raw": 345047460,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "Bo4hWT2nGhJmfr4GXuUCTbaUDUQPnEH99F26rfvoHrXw",
+"entry": "2BT6pSanSS1bj5ohBpvCau9Gv1Tk4Ljvxu6V7rb1RFgob6jh4Ed2tSn4sfHKM71qkmZioDn7RVp86ZJJaEUGbCow",
+"bundle3": true,
+"fees": [
+5000,
+10000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.5235912999877549,
+"profit": 0.0011324908288663613,
+"profit_raw": 232202,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "DwYVzJaAW683T474NP2nAe7S84cLrbhsUWqCcKko9Lr8",
+"entry": "47dqB9sN1pNSLG5Hq9UMHr7BbML4ng283ScRmaDh96v92iGMNkMAjfreeJAqguzDcX7RYGHcAeYhjCDjCCvpsBst",
+"bundle3": false,
+"fees": [
+10000,
+305000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.8076406846841575,
+"profit": 0.031747973033667345,
+"profit_raw": 65104294,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "3JTCgEY1yNcbhJ9qKtkUwG42moSQkDCE331SSqd8SQ7gV6q8rpWLAGdvv1559uvtzQJqWo4w12jNjcGVqEtuuitx",
+"bundle3": true,
+"fees": [
+5000,
+220185,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 2.86537637158967,
+"profit": 0.009353565309722634,
+"profit_raw": 18672030,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "GHPCChGqtKf4sFaN1wPPCapcweKXBBngB3hF7D6nT29e",
+"entry": "4R1BDGjq2zC8ZKXkyNQh9rim25LsaWGJhNhghEjAJ1XWJ7Vt1ZHxfh3j5MRh2gBZmTeo8PYByqXv74vaCY6xnHNt",
+"bundle3": false,
+"fees": [
+10000,
+2505000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.0834512866433063,
+"profit": 0.015993005385455086,
+"profit_raw": 248911997,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "GHPCChGqtKf4sFaN1wPPCapcweKXBBngB3hF7D6nT29e",
+"entry": "55kknitiMSnY7GBYEEbf1grRbXfUQ1XY5TJoZRN4Zz6KoqQCzdkXXz2N8raG1oarwechQ2xYVhTRmc5n9TGVgjnq",
+"bundle3": false,
+"fees": [
+10000,
+105000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.9647644543070801,
+"profit": 0.04353516328665624,
+"profit_raw": 65940746,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "GHPCChGqtKf4sFaN1wPPCapcweKXBBngB3hF7D6nT29e",
+"entry": "3UsxcJMibRvW1iGJYfxo9CXbYgHV1FkGaLJmvMkozYKwHrU8Kh7SzPaVHJSMBf5iL5caerQWqxZ8iE3Xz5MfD4s4",
+"bundle3": false,
+"fees": [
+10000,
+6500,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.22598444320064975,
+"profit": 0.004531992760883042,
+"profit_raw": 12627076,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "GHPCChGqtKf4sFaN1wPPCapcweKXBBngB3hF7D6nT29e",
+"entry": "QxKRZuoxKkC2U3MHBfwVnNB35e5534v12Cctphz74ag7CJCpfgdEpyGC5xkf2Wn25MyFTVM8KBeXtgfXQg9GgxX",
+"bundle3": false,
+"fees": [
+10000,
+105000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 4.1580777348897735,
+"profit": 0.02709975542988886,
+"profit_raw": 12930213,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "37ZK24ib9Fhp9xKyKHMiZoX4VTTzrAENkntK326N5jto1CCbPJ2oafypzTng8Red4FXuQEdLyG32xp1j3b1ebHWJ",
+"bundle3": false,
+"fees": [
+10000,
+3005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.6888216925675605,
+"profit": 0.02872092908640976,
+"profit_raw": 123836343,
+"venue": "LaunchLab",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "2s8q99jnrj3ffHULbJzVMcXs1daLzWe7GLcu9j8tTUA2mPnZ41dAEFpW4C86swnUYVpR3zZ345gxwkaQ9H8nxFFR",
+"bundle3": false,
+"fees": [
+10000,
+1005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.21067304881196747,
+"profit": 0.0030016605554278875,
+"profit_raw": 22568764,
+"venue": "LaunchLab",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "4sE6EWegdoChMkVvq8oHJTjFjzuFtaW5RWbkAscLCbV6mpRULndXhVwkq8sE53D5U4NyPn7GoNo8z4GaVjdvYFz2",
+"bundle3": false,
+"fees": [
+10000,
+1005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.18944177132106796,
+"profit": 0.007624209328876309,
+"profit_raw": 79686409,
+"venue": "LaunchLab",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "RDkNHzdaX2QA4CrBeyrhmbALzUR5MVaSzQ58uLUpNUwUaEAj9sUp1Rq2ByWHcud5ECX2od5yp4u7NEgjPByqGha",
+"bundle3": false,
+"fees": [
+10000,
+6500,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.950796355527746,
+"profit": 0.0031129321918807367,
+"profit_raw": 3033474,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "UCj6UBE7GKVdHgGDTsXSRfuX7vpLoz6DoXi4AR9qBPmPLkp9KGzqEyZoubeXQM7pYu4sHA86KcGkYWjzjUFa72N",
+"bundle3": false,
+"fees": [
+10000,
+6500,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.03911130315666668,
+"profit": 0.0028997384822024496,
+"profit_raw": 68674899,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "4u1XLZDP1XHgrjRt2estufBsQ8fDcNiP6Ue53XYmjwzHDdAu2bJYCSpHLGyd1HwLvaK5ouVvjpZr77kweKt2yFnm",
+"bundle3": false,
+"fees": [
+10000,
+15500,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.05352226781336844,
+"profit": 0.0039138792367083884,
+"profit_raw": 76696386,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "3nuZmNjHXZvxiaJzRUKyt6rnscFdwiPd5xXPtz7Y9xioJD36NHW3ubjWU5JNd2zYVRXFignsoBBEgEC3t2QXUWCz",
+"bundle3": false,
+"fees": [
+10000,
+15500,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.05575997651938951,
+"profit": 0.0038395520896749,
+"profit_raw": 72249099,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "9xxQf7R3ozm9eczfpBpTD9hEnaZ8vWSuYjE6S5UuqNYPNGdPc1T711YkwK3X8pYQwdd39gbjzkTjioJ5dcxU87c",
+"bundle3": false,
+"fees": [
+10000,
+5000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.07500241539849659,
+"profit": 0.005933937490711369,
+"profit_raw": 39229692,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "2LatW3YTmf93WEjU1hzYXk7hsSNUU14rME4E6TwfxKPjj1xaYYHHxRNcDfWmFjq7scHALBuJThk3jZD8vozsDdV5",
+"bundle3": false,
+"fees": [
+10000,
+8005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.24952397031796816,
+"profit": 0.04640789512561929,
+"profit_raw": 1841258622,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "3vofSUYrVZNW76F8ebS7z7KtGVUDjveSYo3iuy38aZbbY1CqZtP2THF8ubZvrY6nQpwV8ppDD4rQNXeDavqBhYzZ",
+"bundle3": false,
+"fees": [
+10000,
+88163,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 8.451299105118844,
+"profit": 0.03922794378555458,
+"profit_raw": 45998685,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "xoYXFTbb8s94vrZCPrH2t8REyWM959ezTDrbqEr7SULwwSxkJUuSkLnJCAfL4xfA1vw24Kob9uPk6vKNkaL8hnC",
+"bundle3": false,
+"fees": [
+10000,
+238508,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.11504767934532391,
+"profit": 0.013869071287173823,
+"profit_raw": 305095695,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "5RimWBqQ9gdZFSMqnwEvDZ4h2ac7fKDhFEUt6Z9UhizeGbqUx7yMRS1j1xkKanfoa4S82AEgvsHMkcpcf3xDtTk4",
+"bundle3": false,
+"fees": [
+10000,
+227387,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.27791198396214545,
+"profit": 0.014937738455761988,
+"profit_raw": 136032957,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "3HqsyQevgJkvaxvAQdWDPxSi8zx1siUgvo6QQ9hCxCtnJoYgHjMTPDo3qLyWV5gkLeRMh1kH6Fb3a1wkrSzx1VZF",
+"bundle3": false,
+"fees": [
+10000,
+8005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.21076342767091583,
+"profit": 0.0017682104210627074,
+"profit_raw": 3322262,
+"venue": "LaunchLab",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "4QHeJ7nccS8gvk5upxvzPWUYjdQ6N6h85ueEaGru4rKSsi6paEG7cbuMKjNjiu9hJ58noMHRtmMDzFzPAtCXRMRB",
+"bundle3": false,
+"fees": [
+10000,
+14755,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 2.1242110189459726,
+"profit": 0.008546755756112785,
+"profit_raw": 4180252,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "2QtLqyjXfCJg3pMqBFnnhvdaK63oNR47feErDxE1PHwXQPNRaiGi4LLwSsqF9TDzF86iPVkyhNfTD51QKePNVMVq",
+"bundle3": false,
+"fees": [
+10000,
+105000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.10436927809612301,
+"profit": 0.004744392287815253,
+"profit_raw": 22501585,
+"venue": "LaunchLab",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "XUsz2QTddMaSTsBbnCuAcw7EvaEZV4qWhHdVNRTBpG4TWs3Tr3m4xLxxEZzGVK2W34mZSfMJoCnbbqeCkUeSv22",
+"bundle3": false,
+"fees": [
+10000,
+56205,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 2.094833702867437,
+"profit": 0.006419568632131322,
+"profit_raw": 1248750,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "34jinTPdKhg4g97YGuiuoJMNqu8AbgrQVgy8xyzTv351LcPPbUfsv9vHgqSBd6F5CcmFSfpqrvJVncV6fXvT4rQv",
+"bundle3": false,
+"fees": [
+10000,
+55000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.0880176811795664,
+"profit": 0.01268819185326985,
+"profit_raw": 107035113,
+"venue": "LaunchLab",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "e65B737gto6CVAUT5PoZb8Ju86oEm4ntHUJ9TUHPgQ2EWxSC3Acvj9UwhnAw6cm8mqXRRE8pBmPf9EGtE12GtSD",
+"bundle3": false,
+"fees": [
+10000,
+35001,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.3082539422660501,
+"profit": 0.009917149655487885,
+"profit_raw": 25321083,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "273wMpvZc82Ww7vw14V3NR2DwYEP5hRWuyFW6aFgHipe3oW89XJceXY1mV9fU1oFkmPjYgnrQAeCqMkMZwgXQT9q",
+"bundle3": false,
+"fees": [
+10000,
+2005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.38515512907345917,
+"profit": 0.06133483188587122,
+"profit_raw": 796235429,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "7w8LrUrxUS4kcR8rpRcZqzVUfjMq7efssjyxWU6aB39s",
+"entry": "oFVpcThUtdmA33fi5SCW4LVEtm2CqJqxEuzeB7uJmgH4fKZvTM4PYXMveAYD1bJV2HoVZpz7HgmwZ8NGRa4SHGj",
+"bundle3": false,
+"fees": [
+10000,
+89280,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.162997720559222,
+"profit": 0.0030024280393678836,
+"profit_raw": 2558392,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 777,
+"wallet": "B55er7J11DYztB1m2vpqbJz3wv3AkGJuXest5YpUtJ9S",
+"entry": "3juomhn48NwDLo3UeruhVVqS4Ca2UqgHnhirNUYDcc4i68YQ7TUFCdXCxbbrZLqAYr3EyeZaoAHZnDjfhCZHUZxV",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": false,
+"size": 0.7879478618706273,
+"profit": 0.0019273000937568138,
+"profit_raw": 953493,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "DwYVzJaAW683T474NP2nAe7S84cLrbhsUWqCcKko9Lr8",
+"entry": "2Ybkaz3B8kbeQoXkChnQSwzhEzogUvxHx3cS2nVHsGWVkLbnXmFeZiR2yMUW4K2SpRr3XnfpMwZnPx6STvLnDBDW",
+"bundle3": false,
+"fees": [
+10000,
+5000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.1077543291206262,
+"profit": 0.005478145684934824,
+"profit_raw": 45755295,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "DwYVzJaAW683T474NP2nAe7S84cLrbhsUWqCcKko9Lr8",
+"entry": "3L1WcyXJ9YrdAhkqJFNvUyZURUrv8oSmaMirgtRiVbfCG62SwTtV1NjvJKXFX6Sbwsso2iDbmgseQ3KrW8ehAPtK",
+"bundle3": true,
+"fees": [
+10000,
+15000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.015658817878521976,
+"profit": 0.0008563185511171671,
+"profit_raw": 6632057,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "DwYVzJaAW683T474NP2nAe7S84cLrbhsUWqCcKko9Lr8",
+"entry": "pi9JaapA18ip2kKmHFdZ2kAgnF9fZWaiai9Q5KxL7cuMcJ91NXMrjfsQyTX13yd3aq9Zkynv3948cjrLZThAiMK",
+"bundle3": false,
+"fees": [
+10000,
+15000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.018136788093324367,
+"profit": 0.0015740043589183737,
+"profit_raw": 12055428,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "DwYVzJaAW683T474NP2nAe7S84cLrbhsUWqCcKko9Lr8",
+"entry": "2E9Y1Jhi1gp6UWJuSRBhUe29A7c1Xc6V4MB9kqNffVNhiiUJcJVEpexsCURRY5Ht1PDaazCjPhBd9F8mbSTdxjX4",
+"bundle3": false,
+"fees": [
+10000,
+15000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.032249565044588015,
+"profit": 0.0008194500569830175,
+"profit_raw": 2893162,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "DwYVzJaAW683T474NP2nAe7S84cLrbhsUWqCcKko9Lr8",
+"entry": "4iuTnKSHFgXdHtdPCRPFXgQ5VhBBNRja7XVMz8G4KH57wadrFTXhKqLTp62JAVuibM3cdP6CW9mYU8meJ5DfGyeK",
+"bundle3": false,
+"fees": [
+10000,
+23527,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.029370475772556266,
+"profit": 0.0027210976275648174,
+"profit_raw": 39620733,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "DwYVzJaAW683T474NP2nAe7S84cLrbhsUWqCcKko9Lr8",
+"entry": "2WHrYgSf85DXdQdHodEYYnYATYSh3dWNMcXQK3xiwwSKQfXZRNtDsCJGqeXre6nxiDu8EqdK7uRLSTAsiDvA8sk1",
+"bundle3": false,
+"fees": [
+10000,
+63021,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.7972283872403252,
+"profit": 0.015385325344111142,
+"profit_raw": 41317373,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "DwYVzJaAW683T474NP2nAe7S84cLrbhsUWqCcKko9Lr8",
+"entry": "3uCsCTs6ufrgRqJ3TYVjsAeCUWWhTgfo6NNxXpaTuKEwKAFVjVxp9W6CkkAyHSGLrqwRpbchPPHKxgwPHP4ehwGa",
+"bundle3": false,
+"fees": [
+10000,
+88141,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 5.448223002835109,
+"profit": 0.029864801413959037,
+"profit_raw": 21077050,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "DwYVzJaAW683T474NP2nAe7S84cLrbhsUWqCcKko9Lr8",
+"entry": "23WnFZjHbSKQ3Zwo3rf9YWvTLL5sWZuvSqfb5C4YkTZ2yC45M3tJURPWY6BtLQEKKXXkNRC9CfC9qBNfpwyJxQ67",
+"bundle3": false,
+"fees": [
+10000,
+80001,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 2.1017292345583383,
+"profit": 0.007727691090406709,
+"profit_raw": 3281015,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 777,
+"wallet": "DzbxzDLkFYnFytGVX3GUmGEzKVe69dFQbTeUzK14aUCH",
+"entry": "4eyExpgecbA5Zjco23hJS8nP7k7YWZFEvbkZ9GqjhzJThVWsHZDkX1ojvqQ2ZCqvFecj8R9TQhVpyUXcU4zy9ZNb",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": false,
+"size": 0.8109493664722315,
+"profit": 0.0006776119983425302,
+"profit_raw": 351861,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 777,
+"wallet": "E3AqqWrkUZ2bDVTFmEZjqcBUv3rBsyaf8mdcmcQn6vqT",
+"entry": "5TDFmKTet5XmVmNac4vSx7FEvXDCUs93cRiQGDsGDtwZ9hoUGwK91tD5bktnmDkXNDn6xDKVzu58xBtw1ygNE35S",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 1.1470336377913648,
+"profit": 0.0034818389804981407,
+"profit_raw": 183421187,
+"venue": "CLMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "Bo4hWT2nGhJmfr4GXuUCTbaUDUQPnEH99F26rfvoHrXw",
+"entry": "5RBKhxGsTN6AbRztWXwLCnYtYfChxDoF5tRdeo2wJ59ADgAWfHBFLpF1xZss57e8GmeMFaiK8Yje9e2P6UUGgBeV",
+"bundle3": true,
+"fees": [
+5000,
+15000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.3424347139545218,
+"profit": 0.001869735526161815,
+"profit_raw": 763133,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 777,
+"wallet": "448wX9v4xKMujJztJrYi3fwHVo4cmVBMkviYZoE4WXdY",
+"entry": "81e7oxiBaMF8VSFfAadiG17frTqAdzfH9BUjAyFB82odwuRjYJeN9CwakdJh89aRaT74FuMPJiM4gHDFzNku65z",
+"bundle3": true,
+"fees": [
+5000,
+9223,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 0.4935294770396403,
+"profit": 0.09848049876841089,
+"profit_raw": 399086593,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 777,
+"wallet": "HP93EZeMZxsYnnMRrRPcoA67H5hN1ga9kCHi3nCvQ79d",
+"entry": "z24tKZKdkaBapS8BhsbEUdqkE4akWv1YGVGP16MYEBrN1HjrmFvVZemR2h9PjEnTWMoAeNkk64DeXyCTv4rzQSA",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 0.7429317013555545,
+"profit": 0.00083186677870034,
+"profit_raw": 468719,
+"venue": "CLMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 777,
+"wallet": "EMNCYyaFxKmsMNG9RDwURch2HHuoXnNumjr8L9vHGUtQ",
+"entry": "62xkNt8jd9sRpdop6rtsRERwzp5kSxSuoA7Dr86VBoKSB2LfnLtCnWAzdumrZHErRnFAJKzXJh9ey9DMPZpp2Bvh",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": false,
+"size": 1.3483504479831527,
+"profit": 0.009413283113195422,
+"profit_raw": 1668189516,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "main",
+"epoch": 790,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "GZRf4uRZuUbE6yxZhgw2JwkzmofRbMaJqWr8NtpxSmsV894Umhdz7sLh5srNC9NVAJ6EE5MiqWGPJZ7bohahkvm",
+"bundle3": true,
+"fees": [
+5000,
+1005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.24634595495197986,
+"profit": 0.014082476790780766,
+"profit_raw": 62729844,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 790,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "64Eg5rZ8X7RE6td73RcCWaTP5qZCPJnkApkzMDhd3YEk9WcjcKkpuhGcut2BaybNmM2C2Yn7qag7dQ4v1GJ8vEEh",
+"bundle3": true,
+"fees": [
+5000,
+2005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.4453917891778052,
+"profit": 0.007276715358013894,
+"profit_raw": 38322257,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 790,
+"wallet": "GpXRS9YkCoS2yDHonamhP5M2teVsBuAJQE75FyJTXuAa",
+"entry": "2YuPcfBHExKGfHvV1xTiFjEyCrPBTbQnUbaicjFuDrrMa3H2AwMDU4jnsKaWFKA2hS1emAFRtAzM8LyjKdQAsP6H",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 1.2858324177926848,
+"profit": 0.013367416997392596,
+"profit_raw": 27959073,
+"venue": "CLMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 797,
+"wallet": "5deCzaoXXVcgoMJ3kdu2oBqn2b7wQLAghMH13v6Mje8V",
+"entry": "5hJEegKRdryfBuH94LMak1zoLtfimWAeaTSWNyhLWn2SGTd8oa69PGmmeFyH6LF7sT2fW6J8HRcveatqnVCuCmGP",
+"bundle3": false,
+"fees": [
+65000,
+65000,
+65000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.0,
+"profit": 0.03752776956153054,
+"profit_raw": 37490354,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 797,
+"wallet": "8QKeertKJ3PmVPRA6iFx87LMa5MnPZJThasJF4FyPKY1",
+"entry": "4CZGfr4jQZ15RuTLG6dWQt43Kjkef4CKaAxUgh49cAvu5hnj4i2j5UGnUTFzra2FSQGAA6VFYKngLjQUh3RTBc2m",
+"bundle3": false,
+"fees": [
+10000,
+5000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.3011755272540006,
+"profit": 0.012803129709509493,
+"profit_raw": 73631024,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 797,
+"wallet": "8QKeertKJ3PmVPRA6iFx87LMa5MnPZJThasJF4FyPKY1",
+"entry": "2ZkhzoCzDjD5X55WGG3tYm889HV1dn6YXRTgRoqp7p4wB7fZ4Fhic5S157ugvqiLcSygFXob2uEfQYcNXdJHPbq",
+"bundle3": false,
+"fees": [
+10000,
+5000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.6957769940310279,
+"profit": 0.00483262711347707,
+"profit_raw": 6227982,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 797,
+"wallet": "8QKeertKJ3PmVPRA6iFx87LMa5MnPZJThasJF4FyPKY1",
+"entry": "5fCrUWbjVhDjMa2jGM1vECNJZLmfXrrdzekPdxnNn5RGsoBmgaWsotfX4X3wkoeb8aevN1Rh6LvjXudmZLwRLyPx",
+"bundle3": false,
+"fees": [
+10000,
+5000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.3084611943888578,
+"profit": 0.006188658132494143,
+"profit_raw": 21054509,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 797,
+"wallet": "8QKeertKJ3PmVPRA6iFx87LMa5MnPZJThasJF4FyPKY1",
+"entry": "2Hn5zpwnhoyxm8dY2hMAjKYA1dFj3q2jKafFB1pMTn2KntWRmMXdKA7miNdXbeYNhDoEfXw34bHTZkf27awydrJj",
+"bundle3": false,
+"fees": [
+10000,
+55000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.300674667373419,
+"profit": 0.03814884628223378,
+"profit_raw": 150849891,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 797,
+"wallet": "8QKeertKJ3PmVPRA6iFx87LMa5MnPZJThasJF4FyPKY1",
+"entry": "mQMSd5uf668dwVc4VdzMU5NCNqBXc8Sfrf5fCw3th6nmPLHarXhvMNtWEsbAVe7ZAsT2zE2ZLepTuTiyQT9dwKx",
+"bundle3": false,
+"fees": [
+10000,
+42500,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 2.7272112645882394,
+"profit": 0.015815640477974038,
+"profit_raw": 3438417,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 807,
+"wallet": "8QKeertKJ3PmVPRA6iFx87LMa5MnPZJThasJF4FyPKY1",
+"entry": "599QJdgdFwuYH1VpAPyUEoPPpPfMBvbD32FVKff6bdnH9BKUnDPP5TStNseNCdCGWRWTqMTK2vgKjimKUkQtHFMq",
+"bundle3": false,
+"fees": [
+5000,
+1005000,
+100000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.2911128952897339,
+"profit": 0.05510291672447927,
+"profit_raw": 337303497,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 807,
+"wallet": "8QKeertKJ3PmVPRA6iFx87LMa5MnPZJThasJF4FyPKY1",
+"entry": "qxrkMsxB8B5LeGYLMye5Vb773aDSswJdvTwDWRas6JDAavaWpcSbSaLTvNf5dhysyGsVueEDmztawhUe8aB8XUS",
+"bundle3": false,
+"fees": [
+5000,
+5000,
+100000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.44536733423857156,
+"profit": 0.015935101592243803,
+"profit_raw": 35779682,
+"venue": "CPMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 809,
+"wallet": "2Yw4RiwscBEEKPksbiMF8sUqQxTyDtEZaT4644kxPd2w",
+"entry": "fQwsqRk8tywgerVDUFD7ex7uZX7WBN7UaHR9bktJg8YzzokK1Ndyoo3RweQvtVVwxCpftgomkpDHeB6nw9NEVbB",
+"bundle3": true,
+"fees": [
+5000,
+6207,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.20114313613788865,
+"profit": 0.003465884076874349,
+"profit_raw": 5596624,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 835,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "48bkbzPg9Sjvy8gLttFvSVQoKxknttE9fZewW9oqZQMQNAMARJYUhXbycbN6ZTuYCiyGDe18X65L49Bi2MeS3pJB",
+"bundle3": false,
+"fees": [
+5000,
+105000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.024011845862889857,
+"profit": 0.005459031235437766,
+"profit_raw": 112424773,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 835,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "3qj2UaNoLYbgBCzcvuHyLBsLCktW8Ep9BUdzByVoTLY3ApGcCXu4YRsNf4s22xiYHiKSUEc9dyeRivZQwt3RhzB6",
+"bundle3": false,
+"fees": [
+5000,
+405000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.5550430475903165,
+"profit": 0.015697566453883077,
+"profit_raw": 7804348,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 835,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "3konTkbgWdC7CcngRCib9uyAYQ6SrHAtr8mfP5VYJTASGaYiFyzRRMssxbTLipGSmnwre3KCr7VSihHjrL1iLrwY",
+"bundle3": false,
+"fees": [
+5000,
+1005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.1776378566726,
+"profit": 0.018786877027997837,
+"profit_raw": 104597439,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 835,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "8Ztp41S5owQ8u4syZzzHxnmMTdBnwQvCutxkyYeG3CNd6AKrc4aj2bMkiPjfimb4MK4PdFTYiCWaatTXcAtHiUW",
+"bundle3": false,
+"fees": [
+5000,
+1005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.513862780242942,
+"profit": 0.0877212924590392,
+"profit_raw": 286543458,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 835,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "3oP4nrMuQ5ch1QNdyqBYQKcy1QGscUML5nFBgTz9TQdnL9cCkxfjzb7QccLbbDJQL1w4iAoSjjaAJMqooXWexAKd",
+"bundle3": false,
+"fees": [
+5000,
+405000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 1.4755801418641419,
+"profit": 0.0157078474715099,
+"profit_raw": 11214212,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 835,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "3cvNMRBTMmbQeCWwwHsxECibFw7gvpSp6RnBQgBKuLk1ywGBZkYg5SZbzjHxjuRVGNynbtEbYZyGs5HUSnf6ro5s",
+"bundle3": false,
+"fees": [
+5000,
+7505000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.05001922773218044,
+"profit": 0.0035389586169933527,
+"profit_raw": 700444447,
+"venue": "CPMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 835,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "537pujF1ftyCzDivJENKtecrcBMj3HMQfV2MHoEYuJBQ312wxW3oDSFrZ3gsY3vD5aRzXLzJE1VuayQZzfND8KaD",
+"bundle3": false,
+"fees": [
+5000,
+1005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.18784052577630975,
+"profit": 0.029002317727917934,
+"profit_raw": 78045552,
+"venue": "CPMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 835,
+"wallet": "J9qE1ZEpBtL87YHBKBqxoaaF7BBHnxuB2wG2m9GBGDx4",
+"entry": "5PbfTBFdYTaEQyzxptdvY9T25PwGT9Qtap2W71FAssmD1VNef1yhMEUFcWYLKvbSyeRcKbtSnh7Tjt4NXHSc6kQn",
+"bundle3": false,
+"fees": [
+5000,
+1005000,
+5000
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.21342890345924873,
+"profit": 0.02777566724958387,
+"profit_raw": 63055384,
+"venue": "CPMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 835,
+"wallet": "4c4dtENv4N7dyvYJsBGqToBpmtBgpdhEyJYdspyP4cNm",
+"entry": "2R7VuK3P3YKWNQgm6fGQwUQiBNoAFxkntHb5RygjuiXMrv1NjNMyfhXcgtH2MueQdY5TsXj8JnKcXtC1wJEwodmD",
+"bundle3": true,
+"fees": [
+5000,
+22000,
+5000
+],
+"base3": false,
+"fresh": true,
+"vfresh": true,
+"size": 7692.307692307692,
+"profit": 7684.692307692308,
+"profit_raw": 99901,
+"venue": "CPMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 911,
+"wallet": "5cJT1m56wnRVU7CKJMqUnbSK6nuaSEUG1SRCs7BrHMfj",
+"entry": "4GKzVjVdyg3vteiJeKqZC8LDFtKhbybfu99vFRcthNN7W1kYJGASvsSwRMFmnJHebianiB1DmYJiztfSkXD7S6Ra",
+"bundle3": false,
+"fees": [
+5806,
+5806,
+5603
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 0.0001834786878408147,
+"profit": 0.0019794225902931184,
+"profit_raw": 1914858,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "main",
+"epoch": 954,
+"wallet": "94iQuYjVgTwGXxtM7ywfpzfLvx3gN4oQRuc9osRE2pEm",
+"entry": "3QqjUpWRvwEG79dahf7TH2ymFHzG1uafA36LYMAHfZVK6LvTfNEx8ApqWXFjXxo2w3tCKuQNXybmnj2aK1CPzmHL",
+"bundle3": false,
+"fees": [
+8094,
+6376,
+25367
+],
+"base3": false,
+"fresh": false,
+"vfresh": false,
+"size": 0.19999999878524294,
+"profit": 0.243233672900209,
+"profit_raw": 240278834,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 746,
+"wallet": "Adk5x8L2J2z4vVoKenCTaNaTiC8Cex78jVg2Ex3ZkuN1",
+"entry": "87nn8ALgaTjwCXbg14cBBDi9NwP7ekzhpzGk9GGVBghXAbLRX7gqZGgjTeh8gfgTuyThhw54DRkFtYnxy8wnnwv",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 5.53853757327415,
+"profit": 0.03574721497080725,
+"profit_raw": 127515766,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 775,
+"wallet": "6sNntwqswFJTjMZmesFtF5vCAu13d8YMLYLwXTi2KenD",
+"entry": "4A117tswfy5991ekyfXwkVyKNXDjYTRczB2y3HpjxJFLGsKtW4TUcKmqx98KxJv2ZVGdzG3djditdb8srGoqLb2H",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 0.7781555463680654,
+"profit": 0.007858168379722764,
+"profit_raw": 3577465,
+"venue": "CLMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 775,
+"wallet": "CkdyJwSXc5kaLcMApjZnPViuqUTu1fYkBbcJSY5beLrT",
+"entry": "2SdjrzS6iXVjzFcDUUy6Vw1fk1NCQ2vmS1jeFFFSKRGs6yv47vKw6U62FQbhtZC6fnidqdaS9EZs4qDh4V5LCrYt",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 1.4226590216800252,
+"profit": 0.0011958994628055706,
+"profit_raw": 360764,
+"venue": "CLMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 777,
+"wallet": "2j2ME6nTu1gVyeQugGMjmp2mpHyBiU73sCXDUKLq5sTd",
+"entry": "59WekqpNBx1bh2geD2Dgv4xGnqbBFR61uYHLcJryBpZvWajAgmyogBzokqGrFtxReykhVkfEZFTmcgHshAwo9nt6",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 0.34037455844811254,
+"profit": 0.0031266509507703014,
+"profit_raw": 1036290483,
+"venue": "CLMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 777,
+"wallet": "1a4ySy485vR2Y2AXZD3kHsYuqUz1g23gJxoHQtYjbVC",
+"entry": "276MvX1ArZtzP53ELUMYEi4aniM8WozCb1PDqD6s4VE13xJKT4kyeoPxHKs1MjiBDnbjvYURwLLEzMhuypYvhrij",
+"bundle3": true,
+"fees": [
+5000,
+10000,
+10000
+],
+"base3": false,
+"fresh": false,
+"vfresh": true,
+"size": 1.043152577199099,
+"profit": 0.0025311609021981484,
+"profit_raw": 1244812,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 777,
+"wallet": "EywV9Hn7NkXbo22AAWknGj2ErYxQu14Z3GbSxd8VApvX",
+"entry": "3yP7Yv41KrNH8Foi5HbLzNkDEDrRGwef9Lf1Fxf28UhAKBWn6WxhySndBrYbJToCebMCeawKs5ZqHgaqY2VMiSok",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 1.0070351960433384,
+"profit": 0.00192439186598621,
+"profit_raw": 1014225,
+"venue": "CLMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 790,
+"wallet": "DcFRMwLrSG4fWrFzDFaBeKP5hUAQ9NtkGRBi1hbRi6wu",
+"entry": "5fGi7qFH6tJpH2wUPZdeZcHx2yo992EfJMpk7BMhwJjTnN2uuK3kVPtFYrU8BdBkco8pEjDkkzGe8gtekGHXq9hz",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": false,
+"size": 1.1823354438199725,
+"profit": 0.01631517030442262,
+"profit_raw": 25877016,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 790,
+"wallet": "CfuUuFBziwM4g6bJfFCzx2WYFBEJ8hVMAqteQ7BdtNVT",
+"entry": "2uLUyXFVPqrKKqbfkBJfUfnsoVDNheTU12nAeTtKBmbPTcsEjoQitMCCN84m897DwryRExykrNcHtf5QWvZ7cjCE",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": false,
+"size": 1.04957809001944,
+"profit": 0.005242257090711965,
+"profit_raw": 20994582372,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 790,
+"wallet": "35T3MpAD16u3WC7g9jiGwV6HbinthWcW562YkvTqRPxC",
+"entry": "2Yio3BLiPabsJS7FE2cTsQztqupYgTxSbUt22YGdgg3GX3k2CtYHz4Sf941nuuFnXcdJ3rEvrGb5wYFXS7rDPJbS",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": false,
+"size": 1.1914595465397473,
+"profit": 0.003943465931896108,
+"profit_raw": 10929845,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 790,
+"wallet": "UJhCHucvQprn2y3gKnPqTtVVyXWKpLMZxXJaAYVUFJz",
+"entry": "25F4Gh1GwWnx53Wb1d5GXmxaZ6v9zfc3jryH7HYGRXqvoPKNEAbCXbg6mYHFPp5wNptUx4U5SdhjwjZ1Pn6NvGqG",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": true,
+"size": 0.90553367431858,
+"profit": 0.0006938232880743546,
+"profit_raw": 367905354,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 790,
+"wallet": "8yu5Z8vABazmsbW1eMwB5fV39wNdryEQ6316sHmDzvAK",
+"entry": "4dsaz4JjUtNYPVAUXNEpEXUpDrHGCUh37oK7H8SLRPc1EsAJBeTo1vL7LF97dEt4EqhNPasgKDp8TnurU3LAyd8o",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": false,
+"size": 0.528037201294089,
+"profit": 0.0024170609580436765,
+"profit_raw": 6581077124,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 790,
+"wallet": "6YheqFQ93qPDmt2rn7MHmjcyZ5BKwp56oq57Zs5yLVPZ",
+"entry": "2cKzWSrsxNbwrqcT2PHCW5avg1evoMt7vcxEZSmvDjoBpWR6uNwDRuFt7nSaZvChX4Bvn7PxfuxpUM7Y7uBf9Pgt",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": true,
+"size": 0.9871412903084986,
+"profit": 0.002702782155481555,
+"profit_raw": 7911635,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 790,
+"wallet": "27TfePgmCEnAMJGNy11eGXhzV9CiVoa5CuJVjz9bStsN",
+"entry": "4eq6JkTLqvQeBWTxSUfCErN2ayFyVSpFFTy7UDDdNSVzgA4JKXKckZDQdaJcZ7wZTWDn4WLvbQaF2kjXbCAkv8pG",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 1.0070760342138174,
+"profit": 0.007203914436863305,
+"profit_raw": 363096540,
+"venue": "CLMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 790,
+"wallet": "9YvPT2QcHPwvHGrZtZp64Cx1ikdUKs7LQMbDDhFsb2M9",
+"entry": "2cat6U2pfHp7cKDcxn6g7VujQdgKWaCRbWgizRPJHnDLEPn1Qb825EeFvxMjVCHq7LwEmk4zvRX4aDtULDWpqf3s",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": false,
+"size": 0.9005257500657247,
+"profit": 0.003497031541077741,
+"profit_raw": 8317320144,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 809,
+"wallet": "DjLJRHB5XTJ7M47srtYKg117kyAmQJuQXgKb2zGMCzF7",
+"entry": "5Aw1HF72oe2HcJK6tietX2Lr6tyQw24VAasRURom1Xikx98xfuzXLYTY8NYg9qMCVEDaY88FLr6MKcN5vyE3W23Z",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": false,
+"size": 0.9446511832308284,
+"profit": 0.015182874958155132,
+"profit_raw": 44432410,
+"venue": "PumpSwap AMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 855,
+"wallet": "ECRcaqgbKFshfMD7c6kLTk4dLpVKeSGubxtWV62v4YHb",
+"entry": "5QxLAt25yde3Ry73Hz3hBrRTUoJDvhkvCHwKvgLqBY9ATQdnHx1k6Qnb1dfRddDaSAa4jmA5eB7K8JUYoqpGdh7R",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": true,
+"size": 0.28366962530827794,
+"profit": 0.028222782402855993,
+"profit_raw": 62302205376,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 855,
+"wallet": "3obCBRCAv6HLhn5oeLnCSf3HeTrBHm9vfKHx5TJZJKNC",
+"entry": "5v8merrY3q1WgYFQhpk4ejisjqC5F5ALxZSeNGnypddJeAEgPn5UcAJMboKmyYRKY6cMUHRK5Awctp7EHLGXUNg6",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": false,
+"size": 1.2101420802417624,
+"profit": 0.02125551535772603,
+"profit_raw": 42726586,
+"venue": "PumpSwap AMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 873,
+"wallet": "DGxk2aQHkSvgCHSV4gL826jdFhNaseFGha6CGA8A1imW",
+"entry": "goGot53YrXd6Eg2SHBSwH1NjhpKDUngMfp4Ek2jX3N1QAuRvVj9Jxg8AoNFZpP8D5e4WZcFK5tNn1wNbBhTDaQk",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": true,
+"size": 0.7027580090350616,
+"profit": 0.010792955687784099,
+"profit_raw": 25722416,
+"venue": "PumpSwap AMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 873,
+"wallet": "DyU8CHCx1hEvY1qpzs55vYTtcGQA1CL9EEVBUTyX98h8",
+"entry": "4hE1N8ckaVQpG4jKiVAe8sdzJ3eNQDgSmWeRy5LKQJe7tW2qa7AEgziuz7Ks3w5wvu6Kx3YD7Yep4a7pRSzEusrP",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": false,
+"size": 7.056983634004131,
+"profit": 0.02634306383021442,
+"profit_raw": 538478628,
+"venue": "PumpSwap AMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 873,
+"wallet": "9NwUWitUWUToapsQcLzaFYoJH1r9b9B7j27gZfupLzp",
+"entry": "2cXWCsVqpSkxnGNndqnv17nqchY8EkSE3M5m1S2MkFvcbqPX6WfoNx83AnrCbvi5F9cXhHzAdi5CnDme3cCQzKRV",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 0.5713268298222767,
+"profit": 0.005699657123632863,
+"profit_raw": 3812863,
+"venue": "PumpSwap AMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 873,
+"wallet": "EupbSzWhkvyhiWN7s2PcqMSft4z9igukFNa6CSP9nAYy",
+"entry": "63fcZnQuUSM3m3NYbZ1AA8M7nAcqe8qM9mwgPFaVHNmLC7t7rsGwaXS7GqYrnHzbetnHpx11i4RiJMqDxrBnCuUM",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": true,
+"size": 1.0391924655570028,
+"profit": 0.0026799005419616212,
+"profit_raw": 29796721,
+"venue": "PumpSwap AMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 746,
+"wallet": "5MYV9ZuqKtELRRN63ambcxxMkjgY87M3dtajGRHgLhLf",
+"entry": "5SjjqRC3n1nP2voKyTn6MkGcgA3zVmYy35v8DtsQr6GvZbzJXe5HH3UmqSFHQZNL41EbRZfTV3yYckTBzLHmFE19",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 13.276617753739824,
+"profit": 0.2031318097418417,
+"profit_raw": 44581255,
+"venue": "AMM v4",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 775,
+"wallet": "9RiYQTecP7HTe9kyzpGjuRBM8RbvJZFnRbo1HPmPoe5B",
+"entry": "4bEd8jp7GjoGi5xrhEgsyZCTh45pgMJgNe6SERU526KMkJHVxi4QhSkaLUV2hZkVMkyv5ig61rCPKWZGM8dzyroo",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": false,
+"size": 0.8515676503875443,
+"profit": 0.00176173344792822,
+"profit_raw": 898518,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 775,
+"wallet": "2eTa2x4FxUsEERGdzvMyhRiPuCGMp3hNDu5Sz3o29k7Z",
+"entry": "6rbn4DDFRYigpAR5CF72acsGamk9qQ2v4zVJJcJKn5wjA2ndx5J9p3sE2rcGbRzUXkXoTmySDPwyDS5RbgvV6fm",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 0.9350162255626631,
+"profit": 0.004292334054089478,
+"profit_raw": 323582786,
+"venue": "CLMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 775,
+"wallet": "2vsNFAeKCKXUpGVdmJGjZZ1oQy4YvDBJvLyuFs5qDaEa",
+"entry": "31jLWVrkpDCiu1pjsMrqt5yYLE7u7iwWYqD4JG1QdFXDV47HiPMT8Zcf1UHeiQd8kQo87BbYWqJJEzheT5thXTUy",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 1.1837550737921765,
+"profit": 0.001706772716979214,
+"profit_raw": 760814,
+"venue": "CLMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 775,
+"wallet": "CXr84PKpkSGMkpRcxpMCihNgf7wYJ6heA7yyxridqdnL",
+"entry": "48y9bzByZTyAJv42cu4HEuwX28mb6sr1ZPuUFx3ifBfQtvqKH4SXUhUKU4ksZT6z4R217xrQyfbFq8fg4b1npnaM",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 1.0947382705820838,
+"profit": 0.0018455042099629118,
+"profit_raw": 152544320,
+"venue": "CLMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 777,
+"wallet": "3bDidcgZRXCRXmXK49tcaLzE7oV43kf1ENWUFfEvszmD",
+"entry": "3wYV9hfjN3QkKmxa3CGPtRA7DzenuPQ9mkwKFFa5BQFQqgzaSWTnKAPp1Ehh5JabcCRZBGUC4xMnSinaSqHpXzNa",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": false,
+"vfresh": false,
+"size": 1.7789268917287633,
+"profit": 0.004018754158383314,
+"profit_raw": 1257865,
+"venue": "CLMM",
+"susp": false
+},
+{
+"set": "multi",
+"epoch": 777,
+"wallet": "7PoXdtBo51HbX9XkFuGRefs7QSES5UnnpPkRs1LmkSmx",
+"entry": "4eoRoG1TdurNUFiTf8HxmtVzqnmL1AzqQtL7U33WTM2vMAmHAxNvHCuFEvizzNRRKTxf4AH5EWsyWQLyD7MFijkU",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": true,
+"size": 0.1475184959775775,
+"profit": 0.01314907257710747,
+"profit_raw": 86370858872,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 790,
+"wallet": "DmWMgjEBS42gDEwTYD7njqujaoSuCTtJ2xXbqW6uARby",
+"entry": "HHDg6ZAkEmJHzT1fDNuGmQpWVKbi7dGsY7soUMiTAxXEWm3p2gyYgjMa5vxTydZEYsD7HeqtHgGzqy671Bbk4Lw",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": false,
+"size": 0.8829015934861141,
+"profit": 0.0024011706184152723,
+"profit_raw": 1136057375,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 790,
+"wallet": "J5Ku1YwPFRz3PjhCXtsdpQJgDshKo3279BD1qWD1JR9E",
+"entry": "2HBto3eJdY49YxR5JBGQ5Qy4prDkMGi2wsxgSQWZsfmZoCxyYyXM5sVaRpK8VoZF7w6sgTs45FWXBEEn4rXaqXfY",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": true,
+"size": 1.1959517381111053,
+"profit": 0.004623790293286297,
+"profit_raw": 11277023,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 790,
+"wallet": "6K8z5hw6FsEFjP4H97pV8h6KEPeFt3PEsKdCRrP6vgAX",
+"entry": "489xgREvQQAvphJBYjtNP9BHc3dmBbNo8VRmY6jARnvBf8ktVzDpdyaJSLMwppEA9yv7g8YNW1fmbDe4RPTbfPrC",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": true,
+"size": 1.123360621417944,
+"profit": 0.0011655369401974932,
+"profit_raw": 3940261905,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 790,
+"wallet": "3QJ5k4XkrGbRTMJotHrBKszt36bH6CaksV7VEF6rv5AN",
+"entry": "59BCsH6wrjCEuHx8YtJLrqrSgKrcXJ7ii1k5caU4iEzLoT9tRVuL5SPs6TkaSerdes4sVuA9ba7RDsrsaHVwzhr3",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": true,
+"size": 1.09193228059945,
+"profit": 3.0929151482479475e-05,
+"profit_raw": 11245,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 790,
+"wallet": "Cjdx7esdxitwJCzrBwyuzuais3VLL6b648FxrLmdmb1t",
+"entry": "33yKEmPULty2JD8KRaHX4GZ1zXS6DFQYxhNtupYZCzWxz2qXaymtn1hq12n1b5w4g7Hmgq1f3CfrvjDymyP8SXMk",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": false,
+"size": 0.9969829184908302,
+"profit": 0.007168860906392968,
+"profit_raw": 11723109,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 807,
+"wallet": "DW7m6z1ZrMSa5fzAxz6esip2bjmpTuniquZwNNnShrcs",
+"entry": "4zneQCUNkp7Mp94LuDjQf7ewUMcJAhdrZxFkoN9duEEBoesCP8i1QL4SmfMgUQh1u8dkDGdPPtQhDtHnGDcAPBAv",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": true,
+"size": 0.10240373399020417,
+"profit": 0.003137541065534159,
+"profit_raw": 8070090847,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 835,
+"wallet": "12H9HtcPJvKBiZ2LjqinumU2PqkXDLuyEkhDEY82qmLc",
+"entry": "3dm6atZSnpWRTnMtt8BJPA9q9UzPenbQNpDR8FaBBF4k9p6RUfrUP2p6rixANhw77kVQYdeUdhSsS6Eaze6Rv6WM",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": true,
+"size": 0.7533314726599081,
+"profit": 0.022069525179103724,
+"profit_raw": 13728130161,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 844,
+"wallet": "3GazBVVXGU7kvgxkQixnfvT7pywXZQEG98W4eW9v7vT8",
+"entry": "5hXrJPRard6FJw5WeZkCq5aoRpv9LjXLNFkJNQ64k2zg7X5dQ52dGaUhFXce3JDPBYAxndAXmg5t6NWdHZk4vHif",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": true,
+"size": 0.04234373790547997,
+"profit": 0.001761315966770899,
+"profit_raw": 4986877399,
+"venue": "CLMM",
+"susp": true
+},
+{
+"set": "multi",
+"epoch": 873,
+"wallet": "319sErPqTJkE9bFtFN6BvAC6sSNpcCgDQz3giSXc3Ndx",
+"entry": "dtu74LnM1FPPhZhpCEdEBo8AX36tabTcurxbfUFRAfHBHAyRbfqK8S4xJAGz7SERzxu2iBV6XqCH9sxTB6poGAT",
+"bundle3": true,
+"fees": [
+5000,
+5000,
+5000
+],
+"base3": true,
+"fresh": true,
+"vfresh": false,
+"size": 1.2265634093095739,
+"profit": 0.012662682955362168,
+"profit_raw": 162897881,
+"venue": "PumpSwap AMM",
+"susp": true
+}
+]

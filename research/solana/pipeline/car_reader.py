@@ -7,6 +7,7 @@ import gzip
 import hashlib
 import json
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -32,7 +33,36 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+HTTP_RETRY_STATUS = {429, 500, 502, 503, 504, 520, 521, 522, 523, 524}
+HTTP_MAX_ATTEMPTS = int(os.environ.get("SOLMEV_HTTP_ATTEMPTS", "6"))
+
+
 def http_bytes(
+    url: str, *, method: str = "GET", headers: dict[str, str] | None = None,
+    timeout: int = 90, max_bytes: int | None = None,
+):
+    """GET/HEAD with retries for rate limiting (429), transient 5xx and network errors.
+
+    The bytes returned are those of the first successful response; retries do not change what is read.
+    Back-off honours Retry-After when given, else 15 s doubling (cap 300 s), with +/-30% jitter.
+    """
+    for attempt in range(1, HTTP_MAX_ATTEMPTS + 1):
+        try:
+            return _http_bytes_once(url, method=method, headers=headers, timeout=timeout, max_bytes=max_bytes)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in HTTP_RETRY_STATUS or attempt == HTTP_MAX_ATTEMPTS:
+                raise
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            delay = float(retry_after) if retry_after and retry_after.isdigit() else min(300.0, 15.0 * 2 ** (attempt - 1))
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+            if attempt == HTTP_MAX_ATTEMPTS:
+                raise
+            delay = min(300.0, 15.0 * 2 ** (attempt - 1))
+        time.sleep(min(600.0, delay) * random.uniform(0.7, 1.3))
+    raise RuntimeError("unreachable")
+
+
+def _http_bytes_once(
     url: str, *, method: str = "GET", headers: dict[str, str] | None = None,
     timeout: int = 90, max_bytes: int | None = None,
 ):
@@ -377,6 +407,46 @@ def choose_port(host: str) -> int:
         return int(sock.getsockname()[1])
 
 
+FAITHFUL_RESTARTS = int(os.environ.get("SOLMEV_FAITHFUL_RESTARTS", "4"))
+FAITHFUL_READY_GRACE_S = 120
+EPOCH_FAIL_MARKERS = ("failed to create epoch", "still unavailable after initial reconciliation")
+EPOCH_OK_RE = re.compile(r"Loaded \d+ blocks from blocks index for epoch")
+
+
+def _read_from(path: Path, offset: int) -> str:
+    try:
+        with path.open("rb") as fh:
+            fh.seek(offset)
+            return fh.read().decode("utf-8", "replace")
+    except OSError:
+        return ""
+
+
+def _wait_faithful_ready(process, url: str, log_path: Path, offset: int, startup_timeout: int, request_timeout: int):
+    """("ok", getVersion result) once the RPC answers and the epoch index is loaded; ("retry", reason) when the
+    epoch failed to load (e.g. HTTP 429 while opening a remote index), the process died, or the start timed out.
+    If the RPC answers but no load marker appears within FAITHFUL_READY_GRACE_S, proceed as before."""
+    deadline = time.monotonic() + startup_timeout
+    version, grace_end = None, None
+    while time.monotonic() < deadline:
+        if process.poll() is not None:
+            return "retry", f"faithful-cli exited with {process.returncode}"
+        text = _read_from(log_path, offset)
+        for line in text.splitlines():
+            if any(m in line for m in EPOCH_FAIL_MARKERS):
+                return "retry", "epoch did not load: " + line.strip()[-300:]
+        if version is None:
+            try:
+                payload, _ = rpc_request(url, "getVersion", [], timeout=min(10, request_timeout))
+                version, grace_end = payload.get("result"), time.monotonic() + FAITHFUL_READY_GRACE_S
+            except (OSError, urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError):
+                pass
+        if version is not None and (EPOCH_OK_RE.search(text) or time.monotonic() >= grace_end):
+            return "ok", version
+        time.sleep(2)
+    return "retry", f"faithful-cli did not become ready within {startup_timeout}s"
+
+
 def start_faithful_rpc(binary: Path, config_path: Path, host: str, port: int, log_path: Path,
                        startup_timeout: int, request_timeout: int, max_cache_mb: int):
     """Context manager wrapper is defined lazily to avoid importing contextlib globally."""
@@ -385,34 +455,37 @@ def start_faithful_rpc(binary: Path, config_path: Path, host: str, port: int, lo
     @contextmanager
     def running():
         log_path.parent.mkdir(parents=True, exist_ok=True)
-        log_handle = log_path.open("ab")
         command = [
             str(binary), "rpc", "--network", "mainnet", "--listen", f"{host}:{port}",
             "--max-cache", str(max_cache_mb), str(config_path),
         ]
-        process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=log_handle, stderr=subprocess.STDOUT)
         url = f"http://{host}:{port}/"
-        try:
-            deadline = time.monotonic() + startup_timeout
-            while time.monotonic() < deadline:
-                if process.poll() is not None:
-                    raise RuntimeError(f"faithful-cli exited with {process.returncode}; log: {log_path}")
-                try:
-                    payload, _ = rpc_request(url, "getVersion", [], timeout=min(10, request_timeout))
-                    yield_args = {"url": url, "process": process, "version_response": payload.get("result")}
-                    yield yield_args
+        reason = ""
+        for attempt in range(FAITHFUL_RESTARTS + 1):
+            offset = log_path.stat().st_size if log_path.exists() else 0
+            log_handle = log_path.open("ab")
+            process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=log_handle, stderr=subprocess.STDOUT)
+            try:
+                status, value = _wait_faithful_ready(process, url, log_path, offset, startup_timeout, request_timeout)
+                if status == "ok":
+                    yield {"url": url, "process": process, "version_response": value}
                     return
-                except (OSError, urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError):
-                    time.sleep(2)
-            raise TimeoutError(f"faithful-cli did not become ready within {startup_timeout}s; log: {log_path}")
-        finally:
-            if process.poll() is None:
-                process.terminate()
-                try:
-                    process.wait(timeout=15)
-                except subprocess.TimeoutExpired:
-                    process.kill()
-                    process.wait(timeout=10)
-            log_handle.close()
+                reason = value
+            finally:
+                if process.poll() is None:
+                    process.terminate()
+                    try:
+                        process.wait(timeout=15)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                        process.wait(timeout=10)
+                log_handle.close()
+            if attempt == FAITHFUL_RESTARTS:
+                break
+            delay = min(600.0, 45.0 * 2 ** attempt) * random.uniform(0.7, 1.3)
+            with log_path.open("ab") as fh:
+                fh.write(f"\n[car_reader] restart {attempt + 1}/{FAITHFUL_RESTARTS} after {delay:.0f}s: {reason}\n".encode())
+            time.sleep(delay)
+        raise TimeoutError(f"faithful-cli not usable after {FAITHFUL_RESTARTS + 1} starts: {reason}; log: {log_path}")
 
     return running()

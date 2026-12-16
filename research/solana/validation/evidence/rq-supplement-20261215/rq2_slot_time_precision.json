@@ -1,0 +1,32 @@
+{
+ "log10_fee": {
+  "epochs_used": 21,
+  "level": 3.981448542771189,
+  "epoch_sd": 0.03618819768100216,
+  "sampling_sd_now": 0.011338206448437999,
+  "se_per_50ms_step": 0.007209146097144404,
+  "se_alpenglow": 0.020453293528954555,
+  "detectable_80pct_step": 0.02018560907200433,
+  "detectable_80pct_alpenglow": 0.05726922188107275
+ },
+ "failed_share": {
+  "epochs_used": 21,
+  "level": 0.34921069940651134,
+  "epoch_sd": 0.061157679924094904,
+  "sampling_sd_now": 0.029696663980187214,
+  "se_per_50ms_step": 0.012363215146954923,
+  "se_alpenglow": 0.03507606378825492,
+  "detectable_80pct_step": 0.03461700241147378,
+  "detectable_80pct_alpenglow": 0.09821297860711377
+ },
+ "launch_s0": {
+  "epochs_used": 21,
+  "level": 0.3060223330194887,
+  "epoch_sd": 0.062281770315603814,
+  "sampling_sd_now": 0.04957591804441469,
+  "se_per_50ms_step": 0.013105477720874316,
+  "se_alpenglow": 0.037181960117078694,
+  "detectable_80pct_step": 0.03669533761844808,
+  "detectable_80pct_alpenglow": 0.10410948832782034
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "version": "m5v2-windows-1.0.0",
+ "seed": 20261214,
+ "k": 20,
+ "events_manifest_sha256": "b7fae2079238ce876691be77b6041095b4981873516b479ad19b351e56f98136",
+ "cases_sha256": {
+  "validation\\evidence\\strict-rule-20261212\\dev\\cases.jsonl": "acbb887329665ce9b9d8fef2c4bb61cc34b7dbc0ec96f5e5d09a553596e2b645",
+  "validation\\evidence\\strict-rule-20261212\\holdout\\cases.jsonl": "aa172cab195dd2d7f06ff03194944683272aa5c5942b6ac0acccc2924d98bc16"
+ },
+ "windows": 2094086,
+ "labels": {
+  "dev/amb": 2082,
+  "dev/neg": 1073606,
+  "dev/pos": 91,
+  "holdout/amb": 2190,
+  "holdout/neg": 1016027,
+  "holdout/pos": 90
+ },
+ "pos_windows_empty_after_mask": 133,
+ "pos_windows": 181,
+ "pos_wallets": 136,
+ "matched_sets_with_fewer_than_k": 133
+}

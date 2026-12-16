@@ -1,0 +1,3 @@
+# confirmatory sample, recorded 2026-12-13T10:19:08Z before any confirmatory cluster was fetched
+8777c1700df85f7eb9be7a1b31f6fbc82105e149d8d1336875116cf211dd02ce *pipeline/configs/rq2-20261213/rq2-confirm-source-windows.json
+j1 plan_sha256 3088af7768a6c7cf0b9260690917ed13b171d82d66998fd8b1fcf0f83de07659 (file sha256 35315afe7030c3ec1ffc2583863c2d2186b0a66c672a50421039edb637781189, HPC /datastore/dungtrt/solanamev_rq2c/plan.json)

@@ -1,0 +1,64 @@
+{
+ "pattern": {
+  "n": 644,
+  "read": 556,
+  "source": {
+   "unread": 30,
+   "direct": 423,
+   "router": 10,
+   "direct_none": 122,
+   "bad": 53,
+   "inner": 1,
+   "none": 5
+  },
+  "q10_25_50_75": [
+   0.0924,
+   0.427,
+   0.4986,
+   0.9999
+  ],
+  "within_0.5pct": 0.013,
+  "within_2pct": 0.034
+ },
+ "control": {
+  "n": 628,
+  "read": 535,
+  "source": {
+   "unread": 32,
+   "router": 7,
+   "direct": 409,
+   "direct_none": 118,
+   "bad": 55,
+   "none": 6,
+   "inner": 1
+  },
+  "q10_25_50_75": [
+   0.069,
+   0.3935,
+   0.4856,
+   0.9999
+  ],
+  "within_0.5pct": 0.009,
+  "within_2pct": 0.047
+ },
+ "known one-wallet cases": {
+  "n": 283,
+  "read": 282,
+  "source": {
+   "router": 66,
+   "direct": 140,
+   "unread": 1,
+   "jupiter": 71,
+   "direct_none": 2,
+   "inner": 3
+  },
+  "q10_25_50_75": [
+   0.0,
+   0.0,
+   0.0001,
+   0.0005
+  ],
+  "within_0.5pct": 0.89,
+  "within_2pct": 0.915
+ }
+}
