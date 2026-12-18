@@ -12,3 +12,35 @@ sha256 after:  e75098fa08056c25732890232cc89a3f62610ec8d5897b55317644d70530abad 
 Old copies on HPC: early_fetch.sbatch.bak_par10_20261216, CODE_EARLY.sha256.bak_par10_20261216.
 
 Effect on results: none intended. Same plan, source, QC and analysis; only the fetch speed changes.
+
+## E2 (2026-12-17, 00:28 +07): CPUs and clusters per worker
+
+Change. jobs/early/early_fetch.sbatch only: --cpus-per-task from 8 to 4, default PAR from 4 to 6 (18 clusters at once over three workers).
+Reason: the fetch waits on the network and hardly uses CPU; with 4 CPUs two workers fit beside the 16-CPU RQ2 post step.
+Made before any early-extension job was submitted. Effect on results: none intended.
+sha256 before: e75098fa08056c25732890232cc89a3f62610ec8d5897b55317644d70530abad
+sha256 after:  4de9336df260f455e81afd51724e0f648d711e0cd4599e2f56a81a374c7106d2
+
+## E3 (2026-12-17, 00:34 +07): path of one hash check
+
+Change. jobs/early/early_post.sbatch, one line: the check of the M5 code copy is now run from the directory its paths refer to. In the old form
+the check could not find the files and the job would have stopped at once. No analysis step, rule, threshold or order changed. The same line is fixed in
+jobs/m5v21_after_rq2c.sbatch (sha256 e8b9d06d00fa687c04bb26f655cff330247a80d7620bcd67f7c3009ca50eb4f5 to 7c5905b3602c962b56acb971f85889ab6658d36668718c57439f4bbecc92594b).
+sha256 before: 993517b2d9e8af215c688751be21de334dd984d74e0d1dfe24c92524179946c8
+sha256 after:  92626b8ef89bb23444c942234565ba8297c83323f54ff3600860339e624d2966
+
+## Note (2026-12-17): analysis jobs
+
+jobs/early/early_analysis.sbatch (RQ1 outside checks, RQ3) and jobs/early/early_m5.sbatch (M5 v2.1, new clusters alone and pooled) were written before
+any early cluster was fetched. They call the existing scripts unchanged. Run on the 546 exploratory clusters, early_analysis reproduced the
+saved rebuild, timing, limits, replay, real-limit, many-copies and victim-limit files with no numerical difference (run time aside).
+
+## Note (2026-12-17, about 02:35 +07): missing step in the two M5 jobs
+
+Found by a test on the 546 exploratory clusters. m5v2_dual_train.py reads seq/static_f.parquet (the window features of the windows in the set
+tables). On 2026-12-14 that file had been made with a command typed by hand, and neither M5 job made it, so both would have stopped at training.
+The command is now fingerprint/m5v2_static_f.py (sha256 e2ba9260fd33132b41f6eee1291f70f95cd980763c1e7f91112bb38b3b169a66). Run on the
+exploratory build, it gives a table equal to the 2026-12-14 file (16,678 rows, 34 features). It is called after m5v2_seq_extract.py in:
+- jobs/m5v21_after_rq2c.sbatch, sha256 7c5905b3602c962b56acb971f85889ab6658d36668718c57439f4bbecc92594b to ebf9a02fa9a4cc015baf8ecb02d8423671cbd10165ad1cbbc4924cfb0c4579a2
+- jobs/early/early_m5.sbatch, sha256 0afa5f5d08ad609027002c0184d644d9c5d66c6dcd4aaec13e175138417b71da to 0610da6033306ebc1722d0809f3da2be791c78bcd53ffffdd86965cd11c30e1f
+CODE_COPY.sha256 and CODE_ANALYSIS.sha256 on HPC updated. No model, feature, set, rule or band changed. No new data had been read.
