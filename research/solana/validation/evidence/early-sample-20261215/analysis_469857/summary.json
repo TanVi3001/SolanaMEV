@@ -1,0 +1,105 @@
+{
+ "cases": 1364,
+ "status": {
+  "ok": 1296,
+  "fee_out_of_range": 67,
+  "balances_do_not_chain": 1
+ },
+ "by_venue": {
+  "AMM v4": {
+   "cases": 634,
+   "rebuilt": 614,
+   "with_heldout_swaps": 614,
+   "max_error_le_0.001": 612,
+   "max_error_le_0.002": 613,
+   "max_error_le_0.01": 614,
+   "status": {
+    "ok": 614,
+    "fee_out_of_range": 20
+   }
+  },
+  "CLMM": {
+   "cases": 6,
+   "rebuilt": 3,
+   "with_heldout_swaps": 3,
+   "max_error_le_0.001": 3,
+   "max_error_le_0.002": 3,
+   "max_error_le_0.01": 3,
+   "status": {
+    "fee_out_of_range": 3,
+    "ok": 3
+   }
+  },
+  "CPMM": {
+   "cases": 83,
+   "rebuilt": 76,
+   "with_heldout_swaps": 76,
+   "max_error_le_0.001": 69,
+   "max_error_le_0.002": 72,
+   "max_error_le_0.01": 76,
+   "status": {
+    "ok": 76,
+    "fee_out_of_range": 7
+   }
+  },
+  "DAMM v2 / cp_amm": {
+   "cases": 77,
+   "rebuilt": 61,
+   "with_heldout_swaps": 61,
+   "max_error_le_0.001": 61,
+   "max_error_le_0.002": 61,
+   "max_error_le_0.01": 61,
+   "status": {
+    "fee_out_of_range": 16,
+    "ok": 61
+   }
+  },
+  "DLMM / lb_clmm": {
+   "cases": 1,
+   "rebuilt": 0,
+   "with_heldout_swaps": 0,
+   "max_error_le_0.001": 0,
+   "max_error_le_0.002": 0,
+   "max_error_le_0.01": 0,
+   "status": {
+    "fee_out_of_range": 1
+   }
+  },
+  "LaunchLab": {
+   "cases": 20,
+   "rebuilt": 2,
+   "with_heldout_swaps": 2,
+   "max_error_le_0.001": 0,
+   "max_error_le_0.002": 0,
+   "max_error_le_0.01": 0,
+   "status": {
+    "fee_out_of_range": 18,
+    "ok": 2
+   }
+  },
+  "PumpSwap AMM": {
+   "cases": 542,
+   "rebuilt": 539,
+   "with_heldout_swaps": 539,
+   "max_error_le_0.001": 530,
+   "max_error_le_0.002": 533,
+   "max_error_le_0.01": 538,
+   "status": {
+    "ok": 539,
+    "fee_out_of_range": 2,
+    "balances_do_not_chain": 1
+   }
+  },
+  "null": {
+   "cases": 1,
+   "rebuilt": 1,
+   "with_heldout_swaps": 1,
+   "max_error_le_0.001": 1,
+   "max_error_le_0.002": 1,
+   "max_error_le_0.01": 1,
+   "status": {
+    "ok": 1
+   }
+  }
+ }
+}

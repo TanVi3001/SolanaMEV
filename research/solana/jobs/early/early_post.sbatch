@@ -13,7 +13,7 @@
 set -euo pipefail
 B=/datastore/dungtrt/solanamev_early; P=/datastore/dungtrt/solmev-py312/bin/python; R=/home/dungtrt/solanamev/repo/research/solana
 M=/datastore/dungtrt/m5v21/code; N=${SLURM_CPUS_PER_TASK:-8}
-(cd $B && sha256sum -c CODE_EARLY.sha256 --quiet); sha256sum -c $M/CODE_COPY.sha256 --quiet
+(cd $B && sha256sum -c CODE_EARLY.sha256 --quiet); (cd $M && sha256sum -c CODE_COPY.sha256 --quiet)
 PLAN=$($P -c "import json;print(json.load(open('$B/plan.json'))['plan_sha256'])"); J1=$B/data/derived/j1_ranges/plan=$PLAN
 $P $B/check_early_fetch.py --plan $B/plan.json --archive-check $B/archive_check.json --j1-root $J1 --out $B/qc_report.json --workers $N
 cd $R

@@ -29,7 +29,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 N=${SLURM_CPUS_PER_TASK:-8}
 cd $C
 [ -f $B/post_outputs.sha256 ] || { echo "post step not finished ($B/post_outputs.sha256 missing)"; exit 1; }
-sha256sum -c $W/code/CODE_COPY.sha256 --quiet
+(cd $W/code && sha256sum -c CODE_COPY.sha256 --quiet)
 T0=$(date +%s)
 
 # 1. bands on confirmatory events
@@ -52,6 +52,7 @@ echo "build done ($(( $(date +%s) - T0 ))s)"
 
 # 4. models and tests (same scripts as m5-v2-20261214)
 $PT fingerprint/m5v2_seq_extract.py --events $W/build/events_index --data $W/build --out $W/seq
+$PT fingerprint/m5v2_static_f.py $W/build $W/seq
 mkdir -p $W/out
 $PT fingerprint/m5v2_t2_importance.py $W/build
 $PT fingerprint/m5v2_t2_hardneg.py $W/build

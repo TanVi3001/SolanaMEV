@@ -1,0 +1,49 @@
+{
+ "version": "m5v2-windows-2.1.0",
+ "seed": 20261214,
+ "k": 20,
+ "allowed_bands": {
+  "early": [
+   "0-779",
+   "780-919"
+  ]
+ },
+ "clusters_used": 2000,
+ "clusters_skipped_by_band": {},
+ "clusters_by_band": {
+  "early:0-779": 436,
+  "early:780-919": 1564
+ },
+ "sources": {
+  "early": {
+   "events": "/datastore/dungtrt/solanamev_early/events",
+   "manifest_sha256": "7b9a04c4d960709052e37945762c61bfac539206d7b98f976abbfc6103b4522f",
+   "cases_sha256": {
+    "/datastore/dungtrt/solanamev_early/strict/dev/cases.jsonl": "3d7d6ec0dfdfcb685c0efd898845bbb886b7a959012321eddd56ac67cc87995e",
+    "/datastore/dungtrt/solanamev_early/strict/holdout/cases.jsonl": "23363cb5188a04bba3f644ea476156c0b9a346a9a95581400282ed11e4a96717"
+   }
+  }
+ },
+ "bands_files": {
+  "early": {
+   "path": "/datastore/dungtrt/solanamev_early/bands/bands.json",
+   "sha256": "593236d223d4b21d31ceca084b222f071fb9e7aa30f89d46313565548f404352"
+  }
+ },
+ "windows": 7649237,
+ "sequence_rows": 13358,
+ "matched_rows": 3834,
+ "labels": {
+  "dev/amb": 6251,
+  "dev/neg": 3822872,
+  "dev/pos": 412,
+  "holdout/amb": 6189,
+  "holdout/neg": 3813106,
+  "holdout/pos": 407
+ },
+ "pos_windows": 819,
+ "pos_windows_empty_after_mask": 668,
+ "pos_wallets": 397,
+ "matched_sets_with_fewer_than_k": 669,
+ "seconds": 1201
+}

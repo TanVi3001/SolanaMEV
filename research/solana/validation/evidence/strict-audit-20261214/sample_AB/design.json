@@ -1,0 +1,13 @@
+{
+ "seed": 20261214,
+ "strata": {
+  "A": 40,
+  "B": 14
+ },
+ "items": 54,
+ "cases_sha256": {
+  "validation\\evidence\\strict-rule-20261212\\dev\\cases.jsonl": "acbb887329665ce9b9d8fef2c4bb61cc34b7dbc0ec96f5e5d09a553596e2b645",
+  "validation\\evidence\\strict-rule-20261212\\holdout\\cases.jsonl": "aa172cab195dd2d7f06ff03194944683272aa5c5942b6ac0acccc2924d98bc16"
+ },
+ "script_sha256": "505a8a8e06460e72ae5d931380d5390a844a88cfe67ba640ccbbc80972ad6184"
+}
