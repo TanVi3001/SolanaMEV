@@ -85,7 +85,7 @@ def main():
             rows.append(z)
     with open(a.out / "rebuilt.jsonl", "w") as f: f.writelines(json.dumps(r) + "\n" for r in rows)
     S = {"cases": len(rows), "status": C.Counter(r["status"] for r in rows), "by_venue": {}}
-    for v in sorted({r["venue"] for r in rows}):
+    for v in sorted({r["venue"] for r in rows}, key=lambda x: (x is None, str(x))):
         x = [r for r in rows if r["venue"] == v]; ok = [r for r in x if r["status"] == "ok"]
         S["by_venue"][v] = {"cases": len(x), "rebuilt": len(ok), "with_heldout_swaps": sum(r["max_error"] is not None for r in ok),
                             **{f"max_error_le_{t}": sum(r["max_error"] is not None and r["max_error"] <= t for r in ok) for t in (.001, .002, .01)},

@@ -1,0 +1,103 @@
+{
+ "criterion": "main class observed >= 10 and > 5.0 x max(label mean, order mean)",
+ "reps": 5,
+ "events_dirs": [
+  "/datastore/dungtrt/solanamev_early/events"
+ ],
+ "files": 2000,
+ "sha256": {
+  "detection/m3_09_strict_round_trip.py": "4967c1274c5a1e130f96c041dddfbe9b1255c7a3832a80f48bb258ea086226e2",
+  "validation/evaluate_strict_rule.py": "1748a6b033c387e1460c62dcf7a10c9ef2f4b7386f420ba7f8eaeb53baa23530",
+  "validation/strict_controls_by_epoch.py": "e6f204cf420cae496a580233b70faf94ddc054c90145a1d1853c895af4b64792"
+ },
+ "pass_bands": [
+  "0-779",
+  "780-919"
+ ],
+ "table": [
+  {
+   "band": "0-779",
+   "ranges": 436,
+   "events": 2722376,
+   "same_slot_adjacent": {
+    "observed": 820,
+    "label_mean": 57,
+    "order_mean": 81.2,
+    "label_max": 70,
+    "order_max": 95
+   },
+   "same_slot_distant": {
+    "observed": 119,
+    "label_mean": 5.6,
+    "order_mean": 94,
+    "label_max": 7,
+    "order_max": 99
+   },
+   "span_1": {
+    "observed": 337,
+    "label_mean": 25.6,
+    "order_mean": 203.8,
+    "label_max": 38,
+    "order_max": 225
+   },
+   "span_2_4": {
+    "observed": 886,
+    "label_mean": 91.4,
+    "order_mean": 589.2,
+    "label_max": 114,
+    "order_max": 601
+   },
+   "span_5_8": {
+    "observed": 1452,
+    "label_mean": 167,
+    "order_mean": 724.8,
+    "label_max": 180,
+    "order_max": 773
+   },
+   "pass": true,
+   "ratio_to_control": 10.098522167487685
+  },
+  {
+   "band": "780-919",
+   "ranges": 1564,
+   "events": 10354639,
+   "same_slot_adjacent": {
+    "observed": 544,
+    "label_mean": 39,
+    "order_mean": 108,
+    "label_max": 40,
+    "order_max": 117
+   },
+   "same_slot_distant": {
+    "observed": 264,
+    "label_mean": 12,
+    "order_mean": 204.4,
+    "label_max": 18,
+    "order_max": 216
+   },
+   "span_1": {
+    "observed": 926,
+    "label_mean": 38,
+    "order_mean": 486.2,
+    "label_max": 43,
+    "order_max": 508
+   },
+   "span_2_4": {
+    "observed": 3166,
+    "label_mean": 156.4,
+    "order_mean": 1543,
+    "label_max": 168,
+    "order_max": 1572
+   },
+   "span_5_8": {
+    "observed": 4979,
+    "label_mean": 251.6,
+    "order_mean": 1946.6,
+    "label_max": 267,
+    "order_max": 1999
+   },
+   "pass": true,
+   "ratio_to_control": 5.037037037037037
+  }
+ ]
+}
