@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Verify integrity of the SolMEV IEEE TDSC artifact repository.
+
+Checks:
+1. Frozen RQ2 and supplementary code hashes (CODE.sha256).
+2. Presence of all 15 pipeline scripts referenced in Appendix B.
+3. Manuscript file integrity against paper/SHA256SUMS.txt.
+4. Locked early-sample evidence SHA256SUMS (jobs 469857, 469188, 469189).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import pathlib
+import sys
+
+
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+SOLANA_DIR = REPO_ROOT / "research" / "solana"
+EVIDENCE_DIR = SOLANA_DIR / "validation" / "evidence"
+PAPER_DIR = REPO_ROOT / "paper"
+
+APPENDIX_B_SCRIPTS = [
+    "pipeline/run_pilot.py",
+    "pipeline/car_reader.py",
+    "pipeline/bam_status_for_leaders.py",
+    "detection/swap_extractor_v2.py",
+    "detection/m3_09_strict_round_trip.py",
+    "validation/evaluate_strict_rule.py",
+    "causal/build_strict_turn_panel.py",
+    "causal/rq2_confirm_analysis.py",
+    "replay/m6_reconstruct_strict.py",
+    "replay/m6_strict_r0_r4.py",
+    "fingerprint/m5v2_build_windows.py",
+    "fingerprint/m5v2_seq_extract.py",
+    "fingerprint/m5v2_static_f.py",
+    "fingerprint/m5v2_dual_train.py",
+    "plot_all_final_charts_20261219.py",
+]
+
+
+def sha256_file(path: pathlib.Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def verify_manifest(
+    manifest_path: pathlib.Path,
+    base_dir: pathlib.Path,
+    *,
+    skip_missing_prefixes: tuple[str, ...] = (),
+) -> tuple[int, int]:
+    ok = 0
+    fail = 0
+    if not manifest_path.exists():
+        print(f"  [FAIL] Missing manifest: {manifest_path.relative_to(REPO_ROOT)}")
+        return 0, 1
+    for raw in manifest_path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        expected, rel = line.split(None, 1)
+        rel = rel.lstrip("*")
+        if skip_missing_prefixes and rel.startswith(skip_missing_prefixes):
+            continue
+        target = base_dir / rel
+        if not target.exists():
+            print(f"  [MISSING] {rel}")
+            fail += 1
+            continue
+        actual = sha256_file(target)
+        if actual != expected:
+            print(f"  [MISMATCH] {rel}: expected {expected[:12]}, got {actual[:12]}")
+            fail += 1
+        else:
+            ok += 1
+    return ok, fail
+
+
+def main() -> int:
+    total_fail = 0
+    print("=== SolMEV Artifact Integrity Verification ===\n")
+
+    # 1. Frozen CODE.sha256 manifests
+    print("[1/4] Frozen code digests (CODE.sha256)")
+    for rel_manifest in [
+        "rq2-prereg-20261213/CODE.sha256",
+        "rq-supplement-20261215/CODE.sha256",
+    ]:
+        mpath = EVIDENCE_DIR / rel_manifest
+        ok, fail = verify_manifest(mpath, SOLANA_DIR)
+        status = "PASS" if fail == 0 else "FAIL"
+        print(f"  [{status}] {rel_manifest}: {ok} OK, {fail} FAIL")
+        total_fail += fail
+
+    # 2. Appendix B scripts
+    print("\n[2/4] Appendix B reproduction scripts")
+    missing_scripts = [s for s in APPENDIX_B_SCRIPTS if not (SOLANA_DIR / s).exists()]
+    if missing_scripts:
+        for s in missing_scripts:
+            print(f"  [MISSING] research/solana/{s}")
+        total_fail += len(missing_scripts)
+    else:
+        print(f"  [PASS] {len(APPENDIX_B_SCRIPTS)}/{len(APPENDIX_B_SCRIPTS)} scripts present")
+
+    # 3. Manuscript files in paper/
+    print("\n[3/4] Manuscript SHA-256 manifest (paper/SHA256SUMS.txt)")
+    ok, fail = verify_manifest(
+        PAPER_DIR / "SHA256SUMS.txt",
+        PAPER_DIR,
+        skip_missing_prefixes=("scripts/", "LOCKED_RESULTS_ALL_RQS_20261219.md"),
+    )
+    status = "PASS" if fail == 0 else "FAIL"
+    print(f"  [{status}] paper/SHA256SUMS.txt: {ok} OK, {fail} FAIL")
+    total_fail += fail
+
+    # 4. Locked evidence manifests & key JSONs
+    print("\n[4/4] Locked evidence manifests (early-sample-20261215)")
+    for sub in ["analysis_469857", "m5_new_469188", "m5_pooled_469189"]:
+        subdir = EVIDENCE_DIR / "early-sample-20261215" / sub
+        ok, fail = verify_manifest(subdir / "SHA256SUMS", subdir)
+        status = "PASS" if fail == 0 else "FAIL"
+        print(f"  [{status}] {sub}/SHA256SUMS: {ok} OK, {fail} FAIL")
+        total_fail += fail
+
+    # Spot-check key locked JSON files parse cleanly
+    key_jsons = [
+        EVIDENCE_DIR / "early-sample-20261215" / "analysis_469857" / "summary.json",
+        EVIDENCE_DIR / "early-sample-20261215" / "analysis_469857" / "replay_r0_r4.json",
+        EVIDENCE_DIR / "early-sample-20261215" / "m5_pooled_469189" / "out" / "dualB_std.json",
+        EVIDENCE_DIR / "early-sample-20261215" / "m5_pooled_469189" / "out" / "dualB_hard.json",
+    ]
+    for jp in key_jsons:
+        try:
+            json.loads(jp.read_text(encoding="utf-8"))
+        except Exception as exc:  # pragma: no cover
+            print(f"  [FAIL] Cannot parse {jp.relative_to(REPO_ROOT)}: {exc}")
+            total_fail += 1
+
+    print("\n==============================================")
+    if total_fail == 0:
+        print("OVERALL: ALL CHECKS PASSED (0 failures)")
+        return 0
+    print(f"OVERALL: FAILED ({total_fail} issue(s) found)")
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

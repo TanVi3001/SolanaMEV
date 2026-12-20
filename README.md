@@ -1,114 +1,121 @@
-﻿# SolanaMEV
+﻿# SolMEV — Slot by Slot: Empirical and Causal Measurement of MEV on Solana
 
-Mã nguồn, tài liệu nghiên cứu và bằng chứng tái lập cho project Solana MEV. Repo tổ chức theo milestone Notion và giữ rõ ranh giới giữa kết quả đã đo với kế hoạch/dự toán.
+[![Target Venue](https://img.shields.io/badge/Target-IEEE%20TDSC-00629B.svg)](https://www.computer.org/csdl/journal/tq)
+[![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](requirements.txt)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![CPU-Only Reproducible](https://img.shields.io/badge/Reproducibility-CPU--Only-brightgreen.svg)](#reproduction-guide)
 
-**GitHub:** [TanVi3001/SolanaMEV](https://github.com/TanVi3001/SolanaMEV) · **Private repository**
+Official research artifact, source code, locked empirical evidence, and 12-page `IEEEtran` LaTeX manuscript for:
 
-## Tiến độ
+> **Slot by Slot: Empirical and Causal Measurement of MEV on Solana across BAM, 200 ms Slots, and Alpenglow, with Counterfactual Replay of Mitigations**
+>
+> **Authors:** Tan-Vi Le and Tuan-Dung Tran (Corresponding Author: `dungtrt@uit.edu.vn`)
+> **Affiliation:** University of Information Technology, Vietnam National University Ho Chi Minh City (UIT, VNU-HCM)
 
-Snapshot theo task tracker ngày 13/11/2026; Notion là nguồn chuẩn cho trạng thái mới nhất.
+---
 
-| Hạng mục | Trạng thái | Ghi chú |
-|---|---|---|
-| M1 — Môi trường và pipeline | Hoàn thành theo phạm vi đã ghi nhận | M1-01 đến M1-05 có trang kết quả và liên kết bằng chứng. |
-| M1-03 — CAR pilot | Pilot 2.000 slot đã chạy | 1.988 block, 12 slot không có block, 0 lỗi fetch/parse; decoder chưa bao phủ mọi DEX. |
-| M1-04 — Đối chiếu nguồn | Public RPC fallback | Dune view-only; chưa có kết quả SQL hoặc discrepancy Dune-specific. |
-| M1-05 — Tài nguyên | Đo local và dự toán M2 | Quota, SSH/VPN, Slurm, GPU/MIG UIT chưa xác minh; theo dõi tại S-05. |
-| M2 — Historical data | Đang làm theo gate | M2-04 history expanded to 3,711 ValidatorHistory accounts; e854 still has 0 observed BAM statuses. M2-01 and M2-02 now have bounded local pilots; the latest M2-06 QC verifies these pilot outputs, but neither full Tier-A/B dataset nor a Dune export exists. S-01/S-05 remain open. See [M2 task overview](./tasks/M2/README.md). |
-| M3–M7 | Chưa triển khai | These folders are task frames, not completed results. |
+## Overview
 
-Nghiên cứu hiện ở giai đoạn feasibility. Repo chưa tuyên bố research gap đã xác nhận, detector có ground truth, nhãn mù đôi, hay causal effect.
+**SolMEV** is an end-to-end, CPU-only framework for auditing maximal extractable value (MEV) on Solana using non-overlapping **64-slot cluster samples** (16 complete four-slot leader turns per cluster) streamed directly from the Old Faithful CAR archive without requiring full-ledger storage or GPU accelerators.
 
-## Cây thư mục
+Across **12,546 clusters** and **60.50 million decoded swaps** (epochs 741–1084), SolMEV integrates five pipeline stages:
 
-Tóm tắt nội dung được quản lý trong Git. Các README cấp thư mục chứa chi tiết chạy và đường dẫn bằng chứng.
+1. **Sample & Ingest:** Stream 64-slot clusters via HTTP range requests, run slot-completeness QC, and extract AMM swaps and token launches into partitioned Parquet files.
+2. **Detect (RQ1):** Apply a frozen single-wallet strict sandwich rule (`m3-09-strict-v1.0.0`, Algorithm 1) gated by label- and order-permutation chance controls, cross-checked against Jito bundles, archive RPC victim slippage limits, and dual-annotator review.
+3. **Recognize (RQ4):** Train five-fold wallet-disjoint out-of-attack recognition models (385-d Hybrid sequence + pool + statistics architecture, GBDT + context, and rank-averaging ensemble) on attack-free wallet windows.
+4. **Estimate (RQ2):** Run a pre-registered leader-and-epoch fixed-effects Poisson design for staggered Jito **BAM** adoption, dose-response WLS for **SIMD-0525** (400 ms → 200 ms in four 50 ms steps), and a descriptive event study for **Alpenglow** (Votor, epoch 1064).
+5. **Replay (RQ3):** Reconstruct pre-slot vault reserves and counterfactually replay ordering defenses (**R0–R4**: random order, frequent batch auctions, leader penalty, and multiple concurrent proposers) under real on-chain slippage limits and multi-copy spam attackers.
 
-    SolanaMEV/
-    ├── README.md
-    ├── PROJECT_BRIEF.md                 # Mục tiêu, phạm vi và ranh giới nghiên cứu
-    ├── AGENTS.md                        # Quy ước làm việc
-    ├── .gitignore
-    ├── .gitattributes
-    ├── tasks/
-    │   ├── README.md                    # Snapshot milestone và task bổ sung
-    │   ├── M1/
-    │   │   ├── README.md                # Bảng overview output M1
-    │   │   ├── M1-01.md                 # Runtime Apptainer
-    │   │   ├── M1-02.md                 # Registry program ID
-    │   │   ├── M1-03.md                 # CAR reader và pilot
-    │   │   ├── M1-04.md                 # Đối chiếu RPC / Dune
-    │   │   └── M1-05.md                 # Đo tài nguyên local
-    │   ├── M2/README.md
-    │   ├── M3/README.md
-    │   ├── M4/README.md
-    │   ├── M5/README.md
-    │   ├── M6/README.md
-    │   ├── M7/README.md
-    │   └── S/README.md                  # Xác minh nguồn và hạ tầng
-    └── research/solana/
-        ├── README.md                    # Research handoff và tiến độ
-        ├── proposal-assessment-2026-11-02.md
-        ├── environment/
-        │   ├── README.md
-        │   ├── BUILD_STATUS.md
-        │   ├── pyproject.toml, uv.lock
-        │   ├── solmev.def, build.sh
-        │   ├── activate-solana-env.ps1
-        │   ├── activate-solana-wsl.sh
-        │   └── smoke scripts
-        ├── programs/
-        │   ├── README.md, registry.json
-        │   ├── verify_programs.py
-        │   └── evidence/                 # Program và transaction mẫu
-        ├── pipeline/
-        │   ├── README.md
-        │   ├── run_pilot.py, car_reader.py, bam_history.py, m2_06_qc.py
-        │   ├── decoders.py, schemas.py
-        │   ├── configs/
-        │   │   └── m2-02/                   # 40 pinned candidate source configs
-        │   ├── audit_pilot.py
-        │   ├── measure_storage.py, measure_tier_a_cars.py
-        │   ├── j1_jobs.py, tier_b_sampling.py
-        │   ├── plan_storage.py, plan_m2_resources.py
-        │   ├── evidence/
-        │   │   ├── m2-02/                   # Sampling/preflight report and limits
-        │   │   ├── m2-04/                   # BAM history aggregate and epoch coverage
-        │   │   └── m2-06/                   # QC report and quality-by-range table
-        │   └── validation/                  # RPC/Dune comparison
-        ├── learning/
-        │   └── day02–day10/              # Bài thực hành và toy fixtures
-        ├── validation/
-        │   ├── explorer-ui-20261113/
-        │   ├── M1-03 và M1-04 reports
-        │   └── M1-05 measurements/projections
-        └── data/
-            ├── README.md
-            └── .gitignore                # raw/ và derived/ lớn lưu local
+---
 
-## Bắt đầu
+## Key Verified Results
 
-1. Đọc [PROJECT_BRIEF.md](PROJECT_BRIEF.md) và [đánh giá proposal](research/solana/proposal-assessment-2026-11-02.md).
-2. Xem [task index](tasks/README.md) và [output overview M1](tasks/M1/README.md).
-3. Chuẩn bị runtime theo [hướng dẫn môi trường](research/solana/environment/README.md).
-4. Đọc [pipeline README](research/solana/pipeline/README.md) trước khi chạy ingestion.
+All numbers below are locked in [`research/solana/validation/evidence/LOCKED_RESULTS_ALL_RQS_20261219.md`](research/solana/validation/evidence/LOCKED_RESULTS_ALL_RQS_20261219.md) and match Tables V–IX of [`paper/`](paper/) verbatim.
 
-Pilot hiện bao phủ epoch 1064, slot 459648000–459649999. CAR khoảng 466 GB được đọc theo HTTP range và checkpoint, không tải toàn bộ file. Hướng dẫn environment/pipeline ghi rõ lệnh và điều kiện tái lập.
+| Research Question | Sample Scope | Main Verified Finding | Evidence |
+|---|---|---|---|
+| **RQ1: Detection & Chance Controls** | 2,000 early clusters (epochs 741–919; 13.08M swaps) | **1,364** strict-rule cases beat both permutation controls by **10.10×** (741–779) and **5.04×** (780–919); **781/1,364** share one Jito bundle vs. **0/383** distant cases; exploratory dual-rater $\kappa = 0.71$. Later confirmatory bands (940–1084) fail the order control ($0.66\times$–$1.90\times$). | `early-sample-20261215/analysis_469857/` |
+| **RQ2: BAM (Pre-registered)** | 10,000 confirmatory clusters (epochs 940–1084; 43.97M swaps) | FE Poisson strict-rule case rate change: **$-8.5\%$** (95% CI: $-36.1\%$ to $+31.0\%$, $p = 0.626$), ruling out reductions exceeding **36.1%**. Pre-trend $p = 0.730$, placebo share $0.882$. | `rq2-prereg-20261213/` |
+| **RQ2: SIMD-0525 (50 ms steps)** | 8,000 post-BAM clusters (epochs 964–1084) | Each 50 ms slot-time cut lowers priority-fee share by **$-0.92$ pp** (Holm $p = 0.003$) and failed-transaction share by **$-7.01$ pp** (Holm $p < 0.001$), both outside shifted-step placebo bounds. | `rq-supplement-20261215/` |
+| **RQ2: Alpenglow (Descriptive)** | Epoch 1064 activation (21 Oct. 2026) | Same-slot and 1-second token-launch purchases drop by **$-6.91$ pp** (Holm $p = 0.001$) and **$-5.80$ pp** (Holm $p = 0.039$). | `rq-supplement-20261215/` |
+| **RQ3: Counterfactual Replay** | 1,265 rebuilt SOL cases (95.0% of 1,364; 371 attackers) | Under real slippage limits, **R1** (random) and **R4** (MCP, $k=8$) cut adaptive victim losses by **93.5%** and **86.3%** (raising ordinary-swap failure from **1.96%** to **7.00%–10.28%**), but multi-copy spam collapses both to **0.0%** and **2.0%**. Uniform-price **R2 (FBA)** retains **92.5%–92.9%** reduction under spam. | `early-sample-20261215/analysis_469857/replay_r0_r4.json` |
+| **RQ4: Wallet Recognition** | 2,314 pooled early clusters (330 unseen attacker wallets; 5-fold wallet-disjoint CV) | **Hybrid** ranks **88.4%** of unseen attacker wallets first among 20 activity-matched wallets (`std`, chance **4.8%**). Under fee-matched controls (`hard`, chance **7.5%**), **GBDT + context** and **GBDT + Hybrid** reach **76.6%** `hit@1` (**0.618** AUPRC for the ensemble). | `early-sample-20261215/m5_pooled_469189/` |
 
-## Bằng chứng và giới hạn
+---
 
-- M1-04 dùng finalized public RPC làm fallback; không được gọi đây là kết quả Dune.
-- Decoder hiện xử lý một phạm vi instruction Raydium CPMM. Candidate ở program khác hoặc thiếu dữ liệu được giữ là unsupported/unknown.
-- Giao dịch trong bài học chỉ là ví dụ đọc dữ liệu, không phải nhãn MEV hay ground truth.
-- Chưa có reviewer đôi độc lập; chưa kết luận victim loss, attacker profit, novelty hoặc causal effect.
+## Repository Structure
 
-## Dữ liệu và file sinh ra
+```text
+SolanaMEV/
+├── README.md                                  # This document
+├── LICENSE                                    # MIT License
+├── CITATION.cff                               # GitHub citation metadata
+├── requirements.txt                           # Python 3.12 CPU-only dependencies
+├── scripts/
+│   └── verify_artifact.py                     # 1-command SHA-256 & artifact verifier
+├── paper/                                     # Complete 12-page IEEE TDSC LaTeX source
+│   ├── README.md                              # Build instructions for paper.pdf
+│   ├── paper.tex                              # Root IEEEtran manuscript
+│   ├── smev-macros.tex                        # Shared LaTeX macros
+│   ├── SHA256SUMS.txt                         # Frozen manuscript file digests
+│   ├── sections/                              # 01_intro.tex .. 09_appendix.tex, bib.tex
+│   └── figures/                               # Vector PDFs: Fig1.pdf, Fig2.pdf, fig3_rq2_bam.pdf
+└── research/solana/                           # Core SolMEV codebase & locked evidence
+    ├── pipeline/                              # CAR HTTP-range reader, QC, BAM leader status
+    ├── detection/                             # Swap extractor v2, frozen strict rule (Alg. 1)
+    ├── causal/                                # Pre-registered FE Poisson, WLS, placebos
+    ├── replay/                                # Vault reconstruction, R0–R4, real limits, spam
+    ├── fingerprint/                           # Out-of-attack wallet windows, Hybrid & GBDT models
+    ├── environment/                           # Apptainer recipe, pyproject.toml, uv.lock
+    ├── plot_all_final_charts_20261219.py      # Reproduces Fig. 3 from locked JSON outputs
+    └── validation/evidence/                   # Locked results, CODE.sha256, job artifacts
+        ├── LOCKED_RESULTS_ALL_RQS_20261219.md # Master verified result table
+        ├── rq2-prereg-20261213/CODE.sha256    # 8 frozen RQ2 scripts (SHA-256 locked)
+        ├── rq-supplement-20261215/CODE.sha256 # 26 frozen supplementary scripts (SHA-256 locked)
+        ├── early-sample-20261215/             # Locked RQ1/RQ3/RQ4 outputs + SHA256SUMS
+        └── m5-gpu-bench-20261218/             # Optional NVIDIA H200 MIG 1g.18gb benchmark
+```
 
-Git giữ source, lockfile, recipe, tài liệu và bằng chứng nhỏ. CAR, Parquet, response JSON nén, SIF, cache, log và output run lớn bị ignore để lưu local theo [data README](research/solana/data/README.md). Không commit API key, paper gốc hoặc todo.docx; các tài liệu đó được giữ ngoài repo.
+---
 
-## Liên kết nhanh
+## Quick Verification
 
-- [M1 details](tasks/M1/README.md)
-- [Solana research handoff](research/solana/README.md)
-- [Program registry](research/solana/programs/README.md)
-- [Môi trường Apptainer](research/solana/environment/README.md)
-- [CAR pilot và schema đầu ra](research/solana/pipeline/README.md)
+Verify all frozen code hashes (`8/8` + `26/26`), Appendix B scripts (`15/15`), manuscript digests, and locked evidence manifests in one command:
+
+```bash
+python scripts/verify_artifact.py
+```
+
+---
+
+## Reproduction Guide
+
+Every table and figure in the manuscript can be reproduced on a single workstation with **8 CPU cores**, **32 GB RAM**, and **200 GB free disk space** using Python 3.12 (`pip install -r requirements.txt`). This 6-step workflow mirrors **Appendix B** of the paper:
+
+1. **Manifest verification:** Run `python scripts/verify_artifact.py` to verify all frozen script digests in `CODE.sha256` and load the three non-overlapping 64-slot cluster manifests (546 exploratory, 2,000 early extension, and 10,000 pre-registered confirmatory clusters, seed `20261214`).
+2. **Ingestion and decoding:** Stream sampled clusters from the Old Faithful CAR archive (`research/solana/pipeline/run_pilot.py`, `car_reader.py`), run slot-completeness QC, and write partitioned Parquet files (`research/solana/detection/swap_extractor_v2.py`).
+3. **RQ1 detection and external checks:** Run the frozen strict rule (`research/solana/detection/m3_09_strict_round_trip.py`) and label-/order-permutation controls (`research/solana/validation/evaluate_strict_rule.py`; 20 draws exploratory, 5 draws extension/confirmatory), followed by Jito bundle matching and archive RPC slippage-limit queries.
+4. **RQ2 confirmatory analysis:** Build the four-slot leader-turn panel (`research/solana/causal/build_strict_turn_panel.py`, `research/solana/pipeline/bam_status_for_leaders.py`) and run the pre-registered FE Poisson regression (`research/solana/causal/rq2_confirm_analysis.py`; 999 leader bootstraps, 999 placebos, 4-lead pre-trend test), BAM secondary checks, and SIMD-0525/Alpenglow WLS models.
+5. **RQ3 counterfactual replay:** Reconstruct pre-slot vault reserves (`research/solana/replay/m6_reconstruct_strict.py`) and replay R0–R4 (`research/solana/replay/m6_strict_r0_r4.py`; 100 random permutations/slot for R1) with real slippage limits and multi-copy spam ablations.
+6. **RQ4 wallet recognition (and optional GPU check):** Build out-of-attack wallet windows (`research/solana/fingerprint/m5v2_build_windows.py`, `m5v2_seq_extract.py`, `m5v2_static_f.py`, seed `20261214`, $K=20$) and run five-fold wallet-disjoint training (`research/solana/fingerprint/m5v2_dual_train.py`, 5 seeds/fold on CPU). On the 546-cluster subset, an optional NVIDIA H200 MIG `1g.18gb` slice finishes in **1.11 GPU-h** vs. **2.93 CPU-h** (**2.65×** speedup, `< 3 GiB` VRAM, `2.13 GiB` peak host RAM) with identical tree scores and overlapping 95% neural CIs.
+
+---
+
+## Data Availability & Ethics
+
+- **Public Ledger Source:** All measurements rely exclusively on public Solana ledger data streamed from the [Old Faithful archive](https://old-faithful.net) and public finalized RPC endpoints. No private keys, personally identifiable information, or off-chain user identities are collected or stored.
+- **Large Derived Datasets:** Raw Parquet/CAR intermediates (~102 GB for confirmatory clusters) are excluded from Git via `.gitignore` and archived separately; all locked summary JSONs, manifests, and SHA-256 checksums required to verify every table and figure in the paper are committed in this repository.
+
+---
+
+## Citation
+
+```bibtex
+@article{le2026solmev,
+  author  = {Tan-Vi Le and Tuan-Dung Tran},
+  title   = {Slot by Slot: Empirical and Causal Measurement of {MEV} on {Solana} across {BAM}, 200~ms Slots, and {Alpenglow}, with Counterfactual Replay of Mitigations},
+  journal = {IEEE Transactions on Dependable and Secure Computing},
+  year    = {2026},
+  note    = {Submitted manuscript; artifact v1.0.0}
+}
+```
