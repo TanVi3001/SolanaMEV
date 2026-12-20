@@ -1,0 +1,25 @@
+% Placeholder handling for SolanaMEV.
+% \mock{key} prints the value of `key` from data/values.tex.
+%   status mock: value is highlighted; the final build refuses to compile.
+%   status real: value is printed plainly.
+\definecolor{mockbg}{RGB}{255,236,153}
+\newcommand{\pqdef}[3]{%
+  \expandafter\gdef\csname pqv@#1\endcsname{#3}%
+  \expandafter\gdef\csname pqs@#1\endcsname{#2}}
+\makeatletter
+\def\pq@mockword{mock}
+\newcount\pq@mockused \pq@mockused=0
+\newcommand{\mock}[1]{%
+  \@ifundefined{pqv@#1}{\PackageError{smev}{Unknown value key #1}{Check data/values.json}}{%
+    \edef\pq@status{\csname pqs@#1\endcsname}%
+    \ifx\pq@status\pq@mockword
+      \ifdefined\PQFINAL
+        \PackageError{smev}{Key #1 is still a placeholder}{Run tools/ingest_results.py}%
+      \fi
+      \global\advance\pq@mockused by 1\relax
+      \begingroup\setlength{\fboxsep}{0.6pt}\colorbox{mockbg}{\csname pqv@#1\endcsname}\endgroup
+    \else
+      \csname pqv@#1\endcsname
+    \fi}}
+\makeatother
+\input{data/values.tex}

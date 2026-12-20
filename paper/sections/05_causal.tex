@@ -1,0 +1,70 @@
+\section{Causal Designs and Counterfactual Replay}
+\label{sec:causal}
+
+This section presents the last two modules of Fig.~\ref{fig:pipeline}: causal and descriptive evaluation of the three protocol upgrades, and counterfactual replay of ordering-based mitigations.
+
+\subsection{Causal Designs for Protocol Upgrades}
+\label{sec:causal_designs}
+Naive comparisons between slots led by BAM adopters and non-adopters are confounded by validator selection: early adopters may differ systematically in stake, network latency, or searcher connectivity. To isolate protocol effects from user-flow composition, we exploit Solana's pre-epoch leader schedule.
+
+\begin{assumption}[Flow independence]
+\label{ass:flow}
+Within an epoch $e$ and a time-of-day bin $b$, the retail order flow $F_s$ arriving for slot $s$ is independent of the identity of its leader $L_s$.
+\end{assumption}
+
+Assumption~\ref{ass:flow} holds when retail wallets submit swaps immediately without timing them by leader identity, which is plausible because the leader schedule is fixed from a pre-epoch stake snapshot. Automated bots can and do condition on the leader, so outcomes are evaluated on swaps executed inside interior slots of sampled clusters.
+
+\begin{proposition}[Identification of leader effects]
+\label{prop:ident}
+Let $Y_s = g(F_s, L_s)$ for some outcome function $g$. Under Assumption~\ref{ass:flow}, for any two leader sets $\mathcal{G}_1, \mathcal{G}_0$ in epoch $e$ and time bin $b$,
+\begin{multline}
+\label{eq:ident}
+\mathbb{E}[Y_s \mid L_s \in \mathcal{G}_1, e, b] - \mathbb{E}[Y_s \mid L_s \in \mathcal{G}_0, e, b] \\
+= \mathbb{E}_{F}\bigl[\bar g_1(F) - \bar g_0(F)\bigr],
+\end{multline}
+where $\bar g_j(f) = \mathbb{E}[g(f, L_s) \mid L_s \in \mathcal{G}_j, e, b]$ for $j \in \{0, 1\}$, and the outer expectation is taken over the common flow distribution in $(e, b)$.
+\end{proposition}
+
+The proof appears in Appendix~\ref{app:proofs}. Equation~\eqref{eq:ident} compares two leader groups under the same retail flow distribution, leaving time-invariant validator differences to be removed by fixed effects.
+
+\paragraph{Pre-registered BAM design}
+To prevent post-hoc specification search, we pre-register the sample (10,000 clusters across epochs 940 to 1084, seed 20261214), code hashes, primary estimator, and decision rule before inspecting confirmatory outcomes. The observation unit is one four-slot leader turn $t$ of validator $\ell$ in epoch $e$. Let $Y_{\ell e t}$ be the count of main-class strict-rule cases in turn $t$ and $N_{\ell e t}$ be its swap count. Our primary model is a leader-and-epoch fixed-effects Poisson regression with exposure offset $\log N_{\ell e t}$:
+\begin{equation}
+\label{eq:bam_poisson}
+\mathbb{E}\bigl[Y_{\ell e t} \mid \ell, e, D_{\ell e}, N_{\ell e t}\bigr] = N_{\ell e t} \exp(\alpha_\ell + \gamma_e + \beta D_{\ell e}),
+\end{equation}
+where $\alpha_\ell$ absorbs time-invariant validator heterogeneity, $\gamma_e$ absorbs network-wide epoch shocks, $D_{\ell e} \in \{0, 1\}$ indicates BAM operation, and $\exp(\beta) - 1$ gives the relative change in the strict-rule case rate. Standard errors are clustered by validator, accompanied by 999 leader-clustered bootstrap replicates, a four-lead pre-trend Wald test, 999 stake-matched placebo reassignments, and three sensitivity specifications (coding unknown BAM status as zero, pooling all strict tiers, and pooling with exploratory clusters). Following the staggered difference-in-differences literature \cite{callaway2021did,sun2021event,roth2023did}, we compute cohort-time contrasts relative to never-adopters using the Callaway--Sant'Anna estimator as a secondary check, alongside a pre-registered decision rule separating statistically supported effects, 95\% equivalence bounds, and descriptive-only outcomes. Three secondary BAM outcomes (mean $\log_{10}$ transaction fee, failed-transaction share, and launch-slot purchase share) are tested with Holm family-wise error correction and placebo bounds.
+
+\paragraph{SIMD-0525 dose-response and Alpenglow event study}
+Across the 8,000 post-BAM confirmatory clusters (epochs 964 to 1084), we evaluate the four 50-ms SIMD-0525 slot-time steps (activating at epochs 1020, 1024, 1037, and 1053) and Alpenglow (epoch 1064) via weighted least squares (WLS) on cluster-level means $\bar{Y}_c$:
+\begin{equation}
+\label{eq:slot_wls}
+\bar{Y}_c = \mu + \tau S_c + \delta A_c + \theta_1 e_c + \theta_2 e_c^2 + \phi_{h(c)} + \psi_{d(c)} + \varepsilon_c,
+\end{equation}
+where $S_c \in \{0, 1, 2, 3, 4\}$ counts completed 50-ms steps at cluster epoch $e_c$, $A_c = \mathbb{I}[e_c \ge 1064]$ indicates Alpenglow activation, $\theta_1 e_c + \theta_2 e_c^2$ controls for smooth epoch trends, and $\phi_{h(c)}, \psi_{d(c)}$ absorb UTC hour-of-day and day-of-week calendar effects. Each cluster is weighted by its denominator count (successful transactions or token launches), and standard errors are clustered by epoch (CR1). We test five outcomes: mean $\log_{10}$ fee, ledger priority-fee share, failed-transaction share, same-slot launch purchase share (\texttt{launch\_s0}), and 1-second launch purchase share (\texttt{launch\_1s}), applying Holm correction separately across the five step estimates $\tau$ and the five Alpenglow shifts $\delta$. Because the ledger priority-fee share is computed as $1 - 5{,}000\, n_{\mathrm{ok}} / \sum \mathrm{fee}$ (subtracting one 5,000-lamport base signature fee per successful transaction), it serves as an upper bound when transactions carry multiple signatures. To guard against confounding drift, a SIMD-0525 step estimate must both survive Holm correction ($p \le 0.05$) and lie outside the central 95\% range of shifted-step placebos fitted on the pre-upgrade window (epochs 964 to 1019). Because Alpenglow activated network-wide without an untreated control group, its estimates $\delta$ are interpreted strictly as a descriptive event study rather than causal identification.
+
+\subsection{Counterfactual Replay of Ordering Mitigations}
+\label{sec:replay_method}
+Following Stage~5 of Fig.~\ref{fig:pipeline}, our replay engine takes pre-slot vault reserves of constant-product pools and bonding curves, verified same-slot sandwich cases, and on-chain victim slippage parameters fetched via archive RPC, then re-executes each interior slot under four families of ordering rules:
+\begin{itemize}
+  \item \textbf{R0 (Observed baseline):} Preserves the exact on-ledger transaction order.
+  \item \textbf{R1 (Random intra-slot ordering):} Applies 100 uniform random permutations of transaction order within the slot using fixed random seeds.
+  \item \textbf{R2 (Uniform-price FBA):} Clears all swaps on a pool within each window $w \in \{50, 100, 200, 400\}$~ms at one uniform clearing price, approximating arrival times from block positions.
+  \item \textbf{R3 (Leader penalty):} Flags leaders whose case count exceeds a Bonferroni-adjusted Poisson threshold and removes attacks in their slots.
+  \item \textbf{R4 (MCP):} Splits slot transactions uniformly at random across $k \in \{2, 4, 8\}$ equal-weight concurrent proposers before a deterministic merge, so a colluding proposer observes only its routed share.
+\end{itemize}
+
+\begin{proposition}[Replay bounds]
+\label{prop:bounds}
+Let $\Pi^\star(R)$ denote the profit of a rational attacker under rule $R$, $\Pi_{\mathrm{st}}(R)$ the profit when observed attacker legs are replayed unchanged, and $\Pi_{\mathrm{ad}}(R)$ the profit of the best response over a feasible strategy set $\mathcal{S}_{\mathrm{ad}}(R)$. If the observed legs are feasible under $R$ and $\mathcal{S}_{\mathrm{ad}}(R)$ contains every strategy permitted by the information available under $R$, then $\Pi_{\mathrm{st}}(R) \le \Pi^\star(R) \le \Pi_{\mathrm{ad}}(R)$.
+\end{proposition}
+
+\begin{proposition}[Batch auctions and intra-batch sandwiches]
+\label{prop:fba}
+Under R2, every swap on a pool within a batch clears at the same uniform price. Any strategy that buys and sells the same token quantity within the victim's batch achieves zero net position and zero profit before fees.
+\end{proposition}
+
+Proofs appear in Appendix~\ref{app:proofs}. Proposition~\ref{prop:bounds} brackets single-copy attacker profit between static replay and an adaptive attacker that resizes its entry ($\alpha \in \{0, 0.1, \dots, 8\}$), optimizes batch placement under R2, or abstains when no victim reaches its proposer under R4. Proposition~\ref{prop:fba} eliminates intra-batch profit under R2 but still permits cross-batch attacks, whose residual loss is measured by adaptive replay.
+
+\paragraph{Realistic execution constraints and ablation knobs}
+Idealized replay models often omit two practical features of Solana execution that strongly affect mitigation performance. First, reordering transactions changes execution prices for ordinary swaps as well as victims. Rather than assuming only fixed synthetic slippage tolerances (0\% or 1\% below R0 output), we extract each transaction's real on-chain slippage limit and jointly measure both victim-loss reduction and the resulting \emph{ordinary-swap failure rate}. Second, because Solana transaction fees are low, an attacker is not restricted to submitting a single transaction copy. We therefore ablate against a stronger \emph{multi-copy state-checking spam attacker} that submits multiple conditional copies across random permutations under R1, broadcasts copies to all $k$ proposers under R4, or splits its exit across batches under R2. Uncertainty for all replay reductions and failure rates is reported via 95\% bootstrap intervals resampled over attackers, executed entirely on CPU hardware.

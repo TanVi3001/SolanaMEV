@@ -1,0 +1,100 @@
+\section{Sampling Design and Measurement Pipeline}
+\label{sec:pipeline}
+
+Fig.~\ref{fig:pipeline} illustrates the five modules of SolMEV. This section presents the first three modules, covering sampling and ingestion, verified detection, and wallet recognition; Section~\ref{sec:causal} develops causal estimation and counterfactual replay. Every stage partitions its workload into independent 64-slot cluster units, writes Parquet files indexed by epoch and cluster, and skips completed units upon restart. Units therefore execute in parallel across available CPU cores without requiring GPU accelerators or specialized cluster schedulers.
+
+\subsection{Cluster Sampling of Slots}
+\label{sec:sampling}
+Because each Solana leader produces four consecutive slots and round-trip tracking spans up to $W = 8$ slots, sampling isolated slots would sever leader turns and truncate transaction context. We therefore sample clusters $\mathcal{C}$ of 64 consecutive slots aligned to four-slot boundaries so that each cluster contains exactly 16 complete leader turns. Within each epoch, cluster start slots are drawn uniformly at random without overlap using fixed seeds released with our artifact.
+
+Table~\ref{tab:samples} summarizes our three non-overlapping samples totaling 12,546 clusters (60.50 million swaps, epochs 741 to 1084): 1)~an \emph{exploratory} sample (546 clusters, hash-split into 278 dev and 268 holdout clusters) used to design and freeze the strict rule (a separate 39-cluster high-density slice in epochs 1019 to 1064 is excluded from model training under our chance-control gate); 2)~an \emph{early extension} sample (2,000 clusters, epochs 741 to 919) for chance-controlled detection, Jito validation, replay, and wallet recognition; and 3)~a \emph{confirmatory} sample (10,000 clusters, pre-registered seed 20261214: 2,000 pre-BAM in epochs 940 to 963 and 8,000 post-BAM in epochs 964 to 1084 spanning SIMD-0525 and Alpenglow).
+
+\begin{table}[t]
+\centering
+\caption{Cluster samples and decoded swap counts across study stages}
+\label{tab:samples}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+\hd{Sample} & \hd{Epochs} & \hd{Clusters} & \hd{Swaps (M)}\\
+\midrule
+Exploratory (dev/holdout) & 741--1072 & 546 & 3.45\\
+Early extension & 741--919 & 2,000 & 13.08\\
+Confirmatory upgrades & 940--1084 & 10,000 & 43.97\\
+\midrule
+Total & 741--1084 & 12,546 & 60.50\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+A slot in $\mathcal{C}$ is \emph{interior} if it lies at least $W = 8$ slots from both boundaries of $\mathcal{C}$, leaving 48 interior slots per cluster. Restricting victim evaluation to interior slots guarantees exactness relative to the full ledger.
+
+\begin{lemma}[Interior exactness]
+\label{lem:interior}
+For every victim swap $v$ in an interior slot of a sampled cluster $\mathcal{C}$, Algorithm~\ref{alg:sandwich} run on $\mathcal{C}$ reports the exact same same-slot and cross-slot (up to $W = 8$ slots) round trips involving $v$ as it reports when run on the full ledger.
+\end{lemma}
+
+\begin{proof}
+For a victim swap $v$, Algorithm~\ref{alg:sandwich} inspects only same-pool swaps $a$ and $c$ by a single wallet with $|\mathrm{slot}(a) - \mathrm{slot}(v)| \le W$ and $|\mathrm{slot}(c) - \mathrm{slot}(v)| \le W$. Because $v$ is interior, every such slot belongs to $\mathcal{C}$. Both runs observe the exact same blocks, transaction ordering, and pre- and post-transaction token balances, so their reported triples coincide.
+\end{proof}
+
+Because cluster positions are uniform within each epoch, every slot farther than one cluster length from an epoch boundary is interior with identical inclusion probability. Turn-level and cluster-level estimators therefore remain consistent for epoch-level rates, with uncertainty quantified via cluster bootstrap \cite{lohr2021sampling}.
+
+\subsection{Data Ingestion, Filtering, and Reproducibility}
+We stream sampled 64-slot clusters directly from the public Old Faithful content-addressed ledger archive \cite{oldfaithful} in Content-Addressed Archive (CAR) format, avoiding full-epoch downloads (about 466~GB per epoch). Because Old Faithful stores only on-ledger state, it excludes off-ledger Jito tips. Leader schedules come from the archive remote procedure call (RPC) method \texttt{getLeaderSchedule}, validator BAM participation comes from public validator registries, and on-chain victim slippage limits for replay are fetched via archive RPC transactions. Off-ledger Jito bundle records are queried separately at a low rate within service terms solely for external validation and are never used by the detector or wallet-recognition models.
+
+During ingestion, each cluster passes an automated quality-control check verifying slot completeness, retrying transient HTTP 429/5xx archive errors up to three times before logging any partial unit; after retries, all 2,000 early clusters achieve complete slot coverage. Rather than maintaining separate parsers for each AMM, the pipeline decodes swaps directly from pre- and post-transaction token balances by computing each signer's net token deltas and identifying the pool from vault token accounts exhibiting opposite balance changes. Non-swap transactions and failed instructions without token-balance deltas are filtered out while raw cluster logs remain preserved for audit. This ledger-only decoder covers all DEX programs storing reserves in Solana Program Library (SPL) token accounts, including concentrated-liquidity pools; counterfactual replay (Section~\ref{sec:causal}) requires exact closed-form pricing and therefore filters to constant-product pools and bonding curves whose pre-slot reserves follow directly from vault balances.
+
+All derived tables are stored in Apache Parquet partitioned by epoch and cluster identifier (\texttt{e<epoch>-b<start\_slot>}). Code versions, sampled cluster lists, and output artifacts are locked with SHA-256 digests so that every stage can be reproduced end-to-end on CPU hardware.
+
+\subsection{Strict Sandwich Rule and Chance Controls}
+\label{sec:rule}
+We apply a frozen single-wallet sandwich rule, summarized in Algorithm~\ref{alg:sandwich}. A candidate round trip on pool $P$ requires one wallet $u$ to execute a plain single-pool buy $a$ followed by a plain single-pool sell $c$ returning between 95\% and 100\% of the purchased token amount, with positive net profit after network fees and a non-empty set $V$ of same-direction swaps by other wallets between $a$ and $c$. Our main class, \emph{same-slot adjacent}, requires both legs to land in the same slot and the first victim $v \in V$ to occur within five transactions of $a$. Round trips failing only the adjacency or same-slot condition (\emph{same-slot distant} and cross-slot spans of 1, 2 to 4, and 5 to 8 slots) are logged in separate classes and never counted as verified sandwiches. Because the rule excludes multi-wallet, multi-pool, and bonding-curve attacks, its counts represent conservative lower bounds.
+
+\begin{algorithm}[t]
+\caption{Strict round-trip search for one pool}
+\label{alg:sandwich}
+\small
+\begin{algorithmic}[1]
+\raggedright
+\Require Swaps $S$ on pool $P$ sorted by slot and index; maximum span $W = 8$ slots
+\Ensure Classified round-trip triples $(a, V, c)$
+\For{each single-leg buy $a \in S$ by wallet $u$}
+  \State $C \gets$ single-leg sells $c$ by $u$ after $a$ with $\mathrm{slot}(c) - \mathrm{slot}(a) \le W$
+  \State $c \gets$ first sell in $C$ with $0.95 \le \mathrm{amt}(c)/\mathrm{amt}(a) \le 1$
+  \If{$c$ exists}
+    \State $V \gets$ swaps between $a$ and $c$ by other wallets in the direction of $a$
+    \If{$V \neq \emptyset$ and net profit of $(a, c)$ after fees $> 0$}
+      \State report $(a, V, c)$ with its span and offset of first $v \in V$
+    \EndIf
+  \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+With swaps indexed by slot, each entry checks only swaps within $W$ slots, yielding $O(|S|\, m_W)$ time per pool (where $m_W$ is the maximum swap count within $W$ slots) and $O(|S|)$ memory.
+
+To verify that detected matches exceed random co-occurrence in busy pools, we gate every epoch band with two permutation controls: 1)~a \emph{label-permutation control} that randomly permutes wallet identities across swaps within each pool; and 2)~an \emph{order-permutation control} that randomly permutes transaction ordering within each slot while preserving wallet identities and swap sets. Under our frozen acceptance rule, an epoch band passes only if observed \emph{same-slot adjacent} cases number at least ten and exceed five times the larger of the two control means:
+\begin{equation}
+\label{eq:chance_gate}
+N_{\mathrm{obs}} \ge 10 \quad \text{and} \quad N_{\mathrm{obs}} > 5 \max(\bar{c}_{\mathrm{label}}, \bar{c}_{\mathrm{order}}).
+\end{equation}
+In Equation~\eqref{eq:chance_gate}, $N_{\mathrm{obs}}$ denotes the observed main-class count, while $\bar{c}_{\mathrm{label}}$ and $\bar{c}_{\mathrm{order}}$ denote the mean counts under the label- and order-permutation controls, respectively. External validation further cross-checks Jito bundle co-membership (comparing \emph{same-slot adjacent} against \emph{same-slot distant}), victim proximity to on-chain slippage limits, and independent dual-annotator labeling on an exploratory holdout set.
+
+\subsection{Recognizing Attacker Wallets Outside Attack Clusters}
+\label{sec:fp}
+The strict rule detects attacks but does not establish whether attacker wallets behave distinctively when they are not attacking. We test this question on \emph{wallet windows} (all swaps by one wallet in one sampled cluster). Across the 2,314 pooled early clusters (the 2,000 early extension clusters plus the 314 early exploratory clusters in epochs 741 to 919), there are 8.83 million wallet windows; 986 windows contain a main-class case, and 81\% of those attack windows contain nothing except the two attack legs. Any classifier evaluated on attack windows would therefore memorize the detection rule itself.
+
+We eliminate this leakage by excluding all attack windows from target evaluation. Instead, each test set takes a wallet window of a known attacker wallet in a cluster where that wallet executes no detected attack, and places it among $K = 20$ negative wallet windows drawn from the same cluster and the same swap-activity bin. We evaluate three negative-control regimes: 1)~\emph{activity-matched} negatives (\texttt{std}); 2)~\emph{fee-matched} negatives (\texttt{hard}) that additionally match the wallet's median transaction fee bin (yielding fewer than 20 eligible negatives in some sparse bins and raising the chance top-1 recognition rate, hit@1, from 4.8\% to 7.5\%); and 3)~\emph{other-bot} negatives (\texttt{otherbot}) drawn from wallets that perform non-adjacent or cross-slot round trips under Algorithm~\ref{alg:sandwich} but never a main-class sandwich, plus an auxiliary \emph{high-fee} control (\texttt{highfee}).
+
+Each window is represented by three ledger-only inputs (excluding Jito tips and funding links), illustrated in Fig.~\ref{fig:wallet_model}: (A) the wallet's swap sequence within the cluster (up to 128 swaps, encoded by a Transformer encoder), (B) its pool context (up to 16 touched pools, aggregated via attention pooling), and (C) 32 engineered window statistics covering fees, separate fee-payer usage, swap counts, timing, volumes, and pool/program diversity. We compare gradient-boosted decision trees (GBDT) on the 32 window features, context-augmented GBDT (\texttt{gbdt\_ctx}) adding sequence and pool summaries, a static multilayer perceptron (\texttt{static\_mlp}), standalone sequence/pool/dual neural encoders, a \emph{hybrid} neural model combining the dual encoder with the 32 window features trained under a listwise ranking loss, and a rank-averaged ensemble (\texttt{gbdt+hybrid\_rankavg}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/Fig2.pdf}
+\caption{Hybrid wallet-recognition architecture (Stage~3, RQ4). Three ledger-only branches encode the swap sequence ($h_{\mathrm{S}}$, 193-d), pool context ($h_{\mathrm{P}}$, 128-d), and 32 window statistics ($h_{\mathrm{X}}$, 64-d), fused into a 385-d vector for listwise ranking across $K = 20$ matched negatives (21 windows per set).}
+\label{fig:wallet_model}
+\end{figure*}
+
+All models are evaluated under five-fold cross-validation grouped strictly by target wallet (\emph{wallet-disjoint} evaluation across 330 unseen attacker wallets and 2,996 test sets), with every model refit per fold. Because activity varies sharply across attackers, we report \emph{wallet-macro hit@1} (the fraction of attacker wallets ranked first, averaged equally across wallets, with ties counted as misses) together with 95\% bootstrap confidence intervals resampled over wallets.

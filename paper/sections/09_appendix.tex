@@ -1,0 +1,30 @@
+\section{Proofs}
+\label{app:proofs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ident}]
+Fix $(e, b)$ and condition on it throughout. For $j \in \{0, 1\}$,
+\begin{equation*}
+\mathbb{E}[Y_s \mid L_s \in \mathcal{G}_j] = \mathbb{E}\bigl[\,\mathbb{E}[g(F_s, L_s) \mid F_s, L_s \in \mathcal{G}_j] \,\bigm|\, L_s \in \mathcal{G}_j\bigr].
+\end{equation*}
+By Assumption~\ref{ass:flow}, $F_s$ is independent of $L_s$, so the conditional distribution of $L_s$ given $F_s = f$ and $L_s \in \mathcal{G}_j$ does not depend on $f$, and the inner expectation equals $\bar g_j(F_s)$. Independence also implies that the distribution of $F_s$ given $L_s \in \mathcal{G}_j$ equals its unconditional distribution. Hence $\mathbb{E}[Y_s \mid L_s \in \mathcal{G}_j] = \mathbb{E}_F[\bar g_j(F)]$ with the same distribution of $F$ for both groups, and subtracting the two expressions gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:bounds}]
+The replayed transactions form a strategy that is feasible under $R$ by assumption, and a rational attacker chooses a strategy with profit at least that of any feasible strategy, so $\Pi_{\mathrm{st}}(R) \le \Pi^\star(R)$. The rational attacker's strategy uses only the information available under $R$, so it belongs to $\mathcal{S}_{\mathrm{ad}}(R)$, and the best response over $\mathcal{S}_{\mathrm{ad}}(R)$ earns at least as much, so $\Pi^\star(R) \le \Pi_{\mathrm{ad}}(R)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:fba}]
+Under R2, all swaps on the pool in a batch are executed against the aggregate net demand and settle at one clearing price $\pi$. A strategy that buys $x$ units and sells $x$ units of the token within that batch pays $\pi x$ and receives $\pi x$, so its net position in both tokens is zero and its profit before fees is zero, regardless of the victim's order. Any profit must therefore come from positions held across batches.
+\end{proof}
+
+\section{CPU-Only Reproduction Guide}
+\label{app:repro}
+Every table and figure in this paper can be reproduced on a single workstation with eight CPU cores, 32~GB of RAM, and 200~GB of free disk space using Python~3.12, NumPy, Pandas, PyArrow, SciPy, scikit-learn (\texttt{HistGradientBoostingClassifier}), and PyTorch (CPU default; CUDA optional). All code versions, cluster lists, pre-registered analysis plans, and derived outputs are locked by SHA-256 manifests in the artifact release (to be published upon acceptance):
+\begin{enumerate}
+  \item \textbf{Manifest verification:} Verify the eight frozen RQ2 script digests in \texttt{CODE.sha256} and load the three non-overlapping 64-slot cluster manifests (546 exploratory, 2,000 early extension, and 10,000 pre-registered confirmatory clusters, seed 20261214).
+  \item \textbf{Ingestion and decoding:} Stream sampled clusters from the Old Faithful CAR archive (\texttt{pipeline/run\_pilot.py} and \texttt{pipeline/car\_reader.py}, retrying HTTP 429/5xx up to three times), run slot-completeness quality control, and write decoded swaps and launches to partitioned Parquet files (\texttt{detection/swap\_extractor\_v2.py}).
+  \item \textbf{RQ1 detection and external checks:} Run the frozen strict rule (\texttt{detection/m3\_09\_strict\_round\_trip.py}, Algorithm~\ref{alg:sandwich}) and label-/order-permutation controls (20 draws on exploratory, 5 draws on extension and confirmatory bands via \texttt{validation/evaluate\_strict\_rule.py}) on interior slots, followed by external Jito bundle matching and archive RPC victim-limit queries.
+  \item \textbf{RQ2 confirmatory analysis (executed once):} Build the four-slot leader-turn panel (\texttt{causal/build\_strict\_turn\_panel.py} and \texttt{pipeline/bam\_status\_for\_leaders.py}) and run the pre-registered fixed-effects Poisson regression (\texttt{causal/rq2\_confirm\_analysis.py}, 999 leader bootstraps, 999 placebos, and four-lead pre-trend test), the BAM secondary checks, and the SIMD-0525/Alpenglow WLS models with Holm and shifted-step placebo tests.
+  \item \textbf{RQ3 counterfactual replay:} Reconstruct pre-slot vault reserves for the 1,265 SOL cases (\texttt{replay/m6\_reconstruct\_strict.py}) and replay R0 to R4 (\texttt{replay/m6\_strict\_r0\_r4.py}, 100 random permutations per slot for R1) alongside real on-chain slippage limits and multi-copy spam ablations.
+  \item \textbf{RQ4 wallet recognition and optional GPU check:} Build out-of-attack wallet windows on the 2,314 pooled early clusters (\texttt{fingerprint/m5v2\_build\_windows.py}, \texttt{m5v2\_seq\_extract.py}, and \texttt{m5v2\_static\_f.py}, seed 20261214, $K = 20$) and run five-fold wallet-disjoint training (\texttt{fingerprint/m5v2\_dual\_train.py}, five seeds per fold on CPU), plus \texttt{otherbot}/\texttt{highfee} and fee-ablation checks. On the 546-cluster subset, running the same script on one NVIDIA H200 MIG 1g.18gb slice (four CPU cores) finishes in 1.11~GPU-h versus 2.93~CPU-h (2.65$\times$ speedup, under 3~GiB VRAM, 2.13~GiB peak host RAM) with identical tree scores and overlapping 95\% neural intervals, confirming that CPU-only execution reproduces all conclusions.
+\end{enumerate}

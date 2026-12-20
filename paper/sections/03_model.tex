@@ -1,0 +1,69 @@
+\section{Background and Problem}
+\label{sec:model}
+
+\subsection{Solana Transaction Pipeline}
+Time on Solana is divided into slots and epochs of 432,000 slots. Each leader produces four consecutive slots, forming a four-slot leader turn. The leader schedule of an epoch is computed from a stake snapshot and a seed fixed before the epoch begins, and it is public, so any participant can see which validator will lead each slot. Users pay a base fee per signature, an optional priority fee per compute unit, and, through Jito's auction layer, off-ledger tips that buy transaction placement in bundles. Pools of automated market makers (AMMs) hold their reserves in vault token accounts, so every swap changes the pre- and post-transaction token balances recorded directly in the ledger.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.93\textwidth]{figures/Fig1.pdf}
+\caption{Overview of the SolMEV framework across three phases and five modules: (1)~Sampling, (2)~Detection (RQ1), (3)~Wallet Recognition (RQ4; detailed in Fig.~\ref{fig:wallet_model}), (4)~Causal Estimation (RQ2), and (5)~Counterfactual Replay (RQ3). Solid arrows show primary data streams; dashed arrows denote auxiliary inputs and cross-module sync.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Protocol Changes}
+Table~\ref{tab:timeline} lists the three Solana protocol changes studied in this work. BAM launched on mainnet in September 2025 with a small set of validators and expanded as additional validators opted in, creating staggered adoption \cite{jito2025bam}. SIMD-0525 reduced slot duration in four feature-gated steps of 50~ms, reaching 200~ms at epoch 1053 on 9 October 2026 while keeping 432,000 slots per epoch and four-slot leader turns \cite{solana2026slots}. Alpenglow, whose voting protocol Votor was specified in SIMD-0326, activated at epoch 1064 on 21 October 2026 \cite{solana2026alpenglow}, \cite{anza2025alpenglow}. Because epochs retain their slot count, each slot-time reduction shortens the wall-clock length of an epoch; we therefore index observations by epoch and control for calendar effects.
+
+\begin{table}[t]
+\centering
+\caption{Protocol changes evaluated in this study (FE: fixed-effects; DiD: difference-in-differences)}
+\label{tab:timeline}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\hd{Change} & \hd{Activation} & \hd{Design}\\
+\midrule
+BAM & Sep.\ 2025+, staggered & FE Poisson, DiD\\
+SIMD-0525 & 50-ms steps to 200~ms (e1053) & Dose-response\\
+Alpenglow & Epoch 1064 (21 Oct.\ 2026) & Descr.\ event study\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Definitions and Problem Formulation}
+A single-wallet sandwich is a round trip on one pool in which one wallet buys a token and sells nearly all of it back in opposite directions, remains profitable after network fees, and brackets at least one same-direction victim swap by another wallet in ledger order. In our main class (\emph{same-slot adjacent}), both attacker legs execute within one slot and the first victim appears within five transactions of the entry leg. Round trips with a later same-slot victim (\emph{same-slot distant}), cross-slot spans up to $W = 8$ slots (two leader turns), and multi-wallet patterns are tracked separately so they are not conflated with verified same-slot sandwiches. Same-slot token-launch activity refers to purchases occurring in the same slot that a token's pool is created. The \emph{victim loss} is the difference between a victim's executed output and the counterfactual output had the front-run leg not executed, computed from the pre-slot pool state. A \emph{wallet window} is the sequence of swaps executed by one wallet inside one sampled 64-slot cluster $\mathcal{C}$, and slots lying at least $W$ slots from both boundaries of $\mathcal{C}$ are \emph{interior slots}.
+
+Without chance controls, pre-registered causal designs, and realistic execution models, empirical MEV studies risk mistaking random co-occurrence in busy pools for attacks, conflating validator selection with protocol effects, and overstating mitigation gains when real slippage limits or spam strategies are ignored. This paper addresses four problems:
+\begin{enumerate}
+  \item \textbf{Chance-controlled detection:} Detect same-slot sandwiches from the ledger alone on a 64-slot cluster sample and verify whether observed counts exceed label- and order-permutation controls.
+  \item \textbf{Upgrade evaluation:} Estimate the causal effect of staggered BAM adoption on the strict-rule case rate (with swap-count offset) and of the 50-ms SIMD-0525 steps on ledger priority-fee share, failed-transaction share, and launch-slot activity, alongside a descriptive event study for Alpenglow.
+  \item \textbf{Counterfactual replay:} Quantify victim-loss reduction and ordinary-swap failure rates across four ordering-rule families on real interior slots under real on-chain slippage limits and multi-copy spam attackers.
+  \item \textbf{Out-of-attack wallet recognition:} Test whether unseen attacker wallets can be recognized from their wallet windows in clusters where they do not attack, relative to $K = 20$ matched negative wallets.
+\end{enumerate}
+Table~\ref{tab:notation} summarizes the notation used throughout the paper.
+
+\begin{table}[t]
+\centering
+\caption{Notation}
+\label{tab:notation}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}cl@{}}
+\toprule
+\hd{Symbol} & \hd{Meaning}\\
+\midrule
+$s, e$ & Slot; epoch\\
+$L_s$ & Leader of slot $s$\\
+$F_s$ & Retail order flow arriving for slot $s$\\
+$Y_s$ & Slot outcome (cases, fee share, or fail share)\\
+$D_{\ell e}$ & 1 if leader $\ell$ runs BAM in epoch $e$, else 0\\
+$G_\ell$ & First epoch in which leader $\ell$ runs BAM\\
+$W$ & Interior-slot and round-trip radius ($W = 8$ slots)\\
+$\mathcal{C}$ & Sampled cluster of 64 consecutive slots\\
+$R$ & Ordering rule, R0 to R4\\
+$\Pi(R)$ & Attacker profit under ordering rule $R$\\
+$w, k$ & Batch window (ms); number of concurrent proposers\\
+$K$ & Matched negative wallets per recognition set ($K = 20$)\\
+\bottomrule
+\end{tabular*}
+\end{table}

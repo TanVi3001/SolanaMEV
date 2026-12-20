@@ -1,0 +1,75 @@
+\documentclass[journal]{IEEEtran}
+\let\proof\relax
+\let\endproof\relax
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,multirow}
+\usepackage{pifont}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{eso-pic}
+\usepackage{etoolbox}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\AtBeginEnvironment{table}{\setlength{\belowcaptionskip}{4pt}}
+\newcommand{\hd}[1]{{\bfseries\boldmath #1}}
+
+\input{smev-macros.tex}
+\ifdefined\SHOWCHANGES
+  \newcommand{\chg}[1]{{\color{blue!70!black}#1}}
+\else
+  \newcommand{\chg}[1]{#1}
+\fi
+\renewcommand{\topfraction}{0.98}
+\renewcommand{\dbltopfraction}{0.98}
+\renewcommand{\textfraction}{0.02}
+\setcounter{topnumber}{5}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+\hyphenation{So-la-na sand-wich sand-wich-es launch-pad}
+
+\begin{document}
+
+\title{Slot by Slot: Empirical and Causal Measurement of MEV on Solana across BAM, 200~ms Slots, and Alpenglow, with Counterfactual Replay of Mitigations}
+
+\author{Tan-Vi~Le and Tuan-Dung~Tran%
+\thanks{T.-V.~Le and T.-D.~Tran are with the University of Information Technology, Vietnam National University Ho Chi Minh City, Ho Chi Minh City, Vietnam (e-mail: dungtrt@uit.edu.vn). Corresponding author: Tuan-Dung~Tran.}}
+
+\markboth{IEEE Transactions on Dependable and Secure Computing}{Le and Tran: Slot by Slot}
+
+\maketitle
+
+\begin{abstract}
+Maximal extractable value (MEV) on Solana is shaped by a public leader schedule, short slots, and Jito's Block Assembly Marketplace (BAM). Prior Solana MEV studies are descriptive, without testing whether heuristic sandwich matches exceed chance or evaluating upgrades causally. We present SolMEV, a cluster-sampling framework for chance-controlled detection, pre-registered causal evaluation, counterfactual replay, and attacker-wallet recognition. Across 12,546 64-slot clusters (epochs 741 to 1084), our strict rule beats both permutation controls by over fivefold on 2,000 early clusters (1,364 cases; 781 share one Jito bundle vs. 0 of 383 distant cases; exploratory $\kappa=0.71$), while later windows (940 to 1084) fail the order control. On 10,000 confirmatory clusters, a 95\% bound rules out BAM cutting strict-rule cases over 36.1\% ($-8.5\%$, $p=0.626$), whereas each 50-ms slot-time cut lowers priority-fee share by 0.92 and failed-transaction share by 7.01 percentage points (Holm $p \le 0.003$). Replaying 1,265 rebuilt native-token cases under real slippage limits, random ordering and eight concurrent proposers cut adaptive losses by 93.5\% and 86.3\%, yet multi-copy spam cuts both to at most 2.0\%. Outside attack clusters, our hybrid model ranks 88.4\% of 330 unseen attacker wallets first among 20 matched wallets (chance 4.8\%). Code and datasets support CPU-only reproduction.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Blockchains, decentralized exchanges, decentralized finance (DeFi), difference-in-differences, sandwich attacks, transaction ordering.
+\end{IEEEkeywords}
+\input{sections/01_intro.tex}
+\input{sections/02_related.tex}
+\input{sections/03_model.tex}
+\input{sections/04_pipeline.tex}
+\input{sections/05_causal.tex}
+\input{sections/06_eval.tex}
+\input{sections/07_discussion.tex}
+\input{sections/08_conclusion.tex}
+
+\appendices
+\input{sections/09_appendix.tex}
+
+\input{sections/bib.tex}
+
+\end{document}

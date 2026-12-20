@@ -1,0 +1,50 @@
+\section{Related Work}
+\label{sec:related}
+\begin{table*}[t]
+\centering
+\caption{Comparison with related work by problem and year. LO: ledger-only; CC: chance-controlled detection; WR: out-of-attack wallet recognition; CI: causal upgrade evaluation; RP: real-slot replay; SB: CPU-only cluster sampling. \cmark~supported, \textbf{-}~partial, \xmark~unsupported.}
+\label{tab:compare}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\textwidth}{@{}l c l @{\hspace{2\tabcolsep}\extracolsep{\fill}} c @{\extracolsep{0pt}\hspace{2\tabcolsep}} c c c c c @{}}
+\toprule
+Work & Year & Setting & LO & CC & WR & CI & RP & SB \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{(a) MEV measurement}} \\
+Daian et al.~\cite{daian2020flash}     & 2020 & Ethereum front-running and priority gas auctions & \cmark & \xmark & \xmark & \xmark & \xmark & \xmark \\
+Qin et al.~\cite{qin2022dark}          & 2022 & Ethereum sandwich, arbitrage, and liquidations   & \cmark & \xmark & \xmark & \xmark & \xmark & \xmark \\
+Heimbach et al.~\cite{heimbach2023pbs} & 2023 & Ethereum proposer--builder separation            & \cmark & \xmark & \xmark & \textbf{-} & \xmark & \xmark \\
+Torres et al.~\cite{torres2024rolling} & 2024 & Layer-2 rollup MEV extraction                    & \cmark & \xmark & \xmark & \xmark & \xmark & \xmark \\
+Gerzon et al.~\cite{gerzon2025jito}    & 2025 & Solana Jito-bundle sandwiches (off-ledger API)   & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark \\
+Heimbach et al.~\cite{heimbach2026hide}& 2026 & Solana cross-slot and multi-wallet heuristics    & \cmark & \xmark & \xmark & \xmark & \xmark & \xmark \\
+\addlinespace[3pt]
+\multicolumn{9}{@{}l}{\textit{(b) Attacker-wallet recognition and attack detection}} \\
+Cernera et al.~\cite{cernera2023sniper}& 2023 & Ethereum and BNB Chain token-launch snipers      & \cmark & \xmark & \textbf{-} & \xmark & \xmark & \xmark \\
+Zheng et al.~\cite{zheng2026bots}      & 2026 & Solana bot blueprints (GitHub and 200 addresses) & \textbf{-} & \xmark & \textbf{-} & \xmark & \xmark & \xmark \\
+SandWatch~\cite{wu2026sandwatch}       & 2026 & Ethereum dual-task GNN sandwich detector         & \cmark & \xmark & \textbf{-} & \xmark & \xmark & \xmark \\
+\addlinespace[3pt]
+\multicolumn{9}{@{}l}{\textit{(c) Ordering-based mitigations}} \\
+Budish et al.~\cite{budish2015fba}     & 2015 & Frequent batch auctions (market design)          & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark \\
+Themis~\cite{kelkar2023themis}         & 2023 & Order-fair Byzantine consensus                   & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark \\
+MCP~\cite{garimidi2025mcp}             & 2025 & Multiple concurrent proposers (theory)           & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark \\
+\midrule
+SolMEV (this work) & 2026 & Solana 64-slot clusters (BAM, SIMD-0525, Alpenglow) & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Measuring MEV}
+Empirical MEV studies began on Ethereum, quantifying front-running, sandwiching, and arbitrage \cite{daian2020flash}, \cite{qin2022dark}, proposer--builder separation \cite{heimbach2023pbs}, builder concentration from private order flow \cite{wang2025pof}, and layer-2 rollup extraction \cite{torres2024rolling}. Timing-game analyses showed that block producers exploit slot timing margins for arbitrage \cite{schwarzschilling2023time,ji2026timing,yang2026bride}, motivating evaluation of SIMD-0525. On Solana, Gerzon et al.~\cite{gerzon2025jito} measured Jito-bundle sandwiching via an off-ledger API over four months in 2025 before the late-2025 and 2026 upgrades, and Heimbach et al.~\cite{heimbach2026hide} proposed ledger-only cross-slot and multi-wallet heuristics. Although these studies established substantial Solana MEV, they rely on off-ledger feeds or descriptive heuristics without testing against random co-occurrence in busy pools and without sub-ledger sampling bounds. In contrast, SolMEV pairs 64-slot cluster sampling with a strict rule gated by label- and order-permutation controls, separating strong early-epoch signal (741 to 919) from failing late windows (940 to 1084).
+
+\subsection{Attacker-Wallet Recognition and Attack Detection}
+Automated trading actors and DeFi abuse have been studied via code analysis and graph learning. Token-launch snipers were characterized on Ethereum and BNB Chain \cite{cernera2023sniper}. On Solana, Zheng et al.~\cite{zheng2026bots} built a bot taxonomy from GitHub repositories and 200 addresses, and Li et al.~\cite{li2026solphish} measured phishing at scale. On Ethereum, learned detectors achieved strong accuracy using dual-task GNNs for sandwiches \cite{wu2026sandwatch}, temporal graphs for scam tokens \cite{wu2026scam}, and hypergraphs for flash-loan attacks \cite{huang2026flashshield}. Yet existing Solana work covers small address sets or phishing, and models evaluated on attack windows risk memorizing the detection rule. Because 81\% of attack windows in our data contain only the two attack legs, SolMEV excludes attack windows and tests wallet-disjoint recognition on unseen attackers in non-attack clusters across activity-matched, fee-matched, and other round-trip bot controls.
+
+\subsection{Causal Evaluation and Cluster Sampling}
+Staggered protocol adoption requires causal estimators valid under heterogeneous treatment effects \cite{callaway2021did,sun2021event,roth2023did}, and Rambachan and Roth~\cite{rambachan2023credible} introduce parallel-trends sensitivity bounds. Prior blockchain MEV work studied upgrades such as proposer--builder separation mainly through observational before-and-after comparisons \cite{heimbach2023pbs}, without pairing contiguous cluster sampling \cite{lohr2021sampling} with pre-registered causal designs and placebos. SolMEV adapts 64-slot cluster sampling to preserve interior-victim windows and pairs it with pre-registered FE Poisson and Callaway--Sant'Anna cohort DiD checks for BAM, a WLS dose-response estimator for SIMD-0525, and a descriptive event study for Alpenglow.
+
+\subsection{Ordering-Based Mitigations}
+Ordering defenses remove single-leader placement discretion via frequent batch auctions (FBA) clearing orders at a uniform price \cite{budish2015fba}, order-fair Byzantine consensus \cite{kelkar2023themis}, and multiple concurrent proposers (MCP) splitting visibility across proposers \cite{garimidi2025mcp}. Although formally analyzed under idealized assumptions, these mechanisms have not been evaluated on real Solana order flow with on-chain slippage limits, ordinary-swap failure rates, and multi-copy spam. SolMEV replays four ordering families on interior Solana slots, showing that multi-copy spam neutralizes random ordering and MCP while uniform-price FBA stays robust.
+
+\subsection{Positioning Summary}
+Table~\ref{tab:compare} summarizes prior work across six dimensions. Existing studies address isolated slices: Solana measurements omit chance controls and causal designs \cite{gerzon2025jito}, \cite{heimbach2026hide}, bot studies evaluate small corpora or in-window labels \cite{zheng2026bots}, \cite{wu2026sandwatch}, and ordering defenses remain largely theoretical \cite{budish2015fba}, \cite{garimidi2025mcp}. To the best of our knowledge, SolMEV is the first framework unifying chance-controlled ledger-only detection, out-of-attack wallet recognition, pre-registered upgrade evaluation, real-slot replay under slippage limits and spam, and CPU-only cluster sampling on Solana.

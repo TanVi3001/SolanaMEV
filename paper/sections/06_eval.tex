@@ -1,0 +1,165 @@
+\section{Evaluation}
+\label{sec:eval}
+
+\subsection{Setup and Compute Budget}
+\label{sec:setup}
+All production stages run on CPU hardware using fixed random seeds, with wall-clock times recorded via Slurm \texttt{sacct} accounting (Table~\ref{tab:cost}). Reading and post-processing the 10,000 confirmatory clusters, running the primary fixed-effects Poisson model (with 999 bootstraps and 999 placebos), and evaluating the fee/launch outcomes and epoch-band controls complete in 1.72 CPU hours total. On the 2,000 early clusters, post-processing takes 0.28~h and RPC/Jito external fetching plus replay takes 5.87~h. Training the full wallet-recognition suite across 2,314 pooled clusters (8.83 million windows, five wallet-disjoint folds) takes 10.34~h on eight CPU cores. An optional GPU benchmark on the 546-cluster subset completes in 1.11~GPU-h on one NVIDIA H200 Multi-Instance GPU (MIG) 1g.18gb slice (under 3~GiB VRAM, 2.13~GiB host RAM, 2.65$\times$ faster than CPU), confirming that GPU acceleration is optional rather than required. Step-by-step single-machine reproduction instructions appear in Appendix~\ref{app:repro}.
+
+\begin{table}[t]
+\centering
+\caption{Measured compute budget from Slurm accounting}
+\label{tab:cost}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+\hd{Stage} & \hd{Hardware} & \hd{Time (h)}\\
+\midrule
+RQ2 10k post, BAM, slot-time & 16 CPU, 64~GB & 1.72\\
+Early 2k post-processing & 8 CPU, 28~GB & 0.28\\
+Early 2k Jito/RPC and replay & 4 CPU, 24~GB & 5.87\\
+RQ4 models (2.3k, 5-fold) & 8 CPU, 28~GB & 10.34\\
+\midrule
+Optional GPU bench (546) & H200 MIG 1g.18gb & 1.11\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{RQ1: Chance-Controlled Detection and Validation}
+\label{sec:rq1}
+Table~\ref{tab:detect} summarizes our frozen strict rule across all sampled epoch bands. On the 546 exploratory clusters, the main class (\emph{same-slot adjacent}) passes both permutation controls in development (160 cases; 7.73$\times$ the larger control) and holdout (163 cases; 7.95$\times$). On the 2,000 early extension clusters (epochs 741 to 919; 13.08 million swaps), both bands pass decisively: 820 cases in epochs 741 to 779 (10.10$\times$) and 544 cases in epochs 780 to 919 (5.04$\times$), totaling 1,364 cases. By contrast, all four later confirmatory windows (epochs 940 to 1084) fail the order-permutation control (ratios 0.66$\times$ to 1.90$\times$), as does the 39-cluster Tier~A slice in epochs 1019 to 1064 (2.11$\times$). High swap density in later epochs increases accidental same-slot round trips, demonstrating that chance controls are essential before interpreting heuristic counts.
+
+\begin{table}[t]
+\centering
+\caption{Strict-rule (same-slot adjacent) counts against label- and order-permutation controls across epoch bands}
+\label{tab:detect}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\hd{Sample and epoch band} & \hd{Obs.} & \hd{Label} & \hd{Order} & \hd{Ratio $\uparrow$} & \hd{Gate}\\
+\midrule
+Exploratory dev (741--1072) & 160 & 11.9 & 20.7 & 7.73$\times$ & Pass\\
+Exploratory holdout (741--1072) & 163 & 11.9 & 20.5 & 7.95$\times$ & Pass\\
+Early ext.\ (741--779) & 820 & 57.0 & 81.2 & 10.10$\times$ & Pass\\
+Early ext.\ (780--919) & 544 & 39.0 & 108.0 & 5.04$\times$ & Pass\\
+\midrule
+Confirmatory (940--963) & 111 & 11.2 & 145.6 & 0.76$\times$ & Fail\\
+Confirmatory (964--999) & 132 & 29.6 & 201.0 & 0.66$\times$ & Fail\\
+Confirmatory (1000--1039) & 279 & 18.2 & 177.0 & 1.58$\times$ & Fail\\
+Confirmatory (1040--1084) & 234 & 11.2 & 123.4 & 1.90$\times$ & Fail\\
+Tier~A slice (1019--1064) & 395 & -- & 187.0 & 2.11$\times$ & Fail\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Three external checks that the detector never reads corroborate the passing cases. First, on the 2,000 early clusters, 781 of 1,364 main-class cases (57.3\%; 400/672 dev, 381/692 holdout) share a single Jito bundle across entry, victim, and exit, versus 0 of 383 \emph{same-slot distant} cases (0.0\%); on the 546 exploratory clusters the same contrast is 194/323 (60.1\%) versus 0/108 (0.0\%), and the rule covers 104 of 113 victims found by a length-3 Jito-bundle baseline \cite{gerzon2025jito}. Second, on 281 exploratory cases with decoded on-chain limits, 90.4\% (95\% CI 83.4\% to 94.8\%) have a victim pushed within 0.5\% of its slippage limit (82.6\% within 0.1\%), compared with 11.0\% for non-victim swaps in the same slots. Third, on 60 stratified exploratory holdout cases, two independent annotators agree on 50/60 labels before adjudication (Cohen's $\kappa = 0.71$, 95\% CI 0.57 to 0.85; 59/60 post-feedback), labeling 20 of 20 main-class cases as sandwiches. Conversely, multi-wallet patterns fail both permutation controls on the exploratory sample (316/326 observed vs.\ 666.0/668.6 order mean), and only 1.3\% of 556 multi-wallet patterns push a victim within 0.5\% of its slippage limit, confirming why we exclude them from main counts.
+
+\subsection{RQ2: Protocol-Upgrade Effects}
+\label{sec:rq2}
+Table~\ref{tab:causal} reports all pre-registered upgrade estimates on the 10,000 confirmatory clusters (103,066 leader turns, 851 leaders, 645 strict-rule cases, 43.97 million swaps).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{figures/fig3_rq2_bam.pdf}
+\caption{BAM cohort event study across 10,000 confirmatory clusters (6-epoch bins relative to adoption). Solid blue circles show the strict-rule case gap per $10^5$ swaps between adopters and non-adopters; the dashed vertical line marks adoption. Post-adoption differences fluctuate around zero, ruling out reductions beyond 36.1\% (FE Poisson: $-8.5\%$, $p = 0.626$).}
+\label{fig:event}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Confirmatory upgrade estimates with 95\% CIs (pp: percentage points; Holm-adjusted $p$ where applicable)}
+\label{tab:causal}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+\hd{Upgrade} & \hd{Outcome} & \hd{Est.\ [95\% CI]} & \hd{$p$}\\
+\midrule
+BAM (Poisson) & Strict (\%) & $-8.5$ [$-36.1$, $+31.0$] & 0.626\\
+BAM (sec.) & $\log_{10}$ fee & $+0.0051$ [$-0.0007$, $+0.0109$] & 0.174\\
+BAM (sec.) & Failed (pp) & $-1.12$ [$-1.92$, $-0.33$] & 0.017\\
+BAM (sec.) & Launch s0 (pp) & $-0.25$ [$-2.36$, $+1.86$] & 0.818\\
+\midrule
+SIMD (/50 ms) & Priority (pp) & $\mathbf{-0.92}$ [$-1.44$, $-0.40$] & \textbf{0.003}\\
+SIMD (/50 ms) & Failed (pp) & $\mathbf{-7.01}$ [$-8.93$, $-5.09$] & \textbf{$<$0.001}\\
+SIMD (/50 ms) & Launch s0 (pp) & $-1.81$ [$-3.42$, $-0.19$] & 0.087\\
+SIMD (/50 ms) & $\log_{10}$ fee & $-0.0082$ [$-0.0191$, $+0.0027$] & 0.282\\
+\midrule
+Alpenglow & Launch s0 (pp) & $-6.91$ [$-10.54$, $-3.29$] & 0.001\\
+Alpenglow & Launch 1s (pp) & $-5.80$ [$-10.17$, $-1.44$] & 0.039\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{BAM}
+Under Equation~\eqref{eq:bam_poisson}, BAM adoption yields a $-8.5\%$ change in the strict-rule case rate (95\% CI $-36.1\%$ to $+31.0\%$, $p = 0.626$; 999-replicate leader bootstrap CI $-39.0\%$ to $+27.2\%$; Fig.~\ref{fig:event}). The four-lead pre-trend test does not reject ($p = 0.730$), the placebo share as extreme is 0.882, and sensitivity checks remain null ($-8.8\%$ coding unknown BAM as zero; $-12.4\%$ pooling exploratory clusters). Under our pre-registered decision rule, this establishes a 95\% equivalence bound ruling out reductions exceeding 36.1\%. Because epochs 940 to 1084 fail the order control (Table~\ref{tab:detect}), this bound applies strictly to the strict-rule case rate rather than true sandwiches. None of the three secondary BAM outcomes meets all criteria: $\log_{10}$ fee fails the lead test ($p = 0.021$), failed-transaction share lies inside its placebo band, and launch-slot activity is null ($p = 0.818$).
+
+\paragraph{SIMD-0525 and Alpenglow}
+Across the 8,000 post-BAM clusters (Table~\ref{tab:causal}), each 50-ms slot-time cut significantly reduces the ledger priority-fee share by 0.92 percentage points (95\% CI $-1.44$ to $-0.40$, Holm $p = 0.003$) and the failed-transaction share by 7.01 percentage points (95\% CI $-8.93$ to $-5.09$, Holm $p < 0.001$), with both estimates lying outside their pre-upgrade shifted-step placebo bounds. Shorter slots relieve block-space contention and reduce stale-state transaction failures, whereas $\log_{10}$ fee and launch-slot shares do not clear both Holm and placebo gates. In the descriptive event study after Alpenglow (epoch 1064), same-slot and 1-second token-launch purchases drop by 6.91 percentage points (Holm $p = 0.001$) and 5.80 percentage points (Holm $p = 0.039$), while fee and failure shifts are insignificant.
+
+\subsection{RQ3: Counterfactual Replay of Ordering Mitigations}
+\label{sec:rq3}
+On the 2,000 early clusters, we reconstruct 1,296 of 1,364 main-class cases (95.0\%) from vault reserves and replay the 1,265 SOL-denominated cases (371 attackers; observed R0 victim loss 2,233.4~SOL; adaptive R0 baseline under real on-chain slippage limits 4,762.8~SOL, with a 1.96\% ordinary-swap failure rate). Table~\ref{tab:replay} reports the mitigation results.
+
+\begin{table}[t]
+\centering
+\caption{Counterfactual victim-loss reduction vs.\ R0 and ordinary-swap failure rate on 1,265 rebuilt SOL cases (2,000 early clusters; --: not applicable, as R3 does not reorder swaps and drops to 0.5\% under adaptive evasion)}
+\label{tab:replay}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\hd{Rule} & \hd{Static $\uparrow$} & \hd{Real lim.\ $\uparrow$} & \hd{Ord.\ fail $\downarrow$} & \hd{Spam $\uparrow$}\\
+\midrule
+R0 (observed) & 0.0\% & 0.0\% & 1.96\% & 0.0\%\\
+\midrule
+R1 random order & 66.0\% & \textbf{93.5\%} & 9.46\% & 0.0\%\\
+R2 FBA, 50~ms & 98.6\% & 89.9\% & \underline{7.00\%} & 92.5\%\\
+R2 FBA, 100~ms & 98.6\% & 90.0\% & 7.81\% & 92.6\%\\
+R2 FBA, 200~ms & \textbf{98.7\%} & 90.1\% & 9.10\% & \underline{92.8\%}\\
+R2 FBA, 400~ms & \textbf{98.7\%} & \underline{90.2\%} & 10.28\% & \textbf{92.9\%}\\
+R3 leader penalty & 93.8\% & -- & -- & --\\
+R4 MCP, $k=2$ & 45.3\% & 50.6\% & 7.33\% & 5.6\%\\
+R4 MCP, $k=4$ & 74.0\% & 65.5\% & 8.18\% & 0.2\%\\
+R4 MCP, $k=8$ & 91.5\% & 86.3\% & 8.36\% & 2.0\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Two practical findings stand out beyond idealized static replay. First, under real on-chain slippage limits against a single-copy adaptive attacker, R1 random ordering (93.5\%), 50- to 400-ms R2 FBA (89.9\% to 90.2\%), and R4 MCP with $k = 8$ proposers (86.3\%) achieve large loss reductions, whereas R3 leader penalty collapses to 0.5\% under adaptive evasion (flagging 48 of 1,264 leaders). However, every reordering rule imposes a collateral execution cost, raising ordinary-swap failure rates from 1.96\% under R0 to between 7.00\% (R2 50~ms) and 10.28\% (R2 400~ms). Second, introducing a multi-copy state-checking spam attacker reverses the ranking: R1 collapses from 93.5\% to 0.0\% reduction (attacker profit 104.3~SOL vs.\ 128.3~SOL under R0) and R4 MCP collapses to 5.6\%, 0.2\%, and 2.0\% for $k = 2, 4, 8$, because broadcasting copies across permutations or proposers restores bracketing probability. Only uniform-price FBA resists multi-copy spam (retaining 92.5\% to 92.9\% reduction across windows, unchanged by exit splitting), because uniform clearing eliminates intra-batch price impact (Proposition~\ref{prop:fba}).
+
+\subsection{RQ4: Out-of-Attack Wallet Recognition}
+\label{sec:rq4}
+Table~\ref{tab:fp} reports five-fold wallet-disjoint recognition on the 2,314 pooled early clusters (8.83 million wallet windows, 330 unseen attacker wallets, 2,996 test sets, median 1 swap per target window).
+
+\begin{table}[t]
+\centering
+\caption{Five-fold wallet-disjoint recognition on 330 unseen attacker wallets (2,314 pooled clusters; bold best, underline second)}
+\label{tab:fp}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\hd{Activity (\texttt{std})}} & \multicolumn{2}{c}{\hd{Fee-matched (\texttt{hard})}}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\hd{Model} & \hd{hit@1 $\uparrow$} & \hd{AUPRC $\uparrow$} & \hd{hit@1 $\uparrow$} & \hd{AUPRC $\uparrow$}\\
+\midrule
+Chance baseline & 4.8\% & -- & 7.5\% & --\\
+Pool branch & 47.0\% & 0.375 & 30.2\% & 0.230\\
+Sequence branch & 78.5\% & 0.620 & 60.4\% & 0.373\\
+Dual (seq.\ + pool) & 79.6\% & 0.639 & 62.9\% & 0.385\\
+Static MLP & 85.1\% & 0.674 & 71.4\% & 0.397\\
+GBDT (32 feat.) & 87.2\% & 0.701 & \underline{75.9\%} & 0.537\\
+GBDT + context & 87.0\% & \underline{0.734} & \textbf{76.6\%} & \underline{0.574}\\
+\midrule
+Hybrid (ours) & \textbf{88.4\%} & 0.695 & 75.1\% & 0.436\\
+GBDT + Hybrid & \underline{87.5\%} & \textbf{0.774} & \textbf{76.6\%} & \textbf{0.618}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Across activity-matched negatives (\texttt{std}, chance 4.8\%), our hybrid model ranks 88.4\% of unseen attacker wallets first (95\% CI 85.5\% to 91.2\%), outperforming the standalone sequence (78.5\%), pool (47.0\%), dual (79.6\%), and static MLP (85.1\%) baselines. Under stricter fee-matched negatives (\texttt{hard}, chance 7.5\%), context-augmented GBDT and the GBDT+Hybrid rank-average ensemble tie for first at 76.6\% (95\% CI 72.9\% to 80.1\%), with Hybrid closely aligned within overlapping confidence intervals (75.1\%, 95\% CI 71.5\% to 79.0\%); rank-averaging GBDT and Hybrid yields the highest AUPRC in both regimes (0.774 \texttt{std}, 0.618 \texttt{hard}), confirming complementarity between tree and neural representations. Results on the 2,000-cluster non-pooled split are consistent (274 wallets: \texttt{gbdt\_ctx} 88.3\% \texttt{std} / 78.1\% \texttt{hard}; Hybrid 87.6\% / 77.2\%).
+
+\paragraph{Bot-specificity and fee ablation}
+To verify that models do not merely detect generic automated traders or high-fee payers, we evaluate wallet-disjoint GBDT against wallets that execute non-adjacent or cross-slot round trips (\texttt{otherbot}) and against high-fee traders (\texttt{highfee}). GBDT still ranks the sandwich attacker first for 76.1\% of wallets (95\% CI 71.5\% to 80.4\%) against \texttt{otherbot} and 98.6\% (95\% CI 97.9\% to 99.3\%) against \texttt{highfee}. Ablating all fee features on the holdout split lowers GBDT hit@1 from 78.7\% to 57.7\% ($\Delta = -21.0$ percentage points), showing that priority-fee structure and separate fee payers are strong cues, while non-fee swap timing and pool choices retain substantial discriminative power well above chance.
