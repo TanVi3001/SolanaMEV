@@ -1,21 +1,24 @@
-# Task frame — mirrors Notion
+# Task Tracker — Mirrors Notion (2026-12-20 Snapshot)
 
-Milestones and supplementary checks mirror the Notion task tracker. Status below is a snapshot dated 2026-11-13; Notion remains the live status source.
+Milestones and supplementary checks mirror the [Notion Task Tracker (M1–M7)](https://app.notion.com/p/206849769b224a0398e87b7f38a4b138). All experimental milestones (`M1`–`M6`, `S`) and manuscript drafting/compilation (`M7-01`–`M7-05`) are **Hoàn thành** (**51/53** tasks done); only `M7-06` (*final journal submission*) remains **Chờ kiểm chứng** pending advisor sign-off and portal upload.
 
-| ID | Milestone | Status | Local page |
-|---|---|---|---|
-| M1 | M1 — Môi trường & pipeline dữ liệu | Hoàn thành | [Open](./M1/README.md) |
-| M2 | M2 — Thu thập dữ liệu lịch sử | Đang làm | [Open](./M2/README.md) |
-| M3 | M3 — Phát hiện MEV & gán nhãn | Chưa làm | [Open](./M3/README.md) |
-| M4 | M4 — Đánh giá tác động nhân quả giao thức | Chưa làm | [Open](./M4/README.md) |
-| M5 | M5 — Bot fingerprinting & GNN | Chưa làm | [Open](./M5/README.md) |
-| M6 | M6 — Counterfactual replay R0–R4 | Chưa làm | [Open](./M6/README.md) |
-| M7 | M7 — Thay dữ liệu mock & hoàn thiện paper | Chưa làm | [Open](./M7/README.md) |
-| S | Kiểm tra bổ sung — Xác minh nguồn & hạ tầng | Chưa làm | [Open](./S/README.md) |
+Master locked results: [LOCKED_RESULTS_ALL_RQS_20261219.md](../research/solana/validation/evidence/LOCKED_RESULTS_ALL_RQS_20261219.md) · Manuscript: [paper/](../paper/)
 
-## Project layout
+| ID | Milestone | Status | Subtasks | Local page |
+|---|---|---|---|---|
+| M1 | M1 — Môi trường & pipeline dữ liệu | Hoàn thành | 5/5 | [Open](./M1/README.md) |
+| M2 | M2 — Thu thập dữ liệu lịch sử | Hoàn thành | 6/6 | [Open](./M2/README.md) |
+| M3 | M3 — Phát hiện MEV & gán nhãn | Hoàn thành | 6/6 | [Open](./M3/README.md) |
+| M4 | M4 — Đánh giá tác động nhân quả giao thức | Hoàn thành | 6/6 | [Open](./M4/README.md) |
+| M5 | M5 — Bot fingerprinting & GNN | Hoàn thành | 5/5 | [Open](./M5/README.md) |
+| M6 | M6 — Counterfactual replay R0–R4 | Hoàn thành | 5/5 | [Open](./M6/README.md) |
+| M7 | M7 — Thay dữ liệu mock & hoàn thiện paper | Đang làm | 5/6 | [Open](./M7/README.md) |
+| S | Kiểm tra bổ sung — Xác minh nguồn & hạ tầng | Hoàn thành | 6/6 | [Open](./S/README.md) |
 
-- M1 contains one local page per verified subtask, with result summary, evidence mapping, and limitations.
-- M2–M7 and S contain task lists and placeholders aligned to Notion; planned work is not represented as completed.
-- Implementation stays in research/solana, grouped by environment, programs, pipeline, validation, learning, and data contracts. Task pages link to those components rather than moving code and breaking existing paths.
-- Large datasets and machine-local runtime files are excluded from version control.
+## Verification
+
+Run the automated integrity verifier from the repository root to verify all frozen `CODE.sha256` digests (`34/34`), Appendix B scripts (`15/15`), manuscript files (`paper/SHA256SUMS.txt`), and locked evidence manifests (`31/31`):
+
+```bash
+python scripts/verify_artifact.py
+```

@@ -7,7 +7,7 @@
 
 Official research artifact, source code, locked empirical evidence, and 12-page `IEEEtran` LaTeX manuscript for:
 
-> **Slot by Slot: Empirical and Causal Measurement of MEV on Solana across BAM, 200 ms Slots, and Alpenglow, with Counterfactual Replay of Mitigations**
+> **Slot by Slot: Empirical and Causal Measurement of MEV on Solana Across BAM, 200 ms Slots, and Alpenglow, With Counterfactual Replay of Mitigations**
 >
 > **Authors:** Tan-Vi Le and Tuan-Dung Tran (Corresponding Author: `dungtrt@uit.edu.vn`)
 > **Affiliation:** University of Information Technology, Vietnam National University Ho Chi Minh City (UIT, VNU-HCM)
@@ -113,7 +113,7 @@ Every table and figure in the manuscript can be reproduced on a single workstati
 ```bibtex
 @article{le2026solmev,
   author  = {Tan-Vi Le and Tuan-Dung Tran},
-  title   = {Slot by Slot: Empirical and Causal Measurement of {MEV} on {Solana} across {BAM}, 200~ms Slots, and {Alpenglow}, with Counterfactual Replay of Mitigations},
+  title   = {Slot by Slot: Empirical and Causal Measurement of {MEV} on {Solana} Across {BAM}, 200~ms Slots, and {Alpenglow}, With Counterfactual Replay of Mitigations},
   journal = {IEEE Transactions on Dependable and Secure Computing},
   year    = {2026},
   note    = {Submitted manuscript; artifact v1.0.0}

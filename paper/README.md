@@ -2,7 +2,7 @@
 
 This directory contains the complete, self-contained 12-page `IEEEtran` LaTeX source and vector PDF figures for:
 
-> **Slot by Slot: Empirical and Causal Measurement of MEV on Solana across BAM, 200 ms Slots, and Alpenglow, with Counterfactual Replay of Mitigations**
+> **Slot by Slot: Empirical and Causal Measurement of MEV on Solana Across BAM, 200 ms Slots, and Alpenglow, With Counterfactual Replay of Mitigations**
 > Tan-Vi Le and Tuan-Dung Tran (University of Information Technology, VNU-HCM)
 
 ## Contents
