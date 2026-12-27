@@ -100,34 +100,34 @@ Across the 8,000 post-BAM clusters (Table~\ref{tab:causal}), each 50-ms slot-tim
 
 \subsection{RQ3: Counterfactual Replay of Ordering Mitigations}
 \label{sec:rq3}
-On the 2,000 early clusters, we reconstruct 1,296 of 1,364 main-class cases (95.0\%) from vault reserves and replay the 1,265 SOL-denominated cases (371 attackers; observed R0 victim loss 2,233.4~SOL; adaptive R0 baseline under real on-chain slippage limits 4,762.8~SOL, with a 1.96\% ordinary-swap failure rate). Table~\ref{tab:replay} reports the mitigation results.
+On the 2,000 early clusters, we reconstruct 1,296 of 1,364 main-class cases (95.0\%) from vault reserves and replay the 1,265 SOL-denominated cases (371 attackers; counterfactual observed R0 victim loss 158.91~SOL, largest single case 5.26~SOL or 3.3\%; unified adaptive R0 baseline under real on-chain slippage limits 173.03~SOL, with a 2.06\% ordinary-swap failure rate). Table~\ref{tab:replay} reports the mitigation results with attacker-clustered 95\% bootstrap CIs.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
-\caption{Counterfactual victim-loss reduction vs.\ R0 and ordinary-swap failure rate on 1,265 rebuilt SOL cases (2,000 early clusters; --: not applicable, as R3 does not reorder swaps and drops to 0.5\% under adaptive evasion)}
+\caption{Counterfactual victim-loss reduction vs.\ R0 and ordinary-swap failure rate with 95\% attacker-bootstrap CIs on 1,265 rebuilt SOL cases (Scenario~B, unified strategy grid and 5,000-lamport/copy fee; --: R3 does not reorder swaps and drops to 6.3\% under adaptive evasion)}
 \label{tab:replay}
 \footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-\hd{Rule} & \hd{Static $\uparrow$} & \hd{Real lim.\ $\uparrow$} & \hd{Ord.\ fail $\downarrow$} & \hd{Spam $\uparrow$}\\
+\hd{Rule} & \hd{Static $\uparrow$ [95\% CI]} & \hd{Real lim.\ $\uparrow$ [95\% CI]} & \hd{Ord.\ fail $\downarrow$ [95\% CI]} & \hd{Causal spam $\uparrow$ [95\% CI]}\\
 \midrule
-R0 (observed) & 0.0\% & 0.0\% & 1.96\% & 0.0\%\\
+R0 (observed) & 0.0\% [0.0, 0.0] & 0.0\% [0.0, 0.0] & 2.06\% [1.36, 3.17] & 0.0\% [0.0, 0.0]\\
 \midrule
-R1 random order & 66.0\% & \textbf{93.5\%} & 9.46\% & 0.0\%\\
-R2 FBA, 50~ms & 98.6\% & 89.9\% & \underline{7.00\%} & 92.5\%\\
-R2 FBA, 100~ms & 98.6\% & 90.0\% & 7.81\% & 92.6\%\\
-R2 FBA, 200~ms & \textbf{98.7\%} & 90.1\% & 9.10\% & \underline{92.8\%}\\
-R2 FBA, 400~ms & \textbf{98.7\%} & \underline{90.2\%} & 10.28\% & \textbf{92.9\%}\\
-R3 leader penalty & 93.8\% & -- & -- & --\\
-R4 MCP, $k=2$ & 45.3\% & 50.6\% & 7.33\% & 5.6\%\\
-R4 MCP, $k=4$ & 74.0\% & 65.5\% & 8.18\% & 0.2\%\\
-R4 MCP, $k=8$ & 91.5\% & 86.3\% & 8.36\% & 2.0\%\\
+R1 random order & \textbf{98.0\%} [97.2, 98.8] & \underline{82.7\%} [80.9, 85.0] & 9.30\% [8.01, 10.93] & \underline{32.0\%} [28.0, 36.9]\\
+R2 FBA, 50~ms & 93.0\% [90.4, 94.5] & 17.9\% [14.3, 22.2] & \textbf{6.55\%} [5.48, 8.04] & 17.4\% [13.7, 21.8]\\
+R2 FBA, 100~ms & 93.2\% [90.7, 94.7] & 21.7\% [17.2, 26.9] & 8.31\% [7.02, 9.94] & 20.1\% [16.1, 24.5]\\
+R2 FBA, 200~ms & 93.9\% [91.8, 95.2] & 26.1\% [21.5, 31.3] & 9.08\% [7.77, 10.81] & 25.6\% [20.8, 30.7]\\
+R2 FBA, 400~ms & \underline{94.9\%} [93.1, 96.0] & 38.7\% [33.9, 45.0] & 9.89\% [8.42, 11.83] & \textbf{38.7\%} [33.9, 45.0]\\
+R3 leader penalty & 33.1\% [15.6, 48.6] & -- & -- & --\\
+R4 MCP, $k=2$ & 49.4\% [48.7, 49.9] & 53.7\% [52.7, 54.9] & \underline{7.22\%} [6.11, 8.57] & 28.2\% [23.7, 33.3]\\
+R4 MCP, $k=4$ & 74.4\% [73.8, 74.9] & 77.3\% [76.5, 78.5] & 7.90\% [6.71, 9.40] & 31.4\% [27.1, 36.8]\\
+R4 MCP, $k=8$ & 87.5\% [87.0, 87.9] & \textbf{88.5\%} [88.0, 89.0] & 8.16\% [6.89, 9.78] & 31.3\% [27.1, 36.8]\\
 \bottomrule
 \end{tabular*}
-\end{table}
+\end{table*}
 
-Two practical findings stand out beyond idealized static replay. First, under real on-chain slippage limits against a single-copy adaptive attacker, R1 random ordering (93.5\%), 50- to 400-ms R2 FBA (89.9\% to 90.2\%), and R4 MCP with $k = 8$ proposers (86.3\%) achieve large loss reductions, whereas R3 leader penalty collapses to 0.5\% under adaptive evasion (flagging 48 of 1,264 leaders). However, every reordering rule imposes a collateral execution cost, raising ordinary-swap failure rates from 1.96\% under R0 to between 7.00\% (R2 50~ms) and 10.28\% (R2 400~ms). Second, introducing a multi-copy state-checking spam attacker reverses the ranking: R1 collapses from 93.5\% to 0.0\% reduction (attacker profit 104.3~SOL vs.\ 128.3~SOL under R0) and R4 MCP collapses to 5.6\%, 0.2\%, and 2.0\% for $k = 2, 4, 8$, because broadcasting copies across permutations or proposers restores bracketing probability. Only uniform-price FBA resists multi-copy spam (retaining 92.5\% to 92.9\% reduction across windows, unchanged by exit splitting), because uniform clearing eliminates intra-batch price impact (Proposition~\ref{prop:fba}).
+Three practical findings stand out beyond idealized static replay. First, under real on-chain slippage limits against a single-copy adaptive attacker, R4 MCP with $k = 8$ proposers (88.5\%) and R1 random ordering (82.7\%) achieve the largest loss reductions, whereas R3 leader penalty reduces static loss by 33.1\% (flagging 48 of 1,264 leaders) and drops to 6.3\% under adaptive evasion. Short-window R2 FBA (50 to 200~ms) falls to 17.9\% to 26.1\% once adaptive attackers can front-run in batch $v_0 - 1$, while full-slot 400-ms FBA reaches 38.7\%. Every reordering rule also raises ordinary-swap failure rates from 2.06\% under R0 to between 6.55\% (R2 50~ms) and 9.89\% (R2 400~ms). Second, introducing a causal multi-copy state-checking spam attacker on the exact same R0 baseline (173.03~SOL) erodes single-copy gains sharply: R1 drops from 82.7\% to 32.0\% (ordinary failure 11.58\%) and R4 MCP ($k = 8$) drops from 88.5\% to 31.3\% (ordinary failure 11.02\%), leaving full-slot 400-ms FBA highest at 38.7\%. Third, all conclusions are robust to outliers, limit imputation, and congestion fees: dropping the top-1 or top-5 R0 cases shifts every reduction by under 1.9 percentage points; complete-case Scenario~C (1,230 cases, 166.14~SOL R0) yields nearly identical reductions (R1 81.5\%, R4 $k=8$ 87.5\%, R2 400~ms 36.4\%); and raising per-copy spam fees tenfold to 50,000~lamports changes causal spam reductions by at most 1.2 percentage points (R1 33.2\%, R4 $k=8$ 30.5\%, R2 400~ms 38.8\%).
 
 \subsection{RQ4: Out-of-Attack Wallet Recognition}
 \label{sec:rq4}

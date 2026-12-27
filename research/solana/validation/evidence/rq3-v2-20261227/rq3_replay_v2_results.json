@@ -1,0 +1,970 @@
+{
+  "version": "rq3-v2-20261227",
+  "loss_formula": "d_in * (1 - q_1 / q_0)",
+  "alphas": [
+    0,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    5.0,
+    8.0
+  ],
+  "draws_static": 100,
+  "draws_real_and_spam": 60,
+  "runtime_s": 1127.3,
+  "static_and_zero_tol": {
+    "sol_cases": 1265,
+    "attackers": 371,
+    "r0_observed_loss_sol": 158.913,
+    "top5_r0_static_losses_sol": [
+      {
+        "loss_sol": 5.2568,
+        "slot": 353471640,
+        "attacker": "8BoxbESrsg"
+      },
+      {
+        "loss_sol": 3.297,
+        "slot": 322417962,
+        "attacker": "GHPCChGqtK"
+      },
+      {
+        "loss_sol": 2.9896,
+        "slot": 327020841,
+        "attacker": "HiiW1Na1AJ"
+      },
+      {
+        "loss_sol": 2.3614,
+        "slot": 320835274,
+        "attacker": "5FB2XHf66R"
+      },
+      {
+        "loss_sol": 2.137,
+        "slot": 320484619,
+        "attacker": "ARSLe3oyuT"
+      }
+    ],
+    "r3_flagged_leaders": 48,
+    "r3_leaders": 1264,
+    "rules": {
+      "R0": {
+        "static_loss_sol": 158.913,
+        "static_reduction_ci95": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "adaptive_loss_sol": 157.4272,
+        "adaptive_reduction_ci95": [
+          0.0093,
+          0.0045,
+          0.0181
+        ],
+        "static_red_drop_top1": 0.0,
+        "static_red_drop_top5": 0.0
+      },
+      "R1": {
+        "static_loss_sol": 3.1535,
+        "static_reduction_ci95": [
+          0.9802,
+          0.972,
+          0.9884
+        ],
+        "adaptive_loss_sol": 27.4064,
+        "adaptive_reduction_ci95": [
+          0.8275,
+          0.809,
+          0.8509
+        ],
+        "static_red_drop_top1": 0.9807,
+        "static_red_drop_top5": 0.9847
+      },
+      "R2_w50": {
+        "static_loss_sol": 11.1636,
+        "static_reduction_ci95": [
+          0.9298,
+          0.9037,
+          0.9448
+        ],
+        "adaptive_loss_sol": 132.4292,
+        "adaptive_reduction_ci95": [
+          0.1667,
+          0.1352,
+          0.2046
+        ],
+        "static_red_drop_top1": 0.9297,
+        "static_red_drop_top5": 0.9284
+      },
+      "R2_w100": {
+        "static_loss_sol": 10.7822,
+        "static_reduction_ci95": [
+          0.9322,
+          0.9073,
+          0.9466
+        ],
+        "adaptive_loss_sol": 126.6327,
+        "adaptive_reduction_ci95": [
+          0.2031,
+          0.1647,
+          0.2491
+        ],
+        "static_red_drop_top1": 0.9322,
+        "static_red_drop_top5": 0.9311
+      },
+      "R2_w200": {
+        "static_loss_sol": 9.6959,
+        "static_reduction_ci95": [
+          0.939,
+          0.9179,
+          0.9516
+        ],
+        "adaptive_loss_sol": 117.4948,
+        "adaptive_reduction_ci95": [
+          0.2606,
+          0.2168,
+          0.3158
+        ],
+        "static_red_drop_top1": 0.9393,
+        "static_red_drop_top5": 0.9387
+      },
+      "R2_w400": {
+        "static_loss_sol": 8.1751,
+        "static_reduction_ci95": [
+          0.9486,
+          0.9308,
+          0.9603
+        ],
+        "adaptive_loss_sol": 101.9376,
+        "adaptive_reduction_ci95": [
+          0.3585,
+          0.3084,
+          0.4222
+        ],
+        "static_red_drop_top1": 0.9492,
+        "static_red_drop_top5": 0.9493
+      },
+      "R4_k2": {
+        "static_loss_sol": 80.4322,
+        "static_reduction_ci95": [
+          0.4939,
+          0.4866,
+          0.4991
+        ],
+        "adaptive_loss_sol": 72.311,
+        "adaptive_reduction_ci95": [
+          0.545,
+          0.5337,
+          0.5585
+        ],
+        "static_red_drop_top1": 0.4957,
+        "static_red_drop_top5": 0.4952
+      },
+      "R4_k4": {
+        "static_loss_sol": 40.7134,
+        "static_reduction_ci95": [
+          0.7438,
+          0.7384,
+          0.7494
+        ],
+        "adaptive_loss_sol": 35.9825,
+        "adaptive_reduction_ci95": [
+          0.7736,
+          0.7678,
+          0.7817
+        ],
+        "static_red_drop_top1": 0.7443,
+        "static_red_drop_top5": 0.7416
+      },
+      "R4_k8": {
+        "static_loss_sol": 19.9092,
+        "static_reduction_ci95": [
+          0.8747,
+          0.8699,
+          0.879
+        ],
+        "adaptive_loss_sol": 17.5229,
+        "adaptive_reduction_ci95": [
+          0.8897,
+          0.8857,
+          0.8944
+        ],
+        "static_red_drop_top1": 0.8735,
+        "static_red_drop_top5": 0.8725
+      },
+      "R3": {
+        "static_loss_sol": 106.3426,
+        "static_reduction_ci95": [
+          0.3308,
+          0.1558,
+          0.4861
+        ],
+        "adaptive_loss_sol": 148.9733,
+        "adaptive_reduction_ci95": [
+          0.0625,
+          0.0203,
+          0.0996
+        ],
+        "static_red_drop_top1": 0.3421,
+        "static_red_drop_top5": 0.324
+      }
+    }
+  },
+  "unified_base_fee_5000": {
+    "scenario_B_real_limits": {
+      "cases": 1265,
+      "attackers": 371,
+      "ordinary_swaps": 4428,
+      "known_limit_swaps": 3756,
+      "rules": {
+        "_top5_R0_losses_sol": [
+          {
+            "loss_sol": 5.2568,
+            "slot": 353471640,
+            "attacker": "8BoxbESrsg"
+          },
+          {
+            "loss_sol": 3.297,
+            "slot": 322417962,
+            "attacker": "GHPCChGqtK"
+          },
+          {
+            "loss_sol": 2.9896,
+            "slot": 327020841,
+            "attacker": "HiiW1Na1AJ"
+          },
+          {
+            "loss_sol": 2.3614,
+            "slot": 320835274,
+            "attacker": "5FB2XHf66R"
+          },
+          {
+            "loss_sol": 2.137,
+            "slot": 320484619,
+            "attacker": "ARSLe3oyuT"
+          }
+        ],
+        "R0": {
+          "loss_sol": 173.0326,
+          "profit_sol": 128.7886,
+          "reduction_ci95": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fail_all_ci95": [
+            0.0206,
+            0.0136,
+            0.0317
+          ],
+          "no_trade": 1,
+          "red_drop_top1": 0.0,
+          "red_drop_top5": 0.0
+        },
+        "R1": {
+          "loss_sol": 29.8652,
+          "profit_sol": 27.0029,
+          "reduction_ci95": [
+            0.8274,
+            0.8093,
+            0.8499
+          ],
+          "fail_all_ci95": [
+            0.093,
+            0.0801,
+            0.1093
+          ],
+          "no_trade": 604,
+          "red_drop_top1": 0.8319,
+          "red_drop_top5": 0.8304
+        },
+        "R2_w50": {
+          "loss_sol": 142.049,
+          "profit_sol": 121.4694,
+          "reduction_ci95": [
+            0.1791,
+            0.1426,
+            0.2219
+          ],
+          "fail_all_ci95": [
+            0.0655,
+            0.0548,
+            0.0804
+          ],
+          "no_trade": 108,
+          "red_drop_top1": 0.1847,
+          "red_drop_top5": 0.1948
+        },
+        "R2_w100": {
+          "loss_sol": 135.572,
+          "profit_sol": 122.1965,
+          "reduction_ci95": [
+            0.2165,
+            0.1724,
+            0.2688
+          ],
+          "fail_all_ci95": [
+            0.0831,
+            0.0702,
+            0.0994
+          ],
+          "no_trade": 142,
+          "red_drop_top1": 0.2196,
+          "red_drop_top5": 0.2321
+        },
+        "R2_w200": {
+          "loss_sol": 127.8388,
+          "profit_sol": 124.364,
+          "reduction_ci95": [
+            0.2612,
+            0.2149,
+            0.3125
+          ],
+          "fail_all_ci95": [
+            0.0908,
+            0.0777,
+            0.1081
+          ],
+          "no_trade": 185,
+          "red_drop_top1": 0.2657,
+          "red_drop_top5": 0.2675
+        },
+        "R2_w400": {
+          "loss_sol": 106.1585,
+          "profit_sol": 101.4567,
+          "reduction_ci95": [
+            0.3865,
+            0.3389,
+            0.4497
+          ],
+          "fail_all_ci95": [
+            0.0989,
+            0.0842,
+            0.1183
+          ],
+          "no_trade": 384,
+          "red_drop_top1": 0.3949,
+          "red_drop_top5": 0.4047
+        },
+        "R4_k2": {
+          "loss_sol": 80.0635,
+          "profit_sol": 58.3055,
+          "reduction_ci95": [
+            0.5373,
+            0.5274,
+            0.5493
+          ],
+          "fail_all_ci95": [
+            0.0722,
+            0.0611,
+            0.0857
+          ],
+          "no_trade": 11,
+          "red_drop_top1": 0.5395,
+          "red_drop_top5": 0.5428
+        },
+        "R4_k4": {
+          "loss_sol": 39.2809,
+          "profit_sol": 29.0961,
+          "reduction_ci95": [
+            0.773,
+            0.7652,
+            0.7845
+          ],
+          "fail_all_ci95": [
+            0.079,
+            0.0671,
+            0.094
+          ],
+          "no_trade": 27,
+          "red_drop_top1": 0.7748,
+          "red_drop_top5": 0.775
+        },
+        "R4_k8": {
+          "loss_sol": 19.8383,
+          "profit_sol": 14.4506,
+          "reduction_ci95": [
+            0.8853,
+            0.8795,
+            0.8904
+          ],
+          "fail_all_ci95": [
+            0.0816,
+            0.0689,
+            0.0978
+          ],
+          "no_trade": 47,
+          "red_drop_top1": 0.8838,
+          "red_drop_top5": 0.8856
+        }
+      }
+    },
+    "scenario_B_causal_spam": {
+      "cases": 1265,
+      "attackers": 371,
+      "fee_lamports_per_copy": 5000,
+      "rules": {
+        "_top5_R0_losses_sol": [
+          {
+            "loss_sol": 5.2568,
+            "slot": 353471640,
+            "attacker": "8BoxbESrsg"
+          },
+          {
+            "loss_sol": 3.297,
+            "slot": 322417962,
+            "attacker": "GHPCChGqtK"
+          },
+          {
+            "loss_sol": 2.9896,
+            "slot": 327020841,
+            "attacker": "HiiW1Na1AJ"
+          },
+          {
+            "loss_sol": 2.3614,
+            "slot": 320835274,
+            "attacker": "5FB2XHf66R"
+          },
+          {
+            "loss_sol": 2.137,
+            "slot": 320484619,
+            "attacker": "ARSLe3oyuT"
+          }
+        ],
+        "R0": {
+          "loss_sol": 173.0326,
+          "profit_sol": 128.7886,
+          "reduction_ci95": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fail_all_ci95": [
+            0.0206,
+            0.0136,
+            0.0317
+          ],
+          "no_trade": 1,
+          "red_drop_top1": 0.0,
+          "red_drop_top5": 0.0
+        },
+        "R1": {
+          "loss_sol": 117.5942,
+          "profit_sol": 115.7842,
+          "reduction_ci95": [
+            0.3204,
+            0.2802,
+            0.3685
+          ],
+          "fail_all_ci95": [
+            0.1158,
+            0.0993,
+            0.1368
+          ],
+          "no_trade": 139,
+          "red_drop_top1": 0.3299,
+          "red_drop_top5": 0.3408
+        },
+        "R4_k2": {
+          "loss_sol": 124.2932,
+          "profit_sol": 110.9956,
+          "reduction_ci95": [
+            0.2817,
+            0.2371,
+            0.3334
+          ],
+          "fail_all_ci95": [
+            0.1016,
+            0.0888,
+            0.1172
+          ],
+          "no_trade": 96,
+          "red_drop_top1": 0.2879,
+          "red_drop_top5": 0.2967
+        },
+        "R4_k4": {
+          "loss_sol": 118.7907,
+          "profit_sol": 120.7041,
+          "reduction_ci95": [
+            0.3135,
+            0.2705,
+            0.3675
+          ],
+          "fail_all_ci95": [
+            0.1082,
+            0.0934,
+            0.1264
+          ],
+          "no_trade": 123,
+          "red_drop_top1": 0.3223,
+          "red_drop_top5": 0.3328
+        },
+        "R4_k8": {
+          "loss_sol": 118.8073,
+          "profit_sol": 123.7421,
+          "reduction_ci95": [
+            0.3134,
+            0.2706,
+            0.3683
+          ],
+          "fail_all_ci95": [
+            0.1102,
+            0.0943,
+            0.1301
+          ],
+          "no_trade": 134,
+          "red_drop_top1": 0.3222,
+          "red_drop_top5": 0.3358
+        },
+        "R2_w50": {
+          "loss_sol": 142.9963,
+          "profit_sol": 128.3254,
+          "reduction_ci95": [
+            0.1736,
+            0.1366,
+            0.2178
+          ],
+          "fail_all_ci95": [
+            0.0716,
+            0.0591,
+            0.0882
+          ],
+          "no_trade": 103,
+          "red_drop_top1": 0.179,
+          "red_drop_top5": 0.1888
+        },
+        "R2_w100": {
+          "loss_sol": 138.2106,
+          "profit_sol": 129.0902,
+          "reduction_ci95": [
+            0.2012,
+            0.1614,
+            0.2446
+          ],
+          "fail_all_ci95": [
+            0.0876,
+            0.0745,
+            0.1043
+          ],
+          "no_trade": 127,
+          "red_drop_top1": 0.2038,
+          "red_drop_top5": 0.2153
+        },
+        "R2_w200": {
+          "loss_sol": 128.6871,
+          "profit_sol": 126.1741,
+          "reduction_ci95": [
+            0.2563,
+            0.208,
+            0.3067
+          ],
+          "fail_all_ci95": [
+            0.0928,
+            0.0799,
+            0.11
+          ],
+          "no_trade": 184,
+          "red_drop_top1": 0.2606,
+          "red_drop_top5": 0.2621
+        },
+        "R2_w400": {
+          "loss_sol": 106.1585,
+          "profit_sol": 101.4567,
+          "reduction_ci95": [
+            0.3865,
+            0.3389,
+            0.4497
+          ],
+          "fail_all_ci95": [
+            0.0989,
+            0.0842,
+            0.1183
+          ],
+          "no_trade": 384,
+          "red_drop_top1": 0.3949,
+          "red_drop_top5": 0.4047
+        }
+      }
+    },
+    "scenario_C_real_limits": {
+      "cases": 1230,
+      "attackers": 343,
+      "ordinary_swaps": 4068,
+      "known_limit_swaps": 3514,
+      "rules": {
+        "_top5_R0_losses_sol": [
+          {
+            "loss_sol": 5.2568,
+            "slot": 353471640,
+            "attacker": "8BoxbESrsg"
+          },
+          {
+            "loss_sol": 3.297,
+            "slot": 322417962,
+            "attacker": "GHPCChGqtK"
+          },
+          {
+            "loss_sol": 2.9896,
+            "slot": 327020841,
+            "attacker": "HiiW1Na1AJ"
+          },
+          {
+            "loss_sol": 2.3614,
+            "slot": 320835274,
+            "attacker": "5FB2XHf66R"
+          },
+          {
+            "loss_sol": 2.137,
+            "slot": 320484619,
+            "attacker": "ARSLe3oyuT"
+          }
+        ],
+        "R0": {
+          "loss_sol": 166.1355,
+          "profit_sol": 123.904,
+          "reduction_ci95": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fail_all_ci95": [
+            0.0081,
+            0.0041,
+            0.0139
+          ],
+          "no_trade": 0,
+          "red_drop_top1": 0.0,
+          "red_drop_top5": 0.0
+        },
+        "R1": {
+          "loss_sol": 30.7628,
+          "profit_sol": 28.0814,
+          "reduction_ci95": [
+            0.8148,
+            0.7917,
+            0.8364
+          ],
+          "fail_all_ci95": [
+            0.0583,
+            0.0495,
+            0.068
+          ],
+          "no_trade": 579,
+          "red_drop_top1": 0.8202,
+          "red_drop_top5": 0.8221
+        },
+        "R2_w50": {
+          "loss_sol": 139.68,
+          "profit_sol": 117.8405,
+          "reduction_ci95": [
+            0.1592,
+            0.1226,
+            0.1949
+          ],
+          "fail_all_ci95": [
+            0.0396,
+            0.0308,
+            0.0485
+          ],
+          "no_trade": 101,
+          "red_drop_top1": 0.1644,
+          "red_drop_top5": 0.1736
+        },
+        "R2_w100": {
+          "loss_sol": 133.7276,
+          "profit_sol": 118.2529,
+          "reduction_ci95": [
+            0.1951,
+            0.1508,
+            0.2439
+          ],
+          "fail_all_ci95": [
+            0.0516,
+            0.0403,
+            0.0629
+          ],
+          "no_trade": 133,
+          "red_drop_top1": 0.1976,
+          "red_drop_top5": 0.2091
+        },
+        "R2_w200": {
+          "loss_sol": 126.1964,
+          "profit_sol": 120.1923,
+          "reduction_ci95": [
+            0.2404,
+            0.1949,
+            0.2937
+          ],
+          "fail_all_ci95": [
+            0.0607,
+            0.0496,
+            0.0726
+          ],
+          "no_trade": 172,
+          "red_drop_top1": 0.2444,
+          "red_drop_top5": 0.2448
+        },
+        "R2_w400": {
+          "loss_sol": 105.6279,
+          "profit_sol": 97.7961,
+          "reduction_ci95": [
+            0.3642,
+            0.316,
+            0.4205
+          ],
+          "fail_all_ci95": [
+            0.0624,
+            0.0498,
+            0.0763
+          ],
+          "no_trade": 366,
+          "red_drop_top1": 0.3722,
+          "red_drop_top5": 0.3809
+        },
+        "R4_k2": {
+          "loss_sol": 76.6171,
+          "profit_sol": 56.7483,
+          "reduction_ci95": [
+            0.5388,
+            0.523,
+            0.5552
+          ],
+          "fail_all_ci95": [
+            0.0444,
+            0.038,
+            0.0527
+          ],
+          "no_trade": 7,
+          "red_drop_top1": 0.5439,
+          "red_drop_top5": 0.5444
+        },
+        "R4_k4": {
+          "loss_sol": 39.3255,
+          "profit_sol": 29.2042,
+          "reduction_ci95": [
+            0.7633,
+            0.7519,
+            0.7737
+          ],
+          "fail_all_ci95": [
+            0.0474,
+            0.0402,
+            0.0562
+          ],
+          "no_trade": 21,
+          "red_drop_top1": 0.7664,
+          "red_drop_top5": 0.7703
+        },
+        "R4_k8": {
+          "loss_sol": 20.833,
+          "profit_sol": 15.666,
+          "reduction_ci95": [
+            0.8746,
+            0.864,
+            0.8835
+          ],
+          "fail_all_ci95": [
+            0.0474,
+            0.0398,
+            0.0568
+          ],
+          "no_trade": 36,
+          "red_drop_top1": 0.8776,
+          "red_drop_top5": 0.8827
+        }
+      }
+    }
+  },
+  "unified_congestion_fee_50000": {
+    "scenario_B_causal_spam": {
+      "cases": 1265,
+      "attackers": 371,
+      "fee_lamports_per_copy": 50000,
+      "rules": {
+        "_top5_R0_losses_sol": [
+          {
+            "loss_sol": 5.2568,
+            "slot": 353471640,
+            "attacker": "8BoxbESrsg"
+          },
+          {
+            "loss_sol": 3.297,
+            "slot": 322417962,
+            "attacker": "GHPCChGqtK"
+          },
+          {
+            "loss_sol": 2.9896,
+            "slot": 327020841,
+            "attacker": "HiiW1Na1AJ"
+          },
+          {
+            "loss_sol": 2.3614,
+            "slot": 320835274,
+            "attacker": "5FB2XHf66R"
+          },
+          {
+            "loss_sol": 2.137,
+            "slot": 320484619,
+            "attacker": "ARSLe3oyuT"
+          }
+        ],
+        "R0": {
+          "loss_sol": 172.5087,
+          "profit_sol": 128.5475,
+          "reduction_ci95": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fail_all_ci95": [
+            0.0201,
+            0.0134,
+            0.0309
+          ],
+          "no_trade": 31,
+          "red_drop_top1": 0.0,
+          "red_drop_top5": 0.0
+        },
+        "R1": {
+          "loss_sol": 115.2182,
+          "profit_sol": 119.1984,
+          "reduction_ci95": [
+            0.3321,
+            0.2913,
+            0.3869
+          ],
+          "fail_all_ci95": [
+            0.1122,
+            0.0974,
+            0.1287
+          ],
+          "no_trade": 206,
+          "red_drop_top1": 0.341,
+          "red_drop_top5": 0.352
+        },
+        "R4_k2": {
+          "loss_sol": 124.1536,
+          "profit_sol": 114.5858,
+          "reduction_ci95": [
+            0.2803,
+            0.2412,
+            0.3295
+          ],
+          "fail_all_ci95": [
+            0.1013,
+            0.0866,
+            0.1181
+          ],
+          "no_trade": 127,
+          "red_drop_top1": 0.2886,
+          "red_drop_top5": 0.2988
+        },
+        "R4_k4": {
+          "loss_sol": 119.3106,
+          "profit_sol": 121.5405,
+          "reduction_ci95": [
+            0.3084,
+            0.2637,
+            0.3666
+          ],
+          "fail_all_ci95": [
+            0.1085,
+            0.094,
+            0.1249
+          ],
+          "no_trade": 176,
+          "red_drop_top1": 0.3181,
+          "red_drop_top5": 0.3294
+        },
+        "R4_k8": {
+          "loss_sol": 119.9442,
+          "profit_sol": 127.534,
+          "reduction_ci95": [
+            0.3047,
+            0.2606,
+            0.3634
+          ],
+          "fail_all_ci95": [
+            0.1089,
+            0.0946,
+            0.1251
+          ],
+          "no_trade": 199,
+          "red_drop_top1": 0.3143,
+          "red_drop_top5": 0.3279
+        },
+        "R2_w50": {
+          "loss_sol": 142.9267,
+          "profit_sol": 128.5641,
+          "reduction_ci95": [
+            0.1715,
+            0.1342,
+            0.214
+          ],
+          "fail_all_ci95": [
+            0.0723,
+            0.0611,
+            0.0856
+          ],
+          "no_trade": 138,
+          "red_drop_top1": 0.1769,
+          "red_drop_top5": 0.1865
+        },
+        "R2_w100": {
+          "loss_sol": 137.6944,
+          "profit_sol": 130.9719,
+          "reduction_ci95": [
+            0.2018,
+            0.1605,
+            0.2494
+          ],
+          "fail_all_ci95": [
+            0.0842,
+            0.0707,
+            0.0991
+          ],
+          "no_trade": 165,
+          "red_drop_top1": 0.2044,
+          "red_drop_top5": 0.216
+        },
+        "R2_w200": {
+          "loss_sol": 128.2896,
+          "profit_sol": 126.5546,
+          "reduction_ci95": [
+            0.2563,
+            0.2061,
+            0.3134
+          ],
+          "fail_all_ci95": [
+            0.0926,
+            0.0796,
+            0.1082
+          ],
+          "no_trade": 221,
+          "red_drop_top1": 0.2607,
+          "red_drop_top5": 0.2622
+        },
+        "R2_w400": {
+          "loss_sol": 105.6315,
+          "profit_sol": 102.8983,
+          "reduction_ci95": [
+            0.3877,
+            0.3394,
+            0.4509
+          ],
+          "fail_all_ci95": [
+            0.0973,
+            0.0829,
+            0.1146
+          ],
+          "no_trade": 407,
+          "red_drop_top1": 0.3961,
+          "red_drop_top5": 0.4061
+        }
+      }
+    }
+  }
+}
