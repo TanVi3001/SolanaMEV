@@ -126,7 +126,7 @@ def main() -> int:
         status = "PASS" if fail == 0 else "FAIL"
         print(f"  [{status}] {sub}/SHA256SUMS: {ok} OK, {fail} FAIL")
         total_fail += fail
-    for sub in ["rq3-v2-20261227", "wave2-v2-20261227"]:
+    for sub in ["rq3-v2-20261227", "wave2-v2-20261227", "wave3-v2-20261227"]:
         subdir = EVIDENCE_DIR / sub
         ok, fail = verify_manifest(subdir / "SHA256SUMS", subdir)
         status = "PASS" if fail == 0 else "FAIL"
