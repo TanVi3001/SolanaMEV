@@ -14,9 +14,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(r"E:\BlockChain\NCKH_BlockChain\research\solana")
+OUT_PAPER_FIGS = Path(r"E:\BlockChain\NCKH_BlockChain\paper\figures")
 OUT_FIGS = Path(r"E:\BlockChain\Slot_by_Slot__Solana_MEV_extracted\figures")
 OUT_PREVIEW = Path(r"E:\claude-tmp\charts_preview_20261219")
 OUT_PREVIEW.mkdir(parents=True, exist_ok=True)
+OUT_PAPER_FIGS.mkdir(parents=True, exist_ok=True)
 OUT_FIGS.mkdir(parents=True, exist_ok=True)
 
 # Okabe-Ito colorblind-safe high-contrast palette (B&W safe via solid vs. pastel+hatch)
@@ -52,43 +54,61 @@ def set_ieee_sans_style():
     })
 
 def render_fig3_bam():
-    """Fig. 3: BAM cohort event study (line chart over time, crisp Arial, full x/y axes)."""
-    src_json = ROOT / "validation/evidence/rq2-prereg-20261213/confirm_run_450151/rq2_confirm_result.json"
-    res = json.loads(src_json.read_text())
-    prof = res["cohort_event_time_per_100k"]
-    pts = sorted((int(k.split("..")[0]), v) for k, v in prof.items() if int(k.split("..")[0]) >= -24)
-    x = np.array([k + 2.5 for k, _ in pts])
-    y = np.array([v for _, v in pts])
+    """Fig. 3: Full-horizon BAM cohort event study (-144 to +125 epochs, pre24_mean vs canonical g-1)."""
+    src_v1 = ROOT / "validation/evidence/rq2-prereg-20261213/confirm_run_450151/rq2_confirm_result.json"
+    src_v2 = ROOT / "validation/evidence/wave2-v2-20261227/rq2_confirm_v2_audit.json"
+    res = json.loads(src_v1.read_text(encoding="utf-8"))
+    v2 = json.loads(src_v2.read_text(encoding="utf-8"))
+
+    cs = v2["callaway_sant_anna_bootstrap"]
+    prof_pre24 = cs["pre24_mean"]["event_time_bins"]
+    prof_g1 = cs["canonical_g_minus_1"]["event_time_bins"]
+
+    pts_pre24 = sorted((int(k.split("..")[0]), v) for k, v in prof_pre24.items())
+    pts_g1 = sorted((int(k.split("..")[0]), v) for k, v in prof_g1.items())
+    x = np.array([k + 2.5 for k, _ in pts_pre24])
+    y_pre24 = np.array([v for _, v in pts_pre24])
+    y_g1 = np.array([v for _, v in pts_g1])
 
     p = res["primary"]
     eff = 100.0 * (math.exp(p["beta"]) - 1.0)
-    ci_lo = 100.0 * p["ci95"][0]
-    ci_hi = 100.0 * p["ci95"][1]
     pval = p["p"]
+    att = cs["pre24_mean"]["post_att_per_100k"]
+    att_lo, att_hi = cs["pre24_mean"]["ci95_boot"]
 
     set_ieee_sans_style()
-    fig, ax = plt.subplots(figsize=(3.5, 2.4))
+    fig, ax = plt.subplots(figsize=(3.55, 2.65))
+    ax.axvspan(-24, 0, color="#EAEAEA", alpha=0.85, zorder=0, label=r"$[g-24,\,g-1]$ ref.")
     ax.axhline(0, color=BLACK, lw=0.85, ls="-", zorder=1)
-    ax.axvline(0, color=VERM, lw=1.15, ls="--", zorder=2)
-    ax.fill_between(x, 0, y, color=LIGHT_BLUE, alpha=0.55, zorder=1)
-    ax.plot(x, y, color=BLUE, lw=1.65, ls="-", zorder=3)
-    ax.plot(x, y, ls="none", marker="o", ms=3.9, mfc=BLUE, mec="white", mew=0.65, zorder=4)
+    ax.axvline(0, color=BLACK, lw=1.05, ls="--", zorder=2)
 
-    ax.text(3.0, 1.66, "BAM adoption", fontsize=7.6, color=VERM, fontweight="bold", ha="left", va="top")
-    ax.set_title(f"FE Poisson: {eff:+.1f}% (95% CI: {ci_lo:+.1f}% to {ci_hi:+.1f}%, p = {pval:.3f})",
-                 loc="left", fontsize=7.5, color=BLACK, fontweight="bold", pad=6)
-    ax.set_xlabel("Epochs relative to BAM adoption (6-epoch bins)")
+    ax.plot(x, y_g1, color=VERM, lw=1.05, ls="--", marker="^", ms=2.6, mfc="white",
+            mec=VERM, mew=0.75, alpha=0.92, zorder=3, label=r"Canonical $g-1$")
+    ax.plot(x, y_pre24, color=BLUE, lw=1.45, ls="-", marker="o", ms=2.9, mfc=BLUE,
+            mec="white", mew=0.45, zorder=4, label=r"Multi-epoch $g-24\mathrm{:}g-1$")
+
+    ax.text(4.0, 3.82, "BAM adoption", fontsize=7.2, color=BLACK, fontweight="bold", ha="left", va="top")
+    ax.set_title(
+        f"FE Poisson: {eff:+.1f}% (p={pval:.3f}) | CS pre24 ATT: {att:+.2f} [{att_lo:+.2f}, {att_hi:+.2f}]",
+        loc="left", fontsize=6.7, color=BLACK, fontweight="bold", pad=17,
+    )
+    ax.set_xlabel("Epochs relative to BAM adoption (6-epoch bins, full horizon)")
     ax.set_ylabel("Strict case gap (per $10^5$ swaps)")
-    ax.set_ylim(-1.55, 1.88)
+    ax.set_xlim(-148, 129)
+    ax.set_xticks([-144, -108, -72, -36, 0, 36, 72, 108])
+    ax.set_ylim(-2.15, 4.15)
     ax.yaxis.grid(True, color=GRID, lw=0.65)
     ax.set_axisbelow(True)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    fig.tight_layout(pad=0.4)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.49, 1.00), ncol=3, frameon=False,
+              fontsize=6.4, handlelength=1.4, columnspacing=0.65, handletextpad=0.35)
+    fig.tight_layout(pad=0.35)
+    fig.savefig(OUT_PAPER_FIGS / "fig3_rq2_bam.pdf")
     fig.savefig(OUT_FIGS / "fig3_rq2_bam.pdf")
     fig.savefig(OUT_PREVIEW / "fig3_rq2_bam.png", dpi=300)
     plt.close(fig)
-    print("OK fig3_rq2_bam.pdf")
+    print("OK fig3_rq2_bam.pdf (full horizon -144..+125)")
 
 def render_fig4_slot_time():
     """Fig. 4: Grouped vertical bar chart for SIMD-0525 50-ms steps vs. Alpenglow (pp, 95% CI)."""

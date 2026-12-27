@@ -119,9 +119,15 @@ def main() -> int:
     total_fail += fail
 
     # 4. Locked evidence manifests & key JSONs
-    print("\n[4/4] Locked evidence manifests (early-sample-20261215)")
+    print("\n[4/4] Locked evidence manifests (early-sample-20261215 & v2 audits)")
     for sub in ["analysis_469857", "m5_new_469188", "m5_pooled_469189"]:
         subdir = EVIDENCE_DIR / "early-sample-20261215" / sub
+        ok, fail = verify_manifest(subdir / "SHA256SUMS", subdir)
+        status = "PASS" if fail == 0 else "FAIL"
+        print(f"  [{status}] {sub}/SHA256SUMS: {ok} OK, {fail} FAIL")
+        total_fail += fail
+    for sub in ["rq3-v2-20261227", "wave2-v2-20261227"]:
+        subdir = EVIDENCE_DIR / sub
         ok, fail = verify_manifest(subdir / "SHA256SUMS", subdir)
         status = "PASS" if fail == 0 else "FAIL"
         print(f"  [{status}] {sub}/SHA256SUMS: {ok} OK, {fail} FAIL")

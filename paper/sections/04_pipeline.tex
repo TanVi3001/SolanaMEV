@@ -7,11 +7,11 @@ Fig.~\ref{fig:pipeline} illustrates the five modules of SolMEV. This section pre
 \label{sec:sampling}
 Because each Solana leader produces four consecutive slots and round-trip tracking spans up to $W = 8$ slots, sampling isolated slots would sever leader turns and truncate transaction context. We therefore sample clusters $\mathcal{C}$ of 64 consecutive slots aligned to four-slot boundaries so that each cluster contains exactly 16 complete leader turns. Within each epoch, cluster start slots are drawn uniformly at random without overlap using fixed seeds released with our artifact.
 
-Table~\ref{tab:samples} summarizes our three non-overlapping samples totaling 12,546 clusters (60.50 million swaps, epochs 741 to 1084): 1)~an \emph{exploratory} sample (546 clusters, hash-split into 278 dev and 268 holdout clusters) used to design and freeze the strict rule (a separate 39-cluster high-density slice in epochs 1019 to 1064 is excluded from model training under our chance-control gate); 2)~an \emph{early extension} sample (2,000 clusters, epochs 741 to 919) for chance-controlled detection, Jito validation, replay, and wallet recognition; and 3)~a \emph{confirmatory} sample (10,000 clusters, pre-registered seed 20261214: 2,000 pre-BAM in epochs 940 to 963 and 8,000 post-BAM in epochs 964 to 1084 spanning SIMD-0525 and Alpenglow).
+Table~\ref{tab:samples} summarizes our three non-overlapping samples totaling 12,546 clusters (60.50 million analysis swaps across epochs 741 to 1084; 67.46 million total decoded swaps including unknown-BAM confirmatory turns): 1)~an \emph{exploratory} sample (546 clusters, hash-split into 278 dev and 268 holdout clusters) used to design and freeze the strict rule (a separate 39-cluster high-density slice in epochs 1019 to 1064 is excluded from model training under our chance-control gate); 2)~an \emph{early extension} sample (2,000 clusters, epochs 741 to 919) for chance-controlled detection, Jito validation, replay, and wallet recognition; and 3)~a \emph{confirmatory} sample (10,000 clusters, pre-registered seed 20261214: 2,000 pre-BAM in epochs 940 to 963 and 8,000 post-BAM in epochs 964 to 1084 spanning SIMD-0525 and Alpenglow, totaling 50.93 million decoded swaps of which 43.97 million fall on known-BAM turns).
 
 \begin{table}[t]
 \centering
-\caption{Cluster samples and decoded swap counts across study stages}
+\caption{Cluster samples and decoded swap counts across study stages (confirmatory shows 43.97M known-BAM swaps out of 50.93M decoded)}
 \label{tab:samples}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -30,13 +30,13 @@ Total & 741--1084 & 12,546 & 60.50\\
 
 A slot in $\mathcal{C}$ is \emph{interior} if it lies at least $W = 8$ slots from both boundaries of $\mathcal{C}$, leaving 48 interior slots per cluster. Restricting victim evaluation to interior slots guarantees exactness relative to the full ledger.
 
-\begin{lemma}[Interior exactness]
+\begin{lemma}[Interior exactness for same-slot sandwiches]
 \label{lem:interior}
-For every victim swap $v$ in an interior slot of a sampled cluster $\mathcal{C}$, Algorithm~\ref{alg:sandwich} run on $\mathcal{C}$ reports the exact same same-slot and cross-slot (up to $W = 8$ slots) round trips involving $v$ as it reports when run on the full ledger.
+For every victim swap $v$ in an interior slot of a sampled cluster $\mathcal{C}$, Algorithm~\ref{alg:sandwich} run on $\mathcal{C}$ reports the exact same same-slot round trips (both \emph{same-slot adjacent} and \emph{same-slot distant}) involving $v$ as it reports when run on the full ledger.
 \end{lemma}
 
 \begin{proof}
-For a victim swap $v$, Algorithm~\ref{alg:sandwich} inspects only same-pool swaps $a$ and $c$ by a single wallet with $|\mathrm{slot}(a) - \mathrm{slot}(v)| \le W$ and $|\mathrm{slot}(c) - \mathrm{slot}(v)| \le W$. Because $v$ is interior, every such slot belongs to $\mathcal{C}$. Both runs observe the exact same blocks, transaction ordering, and pre- and post-transaction token balances, so their reported triples coincide.
+For a same-slot round trip $(a, V, c)$ involving victim $v$, both attacker legs satisfy $\mathrm{slot}(a) = \mathrm{slot}(v) = \mathrm{slot}(c)$. Because $v$ lies in an interior slot of $\mathcal{C}$, that slot belongs to $\mathcal{C}$ with its complete block, transaction ordering, and pre- and post-transaction token balances; the detector's interior-slot filter requiring both legs inside the 48 interior slots therefore matches the full ledger identically. (For auxiliary cross-slot tiers up to $W = 8$ slots, requiring both legs inside the interior window drops boundary-straddling legs; those tiers are never counted as verified sandwiches.)
 \end{proof}
 
 Because cluster positions are uniform within each epoch, every slot farther than one cluster length from an epoch boundary is interior with identical inclusion probability. Turn-level and cluster-level estimators therefore remain consistent for epoch-level rates, with uncertainty quantified via cluster bootstrap \cite{lohr2021sampling}.
@@ -50,7 +50,7 @@ All derived tables are stored in Apache Parquet partitioned by epoch and cluster
 
 \subsection{Strict Sandwich Rule and Chance Controls}
 \label{sec:rule}
-We apply a frozen single-wallet sandwich rule, summarized in Algorithm~\ref{alg:sandwich}. A candidate round trip on pool $P$ requires one wallet $u$ to execute a plain single-pool buy $a$ followed by a plain single-pool sell $c$ returning between 95\% and 100\% of the purchased token amount, with positive net profit after network fees and a non-empty set $V$ of same-direction swaps by other wallets between $a$ and $c$. Our main class, \emph{same-slot adjacent}, requires both legs to land in the same slot and the first victim $v \in V$ to occur within five transactions of $a$. Round trips failing only the adjacency or same-slot condition (\emph{same-slot distant} and cross-slot spans of 1, 2 to 4, and 5 to 8 slots) are logged in separate classes and never counted as verified sandwiches. Because the rule excludes multi-wallet, multi-pool, and bonding-curve attacks, its counts represent conservative lower bounds.
+We apply a frozen single-wallet sandwich rule, summarized in Algorithm~\ref{alg:sandwich}. Consecutive same-wallet, same-direction swaps on pool $P$ are grouped into single-direction runs before matching (in practice, all 323 exploratory main-class cases consist of single-swap entry and exit legs). A candidate round trip requires one wallet $u$ to execute a plain single-pool buy run $a$ followed by a plain single-pool sell run $c$ returning between 95\% and 100\% of the purchased token amount, with positive net profit and a non-empty set $V$ of same-direction swaps by other wallets between $a$ and $c$. When the entry quote asset is wrapped SOL (WSOL, accounting for 312 of 323 exploratory main-class cases, or 96.6\%), net profit deducts both entry and exit transaction network fees; for the remaining 11 non-WSOL quote-token cases (3.4\%), raw token profit is evaluated without cross-asset fee conversion. Our main class, \emph{same-slot adjacent}, requires both legs to land in the same slot and the first victim $v \in V$ to occur within five transactions of $a$. Round trips failing only the adjacency or same-slot condition (\emph{same-slot distant} and cross-slot spans of 1, 2 to 4, and 5 to 8 slots) are logged in separate classes and never counted as verified sandwiches. Because the rule excludes multi-wallet, multi-pool, and bonding-curve attacks, its counts represent conservative lower bounds.
 
 \begin{algorithm}[t]
 \caption{Strict round-trip search for one pool}
@@ -60,12 +60,13 @@ We apply a frozen single-wallet sandwich rule, summarized in Algorithm~\ref{alg:
 \raggedright
 \Require Swaps $S$ on pool $P$ sorted by slot and index; maximum span $W = 8$ slots
 \Ensure Classified round-trip triples $(a, V, c)$
-\For{each single-leg buy $a \in S$ by wallet $u$}
-  \State $C \gets$ single-leg sells $c$ by $u$ after $a$ with $\mathrm{slot}(c) - \mathrm{slot}(a) \le W$
+\State Group consecutive same-wallet, same-direction swaps in $S$ into runs
+\For{each single-leg buy run $a$ by wallet $u$}
+  \State $C \gets$ single-leg sell runs $c$ by $u$ after $a$ with $\mathrm{slot}(c) - \mathrm{slot}(a) \le W$
   \State $c \gets$ first sell in $C$ with $0.95 \le \mathrm{amt}(c)/\mathrm{amt}(a) \le 1$
   \If{$c$ exists}
     \State $V \gets$ swaps between $a$ and $c$ by other wallets in the direction of $a$
-    \If{$V \neq \emptyset$ and net profit of $(a, c)$ after fees $> 0$}
+    \If{$V \neq \emptyset$ and net profit of $(a, c)$ $> 0$ (deducting network fees for WSOL quote)}
       \State report $(a, V, c)$ with its span and offset of first $v \in V$
     \EndIf
   \EndIf
@@ -75,7 +76,7 @@ We apply a frozen single-wallet sandwich rule, summarized in Algorithm~\ref{alg:
 
 With swaps indexed by slot, each entry checks only swaps within $W$ slots, yielding $O(|S|\, m_W)$ time per pool (where $m_W$ is the maximum swap count within $W$ slots) and $O(|S|)$ memory.
 
-To verify that detected matches exceed random co-occurrence in busy pools, we gate every epoch band with two permutation controls: 1)~a \emph{label-permutation control} that randomly permutes wallet identities across swaps within each pool; and 2)~an \emph{order-permutation control} that randomly permutes transaction ordering within each slot while preserving wallet identities and swap sets. Under our frozen acceptance rule, an epoch band passes only if observed \emph{same-slot adjacent} cases number at least ten and exceed five times the larger of the two control means:
+To verify that detected matches exceed random co-occurrence in busy pools, we gate every epoch band with two permutation controls: 1)~a \emph{label-permutation control} that randomly permutes wallet identities across swaps within each pool; and 2)~an \emph{order-permutation control} that randomly permutes transaction ordering while preserving wallet identities and swap counts. In the pre-frozen pipeline (\path{validation/evaluate_strict_rule.py}), label shuffles operate on 20-swap pool chunks and order shuffles permute pool swaps across the 64-slot cluster while preserving per-slot swap counts; Section~\ref{sec:rq1} additionally audits all 546 exploratory clusters using 25 draws of full-pool label permutation and true within-slot order permutation (\path{validation/rq1_controls_v2.py}) and confirms that every pass/fail gate verdict is unchanged. Under our frozen acceptance rule, an epoch band passes only if observed \emph{same-slot adjacent} cases number at least ten and exceed five times the larger of the two control means:
 \begin{equation}
 \label{eq:chance_gate}
 N_{\mathrm{obs}} \ge 10 \quad \text{and} \quad N_{\mathrm{obs}} > 5 \max(\bar{c}_{\mathrm{label}}, \bar{c}_{\mathrm{order}}).

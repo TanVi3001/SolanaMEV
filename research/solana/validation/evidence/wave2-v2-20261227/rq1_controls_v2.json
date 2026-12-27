@@ -1,0 +1,347 @@
+{
+  "files": 546,
+  "reps": 25,
+  "runtime_s": 412.3,
+  "main_class_run_grouping": {
+    "single_swap_leg": 323
+  },
+  "main_class_entry_asset": {
+    "WSOL": 312,
+    "non_WSOL": 11
+  },
+  "lemma1_boundary_check": {
+    "same_slot_adjacent": {
+      "entry_exit_inside": 323,
+      "victim_inside": 323,
+      "diff": 0
+    },
+    "same_slot_distant": {
+      "entry_exit_inside": 108,
+      "victim_inside": 108,
+      "diff": 0
+    },
+    "span_1": {
+      "entry_exit_inside": 349,
+      "victim_inside": 360,
+      "diff": 11
+    },
+    "span_2_4": {
+      "entry_exit_inside": 1444,
+      "victim_inside": 1629,
+      "diff": 185
+    },
+    "span_5_8": {
+      "entry_exit_inside": 2613,
+      "victim_inside": 3334,
+      "diff": 721
+    }
+  },
+  "groups": {
+    "dev": {
+      "clusters": 278,
+      "swaps": 1768861,
+      "observed_main": 160,
+      "controls": {
+        "v1_label_20": {
+          "mean": 12.12,
+          "sd": 3.76,
+          "min": 5,
+          "max": 18,
+          "ci95_mc": [
+            10.65,
+            13.59
+          ]
+        },
+        "v2_label_pool": {
+          "mean": 11.32,
+          "sd": 3.15,
+          "min": 6,
+          "max": 18,
+          "ci95_mc": [
+            10.09,
+            12.55
+          ]
+        },
+        "v1_order_cluster": {
+          "mean": 21.24,
+          "sd": 3.91,
+          "min": 15,
+          "max": 31,
+          "ci95_mc": [
+            19.71,
+            22.77
+          ]
+        },
+        "v2_order_slot": {
+          "mean": 28.32,
+          "sd": 3.42,
+          "min": 22,
+          "max": 34,
+          "ci95_mc": [
+            26.98,
+            29.66
+          ]
+        }
+      },
+      "v1_ratio": 7.53,
+      "v2_ratio": 5.65,
+      "v1_pass": true,
+      "v2_pass": true
+    },
+    "holdout": {
+      "clusters": 268,
+      "swaps": 1679806,
+      "observed_main": 163,
+      "controls": {
+        "v1_label_20": {
+          "mean": 11.56,
+          "sd": 3.19,
+          "min": 6,
+          "max": 16,
+          "ci95_mc": [
+            10.31,
+            12.81
+          ]
+        },
+        "v2_label_pool": {
+          "mean": 10.4,
+          "sd": 2.5,
+          "min": 5,
+          "max": 14,
+          "ci95_mc": [
+            9.42,
+            11.38
+          ]
+        },
+        "v1_order_cluster": {
+          "mean": 23.0,
+          "sd": 6.07,
+          "min": 13,
+          "max": 36,
+          "ci95_mc": [
+            20.62,
+            25.38
+          ]
+        },
+        "v2_order_slot": {
+          "mean": 25.16,
+          "sd": 4.78,
+          "min": 18,
+          "max": 37,
+          "ci95_mc": [
+            23.28,
+            27.04
+          ]
+        }
+      },
+      "v1_ratio": 7.09,
+      "v2_ratio": 6.48,
+      "v1_pass": true,
+      "v2_pass": true
+    },
+    "741-779": {
+      "clusters": 83,
+      "swaps": 542051,
+      "observed_main": 244,
+      "controls": {
+        "v1_label_20": {
+          "mean": 18.28,
+          "sd": 3.58,
+          "min": 12,
+          "max": 26,
+          "ci95_mc": [
+            16.88,
+            19.68
+          ]
+        },
+        "v2_label_pool": {
+          "mean": 16.76,
+          "sd": 3.35,
+          "min": 11,
+          "max": 23,
+          "ci95_mc": [
+            15.45,
+            18.07
+          ]
+        },
+        "v1_order_cluster": {
+          "mean": 19.08,
+          "sd": 4.08,
+          "min": 13,
+          "max": 27,
+          "ci95_mc": [
+            17.48,
+            20.68
+          ]
+        },
+        "v2_order_slot": {
+          "mean": 38.08,
+          "sd": 4.92,
+          "min": 29,
+          "max": 48,
+          "ci95_mc": [
+            36.15,
+            40.01
+          ]
+        }
+      },
+      "v1_ratio": 12.79,
+      "v2_ratio": 6.41,
+      "v1_pass": true,
+      "v2_pass": true
+    },
+    "780-919": {
+      "clusters": 231,
+      "swaps": 1426145,
+      "observed_main": 65,
+      "controls": {
+        "v1_label_20": {
+          "mean": 4.44,
+          "sd": 2.29,
+          "min": 2,
+          "max": 12,
+          "ci95_mc": [
+            3.54,
+            5.34
+          ]
+        },
+        "v2_label_pool": {
+          "mean": 3.84,
+          "sd": 1.37,
+          "min": 1,
+          "max": 7,
+          "ci95_mc": [
+            3.3,
+            4.38
+          ]
+        },
+        "v1_order_cluster": {
+          "mean": 11.76,
+          "sd": 3.83,
+          "min": 5,
+          "max": 22,
+          "ci95_mc": [
+            10.26,
+            13.26
+          ]
+        },
+        "v2_order_slot": {
+          "mean": 10.16,
+          "sd": 2.84,
+          "min": 6,
+          "max": 17,
+          "ci95_mc": [
+            9.05,
+            11.27
+          ]
+        }
+      },
+      "v1_ratio": 5.53,
+      "v2_ratio": 6.4,
+      "v1_pass": true,
+      "v2_pass": true
+    },
+    "920-1072": {
+      "clusters": 232,
+      "swaps": 1480471,
+      "observed_main": 14,
+      "controls": {
+        "v1_label_20": {
+          "mean": 0.96,
+          "sd": 0.93,
+          "min": 0,
+          "max": 3,
+          "ci95_mc": [
+            0.59,
+            1.33
+          ]
+        },
+        "v2_label_pool": {
+          "mean": 1.12,
+          "sd": 0.88,
+          "min": 0,
+          "max": 3,
+          "ci95_mc": [
+            0.77,
+            1.47
+          ]
+        },
+        "v1_order_cluster": {
+          "mean": 13.4,
+          "sd": 3.37,
+          "min": 6,
+          "max": 21,
+          "ci95_mc": [
+            12.08,
+            14.72
+          ]
+        },
+        "v2_order_slot": {
+          "mean": 5.24,
+          "sd": 2.13,
+          "min": 1,
+          "max": 10,
+          "ci95_mc": [
+            4.41,
+            6.07
+          ]
+        }
+      },
+      "v1_ratio": 1.04,
+      "v2_ratio": 2.67,
+      "v1_pass": false,
+      "v2_pass": false
+    },
+    "all_546": {
+      "clusters": 546,
+      "swaps": 3448667,
+      "observed_main": 323,
+      "controls": {
+        "v1_label_20": {
+          "mean": 23.68,
+          "sd": 4.53,
+          "min": 16,
+          "max": 32,
+          "ci95_mc": [
+            21.91,
+            25.45
+          ]
+        },
+        "v2_label_pool": {
+          "mean": 21.72,
+          "sd": 3.71,
+          "min": 13,
+          "max": 28,
+          "ci95_mc": [
+            20.26,
+            23.18
+          ]
+        },
+        "v1_order_cluster": {
+          "mean": 44.24,
+          "sd": 6.91,
+          "min": 34,
+          "max": 57,
+          "ci95_mc": [
+            41.53,
+            46.95
+          ]
+        },
+        "v2_order_slot": {
+          "mean": 53.48,
+          "sd": 5.54,
+          "min": 42,
+          "max": 67,
+          "ci95_mc": [
+            51.31,
+            55.65
+          ]
+        }
+      },
+      "v1_ratio": 7.3,
+      "v2_ratio": 6.04,
+      "v1_pass": true,
+      "v2_pass": true
+    }
+  }
+}
