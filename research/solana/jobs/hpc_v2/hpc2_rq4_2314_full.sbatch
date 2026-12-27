@@ -12,13 +12,15 @@
 #SBATCH --output=/datastore/dungtrt/solmev_v2_hpc/logs/hpc2_%j.out
 #SBATCH --error=/datastore/dungtrt/solmev_v2_hpc/logs/hpc2_%j.err
 set -euo pipefail
-REPO=/home/dungtrt/solanamev/repo/research/solana
+OLD_REPO=/home/dungtrt/solanamev/repo/research/solana
+CODE=/datastore/dungtrt/solmev_v2_hpc/code
 PY=/datastore/dungtrt/zkfl-guard/venv/bin/python
 OUT=/datastore/dungtrt/solmev_v2_hpc
 mkdir -p "$OUT/logs"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=1
+export PYTHONPATH="$CODE:$OLD_REPO/fingerprint:${PYTHONPATH:-}"
 nvidia-smi || true
-$PY "$REPO/fingerprint/hpc_2_rq4_2314_full.py" \
+$PY "$CODE/hpc_2_rq4_2314_full.py" \
   --build /datastore/dungtrt/solanamev_early/m5_pooled/build \
   --seq /datastore/dungtrt/solanamev_early/m5_pooled/seq \
   --seeds 5 \

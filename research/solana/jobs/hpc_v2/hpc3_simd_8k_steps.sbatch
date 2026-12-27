@@ -9,11 +9,11 @@
 #SBATCH --output=/datastore/dungtrt/solmev_v2_hpc/logs/hpc3_%j.out
 #SBATCH --error=/datastore/dungtrt/solmev_v2_hpc/logs/hpc3_%j.err
 set -euo pipefail
-REPO=/home/dungtrt/solanamev/repo/research/solana
+CODE=/datastore/dungtrt/solmev_v2_hpc/code
 PY=/datastore/dungtrt/zkfl-guard/venv/bin/python
 OUT=/datastore/dungtrt/solmev_v2_hpc
 mkdir -p "$OUT/logs"
-$PY "$REPO/causal/hpc_3_simd_8k_steps.py" \
+$PY "$CODE/hpc_3_simd_8k_steps.py" \
   --turn-glob "/datastore/dungtrt/solmev_exp_20261215/rq2c_turn_*.csv" \
   --launch-dir /datastore/dungtrt/solmev_exp_20261215/rq2c \
   --out "$OUT/hpc3_simd_8k_steps.json"
