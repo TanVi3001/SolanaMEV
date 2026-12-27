@@ -27,6 +27,8 @@ htmlcov/
 **/*.tmp
 **/*.partial
 **/*.log
+!research/solana/validation/evidence/early-sample-20261215/m5_new_469188/out/dualB_*.log
+!research/solana/validation/evidence/early-sample-20261215/m5_pooled_469189/out/dualB_*.log
 **/*.out
 **/*.err
 /research/solana/data/raw/
