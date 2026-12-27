@@ -19,7 +19,9 @@ Under R2, all swaps on the pool in a batch are executed against the aggregate ne
 
 \section{CPU-Only Reproduction Guide}
 \label{app:repro}
-Every table and figure in this paper can be reproduced on a single workstation with eight CPU cores, 32~GB of RAM, and 200~GB of free disk space using Python~3.12, NumPy, Pandas, PyArrow, SciPy, scikit-learn (\path{HistGradientBoostingClassifier}), and PyTorch (CPU default; CUDA optional). All code versions, cluster lists, pre-registered analysis plans, and derived outputs are locked by SHA-256 manifests in the artifact release (to be published upon acceptance).
+Every table and figure in this paper can be reproduced on a single workstation with eight CPU cores, 32~GB of RAM, and 200~GB of free disk space using Python~3.12, NumPy, Pandas, PyArrow, SciPy, scikit-learn (\path{HistGradientBoostingClassifier}), and PyTorch (CPU default; CUDA optional). All code versions, cluster lists, pre-registered analysis plans, and derived outputs are locked by SHA-256 manifests in the public artifact repository (\url{https://github.com/TanVi3001/SolanaMEV}) and verified end-to-end by \path{scripts/verify_artifact.py}.
+
+\textbf{Pre-frozen vs.\ post-extraction scripts (\path{DEVIATIONS.md}):} The eight core RQ2 scripts (\path{rq2-prereg-20261213/CODE.sha256}) and 26 supplementary scripts (\path{rq-supplement-20261215/CODE.sha256}) were frozen before confirmatory outcomes were inspected. Operational deviations logged in \path{DEVIATIONS.md} comprise cluster fetch concurrency adjustments, a one-line \path{None}-safe venue sort fix in \path{replay/m6_reconstruct_strict.py}, keeping two zero-fee-reward early clusters (0.1\%) after QC, writing \path{causal/slot_time_fee_launch_analysis.py} post-extraction, and the unified RQ3 counterfactual-loss revision (\path{replay/m6_replay_v2.py}).
 
 \textbf{1) Manifest verification:} Verify the eight frozen RQ2 script digests in \path{CODE.sha256} and load the three non-overlapping 64-slot cluster manifests (546 exploratory, 2,000 early extension, and 10,000 pre-registered confirmatory clusters, seed 20261214).
 
