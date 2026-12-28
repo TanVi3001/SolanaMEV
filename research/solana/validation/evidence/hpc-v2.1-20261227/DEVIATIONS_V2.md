@@ -1,8 +1,8 @@
-# Post-Review Verification & Audit Scripts Log (`v2.1.2-tdsc`)
+# Post-Review Verification & Audit Scripts Log (`v2.1.3-tdsc`)
 
 This addendum complements the pre-frozen deviation logs in [`../rq2-prereg-20261213/DEVIATIONS.md`](../rq2-prereg-20261213/DEVIATIONS.md) and [`../early-sample-20261215/DEVIATIONS.md`](../early-sample-20261215/DEVIATIONS.md) without modifying any of the 34 pre-frozen `CODE.sha256` scripts.
 
-All 13 post-review scripts below are verified by `python scripts/verify_artifact.py` and match **Appendix B** of the IEEE TDSC manuscript verbatim:
+All 14 post-review scripts below are verified by `python scripts/verify_artifact.py` and match **Appendix B** of the IEEE TDSC manuscript verbatim:
 
 1. `replay/m6_replay_v2.py` — Unified counterfactual loss $d_{\mathrm{in}}(1 - q_1/q_0)$, causal multi-copy state-checking spam, unified 11-point strategy grid, 5k/50k lamport fees, and attacker-bootstrap CIs (`rq3_replay_v2_results.json`).
 2. `replay/m6_replay_v2_sensitivity.py` — R2 arrival-time perturbation sensitivity ($\pm 25/50\text{ ms}$, bursty $p=1.5$) and complete Scenario C causal spam (`rq3_v2_sensitivity.json`).
@@ -17,3 +17,4 @@ All 13 post-review scripts below are verified by `python scripts/verify_artifact
 11. `fingerprint/m5v2_wave3_audit.py` — Exploratory 546-cluster nested CV, 5-fold fee ablation, and external baseline prototype (`wave3-v2-20261227/rq4_wave3_v2_audit.json`).
 12. `fingerprint/hpc_2_fast_split.py` — Full-scale 2,314-cluster (330 unseen attacker wallets) strict 5-fold nested wallet-disjoint CV, 5-fold fee ablation, Zheng et al. [10] RF/GBDT, and SandWatch GNN [19] (`hpc2_rq4_2314_full.json`).
 13. `fingerprint/rq4_samescale_wallet_ci_audit.py` — Same-scale AUPRC audit (raw, within-set rank-norm, within-set softmax) and 1,000-draw 330-wallet-clustered bootstrap CIs & paired two-sided $p$-values (`rq4_samescale_wallet_ci_audit.json`).
+14. `validation/hpc_5_nonwsol_fee_audit.py` — Cross-asset SOL-equivalent network-fee deduction audit across all 102 non-WSOL main-class cases on 12,546 clusters plus 21 Tier A cases (`hpc5_nonwsol_fee_audit.json`, `tiera_nonwsol_fee_audit.json`; 102/102 = 100.0% survive, 0 dropped).

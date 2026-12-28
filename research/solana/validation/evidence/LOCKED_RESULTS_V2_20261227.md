@@ -1,4 +1,4 @@
-# SolMEV — Locked Revision `v2.1.2-tdsc` Empirical Summary (2026-12-28)
+# SolMEV — Locked Revision `v2.1.3-tdsc` Empirical Summary (2026-12-28)
 
 This manifest locks all full-scale post-review empirical audits and revisions (`REV-01` through `REV-12`) alongside the pre-frozen v1 evidence (`CODE.sha256` 34/34 intact; `LOCKED_RESULTS_ALL_RQS_20261219.md` preserved as the pre-review baseline). Every number below matches **Tables V–XI** and **Figures 1–3** of [`paper/`](../../../paper/) verbatim.
 
@@ -36,8 +36,8 @@ This manifest locks all full-scale post-review empirical audits and revisions (`
     - Early ext. 741–779 (`436` cl., `2.72M` swaps): `820` obs vs. `62.8` label / `143.0` order = **`5.73×`** (Pass)
     - Early ext. 780–919 (`1,564` cl., `10.35M` swaps): `544` obs vs. `35.4` label / `93.9` order = **`5.79×`** (Pass)
     - Confirmatory 940–963 / 964–999 / 1000–1039 / 1040–1084 (`10,000` cl., `67.92M` raw / `50.93M` interior swaps): `111 / 132 / 279 / 234` obs = **`3.97× / 3.26× / 3.19× / 3.59×`** (all Fail; `3.42×` pooled)
-    - Tier A slice (`39†` long multi-thousand-slot boundary ranges, `20.61M` swaps): `395` obs vs. `23.0` label / `187.0` order (frozen 3-draw audit) = **`2.11×`** (Fail)
-  - Non-WSOL entry asset share: `11/323` (`3.41%`) expl., `32/1,364` (`2.35%`) early, `59/756` (`7.80%`) confirm; single-swap legs = **`99.1%`**.
+    - Tier A slice (`39†` long multi-thousand-slot boundary ranges, `20.61M` swaps; `tiera_rq1_controls_25draw.json`): `395` obs vs. `18.7` label / `115.1` order (same 25-draw audit, 95% MC CI `111.0–119.2`) = **`3.43×`** (Fail)
+  - Non-WSOL entry asset share & SOL-equivalent fee-deduction audit (`hpc5_nonwsol_fee_audit.json`, `tiera_nonwsol_fee_audit.json`): `11/323` (`3.41%`) expl., `32/1,364` (`2.35%`) early, `59/756` (`7.80%`) confirm (`102/102` priced, **`102/102 = 100.0%` survive** with strictly positive net profit after conservative SOL fee deduction, min profit/fee `3.17×`, median `267.4×`, `0` dropped; plus `20/20` priced Tier A cases survive out of 21); single-swap legs = **`99.1%`**.
 - **RQ2 BAM, Historical Vote-Account Resolution, Staggered DiD & Assumption 1 (`rq2_confirm_v2_audit.json`, `rq2_sa_fig3_ci_v2.json`, `rq2_historical_bam_audit.json`, `hpc4_assump1_migration.json`, Table VII & Fig. 3):**
   - Pre-registered primary FE Poisson (`103,066` known-BAM turns, `851` leaders, `216` active, `645` cases, `43.97M` swaps): **`-8.5%`** (`[-36.1%, +31.0%]`, $p = 0.626$; 999-boot `[-39.0%, +27.2%]`; 4-lead pre-trend $p = 0.730$).
   - Pre-registered sensitivities: `Unknown = 0` **`-8.8%`** ($p = 0.596$); `Pooled + expl.` **`-12.4%`** ($p = 0.385$); `All strict tiers` **`+5.3%`** (`[+1.3%, +9.4%]`, $p = 0.009$, `135,594` cases).

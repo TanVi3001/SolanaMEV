@@ -1,8 +1,8 @@
-# Response to Peer-Review Report (`v1.0.0-tdsc` → `v2.1.2-tdsc`)
+# Response to Peer-Review Report (`v1.0.0-tdsc` → `v2.1.3-tdsc`)
 
 **Manuscript:** *Slot by Slot: Empirical and Causal Measurement of MEV on Solana Across BAM, 200 ms Slots, and Alpenglow, With Counterfactual Replay of Mitigations*  
 **Target Venue:** IEEE Transactions on Dependable and Secure Computing (IEEE TDSC)  
-**Artifact Tag:** `v2.1.2-tdsc` (`https://github.com/TanVi3001/SolanaMEV`, verified 100% PASS on clean clone via `python scripts/verify_artifact.py`)  
+**Artifact Tag:** `v2.1.3-tdsc` (`https://github.com/TanVi3001/SolanaMEV`, verified 100% PASS on clean clone via `python scripts/verify_artifact.py`)  
 
 We thank the reviewer for an extraordinarily thorough, code-audited evaluation. Every single methodological, empirical, statistical, citation, and artifact concern has been addressed **at full production dataset scale** (`12,546` clusters for RQ1, `10,000` / `8,000` / `12,000` clusters for RQ2, `1,265` rebuilt SOL cases for RQ3, and `2,314` clusters / `330` unseen attacker wallets for RQ4), while preserving all 34/34 pre-frozen `CODE.sha256` scripts untouched. Below is our point-by-point summary mapping `REV-01` through `REV-12` to exact locked evidence files and manuscript updates.
 
@@ -21,7 +21,7 @@ We thank the reviewer for an extraordinarily thorough, code-audited evaluation. 
 - Added **R2 arrival-time perturbation sensitivity** ($\pm 25\text{ ms}$, $\pm 50\text{ ms}$, front-loaded bursty $p=1.5$): R2 50–200 ms shifts by only `0.6–3.2 pp` and 400-ms FBA is strictly invariant (`39.0%`). Added 10× fee sensitivity (`50,000` lamports/copy, shift ≤ `1.2 pp`) and explicitly noted CU/write-lock contention in Discussion (`07_discussion.tex`).
 
 ### REV-03: 100% Clean-Clone Artifact Verification & `DEVIATIONS.md` Disclosure
-- **Resolution & Evidence:** Restored the four `dualB_{hard,std}.log` files, normalized all text manifests to LF, registered `hpc-v2.1-20261227/SHA256SUMS` and all v2/HPC scripts in [`scripts/verify_artifact.py`](../scripts/verify_artifact.py), harmonized public URL wording, and documented all operational deviations (`DEVIATIONS.md`) in Appendix B. Clean `git clone --branch v2.1.2-tdsc` passes `python scripts/verify_artifact.py` with **0 failures**.
+- **Resolution & Evidence:** Restored the four `dualB_{hard,std}.log` files, normalized all text manifests to LF, registered `hpc-v2.1-20261227/SHA256SUMS` and all v2/HPC scripts in [`scripts/verify_artifact.py`](../scripts/verify_artifact.py), harmonized public URL wording, and documented all operational deviations (`DEVIATIONS.md`) in Appendix B. Clean `git clone --branch v2.1.3-tdsc` passes `python scripts/verify_artifact.py` with **0 failures**.
 
 ---
 
@@ -29,8 +29,8 @@ We thank the reviewer for an extraordinarily thorough, code-audited evaluation. 
 
 ### REV-04: Full 12,546-Cluster 25-Draw True Within-Slot / Full-Pool Controls, Lemma 1 & Liu et al. [8] Audit (RQ1)
 - **Resolution & Evidence:** Ran **25 draws of full-pool label permutation + true within-slot order permutation across ALL 12,546 clusters** ([`validation/hpc_1_rq1_controls_full.py`](../research/solana/validation/hpc_1_rq1_controls_full.py) → [`hpc-v2.1-20261227/hpc1_rq1_controls_full.json`](../research/solana/validation/evidence/hpc-v2.1-20261227/hpc1_rq1_controls_full.json)).
-- **Updated Table VI (`tab:detect`):** Added `Clusters` and `Swaps (M)` columns and replaced all counts with 25-draw true controls: **100% of Pass/Fail verdicts remain invariant** (`Expl. dev` `5.64×`, `Expl. holdout` `6.08×`, `Early 741–779` `5.73×`, **`Early 780–919` `5.79×`** Pass; all four `Confirmatory` bands Fail at `3.19×–3.97×`; `Tier A` `20.61M` swaps Fails at `2.11×`).
-- Quantified non-WSOL entry assets across all three samples (`11/323` = `3.41%` expl., `32/1,364` = `2.35%` early, `59/756` = `7.80%` confirm) and single-swap leg share (`99.1%`).
+- **Updated Table VI (`tab:detect`):** Added `Clusters` and `Swaps (M)` columns and replaced all counts—including the separate **Tier A slice (`39†` ranges, `20.61M` swaps)**—with 25-draw true controls (`hpc1_rq1_controls_full.json` & `tiera_rq1_controls_25draw.json`): **100% of Pass/Fail verdicts remain invariant** (`Expl. dev` `5.64×`, `Expl. holdout` `6.08×`, `Early 741–779` `5.73×`, **`Early 780–919` `5.79×`** Pass; all four `Confirmatory` bands Fail at `3.19×–3.97×`; `Tier A` Fails at **`3.43×`** with `18.7` label / `115.1` order controls).
+- Quantified and audited **100% of non-WSOL entry-asset cases** across all samples (`11/323` = `3.41%` expl., `32/1,364` = `2.35%` early, `59/756` = `7.80%` confirm; `hpc_5_nonwsol_fee_audit.py` → `hpc5_nonwsol_fee_audit.json` & `tiera_nonwsol_fee_audit.json`): converting profit to lamports via same-slot/same-cluster WSOL swaps confirms **`102/102` (`100.0%`)** survive with strictly positive net profit after conservative SOL fee deduction (min profit/fee `3.17×`, median `267.4×`, `0` dropped; plus `20/20` priced Tier A non-WSOL cases survive), while single-swap legs represent `99.1%`.
 - Tightened Lemma 1 strictly to same-slot sandwiches, aligned Algorithm 1 with code, audited multi-wallet heuristics comparable to Heimbach et al. [7], and added an empirical **Early-vs.-Late migration + Liu et al. [8] audit across 12,000 clusters / 60.74M interior swaps** ([`causal/hpc_4_assump1_migration.py`](../research/solana/causal/hpc_4_assump1_migration.py) → `hpc4_assump1_migration.json`): separate fee-payer share surges **4.5×–6×** (`1.08%–1.46%` → `4.66%–6.57%`), multi-leg CPI hits `28.69%`, Liu-style signer-changing brackets jump from `0.00` to `0.86–0.87 / 10^5` swaps (`235` patterns), and wide 2-slot multi-split patterns rise from `1.80–3.23` to `9.26–11.56 / 10^5` swaps.
 
 ### REV-05 & REV-06: Expanded Assumption 1 Balance, 99.2% Historical BAM Resolution, Sun–Abraham IW, CS-DiD, Rambachan–Roth & Full-Horizon Fig. 3 (RQ2)
@@ -59,4 +59,4 @@ We thank the reviewer for an extraordinarily thorough, code-audited evaluation. 
 ### REV-10, REV-11 & REV-12
 - **Appendix B & Table V:** Enumerated all **32 window, 34 sequence, and 18 pool-context feature column names**, explained 8 vs 9 DEX-product indicators, documented full RF/GNN/Transformer/GBDT hyperparameters, mapped steps 3–6 to both frozen and v2/HPC scripts, and added full v2/HPC measured compute runtimes to Table V.
 - **References:** 32/32 verified real references in strict IEEE first-appearance order, including Canidio & Fritsch (AFT 2023), Zheng et al. (`arXiv:2504.18055`), Liu et al. (`arXiv:2612.13805`), and empirical application of both Callaway–Sant'Anna [27], Sun–Abraham [28], and Rambachan–Roth [30].
-- **Figures & Sync:** Updated **Fig. 1**, **Fig. 2**, and **Fig. 3** (95% bootstrap CI band), compiled cleanly on Overleaf (0 Errors, 0 Warnings, 0 Overfull `\hbox`), tagged **`v2.1.2-tdsc`** on GitHub (clean-clone `verify_artifact.py` 100% PASS), archived to Google Drive, and closed 12/12 Notion items.
+- **Figures & Sync:** Updated **Fig. 1**, **Fig. 2**, and **Fig. 3** (95% bootstrap CI band), compiled cleanly on Overleaf (0 Errors, 0 Warnings, 0 Overfull `\hbox`), tagged **`v2.1.3-tdsc`** on GitHub (clean-clone `verify_artifact.py` 100% PASS), archived to Google Drive, and closed 12/12 Notion items.

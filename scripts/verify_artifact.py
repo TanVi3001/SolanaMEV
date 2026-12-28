@@ -38,6 +38,7 @@ APPENDIX_B_SCRIPTS = [
     "fingerprint/m5v2_dual_train.py",
     "validation/rq1_controls_v2.py",
     "validation/hpc_1_rq1_controls_full.py",
+    "validation/hpc_5_nonwsol_fee_audit.py",
     "causal/rq2_confirm_v2_audit.py",
     "causal/rq2_local_sa_fig3_v2.py",
     "causal/rq2_simd_v2_audit.py",

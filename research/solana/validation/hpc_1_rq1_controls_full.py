@@ -35,36 +35,55 @@ import m3_09_strict_round_trip as m  # noqa: E402
 
 
 def load_parquet_cluster(path: Path):
-    tbl = pq.read_table(path)
+    schema = pq.read_schema(path)
+    want = [
+        "slot", "tx_index", "signature", "fee_payer", "trader", "pool",
+        "token_in", "amount_in", "token_out", "amount_out", "fee_lamports", "n_legs",
+    ]
+    proto_name = "product" if "product" in schema.names else ("protocol" if "protocol" in schema.names else None)
+    if proto_name:
+        want.append(proto_name)
+    tbl = pq.read_table(path, columns=want)
     n = tbl.num_rows
     if n == 0:
         return None, 0, 0, {}
-    cols = tbl.to_pydict()
-    slots = cols["slot"]
-    min_s, max_s = min(slots), max(slots)
-    lo, hi = min_s + 8, max_s - 8
     md = tbl.schema.metadata or {}
     if b"epoch" in md:
         epoch = int(md[b"epoch"].decode())
     else:
         epoch = int(path.name.split("_")[0])
+    c_slot = tbl["slot"].to_pylist()
+    c_txi = tbl["tx_index"].to_pylist()
+    c_sig = tbl["signature"].to_pylist()
+    c_pay = tbl["fee_payer"].to_pylist()
+    c_trd = tbl["trader"].to_pylist()
+    c_pool = tbl["pool"].to_pylist()
+    c_tin = tbl["token_in"].to_pylist()
+    c_ain = tbl["amount_in"].to_pylist()
+    c_tout = tbl["token_out"].to_pylist()
+    c_aout = tbl["amount_out"].to_pylist()
+    c_fee = tbl["fee_lamports"].to_pylist()
+    c_nlegs = tbl["n_legs"].to_pylist()
+    c_proto = tbl[proto_name].to_pylist() if proto_name else [""] * n
+    del tbl
+    min_s, max_s = min(c_slot), max(c_slot)
+    lo, hi = min_s + 8, max_s - 8
     pools = C.defaultdict(list)
-    proto_col = cols.get("product") or cols.get("protocol") or [""] * n
     for i in range(n):
         ev = m.Ev(
-            int(cols["slot"][i]),
-            int(cols["tx_index"][i]),
-            str(cols["signature"][i]),
-            str(cols["fee_payer"][i] or ""),
-            str(cols["trader"][i] or ""),
-            str(cols["pool"][i]),
-            str(cols["token_in"][i]),
-            int(cols["amount_in"][i]),
-            str(cols["token_out"][i]),
-            int(cols["amount_out"][i]),
-            int(cols["fee_lamports"][i]),
-            int(cols["n_legs"][i]),
-            str(proto_col[i] or ""),
+            int(c_slot[i]),
+            int(c_txi[i]),
+            str(c_sig[i]),
+            str(c_pay[i] or ""),
+            str(c_trd[i] or ""),
+            str(c_pool[i]),
+            str(c_tin[i]),
+            int(c_ain[i]),
+            str(c_tout[i]),
+            int(c_aout[i]),
+            int(c_fee[i]),
+            int(c_nlegs[i]),
+            str(c_proto[i] or ""),
         )
         pools[ev.pool].append(ev)
     for p in pools:
@@ -219,8 +238,10 @@ def main() -> int:
     print(f"[HPC-1] Starting {len(jobs)} clusters | REPS={a.reps} | workers={a.workers}", flush=True)
     agg = {}
     done = 0
+    cs = 1 if len(jobs) < 100 else 8
+    step = 5 if len(jobs) < 100 else 500
     with cf.ProcessPoolExecutor(max_workers=a.workers) as ex:
-        for res in ex.map(process_one, jobs, chunksize=8):
+        for res in ex.map(process_one, jobs, chunksize=cs):
             done += 1
             if res is None:
                 continue
@@ -245,7 +266,7 @@ def main() -> int:
                 for k in range(a.reps):
                     st["lbl"][k] += res["ctrl_lbl"][k]
                     st["ord"][k] += res["ctrl_ord"][k]
-            if done % 500 == 0 or done == len(jobs):
+            if done % step == 0 or done == len(jobs):
                 print(f"  progress {done}/{len(jobs)} ({time.time() - t0:.1f}s)", flush=True)
 
     out_groups = {}
