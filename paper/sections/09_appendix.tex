@@ -20,6 +20,7 @@ Under R2, all swaps on the pool in a batch are executed against the aggregate ne
 \section{CPU-Only Reproduction Guide}
 \label{app:repro}
 \begingroup
+\small
 \def\UrlFont{\ttfamily\footnotesize}
 \emergencystretch=1.5em
 Every table and figure in this paper can be reproduced on a single workstation with eight CPU cores, 32~GB of RAM, and 200~GB of free disk space using Python~3.12, NumPy, Pandas, PyArrow, SciPy, scikit-learn (\path{HistGradientBoostingClassifier}), and PyTorch (CPU default; CUDA optional). All code versions, cluster lists, pre-registered analysis plans, and derived outputs are locked by SHA-256 manifests in the public artifact repository (\url{https://github.com/TanVi3001/SolanaMEV}) and verified end-to-end by \path{scripts/verify_artifact.py}.
