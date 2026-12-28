@@ -11,6 +11,7 @@
 
 from __future__ import annotations
 
+import argparse
 import collections as C
 import json
 import math
@@ -379,9 +380,13 @@ def eval_scenario_c_spam_and_r3(R_cases: list, T: dict, LIM: dict) -> dict:
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description="RQ3 R2 FBA arrival-time perturbation and complete Scenario C causal spam sensitivity audit.")
+    ap.add_argument("--evidence-dir", type=Path, default=REPO / "research/solana/validation/evidence/early-sample-20261215/analysis_469857", help="Directory containing rebuilt.jsonl, timing_leaders.json, limits.json")
+    ap.add_argument("--out", type=Path, default=REPO / "research/solana/validation/evidence/rq3-v2-20261227/rq3_v2_sensitivity.json", help="Output JSON path")
+    args = ap.parse_args()
     t0 = time.time()
-    ev = REPO / "research/solana/validation/evidence/early-sample-20261215/analysis_469857"
-    out_path = REPO / "research/solana/validation/evidence/rq3-v2-20261227/rq3_v2_sensitivity.json"
+    ev = args.evidence_dir
+    out_path = args.out
 
     R_cases = [json.loads(ln) for ln in (ev / "rebuilt.jsonl").open(encoding="utf-8") if ln.strip()]
     R_cases = [r for r in R_cases if r["status"] == "ok" and r["asset"] == v2.WSOL]

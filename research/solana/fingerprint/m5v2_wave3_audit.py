@@ -14,6 +14,7 @@
 """
 from __future__ import annotations
 
+import argparse
 import gc
 import json
 import os
@@ -49,10 +50,11 @@ from m5v2_eval_baselines import META, RT, boot, fit_gbdt, set_metrics  # noqa: E
 DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 torch.set_num_threads(4)
 
-DATA_DIR = Path(r"E:\BlockChain\NCKH_BlockChain\research\solana\data\derived\m5_v2")
+REPO = Path(__file__).resolve().parents[3]
+DATA_DIR = REPO / "research/solana/data/derived/m5_v2"
 BUILD_DIR = DATA_DIR / "build_v1"
 SEQ_DIR = DATA_DIR / "seq_v1"
-OUT_DIR = Path(r"E:\BlockChain\NCKH_BlockChain\research\solana\validation\evidence\wave3-v2-20261227")
+OUT_DIR = REPO / "research/solana/validation/evidence/wave3-v2-20261227"
 
 
 FAST_EPOCH_GRID = [10, 20, 30, 45]
@@ -512,6 +514,16 @@ def run_otherbot_highfee_audit(t0: float) -> dict:
 
 
 def main() -> int:
+    global DATA_DIR, BUILD_DIR, SEQ_DIR, OUT_DIR
+    ap = argparse.ArgumentParser(description="Wave 3 RQ4 nested-CV, fee-ablation, and external-baseline audit on 546 exploratory clusters.")
+    ap.add_argument("--data-dir", type=Path, default=DATA_DIR, help="Path to derived m5_v2 directory containing build_v1/ and seq_v1/")
+    ap.add_argument("--out-dir", type=Path, default=OUT_DIR, help="Output directory for rq4_wave3_v2_audit.json")
+    args = ap.parse_args()
+    DATA_DIR = args.data_dir
+    BUILD_DIR = DATA_DIR / "build_v1"
+    SEQ_DIR = DATA_DIR / "seq_v1"
+    OUT_DIR = args.out_dir
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     print(f"Device: {DEV}", flush=True)
     M_std = pd.read_parquet(SEQ_DIR / "sets_std.parquet")

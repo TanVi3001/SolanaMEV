@@ -4,6 +4,7 @@
   - Colorblind-safe Okabe-Ito palette (#0072B2 solid blue vs. #FDE3CE pastel orange + #D55E00 '///' hatch)
   - Full zero-anchored x/y axes with explicit units and clear 95% CIs
 """
+import argparse
 import json
 import math
 from pathlib import Path
@@ -13,13 +14,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = Path(r"E:\BlockChain\NCKH_BlockChain\research\solana")
-OUT_PAPER_FIGS = Path(r"E:\BlockChain\NCKH_BlockChain\paper\figures")
-OUT_FIGS = Path(r"E:\BlockChain\Slot_by_Slot__Solana_MEV_extracted\figures")
-OUT_PREVIEW = Path(r"E:\claude-tmp\charts_preview_20261219")
-OUT_PREVIEW.mkdir(parents=True, exist_ok=True)
-OUT_PAPER_FIGS.mkdir(parents=True, exist_ok=True)
-OUT_FIGS.mkdir(parents=True, exist_ok=True)
+ROOT = Path(__file__).resolve().parent
+REPO = ROOT.parent.parent
+OUT_PAPER_FIGS = REPO / "paper" / "figures"
+OUT_FIGS = OUT_PAPER_FIGS
+OUT_PREVIEW = None
 
 # Okabe-Ito colorblind-safe high-contrast palette (B&W safe via solid vs. pastel+hatch)
 BLUE = "#0072B2"
@@ -107,11 +106,16 @@ def render_fig3_bam():
     ax.legend(loc="lower center", bbox_to_anchor=(0.49, 1.00), ncol=2, frameon=False,
               fontsize=6.4, handlelength=1.45, columnspacing=0.9, labelspacing=0.25, handletextpad=0.35)
     fig.tight_layout(pad=0.35)
+    OUT_PAPER_FIGS.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT_PAPER_FIGS / "fig3_rq2_bam.pdf")
-    fig.savefig(OUT_FIGS / "fig3_rq2_bam.pdf")
-    fig.savefig(OUT_PREVIEW / "fig3_rq2_bam.png", dpi=300)
+    if OUT_FIGS is not None and OUT_FIGS != OUT_PAPER_FIGS:
+        OUT_FIGS.mkdir(parents=True, exist_ok=True)
+        fig.savefig(OUT_FIGS / "fig3_rq2_bam.pdf")
+    if OUT_PREVIEW is not None:
+        OUT_PREVIEW.mkdir(parents=True, exist_ok=True)
+        fig.savefig(OUT_PREVIEW / "fig3_rq2_bam.png", dpi=300)
     plt.close(fig)
-    print("OK fig3_rq2_bam.pdf (full horizon -144..+125 with 95% bootstrap CI band)")
+    print(f"OK {OUT_PAPER_FIGS / 'fig3_rq2_bam.pdf'} (full horizon -144..+125 with 95% bootstrap CI band)")
 
 def render_fig4_slot_time():
     """Fig. 4: Grouped vertical bar chart for SIMD-0525 50-ms steps vs. Alpenglow (pp, 95% CI)."""
@@ -161,8 +165,12 @@ def render_fig4_slot_time():
     ax.legend(loc="lower center", frameon=False, ncol=2,
               bbox_to_anchor=(0.48, 1.02), handlelength=1.4, columnspacing=0.9)
     fig.tight_layout(pad=0.4)
-    fig.savefig(OUT_FIGS / "fig4_slot_time.pdf")
-    fig.savefig(OUT_PREVIEW / "fig4_slot_time.png", dpi=300)
+    if OUT_FIGS is not None:
+        OUT_FIGS.mkdir(parents=True, exist_ok=True)
+        fig.savefig(OUT_FIGS / "fig4_slot_time.pdf")
+    if OUT_PREVIEW is not None:
+        OUT_PREVIEW.mkdir(parents=True, exist_ok=True)
+        fig.savefig(OUT_PREVIEW / "fig4_slot_time.png", dpi=300)
     plt.close(fig)
     print("OK fig4_slot_time.pdf")
 
@@ -223,8 +231,12 @@ def render_fig5_replay():
     ax.legend(loc="lower center", bbox_to_anchor=(0.48, 1.02), ncol=2, frameon=False,
               handlelength=1.4, columnspacing=0.9)
     fig.tight_layout(pad=0.4)
-    fig.savefig(OUT_FIGS / "fig5_replay.pdf")
-    fig.savefig(OUT_PREVIEW / "fig5_replay.png", dpi=300)
+    if OUT_FIGS is not None:
+        OUT_FIGS.mkdir(parents=True, exist_ok=True)
+        fig.savefig(OUT_FIGS / "fig5_replay.pdf")
+    if OUT_PREVIEW is not None:
+        OUT_PREVIEW.mkdir(parents=True, exist_ok=True)
+        fig.savefig(OUT_PREVIEW / "fig5_replay.png", dpi=300)
     plt.close(fig)
     print("OK fig5_replay.pdf")
 
@@ -283,14 +295,33 @@ def render_fig6_fingerprint():
     ax.legend(handles=[b1, b2, l1, l2], loc="lower center", bbox_to_anchor=(0.48, 1.02),
               ncol=2, frameon=False, fontsize=7.1, handlelength=1.5, columnspacing=0.85, labelspacing=0.35)
     fig.tight_layout(pad=0.4)
-    fig.savefig(OUT_FIGS / "fig6_fingerprint.pdf")
-    fig.savefig(OUT_PREVIEW / "fig6_fingerprint.png", dpi=300)
+    if OUT_FIGS is not None:
+        OUT_FIGS.mkdir(parents=True, exist_ok=True)
+        fig.savefig(OUT_FIGS / "fig6_fingerprint.pdf")
+    if OUT_PREVIEW is not None:
+        OUT_PREVIEW.mkdir(parents=True, exist_ok=True)
+        fig.savefig(OUT_PREVIEW / "fig6_fingerprint.png", dpi=300)
     plt.close(fig)
     print("OK fig6_fingerprint.pdf")
 
-if __name__ == "__main__":
+
+def main() -> int:
+    global OUT_PAPER_FIGS, OUT_FIGS, OUT_PREVIEW
+    ap = argparse.ArgumentParser(description="Regenerate Figure 3 (and optional auxiliary charts) from locked JSON evidence.")
+    ap.add_argument("--out-dir", type=Path, default=REPO / "paper" / "figures", help="Output directory for fig3_rq2_bam.pdf (default: paper/figures)")
+    ap.add_argument("--all-charts", action="store_true", help="Also render optional auxiliary charts (fig4..fig6)")
+    ap.add_argument("--preview-dir", type=Path, default=None, help="Optional directory to also export 300-DPI PNG previews")
+    args = ap.parse_args()
+    OUT_PAPER_FIGS = args.out_dir
+    OUT_FIGS = args.out_dir
+    OUT_PREVIEW = args.preview_dir
     render_fig3_bam()
-    render_fig4_slot_time()
-    render_fig5_replay()
-    render_fig6_fingerprint()
-    print("ALL 4 CRISP ARIAL CHARTS RENDERED.")
+    if args.all_charts:
+        render_fig4_slot_time()
+        render_fig5_replay()
+        render_fig6_fingerprint()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

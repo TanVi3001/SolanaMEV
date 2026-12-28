@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import argparse
 import collections as C
 import json
 import random
@@ -113,10 +114,22 @@ def compute_cs_and_sa(rows: list, first_bam: dict, baseline_mode: str = "pre24_m
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description="Compute Sun-Abraham IW & Callaway-Sant'Anna 95% bootstrap CIs for Fig. 3.")
+    ap.add_argument("--panel", type=Path, default=REPO / "research/solana/data/rq2c/panel_confirm.csv", help="Path to confirmatory turn panel CSV (panel_confirm.csv)")
+    ap.add_argument("--bam", type=Path, default=REPO / "research/solana/data/rq2c/leader_epoch_bam_rq2c.csv.gz", help="Path to leader_epoch_bam_rq2c.csv.gz")
+    ap.add_argument("--out", type=Path, default=REPO / "research/solana/validation/evidence/wave2-v2-20261227/rq2_sa_fig3_ci_v2.json", help="Output JSON path")
+    ap.add_argument("--n-boot", type=int, default=999, help="Validator-clustered bootstrap replicates (default: 999)")
+    args = ap.parse_args()
+
     t0 = time.time()
-    panel_path = Path(r"E:\claude-tmp\wave2_data\panel_confirm.csv")
-    bam_path = Path(r"E:\claude-tmp\wave2_data\leader_epoch_bam_rq2c.csv.gz")
-    out_path = REPO / "research/solana/validation/evidence/wave2-v2-20261227/rq2_sa_fig3_ci_v2.json"
+    panel_path = args.panel
+    bam_path = args.bam
+    out_path = args.out
+    if not panel_path.exists() or not bam_path.exists():
+        raise FileNotFoundError(
+            f"Missing confirmatory panel inputs ({panel_path}, {bam_path}). "
+            "Pass --panel and --bam pointing to panel_confirm.csv and leader_epoch_bam_rq2c.csv.gz."
+        )
 
     st, b0, first_bam = rq2.load_bam(str(bam_path))
     rows, _ = rq2.build([str(panel_path)], st, b0)
@@ -125,7 +138,7 @@ def main() -> int:
         by_leader[row[0]].append(row)
     leaders = sorted(by_leader.keys())
 
-    N_BOOT = 999
+    N_BOOT = args.n_boot
     res = {"n_boot": N_BOOT, "leaders": len(leaders), "turns": len(rows), "modes": {}}
 
     for mode in ("pre24_mean", "canonical_g_minus_1"):

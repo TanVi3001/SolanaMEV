@@ -261,6 +261,9 @@ def audit_simd_separate_steps() -> dict:
 
 
 def main() -> None:
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
+        print("Usage: python rq2_simd_v2_audit.py <out.json>")
+        raise SystemExit(0 if len(sys.argv) >= 2 else 1)
     t0 = time.time()
     out_path = Path(sys.argv[1])
     out_path.parent.mkdir(parents=True, exist_ok=True)
