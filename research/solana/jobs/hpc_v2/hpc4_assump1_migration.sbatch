@@ -3,9 +3,9 @@
 #SBATCH --account=uit
 #SBATCH --partition=normal
 #SBATCH --qos=mig2-35
-#SBATCH --cpus-per-task=16
-#SBATCH --mem=64G
-#SBATCH --time=06:00:00
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=28G
+#SBATCH --time=04:00:00
 #SBATCH --output=/datastore/dungtrt/solmev_v2_hpc/logs/hpc4_%j.out
 #SBATCH --error=/datastore/dungtrt/solmev_v2_hpc/logs/hpc4_%j.err
 set -euo pipefail

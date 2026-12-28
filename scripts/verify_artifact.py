@@ -36,6 +36,18 @@ APPENDIX_B_SCRIPTS = [
     "fingerprint/m5v2_seq_extract.py",
     "fingerprint/m5v2_static_f.py",
     "fingerprint/m5v2_dual_train.py",
+    "validation/rq1_controls_v2.py",
+    "validation/hpc_1_rq1_controls_full.py",
+    "causal/rq2_confirm_v2_audit.py",
+    "causal/rq2_local_sa_fig3_v2.py",
+    "causal/rq2_simd_v2_audit.py",
+    "causal/rq2_historical_bam_audit.py",
+    "causal/hpc_3_simd_8k_steps.py",
+    "causal/hpc_4_assump1_migration.py",
+    "replay/m6_replay_v2.py",
+    "replay/m6_replay_v2_sensitivity.py",
+    "fingerprint/m5v2_wave3_audit.py",
+    "fingerprint/hpc_2_fast_split.py",
     "plot_all_final_charts_20261219.py",
 ]
 
@@ -126,7 +138,7 @@ def main() -> int:
         status = "PASS" if fail == 0 else "FAIL"
         print(f"  [{status}] {sub}/SHA256SUMS: {ok} OK, {fail} FAIL")
         total_fail += fail
-    for sub in ["rq3-v2-20261227", "wave2-v2-20261227", "wave3-v2-20261227"]:
+    for sub in ["rq3-v2-20261227", "wave2-v2-20261227", "wave3-v2-20261227", "hpc-v2.1-20261227"]:
         subdir = EVIDENCE_DIR / sub
         ok, fail = verify_manifest(subdir / "SHA256SUMS", subdir)
         status = "PASS" if fail == 0 else "FAIL"

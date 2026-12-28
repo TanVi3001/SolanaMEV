@@ -53,7 +53,6 @@ DATA_DIR = Path(r"E:\BlockChain\NCKH_BlockChain\research\solana\data\derived\m5_
 BUILD_DIR = DATA_DIR / "build_v1"
 SEQ_DIR = DATA_DIR / "seq_v1"
 OUT_DIR = Path(r"E:\BlockChain\NCKH_BlockChain\research\solana\validation\evidence\wave3-v2-20261227")
-OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 FAST_EPOCH_GRID = [10, 20, 30, 45]

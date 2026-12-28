@@ -1,0 +1,587 @@
+{
+  "version": "hpc1-rq1-controls-v2",
+  "reps": 25,
+  "total_clusters": 12546,
+  "runtime_s": 4000.2,
+  "groups": {
+    "confirm_1000-1039": {
+      "clusters": 2644,
+      "swaps": 20296867,
+      "observed_main": 279,
+      "observed_all_tiers": {
+        "span_5_8": 31142,
+        "span_2_4": 14623,
+        "span_1": 3369,
+        "same_slot_distant": 1126,
+        "same_slot_adjacent": 279
+      },
+      "main_class_run_grouping": {
+        "multi_swap_run": 1,
+        "single_swap_leg": 278
+      },
+      "main_class_entry_asset": {
+        "non_WSOL": 22,
+        "WSOL": 257
+      },
+      "v2_label_fullpool": {
+        "mean": 18.36,
+        "sd": 4.08,
+        "min": 11,
+        "max": 26,
+        "ci95_mc": [
+          16.76,
+          19.96
+        ]
+      },
+      "v2_order_within_slot": {
+        "mean": 87.52,
+        "sd": 10.56,
+        "min": 69,
+        "max": 122,
+        "ci95_mc": [
+          83.38,
+          91.66
+        ]
+      },
+      "ratio": 3.19,
+      "pass": false
+    },
+    "confirm_1040-1084": {
+      "clusters": 2975,
+      "swaps": 15926228,
+      "observed_main": 234,
+      "observed_all_tiers": {
+        "span_1": 3118,
+        "span_2_4": 10232,
+        "span_5_8": 12443,
+        "same_slot_distant": 908,
+        "same_slot_adjacent": 234
+      },
+      "main_class_run_grouping": {
+        "single_swap_leg": 234
+      },
+      "main_class_entry_asset": {
+        "WSOL": 222,
+        "non_WSOL": 12
+      },
+      "v2_label_fullpool": {
+        "mean": 12.16,
+        "sd": 3.4,
+        "min": 6,
+        "max": 17,
+        "ci95_mc": [
+          10.83,
+          13.49
+        ]
+      },
+      "v2_order_within_slot": {
+        "mean": 65.24,
+        "sd": 6.83,
+        "min": 54,
+        "max": 78,
+        "ci95_mc": [
+          62.56,
+          67.92
+        ]
+      },
+      "ratio": 3.59,
+      "pass": false
+    },
+    "confirm_940-963": {
+      "clusters": 2000,
+      "swaps": 14189882,
+      "observed_main": 111,
+      "observed_all_tiers": {
+        "span_5_8": 27064,
+        "span_1": 834,
+        "span_2_4": 11988,
+        "same_slot_distant": 202,
+        "same_slot_adjacent": 111
+      },
+      "main_class_run_grouping": {
+        "single_swap_leg": 110,
+        "multi_swap_run": 1
+      },
+      "main_class_entry_asset": {
+        "WSOL": 106,
+        "non_WSOL": 5
+      },
+      "v2_label_fullpool": {
+        "mean": 13.8,
+        "sd": 4.81,
+        "min": 8,
+        "max": 27,
+        "ci95_mc": [
+          11.91,
+          15.69
+        ]
+      },
+      "v2_order_within_slot": {
+        "mean": 27.96,
+        "sd": 4.74,
+        "min": 19,
+        "max": 38,
+        "ci95_mc": [
+          26.1,
+          29.82
+        ]
+      },
+      "ratio": 3.97,
+      "pass": false
+    },
+    "confirm_964-999": {
+      "clusters": 2381,
+      "swaps": 17506700,
+      "observed_main": 132,
+      "observed_all_tiers": {
+        "span_5_8": 25824,
+        "span_2_4": 10829,
+        "span_1": 1333,
+        "same_slot_distant": 422,
+        "same_slot_adjacent": 132
+      },
+      "main_class_run_grouping": {
+        "single_swap_leg": 132
+      },
+      "main_class_entry_asset": {
+        "WSOL": 112,
+        "non_WSOL": 20
+      },
+      "v2_label_fullpool": {
+        "mean": 30.28,
+        "sd": 5.01,
+        "min": 18,
+        "max": 38,
+        "ci95_mc": [
+          28.32,
+          32.24
+        ]
+      },
+      "v2_order_within_slot": {
+        "mean": 40.48,
+        "sd": 6.86,
+        "min": 30,
+        "max": 57,
+        "ci95_mc": [
+          37.79,
+          43.17
+        ]
+      },
+      "ratio": 3.26,
+      "pass": false
+    },
+    "confirm_all": {
+      "clusters": 10000,
+      "swaps": 67919677,
+      "observed_main": 756,
+      "observed_all_tiers": {
+        "span_5_8": 96473,
+        "span_2_4": 47672,
+        "span_1": 8654,
+        "same_slot_distant": 2658,
+        "same_slot_adjacent": 756
+      },
+      "main_class_run_grouping": {
+        "multi_swap_run": 2,
+        "single_swap_leg": 754
+      },
+      "main_class_entry_asset": {
+        "non_WSOL": 59,
+        "WSOL": 697
+      },
+      "v2_label_fullpool": {
+        "mean": 74.6,
+        "sd": 10.52,
+        "min": 58,
+        "max": 97,
+        "ci95_mc": [
+          70.47,
+          78.73
+        ]
+      },
+      "v2_order_within_slot": {
+        "mean": 221.2,
+        "sd": 14.21,
+        "min": 198,
+        "max": 251,
+        "ci95_mc": [
+          215.63,
+          226.77
+        ]
+      },
+      "ratio": 3.42,
+      "pass": false
+    },
+    "early_741-779": {
+      "clusters": 436,
+      "swaps": 2722376,
+      "observed_main": 820,
+      "observed_all_tiers": {
+        "span_5_8": 1451,
+        "span_2_4": 886,
+        "same_slot_adjacent": 820,
+        "span_1": 336,
+        "same_slot_distant": 119
+      },
+      "main_class_run_grouping": {
+        "single_swap_leg": 816,
+        "multi_swap_run": 4
+      },
+      "main_class_entry_asset": {
+        "WSOL": 793,
+        "non_WSOL": 27
+      },
+      "v2_label_fullpool": {
+        "mean": 62.8,
+        "sd": 8.25,
+        "min": 52,
+        "max": 80,
+        "ci95_mc": [
+          59.57,
+          66.03
+        ]
+      },
+      "v2_order_within_slot": {
+        "mean": 143.0,
+        "sd": 8.6,
+        "min": 123,
+        "max": 162,
+        "ci95_mc": [
+          139.63,
+          146.37
+        ]
+      },
+      "ratio": 5.73,
+      "pass": true
+    },
+    "early_780-919": {
+      "clusters": 1564,
+      "swaps": 10354639,
+      "observed_main": 544,
+      "observed_all_tiers": {
+        "same_slot_adjacent": 544,
+        "span_5_8": 4975,
+        "span_2_4": 3164,
+        "span_1": 926,
+        "same_slot_distant": 264
+      },
+      "main_class_run_grouping": {
+        "single_swap_leg": 528,
+        "multi_swap_run": 16
+      },
+      "main_class_entry_asset": {
+        "WSOL": 539,
+        "non_WSOL": 5
+      },
+      "v2_label_fullpool": {
+        "mean": 35.4,
+        "sd": 5.56,
+        "min": 24,
+        "max": 45,
+        "ci95_mc": [
+          33.22,
+          37.58
+        ]
+      },
+      "v2_order_within_slot": {
+        "mean": 93.88,
+        "sd": 8.29,
+        "min": 79,
+        "max": 107,
+        "ci95_mc": [
+          90.63,
+          97.13
+        ]
+      },
+      "ratio": 5.79,
+      "pass": true
+    },
+    "early_all": {
+      "clusters": 2000,
+      "swaps": 13077015,
+      "observed_main": 1364,
+      "observed_all_tiers": {
+        "span_5_8": 6426,
+        "span_2_4": 4050,
+        "same_slot_adjacent": 1364,
+        "span_1": 1262,
+        "same_slot_distant": 383
+      },
+      "main_class_run_grouping": {
+        "single_swap_leg": 1344,
+        "multi_swap_run": 20
+      },
+      "main_class_entry_asset": {
+        "WSOL": 1332,
+        "non_WSOL": 32
+      },
+      "v2_label_fullpool": {
+        "mean": 98.2,
+        "sd": 10.4,
+        "min": 80,
+        "max": 125,
+        "ci95_mc": [
+          94.12,
+          102.28
+        ]
+      },
+      "v2_order_within_slot": {
+        "mean": 236.88,
+        "sd": 10.48,
+        "min": 221,
+        "max": 255,
+        "ci95_mc": [
+          232.77,
+          240.99
+        ]
+      },
+      "ratio": 5.76,
+      "pass": true
+    },
+    "explore_741-779": {
+      "clusters": 83,
+      "swaps": 542051,
+      "observed_main": 244,
+      "observed_all_tiers": {
+        "same_slot_adjacent": 244,
+        "span_5_8": 246,
+        "span_1": 78,
+        "span_2_4": 161,
+        "same_slot_distant": 27
+      },
+      "main_class_run_grouping": {
+        "single_swap_leg": 244
+      },
+      "main_class_entry_asset": {
+        "WSOL": 235,
+        "non_WSOL": 9
+      },
+      "v2_label_fullpool": {
+        "mean": 18.72,
+        "sd": 3.84,
+        "min": 13,
+        "max": 28,
+        "ci95_mc": [
+          17.22,
+          20.22
+        ]
+      },
+      "v2_order_within_slot": {
+        "mean": 39.6,
+        "sd": 4.39,
+        "min": 30,
+        "max": 51,
+        "ci95_mc": [
+          37.88,
+          41.32
+        ]
+      },
+      "ratio": 6.16,
+      "pass": true
+    },
+    "explore_780-919": {
+      "clusters": 231,
+      "swaps": 1426145,
+      "observed_main": 65,
+      "observed_all_tiers": {
+        "span_2_4": 398,
+        "span_5_8": 625,
+        "same_slot_distant": 21,
+        "span_1": 88,
+        "same_slot_adjacent": 65
+      },
+      "main_class_run_grouping": {
+        "single_swap_leg": 65
+      },
+      "main_class_entry_asset": {
+        "WSOL": 65
+      },
+      "v2_label_fullpool": {
+        "mean": 4.32,
+        "sd": 2.36,
+        "min": 1,
+        "max": 10,
+        "ci95_mc": [
+          3.4,
+          5.24
+        ]
+      },
+      "v2_order_within_slot": {
+        "mean": 10.72,
+        "sd": 3.01,
+        "min": 5,
+        "max": 17,
+        "ci95_mc": [
+          9.54,
+          11.9
+        ]
+      },
+      "ratio": 6.06,
+      "pass": true
+    },
+    "explore_920-1072": {
+      "clusters": 232,
+      "swaps": 1480471,
+      "observed_main": 14,
+      "observed_all_tiers": {
+        "span_1": 183,
+        "span_5_8": 1742,
+        "span_2_4": 885,
+        "same_slot_distant": 60,
+        "same_slot_adjacent": 14
+      },
+      "main_class_run_grouping": {
+        "single_swap_leg": 14
+      },
+      "main_class_entry_asset": {
+        "WSOL": 12,
+        "non_WSOL": 2
+      },
+      "v2_label_fullpool": {
+        "mean": 1.28,
+        "sd": 1.02,
+        "min": 0,
+        "max": 4,
+        "ci95_mc": [
+          0.88,
+          1.68
+        ]
+      },
+      "v2_order_within_slot": {
+        "mean": 4.84,
+        "sd": 2.41,
+        "min": 1,
+        "max": 12,
+        "ci95_mc": [
+          3.9,
+          5.78
+        ]
+      },
+      "ratio": 2.89,
+      "pass": false
+    },
+    "explore_all": {
+      "clusters": 546,
+      "swaps": 3448667,
+      "observed_main": 323,
+      "observed_all_tiers": {
+        "span_1": 349,
+        "span_5_8": 2613,
+        "span_2_4": 1444,
+        "same_slot_distant": 108,
+        "same_slot_adjacent": 323
+      },
+      "main_class_run_grouping": {
+        "single_swap_leg": 323
+      },
+      "main_class_entry_asset": {
+        "WSOL": 312,
+        "non_WSOL": 11
+      },
+      "v2_label_fullpool": {
+        "mean": 24.32,
+        "sd": 4.74,
+        "min": 16,
+        "max": 37,
+        "ci95_mc": [
+          22.46,
+          26.18
+        ]
+      },
+      "v2_order_within_slot": {
+        "mean": 55.16,
+        "sd": 5.52,
+        "min": 47,
+        "max": 67,
+        "ci95_mc": [
+          53.0,
+          57.32
+        ]
+      },
+      "ratio": 5.86,
+      "pass": true
+    },
+    "explore_dev": {
+      "clusters": 278,
+      "swaps": 1768861,
+      "observed_main": 160,
+      "observed_all_tiers": {
+        "span_1": 179,
+        "span_5_8": 1267,
+        "span_2_4": 690,
+        "same_slot_distant": 62,
+        "same_slot_adjacent": 160
+      },
+      "main_class_run_grouping": {
+        "single_swap_leg": 160
+      },
+      "main_class_entry_asset": {
+        "WSOL": 154,
+        "non_WSOL": 6
+      },
+      "v2_label_fullpool": {
+        "mean": 12.16,
+        "sd": 3.26,
+        "min": 6,
+        "max": 18,
+        "ci95_mc": [
+          10.88,
+          13.44
+        ]
+      },
+      "v2_order_within_slot": {
+        "mean": 28.36,
+        "sd": 4.75,
+        "min": 22,
+        "max": 41,
+        "ci95_mc": [
+          26.5,
+          30.22
+        ]
+      },
+      "ratio": 5.64,
+      "pass": true
+    },
+    "explore_holdout": {
+      "clusters": 268,
+      "swaps": 1679806,
+      "observed_main": 163,
+      "observed_all_tiers": {
+        "span_5_8": 1346,
+        "span_2_4": 754,
+        "span_1": 170,
+        "same_slot_distant": 46,
+        "same_slot_adjacent": 163
+      },
+      "main_class_run_grouping": {
+        "single_swap_leg": 163
+      },
+      "main_class_entry_asset": {
+        "WSOL": 158,
+        "non_WSOL": 5
+      },
+      "v2_label_fullpool": {
+        "mean": 12.16,
+        "sd": 3.58,
+        "min": 7,
+        "max": 20,
+        "ci95_mc": [
+          10.76,
+          13.56
+        ]
+      },
+      "v2_order_within_slot": {
+        "mean": 26.8,
+        "sd": 3.83,
+        "min": 19,
+        "max": 34,
+        "ci95_mc": [
+          25.3,
+          28.3
+        ]
+      },
+      "ratio": 6.08,
+      "pass": true
+    }
+  }
+}
