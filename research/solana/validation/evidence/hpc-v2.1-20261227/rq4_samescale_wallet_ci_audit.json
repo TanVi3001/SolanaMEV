@@ -1,0 +1,629 @@
+{
+  "version": "rq4-samescale-wallet-ci-v2.1.2",
+  "description": "Same-scale AUPRC (raw, within-set rank-norm, within-set softmax) and 330-wallet-clustered bootstrap CIs / paired two-sided p-values on the full 2,314-cluster nested CV OOF predictions.",
+  "regimes": {
+    "std": {
+      "n_sets": 2996,
+      "n_wallets": 330,
+      "n_boot_wallets": 1000,
+      "seed": 20261228,
+      "point_estimates": {
+        "gbdt": {
+          "wallet_macro_hit1": 0.877328,
+          "set_hit1": 0.716956,
+          "mean_rank": 2.015521,
+          "auprc_raw": 0.705803,
+          "auprc_ranknorm_tie": 0.744471,
+          "auprc_withinset_softmax": 0.783368,
+          "auprc_ranknorm_direct": 0.744471
+        },
+        "gbdt_ctx": {
+          "wallet_macro_hit1": 0.885608,
+          "set_hit1": 0.739653,
+          "mean_rank": 1.881342,
+          "auprc_raw": 0.735922,
+          "auprc_ranknorm_tie": 0.77407,
+          "auprc_withinset_softmax": 0.804019,
+          "auprc_ranknorm_direct": 0.77407
+        },
+        "hybrid": {
+          "wallet_macro_hit1": 0.87856,
+          "set_hit1": 0.735981,
+          "mean_rank": 2.082777,
+          "auprc_raw": 0.69677,
+          "auprc_ranknorm_tie": 0.760342,
+          "auprc_withinset_softmax": 0.792335,
+          "auprc_ranknorm_direct": 0.760342
+        },
+        "gbdt+hybrid_zraw": {
+          "wallet_macro_hit1": 0.882362,
+          "set_hit1": 0.748999,
+          "mean_rank": 1.922563,
+          "auprc_raw": 0.729144,
+          "auprc_ranknorm_tie": 0.77384,
+          "auprc_withinset_softmax": 0.821133
+        },
+        "gbdt_ctx+hybrid_zraw": {
+          "wallet_macro_hit1": 0.89385,
+          "set_hit1": 0.760013,
+          "mean_rank": 1.904539,
+          "auprc_raw": 0.739714,
+          "auprc_ranknorm_tie": 0.78748,
+          "auprc_withinset_softmax": 0.826219
+        },
+        "gbdt+hybrid_rankavg": {
+          "wallet_macro_hit1": 0.877106,
+          "set_hit1": 0.7253,
+          "mean_rank": 1.985314,
+          "auprc_raw": 0.77875,
+          "auprc_ranknorm_tie": 0.774973,
+          "auprc_withinset_softmax": 0.72753,
+          "auprc_ranknorm_direct": 0.77875
+        },
+        "gbdt_ctx+hybrid_rankavg": {
+          "wallet_macro_hit1": 0.883873,
+          "set_hit1": 0.738652,
+          "mean_rank": 1.92223,
+          "auprc_raw": 0.788039,
+          "auprc_ranknorm_tie": 0.785312,
+          "auprc_withinset_softmax": 0.727791,
+          "auprc_ranknorm_direct": 0.788039
+        }
+      },
+      "wallet_clustered_bootstrap": {
+        "gbdt_W": {
+          "mean": 0.877663,
+          "ci95": [
+            0.849916,
+            0.903901
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_S": {
+          "mean": 0.718404,
+          "ci95": [
+            0.646364,
+            0.787839
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_AP_raw": {
+          "mean": 0.707927,
+          "ci95": [
+            0.64089,
+            0.780359
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_ctx_W": {
+          "mean": 0.885579,
+          "ci95": [
+            0.858978,
+            0.911507
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_ctx_S": {
+          "mean": 0.740048,
+          "ci95": [
+            0.66822,
+            0.807137
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_ctx_AP_raw": {
+          "mean": 0.737448,
+          "ci95": [
+            0.668622,
+            0.808904
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_ctx_AP_rk": {
+          "mean": 0.774296,
+          "ci95": [
+            0.703199,
+            0.841604
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_ctx_AP_sm": {
+          "mean": 0.80559,
+          "ci95": [
+            0.735262,
+            0.879086
+          ],
+          "p_two_sided": 0.0
+        },
+        "hybrid_W": {
+          "mean": 0.877983,
+          "ci95": [
+            0.850159,
+            0.903966
+          ],
+          "p_two_sided": 0.0
+        },
+        "hybrid_S": {
+          "mean": 0.733299,
+          "ci95": [
+            0.661874,
+            0.799488
+          ],
+          "p_two_sided": 0.0
+        },
+        "hybrid_AP_raw": {
+          "mean": 0.696408,
+          "ci95": [
+            0.628201,
+            0.767029
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_hyb_zraw_W": {
+          "mean": 0.882603,
+          "ci95": [
+            0.856396,
+            0.9094
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_hyb_zraw_S": {
+          "mean": 0.74866,
+          "ci95": [
+            0.679749,
+            0.809495
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_hyb_zraw_AP_raw": {
+          "mean": 0.729295,
+          "ci95": [
+            0.657496,
+            0.793964
+          ],
+          "p_two_sided": 0.0
+        },
+        "zraw_W": {
+          "mean": 0.893784,
+          "ci95": [
+            0.867162,
+            0.919617
+          ],
+          "p_two_sided": 0.0
+        },
+        "zraw_S": {
+          "mean": 0.758977,
+          "ci95": [
+            0.68971,
+            0.819951
+          ],
+          "p_two_sided": 0.0
+        },
+        "zraw_AP_raw": {
+          "mean": 0.73915,
+          "ci95": [
+            0.668062,
+            0.804672
+          ],
+          "p_two_sided": 0.0
+        },
+        "zraw_AP_sm": {
+          "mean": 0.826253,
+          "ci95": [
+            0.758938,
+            0.890501
+          ],
+          "p_two_sided": 0.0
+        },
+        "rankavg_W": {
+          "mean": 0.883609,
+          "ci95": [
+            0.856161,
+            0.909997
+          ],
+          "p_two_sided": 0.0
+        },
+        "rankavg_S": {
+          "mean": 0.736056,
+          "ci95": [
+            0.666056,
+            0.804074
+          ],
+          "p_two_sided": 0.0
+        },
+        "rankavg_AP_rk": {
+          "mean": 0.785016,
+          "ci95": [
+            0.714012,
+            0.851532
+          ],
+          "p_two_sided": 0.0
+        },
+        "delta_zraw_vs_ctx_W": {
+          "mean": 0.008206,
+          "ci95": [
+            0.001051,
+            0.017374
+          ],
+          "p_two_sided": 0.016
+        },
+        "delta_zraw_vs_ctx_S": {
+          "mean": 0.018929,
+          "ci95": [
+            0.001951,
+            0.034219
+          ],
+          "p_two_sided": 0.028
+        },
+        "delta_zraw_vs_ctx_Rank": {
+          "mean": 0.033707,
+          "ci95": [
+            -0.072704,
+            0.157727
+          ],
+          "p_two_sided": 0.618
+        },
+        "delta_zraw_vs_ctx_AP_raw": {
+          "mean": 0.001703,
+          "ci95": [
+            -0.020107,
+            0.021231
+          ],
+          "p_two_sided": 0.856
+        },
+        "delta_zraw_vs_ctx_AP_sm": {
+          "mean": 0.020662,
+          "ci95": [
+            0.003585,
+            0.038349
+          ],
+          "p_two_sided": 0.02
+        },
+        "delta_rankavg_vs_ctx_W": {
+          "mean": -0.00197,
+          "ci95": [
+            -0.007869,
+            0.002339
+          ],
+          "p_two_sided": 0.482
+        },
+        "delta_rankavg_vs_ctx_S": {
+          "mean": -0.003992,
+          "ci95": [
+            -0.045557,
+            0.021063
+          ],
+          "p_two_sided": 0.952
+        },
+        "delta_rankavg_vs_ctx_Rank": {
+          "mean": 0.054324,
+          "ci95": [
+            -0.060342,
+            0.24008
+          ],
+          "p_two_sided": 0.538
+        },
+        "delta_rankavg_vs_ctx_AP_rk": {
+          "mean": 0.01072,
+          "ci95": [
+            -0.027492,
+            0.038424
+          ],
+          "p_two_sided": 0.464
+        }
+      }
+    },
+    "hard": {
+      "n_sets": 2966,
+      "n_wallets": 330,
+      "n_boot_wallets": 1000,
+      "seed": 20261228,
+      "point_estimates": {
+        "gbdt": {
+          "wallet_macro_hit1": 0.748717,
+          "set_hit1": 0.569117,
+          "mean_rank": 2.389751,
+          "auprc_raw": 0.532799,
+          "auprc_ranknorm_tie": 0.561705,
+          "auprc_withinset_softmax": 0.617945,
+          "auprc_ranknorm_direct": 0.561705
+        },
+        "gbdt_ctx": {
+          "wallet_macro_hit1": 0.777038,
+          "set_hit1": 0.606541,
+          "mean_rank": 2.302933,
+          "auprc_raw": 0.570903,
+          "auprc_ranknorm_tie": 0.600235,
+          "auprc_withinset_softmax": 0.648824,
+          "auprc_ranknorm_direct": 0.600235
+        },
+        "hybrid": {
+          "wallet_macro_hit1": 0.749222,
+          "set_hit1": 0.576871,
+          "mean_rank": 2.415037,
+          "auprc_raw": 0.467121,
+          "auprc_ranknorm_tie": 0.547815,
+          "auprc_withinset_softmax": 0.63035,
+          "auprc_ranknorm_direct": 0.547815
+        },
+        "gbdt+hybrid_zraw": {
+          "wallet_macro_hit1": 0.767357,
+          "set_hit1": 0.585974,
+          "mean_rank": 2.336143,
+          "auprc_raw": 0.537558,
+          "auprc_ranknorm_tie": 0.582716,
+          "auprc_withinset_softmax": 0.667105
+        },
+        "gbdt_ctx+hybrid_zraw": {
+          "wallet_macro_hit1": 0.770249,
+          "set_hit1": 0.610924,
+          "mean_rank": 2.284221,
+          "auprc_raw": 0.561922,
+          "auprc_ranknorm_tie": 0.601737,
+          "auprc_withinset_softmax": 0.68474
+        },
+        "gbdt+hybrid_rankavg": {
+          "wallet_macro_hit1": 0.753533,
+          "set_hit1": 0.579231,
+          "mean_rank": 2.339852,
+          "auprc_raw": 0.611909,
+          "auprc_ranknorm_tie": 0.601571,
+          "auprc_withinset_softmax": 0.502127,
+          "auprc_ranknorm_direct": 0.611909
+        },
+        "gbdt_ctx+hybrid_rankavg": {
+          "wallet_macro_hit1": 0.77027,
+          "set_hit1": 0.601146,
+          "mean_rank": 2.293661,
+          "auprc_raw": 0.625866,
+          "auprc_ranknorm_tie": 0.619298,
+          "auprc_withinset_softmax": 0.512785,
+          "auprc_ranknorm_direct": 0.625866
+        }
+      },
+      "wallet_clustered_bootstrap": {
+        "gbdt_W": {
+          "mean": 0.748612,
+          "ci95": [
+            0.714582,
+            0.78212
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_S": {
+          "mean": 0.577817,
+          "ci95": [
+            0.517067,
+            0.665364
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_AP_raw": {
+          "mean": 0.543782,
+          "ci95": [
+            0.468551,
+            0.636747
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_ctx_W": {
+          "mean": 0.776887,
+          "ci95": [
+            0.74172,
+            0.808215
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_ctx_S": {
+          "mean": 0.614956,
+          "ci95": [
+            0.55015,
+            0.699827
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_ctx_AP_raw": {
+          "mean": 0.580404,
+          "ci95": [
+            0.509333,
+            0.668421
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_ctx_AP_rk": {
+          "mean": 0.61075,
+          "ci95": [
+            0.530164,
+            0.7125
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_ctx_AP_sm": {
+          "mean": 0.661115,
+          "ci95": [
+            0.574418,
+            0.767309
+          ],
+          "p_two_sided": 0.0
+        },
+        "hybrid_W": {
+          "mean": 0.748984,
+          "ci95": [
+            0.714217,
+            0.782075
+          ],
+          "p_two_sided": 0.0
+        },
+        "hybrid_S": {
+          "mean": 0.583061,
+          "ci95": [
+            0.52419,
+            0.658467
+          ],
+          "p_two_sided": 0.0
+        },
+        "hybrid_AP_raw": {
+          "mean": 0.486016,
+          "ci95": [
+            0.380617,
+            0.601091
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_hyb_zraw_W": {
+          "mean": 0.767309,
+          "ci95": [
+            0.731597,
+            0.800248
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_hyb_zraw_S": {
+          "mean": 0.59452,
+          "ci95": [
+            0.530197,
+            0.679451
+          ],
+          "p_two_sided": 0.0
+        },
+        "gbdt_hyb_zraw_AP_raw": {
+          "mean": 0.549228,
+          "ci95": [
+            0.470792,
+            0.640363
+          ],
+          "p_two_sided": 0.0
+        },
+        "zraw_W": {
+          "mean": 0.76996,
+          "ci95": [
+            0.736484,
+            0.799998
+          ],
+          "p_two_sided": 0.0
+        },
+        "zraw_S": {
+          "mean": 0.617384,
+          "ci95": [
+            0.558292,
+            0.690901
+          ],
+          "p_two_sided": 0.0
+        },
+        "zraw_AP_raw": {
+          "mean": 0.572423,
+          "ci95": [
+            0.49608,
+            0.663105
+          ],
+          "p_two_sided": 0.0
+        },
+        "zraw_AP_sm": {
+          "mean": 0.694599,
+          "ci95": [
+            0.621019,
+            0.788289
+          ],
+          "p_two_sided": 0.0
+        },
+        "rankavg_W": {
+          "mean": 0.770176,
+          "ci95": [
+            0.73609,
+            0.801182
+          ],
+          "p_two_sided": 0.0
+        },
+        "rankavg_S": {
+          "mean": 0.608848,
+          "ci95": [
+            0.547823,
+            0.688305
+          ],
+          "p_two_sided": 0.0
+        },
+        "rankavg_AP_rk": {
+          "mean": 0.635439,
+          "ci95": [
+            0.56189,
+            0.72742
+          ],
+          "p_two_sided": 0.0
+        },
+        "delta_zraw_vs_ctx_W": {
+          "mean": -0.006927,
+          "ci95": [
+            -0.016988,
+            0.001558
+          ],
+          "p_two_sided": 0.12
+        },
+        "delta_zraw_vs_ctx_S": {
+          "mean": 0.002428,
+          "ci95": [
+            -0.013507,
+            0.01651
+          ],
+          "p_two_sided": 0.776
+        },
+        "delta_zraw_vs_ctx_Rank": {
+          "mean": -0.021816,
+          "ci95": [
+            -0.094224,
+            0.054597
+          ],
+          "p_two_sided": 0.56
+        },
+        "delta_zraw_vs_ctx_AP_raw": {
+          "mean": -0.007981,
+          "ci95": [
+            -0.023753,
+            0.006695
+          ],
+          "p_two_sided": 0.33
+        },
+        "delta_zraw_vs_ctx_AP_sm": {
+          "mean": 0.033484,
+          "ci95": [
+            0.014079,
+            0.050639
+          ],
+          "p_two_sided": 0.0
+        },
+        "delta_rankavg_vs_ctx_W": {
+          "mean": -0.006711,
+          "ci95": [
+            -0.013575,
+            -0.000789
+          ],
+          "p_two_sided": 0.02
+        },
+        "delta_rankavg_vs_ctx_S": {
+          "mean": -0.006108,
+          "ci95": [
+            -0.022767,
+            0.008526
+          ],
+          "p_two_sided": 0.51
+        },
+        "delta_rankavg_vs_ctx_Rank": {
+          "mean": -0.011165,
+          "ci95": [
+            -0.077365,
+            0.055381
+          ],
+          "p_two_sided": 0.75
+        },
+        "delta_rankavg_vs_ctx_AP_rk": {
+          "mean": 0.024688,
+          "ci95": [
+            0.007122,
+            0.039226
+          ],
+          "p_two_sided": 0.008
+        }
+      }
+    }
+  },
+  "runtime_s": 75.22
+}
