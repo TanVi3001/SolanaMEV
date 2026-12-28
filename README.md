@@ -22,7 +22,7 @@ Across **12,546 clusters** and **60.50 million decoded swaps** (epochs 741–108
 
 1. **Sample & Ingest:** Stream 64-slot clusters via HTTP range requests, run slot-completeness QC, and extract AMM swaps and token launches into partitioned Parquet files.
 2. **Detect (RQ1):** Apply a frozen single-wallet strict sandwich rule (`m3-09-strict-v1.0.0`, Algorithm 1) gated by label- and order-permutation chance controls, cross-checked against Jito bundles, archive RPC victim slippage limits, and dual-annotator review.
-3. **Recognize (RQ4):** Train five-fold wallet-disjoint out-of-attack recognition models (385-d Hybrid sequence + pool + statistics architecture, GBDT + context, and rank-averaging ensemble) on attack-free wallet windows.
+3. **Recognize (RQ4):** Train five-fold wallet-disjoint out-of-attack recognition models (385-d Hybrid sequence + pool + statistics architecture, GBDT + context, and global z-score ensemble) on attack-free wallet windows.
 4. **Estimate (RQ2):** Run a pre-registered leader-and-epoch fixed-effects Poisson design for staggered Jito **BAM** adoption, dose-response WLS for **SIMD-0525** (400 ms → 200 ms in four 50 ms steps), and a descriptive event study for **Alpenglow** (Votor, epoch 1064).
 5. **Replay (RQ3):** Reconstruct pre-slot vault reserves and counterfactually replay ordering defenses (**R0–R4**: random order, frequent batch auctions, leader penalty, and multiple concurrent proposers) under real on-chain slippage limits and multi-copy spam attackers.
 
