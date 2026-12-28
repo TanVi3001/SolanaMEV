@@ -56,7 +56,6 @@ SolanaMEV/
 ├── paper/                                     # Complete 12-page IEEE TDSC LaTeX source
 │   ├── README.md                              # Build instructions for paper.pdf
 │   ├── paper.tex                              # Root IEEEtran manuscript
-│   ├── smev-macros.tex                        # Shared LaTeX macros
 │   ├── SHA256SUMS.txt                         # Frozen manuscript file digests
 │   ├── sections/                              # 01_intro.tex .. 09_appendix.tex, bib.tex
 │   └── figures/                               # Vector PDFs: Fig1.pdf, Fig2.pdf, fig3_rq2_bam.pdf
@@ -85,7 +84,7 @@ SolanaMEV/
 
 ## Quick Verification
 
-Verify all frozen code hashes (`8/8` + `26/26`), Appendix B scripts (`30/30`), manuscript digests (`15/15`), and all locked evidence manifests in one command:
+Verify all frozen code hashes (`8/8` + `26/26`), Appendix B scripts (`30/30`), manuscript digests (`14/14`), and all locked evidence manifests in one command:
 
 ```bash
 python scripts/verify_artifact.py
