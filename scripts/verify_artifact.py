@@ -49,6 +49,7 @@ APPENDIX_B_SCRIPTS = [
     "replay/m6_replay_v2_sensitivity.py",
     "fingerprint/m5v2_wave3_audit.py",
     "fingerprint/hpc_2_fast_split.py",
+    "fingerprint/hpc2_ext_oof_export.py",
     "fingerprint/rq4_samescale_wallet_ci_audit.py",
     "plot_all_final_charts_20261219.py",
 ]

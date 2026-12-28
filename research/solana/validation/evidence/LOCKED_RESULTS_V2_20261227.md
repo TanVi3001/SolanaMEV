@@ -54,7 +54,7 @@ This manifest locks all full-scale post-review empirical audits and revisions (`
 ---
 
 ## 3. Wave 3 — Full 2,314-Cluster (330 Wallets) RQ4 Nested CV, Same-Scale AUPRC & 330-Wallet CIs (`hpc-v2.1-20261227/`)
-- **Scripts:** `fingerprint/hpc_2_fast_split.py`, `fingerprint/rq4_samescale_wallet_ci_audit.py`
+- **Scripts:** `fingerprint/hpc_2_fast_split.py`, `fingerprint/hpc2_ext_oof_export.py`, `fingerprint/rq4_samescale_wallet_ci_audit.py`
 - **Evidence:** `hpc-v2.1-20261227/hpc2_rq4_2314_full.json`, `hpc-v2.1-20261227/rq4_samescale_wallet_ci_audit.json`
 - **Table X (5-fold strict nested wallet-disjoint CV, 330 unseen wallets, `2,996 std` & `2,966 hard` sets, 5 seeds/fold, all AUPRC on identical global raw-score scale, ensembles via global z-score summation):**
   - `Chance baseline`: `std` `4.8%` W / `4.8%` S / `10.98` Rank / `0.048` AUPRC; `hard` `7.4%` W / `7.4%` S / `9.37` Rank / `0.056` AUPRC.
@@ -63,9 +63,10 @@ This manifest locks all full-scale post-review empirical audits and revisions (`
     - **`GBDT + context`**: `std` `88.6%` W / `74.0%` S / **`1.88`** Rank / `0.736` Raw AUPRC; `hard` **`77.7%`** W / `60.7%` S / `2.30` Rank / **`0.571`** Raw AUPRC.
     - **`Hybrid`**: `std` `87.9%` W / `73.6%` S / `2.08` Rank / `0.697` Raw AUPRC; `hard` `74.9%` W / `57.7%` S / `2.42` Rank / `0.467` Raw AUPRC.
     - **`GBDT + context + Hybrid` (z-raw)**: `std` **`89.4%`** W (paired 330-wallet $p=0.016$ vs `gbdt_ctx`) / **`76.0%`** S ($p=0.028$) / `1.90` Rank / **`0.740`** Raw AUPRC; `hard` `77.0%` W / **`61.1%`** S / **`2.28`** Rank / `0.562` Raw AUPRC.
-- **Same-Scale Within-Set AUPRC Complementarity (1,000-draw 330-wallet-clustered paired bootstrap):**
-  - Within-set softmax AUPRC: `std` `0.804 → 0.826` (bootstrap mean $\Delta = +0.021$, $p = 0.020$); `hard` `0.649 → 0.685` ($\Delta = +0.033$, $p < 0.001$).
+- **Same-Scale Within-Set Complementarity & Direct Paired $p$-Values vs. External Baselines (1,000-draw 330-wallet-clustered bootstrap):**
+  - Within-set softmax AUPRC (`GBDT + context + Hybrid` vs `gbdt_ctx`): `std` `0.804 → 0.826` (bootstrap mean $\Delta = +0.021$, $p = 0.020$); `hard` `0.649 → 0.685` ($\Delta = +0.033$, $p < 0.001$).
   - Within-set rank-averaged AUPRC: `hard` `0.600 → 0.626` ($\Delta = +0.025$, $p = 0.008$); `std` `0.774 → 0.788` ($\Delta = +0.011$, $p = 0.464$).
+  - **Direct paired tests vs. External 2026 baselines:** on `std`, `GBDT + context + Hybrid` significantly beats **SandWatch GNN** on all 5 metrics (`W-hit@1` $+2.05\text{ pp}, p < 0.001$; `S-hit@1` $+2.48\text{ pp}, p < 0.001$; `Rank` $p = 0.042$; `Raw AP` $+0.038, p < 0.001$; `Softmax AP` `0.826` vs `0.793`, $p < 0.001$), beats **Zheng RF** on all 5 metrics ($p \le 0.010$), and beats **Zheng GBDT** on `S-hit@1` ($p = 0.012$), `Raw AP` ($p = 0.022$), and `Softmax AP` ($p < 0.001$); on `hard`, `gbdt_ctx` beats both **Zheng RF & GBDT** on `W-hit@1` ($p \le 0.020$), `S-hit@1` ($p < 0.001$), and `Raw AP` ($p < 0.001$), while `GBDT + context + Hybrid` beats **SandWatch GNN** on `S-hit@1` ($p = 0.002$), `Raw AP` ($+0.089, p < 0.001$), and `Softmax AP` (`0.685` vs `0.645`, $p < 0.001$, whereas `gbdt_ctx` alone has $p = 0.820$).
 - **Table XI (Full 2,314-cluster 5-fold wallet-disjoint fee ablation & bot controls):**
   - Drop 5 fee features: `std` `-20.4 pp` W (`87.7% → 67.3%`), `-17.1 pp` S; `hard` `-15.5 pp` W (`74.9% → 59.4%`), `-5.7 pp` S.
   - `highfee`: GBDT `98.4%` W / `88.6%` S / `0.900` AUPRC (`93.6%` without fee); Zheng RF `98.6%` W.

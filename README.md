@@ -85,7 +85,7 @@ SolanaMEV/
 
 ## Quick Verification
 
-Verify all frozen code hashes (`8/8` + `26/26`), Appendix B scripts (`29/29`), manuscript digests (`15/15`), and all locked evidence manifests in one command:
+Verify all frozen code hashes (`8/8` + `26/26`), Appendix B scripts (`30/30`), manuscript digests (`15/15`), and all locked evidence manifests in one command:
 
 ```bash
 python scripts/verify_artifact.py
