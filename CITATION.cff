@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "Slot by Slot: Empirical and Causal Measurement of MEV on Solana Across BAM, 200 ms Slots, and Alpenglow, With Counterfactual Replay of Mitigations"
 message: "If you use this software, dataset manifests, or empirical results in your research, please cite our paper."
 type: software
-version: "1.0.0"
-date-released: "2026-12-20"
+version: "2.1.4-tdsc"
+date-released: "2026-12-28"
 license: MIT
 repository-code: "https://github.com/TanVi3001/SolanaMEV"
 authors:

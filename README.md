@@ -39,7 +39,7 @@ All numbers below are locked in [`research/solana/validation/evidence/LOCKED_RES
 | **RQ2: SIMD-0525 (50 ms steps)** | 8,000 post-BAM clusters (epochs 964–1084) | Each 50 ms slot-time cut lowers priority-fee share by **$-0.92$ pp** (Holm $p = 0.003$; multi-sig bias bounded to $+1.06$ pp on 3,157 raw blocks) and failed-transaction share by **$-7.01$ pp** (Holm $p < 0.001$), both outside shifted-step placebo bounds; separate 4-step indicators (`hpc_3_simd_8k_steps.py`) confirm drops across multiple transitions (Wald $p \le 0.0014$). | `rq-supplement-20261215/`, `wave2-v2-20261227/`, `hpc-v2.1-20261227/hpc3_simd_8k_steps.json` |
 | **RQ2: Alpenglow (Descriptive)** | Epoch 1064 activation (21 Oct. 2026) | Same-slot and 1-second token-launch purchases drop by **$-6.91$ pp** (Holm $p = 0.001$) and **$-5.80$ pp** (Holm $p = 0.039$). | `rq-supplement-20261215/` |
 | **RQ3: Counterfactual Replay (v2 unified)** | 1,265 rebuilt SOL cases (95.0% of 1,364; 371 attackers; R0 static 158.91 SOL, adaptive 173.03 SOL) | Under counterfactual loss $d_{\mathrm{in}}(1 - q_1/q_0)$ and real slippage limits (84.8% RPC-decoded), **R1** (random) and **R4** (MCP, $k=8$) cut single-copy adaptive losses by **82.7%** and **88.5%** (raising ordinary-swap failure from **2.06%** to **6.55%–9.89%**), yet causal multi-copy spam erodes both to **32.0%** and **31.3%**. Full-slot 400 ms **R2 (FBA)** retains **38.7%** reduction. | `rq3-v2-20261227/rq3_replay_v2_results.json` |
-| **RQ4: Wallet Recognition** | 2,314 pooled early clusters (330 unseen attacker wallets; strict 5-fold nested wallet-disjoint CV) | **GBDT + context + Hybrid (z-raw)** ranks **89.4%** of unseen attacker wallets first among 20 activity-matched wallets (`std`, **76.0%** set-level, **0.740** raw AUPRC vs. **0.048** chance; paired 330-wallet $p \le 0.028$ over `gbdt_ctx`). Under up to 20 fee-matched controls (`hard`, chance **7.4%** / **0.056** AUPRC), **GBDT + context** leads W-hit@1 (**77.7%**, **0.571** raw AUPRC) while **GBDT + context + Hybrid** leads S-hit@1 (**61.1%**), mean rank (**2.28**), and same-scale within-set softmax AUPRC (**0.685** vs. 0.649, $p < 0.001$). Outperforms external Zheng et al. RF/GBDT and SandWatch GNN baselines. | `hpc-v2.1-20261227/hpc2_rq4_2314_full.json`, `rq4_samescale_wallet_ci_audit.json` |
+| **RQ4: Wallet Recognition** | 2,314 pooled early clusters (330 unseen attacker wallets; strict 5-fold nested wallet-disjoint CV) | **GBDT + context + Hybrid (z-raw)** ranks **89.4%** of unseen attacker wallets first among 20 activity-matched wallets (`std`, **76.0%** set-level, **0.740** raw AUPRC vs. **0.048** chance; paired 330-wallet $p \le 0.028$ on hit@1 over `gbdt_ctx`). Under up to 20 fee-matched controls (`hard`, chance **7.4%** / **0.056** AUPRC), **GBDT + context** leads W-hit@1 (**77.7%**, **0.571** raw AUPRC) while **GBDT + context + Hybrid** leads S-hit@1 (**61.1%**), mean rank (**2.28**), and same-scale within-set softmax AUPRC (**0.685** vs. 0.649, $p < 0.001$). Outperforms external Zheng et al. RF/GBDT and SandWatch GNN baselines. | `hpc-v2.1-20261227/hpc2_rq4_2314_full.json`, `rq4_samescale_wallet_ci_audit.json` |
 
 ---
 
@@ -53,7 +53,7 @@ SolanaMEV/
 ├── requirements.txt                           # Python 3.12 CPU-only dependencies
 ├── scripts/
 │   └── verify_artifact.py                     # 1-command SHA-256 & artifact verifier
-├── paper/                                     # Complete 12-page IEEE TDSC LaTeX source
+├── paper/                                     # Complete 17-page IEEE TDSC LaTeX source
 │   ├── README.md                              # Build instructions for paper.pdf
 │   ├── paper.tex                              # Root IEEEtran manuscript
 │   ├── SHA256SUMS.txt                         # Frozen manuscript file digests
@@ -68,7 +68,7 @@ SolanaMEV/
     ├── environment/                           # Apptainer recipe, pyproject.toml, uv.lock
     ├── plot_all_final_charts_20261219.py      # Reproduces Fig. 3 from locked JSON outputs
     └── validation/evidence/                   # Locked results, CODE.sha256, job artifacts
-        ├── LOCKED_RESULTS_V2_20261227.md      # Master verified v2.1.3-tdsc result table
+        ├── LOCKED_RESULTS_V2_20261227.md      # Master verified v2.1.4-tdsc result table
         ├── LOCKED_RESULTS_ALL_RQS_20261219.md # Frozen pre-review v1 baseline summary
         ├── rq2-prereg-20261213/CODE.sha256    # 8 frozen RQ2 scripts (SHA-256 locked)
         ├── rq-supplement-20261215/CODE.sha256 # 26 frozen supplementary scripts (SHA-256 locked)
@@ -76,7 +76,7 @@ SolanaMEV/
         ├── rq3-v2-20261227/                   # Unified RQ3 counterfactual replay + sensitivity
         ├── wave2-v2-20261227/                 # Post-review RQ1/RQ2 causal & multisig audits
         ├── wave3-v2-20261227/                 # Exploratory RQ4 nested CV & baseline audit
-        ├── hpc-v2.1-20261227/                 # Full-scale HPC v2.1.3 audits + DEVIATIONS_V2.md
+        ├── hpc-v2.1-20261227/                 # Full-scale HPC v2.1.4 audits + DEVIATIONS_V2.md
         └── m5-gpu-bench-20261218/             # Optional NVIDIA H200 MIG 1g.18gb benchmark
 ```
 
@@ -120,6 +120,6 @@ Every table and figure in the manuscript can be reproduced on a single workstati
   title   = {Slot by Slot: Empirical and Causal Measurement of {MEV} on {Solana} Across {BAM}, 200~ms Slots, and {Alpenglow}, With Counterfactual Replay of Mitigations},
   journal = {IEEE Transactions on Dependable and Secure Computing},
   year    = {2026},
-  note    = {Submitted manuscript; artifact v2.1.3-tdsc}
+  note    = {Submitted manuscript; artifact v2.1.4-tdsc}
 }
 ```
