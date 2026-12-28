@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CPU-Only Reproducible](https://img.shields.io/badge/Reproducibility-CPU--Only-brightgreen.svg)](#reproduction-guide)
 
-Official research artifact, source code, locked empirical evidence, and 12-page `IEEEtran` LaTeX manuscript for:
+Official research artifact, source code, locked empirical evidence, and `IEEEtran` LaTeX manuscript for:
 
 > **Slot by Slot: Empirical and Causal Measurement of MEV on Solana Across BAM, 200 ms Slots, and Alpenglow, With Counterfactual Replay of Mitigations**
 >
@@ -30,13 +30,13 @@ Across **12,546 clusters** and **60.50 million decoded swaps** (epochs 741–108
 
 ## Key Verified Results
 
-All numbers below are locked in [`research/solana/validation/evidence/LOCKED_RESULTS_ALL_RQS_20261219.md`](research/solana/validation/evidence/LOCKED_RESULTS_ALL_RQS_20261219.md) and match Tables V–IX of [`paper/`](paper/) verbatim.
+All numbers below are locked in [`research/solana/validation/evidence/LOCKED_RESULTS_V2_20261227.md`](research/solana/validation/evidence/LOCKED_RESULTS_V2_20261227.md) (with frozen v1 baseline preserved in [`LOCKED_RESULTS_ALL_RQS_20261219.md`](research/solana/validation/evidence/LOCKED_RESULTS_ALL_RQS_20261219.md)) and match Tables V–XI of [`paper/`](paper/) verbatim.
 
 | Research Question | Sample Scope | Main Verified Finding | Evidence |
 |---|---|---|---|
-| **RQ1: Detection & Chance Controls** | 2,000 early clusters (epochs 741–919; 13.08M swaps) | **1,364** strict-rule cases beat both permutation controls by **10.10×** (741–779) and **5.04×** (780–919); **781/1,364** share one Jito bundle vs. **0/383** distant cases; exploratory dual-rater $\kappa = 0.71$. Later confirmatory bands (940–1084) fail the order control ($0.66\times$–$1.90\times$). 25-draw full-pool / true within-slot audit (`rq1_controls_v2.py`) confirms all Pass/Fail verdicts invariant. | `early-sample-20261215/analysis_469857/`, `wave2-v2-20261227/` |
-| **RQ2: BAM (Pre-registered)** | 10,000 confirmatory clusters (epochs 940–1084; 50.93M decoded / 43.97M known-BAM swaps) | FE Poisson strict-rule case rate change: **$-8.5\%$** (95% CI: $-36.1\%$ to $+31.0\%$, $p = 0.626$), ruling out reductions exceeding **36.1%**. Assumption 1 balance $p = 0.677$; stake-quintile placebo median $-1.4\%$ ($[-38.5\%, +55.0\%]$); CS `[g-24, g-1]` ATT $-0.22 / 10^5$ ($p = 0.587$) with Rambachan–Roth bounds straddling zero. | `rq2-prereg-20261213/`, `wave2-v2-20261227/` |
-| **RQ2: SIMD-0525 (50 ms steps)** | 8,000 post-BAM clusters (epochs 964–1084) | Each 50 ms slot-time cut lowers priority-fee share by **$-0.92$ pp** (Holm $p = 0.003$; multi-sig bias bounded to $+1.06$ pp on 3,157 raw blocks) and failed-transaction share by **$-7.01$ pp** (Holm $p < 0.001$), both outside shifted-step placebo bounds. | `rq-supplement-20261215/`, `wave2-v2-20261227/` |
+| **RQ1: Detection & Chance Controls** | 12,546 64-slot clusters (epochs 741–1084; 2,000 early clusters = 13.08M swaps) | Under 25-draw full-pool label and true within-slot order permutation across all 12,546 clusters (`hpc_1_rq1_controls_full.py`), **1,364** early strict-rule cases pass at **5.73×** (741–779) and **5.79×** (780–919); **781/1,364** share one Jito bundle vs. **0/383** distant cases; exploratory dual-rater $\kappa = 0.71$. All four confirmatory bands (940–1084) fail the order gate (**3.19×–3.97×**), coinciding with a **4.5×–6×** surge in separate fee-payer swaps and Liu-style signer-changing brackets across 60.74M interior swaps (`hpc_4_assump1_migration.py`). | `hpc-v2.1-20261227/hpc1_rq1_controls_full.json`, `hpc4_assump1_migration.json` |
+| **RQ2: BAM (Pre-registered)** | 10,000 confirmatory clusters (epochs 940–1084; 50.93M interior / 43.97M known-BAM swaps) | FE Poisson strict-rule case rate change: **$-8.5\%$** (95% CI: $-36.1\%$ to $+31.0\%$, $p = 0.626$), ruling out reductions exceeding **36.1%** (tightened to **$-4.1\%$**, $p = 0.803$, at **99.2%** coverage after recovering 105/111 unknown-BAM cases via 145-epoch Trillium snapshots). Stake-quintile placebo median **$-1.4\%$**; CS-DiD ATT **$-0.22 / 10^5$** ($p = 0.587$) and Sun–Abraham IW **$-0.31 / 10^5$** ($p = 0.452$) with Rambachan–Roth bounds straddling zero. | `rq2-prereg-20261213/`, `wave2-v2-20261227/`, `hpc-v2.1-20261227/rq2_historical_bam_audit.json` |
+| **RQ2: SIMD-0525 (50 ms steps)** | 8,000 post-BAM clusters (epochs 964–1084) | Each 50 ms slot-time cut lowers priority-fee share by **$-0.92$ pp** (Holm $p = 0.003$; multi-sig bias bounded to $+1.06$ pp on 3,157 raw blocks) and failed-transaction share by **$-7.01$ pp** (Holm $p < 0.001$), both outside shifted-step placebo bounds; separate 4-step indicators (`hpc_3_simd_8k_steps.py`) confirm drops across multiple transitions (Wald $p \le 0.0014$). | `rq-supplement-20261215/`, `wave2-v2-20261227/`, `hpc-v2.1-20261227/hpc3_simd_8k_steps.json` |
 | **RQ2: Alpenglow (Descriptive)** | Epoch 1064 activation (21 Oct. 2026) | Same-slot and 1-second token-launch purchases drop by **$-6.91$ pp** (Holm $p = 0.001$) and **$-5.80$ pp** (Holm $p = 0.039$). | `rq-supplement-20261215/` |
 | **RQ3: Counterfactual Replay (v2 unified)** | 1,265 rebuilt SOL cases (95.0% of 1,364; 371 attackers; R0 static 158.91 SOL, adaptive 173.03 SOL) | Under counterfactual loss $d_{\mathrm{in}}(1 - q_1/q_0)$ and real slippage limits (84.8% RPC-decoded), **R1** (random) and **R4** (MCP, $k=8$) cut single-copy adaptive losses by **82.7%** and **88.5%** (raising ordinary-swap failure from **2.06%** to **6.55%–9.89%**), yet causal multi-copy spam erodes both to **32.0%** and **31.3%**. Full-slot 400 ms **R2 (FBA)** retains **38.7%** reduction. | `rq3-v2-20261227/rq3_replay_v2_results.json` |
 | **RQ4: Wallet Recognition** | 2,314 pooled early clusters (330 unseen attacker wallets; strict 5-fold nested wallet-disjoint CV) | **GBDT + context + Hybrid (z-raw)** ranks **89.4%** of unseen attacker wallets first among 20 activity-matched wallets (`std`, **76.0%** set-level, **0.740** raw AUPRC vs. **0.048** chance; paired 330-wallet $p \le 0.028$ over `gbdt_ctx`). Under up to 20 fee-matched controls (`hard`, chance **7.4%** / **0.056** AUPRC), **GBDT + context** leads W-hit@1 (**77.7%**, **0.571** raw AUPRC) while **GBDT + context + Hybrid** leads S-hit@1 (**61.1%**), mean rank (**2.28**), and same-scale within-set softmax AUPRC (**0.685** vs. 0.649, $p < 0.001$). Outperforms external Zheng et al. RF/GBDT and SandWatch GNN baselines. | `hpc-v2.1-20261227/hpc2_rq4_2314_full.json`, `rq4_samescale_wallet_ci_audit.json` |
@@ -69,10 +69,15 @@ SolanaMEV/
     ├── environment/                           # Apptainer recipe, pyproject.toml, uv.lock
     ├── plot_all_final_charts_20261219.py      # Reproduces Fig. 3 from locked JSON outputs
     └── validation/evidence/                   # Locked results, CODE.sha256, job artifacts
-        ├── LOCKED_RESULTS_ALL_RQS_20261219.md # Master verified result table
+        ├── LOCKED_RESULTS_V2_20261227.md      # Master verified v2.1.2-tdsc result table
+        ├── LOCKED_RESULTS_ALL_RQS_20261219.md # Frozen pre-review v1 baseline summary
         ├── rq2-prereg-20261213/CODE.sha256    # 8 frozen RQ2 scripts (SHA-256 locked)
         ├── rq-supplement-20261215/CODE.sha256 # 26 frozen supplementary scripts (SHA-256 locked)
         ├── early-sample-20261215/             # Locked RQ1/RQ3/RQ4 outputs + SHA256SUMS
+        ├── rq3-v2-20261227/                   # Unified RQ3 counterfactual replay + sensitivity
+        ├── wave2-v2-20261227/                 # Post-review RQ1/RQ2 causal & multisig audits
+        ├── wave3-v2-20261227/                 # Exploratory RQ4 nested CV & baseline audit
+        ├── hpc-v2.1-20261227/                 # Full-scale HPC v2.1.2 audits + DEVIATIONS_V2.md
         └── m5-gpu-bench-20261218/             # Optional NVIDIA H200 MIG 1g.18gb benchmark
 ```
 
@@ -80,7 +85,7 @@ SolanaMEV/
 
 ## Quick Verification
 
-Verify all frozen code hashes (`8/8` + `26/26`), Appendix B scripts (`15/15`), manuscript digests, and locked evidence manifests in one command:
+Verify all frozen code hashes (`8/8` + `26/26`), Appendix B scripts (`28/28`), manuscript digests (`15/15`), and all locked evidence manifests in one command:
 
 ```bash
 python scripts/verify_artifact.py

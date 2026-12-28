@@ -21,7 +21,7 @@ We thank the reviewer for an extraordinarily thorough, code-audited evaluation. 
 - Added **R2 arrival-time perturbation sensitivity** ($\pm 25\text{ ms}$, $\pm 50\text{ ms}$, front-loaded bursty $p=1.5$): R2 50–200 ms shifts by only `0.6–3.2 pp` and 400-ms FBA is strictly invariant (`39.0%`). Added 10× fee sensitivity (`50,000` lamports/copy, shift ≤ `1.2 pp`) and explicitly noted CU/write-lock contention in Discussion (`07_discussion.tex`).
 
 ### REV-03: 100% Clean-Clone Artifact Verification & `DEVIATIONS.md` Disclosure
-- **Resolution & Evidence:** Restored the four `dualB_{hard,std}.log` files, normalized all text manifests to LF, registered `hpc-v2.1-20261227/SHA256SUMS` and all v2/HPC scripts in [`scripts/verify_artifact.py`](../scripts/verify_artifact.py), harmonized public URL wording, and documented all operational deviations (`DEVIATIONS.md`) in Appendix B. Clean `git clone --branch v2.1.0-tdsc` passes `python scripts/verify_artifact.py` with **0 failures**.
+- **Resolution & Evidence:** Restored the four `dualB_{hard,std}.log` files, normalized all text manifests to LF, registered `hpc-v2.1-20261227/SHA256SUMS` and all v2/HPC scripts in [`scripts/verify_artifact.py`](../scripts/verify_artifact.py), harmonized public URL wording, and documented all operational deviations (`DEVIATIONS.md`) in Appendix B. Clean `git clone --branch v2.1.2-tdsc` passes `python scripts/verify_artifact.py` with **0 failures**.
 
 ---
 
