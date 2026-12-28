@@ -1,4 +1,4 @@
-# SolMEV — Locked Revision `v2.1.4-tdsc` Empirical Summary (2026-12-28)
+# SolMEV — Locked Revision `v2.1.5-tdsc` Empirical Summary (2026-12-28)
 
 This manifest locks all full-scale post-review empirical audits and revisions (`REV-01` through `REV-12`) alongside the pre-frozen v1 evidence (`CODE.sha256` 34/34 intact; `LOCKED_RESULTS_ALL_RQS_20261219.md` preserved as the pre-review baseline). Every number below matches **Tables V–XI** and **Figures 1–3** of [`paper/`](../../../paper/) verbatim.
 

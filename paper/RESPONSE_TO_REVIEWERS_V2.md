@@ -1,8 +1,8 @@
-# Response to Peer-Review Report (`v1.0.0-tdsc` → `v2.1.4-tdsc`)
+# Response to Peer-Review Report (`v1.0.0-tdsc` → `v2.1.5-tdsc`)
 
 **Manuscript:** *Slot by Slot: Empirical and Causal Measurement of MEV on Solana Across BAM, 200 ms Slots, and Alpenglow, With Counterfactual Replay of Mitigations*  
 **Target Venue:** IEEE Transactions on Dependable and Secure Computing (IEEE TDSC)  
-**Artifact Tag:** `v2.1.4-tdsc` (`https://github.com/TanVi3001/SolanaMEV`, verified 100% PASS on clean clone via `python scripts/verify_artifact.py`)  
+**Artifact Tag:** `v2.1.5-tdsc` (`https://github.com/TanVi3001/SolanaMEV`, verified 100% PASS on clean clone via `python scripts/verify_artifact.py`)  
 
 We thank the reviewer for an extraordinarily thorough, code-audited evaluation. Every single methodological, empirical, statistical, citation, and artifact concern has been addressed **at full production dataset scale** (`12,546` clusters for RQ1, `10,000` / `8,000` / `12,000` clusters for RQ2, `1,265` rebuilt SOL cases for RQ3, and `2,314` clusters / `330` unseen attacker wallets for RQ4), while preserving all 34/34 pre-frozen `CODE.sha256` scripts untouched. Below is our point-by-point summary mapping `REV-01` through `REV-12` to exact locked evidence files and manuscript updates.
 
@@ -21,7 +21,7 @@ We thank the reviewer for an extraordinarily thorough, code-audited evaluation. 
 - Added **R2 arrival-time perturbation sensitivity** ($\pm 25\text{ ms}$, $\pm 50\text{ ms}$, front-loaded bursty $p=1.5$): R2 50–200 ms shifts by only `0.6–3.2 pp` and 400-ms FBA is strictly invariant (`39.0%`). Added 10× fee sensitivity (`50,000` lamports/copy, shift ≤ `1.2 pp`) and explicitly noted CU/write-lock contention in Discussion (`07_discussion.tex`).
 
 ### REV-03: 100% Clean-Clone Artifact Verification & `DEVIATIONS.md` Disclosure
-- **Resolution & Evidence:** Restored the four `dualB_{hard,std}.log` files, normalized all text manifests to LF, registered `hpc-v2.1-20261227/SHA256SUMS` and all v2/HPC scripts in [`scripts/verify_artifact.py`](../scripts/verify_artifact.py), harmonized public URL wording, and documented all operational deviations (`DEVIATIONS.md`) in Appendix B. Clean `git clone --branch v2.1.4-tdsc` passes `python scripts/verify_artifact.py` with **0 failures**.
+- **Resolution & Evidence:** Restored the four `dualB_{hard,std}.log` files, normalized all text manifests to LF, registered `hpc-v2.1-20261227/SHA256SUMS` and all v2/HPC scripts in [`scripts/verify_artifact.py`](../scripts/verify_artifact.py), harmonized public URL wording, and documented all operational deviations (`DEVIATIONS.md`) in Appendix B. Clean `git clone --branch v2.1.5-tdsc` passes `python scripts/verify_artifact.py` with **0 failures**.
 
 ---
 
@@ -59,4 +59,4 @@ We thank the reviewer for an extraordinarily thorough, code-audited evaluation. 
 ### REV-10, REV-11 & REV-12
 - **Appendix B & Table V:** Enumerated all **32 window, 34 sequence, and 18 pool-context feature column names**, explained 8 vs 9 DEX-product indicators, documented full RF/GNN/Transformer/GBDT hyperparameters, mapped steps 3–6 to both frozen and v2/HPC scripts, and added full v2/HPC measured compute runtimes to Table V.
 - **References:** 32/32 verified real references in strict IEEE first-appearance order, including Canidio & Fritsch (AFT 2023), Zheng et al. (`arXiv:2504.18055`), Liu et al. (`arXiv:2612.13805`), and empirical application of both Callaway–Sant'Anna [27], Sun–Abraham [28], and Rambachan–Roth [30].
-- **Figures & Sync:** Updated **Fig. 1**, **Fig. 2**, and **Fig. 3** (95% bootstrap CI band), compiled cleanly on Overleaf (0 Errors, 0 Warnings, 0 Overfull `\hbox`), tagged **`v2.1.4-tdsc`** on GitHub (clean-clone `verify_artifact.py` 100% PASS), archived to Google Drive, and closed 12/12 Notion items.
+- **Figures & Sync:** Updated **Fig. 1**, **Fig. 2**, and **Fig. 3** (95% bootstrap CI band), compiled cleanly on Overleaf (0 Errors, 0 Warnings, 0 Overfull `\hbox`), tagged **`v2.1.5-tdsc`** on GitHub (clean-clone `verify_artifact.py` 100% PASS), archived to Google Drive, and closed 12/12 Notion items.

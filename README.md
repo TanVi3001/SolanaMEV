@@ -68,7 +68,7 @@ SolanaMEV/
     ├── environment/                           # Apptainer recipe, pyproject.toml, uv.lock
     ├── plot_all_final_charts_20261219.py      # Reproduces Fig. 3 from locked JSON outputs
     └── validation/evidence/                   # Locked results, CODE.sha256, job artifacts
-        ├── LOCKED_RESULTS_V2_20261227.md      # Master verified v2.1.4-tdsc result table
+        ├── LOCKED_RESULTS_V2_20261227.md      # Master verified v2.1.5-tdsc result table
         ├── LOCKED_RESULTS_ALL_RQS_20261219.md # Frozen pre-review v1 baseline summary
         ├── rq2-prereg-20261213/CODE.sha256    # 8 frozen RQ2 scripts (SHA-256 locked)
         ├── rq-supplement-20261215/CODE.sha256 # 26 frozen supplementary scripts (SHA-256 locked)
@@ -76,7 +76,7 @@ SolanaMEV/
         ├── rq3-v2-20261227/                   # Unified RQ3 counterfactual replay + sensitivity
         ├── wave2-v2-20261227/                 # Post-review RQ1/RQ2 causal & multisig audits
         ├── wave3-v2-20261227/                 # Exploratory RQ4 nested CV & baseline audit
-        ├── hpc-v2.1-20261227/                 # Full-scale HPC v2.1.4 audits + DEVIATIONS_V2.md
+        ├── hpc-v2.1-20261227/                 # Full-scale HPC v2.1.5 audits + DEVIATIONS_V2.md
         └── m5-gpu-bench-20261218/             # Optional NVIDIA H200 MIG 1g.18gb benchmark
 ```
 
@@ -120,6 +120,6 @@ Every table and figure in the manuscript can be reproduced on a single workstati
   title   = {Slot by Slot: Empirical and Causal Measurement of {MEV} on {Solana} Across {BAM}, 200~ms Slots, and {Alpenglow}, With Counterfactual Replay of Mitigations},
   journal = {IEEE Transactions on Dependable and Secure Computing},
   year    = {2026},
-  note    = {Submitted manuscript; artifact v2.1.4-tdsc}
+  note    = {Submitted manuscript; artifact v2.1.5-tdsc}
 }
 ```
