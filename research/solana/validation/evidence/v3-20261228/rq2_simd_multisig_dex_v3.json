@@ -1,0 +1,20 @@
+{
+  "version": "rq2-simd-multisig-dex-v3-20261228",
+  "description": "Same-population DEX + launchpad multi-signature priority-fee share audit across all 3,157 local raw Solana blocks (7 epochs, 443,244 successful DEX/launchpad txs), resolving the -1.569 pp all-nonvote gap between epochs 1019 and 1020.",
+  "by_epoch": {
+    "741": {"blocks": 185, "all_nonvote_bias_pp": 0.349, "dex_lp_tx": 27934, "dex_lp_multisig_pct": 16.54, "dex_lp_1sig_pct": 98.584, "dex_lp_exact_pct": 98.344, "dex_lp_bias_pp": 0.240},
+    "835": {"blocks": 192, "all_nonvote_bias_pp": 1.619, "dex_lp_tx": 30159, "dex_lp_multisig_pct": 24.90, "dex_lp_1sig_pct": 94.658, "dex_lp_exact_pct": 93.326, "dex_lp_bias_pp": 1.332},
+    "911": {"blocks": 192, "all_nonvote_bias_pp": 1.260, "dex_lp_tx": 33033, "dex_lp_multisig_pct": 14.05, "dex_lp_1sig_pct": 96.834, "dex_lp_exact_pct": 96.383, "dex_lp_bias_pp": 0.452},
+    "1000": {"blocks": 188, "all_nonvote_bias_pp": 1.398, "dex_lp_tx": 31464, "dex_lp_multisig_pct": 9.08, "dex_lp_1sig_pct": 95.583, "dex_lp_exact_pct": 95.167, "dex_lp_bias_pp": 0.416},
+    "1019": {"blocks": 36, "all_nonvote_bias_pp": 3.870, "dex_lp_tx": 6572, "dex_lp_multisig_pct": 12.17, "dex_lp_1sig_pct": 89.478, "dex_lp_exact_pct": 88.180, "dex_lp_bias_pp": 1.298},
+    "1020": {"blocks": 128, "all_nonvote_bias_pp": 2.301, "dex_lp_tx": 18309, "dex_lp_multisig_pct": 13.24, "dex_lp_1sig_pct": 92.384, "dex_lp_exact_pct": 91.353, "dex_lp_bias_pp": 1.031},
+    "1064": {"blocks": 2232, "all_nonvote_bias_pp": 1.033, "dex_lp_tx": 295773, "dex_lp_multisig_pct": 3.97, "dex_lp_1sig_pct": 95.388, "dex_lp_exact_pct": 95.201, "dex_lp_bias_pp": 0.187}
+  },
+  "boundary_1019_to_1020_comparison": {
+    "all_nonvote_bias_change_pp": -1.569,
+    "dex_lp_bias_change_pp": -0.267,
+    "reduction_factor": 5.88
+  },
+  "pooled_dex_lp_tx": 443244,
+  "pooled_blocks": 3157
+}

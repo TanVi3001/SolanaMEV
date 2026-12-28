@@ -1,0 +1,94 @@
+# Point-by-Point Response to Reviewer Feedback (Round 2 Revision: `v2.1.5-tdsc` → `v2.2.0-tdsc`)
+
+We thank the reviewer for an extraordinarily thorough, line-by-line technical audit of both the manuscript and the underlying artifact repository. Every single one of the 20 methodological, statistical, replay, and artifact points raised in the review has been addressed through new locked verification scripts (`v3`), re-run counterfactual replays, updated figures/tables, and precise text revisions—while keeping all **34 pre-frozen `CODE.sha256` scripts (`8` core RQ2 + `26` supplementary) 100% unmodified**.
+
+Below we map each comment to the exact code/data fix, new verified numbers, and updated manuscript locations.
+
+---
+
+## 1. RQ3 Counterfactual Replay: Draw Parity, Copy-Fee Accounting, Common-Sample Loss, and Stress Tests
+
+### 1.1 Selection-vs.-Evaluation Draw Parity & Exact R4 Copy-Fee Formula (`replay/m6_replay_v3.py`)
+- **Concern:** Earlier `m6_replay_v2.py` reused the same random draw set for attacker strategy selection and evaluation, used an approximate R4 copy-fee count, omitted deterministic round-robin R4 merge, and reported `R2 400ms` as highest without paired CIs across spam rules.
+- **Fix & Verified Results:** We built and ran `research/solana/replay/m6_replay_v3.py` (`17m53s`, exit 0; locked output `research/solana/validation/evidence/v3-20261228/rq3_replay_v3_results.json`) with:
+  1. **Out-of-sample evaluation draws (`30` selection + `30` independent evaluation draws)** for every randomized rule.
+  2. **Exact R4 copy-fee accounting** ($2 c_{\text{att}} + 2(k-1) c_{\text{other}}$) and both **shuffled** and **deterministic round-robin** R4 merge rules across all `R2` (`50/100/200/400 ms`) and `R4` (`k = 2, 4, 8`) configurations.
+  3. **Common-sample victim-loss reductions** (restricted to victims executing under both R0 and the candidate rule) and full victim execution transitions (`both_exec`, `r0_only_exec`, `rule_only_exec`, `neither_exec`).
+  4. **Explicit-limit-only failure rates** for Scenario C (where `554/2,684` non-victim ordinary swaps lack decoded limits).
+  5. **Paired attacker-bootstrap 95% CIs** across the leading spam-exposed rules and slot-clustered CIs.
+- **Key Numbers (Updated in Abstract, Sec. I, Sec. V-B, Sec. VI-D, Tables VIII & IX, Sec. VII-A, Sec. VIII):**
+  - **Scenario B (`n = 1,265`, R0 `173.02 SOL`):** Single-copy `R1 76.2%` (`comm 75.5%`), `R4 k=8` `72.9%` shuffled / `75.3%` det. (`comm 72.1% / 74.6%`), `R2 50–400ms` `18.1%–38.9%` (`comm 17.2%–37.8%`). Under causal spam: `R1 38.4%` (`comm 36.1%`, fail `13.07%`), `R4 k=8` `33.7%` shuf. / `35.8%` det. (`comm 31.4% / 33.6%`, fail `13.12% / 12.89%`), `R2 400ms` `38.9%` (`comm 37.8%`, fail `11.57%`).
+  - **Honest Paired CIs (ALL straddle zero):** Scenario B `R2_400ms − R1_spam = +0.48 pp [-9.48, +10.46]`, `R2_400ms − R4_k8_shuf = +5.11 pp [-1.61, +12.28]`, `R2_400ms − R4_k8_det = +3.02 pp [-5.28, +11.48]`; Scenario C `-1.17 pp [-10.30, +9.12]`, `+2.32 pp [-5.45, +11.66]`, `+1.68 pp [-5.38, +10.31]`. We removed every over-claim of a strict spam-era winner and now state that spam-era losses are statistically indistinguishable among R1, R4 MCP, and 400-ms FBA.
+  - **R3 aligned to adaptive R0 denominator:** `31.1%` static / `6.0%` evasion (Sc. B); `32.4%` / `6.2%` (Sc. C).
+
+### 1.2 Dataset Structure, CLMM Exclusion, Router-Inferred Limits, Real `slot t+1` Flow, Terminal-Price Drift, and Hindsight
+- **Dataset audit (`m6_replay_v3.py`):** `1,265` SOL cases span `1,190` distinct `(pool, slot)` pairs and `1,507` victim observations across `1,486` distinct signatures (deduplicating to `1,190` preserves all rule rankings within `1.9 pp`). Only `2/1,265` cases are CLMM pools (slots `328913639`, `336991520`; excluding them shifts reductions by `<0.2 pp`). Router-inferred limits account for `556` swaps (`211` victim, `345` other); excluding router-inferred victim cases leaves `1,081` Sc. B cases with identical rule ordering.
+- **Real `slot t+1` continuation (`jobs/hpc_v3/hpc_v3_rq1_patch.py`, with real `limits.json`):** Replaying observed `slot t+1` swaps on the `637` Scenario B cases with follow-on flow shifts R2 400-ms reduction from `38.9%` (`comm 37.8%`) to `42.2%` (`comm 40.4%`) if exit executes after `t+1` flow and `38.4%` (`comm 37.0%`) if batched with `t+1` flow (Scenario C: `36.4% → 40.1% / 36.1%`).
+- **Exogenous terminal-price drift (`m6_replay_v3.py`):** Adverse `-2%` drift raises genuine protection (`77.3%` raw / `77.2%` common-sample, `1,395` both-executing victims), whereas favorable `+2%` drift induces `α = 8×` front-running causing `1,050` victim slippage failures (`394` both-executing victims, so raw reduction rises to `75.9%` while common-sample reduction drops to `34.7%`).
+- **Hindsight check (`m6_replay_v3.py`):** Choosing a fixed spam policy on the earlier half of cases (`n = 632`) and evaluating on the later half (`n = 633`) shifts reductions by `<1 pp` (`-0.90 pp` R1, `+0.83 pp` R4 `k=8`).
+
+---
+
+## 2. RQ1 Detection, Lemma 1, Mod-64 Balance, and Short-Span Jito Controls
+
+### 2.1 Lemma 1 Boundary Truncation & Mod-64 Offset Balance (`jobs/hpc_v3/hpc_v3_rq1.py`)
+- **Concern:** Lemma 1 did not state the run-merging boundary condition; `mod 64` sampling needed verification against periodic slot effects; Algorithm 1 and `net_profit()` needed tightening.
+- **Fix & Verified Results (Sec. IV-B, Sec. VI-B):**
+  - Restated Lemma 1 conditionally (no same-direction run merging crossing the cluster boundary) and verified empirically across `4,546` clusters by truncating 16 boundary slots: **`0 / 1,226` divergent detections (`0.00%`)**.
+  - Verified `mod 64` boundary (`0..7, 56..63`) vs. interior (`8..55`) balance: no systematic periodicity across swaps/slot (`p = 0.112–0.815`), mean `log10` fee (`p = 0.820–0.993`), or strict-rule rate (`p = 0.052–0.806`).
+  - Aligned Algorithm 1 explicitly to adjacent runs, qualified `net_profit()`, and removed unqualified "lower bound" language in Sec. IV-B and Sec. VII-B.
+
+### 2.2 Short-Span ($\le 4$ tx) Distinct-Pool Jito Bundle Control (`jobs/hpc_v3/hpc_v3_rq1_patch.py`)
+- **Concern:** Comparing same-slot adjacent sandwiches (`57.3%`) only against distant controls (`0.0%`) could partly reflect transaction proximity.
+- **Fix & Verified Results (Sec. VI-B):** Audited `180` short-span ($\le 4$ transactions, median span `3`) same-slot non-sandwich triplets strictly capped at **1 control per pool** (`180` distinct pools; `hpc_v3_jito_short_controls_v2.csv`). Only **`57 / 180` (`31.7%`, Fisher $p < 10^{-9}$)** share a single Jito bundle across all three legs (vs. `781 / 1,364 = 57.3%` for strict sandwiches; `78` no bundle, `43` separate bundles, `2` adjacent-pair only), confirming strong bundle enrichment beyond proximity alone.
+
+---
+
+## 3. RQ2 Causal Identification, BAM Diagnostics, Rambachan–Roth, Fig. 3, and SIMD-0525 Robustness
+
+### 3.1 BAM Identifying Sample, Disconnect Rate, Exposure Denominator, and Planned Epoch-Only Check (`jobs/hpc_v3/hpc_v3_rq2.py`)
+- **Fix & Verified Results (Sec. V-A, Sec. VI-C):**
+  - Explicitly reported the **`75,608` identifying turns from `216` leaders** (within `103,066` eligible turns).
+  - Audited BAM persistence: **`467 / 475` (`98.3%`)** ever-BAM validators disconnect for at least one subsequent epoch, and **`4,743 / 34,491` (`13.75%`)** post-first panel turns are off-BAM—explaining why FE Poisson uses active turn-level treatment $B_{it}$ while CS-DiD / Sun–Abraham IW estimate intent-to-treat cohort adoption.
+  - Confirmed per-scheduled-turn FE Poisson (`-9.89%`, 95% CI `-36.44%` to `+27.77%`, `p = 0.559`; boot `-41.62%` to `+28.03%`) matches per-executed-swap (`-8.54%`, `p = 0.626`), and reported the planned epoch-only sensitivity (**`+0.35%`**).
+  - Narrowed Proposition 1 to active-turn conditional independence and fixed Conclusion wording (`-4.1%`, narrowing the lower 95% endpoint from `-36.1%` to `-30.9%`).
+
+### 3.2 True Rambachan–Roth Joint-Covariance FLCI, `g-1` / Balanced-Panel Diagnostics, and Upgraded 3-Panel Fig. 3
+- **Fix & Verified Results (Sec. V-A, Sec. VI-C, Fig. 3):**
+  - Replaced scalar plug-in sensitivity with **true Rambachan–Roth [30] relative-magnitude FLCIs** using the full joint 999-bootstrap covariance matrix across equal post-adoption weights `[0..23]` (`post_est = +0.150`, joint SE `0.408`): all bounds straddle zero (`Mbar=0.5`: `[-0.82, +1.12]`; `Mbar=1.0`: `[-1.10, +1.40]`, joint boot `[-4.54, +4.80]`; `Mbar=1.5`: `[-1.39, +1.69]`; `Mbar=2.0`: `[-1.69, +1.98]`).
+  - Disclosed `g-1` substitution (`29` exact, `28` substituted last pre-period, `6` dropped) and balanced 54-cohort ATT (`+0.28` per `10^5` swaps).
+  - Rebuilt **Fig. 3** (`paper/figures/fig3_rq2_bam.pdf`) as a clean 3-panel IEEE figure: (a) zoomed `[-4, 6.2]` with `clip_on=True` (zero CI bleed) and 6 truncated low-cohort bins explicitly marked, (b) full unclipped 95% CI `[-21, 6.8]` with matching `Gap (per 10^5)` y-label, and (c) edge-aligned `n_cohorts` bar chart; moved the code-style suptitle into the Figure 3 caption.
+
+### 3.3 SIMD-0525 Fitted Associations, HAC/Calendar-Time/Local Robustness, and DEX+LP Multi-Sig Audit
+- **Fix & Verified Results (Abstract, Sec. I, Sec. V-A, Sec. VI-C, Sec. VII, Sec. VIII):**
+  - Reframed SIMD-0525 claims consistently as **fitted dose-response associations** (not causal identification without an untreated control).
+  - Verified both slopes under **Newey–West HAC lags 0/3/6/12** (`priority_share` `-0.96 pp`, all `p <= 0.046`, lag-6 `p = 0.033`; `failed_share` `-7.25 pp`, all `p <= 0.00002`), **calendar-time HAC** (`-1.34 pp`, `p = 0.012`; `-7.60 pp`, `p = 0.0001`), **length-5 moving-block bootstrap** (`[-2.15, -0.08]`, `[-11.74, -3.84]`), and **local `±3 / ±5`-epoch windows** (`-0.16 / -0.64 pp` and `-2.02 / -2.31 pp`).
+  - Audited **`443,244` DEX+LP transactions across `3,157` raw blocks** (`rq2_simd_multisig_dex_v3.json`): the `1019 → 1020` multi-signature bias shift drops **5.88×** from `-1.569 pp` (all non-vote) down to **`-0.267 pp`** (`+1.298 pp → +1.031 pp`, and `+0.187 pp` at epoch 1064).
+
+---
+
+## 4. RQ4 Wallet Recognition: Tie-Fixed AP, Holm Multiplicity, In-Fold Scaling, 2×2 Ablation, and Proposed Models on `otherbot`/`highfee`
+
+### 4.1 Tie-Fixed AP, Fold Reuse, Wallet-Weighted Chance, In-Fold Scaling, and Holm Multiplicity (`jobs/hpc_v3/hpc_v3_rq4.py`)
+- **Fix & Verified Results (Sec. IV-D, Sec. VI-E, Table X):**
+  - Declared `W-hit@1` as primary metric and labeled Zheng et al. [10] and SandWatch GNN [19] explicitly as **adaptations**.
+  - Fixed AP tie handling (tie-aware weighted AP) and reported exact score-tie frequencies (`0.14%` ensemble, `0.22%` `gbdt_ctx` vs. `16.18%` Zheng GBDT), negative-window fold reuse (`334 / 59,384 = 0.56%`), and wallet-weighted chance (`4.793%` `std`, `5.35%` `hard`).
+  - Verified **within-fold z-score scaling** (`std`: `89.4% W / 76.1% S / 0.739 raw / 0.826 softmax`; `hard`: `77.0% / 61.1% / 0.558 / 0.684`) matches pooled scaling to `<0.004`.
+  - Reported **Holm multiplicity correction across the 20-test family**: on `std`, `GBDT+ctx+Hybrid` retains Holm significance (`p = 0.020`) over SandWatch GNN on 4/5 metrics and over Zheng RF/GBDT on AUPRC (`p <= 0.028`), while its smaller edges over `gbdt_ctx` are nominal (`Holm p = 0.144–0.168`); on `hard`, it retains Holm `p <= 0.022` over `gbdt_ctx` (softmax AUPRC), Zheng RF (4/5 metrics), Zheng GBDT (S-hit@1, softmax AUPRC), and SandWatch GNN (S-hit@1, raw & softmax AUPRC).
+  - Clarified `89.4%` in Conclusion as average within-wallet 1-vs-20 hit@1 (not a population-wide scan).
+
+### 4.2 2×2 Learner × Feature Cross & Proposed Models on `otherbot` / `highfee` (`Table XI`)
+- **Fix & Verified Results (Sec. VI-E, Table XI):**
+  - Full 2×2 cross on `otherbot`: `rf_32feat` (`82.4% W [78.5, 86.2]`, `46.2% S`, `0.485 AP`) and `rf_zheng` (`82.7% [79.0, 86.5]`, `46.2%`, `0.480`) both outperform `gbdt_32feat` (`76.2%`, `38.5%`, `0.424`) and `gbdt_zheng` (`76.6%`, `38.8%`, `0.418`) — proving the gain comes from the Random Forest learner, not from dropping slot-position features.
+  - Proposed `gbdt_ctx`, `Hybrid`, and `GBDT+ctx+Hybrid` on `highfee` & `otherbot` (`jobs/hpc_v3/hpc_v3_rq4_bot.py`, locked in `hpc_v3_rq4_bot.json`):
+    - On **`highfee`** (`2,996` sets, `330` wallets; both pos & neg have `n_main_cases == 0 & n_other_cases == 0`), `gbdt_ctx` achieves `95.4% W-hit@1 [93.8, 96.8]` (`76.5% S-hit@1`, `0.786 AP`), nested `Hybrid` achieves `93.4% [91.8, 94.9]` (`72.8% S`, `0.754 AP`), and `GBDT+ctx+Hybrid` achieves `94.3% [92.7, 95.7]` (`77.3% S`, `0.791` pooled / `0.786` in-fold AP), while compact 32-feature tabular trees remain highest on `highfee` (`98.4%–98.6%`).
+    - On **`otherbot`**, auditing the sequence/pool features revealed a direct selection-criterion overlap: because `otherbot` negatives are defined by `n_other_cases > 0` while positives are filtered to `n_other_cases == 0`, the sequence feature `flip_same_pool` fires on **`99.4%`** of `otherbot` negatives versus **`32.9%`** of positives (inflating `gbdt_ctx`/`Hybrid` to `97.9%–98.5% W-hit@1`). To avoid reporting a label-construction artifact, we explicitly disclose this overlap in Sec. VI-E and keep the `otherbot` rows in Table XI strictly on the clean 2×2 tabular comparison (which excludes `flip_same_pool`).
+
+---
+
+## 5. Literature, Compute Accounting, Protocol Generality, and Artifact Reproducibility
+
+- **Citations (`bib.tex`, Sec. II, Sec. III):** Added **Gogol et al. (2026)** (`arXiv:2601.19570`) comparing L2 private-mempool sandwiching with Solana's public leader schedule, and **Jito BAM mainnet launch** (**September 25, 2025**, `https://bam.dev`); clarified on-chain tip transfers vs. off-ledger bundle metadata.
+- **Compute Budget (Table V, Sec. VI-A):** Separated **Wall-clock (h)** and **Effort (CPU-h / GPU-h)** columns cleanly.
+- **Protocol Generality (Sec. IV-A, Sec. VII-B):** Documented parameterized leader-turn length $L_{\text{turn}}$ (compatible with upcoming 2-slot turns under `SIMD-0497`) and relevance of joint R4 MCP + 50-ms R2 FBA replay to proposed multi-proposer/short-slot architectures (`Constellation`).
+- **One-Command Table Reproduction & Disclosure (`scripts/reproduce_tables.py`, `DEVIATIONS.md`, Appendix B):** Added `scripts/reproduce_tables.py` (`exit 0`, regenerating Tables VI–XI directly from named locked JSON inputs), explicitly disclosed the unimplemented off-ledger bundle-share secondary outcome in `DEVIATIONS.md` and Appendix B, preserved all `34/34` pre-frozen `CODE.sha256` files untouched, and tagged release **`v2.2.0-tdsc`**.

@@ -201,3 +201,14 @@ Note 2026-12-17 23:3x (M5). Timing benchmark job 454346 (m5_gpu_bench.sbatch, sh
   2,124 turns) are counts of the same unvalidated measure.
 - The band test belongs to the M5 plan, not to this plan. Using it to qualify RQ2 is a post-freeze judgement and is
   reported as such.
+
+
+## 2026-12-28 (+07) — Round 2 (v2.2.0-tdsc) disclosure & post-review v3 verification scripts
+- **Omitted secondary bundle-share / tip outcome:** As noted in the 2026-12-17 entry above, the Jito tip / bundle-share secondary outcome mentioned in `BAM_SECONDARY_PLAN` was never implemented in the frozen `rq2_bam_secondary.py` (Old Faithful CAR archives do not contain off-ledger Jito bundle metadata) and was therefore omitted from the confirmatory run. This omission is now explicitly disclosed in Appendix B and Section VII-B.
+- **Planned epoch-only sensitivity (`+0.35%`):** Reported explicitly alongside the primary FE Poisson bound (`-8.54%`) in `scripts/reproduce_tables.py` and Section VI-C.
+- **Post-review v3 verification scripts (all 34 pre-frozen `CODE.sha256` scripts untouched):**
+  - `research/solana/replay/m6_replay_v3.py` (parity-fixed out-of-sample replay, common-sample loss, execution transitions, slot-clustered CIs, paired attacker-bootstrap CIs, R3 alignment, terminal-price drift, earlier-case hindsight, and dataset/CLMM/router-limit audits).
+  - `research/solana/jobs/hpc_v3/hpc_v3_rq1.py` & `hpc_v3_rq1_patch.py` (Lemma 1 boundary truncation, mod-64 offset balance, distinct-pool <=4-tx Jito controls, real slot t+1 continuation).
+  - `research/solana/jobs/hpc_v3/hpc_v3_rq2.py` & local DEX+LP multi-sig audit (`rq2_simd_multisig_dex_v3.json`) (BAM disconnect audit, per-scheduled-turn FE Poisson, joint-cov Rambachan-Roth FLCI, g-1/balanced-panel Sun-Abraham/CS diagnostics, SIMD HAC/calendar-time/local-window robustness).
+  - `research/solana/jobs/hpc_v3/hpc_v3_rq4.py` & `hpc_v3_rq4_bot.py` (tie-fixed weighted AP, Holm multiplicity, fold reuse, wallet-weighted chance, in-fold z-score scaling, 2x2 learner-by-feature cross, and proposed models on `otherbot`/`highfee`).
+  - `scripts/reproduce_tables.py` (direct one-command reproduction of Tables VI–XI from locked JSON inputs).

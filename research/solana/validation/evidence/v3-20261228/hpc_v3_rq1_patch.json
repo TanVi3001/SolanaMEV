@@ -1,0 +1,78 @@
+{
+  "version": "hpc-v3-rq1-patch-20261228",
+  "t24_slot_t1_with_limits": {
+    "B": {
+      "n_cases": 1265,
+      "cases_with_slot_t1_swaps": 637,
+      "r0_adaptive_sol": 173.0248,
+      "modes": {
+        "no_flow": {
+          "loss_sol": 105.7996,
+          "reduction_pct": 38.85,
+          "common_sample_both_exec": 1372,
+          "common_sample_reduction_pct": 37.78
+        },
+        "after_t1": {
+          "loss_sol": 99.945,
+          "reduction_pct": 42.24,
+          "common_sample_both_exec": 1317,
+          "common_sample_reduction_pct": 40.44
+        },
+        "batch_t1": {
+          "loss_sol": 106.5224,
+          "reduction_pct": 38.44,
+          "common_sample_both_exec": 1347,
+          "common_sample_reduction_pct": 37.01
+        }
+      }
+    },
+    "C": {
+      "n_cases": 1230,
+      "cases_with_slot_t1_swaps": 604,
+      "r0_adaptive_sol": 166.1355,
+      "modes": {
+        "no_flow": {
+          "loss_sol": 105.6279,
+          "reduction_pct": 36.42,
+          "common_sample_both_exec": 1320,
+          "common_sample_reduction_pct": 35.6
+        },
+        "after_t1": {
+          "loss_sol": 99.5265,
+          "reduction_pct": 40.09,
+          "common_sample_both_exec": 1264,
+          "common_sample_reduction_pct": 38.46
+        },
+        "batch_t1": {
+          "loss_sol": 106.1068,
+          "reduction_pct": 36.13,
+          "common_sample_both_exec": 1292,
+          "common_sample_reduction_pct": 34.86
+        }
+      }
+    }
+  },
+  "t23_jito_distinct_pool_controls": {
+    "n_controls_sampled": 180,
+    "distinct_pools": 180,
+    "n_pool_matched": 180,
+    "n_valid_lookups": 180,
+    "counts_all": {
+      "any_bundle_not_shared": 43,
+      "no_bundle": 78,
+      "all_three_one_bundle": 57,
+      "adjacent_pair_one_bundle": 2
+    },
+    "all_three_shared_rate": 0.31667,
+    "counts_pool_matched": {
+      "any_bundle_not_shared": 43,
+      "no_bundle": 78,
+      "all_three_one_bundle": 57,
+      "adjacent_pair_one_bundle": 2
+    },
+    "pool_matched_shared_rate": 0.31667,
+    "median_tx_span": 3.0,
+    "csv_path": "/datastore/dungtrt/solmev_v3_hpc/outputs/hpc_v3_jito_short_controls_v2.csv"
+  },
+  "runtime_s": 1847.2
+}

@@ -48,74 +48,153 @@ def set_ieee_sans_style():
         "ytick.major.width": 0.85,
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
+        "axes.unicode_minus": True,
         "mathtext.fontset": "dejavusans",
         "hatch.linewidth": 0.75,
     })
 
 def render_fig3_bam():
-    """Fig. 3: Full-horizon BAM cohort event study (-144 to +125 epochs) with 95% bootstrap CI band."""
-    src_v1 = ROOT / "validation/evidence/rq2-prereg-20261213/confirm_run_450151/rq2_confirm_result.json"
-    src_ci = ROOT / "validation/evidence/wave2-v2-20261227/rq2_sa_fig3_ci_v2.json"
-    res = json.loads(src_v1.read_text(encoding="utf-8"))
-    vci = json.loads(src_ci.read_text(encoding="utf-8"))
+    """Fig. 3: IEEE TDSC 1-column (3.5 in, 8 pt) full-horizon BAM cohort event study (-144 to +125 epochs):
+      (a) Zoomed view [-4.0, +6.2] with clipped 95% CI and explicit truncation markers,
+      (b) Companion full unclipped 95% CI [-22.0, +10.5] with uniform y-ticks (-20, -10, 0, 10),
+      (c) Contributing cohort counts (n_cohorts) edge-aligned on [kb, kb+6) bins.
+    """
+    src_v3 = ROOT / "validation/evidence/v3-20261228/hpc_v3_rq2.json"
+    v3 = json.loads(src_v3.read_text(encoding="utf-8"))
 
-    m_pre24 = vci["modes"]["pre24_mean"]
-    m_g1 = vci["modes"]["canonical_g_minus_1"]
-    b_pre24 = m_pre24["cs_event_time_bins_ci95"]
-    b_g1 = m_g1["cs_event_time_bins_ci95"]
+    bins = v3["t31_t32_rr_sa_fig3"]["fig3_full_unclipped_bins"]
+    kb = np.array([b["kb"] for b in bins], dtype=float)
+    x = kb + 3.0  # exact geometric center of each 6-epoch bin [kb, kb + 6)
+    y_cs = np.array([b["cs_est"] for b in bins], dtype=float)
+    lo_cs = np.array([b["cs_ci95"][0] for b in bins], dtype=float)
+    hi_cs = np.array([b["cs_ci95"][1] for b in bins], dtype=float)
+    y_sa = np.array([b["sa_est"] for b in bins], dtype=float)
+    n_coh = np.array([b["n_cohorts"] for b in bins], dtype=int)
 
-    keys = sorted(b_pre24.keys(), key=lambda s: int(s.split("..")[0]))
-    x = np.array([int(k.split("..")[0]) + 2.5 for k in keys])
-    y_pre24 = np.array([b_pre24[k]["est"] for k in keys])
-    lo_pre24 = np.array([b_pre24[k]["ci95"][0] for k in keys])
-    hi_pre24 = np.array([b_pre24[k]["ci95"][1] for k in keys])
-    y_g1 = np.array([b_g1[k]["est"] for k in keys])
-
-    p = res["primary"]
-    eff = 100.0 * (math.exp(p["beta"]) - 1.0)
-    pval = p["p"]
-    att = m_pre24["cs_post_att_per_100k"]["est"]
-    sa_att = m_pre24["sun_abraham_iw_post_att_per_100k"]["est"]
-
+    # Strict IEEE Transactions 1-column typography: 3.5 in width, >= 8 pt labels/ticks, >= 0.5 pt strokes
     set_ieee_sans_style()
-    fig, ax = plt.subplots(figsize=(3.55, 2.7))
-    ax.axvspan(-24, 0, color="#ECECEC", alpha=0.85, zorder=0, label=r"$[g-24,\,g-1]$ ref.")
-    ax.fill_between(x, lo_pre24, hi_pre24, color=LIGHT_BLUE, alpha=0.55, lw=0, zorder=1, label="95% boot CI")
-    ax.axhline(0, color=BLACK, lw=0.85, ls="-", zorder=2)
-    ax.axvline(0, color=BLACK, lw=1.05, ls="--", zorder=2)
+    plt.rcParams.update({
+        "font.size": 8.0,
+        "axes.labelsize": 8.0,
+        "axes.titlesize": 8.0,
+        "xtick.labelsize": 7.8,
+        "ytick.labelsize": 7.8,
+        "legend.fontsize": 7.4,
+        "axes.linewidth": 0.70,
+        "xtick.major.width": 0.65,
+        "ytick.major.width": 0.65,
+        "xtick.major.size": 3.0,
+        "ytick.major.size": 3.0,
+        "xtick.direction": "in",
+        "ytick.direction": "in",
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
+        "axes.unicode_minus": True,
+    })
 
-    ax.plot(x, y_g1, color=VERM, lw=1.0, ls="--", marker="^", ms=2.4, mfc="white",
-            mec=VERM, mew=0.7, alpha=0.9, zorder=3, label=r"Canonical $g-1$")
-    ax.plot(x, y_pre24, color=BLUE, lw=1.45, ls="-", marker="o", ms=2.7, mfc=BLUE,
-            mec="white", mew=0.45, zorder=4, label=r"CS $g-24\mathrm{:}g-1$")
-
-    ax.text(4.0, 4.95, "BAM adoption", fontsize=7.1, color=BLACK, fontweight="bold", ha="left", va="top")
-    ax.set_title(
-        f"FE Poisson: {eff:+.1f}% (p={pval:.3f}) | CS: {att:+.2f} | SA IW: {sa_att:+.2f}",
-        loc="left", fontsize=6.8, color=BLACK, fontweight="bold", pad=27,
+    fig, (ax1, ax2, ax3) = plt.subplots(
+        3, 1, figsize=(3.50, 4.45), sharex=True,
+        gridspec_kw={"height_ratios": [2.25, 1.25, 0.95], "hspace": 0.36},
     )
-    ax.set_xlabel("Epochs relative to BAM adoption (6-epoch bins, full horizon)")
-    ax.set_ylabel("Strict case gap (per $10^5$ swaps)")
-    ax.set_xlim(-148, 129)
-    ax.set_xticks([-144, -108, -72, -36, 0, 36, 72, 108])
-    ax.set_ylim(-3.6, 5.3)
-    ax.yaxis.grid(True, color=GRID, lw=0.65)
-    ax.set_axisbelow(True)
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    ax.legend(loc="lower center", bbox_to_anchor=(0.49, 1.00), ncol=2, frameon=False,
-              fontsize=6.4, handlelength=1.45, columnspacing=0.9, labelspacing=0.25, handletextpad=0.35)
-    fig.tight_layout(pad=0.35)
+
+    def style_ieee_panel(ax, title_str):
+        ax.set_title(title_str, loc="left", pad=4.0, fontsize=8.0, fontweight="bold", color=BLACK)
+        ax.yaxis.grid(True, color="#D8D8D8", lw=0.50, ls=":")
+        ax.set_axisbelow(True)
+        ax.spines["top"].set_color("#BDBDBD")
+        ax.spines["right"].set_color("#BDBDBD")
+        ax.spines["top"].set_linewidth(0.55)
+        ax.spines["right"].set_linewidth(0.55)
+        ax.spines["left"].set_color(BLACK)
+        ax.spines["bottom"].set_color(BLACK)
+        ax.tick_params(top=False, right=False, pad=3.0)
+
+    # Panel (a): Zoomed main view with strict clip_on=True and clean visual hierarchy
+    y_lo_z, y_hi_z = -4.0, 6.2
+    h_ref = ax1.axvspan(-24, 0, color="#EDEDED", alpha=0.90, zorder=0, label=r"$[g-24,\,g-1]$ ref.")
+    h_ci = ax1.fill_between(
+        x, np.clip(lo_cs, y_lo_z, y_hi_z), np.clip(hi_cs, y_lo_z, y_hi_z),
+        color=BLUE, alpha=0.20, lw=0, zorder=1, clip_on=True, label="95% boot CI",
+    )
+    ax1.axhline(0, color="#222222", lw=0.65, zorder=2)
+    ax1.axvline(0, color=BLACK, lw=0.90, ls="--", zorder=2)
+    (h_sa,) = ax1.plot(
+        x, y_sa, color=VERM, lw=1.05, ls="--", dashes=(3.4, 1.8), marker="^", ms=2.8,
+        markevery=2, mfc="white", mec=VERM, mew=0.75, alpha=0.95, zorder=3, label="Sun–Abraham IW",
+    )
+    (h_cs,) = ax1.plot(
+        x, y_cs, color=BLUE, lw=1.35, ls="-", marker="o", ms=2.1, mfc=BLUE,
+        mec="white", mew=0.35, zorder=4, label="CS-DiD",
+    )
+
+    trunc_lo = lo_cs < y_lo_z
+    h_tr = None
+    if np.any(trunc_lo):
+        h_tr = ax1.scatter(
+            x[trunc_lo], np.full(np.sum(trunc_lo), y_lo_z + 0.30),
+            marker="v", s=12, color=BLUE, linewidths=0.2, zorder=5, label=r"CI $< -4$ (see b)",
+        )
+
+    style_ieee_panel(ax1, "(a) Zoomed view")
+    ax1.text(4.0, 5.70, "BAM adoption", fontsize=7.5, color=BLACK, fontweight="bold", ha="left", va="top")
+    ax1.set_ylim(y_lo_z, y_hi_z)
+    ax1.set_yticks([-4, -2, 0, 2, 4, 6])
+
+    # Panel (b): Companion full unclipped range with uniform ticks (-20, -10, 0, 10)
+    ax2.axvspan(-24, 0, color="#EDEDED", alpha=0.90, zorder=0)
+    ax2.fill_between(x, lo_cs, hi_cs, color=BLUE, alpha=0.23, lw=0, zorder=1, clip_on=True)
+    ax2.axhline(0, color="#222222", lw=0.65, zorder=2)
+    ax2.axvline(0, color=BLACK, lw=0.90, ls="--", zorder=2)
+    ax2.plot(x, y_cs, color=BLUE, lw=1.10, zorder=3)
+    style_ieee_panel(ax2, "(b) Full 95% CI range")
+    y_min_full = min(-22.0, float(np.floor(lo_cs.min() - 1.5)))
+    ax2.set_ylim(y_min_full, 10.8)
+    ax2.set_yticks([-20, -10, 0, 10])
+
+    # Panel (c): Number of contributing cohorts per [kb, kb+6) bin, edge-aligned
+    ax3.axvspan(-24, 0, color="#EDEDED", alpha=0.90, zorder=0)
+    ax3.axvline(0, color=BLACK, lw=0.90, ls="--", zorder=2)
+    ax3.bar(kb + 0.35, n_coh, width=5.3, align="edge", color="#C9CFD5", edgecolor="#484E54", lw=0.50, zorder=3)
+    style_ieee_panel(ax3, "(c) Contributing cohorts per bin")
+    ax3.set_xlabel("Epochs relative to BAM adoption (6-epoch bins)", fontsize=8.0, labelpad=4)
+    ax3.set_xlim(-148, 129)
+    ax3.set_xticks([-144, -108, -72, -36, 0, 36, 72, 108])
+    ax3.set_ylim(0, 56)
+    ax3.set_yticks([0, 25, 50])
+
+    # Exact canvas layout keeping final width at 3.50 in
+    fig.subplots_adjust(left=0.175, right=0.985, top=0.855, bottom=0.105)
+
+    # Mathematically identical x-coordinate for both Y-axis labels
+    p1 = ax1.get_position()
+    p2 = ax2.get_position()
+    p3 = ax3.get_position()
+    y_mid_ab = 0.5 * (p1.y1 + p2.y0)
+    y_mid_c = 0.5 * (p3.y1 + p3.y0)
+    fig.text(0.032, y_mid_ab, r"Case-rate gap (per $10^5$ swaps)",
+             rotation="vertical", va="center", ha="center", fontsize=8.0, color=BLACK)
+    fig.text(0.032, y_mid_c, "Cohorts",
+             rotation="vertical", va="center", ha="center", fontsize=8.0, color=BLACK)
+
+    # Single unified 2-row legend flush-left with panel (a) title, auto column widths (zero overlap)
+    leg_handles = [h_cs, h_sa, h_ref, h_ci] + ([h_tr] if h_tr is not None else [])
+    ax1.legend(
+        handles=leg_handles,
+        loc="lower left", bbox_to_anchor=(-0.01, 1.12), ncol=3,
+        frameon=False, borderaxespad=0.0,
+        fontsize=6.9, handlelength=1.35, columnspacing=0.90, labelspacing=0.40, handletextpad=0.32,
+    )
+
     OUT_PAPER_FIGS.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT_PAPER_FIGS / "fig3_rq2_bam.pdf")
+    fig.savefig(OUT_PAPER_FIGS / "fig3_rq2_bam.pdf", bbox_inches="tight", pad_inches=0.05)
     if OUT_FIGS is not None and OUT_FIGS != OUT_PAPER_FIGS:
         OUT_FIGS.mkdir(parents=True, exist_ok=True)
-        fig.savefig(OUT_FIGS / "fig3_rq2_bam.pdf")
+        fig.savefig(OUT_FIGS / "fig3_rq2_bam.pdf", bbox_inches="tight", pad_inches=0.05)
     if OUT_PREVIEW is not None:
         OUT_PREVIEW.mkdir(parents=True, exist_ok=True)
-        fig.savefig(OUT_PREVIEW / "fig3_rq2_bam.png", dpi=300)
+        fig.savefig(OUT_PREVIEW / "fig3_rq2_bam.png", dpi=300, bbox_inches="tight", pad_inches=0.05)
     plt.close(fig)
-    print(f"OK {OUT_PAPER_FIGS / 'fig3_rq2_bam.pdf'} (full horizon -144..+125 with 95% bootstrap CI band)")
+    print(f"OK {OUT_PAPER_FIGS / 'fig3_rq2_bam.pdf'} (IEEE TDSC 3.5in 8pt 3-panel; {int(np.sum(trunc_lo))} clipped bins marked)")
 
 def render_fig4_slot_time():
     """Fig. 4: Grouped vertical bar chart for SIMD-0525 50-ms steps vs. Alpenglow (pp, 95% CI)."""

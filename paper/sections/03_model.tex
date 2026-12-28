@@ -2,7 +2,7 @@
 \label{sec:model}
 
 \subsection{Solana Transaction Pipeline}
-Time on Solana is divided into slots and epochs of 432,000 slots. Each leader produces four consecutive slots, forming a four-slot leader turn. The leader schedule of an epoch is computed from a stake snapshot and a seed fixed before the epoch begins, and it is public, so any participant can see which validator will lead each slot. Users pay a base fee per signature, an optional priority fee per compute unit, and, through Jito's auction layer, off-ledger tips that buy transaction placement in bundles. AMM pools hold their reserves in vault token accounts, so every swap changes the pre- and post-transaction token balances recorded directly in the ledger.
+Time on Solana is divided into slots and epochs of 432,000 slots. Each leader produces four consecutive slots, forming a four-slot leader turn. The leader schedule of an epoch is computed from a stake snapshot and a seed fixed before the epoch begins, and it is public, so any participant can see which validator will lead each slot. Users pay a base fee per signature, an optional priority fee per compute unit, and, through Jito's auction layer, on-chain SOL tip transfers to Jito tip accounts alongside off-ledger bundle metadata that coordinates multi-transaction placement. AMM pools hold their reserves in vault token accounts, so every swap changes the pre- and post-transaction token balances recorded directly in the ledger.
 
 \begin{figure*}[t]
 \centering
@@ -12,7 +12,7 @@ Time on Solana is divided into slots and epochs of 432,000 slots. Each leader pr
 \end{figure*}
 
 \subsection{Protocol Changes}
-Table~\ref{tab:timeline} lists the three Solana protocol changes studied in this work. BAM launched on mainnet in September 2025 with a small set of validators and expanded as additional validators opted in, creating staggered adoption \cite{jito2025bam}. SIMD-0525 reduced slot duration in four feature-gated steps of 50~ms, reaching 200~ms at epoch 1053 on October 9, 2026 while keeping 432,000 slots per epoch and four-slot leader turns \cite{solana2026slots}. Alpenglow, whose voting protocol Votor was specified in SIMD-0326, activated at epoch 1064 on October 21, 2026 \cite{solana2026alpenglow,anza2025alpenglow}. Because epochs retain their slot count, each slot-time reduction shortens the wall-clock length of an epoch; we therefore index observations by epoch and control for calendar effects.
+Table~\ref{tab:timeline} lists the three Solana protocol changes studied in this work. BAM launched on mainnet on September 25, 2025 with a small set of validators and expanded as additional validators opted in, creating staggered adoption \cite{jito2025bam,jito2025bamlaunch}. SIMD-0525 reduced slot duration in four feature-gated steps of 50~ms, reaching 200~ms at epoch 1053 on October 9, 2026 while keeping 432,000 slots per epoch and four-slot leader turns \cite{solana2026slots}. Alpenglow, whose voting protocol Votor was specified in SIMD-0326, activated at epoch 1064 on October 21, 2026 \cite{solana2026alpenglow,anza2025alpenglow}. Because epochs retain their slot count, each slot-time reduction shortens the wall-clock length of an epoch; we therefore index observations by epoch and control for calendar effects.
 
 \begin{table}[t]
 \centering

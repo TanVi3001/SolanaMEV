@@ -1,0 +1,104 @@
+# SolMEV Reproduced Tables VI-XI (Direct from Named Locked JSON Inputs)
+
+## Table VI — Strict-Rule 25-Draw Permutation Controls (12,546 Clusters + 39 Tier A)
+| Band | Obs. | Label ctrl | Order ctrl | Obs./max | Verdict |
+| :--- | ---: | ---: | ---: | ---: | :---: |
+| Exploratory dev | 160 | 12.2 | 28.4 | 5.64x | PASS |
+| Exploratory holdout | 163 | 12.2 | 26.8 | 6.08x | PASS |
+| Early ext. (741-779) | 820 | 62.8 | 143.0 | 5.73x | PASS |
+| Early ext. (780-919) | 544 | 35.4 | 93.9 | 5.79x | PASS |
+| Confirmatory (940-963) | 111 | 13.8 | 28.0 | 3.97x | FAIL |
+| Confirmatory (964-999) | 132 | 30.3 | 40.5 | 3.26x | FAIL |
+| Confirmatory (1000-1039) | 279 | 18.4 | 87.5 | 3.19x | FAIL |
+| Confirmatory (1040-1084) | 234 | 12.2 | 65.2 | 3.59x | FAIL |
+| Tier A slice (39 ranges) | 395 | 18.7 | 115.1 | 3.43x | FAIL |
+
+## Table VII — Pre-Registered Causal Estimates & V3 Diagnostics (RQ2)
+| Estimator / Check | Estimate | 95% CI | p-value |
+| :--- | ---: | :--- | ---: |
+| BAM FE Poisson (per executed swap; 75,608 turns, 216 leaders) | -8.54% | [-36.14%, +30.98%] | 0.626 |
+| BAM FE Poisson (per scheduled turn; 75,608 turns) | -9.89% | [-36.44%, +27.77%] | 0.559 |
+| BAM planned epoch-only sensitivity | +0.35% | — | nan |
+| Rambachan-Roth RM (joint cov, Mbar=1.0) FLCI | +0.150 | [-1.104, +1.403] | includes 0 |
+| Validator disconnect rate (post-first turns off) | 13.75% | (4743/34491 turns) | — |
+| SIMD-0525 priority-fee share (per 50 ms) | -0.92 pp | [-1.44, -0.40] (HAC6 p=0.0334) | Holm 0.0027 |
+| SIMD-0525 failed-tx share (per 50 ms) | -7.01 pp | [-8.93, -5.09] (HAC6 p=0.0000) | Holm 0.0000 |
+| Multi-sig DEX+LP bias change (1019->1020; 443,244 txs) | -0.267 pp | (vs. -1.569 pp all non-vote) | — |
+
+## Tables VIII & IX — Parity-Fixed Counterfactual Replay v3 (Scenarios B & C)
+### Scenario B (n=1265 cases, R0=173.02 SOL)
+| Rule | Reduction [95% CI] | Common-sample | Ord. fail (All / Explicit) |
+| :--- | :--- | ---: | :---: |
+| R1_single_oos | 76.23% [67.8, 85.5] | 75.48% | 11.51% / 11.51% |
+| R1_spam_oos | 38.37% [29.9, 47.5] | 36.13% | 13.07% / 13.07% |
+| R2_50ms | 18.11% [14.5, 22.2] | 17.19% | 8.59% / 8.59% |
+| R2_100ms | 22.00% [17.7, 27.4] | 20.67% | 9.96% / 9.96% |
+| R2_200ms | 26.44% [22.1, 31.4] | 25.23% | 11.23% / 11.23% |
+| R2_400ms | 38.85% [34.1, 44.6] | 37.78% | 11.57% / 11.57% |
+| R4_k2_single_shuf | 72.33% [68.3, 76.2] | 71.66% | 10.10% / 10.10% |
+| R4_k2_spam_shuf | 40.56% [32.7, 48.3] | 38.64% | 12.30% / 12.30% |
+| R4_k4_single_shuf | 72.27% [68.3, 76.0] | 71.44% | 10.99% / 10.99% |
+| R4_k4_spam_shuf | 34.83% [29.4, 40.2] | 32.68% | 12.87% / 12.87% |
+| R4_k8_single_shuf | 72.93% [68.0, 77.8] | 72.13% | 11.32% / 11.32% |
+| R4_k8_spam_shuf | 33.74% [28.1, 39.2] | 31.42% | 13.12% / 13.12% |
+| R4_k8_single_det | 75.33% [69.3, 81.6] | 74.56% | 11.19% / 11.19% |
+| R4_k8_spam_det | 35.83% [28.7, 42.7] | 33.63% | 12.89% / 12.89% |
+- Paired attacker-bootstrap 95% CIs: `R2_400ms - R1_spam` = +0.48 pp [-9.48, +10.46]; `R2_400ms - R4_k8_spam_det` = +3.02 pp [-5.28, +11.48].
+### Scenario C (n=1230 cases, R0=166.14 SOL)
+| Rule | Reduction [95% CI] | Common-sample | Ord. fail (All / Explicit) |
+| :--- | :--- | ---: | :---: |
+| R1_single_oos | 77.50% [68.3, 87.2] | 76.99% | 7.99% / 10.07% |
+| R1_spam_oos | 37.59% [28.7, 46.3] | 34.55% | 11.62% / 14.64% |
+| R2_50ms | 15.93% [12.4, 19.9] | 15.26% | 4.58% / 5.77% |
+| R2_100ms | 19.51% [15.2, 24.3] | 18.54% | 6.00% / 7.56% |
+| R2_200ms | 24.04% [19.7, 28.9] | 23.10% | 7.19% / 9.06% |
+| R2_400ms | 36.42% [31.7, 41.7] | 35.60% | 7.49% / 9.44% |
+| R4_k2_single_shuf | 71.87% [67.9, 75.4] | 71.43% | 7.10% / 8.94% |
+| R4_k2_spam_shuf | 36.03% [30.4, 41.2] | 33.27% | 11.25% / 14.17% |
+| R4_k4_single_shuf | 72.80% [68.6, 76.6] | 72.23% | 7.52% / 9.48% |
+| R4_k4_spam_shuf | 34.43% [28.2, 39.9] | 31.55% | 11.50% / 14.49% |
+| R4_k8_single_shuf | 73.26% [67.0, 79.7] | 72.73% | 7.84% / 9.87% |
+| R4_k8_spam_shuf | 34.10% [27.0, 40.7] | 31.08% | 11.59% / 14.61% |
+| R4_k8_single_det | 72.95% [66.8, 78.6] | 72.38% | 7.60% / 9.58% |
+| R4_k8_spam_det | 34.74% [28.2, 41.3] | 31.81% | 11.58% / 14.60% |
+- Paired attacker-bootstrap 95% CIs: `R2_400ms - R1_spam` = -1.17 pp [-10.30, +9.12]; `R2_400ms - R4_k8_spam_det` = +1.68 pp [-5.38, +10.31].
+
+## Table X — Five-Fold Strict Nested Wallet-Disjoint Recognition (Tie-Fixed AP & In-Fold Scaling)
+### Regime `std` (sets=2996, wallets=330, chance set=4.79% / wallet=4.79%)
+| Model | W-hit@1 | S-hit@1 | Rank | Raw AUPRC | Softmax AUPRC | Tie frac |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| gbdt | 87.7% | 71.7% | 2.02 | 0.706 | 0.783 | 4.86% |
+| gbdt_ctx | 88.6% | 74.0% | 1.88 | 0.736 | 0.804 | 0.22% |
+| hybrid | 87.9% | 73.6% | 2.08 | 0.697 | 0.792 | 0.31% |
+| gbdt_ctx+hybrid_pooled | 89.4% | 76.0% | 1.90 | 0.740 | 0.826 | 0.14% |
+| gbdt_ctx+hybrid_infold | 89.4% | 76.1% | 1.90 | 0.739 | 0.826 | 0.14% |
+| ext_zheng2026_rf | 87.3% | 70.4% | 2.20 | 0.685 | 0.757 | 6.58% |
+| ext_zheng2026_gbdt | 87.7% | 69.1% | 2.13 | 0.675 | 0.744 | 16.18% |
+| ext_sandwatch_gnn | 87.3% | 73.5% | 2.04 | 0.700 | 0.793 | 0.38% |
+### Regime `hard` (sets=2966, wallets=330, chance set=7.40% / wallet=5.35%)
+| Model | W-hit@1 | S-hit@1 | Rank | Raw AUPRC | Softmax AUPRC | Tie frac |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| gbdt | 74.9% | 56.9% | 2.39 | 0.533 | 0.618 | 4.12% |
+| gbdt_ctx | 77.7% | 60.7% | 2.30 | 0.571 | 0.649 | 1.33% |
+| hybrid | 74.9% | 57.7% | 2.42 | 0.467 | 0.630 | 1.38% |
+| gbdt_ctx+hybrid_pooled | 77.0% | 61.1% | 2.28 | 0.562 | 0.685 | 1.24% |
+| gbdt_ctx+hybrid_infold | 77.0% | 61.1% | 2.29 | 0.558 | 0.684 | 1.24% |
+| ext_zheng2026_rf | 74.1% | 52.7% | 2.72 | 0.496 | 0.600 | 6.41% |
+| ext_zheng2026_gbdt | 74.9% | 54.0% | 2.56 | 0.518 | 0.596 | 9.43% |
+| ext_sandwatch_gnn | 75.0% | 58.8% | 2.35 | 0.468 | 0.645 | 1.42% |
+
+## Table XI — 2x2 Learner x Feature Cross on `otherbot` & `highfee`
+### Control `otherbot`
+| Variant | W-hit@1 | S-hit@1 | Mean Rank | AUPRC |
+| :--- | ---: | ---: | ---: | ---: |
+| gbdt_32feat | 76.2% | 38.5% | 4.46 | 0.424 |
+| rf_32feat | 82.4% | 46.2% | 3.65 | 0.485 |
+| gbdt_zheng_feat | 76.6% | 38.8% | 4.55 | 0.418 |
+| rf_zheng_feat | 82.7% | 46.2% | 3.78 | 0.480 |
+### Control `highfee`
+| Variant | W-hit@1 | S-hit@1 | Mean Rank | AUPRC |
+| :--- | ---: | ---: | ---: | ---: |
+| gbdt_32feat | 98.4% | 88.6% | 1.26 | 0.900 |
+| rf_32feat | 98.6% | 87.8% | 1.35 | 0.888 |
+| gbdt_zheng_feat | 98.5% | 88.5% | 1.27 | 0.902 |
+| rf_zheng_feat | 98.6% | 87.0% | 1.41 | 0.884 |
