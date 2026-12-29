@@ -51,10 +51,13 @@ APPENDIX_B_SCRIPTS = [
     "causal/hpc_4_assump1_migration.py",
     "replay/m6_replay_v2.py",
     "replay/m6_replay_v2_sensitivity.py",
+    "replay/m6_replay_v3.py",
+    "replay/m6_replay_v3_joint_audit.py",
     "fingerprint/m5v2_wave3_audit.py",
     "fingerprint/hpc_2_fast_split.py",
     "fingerprint/hpc2_ext_oof_export.py",
     "fingerprint/rq4_samescale_wallet_ci_audit.py",
+    "fingerprint/rq4_otherbot_leakfree_v3.py",
     "plot_all_final_charts_20261219.py",
 ]
 
@@ -145,7 +148,7 @@ def main() -> int:
         status = "PASS" if fail == 0 else "FAIL"
         print(f"  [{status}] {sub}/SHA256SUMS: {ok} OK, {fail} FAIL")
         total_fail += fail
-    for sub in ["rq3-v2-20261227", "wave2-v2-20261227", "wave3-v2-20261227", "hpc-v2.1-20261227"]:
+    for sub in ["rq3-v2-20261227", "wave2-v2-20261227", "wave3-v2-20261227", "hpc-v2.1-20261227", "v3-20261228"]:
         subdir = EVIDENCE_DIR / sub
         ok, fail = verify_manifest(subdir / "SHA256SUMS", subdir)
         status = "PASS" if fail == 0 else "FAIL"

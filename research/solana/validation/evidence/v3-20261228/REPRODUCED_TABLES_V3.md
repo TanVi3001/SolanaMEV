@@ -12,18 +12,24 @@
 | Confirmatory (1000-1039) | 279 | 18.4 | 87.5 | 3.19x | FAIL |
 | Confirmatory (1040-1084) | 234 | 12.2 | 65.2 | 3.59x | FAIL |
 | Tier A slice (39 ranges) | 395 | 18.7 | 115.1 | 3.43x | FAIL |
+- Short-span distinct-pool Jito control: 57/180 (31.7%) across 180 distinct pools.
+- Blinded tx_span=2 adjudication (n=40): 38/40 (95.0%), 3-class kappa=0.902, binary kappa=0.949, controls rejected=20/20.
+- Tier A Lemma 1 unbroken-vs-64-slot slicing (4 shifts): 0/1165 divergences; 8-bin mod-64 chi2=7.72 (df=7, p=0.357).
 
 ## Table VII — Pre-Registered Causal Estimates & V3 Diagnostics (RQ2)
 | Estimator / Check | Estimate | 95% CI | p-value |
 | :--- | ---: | :--- | ---: |
 | BAM FE Poisson (per executed swap; 75,608 turns, 216 leaders) | -8.54% | [-36.14%, +30.98%] | 0.626 |
 | BAM FE Poisson (per scheduled turn; 75,608 turns) | -9.89% | [-36.44%, +27.77%] | 0.559 |
-| BAM planned epoch-only sensitivity | +0.35% | — | nan |
-| Rambachan-Roth RM (joint cov, Mbar=1.0) FLCI | +0.150 | [-1.104, +1.403] | includes 0 |
+| BAM planned epoch-only sensitivity | +0.35% | — | — |
+| Rambachan-Roth RM short [0,23] (Mbar=1.0) FLCI | +0.150 | [-1.104, +1.403] | includes 0 |
+| Rambachan-Roth RM full [0,125] CS-wt (Mbar=1.0) FLCI | -0.216 | [-3.009, +2.577] | includes 0 |
+| Sun-Abraham IW TWFE regression (unweighted OLS, pre-24) | -0.36 | [-1.30, +0.49] | 0.404 |
+| Sun-Abraham IW TWFE regression (swap-weighted WLS, pre-24) | -0.47 | [-1.08, +0.12] | 0.131 |
 | Validator disconnect rate (post-first turns off) | 13.75% | (4743/34491 turns) | — |
 | SIMD-0525 priority-fee share (per 50 ms) | -0.92 pp | [-1.44, -0.40] (HAC6 p=0.0334) | Holm 0.0027 |
 | SIMD-0525 failed-tx share (per 50 ms) | -7.01 pp | [-8.93, -5.09] (HAC6 p=0.0000) | Holm 0.0000 |
-| Multi-sig DEX+LP bias change (1019->1020; 443,244 txs) | -0.267 pp | (vs. -1.569 pp all non-vote) | — |
+| Multi-sig 4-step mean shift (3,605 blocks, 14 epochs) | -0.141 pp (DEX+LP) | +0.378 pp (compact_dex_mode, opposite sign) | — |
 
 ## Tables VIII & IX — Parity-Fixed Counterfactual Replay v3 (Scenarios B & C)
 ### Scenario B (n=1265 cases, R0=173.02 SOL)
@@ -44,6 +50,7 @@
 | R4_k8_single_det | 75.33% [69.3, 81.6] | 74.56% | 11.19% / 11.19% |
 | R4_k8_spam_det | 35.83% [28.7, 42.7] | 33.63% | 12.89% / 12.89% |
 - Paired attacker-bootstrap 95% CIs: `R2_400ms - R1_spam` = +0.48 pp [-9.48, +10.46]; `R2_400ms - R4_k8_spam_det` = +3.02 pp [-5.28, +11.48].
+- Joint multi-case (pool, slot) replay (56 multi-case pairs, 1190 unique envs, joint R0=170.80 SOL): R1_spam=36.5%, R2_400ms=40.1%, R4_k8_shuf=33.0%, R4_k8_det=34.7%.
 ### Scenario C (n=1230 cases, R0=166.14 SOL)
 | Rule | Reduction [95% CI] | Common-sample | Ord. fail (All / Explicit) |
 | :--- | :--- | ---: | :---: |
@@ -62,6 +69,8 @@
 | R4_k8_single_det | 72.95% [66.8, 78.6] | 72.38% | 7.60% / 9.58% |
 | R4_k8_spam_det | 34.74% [28.2, 41.3] | 31.81% | 11.58% / 14.60% |
 - Paired attacker-bootstrap 95% CIs: `R2_400ms - R1_spam` = -1.17 pp [-10.30, +9.12]; `R2_400ms - R4_k8_spam_det` = +1.68 pp [-5.38, +10.31].
+- Joint multi-case (pool, slot) replay (52 multi-case pairs, 1159 unique envs, joint R0=165.06 SOL): R1_spam=37.6%, R2_400ms=38.9%, R4_k8_shuf=34.0%, R4_k8_det=35.1%.
+- CLMM vault-balance pricing audit (2 cases): max single-tick CPMM residual = 8.25e-05.
 
 ## Table X — Five-Fold Strict Nested Wallet-Disjoint Recognition (Tie-Fixed AP & In-Fold Scaling)
 ### Regime `std` (sets=2996, wallets=330, chance set=4.79% / wallet=4.79%)
@@ -87,7 +96,7 @@
 | ext_zheng2026_gbdt | 74.9% | 54.0% | 2.56 | 0.518 | 0.596 | 9.43% |
 | ext_sandwatch_gnn | 75.0% | 58.8% | 2.35 | 0.468 | 0.645 | 1.42% |
 
-## Table XI — 2x2 Learner x Feature Cross on `otherbot` & `highfee`
+## Table XI — 2x2 Learner x Feature Cross & Proposed Models on Exact Table XI `otherbot` & `highfee`
 ### Control `otherbot`
 | Variant | W-hit@1 | S-hit@1 | Mean Rank | AUPRC |
 | :--- | ---: | ---: | ---: | ---: |
@@ -95,6 +104,10 @@
 | rf_32feat | 82.4% | 46.2% | 3.65 | 0.485 |
 | gbdt_zheng_feat | 76.6% | 38.8% | 4.55 | 0.418 |
 | rf_zheng_feat | 82.7% | 46.2% | 3.78 | 0.480 |
+| GBDT + context | 81.4% | 44.3% | 3.79 | 0.477 |
+| Hybrid (nested) | 83.5% | 46.2% | 3.84 | 0.461 |
+| GBDT + ctx + Hybrid | 83.2% | 46.3% | 3.65 | 0.483 |
+| GBDT + ctx + Hybrid (in-fold) | 83.2% | 46.6% | 3.64 | 0.478 |
 ### Control `highfee`
 | Variant | W-hit@1 | S-hit@1 | Mean Rank | AUPRC |
 | :--- | ---: | ---: | ---: | ---: |
@@ -102,3 +115,8 @@
 | rf_32feat | 98.6% | 87.8% | 1.35 | 0.888 |
 | gbdt_zheng_feat | 98.5% | 88.5% | 1.27 | 0.902 |
 | rf_zheng_feat | 98.6% | 87.0% | 1.41 | 0.884 |
+| GBDT + context | 98.7% | 90.6% | 1.21 | 0.920 |
+| Hybrid (nested) | 98.9% | 91.3% | 1.25 | 0.921 |
+| GBDT + ctx + Hybrid | 98.9% | 91.7% | 1.17 | 0.929 |
+| GBDT + ctx + Hybrid (in-fold) | 98.9% | 91.6% | 1.17 | 0.929 |
+- Exact Table XI `otherbot` flip audit: pos=31.98% vs. neg=31.92% (zero leakage); mask-flip ensemble=83.0% W-hit@1, 45.7% S-hit@1, 0.479 AUPRC.
