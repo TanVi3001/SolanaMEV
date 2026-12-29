@@ -48,7 +48,7 @@ where $S_c \in \{0, 1, 2, 3, 4\}$ counts completed 50-ms steps at cluster epoch 
 Following Stage~5 of Fig.~\ref{fig:pipeline}, our replay engine takes pre-slot vault reserves of constant-product pools and bonding curves, verified same-slot sandwich cases, and on-chain victim slippage parameters fetched via archive RPC, then re-executes each interior slot under four families of ordering rules:
 \begin{itemize}
   \item \textbf{R0 (Observed baseline):} Preserves the exact on-ledger transaction order.
-  \item \textbf{R1 (Random intra-slot ordering):} Applies 100 uniform random permutations of transaction order within the slot using fixed random seeds.
+  \item \textbf{R1 (Random intra-slot ordering):} Applies uniform random permutations of transaction order within the slot using fixed random seeds (100 static draws; 30 selection plus 30 independent out-of-sample evaluation draws for adaptive replay).
   \item \textbf{R2 (Uniform-price FBA):} Clears all swaps on a pool within each window $w \in \{50, 100, 200, 400\}$~ms at one uniform clearing price, approximating arrival times from block positions.
   \item \textbf{R3 (Leader penalty):} Flags leaders whose case count exceeds a Bonferroni-adjusted Poisson threshold and removes attacks in their slots.
   \item \textbf{R4 (MCP):} Splits slot transactions uniformly at random across $k \in \{2, 4, 8\}$ equal-weight concurrent proposers and merges lanes under both random lane permutation and fixed deterministic lane order ($0, \dots, k-1$), holding placement, abstention, liquidation, and evaluation draws strictly identical between single-copy and multi-copy spam.
