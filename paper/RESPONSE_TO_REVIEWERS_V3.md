@@ -31,12 +31,17 @@ Below we map each comment to the exact code/data fix, new verified numbers, and 
 
 ## 2. RQ1 Detection, Lemma 1, Mod-64 Balance, and Short-Span Jito Controls
 
-### 2.1 Lemma 1 Boundary Truncation & Mod-64 Offset Balance (`jobs/hpc_v3/hpc_v3_rq1.py`)
-- **Concern:** Lemma 1 did not state the run-merging boundary condition; `mod 64` sampling needed verification against periodic slot effects; Algorithm 1 and `net_profit()` needed tightening.
-- **Fix & Verified Results (Sec. IV-B, Sec. VI-B):**
-  - Restated Lemma 1 conditionally (no same-direction run merging crossing the cluster boundary) and verified empirically across `4,546` clusters by truncating 16 boundary slots: **`0 / 1,226` divergent detections (`0.00%`)**.
-  - Verified `mod 64` boundary (`0..7, 56..63`) vs. interior (`8..55`) balance: no systematic periodicity across swaps/slot (`p = 0.112–0.815`), mean `log10` fee (`p = 0.820–0.993`), or strict-rule rate (`p = 0.052–0.806`).
-  - Aligned Algorithm 1 explicitly to adjacent runs, qualified `net_profit()`, and removed unqualified "lower bound" language in Sec. IV-B and Sec. VII-B.
+### 2.1 Lemma 1 Boundary Truncation, Unbroken Multi-Thousand-Slot Slicing & Mod-64 Shifted Grids (`jobs/hpc_v3/hpc_v3_rq1.py`, `validation/rq1_tier_a_p09_p10_audit.py`)
+- **Concern:** Lemma 1 did not state the run-merging boundary condition; `mod 64` sampling needed verification against periodic slot effects (including shifted grids without cluster-edge truncation); Algorithm 1 and `net_profit()` needed tightening.
+- **Fix & Verified Results (Sec. IV-A, Sec. IV-C, Sec. VI-B; locked JSONs `hpc_v3_rq1.json` & `rq1_tier_a_p09_p10_v3.json`):**
+  - Restated Lemma 1 conditionally (run-history isolation across the cluster start boundary) and verified empirically via two complementary audits:
+    1. **16-slot prefix truncation across `4,546` sampled clusters (`hpc_v3_rq1.py`):** Evaluates the 32-slot common interior (`32/48 = 66.7%` of the 48-slot interior, naturally retaining `186/323` exploratory, `942/1,364` early, and `98/169` sampled confirmatory interior cases, or `1,226/1,856 = 66.1%` pooled) with **`0 / 1,226` divergent detections (`0.00%`)**.
+    2. **Complete unbroken multi-thousand-slot Tier A ranges vs. 64-slot slicing (`rq1_tier_a_p09_p10_audit.py`):** Across all **39 complete unbroken Tier A ranges (`20,609,742` swaps, `178,932` inner slots, spans `2,000–5,000` slots, median `5,000`)**, running Algorithm 1 on the unbroken ranges versus slicing into independent 64-slot clusters produces **`0 / 298`** divergences at `shift = 0` (`2,773` clusters) and **`0 / 1,165` (`0.00%`; `0` omitted, `0` spurious)** across all four shifts `{0, 8, 16, 32}` (`11,096` sliced clusters total).
+  - Verified `mod 64` uniformity without cluster-edge truncation on the same 39 unbroken Tier A ranges (`395` inner strict-rule cases):
+    - **8-bin `mod 64` chi-square test** (proportional to swap volume across `[0..7]`, ..., `[56..63]`): **`\chi^2 = 7.72`, `df = 7`, `p = 0.357`** (boundary bins `0..7` at `1.92` and `56..63` at `1.72` per `10^5` swaps sit cleanly inside the interior bin range `1.52–2.29`).
+    - **Paired boundary (`0..7, 56..63`) vs. interior (`8..55`) across 39 unbroken ranges:** `1.66` vs. `1.93` per `10^5` swaps (`t = -1.27`, **`p = 0.210`**), alongside the 4,546-cluster balance checks (`p = 0.112–0.815` swaps/slot, `p >= 0.820` `log10` fee, `p = 0.052–0.806` strict-rule rate).
+    - **Shifted 64-slot cluster grids (`shift ∈ {8, 16, 32}` vs. `shift = 0`):** Strict-rule rates are statistically indistinguishable across all shifts (`1.86`, `1.76`, and `1.94` vs. `1.92` per `10^5` swaps; all paired `p >= 0.153`, with `shift = 32` placing `0..7, 56..63` dead-center at `p = 0.826`, swaps/slot `p = 0.056`, `log10` fee `p = 0.082`).
+  - Aligned Algorithm 1 explicitly to adjacent runs, qualified `net_profit()`, and removed unqualified "lower bound" language in Sec. IV-C and Sec. VII-B.
 
 ### 2.2 Short-Span ($\le 4$ tx) Distinct-Pool Jito Bundle Control & 40-Case Blinded Adjudication (`jobs/hpc_v3/hpc_v3_rq1_patch.py`, `blind_shortspan_40_results.json`)
 - **Concern:** Comparing same-slot adjacent sandwiches (`57.3%`) only against distant controls (`0.0%`) could partly reflect transaction proximity; requested equally short candidate and control triples, preferably with blinded adjudication.
