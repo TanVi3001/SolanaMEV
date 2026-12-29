@@ -1,0 +1,55 @@
+{
+  "version": "blind-shortspan-40-v3-20261229",
+  "n_cases": 40,
+  "n_strict_sandwich": 20,
+  "n_short_span_control": 20,
+  "tx_span_exact": 2,
+  "annotator_1": {
+    "exact_match_all_40": "38/40",
+    "exact_match_decided_39": "38/39",
+    "kappa_vs_key_decided_39": 0.9486,
+    "strict_tp": 18,
+    "strict_fn": 1,
+    "strict_uncertain": 1,
+    "control_tn": 20,
+    "control_fp": 0
+  },
+  "annotator_2": {
+    "exact_match_all_40": "40/40",
+    "kappa_vs_key_all_40": 1.0,
+    "strict_tp": 20,
+    "strict_fn": 0,
+    "control_tn": 20,
+    "control_fp": 0
+  },
+  "inter_annotator_agreement": {
+    "raw_agreement_all_40": "38/40 (95.0%)",
+    "cohen_kappa_3class_all_40": 0.9024,
+    "cohen_kappa_3class_ci95": [
+      0.7613,
+      1.0
+    ],
+    "raw_agreement_decided_39": "38/39 (97.4%)",
+    "cohen_kappa_binary_decided_39": 0.9486,
+    "cohen_kappa_binary_ci95": [
+      0.8364,
+      1.0
+    ],
+    "unanimous_strict_tp": "18/20",
+    "unanimous_control_tn": "20/20",
+    "disagreements": [
+      {
+        "blind_id": "BLIND_10",
+        "a1": "0",
+        "a2": "1",
+        "truth": "1"
+      },
+      {
+        "blind_id": "BLIND_13",
+        "a1": "?",
+        "a2": "1",
+        "truth": "1"
+      }
+    ]
+  }
+}
