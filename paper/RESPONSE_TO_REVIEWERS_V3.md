@@ -46,7 +46,16 @@ Below we map each comment to the exact code/data fix, new verified numbers, and 
 ### 2.2 Short-Span ($\le 4$ tx) Distinct-Pool Jito Bundle Control & 40-Case Blinded Adjudication (`jobs/hpc_v3/hpc_v3_rq1_patch.py`, `blind_shortspan_40_results.json`)
 - **Concern:** Comparing same-slot adjacent sandwiches (`57.3%`) only against distant controls (`0.0%`) could partly reflect transaction proximity; requested equally short candidate and control triples, preferably with blinded adjudication.
 - **Fix & Verified Results (Sec. VI-B):**
-  1. **Automated Jito short-span control:** Audited `180` short-span ($\le 4$ transactions, median span `3`) same-slot non-sandwich triplets strictly capped at **1 control per pool** (`180` distinct pools; `hpc_v3_jito_short_controls_v2.csv`). Only **`57 / 180` (`31.7%`, Fisher $p < 10^{-9}$)** share a single Jito bundle across all three legs (vs. `781 / 1,364 = 57.3%` for strict sandwiches; `78` no bundle, `43` separate bundles, `2` adjacent-pair only), confirming strong bundle enrichment beyond proximity alone.
+  1. **Automated Jito short-span control (`180` distinct pools):** Audited `180` short-span ($\le 4$ transactions, median span `3`, IQR `2–4`) same-slot non-sandwich triplets strictly capped at **1 control per pool** (`180/180` pool-matched to early-sample attack pools across `178` distinct slots; median pool activity `6.0` swaps/slot, IQR `4–10`, mean `8.06`; `hpc_v3_jito_short_controls_v2.csv`). Only **`57 / 180` (`31.7%`, Fisher $p < 10^{-9}$)** share a single Jito bundle across all three legs (vs. `781 / 1,364 = 57.3%` for strict sandwiches; `78` no bundle, `43` separate bundles, `2` adjacent-pair only), confirming strong bundle enrichment beyond proximity alone.
+
+| Control Stratum (`hpc_v3_jito_short_controls_v2.csv`) | Triplets ($N$) | Distinct Pools | Pool-Matched | Slot-Pool Swaps (Med. [IQR]) | All-3 Same Jito Bundle |
+| --- | ---: | ---: | ---: | :---: | ---: |
+| `tx_span = 2` (adjacent non-sandwich) | 80 | 80 | 80 (100%) | 5 [3, 7] | 56 / 80 (70.0%) |
+| `tx_span = 3` | 49 | 49 | 49 (100%) | 7 [5, 12] | 1 / 49 (2.0%) |
+| `tx_span = 4` | 51 | 51 | 51 (100%) | 7 [5, 12] | 0 / 51 (0.0%) |
+| **Pooled short-span controls ($\le 4$ tx)** | **180** | **180** | **180 (100%)** | **6 [4, 10]** | **57 / 180 (31.7%)** |
+
+     *Note:* Because `56/80` (`70.0%`) of exact `tx_span = 2` non-sandwich triplets still co-land in a single multi-tx Jito bundle, bundle co-membership alone cannot separate sandwiches from benign adjacent bundled swaps at `tx_span = 2`—which directly motivates our blinded dual-annotator evaluation below.
   2. **Blinded 2-annotator adjudication (`tx_span = 2`, 40 cases):** Two independent annotators inspected 40 exact `tx_span = 2` triplets (`20` strict-rule cases + `20` short-span non-sandwich controls; locked in `v3-20261228/blind_shortspan_40_results.json`) using only Solscan TX1–TX3 links on a three-label pre-adjudication scale (`1`/`0`/`?`) with detector labels and Jito bundles hidden. Before adjudication, inter-annotator agreement is **`38/40` (`95.0%`, 3-class Cohen's $\kappa = 0.902$, 95% CI `0.761–1.000`)** and **`38/39` (`97.4%`, binary $\kappa = 0.949$, 95% CI `0.836–1.000`)** on decided cases (excluding 1 `?`-flagged reverse-direction sell–sell–buy case, `BLIND_13`); both annotators unanimously rejected **`20/20` (`0` FP)** short-span controls (`38/40` for Annotator 1, `40/40` for Annotator 2 against the hidden key).
 
 ---
@@ -56,13 +65,15 @@ Below we map each comment to the exact code/data fix, new verified numbers, and 
 ### 3.1 BAM Identifying Sample, Disconnect Rate, Exposure Denominator, and Planned Epoch-Only Check (`jobs/hpc_v3/hpc_v3_rq2.py`)
 - **Fix & Verified Results (Sec. V-A, Sec. VI-C):**
   - Explicitly reported the **`75,608` identifying turns from `216` leaders** (within `103,066` eligible turns).
-  - Audited BAM persistence: **`467 / 475` (`98.3%`)** ever-BAM validators disconnect for at least one subsequent epoch, and **`4,743 / 34,491` (`13.75%`)** post-first panel turns are off-BAM—explaining why FE Poisson uses active turn-level treatment $B_{it}$ while CS-DiD / Sun–Abraham IW estimate intent-to-treat cohort adoption.
+  - Audited BAM persistence: **`467 / 475` (`98.3%`)** ever-BAM validators disconnect for at least one subsequent epoch, and **`4,743 / 34,491` (`13.75%`)** post-first panel turns are off-BAM—explaining why FE Poisson uses active turn-level treatment $D_{\ell e}$ while CS-DiD / Sun–Abraham IW estimate intent-to-treat cohort adoption.
   - Confirmed per-scheduled-turn FE Poisson (`-9.89%`, 95% CI `-36.44%` to `+27.77%`, `p = 0.559`; boot `-41.62%` to `+28.03%`) matches per-executed-swap (`-8.54%`, `p = 0.626`), and reported the planned epoch-only sensitivity (**`+0.35%`**).
   - Narrowed Proposition 1 to active-turn conditional independence and fixed Conclusion wording (`-4.1%`, narrowing the lower 95% endpoint from `-36.1%` to `-30.9%`).
 
 ### 3.2 True Rambachan–Roth Joint-Covariance FLCI, `g-1` / Balanced-Panel Diagnostics, and Upgraded 3-Panel Fig. 3
 - **Fix & Verified Results (Sec. V-A, Sec. VI-C, Fig. 3):**
-  - Replaced scalar plug-in sensitivity with **true Rambachan–Roth [30] relative-magnitude FLCIs** using the full joint 999-bootstrap covariance matrix across equal post-adoption weights `[0..23]` (`post_est = +0.150`, joint SE `0.408`): all bounds straddle zero (`Mbar=0.5`: `[-0.82, +1.12]`; `Mbar=1.0`: `[-1.10, +1.40]`, joint boot `[-4.54, +4.80]`; `Mbar=1.5`: `[-1.39, +1.69]`; `Mbar=2.0`: `[-1.69, +1.98]`).
+  - Replaced scalar plug-in sensitivity with **true Rambachan–Roth [31] relative-magnitude FLCIs** using the full joint 999-bootstrap covariance matrix across BOTH:
+    1. **Short post-horizon `[0, 23]` (equal weights, `hpc_v3_rq2.py`, `post_est = +0.150`, joint SE `0.408`):** all bounds straddle zero (`Mbar=0.5`: `[-0.82, +1.12]`; `Mbar=1.0`: `[-1.10, +1.40]`, joint boot `[-4.54, +4.80]`; `Mbar=1.5`: `[-1.39, +1.69]`; `Mbar=2.0`: `[-1.69, +1.98]`).
+    2. **Full post-horizon `[0, 125]` CS-DiD swap-weighted (`causal/rq2_rr_full_horizon_v3.py`, locked in `rq2_rr_full_horizon_v3.json`, `post_est = -0.216` matching Table VII `-0.22` identically, joint SE `0.394`, effective post-step horizon `9.22` bins):** all bounds straddle zero (`Mbar=0.5`: `[-1.94, +1.50]`, jboot `[-8.60, +8.36]`; `Mbar=1.0`: `[-3.01, +2.58]`, jboot `[-16.94, +16.50]`; `Mbar=1.5`: `[-4.08, +3.65]`; `Mbar=2.0`: `[-5.15, +4.72]`). Full-horizon equal weights (`-0.275`, `Mbar=1.0` FLCI `[-3.51, +2.96]`) and canonical `g-1` CS-DiD weights (`+0.374`, `Mbar=1.0` FLCI `[-8.11, +8.86]`) likewise straddle zero at every $\bar{M}$.
   - Disclosed `g-1` substitution (`29` exact, `28` substituted last pre-period, `6` dropped) and balanced 54-cohort ATT (`+0.28` per `10^5` swaps).
   - Rebuilt **Fig. 3** (`paper/figures/fig3_rq2_bam.pdf`) as a clean 3-panel IEEE figure: (a) zoomed `[-4, 6.2]` with `clip_on=True` (zero CI bleed) and 6 truncated low-cohort bins explicitly marked, (b) full unclipped 95% CI `[-21, 6.8]` with matching `Gap (per 10^5)` y-label, and (c) edge-aligned `n_cohorts` bar chart; moved the code-style suptitle into the Figure 3 caption.
 

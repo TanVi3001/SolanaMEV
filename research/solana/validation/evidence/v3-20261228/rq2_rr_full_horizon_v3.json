@@ -1,0 +1,531 @@
+{
+  "version": "rq2-rr-full-horizon-v3-20261229",
+  "n_boot": 999,
+  "known_turns": 103066,
+  "known_leaders": 851,
+  "pre24_mean": {
+    "mode": "pre24_mean",
+    "cs_post_att_exact": -0.2159,
+    "cs_post_att_from_bin_weights": -0.2159,
+    "cs_post_att_boot_se": 0.3934,
+    "cs_post_att_boot_ci95": [
+      -1.0145,
+      0.5352
+    ],
+    "pre_bins": [
+      -24,
+      -18,
+      -12,
+      -6
+    ],
+    "full_post_bins": [
+      0,
+      6,
+      12,
+      18,
+      24,
+      30,
+      36,
+      42,
+      48,
+      54,
+      60,
+      66,
+      72,
+      78,
+      84,
+      90,
+      96,
+      102,
+      108,
+      114,
+      120
+    ],
+    "n_boot_valid_short": 999,
+    "n_boot_valid_full": 999,
+    "cs_full_horizon_swap_weights": {
+      "0..5": 0.057,
+      "6..11": 0.0616,
+      "12..17": 0.05902,
+      "18..23": 0.05651,
+      "24..29": 0.05986,
+      "30..35": 0.06103,
+      "36..41": 0.05831,
+      "42..47": 0.05633,
+      "48..53": 0.05857,
+      "54..59": 0.06192,
+      "60..65": 0.05772,
+      "66..71": 0.06573,
+      "72..77": 0.05371,
+      "78..83": 0.0453,
+      "84..89": 0.04495,
+      "90..95": 0.03657,
+      "96..101": 0.03079,
+      "102..107": 0.02663,
+      "108..113": 0.02336,
+      "114..119": 0.02087,
+      "120..125": 0.00421
+    },
+    "rr_short_0_23_equal": {
+      "Mbar_0.5": {
+        "post_est": 0.1498,
+        "post_se_joint": 0.4084,
+        "effective_post_step_horizon": 2.5,
+        "plugin_max_bias_rm": 0.2908,
+        "flci_95": [
+          -0.8169,
+          1.1166
+        ],
+        "joint_boot_ci95": [
+          -2.4136,
+          2.6494
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_1.0": {
+        "post_est": 0.1498,
+        "post_se_joint": 0.4084,
+        "effective_post_step_horizon": 2.5,
+        "plugin_max_bias_rm": 0.5816,
+        "flci_95": [
+          -1.1036,
+          1.4033
+        ],
+        "joint_boot_ci95": [
+          -4.5437,
+          4.7953
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_1.5": {
+        "post_est": 0.1498,
+        "post_se_joint": 0.4084,
+        "effective_post_step_horizon": 2.5,
+        "plugin_max_bias_rm": 0.8725,
+        "flci_95": [
+          -1.3944,
+          1.6941
+        ],
+        "joint_boot_ci95": [
+          -6.7184,
+          7.067
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_2.0": {
+        "post_est": 0.1498,
+        "post_se_joint": 0.4084,
+        "effective_post_step_horizon": 2.5,
+        "plugin_max_bias_rm": 1.1633,
+        "flci_95": [
+          -1.6852,
+          1.9849
+        ],
+        "joint_boot_ci95": [
+          -8.9346,
+          9.3435
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      }
+    },
+    "rr_full_0_125_cs_swap_weighted": {
+      "Mbar_0.5": {
+        "post_est": -0.2159,
+        "post_se_joint": 0.3935,
+        "effective_post_step_horizon": 9.2219,
+        "plugin_max_bias_rm": 1.0728,
+        "flci_95": [
+          -1.9359,
+          1.5041
+        ],
+        "joint_boot_ci95": [
+          -8.6048,
+          8.3643
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_1.0": {
+        "post_est": -0.2159,
+        "post_se_joint": 0.3935,
+        "effective_post_step_horizon": 9.2219,
+        "plugin_max_bias_rm": 2.1455,
+        "flci_95": [
+          -3.0087,
+          2.5769
+        ],
+        "joint_boot_ci95": [
+          -16.9375,
+          16.4966
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_1.5": {
+        "post_est": -0.2159,
+        "post_se_joint": 0.3935,
+        "effective_post_step_horizon": 9.2219,
+        "plugin_max_bias_rm": 3.2183,
+        "flci_95": [
+          -4.0815,
+          3.6496
+        ],
+        "joint_boot_ci95": [
+          -25.4994,
+          24.765
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_2.0": {
+        "post_est": -0.2159,
+        "post_se_joint": 0.3935,
+        "effective_post_step_horizon": 9.2219,
+        "plugin_max_bias_rm": 4.2911,
+        "flci_95": [
+          -5.1542,
+          4.7224
+        ],
+        "joint_boot_ci95": [
+          -33.9728,
+          33.2985
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      }
+    },
+    "rr_full_0_125_equal": {
+      "Mbar_0.5": {
+        "post_est": -0.2753,
+        "post_se_joint": 0.4093,
+        "effective_post_step_horizon": 11.0,
+        "plugin_max_bias_rm": 1.2796,
+        "flci_95": [
+          -2.2281,
+          1.6774
+        ],
+        "joint_boot_ci95": [
+          -10.1991,
+          9.8649
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_1.0": {
+        "post_est": -0.2753,
+        "post_se_joint": 0.4093,
+        "effective_post_step_horizon": 11.0,
+        "plugin_max_bias_rm": 2.5592,
+        "flci_95": [
+          -3.5077,
+          2.957
+        ],
+        "joint_boot_ci95": [
+          -20.4081,
+          19.6009
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_1.5": {
+        "post_est": -0.2753,
+        "post_se_joint": 0.4093,
+        "effective_post_step_horizon": 11.0,
+        "plugin_max_bias_rm": 3.8388,
+        "flci_95": [
+          -4.7873,
+          4.2366
+        ],
+        "joint_boot_ci95": [
+          -30.5344,
+          29.7797
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_2.0": {
+        "post_est": -0.2753,
+        "post_se_joint": 0.4093,
+        "effective_post_step_horizon": 11.0,
+        "plugin_max_bias_rm": 5.1184,
+        "flci_95": [
+          -6.0669,
+          5.5163
+        ],
+        "joint_boot_ci95": [
+          -40.8032,
+          39.9586
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      }
+    }
+  },
+  "canonical_g_minus_1": {
+    "mode": "canonical_g_minus_1",
+    "cs_post_att_exact": 0.3742,
+    "cs_post_att_from_bin_weights": 0.3742,
+    "cs_post_att_boot_se": 0.7499,
+    "cs_post_att_boot_ci95": [
+      -1.1346,
+      1.8251
+    ],
+    "pre_bins": [
+      -24,
+      -18,
+      -12,
+      -6
+    ],
+    "full_post_bins": [
+      0,
+      6,
+      12,
+      18,
+      24,
+      30,
+      36,
+      42,
+      48,
+      54,
+      60,
+      66,
+      72,
+      78,
+      84,
+      90,
+      96,
+      102,
+      108,
+      114,
+      120
+    ],
+    "n_boot_valid_short": 999,
+    "n_boot_valid_full": 999,
+    "cs_full_horizon_swap_weights": {
+      "0..5": 0.057,
+      "6..11": 0.0616,
+      "12..17": 0.05902,
+      "18..23": 0.05651,
+      "24..29": 0.05986,
+      "30..35": 0.06103,
+      "36..41": 0.05831,
+      "42..47": 0.05633,
+      "48..53": 0.05857,
+      "54..59": 0.06192,
+      "60..65": 0.05772,
+      "66..71": 0.06573,
+      "72..77": 0.05371,
+      "78..83": 0.0453,
+      "84..89": 0.04495,
+      "90..95": 0.03657,
+      "96..101": 0.03079,
+      "102..107": 0.02663,
+      "108..113": 0.02336,
+      "114..119": 0.02087,
+      "120..125": 0.00421
+    },
+    "rr_short_0_23_equal": {
+      "Mbar_0.5": {
+        "post_est": 0.8457,
+        "post_se_joint": 0.7241,
+        "effective_post_step_horizon": 2.5,
+        "plugin_max_bias_rm": 0.9831,
+        "flci_95": [
+          -1.3285,
+          3.0199
+        ],
+        "joint_boot_ci95": [
+          -2.1734,
+          4.8307
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_1.0": {
+        "post_est": 0.8457,
+        "post_se_joint": 0.7241,
+        "effective_post_step_horizon": 2.5,
+        "plugin_max_bias_rm": 1.9661,
+        "flci_95": [
+          -2.3115,
+          4.0029
+        ],
+        "joint_boot_ci95": [
+          -4.5388,
+          7.6593
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_1.5": {
+        "post_est": 0.8457,
+        "post_se_joint": 0.7241,
+        "effective_post_step_horizon": 2.5,
+        "plugin_max_bias_rm": 2.9492,
+        "flci_95": [
+          -3.2946,
+          4.986
+        ],
+        "joint_boot_ci95": [
+          -7.3132,
+          10.5013
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_2.0": {
+        "post_est": 0.8457,
+        "post_se_joint": 0.7241,
+        "effective_post_step_horizon": 2.5,
+        "plugin_max_bias_rm": 3.9323,
+        "flci_95": [
+          -4.2776,
+          5.969
+        ],
+        "joint_boot_ci95": [
+          -10.2064,
+          13.3141
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      }
+    },
+    "rr_full_0_125_cs_swap_weighted": {
+      "Mbar_0.5": {
+        "post_est": 0.3742,
+        "post_se_joint": 0.7498,
+        "effective_post_step_horizon": 9.2219,
+        "plugin_max_bias_rm": 3.6263,
+        "flci_95": [
+          -4.4855,
+          5.2338
+        ],
+        "joint_boot_ci95": [
+          -9.5725,
+          12.1088
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_1.0": {
+        "post_est": 0.3742,
+        "post_se_joint": 0.7498,
+        "effective_post_step_horizon": 9.2219,
+        "plugin_max_bias_rm": 7.2526,
+        "flci_95": [
+          -8.1118,
+          8.8601
+        ],
+        "joint_boot_ci95": [
+          -20.4232,
+          23.0978
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_1.5": {
+        "post_est": 0.3742,
+        "post_se_joint": 0.7498,
+        "effective_post_step_horizon": 9.2219,
+        "plugin_max_bias_rm": 10.8789,
+        "flci_95": [
+          -11.7381,
+          12.4864
+        ],
+        "joint_boot_ci95": [
+          -31.4577,
+          33.9567
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_2.0": {
+        "post_est": 0.3742,
+        "post_se_joint": 0.7498,
+        "effective_post_step_horizon": 9.2219,
+        "plugin_max_bias_rm": 14.5052,
+        "flci_95": [
+          -15.3644,
+          16.1127
+        ],
+        "joint_boot_ci95": [
+          -42.4019,
+          45.0361
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      }
+    },
+    "rr_full_0_125_equal": {
+      "Mbar_0.5": {
+        "post_est": 0.2971,
+        "post_se_joint": 0.7899,
+        "effective_post_step_horizon": 11.0,
+        "plugin_max_bias_rm": 4.3255,
+        "flci_95": [
+          -5.3277,
+          5.922
+        ],
+        "joint_boot_ci95": [
+          -11.7745,
+          14.2763
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_1.0": {
+        "post_est": 0.2971,
+        "post_se_joint": 0.7899,
+        "effective_post_step_horizon": 11.0,
+        "plugin_max_bias_rm": 8.651,
+        "flci_95": [
+          -9.6532,
+          10.2475
+        ],
+        "joint_boot_ci95": [
+          -24.8612,
+          27.4506
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_1.5": {
+        "post_est": 0.2971,
+        "post_se_joint": 0.7899,
+        "effective_post_step_horizon": 11.0,
+        "plugin_max_bias_rm": 12.9765,
+        "flci_95": [
+          -13.9787,
+          14.573
+        ],
+        "joint_boot_ci95": [
+          -37.8645,
+          40.3961
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      },
+      "Mbar_2.0": {
+        "post_est": 0.2971,
+        "post_se_joint": 0.7899,
+        "effective_post_step_horizon": 11.0,
+        "plugin_max_bias_rm": 17.302,
+        "flci_95": [
+          -18.3042,
+          18.8985
+        ],
+        "joint_boot_ci95": [
+          -50.8454,
+          53.5047
+        ],
+        "includes_zero_flci": true,
+        "includes_zero_jboot": true
+      }
+    }
+  },
+  "runtime_s": 365.4
+}

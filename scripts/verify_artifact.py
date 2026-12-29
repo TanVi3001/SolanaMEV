@@ -42,6 +42,7 @@ APPENDIX_B_SCRIPTS = [
     "validation/rq1_tier_a_p09_p10_audit.py",
     "causal/rq2_confirm_v2_audit.py",
     "causal/rq2_local_sa_fig3_v2.py",
+    "causal/rq2_rr_full_horizon_v3.py",
     "causal/rq2_simd_v2_audit.py",
     "causal/rq2_historical_bam_audit.py",
     "causal/hpc_3_simd_8k_steps.py",
