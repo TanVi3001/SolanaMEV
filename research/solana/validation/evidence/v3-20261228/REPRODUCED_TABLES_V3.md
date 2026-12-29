@@ -71,6 +71,8 @@
 - Paired attacker-bootstrap 95% CIs: `R2_400ms - R1_spam` = -1.17 pp [-10.30, +9.12]; `R2_400ms - R4_k8_spam_det` = +1.68 pp [-5.38, +10.31].
 - Joint multi-case (pool, slot) replay (52 multi-case pairs, 1159 unique envs, joint R0=165.06 SOL): R1_spam=37.6%, R2_400ms=38.9%, R4_k8_shuf=34.0%, R4_k8_det=35.1%.
 - CLMM vault-balance pricing audit (2 cases): max single-tick CPMM residual = 8.25e-05.
+- Dense 101-pt [0,16] scale-grid audit (Prop. 2): R0 profit +4.05%, R1_single=76.1% (-0.12 pp), R1_spam=39.1% (+0.77 pp), R2_400ms=36.6% (-2.25 pp), R4_k8_shuf_spam=34.2% (+0.50 pp).
+- Solana 12M-CU hot-vault write-lock audit: 150k CU/swap -> R1=38.3%, R4_k8_shuf=34.8%; 300k CU/swap -> R1=41.3%, R4_k8_shuf=36.3%.
 
 ## Table X — Five-Fold Strict Nested Wallet-Disjoint Recognition (Tie-Fixed AP & In-Fold Scaling)
 ### Regime `std` (sets=2996, wallets=330, chance set=4.79% / wallet=4.79%)

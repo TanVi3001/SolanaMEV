@@ -156,6 +156,22 @@ def reproduce_tables_viii_ix() -> list[str]:
         )
     clmm_max = max(x["max_cpmm_relative_error"] for x in jt["clmm_pricing_audit"])
     lines.append(f"- CLMM vault-balance pricing audit ({len(jt['clmm_pricing_audit'])} cases): max single-tick CPMM residual = {clmm_max:.2e}.")
+    gc = load_json("v3-20261228/rq3_grid_cu_audit_v3.json")
+    g1r = gc["g1_dense_scale_grid_audit"]["scenario_b_rules"]
+    g2c = gc["g2_writelock_cu_and_copy_cap_audit"]["solana_12m_cu_writelock_regimes"]
+    lines.append(
+        f"- Dense 101-pt [0,16] scale-grid audit (Prop. 2): R0 profit +{gc['g1_dense_scale_grid_audit']['r0_scenario_b']['profit_rel_change_pct']:.2f}%, "
+        f"R1_single={g1r['R1_single']['dense101']['reduction_pct']:.1f}% ({g1r['R1_single']['diff_red_pp']:+.2f} pp), "
+        f"R1_spam={g1r['R1_spam']['dense101']['reduction_pct']:.1f}% ({g1r['R1_spam']['diff_red_pp']:+.2f} pp), "
+        f"R2_400ms={g1r['R2_400ms']['dense101']['reduction_pct']:.1f}% ({g1r['R2_400ms']['diff_red_pp']:+.2f} pp), "
+        f"R4_k8_shuf_spam={g1r['R4_k8_shuf_spam']['dense101']['reduction_pct']:.1f}% ({g1r['R4_k8_shuf_spam']['diff_red_pp']:+.2f} pp)."
+    )
+    lines.append(
+        f"- Solana 12M-CU hot-vault write-lock audit: 150k CU/swap -> R1={g2c['cu12m_150k_80swaps']['R1_spam']['reduction_pct']:.1f}%, "
+        f"R4_k8_shuf={g2c['cu12m_150k_80swaps']['R4_k8_shuf_spam']['reduction_pct']:.1f}%; "
+        f"300k CU/swap -> R1={g2c['cu12m_300k_40swaps']['R1_spam']['reduction_pct']:.1f}%, "
+        f"R4_k8_shuf={g2c['cu12m_300k_40swaps']['R4_k8_shuf_spam']['reduction_pct']:.1f}%."
+    )
     return lines
 
 

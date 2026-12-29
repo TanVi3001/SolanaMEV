@@ -53,6 +53,7 @@ APPENDIX_B_SCRIPTS = [
     "replay/m6_replay_v2_sensitivity.py",
     "replay/m6_replay_v3.py",
     "replay/m6_replay_v3_joint_audit.py",
+    "replay/m6_replay_v3_grid_cu_audit.py",
     "fingerprint/m5v2_wave3_audit.py",
     "fingerprint/hpc_2_fast_split.py",
     "fingerprint/hpc2_ext_oof_export.py",
