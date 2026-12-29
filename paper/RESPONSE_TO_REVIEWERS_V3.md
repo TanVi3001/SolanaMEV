@@ -74,14 +74,28 @@ Below we map each comment to the exact code/data fix, new verified numbers, and 
   - Replaced scalar plug-in sensitivity with **true Rambachan–Roth [31] relative-magnitude FLCIs** using the full joint 999-bootstrap covariance matrix across BOTH:
     1. **Short post-horizon `[0, 23]` (equal weights, `hpc_v3_rq2.py`, `post_est = +0.150`, joint SE `0.408`):** all bounds straddle zero (`Mbar=0.5`: `[-0.82, +1.12]`; `Mbar=1.0`: `[-1.10, +1.40]`, joint boot `[-4.54, +4.80]`; `Mbar=1.5`: `[-1.39, +1.69]`; `Mbar=2.0`: `[-1.69, +1.98]`).
     2. **Full post-horizon `[0, 125]` CS-DiD swap-weighted (`causal/rq2_rr_full_horizon_v3.py`, locked in `rq2_rr_full_horizon_v3.json`, `post_est = -0.216` matching Table VII `-0.22` identically, joint SE `0.394`, effective post-step horizon `9.22` bins):** all bounds straddle zero (`Mbar=0.5`: `[-1.94, +1.50]`, jboot `[-8.60, +8.36]`; `Mbar=1.0`: `[-3.01, +2.58]`, jboot `[-16.94, +16.50]`; `Mbar=1.5`: `[-4.08, +3.65]`; `Mbar=2.0`: `[-5.15, +4.72]`). Full-horizon equal weights (`-0.275`, `Mbar=1.0` FLCI `[-3.51, +2.96]`) and canonical `g-1` CS-DiD weights (`+0.374`, `Mbar=1.0` FLCI `[-8.11, +8.86]`) likewise straddle zero at every $\bar{M}$.
-  - Disclosed `g-1` substitution (`29` exact, `28` substituted last pre-period, `6` dropped) and balanced 54-cohort ATT (`+0.28` per `10^5` swaps).
+  - Disclosed `g-1` substitution (`29` exact, `28` substituted last pre-period, `6` dropped) and balanced 54-cohort ATT (`+0.28` per `10^5` swaps), AND implemented the **textbook saturated cohort$\times$relative-time-bin TWFE Sun–Abraham (2021) IW regression** (`causal/rq2_sun_abraham_reg_v3.py`, `34,530` validator–epoch cells, `499` validator-clustered bootstraps; locked in `rq2_sun_abraham_reg_v3.json`):
+    - **Unweighted textbook OLS + empirical validator-cell IW share:** `[-24, -1]` ref yields **`-0.36`** equal-bin (`95% CI [-1.30, +0.49]`, `p = 0.404`) and **`-0.28`** share-weighted (`[-1.11, +0.47]`, `p = 0.458`); canonical `[-6, -1]` ref yields **`+0.54`** (`[-0.51, +1.58]`, `p = 0.323`).
+    - **Swap-weighted WLS + empirical swap IW share:** `[-24, -1]` ref yields **`-0.47`** (`[-1.08, +0.12]`, `p = 0.131`) and **`-0.40`** share-weighted (`[-0.99, +0.13]`, `p = 0.188`); `[-6, -1]` ref yields **`-0.36`** (`[-1.28, +0.54]`, `p = 0.447`).
+    - **Compositional-mix evolution:** Contributing cohorts taper from `59` cohorts / `446` validators in `[0, 23]` (mean cohort `1014.7`, pre-BAM strict rate `1.255/10^5`) to `16` earliest-adopting cohorts / `315` validators in `[96, 125]` (mean cohort `975.8`, pre-BAM rate `1.138/10^5`, mean turns `124.2` vs. `113.8`). All 8 regression specifications confirm the null.
   - Rebuilt **Fig. 3** (`paper/figures/fig3_rq2_bam.pdf`) as a clean 3-panel IEEE figure: (a) zoomed `[-4, 6.2]` with `clip_on=True` (zero CI bleed) and 6 truncated low-cohort bins explicitly marked, (b) full unclipped 95% CI `[-21, 6.8]` with matching `Gap (per 10^5)` y-label, and (c) edge-aligned `n_cohorts` bar chart; moved the code-style suptitle into the Figure 3 caption.
 
 ### 3.3 SIMD-0525 Fitted Associations, HAC/Calendar-Time/Local Robustness, and DEX+LP Multi-Sig Audit
 - **Fix & Verified Results (Abstract, Sec. I, Sec. V-A, Sec. VI-C, Sec. VII, Sec. VIII):**
   - Reframed SIMD-0525 claims consistently as **fitted dose-response associations** (not causal identification without an untreated control).
   - Verified both slopes under **Newey–West HAC lags 0/3/6/12** (`priority_share` `-0.96 pp`, all `p <= 0.046`, lag-6 `p = 0.033`; `failed_share` `-7.25 pp`, all `p <= 0.00002`), **calendar-time HAC** (`-1.34 pp`, `p = 0.012`; `-7.60 pp`, `p = 0.0001`), **length-5 moving-block bootstrap** (`[-2.15, -0.08]`, `[-11.74, -3.84]`), and **local `±3 / ±5`-epoch windows** (`-0.16 / -0.64 pp` and `-2.02 / -2.31 pp`).
-  - Audited **`443,244` DEX+LP transactions across `3,157` raw blocks** (`rq2_simd_multisig_dex_v3.json`): the `1019 → 1020` multi-signature bias shift drops **5.88×** from `-1.569 pp` (all non-vote) down to **`-0.267 pp`** (`+1.298 pp → +1.031 pp`, and `+0.187 pp` at epoch 1064).
+  - Audited **`3,605` raw Solana blocks across `14` epochs covering ALL FOUR SIMD-0525 transitions and Alpenglow** (`causal/rq2_simd_multisig_4steps_v3.py`, locked in `rq2_simd_multisig_4steps_v3.json`: `3,157` local blocks + `448` live Old Faithful boundary blocks across `1023/1024`, `1036/1037`, `1052/1053`, and `1063`, zero failed blocks; `1,297,543` non-vote, `681,822` `compact_dex_mode`, and `525,265` DEX+LP registry txs):
+
+| Boundary Transition | `dex_lp_registry` Bias Pre → Post ($\Delta$ pp) | `compact_dex_mode` Bias Pre → Post ($\Delta$ pp) | `all_nonvote` $\Delta$ pp | Observed SIMD Priority-Fee Step (Table/Text) |
+| --- | :---: | :---: | ---: | ---: |
+| Step 1: `1019 → 1020` | $+1.298 \to +1.031$ (**$-0.267$**) | $+2.628 \to +2.393$ (**$-0.235$**) | $-1.569$ | $-0.52$ pp ($p_{\text{Holm}}=0.234$) |
+| Step 2: `1023 → 1024` | $+0.499 \to +0.390$ (**$-0.109$**) | $+1.065 \to +1.116$ (**$+0.051$**) | $+0.070$ | **$-2.08$ pp ($p_{\text{Holm}}=0.0005$)** |
+| Step 3: `1036 → 1037` | $+0.955 \to +0.569$ (**$-0.386$**) | $+1.817 \to +1.354$ (**$-0.463$**) | $-0.257$ | $+0.79$ pp ($p_{\text{Holm}}=0.375$) |
+| Step 4: `1052 → 1053` | $+0.346 \to +0.546$ (**$+0.200$**) | $+2.333 \to +4.492$ (**$+2.159$**) | $+2.217$ | **$-1.75$ pp ($p_{\text{Holm}}=0.0005$)** |
+| **Mean across 4 SIMD steps** | **$-0.141$ pp** (max $|\Delta| = 0.386$) | **$+0.378$ pp** (opposite sign!) | **$+0.115$ pp** | **$-0.92$ pp/50ms ($p_{\text{Holm}}=0.003$)** |
+| Alpenglow: `1063 → 1064` | $+0.492 \to +0.187$ ($-0.305$) | $+1.298 \to +0.846$ ($-0.452$) | $-0.294$ | $-0.81$ pp ($p_{\text{Holm}}=0.344$) |
+
+    This definitively proves multi-signature drift cannot account for the $-0.92$ pp/50ms priority-fee association (on the exact `compact_dex_mode` population entering Eq. (4), bias actually moves in the *opposite* direction at both significant priority-fee transitions `1024` and `1053` and on average across all four steps).
 
 ---
 
