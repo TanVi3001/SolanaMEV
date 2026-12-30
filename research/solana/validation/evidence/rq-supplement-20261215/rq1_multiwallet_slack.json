@@ -1,0 +1,78 @@
+{
+ "read": [
+  556,
+  535
+ ],
+ "of": {
+  "pattern": 644,
+  "control": 628
+ },
+ "within_0.001": {
+  "pattern": 0.0,
+  "control": 0.0,
+  "difference_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "within_0.005": {
+  "pattern": 0.0126,
+  "control": 0.0093,
+  "difference_ci95": [
+   -0.0006,
+   0.0093
+  ]
+ },
+ "by_jito_within_0.005": {
+  "all_three": [
+   0.0,
+   42
+  ],
+  "entry_victim": [
+   0.0,
+   358
+  ],
+  "no_bundle": [
+   0.06,
+   116
+  ],
+  "other_bundles": [
+   0.0,
+   37
+  ],
+  "victim_exit": [
+   0.0,
+   3
+  ]
+ },
+ "by_epoch_within_0.005": {
+  "0-779": [
+   0.006,
+   0.006
+  ],
+  "780-919": [
+   0.02,
+   0.023
+  ],
+  "920-1100": [
+   0.032,
+   0.0
+  ]
+ },
+ "funding": {
+  "tight_patterns": {
+   "pairs": 7,
+   "both_read": 0,
+   "linked": 0
+  },
+  "control_pairs": {
+   "pairs": 3,
+   "both_read": 0,
+   "linked": 0
+  },
+  "linked_cases": [],
+  "wallet_status": {
+   "too_active": 14
+  }
+ }
+}

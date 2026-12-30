@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "cluster": "mainnet-beta",
+  "last_researched_utc": "2026-11-12",
+  "selection_policy": "The initial automated decoder scope is Raydium CPMM swap_base_input only. Other programs are catalogued for discovery, but are unsupported until an implementation and evidence review are added.",
+  "programs": [
+    {
+      "protocol": "Raydium",
+      "product": "AMM v4",
+      "program_id": "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8",
+      "role": "pool_venue",
+      "swap_model": "Hybrid AMM with OpenBook integration",
+      "instruction_rule": "Legacy binary instruction enum; decode against the pinned raydium-amm source and include the OpenBook account path.",
+      "instruction_rule_status": "documented",
+      "decoder_status": "unsupported",
+      "selected_for_mvp": false,
+      "unsupported_reason": "Separate legacy instruction/state layout and OpenBook dependency; the MVP decoder is scoped to CPMM only.",
+      "sample": null,
+      "sources": [
+        "https://github.com/raydium-io/raydium-docs-v1/blob/main/reference/program-addresses.mdx",
+        "https://github.com/raydium-io/raydium-amm"
+      ],
+      "explorer_url": "https://solscan.io/account/675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8"
+    },
+    {
+      "protocol": "Raydium",
+      "product": "CPMM",
+      "program_id": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+      "role": "pool_venue",
+      "swap_model": "Constant-product AMM",
+      "instruction_rule": "Match the Anchor discriminator for global:swap_base_input (8fbe5adac41e33de); parse amount_in and minimum_amount_out as little-endian u64; resolve CPI accounts, pool state, vaults, mints, transfers, and token-balance deltas.",
+      "instruction_rule_status": "documented_and_automated_decoder_validated_on_saved_sample",
+      "decoder_status": "supported",
+      "selected_for_mvp": true,
+      "supported_scope": "Raydium CPMM global:swap_base_input when the inner CPI account mapping and exactly one input/output token transfer, raw amount, and decimals are present. Missing or conflicting evidence is returned as unknown/ambiguous; other CPMM instruction variants are out-of-scope.",
+      "decoder_validation": "Validated against the retained Jupiter-to-Ray-dium CPMM transaction: instruction discriminator, pool, input/output mints, 50,000,000 input raw units, 13,733,738,854,895 output raw units, 9 decimals on both sides, and 20,144 lamports transaction fee matched the saved manual reconciliation.",
+      "sample": "evidence/transactions/raydium-cpmm-via-jupiter-468620750.json",
+      "sources": [
+        "https://github.com/raydium-io/raydium-docs-v1/blob/main/reference/program-addresses.mdx",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/master/programs/cp-swap/src/lib.rs",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/master/programs/cp-swap/src/instructions/swap_base_input.rs",
+        "https://github.com/raydium-io/raydium-docs-v1/blob/main/products/cpmm/instructions.mdx"
+      ],
+      "explorer_url": "https://solscan.io/account/CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C"
+    },
+    {
+      "protocol": "Raydium",
+      "product": "CLMM",
+      "program_id": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+      "role": "pool_venue",
+      "swap_model": "Concentrated-liquidity AMM with tick arrays",
+      "instruction_rule": "Decode Swap or SwapV2 using the versioned IDL/source; resolve tick arrays, vaults, token programs, and exact-input/exact-output flag.",
+      "instruction_rule_status": "documented",
+      "decoder_status": "unsupported",
+      "selected_for_mvp": false,
+      "unsupported_reason": "Different concentrated-liquidity state and instruction model; not part of the CPMM MVP. A captured transaction also contains a PumpSwap leg, so it is not a clean single-venue sample.",
+      "sample": "evidence/transactions/raydium-clmm-468621969.json",
+      "sources": [
+        "https://github.com/raydium-io/raydium-docs-v1/blob/main/reference/program-addresses.mdx",
+        "https://github.com/raydium-io/raydium-clmm"
+      ],
+      "explorer_url": "https://solscan.io/account/CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK"
+    },
+    {
+      "protocol": "Raydium",
+      "product": "Stable AMM",
+      "program_id": "5quBtoiQqxF9Jv6KYKctB59NT3gtJD2Y65kdnB1Uev3h",
+      "role": "pool_venue",
+      "swap_model": "StableSwap-style curve",
+      "instruction_rule": "Unknown in this project until the deployed IDL/account layout and a successful swap transaction are pinned and checked.",
+      "instruction_rule_status": "unknown",
+      "decoder_status": "unsupported",
+      "selected_for_mvp": false,
+      "unsupported_reason": "Distinct curve and program layout; outside the CPMM MVP, and the implementation rule is not yet pinned here.",
+      "sample": null,
+      "sources": [
+        "https://github.com/raydium-io/raydium-docs-v1/blob/main/reference/program-addresses.mdx"
+      ],
+      "explorer_url": "https://solscan.io/account/5quBtoiQqxF9Jv6KYKctB59NT3gtJD2Y65kdnB1Uev3h"
+    },
+    {
+      "protocol": "Raydium",
+      "product": "LaunchLab",
+      "program_id": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj",
+      "role": "launchpad_curve",
+      "swap_model": "Bonding-curve launch and trading",
+      "instruction_rule": "Decode using the versioned LaunchLab IDL and pool/curve account state; do not classify as an AMM pool swap by brand name alone.",
+      "instruction_rule_status": "partial",
+      "decoder_status": "unsupported",
+      "selected_for_mvp": false,
+      "unsupported_reason": "Launch curve is a separate product and state machine, not the CPMM target.",
+      "sample": null,
+      "sources": [
+        "https://github.com/raydium-io/raydium-docs-v1/blob/main/reference/program-addresses.mdx"
+      ],
+      "explorer_url": "https://solscan.io/account/LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj"
+    },
+    {
+      "protocol": "Raydium",
+      "product": "AMM Routing",
+      "program_id": "routeUGWgWzqBWFcrCfv8tritsqukccJPu3q5GPP3xS",
+      "role": "router",
+      "swap_model": "Route executor; may invoke multiple AMM programs",
+      "instruction_rule": "Walk top-level and inner CPI instructions; identify each invoked venue program and its account mapping. Never infer one hop from the router instruction.",
+      "instruction_rule_status": "documented_by_observed_cpi",
+      "decoder_status": "unsupported",
+      "selected_for_mvp": false,
+      "unsupported_reason": "Router is not a pool venue and can execute multiple DEX legs in one transaction.",
+      "sample": "evidence/transactions/raydium-router-multihop-468620740.json",
+      "sources": [
+        "https://github.com/raydium-io/raydium-docs-v1/blob/main/reference/program-addresses.mdx"
+      ],
+      "explorer_url": "https://solscan.io/account/routeUGWgWzqBWFcrCfv8tritsqukccJPu3q5GPP3xS"
+    },
+    {
+      "protocol": "Orca",
+      "product": "Whirlpools",
+      "program_id": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+      "role": "pool_venue",
+      "swap_model": "Concentrated-liquidity AMM with tick arrays",
+      "instruction_rule": "Decode Swap/SwapV2 with Orca's versioned IDL/client; resolve pool, tick arrays, token mints, vaults, and Token/Token-2022 CPI transfers.",
+      "instruction_rule_status": "documented",
+      "decoder_status": "unsupported",
+      "selected_for_mvp": false,
+      "unsupported_reason": "No Orca decoder is implemented. The captured example also invokes Pump bonding-curve logic, so transaction-level token deltas need path attribution before treating it as one swap.",
+      "sample": "evidence/transactions/orca-whirlpools-468622050.json",
+      "sources": [
+        "https://github.com/orca-so/whirlpools/blob/main/README.md",
+        "https://github.com/orca-so/whirlpools/tree/main/programs/whirlpool"
+      ],
+      "explorer_url": "https://solscan.io/account/whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc"
+    },
+    {
+      "protocol": "Meteora",
+      "product": "DLMM / lb_clmm",
+      "program_id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+      "role": "pool_venue",
+      "swap_model": "Bin-based liquidity with dynamic fees",
+      "instruction_rule": "Decode Swap/Swap2 against Meteora's published IDL; resolve lb_pair, bin arrays, reserves, mints, token program, CPI event, and token transfers.",
+      "instruction_rule_status": "documented_by_idl_and_docs",
+      "decoder_status": "unsupported",
+      "selected_for_mvp": false,
+      "unsupported_reason": "No DLMM decoder is implemented. Captured sample routes through both PumpSwap and DLMM, requiring hop-level flow attribution.",
+      "sample": "evidence/transactions/meteora-dlmm-468621898.json",
+      "sources": [
+        "https://github.com/MeteoraAg/docs/blob/main/developer-guides/dlmm/index.mdx",
+        "https://github.com/MeteoraAg/dlmm-sdk/blob/main/idls/dlmm.json"
+      ],
+      "explorer_url": "https://solscan.io/account/LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo"
+    },
+    {
+      "protocol": "Meteora",
+      "product": "DAMM v1 / Dynamic AMM",
+      "program_id": "Eo7WjKq67rjJQSZxS6z3YkapzY3eMj6Xy8X5EQVn5UaB",
+      "role": "pool_venue",
+      "swap_model": "Dynamic AMM; separate legacy program family",
+      "instruction_rule": "Use the versioned DAMM v1 IDL/client and pool state; do not reuse DAMM v2 or DLMM account layouts.",
+      "instruction_rule_status": "documented_by_sdk",
+      "decoder_status": "unsupported",
+      "selected_for_mvp": false,
+      "unsupported_reason": "Separate protocol version and state layout; outside the CPMM MVP.",
+      "sample": null,
+      "sources": [
+        "https://github.com/MeteoraAg/damm-v1-sdk"
+      ],
+      "explorer_url": "https://solscan.io/account/Eo7WjKq67rjJQSZxS6z3YkapzY3eMj6Xy8X5EQVn5UaB"
+    },
+    {
+      "protocol": "Meteora",
+      "product": "DAMM v2 / cp_amm",
+      "program_id": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+      "role": "pool_venue",
+      "swap_model": "Constant-product AMM with dynamic fee/config variants",
+      "instruction_rule": "Decode Swap/Swap2 against cp_amm IDL; resolve pool, position/config, vault/mint accounts, and Token-2022 fee behavior.",
+      "instruction_rule_status": "documented_by_source_and_idl",
+      "decoder_status": "unsupported",
+      "selected_for_mvp": false,
+      "unsupported_reason": "No DAMM v2 decoder is implemented; its state layout and fee behavior are distinct from Raydium CPMM.",
+      "sample": "evidence/transactions/meteora-damm-v2-468621901.json",
+      "sources": [
+        "https://github.com/MeteoraAg/docs/blob/main/developer-guides/damm-v2/index.mdx",
+        "https://github.com/MeteoraAg/damm-v2-sdk/blob/main/src/idl/cp_amm.json",
+        "https://github.com/MeteoraAg/damm-v2"
+      ],
+      "explorer_url": "https://solscan.io/account/cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG"
+    },
+    {
+      "protocol": "Meteora",
+      "product": "Dynamic Bonding Curve (DBC)",
+      "program_id": "dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN",
+      "role": "launchpad_curve",
+      "swap_model": "Virtual-pool bonding curve; may migrate into DAMM liquidity",
+      "instruction_rule": "Decode the DBC Swap/Swap2 and curve/vault state from its versioned IDL; keep pre-migration curve trades separate from post-migration AMM swaps.",
+      "instruction_rule_status": "documented_by_idl_and_docs",
+      "decoder_status": "unsupported",
+      "selected_for_mvp": false,
+      "unsupported_reason": "Launch curve is not the Raydium CPMM pool target; migration changes the trading venue and state model.",
+      "sample": "evidence/transactions/meteora-dbc-468621973.json",
+      "sources": [
+        "https://github.com/MeteoraAg/docs/blob/main/developer-guides/dbc/index.mdx",
+        "https://github.com/MeteoraAg/dynamic-bonding-curve"
+      ],
+      "explorer_url": "https://solscan.io/account/dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN"
+    },
+    {
+      "protocol": "Pump.fun",
+      "product": "Bonding curve program",
+      "program_id": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "role": "launchpad_curve",
+      "swap_model": "Virtual-reserve bonding curve before migration to PumpSwap",
+      "instruction_rule": "Decode the versioned buy/sell instruction and bonding-curve account; distinguish migrated tokens trading on PumpSwap.",
+      "instruction_rule_status": "documented_by_public_idl",
+      "decoder_status": "unsupported",
+      "selected_for_mvp": false,
+      "unsupported_reason": "Launchpad curve, not an AMM pool; its sample uses BuyExactQuoteInV2 and is excluded from the CPMM pool decoder.",
+      "sample": "evidence/transactions/pump-bonding-curve-468622053.json",
+      "sources": [
+        "https://github.com/pump-fun/pump-public-docs/blob/main/docs/PUMP_PROGRAM_README.md",
+        "https://github.com/pump-fun/pump-public-docs/tree/main/idl"
+      ],
+      "explorer_url": "https://solscan.io/account/6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    },
+    {
+      "protocol": "Pump.fun",
+      "product": "PumpSwap AMM",
+      "program_id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "role": "pool_venue",
+      "swap_model": "Constant-product AMM for migrated/graduated tokens",
+      "instruction_rule": "Decode versioned buy/sell instruction args using the published PumpSwap IDL; resolve pool, vaults, fee program, and Token/Token-2022 CPI transfers.",
+      "instruction_rule_status": "documented_by_public_idl",
+      "decoder_status": "unsupported",
+      "selected_for_mvp": false,
+      "unsupported_reason": "No PumpSwap decoder is implemented; not interchangeable with Raydium CPMM despite both using a constant-product curve.",
+      "sample": "evidence/transactions/pumpswap-amm-468621904.json",
+      "sources": [
+        "https://github.com/pump-fun/pump-public-docs/blob/main/docs/PUMP_SWAP_README.md",
+        "https://github.com/pump-fun/pump-public-docs/tree/main/idl"
+      ],
+      "explorer_url": "https://solscan.io/account/pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    },
+    {
+      "protocol": "Jupiter",
+      "product": "Swap V6 aggregator/router",
+      "program_id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+      "role": "router",
+      "swap_model": "Route aggregator; dispatches CPI to one or more venue programs",
+      "instruction_rule": "Parse Jupiter route instruction and then all venue CPI paths, including resolved ALT keys, nested instructions, and per-venue token flows.",
+      "instruction_rule_status": "documented_by_jupiter_parser_and_observed_cpi",
+      "decoder_status": "unsupported",
+      "selected_for_mvp": false,
+      "unsupported_reason": "Aggregator is not itself a pool venue. A route may contain one or multiple venues, and the current decoder does not attribute flows across arbitrary CPI paths.",
+      "sample": "evidence/transactions/raydium-cpmm-via-jupiter-468620750.json",
+      "sources": [
+        "https://github.com/jup-ag/instruction-parser",
+        "https://solana.com/docs/rpc/json-structures"
+      ],
+      "explorer_url": "https://solscan.io/account/JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4"
+    }
+  ]
+}

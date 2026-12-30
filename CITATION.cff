@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Auditing Solana Sandwich Attacks Across Protocol Upgrades via Cluster Sampling and Counterfactual Replay"
+message: "If you use this software, dataset manifests, or empirical results in your research, please cite our paper."
+type: software
+version: "3.1.1-tdsc"
+date-released: "2026-12-30"
+license: MIT
+repository-code: "https://github.com/TanVi3001/SolanaMEV"
+authors:
+  - family-names: Le
+    given-names: Tan-Vi
+    affiliation: "University of Information Technology, Vietnam National University Ho Chi Minh City"
+  - family-names: Tran
+    given-names: Tuan-Dung
+    email: "dungtrt@uit.edu.vn"
+    affiliation: "University of Information Technology, Vietnam National University Ho Chi Minh City"
+keywords:
+  - Solana
+  - Maximal Extractable Value
+  - Sandwich Attacks
+  - Blockchain Security
+  - Causal Inference
+  - Counterfactual Replay
+  - IEEE TDSC

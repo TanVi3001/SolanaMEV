@@ -1,0 +1,45 @@
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+**/*.pem
+**/*.key
+**/*.p12
+**/credentials.*
+
+# Build, test and interpreter caches
+**/.cache/
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage
+htmlcov/
+**/environment/build/
+**/*.sif
+
+# Reproducible but large research data and temporary outputs
+**/*.car
+**/*.parquet
+**/*.json.gz
+**/*.tmp
+**/*.partial
+**/*.log
+!research/solana/validation/evidence/early-sample-20261215/m5_new_469188/out/dualB_*.log
+!research/solana/validation/evidence/early-sample-20261215/m5_pooled_469189/out/dualB_*.log
+**/*.out
+**/*.err
+/research/solana/data/
+/research/solana/artifacts/
+/research/solana/jobs/logs/
+/research/solana/jobs/hpc_v4/
+/research/solana/pipeline/build/
+/research/solana/plot_fig1_pipeline_v2.py
+/research/solana/validation/m1-05-*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,23 @@
+	Command being timed: "env M5_THREADS=4 /datastore/dungtrt/zkfl-guard/venv/bin/python fingerprint/m5v2_dual_train.py --seq /datastore/dungtrt/m5v2/seq_v1 --build /datastore/dungtrt/m5v2/seq_v1 --sets hard --out /datastore/dungtrt/m5v21/gpu_bench_seqv1/dualB_hard.json --protocol_b"
+	User time (seconds): 2733.86
+	System time (seconds): 110.92
+	Percent of CPU this job got: 140%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 33:51.99
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2182840
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 27
+	Minor (reclaiming a frame) page faults: 2779219
+	Voluntary context switches: 2586217
+	Involuntary context switches: 17134
+	Swaps: 0
+	File system inputs: 5592
+	File system outputs: 752
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

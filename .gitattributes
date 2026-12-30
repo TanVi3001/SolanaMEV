@@ -1,0 +1,18 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.sif binary
+*.parquet binary
+*.car binary
+*.gz binary
+*.xlsx binary
+*.npz binary
+
+# Enforce exact LF line endings for SHA-256 verified artifacts across OSes
+*.sha256 text eol=lf
+research/solana/validation/evidence/** text eol=lf
+paper/*.tex text eol=lf
+paper/sections/*.tex text eol=lf
+paper/SHA256SUMS.txt text eol=lf

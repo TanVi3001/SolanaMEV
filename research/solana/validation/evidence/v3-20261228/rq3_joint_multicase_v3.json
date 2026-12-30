@@ -1,0 +1,128 @@
+{
+  "version": "rq3-joint-multicase-v3-20261229",
+  "clmm_pricing_audit": [
+    {
+      "slot": 336991520,
+      "pool": "D48jTW6yJDV6hk5VaCEt23VsM13XZ2BoBmBDzRSa48WR",
+      "venue": "CLMM",
+      "pool_swaps": 25,
+      "heldout_swaps": 23,
+      "max_cpmm_relative_error": 2.6257266804495458e-05,
+      "keep": [
+        0.9998604831579095,
+        0.9999449312171312
+      ]
+    },
+    {
+      "slot": 328913639,
+      "pool": "AFyk9mqwXbHkKYyJeFAqRoNFw63ksRoQy6cMnDgfJM3p",
+      "venue": "CLMM",
+      "pool_swaps": 12,
+      "heldout_swaps": 10,
+      "max_cpmm_relative_error": 8.24598012674984e-05,
+      "keep": [
+        1.0000896243317987,
+        0.9997961402331174
+      ]
+    }
+  ],
+  "scenarios": {
+    "B": {
+      "n_cases_isolated": 1265,
+      "n_unique_pool_slot_envs": 1190,
+      "n_multi_case_pairs": 56,
+      "n_cases_in_multi_pairs": 131,
+      "n_distinct_victims_evaluated": 1479,
+      "isolated_r0_sol": 172.4232,
+      "joint_r0_sol": 170.804,
+      "multi_case_subset_joint_r0_sol": 8.4906,
+      "comparison": {
+        "R1_single": {
+          "isolated_case_sum_red_pct": 76.69,
+          "joint_slot_replay_red_pct": 75.83,
+          "diff_joint_minus_isolated_pp": -0.86,
+          "multi_case_subset_joint_red_pct": 81.46
+        },
+        "R1_spam": {
+          "isolated_case_sum_red_pct": 37.86,
+          "joint_slot_replay_red_pct": 36.45,
+          "diff_joint_minus_isolated_pp": -1.41,
+          "multi_case_subset_joint_red_pct": 72.78
+        },
+        "R2_400ms": {
+          "isolated_case_sum_red_pct": 38.76,
+          "joint_slot_replay_red_pct": 40.15,
+          "diff_joint_minus_isolated_pp": 1.39,
+          "multi_case_subset_joint_red_pct": 81.82
+        },
+        "R4_k8_shuf_single": {
+          "isolated_case_sum_red_pct": 73.35,
+          "joint_slot_replay_red_pct": 72.0,
+          "diff_joint_minus_isolated_pp": -1.35,
+          "multi_case_subset_joint_red_pct": 84.88
+        },
+        "R4_k8_shuf_spam": {
+          "isolated_case_sum_red_pct": 35.17,
+          "joint_slot_replay_red_pct": 33.01,
+          "diff_joint_minus_isolated_pp": -2.16,
+          "multi_case_subset_joint_red_pct": 72.09
+        },
+        "R4_k8_det_spam": {
+          "isolated_case_sum_red_pct": 35.65,
+          "joint_slot_replay_red_pct": 34.73,
+          "diff_joint_minus_isolated_pp": -0.92,
+          "multi_case_subset_joint_red_pct": 70.29
+        }
+      }
+    },
+    "C": {
+      "n_cases_isolated": 1230,
+      "n_unique_pool_slot_envs": 1159,
+      "n_multi_case_pairs": 52,
+      "n_cases_in_multi_pairs": 123,
+      "n_distinct_victims_evaluated": 1374,
+      "isolated_r0_sol": 166.1355,
+      "joint_r0_sol": 165.0598,
+      "multi_case_subset_joint_r0_sol": 8.5993,
+      "comparison": {
+        "R1_single": {
+          "isolated_case_sum_red_pct": 76.47,
+          "joint_slot_replay_red_pct": 75.49,
+          "diff_joint_minus_isolated_pp": -0.98,
+          "multi_case_subset_joint_red_pct": 84.47
+        },
+        "R1_spam": {
+          "isolated_case_sum_red_pct": 38.44,
+          "joint_slot_replay_red_pct": 37.56,
+          "diff_joint_minus_isolated_pp": -0.88,
+          "multi_case_subset_joint_red_pct": 87.31
+        },
+        "R2_400ms": {
+          "isolated_case_sum_red_pct": 36.42,
+          "joint_slot_replay_red_pct": 38.86,
+          "diff_joint_minus_isolated_pp": 2.44,
+          "multi_case_subset_joint_red_pct": 86.19
+        },
+        "R4_k8_shuf_single": {
+          "isolated_case_sum_red_pct": 72.54,
+          "joint_slot_replay_red_pct": 71.69,
+          "diff_joint_minus_isolated_pp": -0.85,
+          "multi_case_subset_joint_red_pct": 93.22
+        },
+        "R4_k8_shuf_spam": {
+          "isolated_case_sum_red_pct": 35.49,
+          "joint_slot_replay_red_pct": 34.0,
+          "diff_joint_minus_isolated_pp": -1.49,
+          "multi_case_subset_joint_red_pct": 91.61
+        },
+        "R4_k8_det_spam": {
+          "isolated_case_sum_red_pct": 35.2,
+          "joint_slot_replay_red_pct": 35.13,
+          "diff_joint_minus_isolated_pp": -0.07,
+          "multi_case_subset_joint_red_pct": 89.27
+        }
+      }
+    }
+  },
+  "runtime_s": 239.3
+}

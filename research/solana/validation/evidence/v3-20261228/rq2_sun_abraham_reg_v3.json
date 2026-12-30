@@ -1,0 +1,189 @@
+{
+  "version": "rq2-sun-abraham-reg-v3-20261229",
+  "known_turns": 103066,
+  "validator_epoch_cells": 34530,
+  "n_boot": 499,
+  "compositional_mix_by_horizon": {
+    "remote_pre_-144_-25": {
+      "n_cohorts": 50,
+      "n_validators": 116,
+      "mean_cohort_epoch": 1018.1,
+      "mean_validator_total_turns": 187.3,
+      "median_validator_total_turns": 47.0,
+      "swaps_per_turn": 459.3,
+      "contributing_validators_pre_bam_rate_per_100k": 1.243
+    },
+    "near_pre_-24_-1": {
+      "n_cohorts": 56,
+      "n_validators": 440,
+      "mean_cohort_epoch": 1013.7,
+      "mean_validator_total_turns": 115.0,
+      "median_validator_total_turns": 39.0,
+      "swaps_per_turn": 442.6,
+      "contributing_validators_pre_bam_rate_per_100k": 1.25
+    },
+    "early_post_0_23": {
+      "n_cohorts": 59,
+      "n_validators": 446,
+      "mean_cohort_epoch": 1014.7,
+      "mean_validator_total_turns": 113.8,
+      "median_validator_total_turns": 38.0,
+      "swaps_per_turn": 421.0,
+      "contributing_validators_pre_bam_rate_per_100k": 1.255
+    },
+    "mid_post_24_59": {
+      "n_cohorts": 49,
+      "n_validators": 433,
+      "mean_cohort_epoch": 1004.4,
+      "mean_validator_total_turns": 112.4,
+      "median_validator_total_turns": 39.0,
+      "swaps_per_turn": 459.8,
+      "contributing_validators_pre_bam_rate_per_100k": 1.143
+    },
+    "late_post_60_95": {
+      "n_cohorts": 33,
+      "n_validators": 389,
+      "mean_cohort_epoch": 988.3,
+      "mean_validator_total_turns": 112.1,
+      "median_validator_total_turns": 40.0,
+      "swaps_per_turn": 430.6,
+      "contributing_validators_pre_bam_rate_per_100k": 1.148
+    },
+    "tail_post_96_125": {
+      "n_cohorts": 16,
+      "n_validators": 315,
+      "mean_cohort_epoch": 975.8,
+      "mean_validator_total_turns": 124.2,
+      "median_validator_total_turns": 42.0,
+      "swaps_per_turn": 292.0,
+      "contributing_validators_pre_bam_rate_per_100k": 1.138
+    }
+  },
+  "sun_abraham_iw_regression": {
+    "swap_weighted_ref_pre24": {
+      "n_cohorts_with_ref": 56,
+      "n_interactions": 941,
+      "post_0_125_equal_bin": {
+        "est": -0.4681,
+        "se": 0.3102,
+        "ci95": [
+          -1.0818,
+          0.1152
+        ],
+        "p": 0.1313
+      },
+      "post_0_125_share_weighted": {
+        "est": -0.4005,
+        "se": 0.304,
+        "ci95": [
+          -0.99,
+          0.13
+        ],
+        "p": 0.1877
+      },
+      "post_0_23_short_equal": {
+        "est": 0.0344,
+        "se": 0.3784,
+        "ci95": [
+          -0.6667,
+          0.7993
+        ],
+        "p": 0.9275
+      }
+    },
+    "unweighted_textbook_ref_pre24": {
+      "n_cohorts_with_ref": 56,
+      "n_interactions": 941,
+      "post_0_125_equal_bin": {
+        "est": -0.3557,
+        "se": 0.4266,
+        "ci95": [
+          -1.3032,
+          0.4904
+        ],
+        "p": 0.4043
+      },
+      "post_0_125_share_weighted": {
+        "est": -0.2797,
+        "se": 0.377,
+        "ci95": [
+          -1.1143,
+          0.4662
+        ],
+        "p": 0.4582
+      },
+      "post_0_23_short_equal": {
+        "est": 0.0635,
+        "se": 0.4441,
+        "ci95": [
+          -0.8005,
+          0.9278
+        ],
+        "p": 0.8863
+      }
+    },
+    "swap_weighted_ref_bin_m6": {
+      "n_cohorts_with_ref": 49,
+      "n_interactions": 988,
+      "post_0_125_equal_bin": {
+        "est": -0.3552,
+        "se": 0.4675,
+        "ci95": [
+          -1.2806,
+          0.5418
+        ],
+        "p": 0.4473
+      },
+      "post_0_125_share_weighted": {
+        "est": -0.2995,
+        "se": 0.4423,
+        "ci95": [
+          -1.151,
+          0.5581
+        ],
+        "p": 0.4984
+      },
+      "post_0_23_short_equal": {
+        "est": -0.006,
+        "se": 0.5585,
+        "ci95": [
+          -1.1583,
+          1.09
+        ],
+        "p": 0.9915
+      }
+    },
+    "unweighted_textbook_ref_bin_m6": {
+      "n_cohorts_with_ref": 49,
+      "n_interactions": 988,
+      "post_0_125_equal_bin": {
+        "est": 0.5352,
+        "se": 0.542,
+        "ci95": [
+          -0.5146,
+          1.5788
+        ],
+        "p": 0.3234
+      },
+      "post_0_125_share_weighted": {
+        "est": 0.5921,
+        "se": 0.5031,
+        "ci95": [
+          -0.4157,
+          1.5711
+        ],
+        "p": 0.2392
+      },
+      "post_0_23_short_equal": {
+        "est": 0.9454,
+        "se": 0.5837,
+        "ci95": [
+          -0.1291,
+          2.1323
+        ],
+        "p": 0.1053
+      }
+    }
+  },
+  "runtime_s": 594.0
+}

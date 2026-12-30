@@ -1,0 +1,50 @@
+{
+  "version": "hpc1-rq1-controls-v2",
+  "reps": 25,
+  "total_clusters": 39,
+  "runtime_s": 2908.8,
+  "groups": {
+    "tiera_all": {
+      "clusters": 39,
+      "swaps": 20609742,
+      "observed_main": 395,
+      "observed_all_tiers": {
+        "span_2_4": 18797,
+        "span_5_8": 41575,
+        "span_1": 4659,
+        "same_slot_distant": 1612,
+        "same_slot_adjacent": 395
+      },
+      "main_class_run_grouping": {
+        "single_swap_leg": 394,
+        "multi_swap_run": 1
+      },
+      "main_class_entry_asset": {
+        "WSOL": 374,
+        "non_WSOL": 21
+      },
+      "v2_label_fullpool": {
+        "mean": 18.68,
+        "sd": 3.87,
+        "min": 11,
+        "max": 28,
+        "ci95_mc": [
+          17.16,
+          20.2
+        ]
+      },
+      "v2_order_within_slot": {
+        "mean": 115.12,
+        "sd": 10.5,
+        "min": 97,
+        "max": 136,
+        "ci95_mc": [
+          111.0,
+          119.24
+        ]
+      },
+      "ratio": 3.43,
+      "pass": false
+    }
+  }
+}

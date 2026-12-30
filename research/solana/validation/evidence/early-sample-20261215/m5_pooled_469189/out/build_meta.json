@@ -1,0 +1,73 @@
+{
+ "version": "m5v2-windows-2.1.0",
+ "seed": 20261214,
+ "k": 20,
+ "allowed_bands": {
+  "x546": [
+   "0-779",
+   "780-919"
+  ],
+  "early": [
+   "0-779",
+   "780-919"
+  ]
+ },
+ "clusters_used": 2314,
+ "clusters_skipped_by_band": {
+  "x546:1000-1039": 68,
+  "x546:1040-1084": 68,
+  "x546:920-939": 28,
+  "x546:940-963": 27,
+  "x546:964-999": 41
+ },
+ "clusters_by_band": {
+  "x546:0-779": 83,
+  "x546:780-919": 231,
+  "early:0-779": 436,
+  "early:780-919": 1564
+ },
+ "sources": {
+  "x546": {
+   "events": "/datastore/dungtrt/solanamev_tierb_events_v2",
+   "manifest_sha256": "b7fae2079238ce876691be77b6041095b4981873516b479ad19b351e56f98136",
+   "cases_sha256": {
+    "/datastore/dungtrt/m5v21/inputs/x546_dev_cases.jsonl": "acbb887329665ce9b9d8fef2c4bb61cc34b7dbc0ec96f5e5d09a553596e2b645",
+    "/datastore/dungtrt/m5v21/inputs/x546_holdout_cases.jsonl": "aa172cab195dd2d7f06ff03194944683272aa5c5942b6ac0acccc2924d98bc16"
+   }
+  },
+  "early": {
+   "events": "/datastore/dungtrt/solanamev_early/events",
+   "manifest_sha256": "7b9a04c4d960709052e37945762c61bfac539206d7b98f976abbfc6103b4522f",
+   "cases_sha256": {
+    "/datastore/dungtrt/solanamev_early/strict/dev/cases.jsonl": "3d7d6ec0dfdfcb685c0efd898845bbb886b7a959012321eddd56ac67cc87995e",
+    "/datastore/dungtrt/solanamev_early/strict/holdout/cases.jsonl": "23363cb5188a04bba3f644ea476156c0b9a346a9a95581400282ed11e4a96717"
+   }
+  }
+ },
+ "bands_files": {
+  "x546": {
+   "path": "/datastore/dungtrt/m5v21/inputs/bands_x546.json",
+   "sha256": "198bdc8f76c32c603f4cb6a47aeb02fdaf9aa4cf600de32dcc1f8c22cd6ada1f"
+  },
+  "early": {
+   "path": "/datastore/dungtrt/solanamev_early/bands/bands.json",
+   "sha256": "593236d223d4b21d31ceca084b222f071fb9e7aa30f89d46313565548f404352"
+  }
+ },
+ "windows": 8831323,
+ "sequence_rows": 16774,
+ "matched_rows": 4701,
+ "labels": {
+  "dev/amb": 7240,
+  "dev/neg": 4424578,
+  "dev/pos": 495,
+  "holdout/amb": 7180,
+  "holdout/neg": 4391339,
+  "holdout/pos": 491
+ },
+ "pos_windows": 986,
+ "pos_windows_empty_after_mask": 800,
+ "pos_wallets": 456,
+ "matched_sets_with_fewer_than_k": 801,
+ "seconds": 1380
+}

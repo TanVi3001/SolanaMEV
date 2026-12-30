@@ -1,0 +1,153 @@
+{
+  "version": "hpc-v3-rq1-20261228",
+  "t21_t22": {
+    "exploratory_546": {
+      "clusters_scanned": 546,
+      "t21_lemma1_boundary": {
+        "common_interior_full_cases": 186,
+        "common_interior_trunc_cases": 186,
+        "only_in_full_omitted_by_trunc": 0,
+        "only_in_trunc_spurious": 0,
+        "divergence_rate": 0.0,
+        "cases_with_same_dir_swap_in_prev_8_slots": 9,
+        "prev_8_slot_rate": 0.04839
+      },
+      "t22_mod64_balance": {
+        "swaps_per_slot": {
+          "n_clusters": 546,
+          "boundary_mean": 99.40041,
+          "interior_mean": 98.45486,
+          "diff_mean": 0.94555,
+          "t": 1.591,
+          "p": 0.11229
+        },
+        "mean_log10_fee": {
+          "n_clusters": 546,
+          "boundary_mean": 4.07553,
+          "interior_mean": 4.07603,
+          "diff_mean": -0.00051,
+          "t": -0.228,
+          "p": 0.81979
+        },
+        "cases_per_100k_swaps": {
+          "n_clusters": 546,
+          "boundary_mean": 12.96215,
+          "interior_mean": 11.74604,
+          "diff_mean": 1.21611,
+          "t": 0.493,
+          "p": 0.62225
+        },
+        "pooled_boundary_rate_per_100k": 12.898,
+        "pooled_interior_rate_per_100k": 12.518,
+        "boundary_cases_total": 112,
+        "interior_cases_total": 323
+      }
+    },
+    "early_2000": {
+      "clusters_scanned": 2000,
+      "t21_lemma1_boundary": {
+        "common_interior_full_cases": 942,
+        "common_interior_trunc_cases": 942,
+        "only_in_full_omitted_by_trunc": 0,
+        "only_in_trunc_spurious": 0,
+        "divergence_rate": 0.0,
+        "cases_with_same_dir_swap_in_prev_8_slots": 67,
+        "prev_8_slot_rate": 0.07113
+      },
+      "t22_mod64_balance": {
+        "swaps_per_slot": {
+          "n_clusters": 2000,
+          "boundary_mean": 101.86025,
+          "interior_mean": 102.26549,
+          "diff_mean": -0.40524,
+          "t": -1.206,
+          "p": 0.22792
+        },
+        "mean_log10_fee": {
+          "n_clusters": 2000,
+          "boundary_mean": 4.08365,
+          "interior_mean": 4.08349,
+          "diff_mean": 0.00016,
+          "t": 0.136,
+          "p": 0.89171
+        },
+        "cases_per_100k_swaps": {
+          "n_clusters": 2000,
+          "boundary_mean": 17.61264,
+          "interior_mean": 14.07886,
+          "diff_mean": 3.53378,
+          "t": 1.945,
+          "p": 0.05187
+        },
+        "pooled_boundary_rate_per_100k": 16.536,
+        "pooled_interior_rate_per_100k": 13.894,
+        "boundary_cases_total": 539,
+        "interior_cases_total": 1364
+      }
+    },
+    "confirmatory_sample_2000": {
+      "clusters_scanned": 2000,
+      "t21_lemma1_boundary": {
+        "common_interior_full_cases": 98,
+        "common_interior_trunc_cases": 98,
+        "only_in_full_omitted_by_trunc": 0,
+        "only_in_trunc_spurious": 0,
+        "divergence_rate": 0.0,
+        "cases_with_same_dir_swap_in_prev_8_slots": 16,
+        "prev_8_slot_rate": 0.16327
+      },
+      "t22_mod64_balance": {
+        "swaps_per_slot": {
+          "n_clusters": 2000,
+          "boundary_mean": 104.6125,
+          "interior_mean": 104.6867,
+          "diff_mean": -0.0742,
+          "t": -0.235,
+          "p": 0.81456
+        },
+        "mean_log10_fee": {
+          "n_clusters": 2000,
+          "boundary_mean": 4.0457,
+          "interior_mean": 4.04571,
+          "diff_mean": -1e-05,
+          "t": -0.009,
+          "p": 0.99273
+        },
+        "cases_per_100k_swaps": {
+          "n_clusters": 2000,
+          "boundary_mean": 1.58696,
+          "interior_mean": 1.66239,
+          "diff_mean": -0.07543,
+          "t": -0.245,
+          "p": 0.8062
+        },
+        "pooled_boundary_rate_per_100k": 1.613,
+        "pooled_interior_rate_per_100k": 1.682,
+        "boundary_cases_total": 54,
+        "interior_cases_total": 169
+      }
+    }
+  },
+  "t24_slot_t1_continuation": {
+    "n_sol_cases": 1265,
+    "cases_with_slot_t1_swaps": 637,
+    "r0_static_sol": 158.913,
+    "fba400_no_flow_reduction_pct": -89.09,
+    "fba400_after_t1_flow_reduction_pct": -73.64,
+    "fba400_batch_t1_flow_reduction_pct": -83.96
+  },
+  "t23_jito_short_controls": {
+    "n_controls_sampled": 180,
+    "n_valid_lookups": 180,
+    "counts": {
+      "no_bundle": 23,
+      "any_bundle_not_shared": 10,
+      "all_three_one_bundle": 146,
+      "adjacent_pair_one_bundle": 1
+    },
+    "all_three_shared_rate": 0.81111,
+    "median_tx_span": 2.0,
+    "csv_path": "/datastore/dungtrt/solmev_v3_hpc/outputs/hpc_v3_jito_short_controls.csv"
+  },
+  "runtime_s": 2494.5
+}

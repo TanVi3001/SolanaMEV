@@ -1,0 +1,405 @@
+{
+  "version": "hpc4-assump1-migration-v2",
+  "runtime_s": 359.2,
+  "assumption1_expanded_balance": {
+    "n_matched_post_bam_turns": 79071,
+    "epoch_fe": {
+      "total_swaps_per_turn": {
+        "beta": -2.13949,
+        "se": 6.27157,
+        "ci95": [
+          -14.43176,
+          10.15279
+        ],
+        "t": -0.341,
+        "p": 0.7331,
+        "n_turns": 79071,
+        "n_leaders": 729,
+        "bam_mean": 419.0576,
+        "non_bam_mean": 423.0302
+      },
+      "retail_swaps_per_turn": {
+        "beta": -0.38764,
+        "se": 5.46153,
+        "ci95": [
+          -11.09223,
+          10.31695
+        ],
+        "t": -0.071,
+        "p": 0.9434,
+        "n_turns": 79071,
+        "n_leaders": 729,
+        "bam_mean": 298.3817,
+        "non_bam_mean": 300.8466
+      },
+      "bot_swaps_per_turn": {
+        "beta": -1.75185,
+        "se": 1.19607,
+        "ci95": [
+          -4.09615,
+          0.59246
+        ],
+        "t": -1.465,
+        "p": 0.1434,
+        "n_turns": 79071,
+        "n_leaders": 729,
+        "bam_mean": 120.6758,
+        "non_bam_mean": 122.1836
+      },
+      "mean_log_sol_size": {
+        "beta": 0.06406,
+        "se": 0.01023,
+        "ci95": [
+          0.04401,
+          0.08411
+        ],
+        "t": 6.261,
+        "p": 0.0,
+        "n_turns": 79070,
+        "n_leaders": 729,
+        "bam_mean": 4.0388,
+        "non_bam_mean": 4.0104
+      },
+      "sol_side_share": {
+        "beta": 0.00279,
+        "se": 0.00184,
+        "ci95": [
+          -0.0008,
+          0.00639
+        ],
+        "t": 1.522,
+        "p": 0.1284,
+        "n_turns": 79071,
+        "n_leaders": 729,
+        "bam_mean": 0.8954,
+        "non_bam_mean": 0.8941
+      },
+      "distinct_pools_per_turn": {
+        "beta": -0.02468,
+        "se": 1.2653,
+        "ci95": [
+          -2.50466,
+          2.45531
+        ],
+        "t": -0.02,
+        "p": 0.9844,
+        "n_turns": 79071,
+        "n_leaders": 729,
+        "bam_mean": 147.6894,
+        "non_bam_mean": 148.301
+      },
+      "pool_hhi": {
+        "beta": -0.00027,
+        "se": 0.00021,
+        "ci95": [
+          -0.00068,
+          0.00014
+        ],
+        "t": -1.282,
+        "p": 0.2001,
+        "n_turns": 79071,
+        "n_leaders": 729,
+        "bam_mean": 0.0206,
+        "non_bam_mean": 0.0208
+      },
+      "raydium_share": {
+        "beta": 0.0,
+        "se": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "t": 0.0,
+        "p": 1.0,
+        "n_turns": 79071,
+        "n_leaders": 729,
+        "bam_mean": 0.0,
+        "non_bam_mean": 0.0
+      },
+      "pumpswap_share": {
+        "beta": 0.00422,
+        "se": 0.00256,
+        "ci95": [
+          -0.0008,
+          0.00925
+        ],
+        "t": 1.647,
+        "p": 0.1,
+        "n_turns": 79071,
+        "n_leaders": 729,
+        "bam_mean": 0.5707,
+        "non_bam_mean": 0.5604
+      },
+      "meteora_share": {
+        "beta": 0.00023,
+        "se": 0.00221,
+        "ci95": [
+          -0.00409,
+          0.00456
+        ],
+        "t": 0.105,
+        "p": 0.9162,
+        "n_turns": 79071,
+        "n_leaders": 729,
+        "bam_mean": 0.1807,
+        "non_bam_mean": 0.1883
+      },
+      "orca_share": {
+        "beta": 0.0,
+        "se": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "t": 0.0,
+        "p": 1.0,
+        "n_turns": 79071,
+        "n_leaders": 729,
+        "bam_mean": 0.0,
+        "non_bam_mean": 0.0
+      }
+    },
+    "epoch_x_4h_fe": {
+      "total_swaps_per_turn": {
+        "beta": -2.21692,
+        "se": 6.23174,
+        "ci95": [
+          -14.43113,
+          9.99728
+        ],
+        "t": -0.356,
+        "p": 0.7221,
+        "n_turns": 79071,
+        "n_leaders": 729
+      },
+      "retail_swaps_per_turn": {
+        "beta": -0.5139,
+        "se": 5.45313,
+        "ci95": [
+          -11.20204,
+          10.17424
+        ],
+        "t": -0.094,
+        "p": 0.9249,
+        "n_turns": 79071,
+        "n_leaders": 729
+      },
+      "bot_swaps_per_turn": {
+        "beta": -1.70302,
+        "se": 1.14941,
+        "ci95": [
+          -3.95586,
+          0.54981
+        ],
+        "t": -1.482,
+        "p": 0.1389,
+        "n_turns": 79071,
+        "n_leaders": 729
+      },
+      "mean_log_sol_size": {
+        "beta": 0.06396,
+        "se": 0.01004,
+        "ci95": [
+          0.04428,
+          0.08364
+        ],
+        "t": 6.369,
+        "p": 0.0,
+        "n_turns": 79070,
+        "n_leaders": 729
+      },
+      "sol_side_share": {
+        "beta": 0.00275,
+        "se": 0.00183,
+        "ci95": [
+          -0.00084,
+          0.00633
+        ],
+        "t": 1.502,
+        "p": 0.1335,
+        "n_turns": 79071,
+        "n_leaders": 729
+      },
+      "distinct_pools_per_turn": {
+        "beta": -0.09044,
+        "se": 1.25108,
+        "ci95": [
+          -2.54257,
+          2.36168
+        ],
+        "t": -0.072,
+        "p": 0.9424,
+        "n_turns": 79071,
+        "n_leaders": 729
+      },
+      "pool_hhi": {
+        "beta": -0.0002,
+        "se": 0.00021,
+        "ci95": [
+          -0.00061,
+          0.0002
+        ],
+        "t": -0.975,
+        "p": 0.33,
+        "n_turns": 79071,
+        "n_leaders": 729
+      },
+      "raydium_share": {
+        "beta": 0.0,
+        "se": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "t": 0.0,
+        "p": 1.0,
+        "n_turns": 79071,
+        "n_leaders": 729
+      },
+      "pumpswap_share": {
+        "beta": 0.00431,
+        "se": 0.00258,
+        "ci95": [
+          -0.00076,
+          0.00937
+        ],
+        "t": 1.666,
+        "p": 0.0962,
+        "n_turns": 79071,
+        "n_leaders": 729
+      },
+      "meteora_share": {
+        "beta": 0.00021,
+        "se": 0.00217,
+        "ci95": [
+          -0.00405,
+          0.00447
+        ],
+        "t": 0.097,
+        "p": 0.9231,
+        "n_turns": 79071,
+        "n_leaders": 729
+      },
+      "orca_share": {
+        "beta": 0.0,
+        "se": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "t": 0.0,
+        "p": 1.0,
+        "n_turns": 79071,
+        "n_leaders": 729
+      }
+    },
+    "time_of_day_balance": {
+      "utc_00_03": {
+        "bam": 5035,
+        "non_bam": 8195,
+        "bam_share": 0.3806
+      },
+      "utc_04_07": {
+        "bam": 4788,
+        "non_bam": 8023,
+        "bam_share": 0.3737
+      },
+      "utc_08_11": {
+        "bam": 4739,
+        "non_bam": 7951,
+        "bam_share": 0.3734
+      },
+      "utc_12_15": {
+        "bam": 4932,
+        "non_bam": 8038,
+        "bam_share": 0.3803
+      },
+      "utc_16_19": {
+        "bam": 5113,
+        "non_bam": 8478,
+        "bam_share": 0.3762
+      },
+      "utc_20_23": {
+        "bam": 5139,
+        "non_bam": 8640,
+        "bam_share": 0.373
+      },
+      "chi2": 3.348,
+      "p": 0.6464
+    }
+  },
+  "early_vs_late_migration": {
+    "confirm_1000-1039": {
+      "clusters": 2644,
+      "interior_swaps": 15210997,
+      "sep_payer_pct": 4.66,
+      "multileg_pct": 20.26,
+      "mw_adj_count": 55720,
+      "mw_adj_per_100k": 366.31,
+      "liu_shared_payer_count": 131,
+      "liu_shared_payer_per_100k": 0.86,
+      "liu_multisplit_2slot_count": 1759,
+      "liu_multisplit_2slot_per_100k": 11.56
+    },
+    "confirm_1040-1084": {
+      "clusters": 2975,
+      "interior_swaps": 11950353,
+      "sep_payer_pct": 6.57,
+      "multileg_pct": 28.69,
+      "mw_adj_count": 44929,
+      "mw_adj_per_100k": 375.96,
+      "liu_shared_payer_count": 104,
+      "liu_shared_payer_per_100k": 0.87,
+      "liu_multisplit_2slot_count": 1107,
+      "liu_multisplit_2slot_per_100k": 9.26
+    },
+    "confirm_940-963": {
+      "clusters": 2000,
+      "interior_swaps": 10627656,
+      "sep_payer_pct": 0.87,
+      "multileg_pct": 14.01,
+      "mw_adj_count": 53750,
+      "mw_adj_per_100k": 505.76,
+      "liu_shared_payer_count": 1,
+      "liu_shared_payer_per_100k": 0.01,
+      "liu_multisplit_2slot_count": 188,
+      "liu_multisplit_2slot_per_100k": 1.77
+    },
+    "confirm_964-999": {
+      "clusters": 2381,
+      "interior_swaps": 13132276,
+      "sep_payer_pct": 1.2,
+      "multileg_pct": 14.67,
+      "mw_adj_count": 42311,
+      "mw_adj_per_100k": 322.19,
+      "liu_shared_payer_count": 2,
+      "liu_shared_payer_per_100k": 0.02,
+      "liu_multisplit_2slot_count": 734,
+      "liu_multisplit_2slot_per_100k": 5.59
+    },
+    "early_741-779": {
+      "clusters": 436,
+      "interior_swaps": 2043278,
+      "sep_payer_pct": 1.46,
+      "multileg_pct": 19.31,
+      "mw_adj_count": 37976,
+      "mw_adj_per_100k": 1858.58,
+      "liu_shared_payer_count": 0,
+      "liu_shared_payer_per_100k": 0.0,
+      "liu_multisplit_2slot_count": 66,
+      "liu_multisplit_2slot_per_100k": 3.23
+    },
+    "early_780-919": {
+      "clusters": 1564,
+      "interior_swaps": 7770969,
+      "sep_payer_pct": 1.08,
+      "multileg_pct": 19.51,
+      "mw_adj_count": 42599,
+      "mw_adj_per_100k": 548.18,
+      "liu_shared_payer_count": 0,
+      "liu_shared_payer_per_100k": 0.0,
+      "liu_multisplit_2slot_count": 140,
+      "liu_multisplit_2slot_per_100k": 1.8
+    }
+  }
+}

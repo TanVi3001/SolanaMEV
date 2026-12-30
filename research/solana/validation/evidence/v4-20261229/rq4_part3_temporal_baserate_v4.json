@@ -1,0 +1,723 @@
+{
+  "version": "rq4-part3-temporal-baserate-v4-20261229",
+  "runtime_s": 1745.0,
+  "temporal_split": {
+    "std": {
+      "split_epoch": 849,
+      "train_sets": 2199,
+      "train_wallets": 324,
+      "test_all_sets": 797,
+      "test_unseen_sets": 209,
+      "test_unseen_wallets": 6,
+      "hybrid_epochs": 10,
+      "evaluations": {
+        "future_unseen_wallets": {
+          "n_sets": 209,
+          "n_wallets": 6,
+          "gbdt_32": {
+            "hit1": 0.1818,
+            "ci_hit1": [
+              0.1292,
+              0.2344
+            ],
+            "mean_rank": 4.6531,
+            "auprc": 0.1398,
+            "ci_auprc": [
+              0.1202,
+              0.1672
+            ],
+            "n_sets": 209.0,
+            "wallet_macro_hit1": 0.1018,
+            "ci_wallet_macro_hit1": [
+              0.0356,
+              0.1777
+            ],
+            "n_wallets": 6.0,
+            "softmax_auprc": 0.1405
+          },
+          "gbdt_ctx": {
+            "hit1": 0.1435,
+            "ci_hit1": [
+              0.1005,
+              0.1962
+            ],
+            "mean_rank": 5.1196,
+            "auprc": 0.1285,
+            "ci_auprc": [
+              0.1139,
+              0.1481
+            ],
+            "n_sets": 209.0,
+            "wallet_macro_hit1": 0.0751,
+            "ci_wallet_macro_hit1": [
+              0.0208,
+              0.1372
+            ],
+            "n_wallets": 6.0,
+            "softmax_auprc": 0.1169
+          },
+          "listwise_gbdt_ctx": {
+            "hit1": 0.0957,
+            "ci_hit1": [
+              0.0622,
+              0.1388
+            ],
+            "mean_rank": 5.0718,
+            "auprc": 0.1173,
+            "ci_auprc": [
+              0.1058,
+              0.133
+            ],
+            "n_sets": 209.0,
+            "wallet_macro_hit1": 0.0492,
+            "ci_wallet_macro_hit1": [
+              0.0128,
+              0.0909
+            ],
+            "n_wallets": 6.0,
+            "softmax_auprc": 0.1166
+          },
+          "hybrid": {
+            "hit1": 0.0766,
+            "ci_hit1": [
+              0.0431,
+              0.1148
+            ],
+            "mean_rank": 5.5789,
+            "auprc": 0.1012,
+            "ci_auprc": [
+              0.093,
+              0.1134
+            ],
+            "n_sets": 209.0,
+            "wallet_macro_hit1": 0.0451,
+            "ci_wallet_macro_hit1": [
+              0.0167,
+              0.0756
+            ],
+            "n_wallets": 6.0,
+            "softmax_auprc": 0.0937
+          },
+          "logit_ens_gbdt_ctx_hybrid": {
+            "hit1": 0.1531,
+            "ci_hit1": [
+              0.1053,
+              0.2057
+            ],
+            "mean_rank": 4.8373,
+            "auprc": 0.1296,
+            "ci_auprc": [
+              0.1158,
+              0.149
+            ],
+            "n_sets": 209.0,
+            "wallet_macro_hit1": 0.0889,
+            "ci_wallet_macro_hit1": [
+              0.0356,
+              0.1514
+            ],
+            "n_wallets": 6.0,
+            "softmax_auprc": 0.1278
+          },
+          "logit_ens_listwise_gbdt_ctx_hybrid": {
+            "hit1": 0.11,
+            "ci_hit1": [
+              0.067,
+              0.1579
+            ],
+            "mean_rank": 4.9522,
+            "auprc": 0.1212,
+            "ci_auprc": [
+              0.1097,
+              0.1384
+            ],
+            "n_sets": 209.0,
+            "wallet_macro_hit1": 0.0649,
+            "ci_wallet_macro_hit1": [
+              0.0226,
+              0.1135
+            ],
+            "n_wallets": 6.0,
+            "softmax_auprc": 0.1221
+          }
+        },
+        "future_all_wallets": {
+          "n_sets": 797,
+          "n_wallets": 19,
+          "gbdt_32": {
+            "hit1": 0.6838,
+            "ci_hit1": [
+              0.6524,
+              0.7177
+            ],
+            "mean_rank": 2.1499,
+            "auprc": 0.6918,
+            "ci_auprc": [
+              0.662,
+              0.721
+            ],
+            "n_sets": 797.0,
+            "wallet_macro_hit1": 0.6024,
+            "ci_wallet_macro_hit1": [
+              0.4288,
+              0.7811
+            ],
+            "n_wallets": 19.0,
+            "softmax_auprc": 0.7382
+          },
+          "gbdt_ctx": {
+            "hit1": 0.7051,
+            "ci_hit1": [
+              0.6738,
+              0.7365
+            ],
+            "mean_rank": 2.2033,
+            "auprc": 0.6953,
+            "ci_auprc": [
+              0.6662,
+              0.7226
+            ],
+            "n_sets": 797.0,
+            "wallet_macro_hit1": 0.6145,
+            "ci_wallet_macro_hit1": [
+              0.4354,
+              0.8064
+            ],
+            "n_wallets": 19.0,
+            "softmax_auprc": 0.7394
+          },
+          "listwise_gbdt_ctx": {
+            "hit1": 0.6876,
+            "ci_hit1": [
+              0.6537,
+              0.719
+            ],
+            "mean_rank": 2.1844,
+            "auprc": 0.6666,
+            "ci_auprc": [
+              0.6371,
+              0.697
+            ],
+            "n_sets": 797.0,
+            "wallet_macro_hit1": 0.5949,
+            "ci_wallet_macro_hit1": [
+              0.412,
+              0.7866
+            ],
+            "n_wallets": 19.0,
+            "softmax_auprc": 0.771
+          },
+          "hybrid": {
+            "hit1": 0.6424,
+            "ci_hit1": [
+              0.6085,
+              0.6738
+            ],
+            "mean_rank": 2.4065,
+            "auprc": 0.6069,
+            "ci_auprc": [
+              0.5706,
+              0.6433
+            ],
+            "n_sets": 797.0,
+            "wallet_macro_hit1": 0.6264,
+            "ci_wallet_macro_hit1": [
+              0.4366,
+              0.8104
+            ],
+            "n_wallets": 19.0,
+            "softmax_auprc": 0.7219
+          },
+          "logit_ens_gbdt_ctx_hybrid": {
+            "hit1": 0.7102,
+            "ci_hit1": [
+              0.6788,
+              0.7391
+            ],
+            "mean_rank": 2.1217,
+            "auprc": 0.6908,
+            "ci_auprc": [
+              0.6591,
+              0.72
+            ],
+            "n_sets": 797.0,
+            "wallet_macro_hit1": 0.6703,
+            "ci_wallet_macro_hit1": [
+              0.4832,
+              0.8485
+            ],
+            "n_wallets": 19.0,
+            "softmax_auprc": 0.7698
+          },
+          "logit_ens_listwise_gbdt_ctx_hybrid": {
+            "hit1": 0.6926,
+            "ci_hit1": [
+              0.66,
+              0.7227
+            ],
+            "mean_rank": 2.1606,
+            "auprc": 0.6733,
+            "ci_auprc": [
+              0.6413,
+              0.7051
+            ],
+            "n_sets": 797.0,
+            "wallet_macro_hit1": 0.6534,
+            "ci_wallet_macro_hit1": [
+              0.4628,
+              0.8359
+            ],
+            "n_wallets": 19.0,
+            "softmax_auprc": 0.756
+          }
+        }
+      }
+    },
+    "hard": {
+      "split_epoch": 849,
+      "train_sets": 2186,
+      "train_wallets": 324,
+      "test_all_sets": 780,
+      "test_unseen_sets": 209,
+      "test_unseen_wallets": 6,
+      "hybrid_epochs": 20,
+      "evaluations": {
+        "future_unseen_wallets": {
+          "n_sets": 209,
+          "n_wallets": 6,
+          "gbdt_32": {
+            "hit1": 0.2057,
+            "ci_hit1": [
+              0.1531,
+              0.2632
+            ],
+            "mean_rank": 5.0622,
+            "auprc": 0.146,
+            "ci_auprc": [
+              0.124,
+              0.1786
+            ],
+            "n_sets": 209.0,
+            "wallet_macro_hit1": 0.1394,
+            "ci_wallet_macro_hit1": [
+              0.0486,
+              0.2352
+            ],
+            "n_wallets": 6.0,
+            "softmax_auprc": 0.1559
+          },
+          "gbdt_ctx": {
+            "hit1": 0.2775,
+            "ci_hit1": [
+              0.2201,
+              0.3349
+            ],
+            "mean_rank": 4.6364,
+            "auprc": 0.1744,
+            "ci_auprc": [
+              0.1471,
+              0.2163
+            ],
+            "n_sets": 209.0,
+            "wallet_macro_hit1": 0.1956,
+            "ci_wallet_macro_hit1": [
+              0.0726,
+              0.3145
+            ],
+            "n_wallets": 6.0,
+            "softmax_auprc": 0.1796
+          },
+          "listwise_gbdt_ctx": {
+            "hit1": 0.2105,
+            "ci_hit1": [
+              0.1579,
+              0.2679
+            ],
+            "mean_rank": 5.1866,
+            "auprc": 0.1271,
+            "ci_auprc": [
+              0.1099,
+              0.1524
+            ],
+            "n_sets": 209.0,
+            "wallet_macro_hit1": 0.242,
+            "ci_wallet_macro_hit1": [
+              0.1074,
+              0.3788
+            ],
+            "n_wallets": 6.0,
+            "softmax_auprc": 0.1618
+          },
+          "hybrid": {
+            "hit1": 0.0574,
+            "ci_hit1": [
+              0.0287,
+              0.0909
+            ],
+            "mean_rank": 5.8852,
+            "auprc": 0.0953,
+            "ci_auprc": [
+              0.0867,
+              0.107
+            ],
+            "n_sets": 209.0,
+            "wallet_macro_hit1": 0.127,
+            "ci_wallet_macro_hit1": [
+              0.0294,
+              0.2835
+            ],
+            "n_wallets": 6.0,
+            "softmax_auprc": 0.0986
+          },
+          "logit_ens_gbdt_ctx_hybrid": {
+            "hit1": 0.2201,
+            "ci_hit1": [
+              0.1675,
+              0.2776
+            ],
+            "mean_rank": 4.8086,
+            "auprc": 0.1513,
+            "ci_auprc": [
+              0.1307,
+              0.1797
+            ],
+            "n_sets": 209.0,
+            "wallet_macro_hit1": 0.2344,
+            "ci_wallet_macro_hit1": [
+              0.1126,
+              0.3627
+            ],
+            "n_wallets": 6.0,
+            "softmax_auprc": 0.1706
+          },
+          "logit_ens_listwise_gbdt_ctx_hybrid": {
+            "hit1": 0.1675,
+            "ci_hit1": [
+              0.1196,
+              0.2201
+            ],
+            "mean_rank": 5.2249,
+            "auprc": 0.1212,
+            "ci_auprc": [
+              0.1063,
+              0.1423
+            ],
+            "n_sets": 209.0,
+            "wallet_macro_hit1": 0.1905,
+            "ci_wallet_macro_hit1": [
+              0.0778,
+              0.3278
+            ],
+            "n_wallets": 6.0,
+            "softmax_auprc": 0.1443
+          }
+        },
+        "future_all_wallets": {
+          "n_sets": 780,
+          "n_wallets": 19,
+          "gbdt_32": {
+            "hit1": 0.5628,
+            "ci_hit1": [
+              0.5295,
+              0.5962
+            ],
+            "mean_rank": 2.45,
+            "auprc": 0.5089,
+            "ci_auprc": [
+              0.4808,
+              0.5397
+            ],
+            "n_sets": 780.0,
+            "wallet_macro_hit1": 0.5163,
+            "ci_wallet_macro_hit1": [
+              0.346,
+              0.7013
+            ],
+            "n_wallets": 19.0,
+            "softmax_auprc": 0.2779
+          },
+          "gbdt_ctx": {
+            "hit1": 0.5923,
+            "ci_hit1": [
+              0.5602,
+              0.6269
+            ],
+            "mean_rank": 2.3423,
+            "auprc": 0.5327,
+            "ci_auprc": [
+              0.4997,
+              0.5663
+            ],
+            "n_sets": 780.0,
+            "wallet_macro_hit1": 0.546,
+            "ci_wallet_macro_hit1": [
+              0.3781,
+              0.7229
+            ],
+            "n_wallets": 19.0,
+            "softmax_auprc": 0.288
+          },
+          "listwise_gbdt_ctx": {
+            "hit1": 0.5654,
+            "ci_hit1": [
+              0.5295,
+              0.6013
+            ],
+            "mean_rank": 2.5526,
+            "auprc": 0.5056,
+            "ci_auprc": [
+              0.4755,
+              0.5378
+            ],
+            "n_sets": 780.0,
+            "wallet_macro_hit1": 0.5577,
+            "ci_wallet_macro_hit1": [
+              0.3995,
+              0.7263
+            ],
+            "n_wallets": 19.0,
+            "softmax_auprc": 0.6617
+          },
+          "hybrid": {
+            "hit1": 0.4603,
+            "ci_hit1": [
+              0.4256,
+              0.4949
+            ],
+            "mean_rank": 2.8821,
+            "auprc": 0.4192,
+            "ci_auprc": [
+              0.3886,
+              0.4515
+            ],
+            "n_sets": 780.0,
+            "wallet_macro_hit1": 0.5033,
+            "ci_wallet_macro_hit1": [
+              0.3351,
+              0.6854
+            ],
+            "n_wallets": 19.0,
+            "softmax_auprc": 0.5513
+          },
+          "logit_ens_gbdt_ctx_hybrid": {
+            "hit1": 0.5564,
+            "ci_hit1": [
+              0.5218,
+              0.5911
+            ],
+            "mean_rank": 2.4372,
+            "auprc": 0.5107,
+            "ci_auprc": [
+              0.4807,
+              0.5425
+            ],
+            "n_sets": 780.0,
+            "wallet_macro_hit1": 0.5454,
+            "ci_wallet_macro_hit1": [
+              0.3876,
+              0.7114
+            ],
+            "n_wallets": 19.0,
+            "softmax_auprc": 0.6063
+          },
+          "logit_ens_listwise_gbdt_ctx_hybrid": {
+            "hit1": 0.5436,
+            "ci_hit1": [
+              0.509,
+              0.5782
+            ],
+            "mean_rank": 2.5756,
+            "auprc": 0.4987,
+            "ci_auprc": [
+              0.4685,
+              0.5302
+            ],
+            "n_sets": 780.0,
+            "wallet_macro_hit1": 0.5338,
+            "ci_wallet_macro_hit1": [
+              0.3713,
+              0.7045
+            ],
+            "n_wallets": 19.0,
+            "softmax_auprc": 0.6017
+          }
+        }
+      }
+    }
+  },
+  "full_cluster_baserate_screening": {
+    "total_non_attack_windows": 8829726,
+    "positive_attacker_windows": 2996,
+    "base_prevalence": 0.000339,
+    "inverse_prevalence_ratio": 2947.2,
+    "gbdt32_trained_on_1vs20_sets": {
+      "auprc": 0.0732,
+      "auroc": 0.9494,
+      "auprc_lift_over_base": 215.6,
+      "global_top_pct": {
+        "top_0.01pct": {
+          "alerts": 883,
+          "tp": 196,
+          "precision": 0.222,
+          "recall": 0.0654,
+          "fpr": 7.8e-05,
+          "lift_over_base": 654.2
+        },
+        "top_0.05pct": {
+          "alerts": 4415,
+          "tp": 682,
+          "precision": 0.1545,
+          "recall": 0.2276,
+          "fpr": 0.000423,
+          "lift_over_base": 455.3
+        },
+        "top_0.1pct": {
+          "alerts": 8830,
+          "tp": 849,
+          "precision": 0.0961,
+          "recall": 0.2834,
+          "fpr": 0.000904,
+          "lift_over_base": 283.4
+        },
+        "top_0.5pct": {
+          "alerts": 44149,
+          "tp": 1531,
+          "precision": 0.0347,
+          "recall": 0.511,
+          "fpr": 0.004828,
+          "lift_over_base": 102.2
+        },
+        "top_1.0pct": {
+          "alerts": 88297,
+          "tp": 1830,
+          "precision": 0.0207,
+          "recall": 0.6108,
+          "fpr": 0.009796,
+          "lift_over_base": 61.1
+        }
+      },
+      "global_fpr_operating_points": {
+        "fpr_0.01pct": {
+          "threshold": 0.94392,
+          "alerts": 1159,
+          "precision": 0.2381,
+          "recall": 0.0921
+        },
+        "fpr_0.10pct": {
+          "threshold": 0.72686,
+          "alerts": 9707,
+          "precision": 0.0907,
+          "recall": 0.2937
+        },
+        "fpr_0.50pct": {
+          "threshold": 0.42375,
+          "alerts": 45687,
+          "precision": 0.034,
+          "recall": 0.5184
+        },
+        "fpr_1.00pct": {
+          "threshold": 0.26552,
+          "alerts": 90103,
+          "precision": 0.0204,
+          "recall": 0.6125
+        }
+      },
+      "per_cluster_on_active_clusters": {
+        "n_active_clusters": 1599,
+        "P@1": 0.1176,
+        "P@5": 0.0899,
+        "P@10": 0.0694,
+        "P@50": 0.0237,
+        "R@1": 0.0589,
+        "R@5": 0.2089,
+        "R@10": 0.3141,
+        "R@50": 0.5742
+      }
+    },
+    "gbdt32_trained_on_background_prior": {
+      "auprc": 0.1191,
+      "auroc": 0.9523,
+      "auprc_lift_over_base": 350.9,
+      "global_top_pct": {
+        "top_0.01pct": {
+          "alerts": 883,
+          "tp": 335,
+          "precision": 0.3794,
+          "recall": 0.1118,
+          "fpr": 6.2e-05,
+          "lift_over_base": 1118.1
+        },
+        "top_0.05pct": {
+          "alerts": 4415,
+          "tp": 756,
+          "precision": 0.1712,
+          "recall": 0.2523,
+          "fpr": 0.000415,
+          "lift_over_base": 504.7
+        },
+        "top_0.1pct": {
+          "alerts": 8830,
+          "tp": 948,
+          "precision": 0.1074,
+          "recall": 0.3164,
+          "fpr": 0.000893,
+          "lift_over_base": 316.4
+        },
+        "top_0.5pct": {
+          "alerts": 44149,
+          "tp": 1569,
+          "precision": 0.0355,
+          "recall": 0.5237,
+          "fpr": 0.004824,
+          "lift_over_base": 104.7
+        },
+        "top_1.0pct": {
+          "alerts": 88297,
+          "tp": 1921,
+          "precision": 0.0218,
+          "recall": 0.6412,
+          "fpr": 0.009786,
+          "lift_over_base": 64.1
+        }
+      },
+      "global_fpr_operating_points": {
+        "fpr_0.01pct": {
+          "threshold": 0.90961,
+          "alerts": 1381,
+          "precision": 0.3606,
+          "recall": 0.1662
+        },
+        "fpr_0.10pct": {
+          "threshold": 0.53179,
+          "alerts": 9824,
+          "precision": 0.1015,
+          "recall": 0.3328
+        },
+        "fpr_0.50pct": {
+          "threshold": 0.2105,
+          "alerts": 45716,
+          "precision": 0.0346,
+          "recall": 0.528
+        },
+        "fpr_1.00pct": {
+          "threshold": 0.10537,
+          "alerts": 90198,
+          "precision": 0.0214,
+          "recall": 0.6442
+        }
+      },
+      "per_cluster_on_active_clusters": {
+        "n_active_clusters": 1599,
+        "P@1": 0.132,
+        "P@5": 0.0992,
+        "P@10": 0.075,
+        "P@50": 0.0252,
+        "R@1": 0.0667,
+        "R@5": 0.2292,
+        "R@10": 0.3403,
+        "R@50": 0.626
+      }
+    },
+    "elapsed_s": 772.1
+  }
+}

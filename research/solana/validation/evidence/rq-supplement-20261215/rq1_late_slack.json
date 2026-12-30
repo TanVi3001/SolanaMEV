@@ -1,0 +1,434 @@
+[
+ {
+  "epoch": 1015,
+  "attacker": "9asBCQqp2o5BicHWPJZJ1RBh8hKQR76rejKgkQkzNwPy",
+  "venue": "PumpSwap AMM",
+  "victims": [
+   [
+    "direct",
+    0.0445
+   ],
+   [
+    "direct_none",
+    1.0
+   ],
+   [
+    "none",
+    null
+   ],
+   [
+    "none",
+    null
+   ]
+  ],
+  "min_slack": 0.0445
+ },
+ {
+  "epoch": 1015,
+  "attacker": "kEFiAX3jo5NmemysQov342TZ9mGh6yp92GDRjhA8XDf",
+  "venue": "PumpSwap AMM",
+  "victims": [
+   [
+    "router",
+    0.1251
+   ],
+   [
+    "jupiter",
+    0.0065
+   ],
+   [
+    "direct",
+    0.1417
+   ],
+   [
+    "router",
+    0.0245
+   ],
+   [
+    "router",
+    0.4759
+   ],
+   [
+    "router",
+    0.4633
+   ]
+  ],
+  "min_slack": 0.0065
+ },
+ {
+  "epoch": 1070,
+  "attacker": "AoAiEdrd1VQQtuayXXvd6s313mww2s6RTZkgUjUgsfSz",
+  "venue": "PumpSwap AMM",
+  "victims": [
+   [
+    "no_tx",
+    null
+   ],
+   [
+    "unread",
+    null
+   ],
+   [
+    "direct",
+    0.1091
+   ],
+   [
+    "no_tx",
+    null
+   ]
+  ],
+  "min_slack": 0.1091
+ },
+ {
+  "epoch": 925,
+  "attacker": "MeskxyRYaBhYERcNP2zLVTqFVR43TMX4MihyH7AU4XN",
+  "venue": "PumpSwap AMM",
+  "victims": [
+   [
+    "inner",
+    0.1499
+   ],
+   [
+    "direct",
+    0.5027
+   ],
+   [
+    "router",
+    0.3147
+   ],
+   [
+    "direct",
+    0.2791
+   ],
+   [
+    "direct",
+    0.2813
+   ],
+   [
+    "direct",
+    0.2775
+   ],
+   [
+    "router",
+    0.2914
+   ]
+  ],
+  "min_slack": 0.1499
+ },
+ {
+  "epoch": 957,
+  "attacker": "6KB3A3mMTvg4BcNFYZjM1tzqUCxjmqfpnydcPqESeT2V",
+  "venue": "PumpSwap AMM",
+  "victims": [
+   [
+    "inner",
+    0.0234
+   ],
+   [
+    "direct",
+    0.0509
+   ],
+   [
+    "none",
+    null
+   ],
+   [
+    "jupiter",
+    0.5634
+   ],
+   [
+    "jupiter",
+    0.5599
+   ],
+   [
+    "router",
+    0.2387
+   ]
+  ],
+  "min_slack": 0.0234
+ },
+ {
+  "epoch": 957,
+  "attacker": "DULT2ijn8FaUagyqTCbuidDiADUxXK9aJV1Ghi6EfhE5",
+  "venue": "PumpSwap AMM",
+  "victims": [
+   [
+    "direct",
+    0.0509
+   ],
+   [
+    "none",
+    null
+   ],
+   [
+    "jupiter",
+    0.5634
+   ],
+   [
+    "jupiter",
+    0.5599
+   ],
+   [
+    "router",
+    0.2387
+   ]
+  ],
+  "min_slack": 0.0509
+ },
+ {
+  "epoch": 984,
+  "attacker": "Hxx7SFc1iiZwDnAhsWvar7SiAkPot59gpRoKgvTwJGBH",
+  "venue": "PumpSwap AMM",
+  "victims": [
+   [
+    "direct",
+    0.001
+   ],
+   [
+    "router",
+    0.0972
+   ],
+   [
+    "router",
+    0.0981
+   ],
+   [
+    "router",
+    0.3256
+   ],
+   [
+    "router",
+    0.4171
+   ],
+   [
+    "direct",
+    0.1132
+   ]
+  ],
+  "min_slack": 0.001
+ },
+ {
+  "epoch": 984,
+  "attacker": "DU1m1TFr1JCLSKyHRWfoNKZxmBFAGvCohh26U1rm2qEX",
+  "venue": "DAMM v2 / cp_amm",
+  "victims": [
+   [
+    "unread",
+    null
+   ],
+   [
+    "unread",
+    null
+   ],
+   [
+    "unread",
+    null
+   ],
+   [
+    "unread",
+    null
+   ],
+   [
+    "unread",
+    null
+   ]
+  ],
+  "min_slack": null
+ },
+ {
+  "epoch": 1007,
+  "attacker": "49JtQw2YnwjTFMiZdTAJAeiU8g5awdYudfKcJXjMZ4qe",
+  "venue": "PumpSwap AMM",
+  "victims": [
+   [
+    "direct",
+    0.1259
+   ],
+   [
+    "none",
+    null
+   ],
+   [
+    "router",
+    0.2116
+   ]
+  ],
+  "min_slack": 0.1259
+ },
+ {
+  "epoch": 1038,
+  "attacker": "2C8JXQZW8n1T8d2pDTvG4ZuoBaRFWE6xcyueNJznJzA1",
+  "venue": "PumpSwap AMM",
+  "victims": [
+   [
+    "direct",
+    0.0836
+   ],
+   [
+    "direct",
+    0.0811
+   ],
+   [
+    "direct",
+    0.0786
+   ],
+   [
+    "no_tx",
+    null
+   ],
+   [
+    "direct",
+    0.0317
+   ],
+   [
+    "none",
+    null
+   ],
+   [
+    "inner",
+    0.0
+   ],
+   [
+    "direct",
+    0.2221
+   ]
+  ],
+  "min_slack": 0.0
+ },
+ {
+  "epoch": 1038,
+  "attacker": "4Tgv97BH4BKqF5oWjqrztwRXMoToPgkEg7ySXenTy9So",
+  "venue": "PumpSwap AMM",
+  "victims": [
+   [
+    "direct",
+    0.0786
+   ],
+   [
+    "no_tx",
+    null
+   ],
+   [
+    "direct",
+    0.0317
+   ],
+   [
+    "none",
+    null
+   ],
+   [
+    "inner",
+    0.0
+   ],
+   [
+    "direct",
+    0.2221
+   ]
+  ],
+  "min_slack": 0.0
+ },
+ {
+  "epoch": 1038,
+  "attacker": "5gkRWgusPdMyXjHpdYeSb13dCPLXR4gmv7in6jYwFYiY",
+  "venue": "PumpSwap AMM",
+  "victims": [
+   [
+    "direct",
+    0.0811
+   ],
+   [
+    "direct",
+    0.0786
+   ],
+   [
+    "no_tx",
+    null
+   ],
+   [
+    "direct",
+    0.0317
+   ],
+   [
+    "none",
+    null
+   ],
+   [
+    "inner",
+    0.0
+   ],
+   [
+    "direct",
+    0.2221
+   ]
+  ],
+  "min_slack": 0.0
+ },
+ {
+  "epoch": 1055,
+  "attacker": "AhdtDQrMdDiaNvyLHhJNmhjeNcZQZB8ye7KMbK6QcyFg",
+  "venue": "PumpSwap AMM",
+  "victims": [
+   [
+    "direct",
+    0.0726
+   ],
+   [
+    "direct",
+    0.0703
+   ],
+   [
+    "no_tx",
+    null
+   ],
+   [
+    "direct",
+    0.07
+   ],
+   [
+    "direct",
+    0.0375
+   ],
+   [
+    "none",
+    null
+   ],
+   [
+    "none",
+    null
+   ],
+   [
+    "inner",
+    0.0252
+   ],
+   [
+    "direct",
+    0.0119
+   ]
+  ],
+  "min_slack": 0.0119
+ },
+ {
+  "epoch": 954,
+  "attacker": "94iQuYjVgTwGXxtM7ywfpzfLvx3gN4oQRuc9osRE2pEm",
+  "venue": "PumpSwap AMM",
+  "victims": [
+   [
+    "inner",
+    0.4442
+   ],
+   [
+    "inner",
+    0.3398
+   ],
+   [
+    "inner",
+    0.3731
+   ],
+   [
+    "router",
+    0.5728
+   ]
+  ],
+  "min_slack": 0.3398
+ }
+]

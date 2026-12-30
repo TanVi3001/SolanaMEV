@@ -1,0 +1,474 @@
+{
+  "version": "rq3-grid101-cu-writelock-v3-20261229",
+  "n_cases_scenario_b": 1265,
+  "g1_dense_scale_grid_audit": {
+    "grid11_points": 11,
+    "dense101_points": 101,
+    "dense101_range": [
+      0.0,
+      16.0
+    ],
+    "r0_scenario_b": {
+      "grid11_loss_sol": 173.0248,
+      "dense101_loss_sol": 182.7566,
+      "loss_rel_change_pct": 5.62,
+      "grid11_attacker_profit_sol": 128.8089,
+      "dense101_attacker_profit_sol": 134.0221,
+      "profit_rel_change_pct": 4.05,
+      "pct_cases_alpha_gt_8": 3.16
+    },
+    "scenario_b_rules": {
+      "R2_400ms": {
+        "grid11": {
+          "loss_sol": 105.7996,
+          "reduction_pct": 38.85,
+          "common_sample_reduction_pct": 37.78,
+          "ord_fail_pct": 11.57,
+          "attacker_profit_sol": 100.8953,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "dense101": {
+          "loss_sol": 115.867,
+          "reduction_pct": 36.6,
+          "common_sample_reduction_pct": 35.66,
+          "ord_fail_pct": 11.43,
+          "attacker_profit_sol": 113.4545,
+          "pct_cases_alpha_gt_8": 3.24
+        },
+        "diff_red_pp": -2.25,
+        "diff_comm_pp": -2.12
+      },
+      "R1_single": {
+        "grid11": {
+          "loss_sol": 41.1278,
+          "reduction_pct": 76.23,
+          "common_sample_reduction_pct": 75.48,
+          "ord_fail_pct": 11.51,
+          "attacker_profit_sol": 47.5235,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "dense101": {
+          "loss_sol": 43.6696,
+          "reduction_pct": 76.11,
+          "common_sample_reduction_pct": 75.37,
+          "ord_fail_pct": 11.56,
+          "attacker_profit_sol": 50.3453,
+          "pct_cases_alpha_gt_8": 2.13
+        },
+        "diff_red_pp": -0.12,
+        "diff_comm_pp": -0.11
+      },
+      "R1_spam": {
+        "grid11": {
+          "loss_sol": 106.6378,
+          "reduction_pct": 38.37,
+          "common_sample_reduction_pct": 36.13,
+          "ord_fail_pct": 13.07,
+          "attacker_profit_sol": 133.8551,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "dense101": {
+          "loss_sol": 111.2319,
+          "reduction_pct": 39.14,
+          "common_sample_reduction_pct": 36.91,
+          "ord_fail_pct": 13.51,
+          "attacker_profit_sol": 144.5909,
+          "pct_cases_alpha_gt_8": 3.79
+        },
+        "diff_red_pp": 0.77,
+        "diff_comm_pp": 0.78
+      },
+      "R4_k8_shuf_single": {
+        "grid11": {
+          "loss_sol": 46.8333,
+          "reduction_pct": 72.93,
+          "common_sample_reduction_pct": 72.13,
+          "ord_fail_pct": 11.32,
+          "attacker_profit_sol": 47.7689,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "dense101": {
+          "loss_sol": 49.4832,
+          "reduction_pct": 72.92,
+          "common_sample_reduction_pct": 72.1,
+          "ord_fail_pct": 11.44,
+          "attacker_profit_sol": 50.5431,
+          "pct_cases_alpha_gt_8": 2.13
+        },
+        "diff_red_pp": -0.01,
+        "diff_comm_pp": -0.03
+      },
+      "R4_k8_shuf_spam": {
+        "grid11": {
+          "loss_sol": 114.6427,
+          "reduction_pct": 33.74,
+          "common_sample_reduction_pct": 31.42,
+          "ord_fail_pct": 13.12,
+          "attacker_profit_sol": 137.0706,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "dense101": {
+          "loss_sol": 120.1758,
+          "reduction_pct": 34.24,
+          "common_sample_reduction_pct": 31.93,
+          "ord_fail_pct": 13.58,
+          "attacker_profit_sol": 147.9481,
+          "pct_cases_alpha_gt_8": 4.03
+        },
+        "diff_red_pp": 0.5,
+        "diff_comm_pp": 0.51
+      },
+      "R4_k8_det_spam": {
+        "grid11": {
+          "loss_sol": 111.0237,
+          "reduction_pct": 35.83,
+          "common_sample_reduction_pct": 33.63,
+          "ord_fail_pct": 12.89,
+          "attacker_profit_sol": 135.8701,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "dense101": {
+          "loss_sol": 115.5672,
+          "reduction_pct": 36.76,
+          "common_sample_reduction_pct": 34.56,
+          "ord_fail_pct": 13.34,
+          "attacker_profit_sol": 147.7116,
+          "pct_cases_alpha_gt_8": 3.87
+        },
+        "diff_red_pp": 0.93,
+        "diff_comm_pp": 0.93
+      }
+    },
+    "scenario_c_deterministic_check": {
+      "n_cases": 1230,
+      "r0_grid11_sol": 166.1355,
+      "r0_dense101_sol": 173.5342,
+      "r0_profit_grid11_sol": 123.904,
+      "r0_profit_dense101_sol": 127.8846,
+      "r0_pct_alpha_gt_8": 2.28,
+      "r2_400ms_grid11_red_pct": 36.42,
+      "r2_400ms_dense101_red_pct": 33.5,
+      "r2_400ms_diff_pp": -2.92,
+      "r2_pct_alpha_gt_8": 3.09
+    }
+  },
+  "g2_writelock_cu_and_copy_cap_audit": {
+    "existing_pool_swaps_per_slot": {
+      "mean": 3.5,
+      "median": 1,
+      "p90": 9,
+      "max": 58
+    },
+    "unconstrained_chosen_copies": {
+      "R1_spam": {
+        "mean": 35.47,
+        "median": 32,
+        "p90": 64,
+        "max": 64,
+        "pct_gt_32": 36.68,
+        "pct_gt_64": 0.0
+      },
+      "R4_k8_shuf_spam": {
+        "mean": 48.94,
+        "median": 32,
+        "p90": 128,
+        "max": 128,
+        "pct_gt_32": 42.45,
+        "pct_gt_64": 17.71
+      },
+      "R4_k8_det_spam": {
+        "mean": 48.76,
+        "median": 32,
+        "p90": 128,
+        "max": 128,
+        "pct_gt_32": 42.13,
+        "pct_gt_64": 18.5
+      }
+    },
+    "solana_12m_cu_writelock_regimes": {
+      "unconstrained": {
+        "max_pool_swaps_per_slot": null,
+        "r1_cases_capped_pct": 0.0,
+        "r4_cases_capped_pct": 0.0,
+        "R1_spam": {
+          "loss_sol": 106.6378,
+          "reduction_pct": 38.37,
+          "common_sample_reduction_pct": 36.13,
+          "ord_fail_pct": 13.07,
+          "attacker_profit_sol": 133.8551,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_shuf_spam": {
+          "loss_sol": 114.6427,
+          "reduction_pct": 33.74,
+          "common_sample_reduction_pct": 31.42,
+          "ord_fail_pct": 13.12,
+          "attacker_profit_sol": 137.0706,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_det_spam": {
+          "loss_sol": 111.0237,
+          "reduction_pct": 35.83,
+          "common_sample_reduction_pct": 33.63,
+          "ord_fail_pct": 12.89,
+          "attacker_profit_sol": 135.8701,
+          "pct_cases_alpha_gt_8": 0.0
+        }
+      },
+      "cu12m_100k_120swaps": {
+        "max_pool_swaps_per_slot": 120,
+        "r1_cases_capped_pct": 0.0,
+        "r4_cases_capped_pct": 17.71,
+        "R1_spam": {
+          "loss_sol": 106.6378,
+          "reduction_pct": 38.37,
+          "common_sample_reduction_pct": 36.13,
+          "ord_fail_pct": 13.07,
+          "attacker_profit_sol": 133.8551,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_shuf_spam": {
+          "loss_sol": 112.8735,
+          "reduction_pct": 34.76,
+          "common_sample_reduction_pct": 32.41,
+          "ord_fail_pct": 13.01,
+          "attacker_profit_sol": 133.0733,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_det_spam": {
+          "loss_sol": 109.5253,
+          "reduction_pct": 36.7,
+          "common_sample_reduction_pct": 34.5,
+          "ord_fail_pct": 12.91,
+          "attacker_profit_sol": 130.3559,
+          "pct_cases_alpha_gt_8": 0.0
+        }
+      },
+      "cu12m_150k_80swaps": {
+        "max_pool_swaps_per_slot": 80,
+        "r1_cases_capped_pct": 0.71,
+        "r4_cases_capped_pct": 17.87,
+        "R1_spam": {
+          "loss_sol": 106.7285,
+          "reduction_pct": 38.32,
+          "common_sample_reduction_pct": 36.14,
+          "ord_fail_pct": 13.05,
+          "attacker_profit_sol": 133.2376,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_shuf_spam": {
+          "loss_sol": 112.7397,
+          "reduction_pct": 34.84,
+          "common_sample_reduction_pct": 32.49,
+          "ord_fail_pct": 13.01,
+          "attacker_profit_sol": 132.8249,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_det_spam": {
+          "loss_sol": 109.4911,
+          "reduction_pct": 36.72,
+          "common_sample_reduction_pct": 34.52,
+          "ord_fail_pct": 12.91,
+          "attacker_profit_sol": 130.0476,
+          "pct_cases_alpha_gt_8": 0.0
+        }
+      },
+      "cu12m_200k_60swaps": {
+        "max_pool_swaps_per_slot": 60,
+        "r1_cases_capped_pct": 36.84,
+        "r4_cases_capped_pct": 42.53,
+        "R1_spam": {
+          "loss_sol": 101.8348,
+          "reduction_pct": 41.14,
+          "common_sample_reduction_pct": 39.07,
+          "ord_fail_pct": 12.99,
+          "attacker_profit_sol": 122.104,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_shuf_spam": {
+          "loss_sol": 110.3162,
+          "reduction_pct": 36.24,
+          "common_sample_reduction_pct": 33.94,
+          "ord_fail_pct": 12.87,
+          "attacker_profit_sol": 127.1596,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_det_spam": {
+          "loss_sol": 107.5161,
+          "reduction_pct": 37.86,
+          "common_sample_reduction_pct": 35.65,
+          "ord_fail_pct": 12.88,
+          "attacker_profit_sol": 123.9636,
+          "pct_cases_alpha_gt_8": 0.0
+        }
+      },
+      "cu12m_300k_40swaps": {
+        "max_pool_swaps_per_slot": 40,
+        "r1_cases_capped_pct": 38.97,
+        "r4_cases_capped_pct": 44.11,
+        "R1_spam": {
+          "loss_sol": 101.5841,
+          "reduction_pct": 41.29,
+          "common_sample_reduction_pct": 39.19,
+          "ord_fail_pct": 12.96,
+          "attacker_profit_sol": 120.0756,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_shuf_spam": {
+          "loss_sol": 110.2166,
+          "reduction_pct": 36.3,
+          "common_sample_reduction_pct": 34.04,
+          "ord_fail_pct": 12.76,
+          "attacker_profit_sol": 125.235,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_det_spam": {
+          "loss_sol": 107.4537,
+          "reduction_pct": 37.9,
+          "common_sample_reduction_pct": 35.73,
+          "ord_fail_pct": 12.61,
+          "attacker_profit_sol": 121.579,
+          "pct_cases_alpha_gt_8": 0.0
+        }
+      }
+    },
+    "explicit_total_copy_caps": {
+      "cap_4": {
+        "max_total_attacker_copies": 4,
+        "R1_spam": {
+          "loss_sol": 63.132,
+          "reduction_pct": 63.51,
+          "common_sample_reduction_pct": 62.37,
+          "ord_fail_pct": 12.33,
+          "attacker_profit_sol": 73.893,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_shuf_spam": {
+          "loss_sol": 46.8333,
+          "reduction_pct": 72.93,
+          "common_sample_reduction_pct": 72.13,
+          "ord_fail_pct": 11.32,
+          "attacker_profit_sol": 47.7689,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_det_spam": {
+          "loss_sol": 42.6859,
+          "reduction_pct": 75.33,
+          "common_sample_reduction_pct": 74.56,
+          "ord_fail_pct": 11.19,
+          "attacker_profit_sol": 46.7459,
+          "pct_cases_alpha_gt_8": 0.0
+        }
+      },
+      "cap_8": {
+        "max_total_attacker_copies": 8,
+        "R1_spam": {
+          "loss_sol": 81.1431,
+          "reduction_pct": 53.1,
+          "common_sample_reduction_pct": 51.46,
+          "ord_fail_pct": 12.57,
+          "attacker_profit_sol": 93.5458,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_shuf_spam": {
+          "loss_sol": 46.8333,
+          "reduction_pct": 72.93,
+          "common_sample_reduction_pct": 72.13,
+          "ord_fail_pct": 11.32,
+          "attacker_profit_sol": 47.7689,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_det_spam": {
+          "loss_sol": 42.6859,
+          "reduction_pct": 75.33,
+          "common_sample_reduction_pct": 74.56,
+          "ord_fail_pct": 11.19,
+          "attacker_profit_sol": 46.7459,
+          "pct_cases_alpha_gt_8": 0.0
+        }
+      },
+      "cap_16": {
+        "max_total_attacker_copies": 16,
+        "R1_spam": {
+          "loss_sol": 93.6012,
+          "reduction_pct": 45.9,
+          "common_sample_reduction_pct": 43.95,
+          "ord_fail_pct": 12.93,
+          "attacker_profit_sol": 108.6945,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_shuf_spam": {
+          "loss_sol": 107.1246,
+          "reduction_pct": 38.09,
+          "common_sample_reduction_pct": 35.9,
+          "ord_fail_pct": 12.74,
+          "attacker_profit_sol": 118.0851,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_det_spam": {
+          "loss_sol": 104.8465,
+          "reduction_pct": 39.4,
+          "common_sample_reduction_pct": 37.24,
+          "ord_fail_pct": 12.53,
+          "attacker_profit_sol": 114.71,
+          "pct_cases_alpha_gt_8": 0.0
+        }
+      },
+      "cap_32": {
+        "max_total_attacker_copies": 32,
+        "R1_spam": {
+          "loss_sol": 101.8084,
+          "reduction_pct": 41.16,
+          "common_sample_reduction_pct": 39.08,
+          "ord_fail_pct": 13.0,
+          "attacker_profit_sol": 122.1067,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_shuf_spam": {
+          "loss_sol": 110.1003,
+          "reduction_pct": 36.37,
+          "common_sample_reduction_pct": 34.07,
+          "ord_fail_pct": 12.87,
+          "attacker_profit_sol": 127.2283,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_det_spam": {
+          "loss_sol": 107.5225,
+          "reduction_pct": 37.86,
+          "common_sample_reduction_pct": 35.64,
+          "ord_fail_pct": 12.88,
+          "attacker_profit_sol": 124.1512,
+          "pct_cases_alpha_gt_8": 0.0
+        }
+      },
+      "cap_64": {
+        "max_total_attacker_copies": 64,
+        "R1_spam": {
+          "loss_sol": 106.6378,
+          "reduction_pct": 38.37,
+          "common_sample_reduction_pct": 36.13,
+          "ord_fail_pct": 13.07,
+          "attacker_profit_sol": 133.8551,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_shuf_spam": {
+          "loss_sol": 112.8735,
+          "reduction_pct": 34.76,
+          "common_sample_reduction_pct": 32.41,
+          "ord_fail_pct": 13.01,
+          "attacker_profit_sol": 133.0733,
+          "pct_cases_alpha_gt_8": 0.0
+        },
+        "R4_k8_det_spam": {
+          "loss_sol": 109.5253,
+          "reduction_pct": 36.7,
+          "common_sample_reduction_pct": 34.5,
+          "ord_fail_pct": 12.91,
+          "attacker_profit_sol": 130.3559,
+          "pct_cases_alpha_gt_8": 0.0
+        }
+      }
+    }
+  },
+  "runtime_s": 192.6
+}

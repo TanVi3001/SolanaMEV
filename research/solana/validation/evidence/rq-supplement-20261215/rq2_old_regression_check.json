@@ -1,0 +1,16 @@
+{
+ "rows": 2426,
+ "rows_before_first_step": 2016,
+ "per_50ms": {
+  "same_per_10k": {
+   "as_published_model": 0.092,
+   "with_linear_trend": -0.104,
+   "fake_steps_before_first_real_step": -0.344
+  },
+  "cross_per_10k": {
+   "as_published_model": -18.022,
+   "with_linear_trend": 38.537,
+   "fake_steps_before_first_real_step": -86.98
+  }
+ }
+}

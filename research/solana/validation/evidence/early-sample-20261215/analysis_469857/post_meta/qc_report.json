@@ -1,0 +1,1099 @@
+{
+ "plan_sha256": "b5311512ba68248ce7bc7f459cc5959fb9d6c084e5468c95074dd9404f937e38",
+ "clusters": 2000,
+ "passed": 1998,
+ "failed": [
+  {
+   "window": "early-e869-b1214",
+   "range_id": "r-78d4a0a16b974268",
+   "problems": [
+    "leaders 51/55"
+   ]
+  },
+  {
+   "window": "early-e908-b6507",
+   "range_id": "r-6032c0813bf1129f",
+   "problems": [
+    "leaders 61/64"
+   ]
+  }
+ ],
+ "transactions": 39663558,
+ "swap_rows": 42250288,
+ "epochs": {
+  "741": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 270763,
+   "swap_rows": 372454
+  },
+  "742": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 267650,
+   "swap_rows": 367965
+  },
+  "743": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 246979,
+   "swap_rows": 294203
+  },
+  "744": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 225804,
+   "swap_rows": 261538
+  },
+  "745": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 220520,
+   "swap_rows": 278981
+  },
+  "746": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 212521,
+   "swap_rows": 267042
+  },
+  "747": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 234705,
+   "swap_rows": 250729
+  },
+  "748": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 222939,
+   "swap_rows": 248850
+  },
+  "749": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 197286,
+   "swap_rows": 202443
+  },
+  "750": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 214835,
+   "swap_rows": 221839
+  },
+  "751": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 268033,
+   "swap_rows": 304122
+  },
+  "752": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 254305,
+   "swap_rows": 299090
+  },
+  "753": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 214328,
+   "swap_rows": 246826
+  },
+  "754": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 214076,
+   "swap_rows": 204202
+  },
+  "755": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 216866,
+   "swap_rows": 218636
+  },
+  "756": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 239576,
+   "swap_rows": 249495
+  },
+  "757": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 224421,
+   "swap_rows": 221324
+  },
+  "758": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 233821,
+   "swap_rows": 243410
+  },
+  "759": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 216811,
+   "swap_rows": 241858
+  },
+  "760": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 188188,
+   "swap_rows": 223136
+  },
+  "761": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 236374,
+   "swap_rows": 343539
+  },
+  "762": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 232630,
+   "swap_rows": 365391
+  },
+  "763": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 247788,
+   "swap_rows": 320620
+  },
+  "764": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 250388,
+   "swap_rows": 288142
+  },
+  "765": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 249782,
+   "swap_rows": 272890
+  },
+  "766": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 216313,
+   "swap_rows": 242206
+  },
+  "767": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 214792,
+   "swap_rows": 232264
+  },
+  "768": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 250780,
+   "swap_rows": 272024
+  },
+  "769": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 235398,
+   "swap_rows": 248020
+  },
+  "770": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 255618,
+   "swap_rows": 293478
+  },
+  "771": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 281146,
+   "swap_rows": 308973
+  },
+  "772": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 260597,
+   "swap_rows": 302514
+  },
+  "773": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 248260,
+   "swap_rows": 254513
+  },
+  "774": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 240204,
+   "swap_rows": 240890
+  },
+  "775": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 275047,
+   "swap_rows": 255591
+  },
+  "776": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 267670,
+   "swap_rows": 235155
+  },
+  "777": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 273507,
+   "swap_rows": 232663
+  },
+  "778": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 280761,
+   "swap_rows": 252692
+  },
+  "779": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 280613,
+   "swap_rows": 262011
+  },
+  "780": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 282720,
+   "swap_rows": 245438
+  },
+  "781": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 276627,
+   "swap_rows": 236291
+  },
+  "782": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 284216,
+   "swap_rows": 238832
+  },
+  "783": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 298668,
+   "swap_rows": 252792
+  },
+  "784": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 272309,
+   "swap_rows": 248140
+  },
+  "785": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 270142,
+   "swap_rows": 223079
+  },
+  "786": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 281894,
+   "swap_rows": 249876
+  },
+  "787": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 283680,
+   "swap_rows": 270177
+  },
+  "788": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 275884,
+   "swap_rows": 237863
+  },
+  "789": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 294756,
+   "swap_rows": 248017
+  },
+  "790": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 285435,
+   "swap_rows": 229119
+  },
+  "791": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 287049,
+   "swap_rows": 233327
+  },
+  "792": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 246722,
+   "swap_rows": 194086
+  },
+  "793": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 239838,
+   "swap_rows": 208513
+  },
+  "794": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 251995,
+   "swap_rows": 250829
+  },
+  "795": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 253856,
+   "swap_rows": 218130
+  },
+  "796": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 263806,
+   "swap_rows": 247731
+  },
+  "797": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 262920,
+   "swap_rows": 241100
+  },
+  "798": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 241458,
+   "swap_rows": 230295
+  },
+  "799": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 239506,
+   "swap_rows": 246026
+  },
+  "800": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 302949,
+   "swap_rows": 291034
+  },
+  "801": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 281032,
+   "swap_rows": 255686
+  },
+  "802": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 272200,
+   "swap_rows": 287747
+  },
+  "803": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 270467,
+   "swap_rows": 277829
+  },
+  "804": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 299242,
+   "swap_rows": 337989
+  },
+  "805": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 256898,
+   "swap_rows": 240410
+  },
+  "806": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 250679,
+   "swap_rows": 256533
+  },
+  "807": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 324754,
+   "swap_rows": 277694
+  },
+  "808": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 301760,
+   "swap_rows": 271667
+  },
+  "809": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 290558,
+   "swap_rows": 312921
+  },
+  "810": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 265168,
+   "swap_rows": 280872
+  },
+  "811": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 303070,
+   "swap_rows": 302727
+  },
+  "812": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 264984,
+   "swap_rows": 265030
+  },
+  "813": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 317354,
+   "swap_rows": 294531
+  },
+  "814": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 321110,
+   "swap_rows": 270958
+  },
+  "815": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 302483,
+   "swap_rows": 280720
+  },
+  "816": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 310666,
+   "swap_rows": 290706
+  },
+  "817": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 299979,
+   "swap_rows": 308996
+  },
+  "818": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 299857,
+   "swap_rows": 302982
+  },
+  "819": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 311317,
+   "swap_rows": 286851
+  },
+  "820": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 278977,
+   "swap_rows": 262278
+  },
+  "821": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 326198,
+   "swap_rows": 292258
+  },
+  "822": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 342313,
+   "swap_rows": 312382
+  },
+  "823": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 306295,
+   "swap_rows": 292950
+  },
+  "824": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 292496,
+   "swap_rows": 286699
+  },
+  "825": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 333629,
+   "swap_rows": 303071
+  },
+  "826": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 295742,
+   "swap_rows": 284911
+  },
+  "827": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 264711,
+   "swap_rows": 247611
+  },
+  "828": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 277444,
+   "swap_rows": 258229
+  },
+  "829": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 253904,
+   "swap_rows": 217124
+  },
+  "830": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 273897,
+   "swap_rows": 242308
+  },
+  "831": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 247204,
+   "swap_rows": 241281
+  },
+  "832": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 270923,
+   "swap_rows": 259791
+  },
+  "833": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 245343,
+   "swap_rows": 240474
+  },
+  "834": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 219268,
+   "swap_rows": 208297
+  },
+  "835": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 193844,
+   "swap_rows": 212365
+  },
+  "836": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 200203,
+   "swap_rows": 231982
+  },
+  "837": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 199300,
+   "swap_rows": 219513
+  },
+  "838": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 190209,
+   "swap_rows": 227299
+  },
+  "839": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 214272,
+   "swap_rows": 221019
+  },
+  "840": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 184471,
+   "swap_rows": 218733
+  },
+  "841": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 160580,
+   "swap_rows": 210696
+  },
+  "842": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 153995,
+   "swap_rows": 186838
+  },
+  "843": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 170185,
+   "swap_rows": 200782
+  },
+  "844": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 175698,
+   "swap_rows": 203085
+  },
+  "845": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 149918,
+   "swap_rows": 170076
+  },
+  "846": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 201086,
+   "swap_rows": 236545
+  },
+  "847": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 190214,
+   "swap_rows": 213748
+  },
+  "848": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 181869,
+   "swap_rows": 207392
+  },
+  "849": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 196319,
+   "swap_rows": 204350
+  },
+  "850": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 181630,
+   "swap_rows": 229164
+  },
+  "851": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 167374,
+   "swap_rows": 222102
+  },
+  "852": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 144029,
+   "swap_rows": 211595
+  },
+  "853": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 182220,
+   "swap_rows": 238541
+  },
+  "854": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 158114,
+   "swap_rows": 202044
+  },
+  "855": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 140661,
+   "swap_rows": 195173
+  },
+  "856": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 155323,
+   "swap_rows": 199716
+  },
+  "857": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 149408,
+   "swap_rows": 195651
+  },
+  "858": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 151952,
+   "swap_rows": 193906
+  },
+  "859": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 139149,
+   "swap_rows": 180255
+  },
+  "860": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 158516,
+   "swap_rows": 192370
+  },
+  "861": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 151796,
+   "swap_rows": 207399
+  },
+  "862": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 179222,
+   "swap_rows": 230838
+  },
+  "863": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 167575,
+   "swap_rows": 190647
+  },
+  "864": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 191517,
+   "swap_rows": 232874
+  },
+  "865": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 199382,
+   "swap_rows": 242610
+  },
+  "866": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 160041,
+   "swap_rows": 205252
+  },
+  "867": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 172150,
+   "swap_rows": 212787
+  },
+  "868": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 142766,
+   "swap_rows": 191992
+  },
+  "869": {
+   "clusters": 11,
+   "passed": 10,
+   "transactions": 142575,
+   "swap_rows": 208767
+  },
+  "870": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 143692,
+   "swap_rows": 190701
+  },
+  "871": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 157542,
+   "swap_rows": 209839
+  },
+  "872": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 197872,
+   "swap_rows": 239455
+  },
+  "873": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 149888,
+   "swap_rows": 194903
+  },
+  "874": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 182970,
+   "swap_rows": 221567
+  },
+  "875": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 196748,
+   "swap_rows": 197138
+  },
+  "876": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 151053,
+   "swap_rows": 180114
+  },
+  "877": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 174391,
+   "swap_rows": 195187
+  },
+  "878": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 164514,
+   "swap_rows": 210219
+  },
+  "879": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 144733,
+   "swap_rows": 185823
+  },
+  "880": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 135420,
+   "swap_rows": 183536
+  },
+  "881": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 162221,
+   "swap_rows": 199666
+  },
+  "882": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 173147,
+   "swap_rows": 201518
+  },
+  "883": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 138090,
+   "swap_rows": 166202
+  },
+  "884": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 151339,
+   "swap_rows": 170892
+  },
+  "885": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 158041,
+   "swap_rows": 176601
+  },
+  "886": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 140599,
+   "swap_rows": 167459
+  },
+  "887": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 141361,
+   "swap_rows": 173075
+  },
+  "888": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 158108,
+   "swap_rows": 186720
+  },
+  "889": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 159392,
+   "swap_rows": 179913
+  },
+  "890": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 159552,
+   "swap_rows": 178911
+  },
+  "891": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 158971,
+   "swap_rows": 172966
+  },
+  "892": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 177297,
+   "swap_rows": 199662
+  },
+  "893": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 162054,
+   "swap_rows": 185586
+  },
+  "894": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 137456,
+   "swap_rows": 149043
+  },
+  "895": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 138570,
+   "swap_rows": 167995
+  },
+  "896": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 120012,
+   "swap_rows": 151962
+  },
+  "897": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 154707,
+   "swap_rows": 183419
+  },
+  "898": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 115952,
+   "swap_rows": 146611
+  },
+  "899": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 158962,
+   "swap_rows": 184094
+  },
+  "900": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 145078,
+   "swap_rows": 187370
+  },
+  "901": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 111583,
+   "swap_rows": 136866
+  },
+  "902": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 168185,
+   "swap_rows": 193044
+  },
+  "903": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 130922,
+   "swap_rows": 175155
+  },
+  "904": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 153837,
+   "swap_rows": 184837
+  },
+  "905": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 174773,
+   "swap_rows": 204442
+  },
+  "906": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 190057,
+   "swap_rows": 221450
+  },
+  "907": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 161499,
+   "swap_rows": 195610
+  },
+  "908": {
+   "clusters": 11,
+   "passed": 10,
+   "transactions": 153278,
+   "swap_rows": 198322
+  },
+  "909": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 179396,
+   "swap_rows": 221241
+  },
+  "910": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 227259,
+   "swap_rows": 249934
+  },
+  "911": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 216467,
+   "swap_rows": 231492
+  },
+  "912": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 244301,
+   "swap_rows": 286113
+  },
+  "913": {
+   "clusters": 12,
+   "passed": 12,
+   "transactions": 293612,
+   "swap_rows": 294953
+  },
+  "914": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 244499,
+   "swap_rows": 242831
+  },
+  "915": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 197034,
+   "swap_rows": 216333
+  },
+  "916": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 293684,
+   "swap_rows": 258995
+  },
+  "917": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 269177,
+   "swap_rows": 263878
+  },
+  "918": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 299816,
+   "swap_rows": 265624
+  },
+  "919": {
+   "clusters": 11,
+   "passed": 11,
+   "transactions": 296437,
+   "swap_rows": 287988
+  }
+ }
+}

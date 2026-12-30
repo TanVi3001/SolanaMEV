@@ -1,0 +1,448 @@
+{
+ "cases": 282,
+ "R0": {
+  "loss_sol": 79.79,
+  "reduction": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "profit_sol": 43.97,
+  "fail": 0.0129,
+  "no_trade": 0,
+  "options": [
+   [
+    "0",
+    282
+   ]
+  ]
+ },
+ "R1 one copy": {
+  "loss_sol": 28.58,
+  "reduction": [
+   0.642,
+   0.566,
+   0.705
+  ],
+  "profit_sol": 18.12,
+  "fail": 0.0943,
+  "no_trade": 31,
+  "options": [
+   [
+    "1",
+    251
+   ],
+   [
+    "None",
+    31
+   ]
+  ]
+ },
+ "R1 copies": {
+  "loss_sol": 53.54,
+  "reduction": [
+   0.329,
+   0.177,
+   0.469
+  ],
+  "profit_sol": 36.57,
+  "fail": 0.1071,
+  "no_trade": 25,
+  "options": [
+   [
+    "1",
+    7
+   ],
+   [
+    "16",
+    83
+   ],
+   [
+    "2",
+    3
+   ],
+   [
+    "32",
+    129
+   ],
+   [
+    "4",
+    9
+   ],
+   [
+    "8",
+    26
+   ],
+   [
+    "None",
+    25
+   ]
+  ]
+ },
+ "R4_k2 one proposer": {
+  "loss_sol": 41.89,
+  "reduction": [
+   0.475,
+   0.367,
+   0.573
+  ],
+  "profit_sol": 26.43,
+  "fail": 0.0808,
+  "no_trade": 21,
+  "options": [
+   [
+    "0",
+    261
+   ],
+   [
+    "None",
+    21
+   ]
+  ]
+ },
+ "R4_k2 copies": {
+  "loss_sol": 55.82,
+  "reduction": [
+   0.3,
+   0.157,
+   0.434
+  ],
+  "profit_sol": 35.46,
+  "fail": 0.097,
+  "no_trade": 18,
+  "options": [
+   [
+    "0",
+    13
+   ],
+   [
+    "1",
+    15
+   ],
+   [
+    "2",
+    28
+   ],
+   [
+    "4",
+    67
+   ],
+   [
+    "8",
+    141
+   ],
+   [
+    "None",
+    18
+   ]
+  ]
+ },
+ "R4_k4 one proposer": {
+  "loss_sol": 33.43,
+  "reduction": [
+   0.581,
+   0.475,
+   0.681
+  ],
+  "profit_sol": 21.74,
+  "fail": 0.091,
+  "no_trade": 30,
+  "options": [
+   [
+    "0",
+    252
+   ],
+   [
+    "None",
+    30
+   ]
+  ]
+ },
+ "R4_k4 copies": {
+  "loss_sol": 54.81,
+  "reduction": [
+   0.313,
+   0.164,
+   0.452
+  ],
+  "profit_sol": 35.81,
+  "fail": 0.1027,
+  "no_trade": 25,
+  "options": [
+   [
+    "0",
+    9
+   ],
+   [
+    "1",
+    30
+   ],
+   [
+    "2",
+    39
+   ],
+   [
+    "4",
+    67
+   ],
+   [
+    "8",
+    112
+   ],
+   [
+    "None",
+    25
+   ]
+  ]
+ },
+ "R4_k8 one proposer": {
+  "loss_sol": 30.77,
+  "reduction": [
+   0.614,
+   0.541,
+   0.672
+  ],
+  "profit_sol": 19.71,
+  "fail": 0.0891,
+  "no_trade": 32,
+  "options": [
+   [
+    "0",
+    250
+   ],
+   [
+    "None",
+    32
+   ]
+  ]
+ },
+ "R4_k8 copies": {
+  "loss_sol": 55.6,
+  "reduction": [
+   0.303,
+   0.156,
+   0.437
+  ],
+  "profit_sol": 38.14,
+  "fail": 0.106,
+  "no_trade": 25,
+  "options": [
+   [
+    "0",
+    7
+   ],
+   [
+    "1",
+    47
+   ],
+   [
+    "2",
+    72
+   ],
+   [
+    "4",
+    70
+   ],
+   [
+    "8",
+    61
+   ],
+   [
+    "None",
+    25
+   ]
+  ]
+ },
+ "R2_w50 one exit": {
+  "loss_sol": 55.79,
+  "reduction": [
+   0.301,
+   0.234,
+   0.355
+  ],
+  "profit_sol": 37.95,
+  "fail": 0.0545,
+  "no_trade": 61,
+  "options": [
+   [
+    "1",
+    221
+   ],
+   [
+    "None",
+    61
+   ]
+  ]
+ },
+ "R2_w50 split exit": {
+  "loss_sol": 57.24,
+  "reduction": [
+   0.283,
+   0.213,
+   0.33
+  ],
+  "profit_sol": 39.29,
+  "fail": 0.0574,
+  "no_trade": 58,
+  "options": [
+   [
+    "1",
+    207
+   ],
+   [
+    "2",
+    3
+   ],
+   [
+    "4",
+    14
+   ],
+   [
+    "None",
+    58
+   ]
+  ]
+ },
+ "R2_w100 one exit": {
+  "loss_sol": 54.51,
+  "reduction": [
+   0.317,
+   0.253,
+   0.38
+  ],
+  "profit_sol": 37.72,
+  "fail": 0.0594,
+  "no_trade": 69,
+  "options": [
+   [
+    "1",
+    213
+   ],
+   [
+    "None",
+    69
+   ]
+  ]
+ },
+ "R2_w100 split exit": {
+  "loss_sol": 55.2,
+  "reduction": [
+   0.308,
+   0.243,
+   0.356
+  ],
+  "profit_sol": 41.65,
+  "fail": 0.0683,
+  "no_trade": 65,
+  "options": [
+   [
+    "1",
+    194
+   ],
+   [
+    "2",
+    8
+   ],
+   [
+    "4",
+    15
+   ],
+   [
+    "None",
+    65
+   ]
+  ]
+ },
+ "R2_w200 one exit": {
+  "loss_sol": 53.8,
+  "reduction": [
+   0.326,
+   0.261,
+   0.381
+  ],
+  "profit_sol": 40.93,
+  "fail": 0.0822,
+  "no_trade": 73,
+  "options": [
+   [
+    "1",
+    209
+   ],
+   [
+    "None",
+    73
+   ]
+  ]
+ },
+ "R2_w200 split exit": {
+  "loss_sol": 53.68,
+  "reduction": [
+   0.327,
+   0.261,
+   0.382
+  ],
+  "profit_sol": 41.21,
+  "fail": 0.0772,
+  "no_trade": 73,
+  "options": [
+   [
+    "1",
+    202
+   ],
+   [
+    "2",
+    1
+   ],
+   [
+    "4",
+    6
+   ],
+   [
+    "None",
+    73
+   ]
+  ]
+ },
+ "R2_w400 one exit": {
+  "loss_sol": 49.1,
+  "reduction": [
+   0.385,
+   0.289,
+   0.458
+  ],
+  "profit_sol": 37.13,
+  "fail": 0.102,
+  "no_trade": 75,
+  "options": [
+   [
+    "1",
+    207
+   ],
+   [
+    "None",
+    75
+   ]
+  ]
+ },
+ "R2_w400 split exit": {
+  "loss_sol": 49.1,
+  "reduction": [
+   0.385,
+   0.289,
+   0.458
+  ],
+  "profit_sol": 37.13,
+  "fail": 0.102,
+  "no_trade": 75,
+  "options": [
+   [
+    "1",
+    207
+   ],
+   [
+    "None",
+    75
+   ]
+  ]
+ }
+}

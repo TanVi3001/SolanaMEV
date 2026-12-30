@@ -1,0 +1,858 @@
+{
+ "B": {
+  "R0": {
+   "fail_none": [
+    0.0129,
+    0.0071,
+    0.0203
+   ],
+   "fail_known_none": [
+    0.0128,
+    0.0067,
+    0.0208
+   ],
+   "fail_static": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fail_known_static": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fail_adaptive": [
+    0.0129,
+    0.0042,
+    0.026
+   ],
+   "fail_known_adaptive": [
+    0.0086,
+    0.0029,
+    0.0185
+   ],
+   "loss_sol_static": 75.636,
+   "reduction_static": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "loss_sol_adaptive": 81.164,
+   "reduction_adaptive": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "profit_sol_adaptive": 43.977,
+   "no_trade": 0
+  },
+  "R1": {
+   "fail_none": [
+    0.0686,
+    0.0522,
+    0.0842
+   ],
+   "fail_known_none": [
+    0.0649,
+    0.0481,
+    0.0813
+   ],
+   "fail_static": [
+    0.0965,
+    0.0812,
+    0.1113
+   ],
+   "fail_known_static": [
+    0.0904,
+    0.0743,
+    0.1073
+   ],
+   "fail_adaptive": [
+    0.0794,
+    0.0636,
+    0.0955
+   ],
+   "fail_known_adaptive": [
+    0.0761,
+    0.0599,
+    0.0942
+   ],
+   "loss_sol_static": 4.682,
+   "reduction_static": [
+    0.9381,
+    0.9168,
+    0.9679
+   ],
+   "loss_sol_adaptive": 13.377,
+   "reduction_adaptive": [
+    0.8352,
+    0.801,
+    0.8648
+   ],
+   "profit_sol_adaptive": 9.435,
+   "no_trade": 105
+  },
+  "R2_w50": {
+   "fail_none": [
+    0.0248,
+    0.0132,
+    0.034
+   ],
+   "fail_known_none": [
+    0.0182,
+    0.0078,
+    0.0265
+   ],
+   "fail_static": [
+    0.0327,
+    0.0191,
+    0.0462
+   ],
+   "fail_known_static": [
+    0.0236,
+    0.0117,
+    0.0335
+   ],
+   "fail_adaptive": [
+    0.0455,
+    0.0296,
+    0.0608
+   ],
+   "fail_known_adaptive": [
+    0.0396,
+    0.0247,
+    0.0533
+   ],
+   "loss_sol_static": 4.258,
+   "reduction_static": [
+    0.9437,
+    0.9203,
+    0.9686
+   ],
+   "loss_sol_adaptive": 57.593,
+   "reduction_adaptive": [
+    0.2904,
+    0.2135,
+    0.3444
+   ],
+   "profit_sol_adaptive": 37.856,
+   "no_trade": 61
+  },
+  "R2_w100": {
+   "fail_none": [
+    0.0287,
+    0.0164,
+    0.0414
+   ],
+   "fail_known_none": [
+    0.0214,
+    0.009,
+    0.0336
+   ],
+   "fail_static": [
+    0.0366,
+    0.0225,
+    0.0526
+   ],
+   "fail_known_static": [
+    0.0268,
+    0.0141,
+    0.0394
+   ],
+   "fail_adaptive": [
+    0.0545,
+    0.0366,
+    0.0731
+   ],
+   "fail_known_adaptive": [
+    0.0493,
+    0.0331,
+    0.067
+   ],
+   "loss_sol_static": 4.011,
+   "reduction_static": [
+    0.947,
+    0.923,
+    0.9722
+   ],
+   "loss_sol_adaptive": 56.18,
+   "reduction_adaptive": [
+    0.3078,
+    0.2344,
+    0.3658
+   ],
+   "profit_sol_adaptive": 37.474,
+   "no_trade": 66
+  },
+  "R2_w200": {
+   "fail_none": [
+    0.0396,
+    0.0264,
+    0.0556
+   ],
+   "fail_known_none": [
+    0.0353,
+    0.0223,
+    0.052
+   ],
+   "fail_static": [
+    0.0485,
+    0.033,
+    0.0677
+   ],
+   "fail_known_static": [
+    0.0418,
+    0.0267,
+    0.0598
+   ],
+   "fail_adaptive": [
+    0.0673,
+    0.045,
+    0.0903
+   ],
+   "fail_known_adaptive": [
+    0.0632,
+    0.0421,
+    0.0843
+   ],
+   "loss_sol_static": 3.755,
+   "reduction_static": [
+    0.9504,
+    0.9255,
+    0.9763
+   ],
+   "loss_sol_adaptive": 54.021,
+   "reduction_adaptive": [
+    0.3344,
+    0.2601,
+    0.4015
+   ],
+   "profit_sol_adaptive": 38.617,
+   "no_trade": 71
+  },
+  "R2_w400": {
+   "fail_none": [
+    0.0624,
+    0.0439,
+    0.0797
+   ],
+   "fail_known_none": [
+    0.0589,
+    0.0386,
+    0.0769
+   ],
+   "fail_static": [
+    0.0614,
+    0.0413,
+    0.0793
+   ],
+   "fail_known_static": [
+    0.0557,
+    0.0338,
+    0.0743
+   ],
+   "fail_adaptive": [
+    0.0921,
+    0.0704,
+    0.1169
+   ],
+   "fail_known_adaptive": [
+    0.0889,
+    0.066,
+    0.1147
+   ],
+   "loss_sol_static": 3.519,
+   "reduction_static": [
+    0.9535,
+    0.9289,
+    0.9787
+   ],
+   "loss_sol_adaptive": 49.796,
+   "reduction_adaptive": [
+    0.3865,
+    0.2891,
+    0.4621
+   ],
+   "profit_sol_adaptive": 37.652,
+   "no_trade": 72
+  },
+  "R4_k2": {
+   "fail_none": [
+    0.0516,
+    0.0395,
+    0.0649
+   ],
+   "fail_known_none": [
+    0.0489,
+    0.037,
+    0.0621
+   ],
+   "fail_static": [
+    0.063,
+    0.0509,
+    0.0763
+   ],
+   "fail_known_static": [
+    0.061,
+    0.0477,
+    0.0749
+   ],
+   "fail_adaptive": [
+    0.0584,
+    0.046,
+    0.0733
+   ],
+   "fail_known_adaptive": [
+    0.056,
+    0.0433,
+    0.0714
+   ],
+   "loss_sol_static": 28.868,
+   "reduction_static": [
+    0.6183,
+    0.553,
+    0.6769
+   ],
+   "loss_sol_adaptive": 32.836,
+   "reduction_adaptive": [
+    0.5954,
+    0.5431,
+    0.6407
+   ],
+   "profit_sol_adaptive": 18.842,
+   "no_trade": 1
+  },
+  "R4_k4": {
+   "fail_none": [
+    0.061,
+    0.0464,
+    0.0752
+   ],
+   "fail_known_none": [
+    0.0577,
+    0.0429,
+    0.0726
+   ],
+   "fail_static": [
+    0.0693,
+    0.0538,
+    0.0836
+   ],
+   "fail_known_static": [
+    0.0666,
+    0.0506,
+    0.0818
+   ],
+   "fail_adaptive": [
+    0.0652,
+    0.0505,
+    0.0805
+   ],
+   "fail_known_adaptive": [
+    0.062,
+    0.0465,
+    0.0784
+   ],
+   "loss_sol_static": 13.825,
+   "reduction_static": [
+    0.8172,
+    0.7708,
+    0.8596
+   ],
+   "loss_sol_adaptive": 16.49,
+   "reduction_adaptive": [
+    0.7968,
+    0.7602,
+    0.8296
+   ],
+   "profit_sol_adaptive": 9.513,
+   "no_trade": 3
+  },
+  "R4_k8": {
+   "fail_none": [
+    0.0656,
+    0.0501,
+    0.0802
+   ],
+   "fail_known_none": [
+    0.062,
+    0.0461,
+    0.0779
+   ],
+   "fail_static": [
+    0.0709,
+    0.0549,
+    0.0854
+   ],
+   "fail_known_static": [
+    0.0674,
+    0.0515,
+    0.0836
+   ],
+   "fail_adaptive": [
+    0.0676,
+    0.0518,
+    0.0825
+   ],
+   "fail_known_adaptive": [
+    0.0639,
+    0.0483,
+    0.0801
+   ],
+   "loss_sol_static": 6.523,
+   "reduction_static": [
+    0.9138,
+    0.8846,
+    0.9361
+   ],
+   "loss_sol_adaptive": 8.62,
+   "reduction_adaptive": [
+    0.8938,
+    0.882,
+    0.9014
+   ],
+   "profit_sol_adaptive": 4.825,
+   "no_trade": 2
+  }
+ },
+ "B_top_R0_adaptive_losses": [
+  20.256083600129756,
+  3.2514382433790043,
+  2.474999064755032,
+  2.0150562828246543,
+  1.9665131093649362,
+  1.92674527923565,
+  1.8771074427687697,
+  1.7740521928987674,
+  1.505999499407214,
+  1.498328193392267
+ ],
+ "C": {
+  "R0": {
+   "fail_none": [
+    0.0133,
+    0.0068,
+    0.0205
+   ],
+   "fail_known_none": [
+    0.0143,
+    0.0073,
+    0.0224
+   ],
+   "fail_static": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fail_known_static": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fail_adaptive": [
+    0.0066,
+    0.0011,
+    0.0165
+   ],
+   "fail_known_adaptive": [
+    0.0071,
+    0.0012,
+    0.0179
+   ],
+   "loss_sol_static": 73.361,
+   "reduction_static": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "loss_sol_adaptive": 77.318,
+   "reduction_adaptive": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "profit_sol_adaptive": 42.074,
+   "no_trade": 0
+  },
+  "R1": {
+   "fail_none": [
+    0.0615,
+    0.0432,
+    0.0799
+   ],
+   "fail_known_none": [
+    0.0661,
+    0.0465,
+    0.0872
+   ],
+   "fail_static": [
+    0.087,
+    0.0694,
+    0.1049
+   ],
+   "fail_known_static": [
+    0.0935,
+    0.0749,
+    0.1131
+   ],
+   "fail_adaptive": [
+    0.0738,
+    0.0562,
+    0.0934
+   ],
+   "fail_known_adaptive": [
+    0.0793,
+    0.0606,
+    0.1013
+   ],
+   "loss_sol_static": 4.73,
+   "reduction_static": [
+    0.9355,
+    0.9221,
+    0.9546
+   ],
+   "loss_sol_adaptive": 13.191,
+   "reduction_adaptive": [
+    0.8294,
+    0.7795,
+    0.8698
+   ],
+   "profit_sol_adaptive": 11.398,
+   "no_trade": 110
+  },
+  "R2_w50": {
+   "fail_none": [
+    0.0166,
+    0.005,
+    0.0254
+   ],
+   "fail_known_none": [
+    0.0178,
+    0.0054,
+    0.0273
+   ],
+   "fail_static": [
+    0.0199,
+    0.0071,
+    0.0297
+   ],
+   "fail_known_static": [
+    0.0214,
+    0.0078,
+    0.0319
+   ],
+   "fail_adaptive": [
+    0.0343,
+    0.0171,
+    0.0488
+   ],
+   "fail_known_adaptive": [
+    0.0369,
+    0.0189,
+    0.0522
+   ],
+   "loss_sol_static": 4.002,
+   "reduction_static": [
+    0.9454,
+    0.9213,
+    0.9711
+   ],
+   "loss_sol_adaptive": 56.238,
+   "reduction_adaptive": [
+    0.2726,
+    0.1795,
+    0.3259
+   ],
+   "profit_sol_adaptive": 36.756,
+   "no_trade": 61
+  },
+  "R2_w100": {
+   "fail_none": [
+    0.0199,
+    0.0057,
+    0.0332
+   ],
+   "fail_known_none": [
+    0.0214,
+    0.0062,
+    0.0355
+   ],
+   "fail_static": [
+    0.0232,
+    0.0085,
+    0.0365
+   ],
+   "fail_known_static": [
+    0.025,
+    0.0093,
+    0.0392
+   ],
+   "fail_adaptive": [
+    0.0431,
+    0.0225,
+    0.0595
+   ],
+   "fail_known_adaptive": [
+    0.0464,
+    0.0246,
+    0.0638
+   ],
+   "loss_sol_static": 3.714,
+   "reduction_static": [
+    0.9494,
+    0.9239,
+    0.9757
+   ],
+   "loss_sol_adaptive": 54.83,
+   "reduction_adaptive": [
+    0.2909,
+    0.2046,
+    0.3473
+   ],
+   "profit_sol_adaptive": 43.128,
+   "no_trade": 66
+  },
+  "R2_w200": {
+   "fail_none": [
+    0.0321,
+    0.0173,
+    0.0497
+   ],
+   "fail_known_none": [
+    0.0345,
+    0.0185,
+    0.0536
+   ],
+   "fail_static": [
+    0.0376,
+    0.0214,
+    0.056
+   ],
+   "fail_known_static": [
+    0.0404,
+    0.0229,
+    0.0601
+   ],
+   "fail_adaptive": [
+    0.0586,
+    0.0332,
+    0.0815
+   ],
+   "fail_known_adaptive": [
+    0.063,
+    0.0362,
+    0.087
+   ],
+   "loss_sol_static": 3.4,
+   "reduction_static": [
+    0.9537,
+    0.9277,
+    0.9799
+   ],
+   "loss_sol_adaptive": 53.646,
+   "reduction_adaptive": [
+    0.3062,
+    0.218,
+    0.3644
+   ],
+   "profit_sol_adaptive": 42.205,
+   "no_trade": 69
+  },
+  "R2_w400": {
+   "fail_none": [
+    0.0542,
+    0.0315,
+    0.0737
+   ],
+   "fail_known_none": [
+    0.0583,
+    0.0341,
+    0.0792
+   ],
+   "fail_static": [
+    0.0531,
+    0.0286,
+    0.0736
+   ],
+   "fail_known_static": [
+    0.0571,
+    0.031,
+    0.0786
+   ],
+   "fail_adaptive": [
+    0.083,
+    0.0552,
+    0.1085
+   ],
+   "fail_known_adaptive": [
+    0.0892,
+    0.06,
+    0.1159
+   ],
+   "loss_sol_static": 3.36,
+   "reduction_static": [
+    0.9542,
+    0.929,
+    0.98
+   ],
+   "loss_sol_adaptive": 49.612,
+   "reduction_adaptive": [
+    0.3583,
+    0.2323,
+    0.4362
+   ],
+   "profit_sol_adaptive": 42.951,
+   "no_trade": 70
+  },
+  "R4_k2": {
+   "fail_none": [
+    0.0463,
+    0.0332,
+    0.0619
+   ],
+   "fail_known_none": [
+    0.0497,
+    0.0362,
+    0.0672
+   ],
+   "fail_static": [
+    0.0576,
+    0.0447,
+    0.0746
+   ],
+   "fail_known_static": [
+    0.0619,
+    0.0482,
+    0.0804
+   ],
+   "fail_adaptive": [
+    0.0522,
+    0.0389,
+    0.0701
+   ],
+   "fail_known_adaptive": [
+    0.0561,
+    0.0419,
+    0.0766
+   ],
+   "loss_sol_static": 31.161,
+   "reduction_static": [
+    0.5752,
+    0.5332,
+    0.6169
+   ],
+   "loss_sol_adaptive": 33.768,
+   "reduction_adaptive": [
+    0.5633,
+    0.5203,
+    0.5999
+   ],
+   "profit_sol_adaptive": 19.437,
+   "no_trade": 2
+  },
+  "R4_k4": {
+   "fail_none": [
+    0.0551,
+    0.0391,
+    0.071
+   ],
+   "fail_known_none": [
+    0.0592,
+    0.0415,
+    0.0774
+   ],
+   "fail_static": [
+    0.0647,
+    0.0489,
+    0.0819
+   ],
+   "fail_known_static": [
+    0.0696,
+    0.0527,
+    0.0892
+   ],
+   "fail_adaptive": [
+    0.0591,
+    0.0425,
+    0.0761
+   ],
+   "fail_known_adaptive": [
+    0.0635,
+    0.0464,
+    0.0829
+   ],
+   "loss_sol_static": 12.389,
+   "reduction_static": [
+    0.8311,
+    0.7547,
+    0.8969
+   ],
+   "loss_sol_adaptive": 15.038,
+   "reduction_adaptive": [
+    0.8055,
+    0.7551,
+    0.8458
+   ],
+   "profit_sol_adaptive": 9.18,
+   "no_trade": 2
+  },
+  "R4_k8": {
+   "fail_none": [
+    0.0585,
+    0.0416,
+    0.0767
+   ],
+   "fail_known_none": [
+    0.0629,
+    0.0451,
+    0.0831
+   ],
+   "fail_static": [
+    0.0643,
+    0.0475,
+    0.0832
+   ],
+   "fail_known_static": [
+    0.0691,
+    0.0517,
+    0.0902
+   ],
+   "fail_adaptive": [
+    0.0604,
+    0.0431,
+    0.0792
+   ],
+   "fail_known_adaptive": [
+    0.065,
+    0.047,
+    0.0855
+   ],
+   "loss_sol_static": 7.029,
+   "reduction_static": [
+    0.9042,
+    0.8816,
+    0.9253
+   ],
+   "loss_sol_adaptive": 9.072,
+   "reduction_adaptive": [
+    0.8827,
+    0.8751,
+    0.8948
+   ],
+   "profit_sol_adaptive": 4.978,
+   "no_trade": 2
+  }
+ },
+ "C_top_R0_adaptive_losses": [
+  20.256083600129756,
+  3.2514382433790043,
+  2.474999064755032,
+  2.0150562828246543,
+  1.92674527923565,
+  1.8771074427687697,
+  1.7740521928987674,
+  1.505999499407214,
+  1.498328193392267,
+  1.1453912776482884
+ ]
+}
