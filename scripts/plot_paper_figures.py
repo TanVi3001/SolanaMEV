@@ -502,6 +502,8 @@ def plot_fig6() -> None:
     v4 = load_json("v4-20261229/rq3_fmamm_200ms_faildecomp_v4.json")["scenarios"]
     v5_p = EVIDENCE / "v5-20261231/rq3_welfare_jitter_fees_v5.json"
     v5 = json.loads(v5_p.read_text(encoding="utf-8"))["scenarios"] if v5_p.exists() else None
+    v53_p = EVIDENCE / "v5-20261231/v53_closure_microaudits.json"
+    v53 = json.loads(v53_p.read_text(encoding="utf-8"))["rq3_r4_shuf_and_revert_sensitivity"]["scenarios"] if v53_p.exists() else None
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.40), dpi=300, sharey=True)
     fig.subplots_adjust(left=0.072, right=0.988, top=0.795, bottom=0.145, wspace=0.085)
@@ -516,11 +518,11 @@ def plot_fig6() -> None:
         opt_x = 12.6 if sc_key == "B" else 9.0
         ax.fill_between([x_lim[0], opt_x], 86.0, 113.0, color="#E8F8F5", alpha=0.55, zorder=0)
         if sc_key == "B":
-            ax.text(x_lim[0] + 0.18, 111.5, "High-protection frontier", fontsize=6.3,
+            ax.text(x_lim[0] + 0.18, 111.8, "High-protection frontier", fontsize=6.3,
                     style="italic", color=C_EMERALD, ha="left", va="top", zorder=1)
         else:
-            ax.text(x_lim[0] + 0.25, 87.3, "High-protection frontier", fontsize=6.2,
-                    style="italic", color=C_EMERALD, ha="left", va="bottom", zorder=1)
+            ax.text(x_lim[0] + 0.22, 111.8, "High-protection frontier", fontsize=6.3,
+                    style="italic", color=C_EMERALD, ha="left", va="top", zorder=1)
 
         # 1. FM-AMM marginal-price curve (50, 200, 400 ms)
         fm_keys = [("R2_fmamm_50ms", "50 ms"), ("R2_fmamm_200ms", "200 ms"), ("R2_fmamm_400ms", "400 ms")]
@@ -586,7 +588,8 @@ def plot_fig6() -> None:
         if sc_key == "B":
             w_fm = f"\n(+{w5['R2_FMAMM_400ms']['net_user_welfare_gain_sol']:.1f} SOL)" if w5 else ""
             w_arb = f"\n(+{w5['R2_Avg_400ms_arb50']['net_user_welfare_gain_sol']:.1f} SOL)" if w5 else ""
-            w_r4s = f"\n(+{w5['R4_k8_spam_5k']['net_user_welfare_gain_sol']:.1f} SOL)" if w5 else ""
+            r4s_val = v53["B"]["r4_shuffled_spam"]["R4_k8_shuf_spam"]["net_user_welfare_gain_sol"] if v53 else (w5["R4_k8_spam_5k"]["net_user_welfare_gain_sol"] if w5 else None)
+            w_r4s = f"\n(+{r4s_val:.1f} SOL)" if r4s_val is not None else ""
 
             callout(f"FM-AMM 400 ms\n100.0%{w_fm}", (fmx[2], fmy[2]), (12.95, 102.5), C_EMERALD, ha="left", bold=True)
             callout("FM-AMM 50 ms (92.0%)", (fmx[0], fmy[0]), (9.40, 84.5), C_EMERALD, ha="center")
@@ -600,17 +603,17 @@ def plot_fig6() -> None:
             callout("Avg 50 ms (18.1%)", (avx[0], avy[0]), (8.55, 9.5), C_AMBER, ha="left", leader=False)
         else:
             w_fm = f" (+{w5['R2_FMAMM_400ms']['net_user_welfare_gain_sol']:.1f} SOL)" if w5 else ""
-            w_arb = f" (+{w5['R2_Avg_400ms_arb50']['net_user_welfare_gain_sol']:.1f} SOL)" if w5 else ""
-            w_r4_val = w5["R4_k8_spam_5k"]["net_user_welfare_gain_sol"] if w5 else None
+            w_arb = f"\n(+{w5['R2_Avg_400ms_arb50']['net_user_welfare_gain_sol']:.1f} SOL)" if w5 else ""
+            w_r4_val = v53["C"]["r4_shuffled_spam"]["R4_k8_shuf_spam"]["net_user_welfare_gain_sol"] if v53 else (w5["R4_k8_spam_5k"]["net_user_welfare_gain_sol"] if w5 else None)
             w_r4s = f"\n(\u2212{abs(w_r4_val):.1f} SOL)" if (w_r4_val is not None and w_r4_val < 0) else (f"\n(+{w_r4_val:.1f} SOL)" if w_r4_val is not None else "")
 
-            callout(f"FM-AMM 400 ms\n100.0%{w_fm}", (fmx[2], fmy[2]), (9.55, 102.0), C_EMERALD, ha="left", bold=True)
-            callout("FM-AMM 50 ms\n(91.9%)", (fmx[0], fmy[0]), (7.35, 81.5), C_EMERALD, ha="center")
-            callout(f"Avg+arb 99.96%{w_arb}", (arb_x, arb_y), (3.85, 108.5), C_GOLD, ha="left", bold=True, leader=True)
+            callout(f"FM-AMM 400 ms\n100.0%{w_fm}", (fmx[2], fmy[2]), (9.55, 103.5), C_EMERALD, ha="left", bold=True)
+            callout("FM-AMM 50 ms\n(91.9%)", (fmx[0], fmy[0]), (7.35, 81.0), C_EMERALD, ha="center")
+            callout(f"Avg+50% arb\n99.96%{w_arb}", (arb_x, arb_y), (3.85, 87.5), C_GOLD, ha="left", bold=True, leader=True)
             callout("R1 single\n(77.5%)", (r3["R1_single_oos"][fail_field], r3["R1_single_oos"]["reduction_ci95"][0]*100), (11.20, 81.5), C_NAVY, ha="left", bold=True)
             callout("R4 $k{=}2$ single", (r3["R4_k2_single_shuf"][fail_field], r3["R4_k2_single_shuf"]["reduction_ci95"][0]*100), (7.50, 68.0), C_TEAL, ha="right")
             callout("R4 $k{=}8$ single\n(73.3%)", (r3["R4_k8_single_shuf"][fail_field], r3["R4_k8_single_shuf"]["reduction_ci95"][0]*100), (9.50, 55.5), C_CRIMSON, ha="right")
-            callout("R1 spam (37.6%)", (r3["R1_spam_oos"][fail_field], r3["R1_spam_oos"]["reduction_ci95"][0]*100), (14.55, 57.0), C_NAVY, ha="center", bold=True)
+            callout("R1 spam\n(37.6%)", (r3["R1_spam_oos"][fail_field], r3["R1_spam_oos"]["reduction_ci95"][0]*100), (16.15, 62.5), C_NAVY, ha="right", bold=True)
             callout(f"R4 $k{{=}}8$ spam\n34.1%{w_r4s}", (r3["R4_k8_spam_shuf"][fail_field], r3["R4_k8_spam_shuf"]["reduction_ci95"][0]*100), (14.20, 14.5), C_CRIMSON, ha="center", bold=True)
             callout("Avg-FBA 400 ms\n(36.4%)", (avx[2], avy[2]), (7.95, 42.5), C_AMBER, ha="right", bold=True)
             callout("Avg 50 ms (15.9%)", (avx[0], avy[0]), (5.65, 8.0), C_AMBER, ha="left", leader=False)
@@ -631,10 +634,11 @@ def plot_fig6() -> None:
         Line2D([0], [0], marker="^", color=C_EMERALD, lw=1.35, markersize=5.8, label="FM-AMM FBA [17] (50–400 ms)"),
         Line2D([0], [0], marker="s", color=C_AMBER, lw=1.25, ls="--", markersize=4.8, label="Avg-price FBA (50–400 ms)"),
         Line2D([0], [0], marker="*", color="none", markerfacecolor="#D4AC0D", markeredgecolor="#5D4037", markersize=8.5, label="Avg-FBA 400 ms + 50% arb."),
-        Line2D([0], [0], marker="o", color=C_NAVY, markerfacecolor="white", markeredgewidth=1.3, lw=0, markersize=5.4, label="Hollow: Single-copy"),
-        Line2D([0], [0], marker="o", color=C_NAVY, markerfacecolor=C_NAVY, lw=0, markersize=5.4, label="Filled: Causal spam"),
-        Line2D([0], [0], marker="P", color=C_CRIMSON, markerfacecolor=C_CRIMSON, lw=0, markersize=5.4, label="R4 MCP ($k{=}8$ shuf.)"),
+        Line2D([0], [0], marker="o", color=C_NAVY, markerfacecolor=C_NAVY, lw=0, markersize=5.4, label="R1 random order"),
         Line2D([0], [0], marker="D", color=C_TEAL, markerfacecolor=C_TEAL, lw=0, markersize=4.6, label="R4 MCP ($k{=}2$ shuf.)"),
+        Line2D([0], [0], marker="P", color=C_CRIMSON, markerfacecolor=C_CRIMSON, lw=0, markersize=5.4, label="R4 MCP ($k{=}8$ shuf.)"),
+        Line2D([0], [0], marker="o", color=C_SLATE, markerfacecolor="white", markeredgewidth=1.3, lw=0, markersize=5.2, label="Hollow: Single-copy"),
+        Line2D([0], [0], marker="o", color=C_SLATE, markerfacecolor=C_SLATE, lw=0, markersize=5.2, label="Filled: Causal spam"),
     ]
     fig.legend(
         handles=handles, loc="upper center", bbox_to_anchor=(0.525, 0.992),
