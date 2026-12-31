@@ -32,25 +32,42 @@ def scan_cluster(path_str: str) -> list[dict]:
     tbl = pq.read_table(p)
     if tbl.num_rows == 0:
         return []
+    meta = tbl.schema.metadata or {}
     cols = tbl.to_pydict()
     slots = cols["slot"]
-    lo, hi = min(slots) + 8, max(slots) - 8
+    lo = int(meta[b"lo"]) if b"lo" in meta else (min(slots) + 8)
+    hi = int(meta[b"hi"]) if b"hi" in meta else (max(slots) - 8)
+    epoch = int(meta[b"epoch"]) if b"epoch" in meta else None
+    txis = cols["tx_index"]
+    sigs = cols["signature"]
+    payers = cols["fee_payer"]
+    traders = cols["trader"]
+    pools = cols["pool"]
+    tins = cols["token_in"]
+    ains = cols["amount_in"]
+    touts = cols["token_out"]
+    aouts = cols["amount_out"]
+    fees = cols["fee_lamports"]
+    nlegs = cols["n_legs"]
+    prods = cols["product"]
+    protos = cols["protocol"]
+
     by_pool = C.defaultdict(list)
     for i in range(tbl.num_rows):
         ev = rt.Ev(
             slot=int(slots[i]),
-            txi=int(cols["tx_idx"][i]),
-            sig=str(cols["signature"][i]),
-            payer=str(cols["fee_payer"][i] or ""),
-            trader=str(cols["trader"][i] or ""),
-            pool=str(cols["pool"][i] or ""),
-            tin=str(cols["token_in"][i] or ""),
-            ain=int(cols["amount_in"][i] or 0),
-            tout=str(cols["token_out"][i] or 0),
-            aout=int(cols["amount_out"][i] or 0),
-            fee=int(cols["fee"][i] or 0),
-            nlegs=int(cols["n_legs"][i] or 1),
-            venue=str(cols["venue"][i] or "unknown"),
+            txi=int(txis[i]),
+            sig=str(sigs[i]),
+            payer=str(payers[i] or ""),
+            trader=str(traders[i] or ""),
+            pool=str(pools[i] or ""),
+            tin=str(tins[i] or ""),
+            ain=int(ains[i] or 0),
+            tout=str(touts[i] or ""),
+            aout=int(aouts[i] or 0),
+            fee=int(fees[i] or 0),
+            nlegs=int(nlegs[i] or 1),
+            venue=str(prods[i] or protos[i] or "unknown"),
         )
         by_pool[ev.pool].append(ev)
 
@@ -59,7 +76,7 @@ def scan_cluster(path_str: str) -> list[dict]:
         evs.sort(key=lambda e: (e.slot, e.txi))
         slot_counts = C.Counter(e.slot for e in evs)
         for c in rt.round_trips(evs, max_span=8):
-            if rt.classify(c, evs) != "same_slot_adjacent":
+            if rt.tier(evs, c) != "same_slot_adjacent":
                 continue
             v_slot = evs[c.victims[0]].slot
             if not (lo <= v_slot <= hi):
@@ -69,13 +86,15 @@ def scan_cluster(path_str: str) -> list[dict]:
             tx_span = ex.txi - e0.txi
             delegated = (e0.payer != e0.trader) or (ex.payer != ex.trader)
             is_wsol = e0.tin == rt.WSOL
-            prof_fee_ratio = (c.profit / max(1, c.fees)) if is_wsol else None
+            net_p = rt.net_profit(evs, c)
+            prof_fee_ratio = (net_p / max(1, c.fees)) if is_wsol else None
             cases.append({
+                "epoch": epoch,
                 "slot": v_slot,
                 "tx_span": tx_span,
                 "delegated_payer": delegated,
                 "is_wsol": is_wsol,
-                "profit_lamports": int(c.profit) if is_wsol else None,
+                "profit_lamports": int(net_p) if is_wsol else None,
                 "fees_lamports": int(c.fees),
                 "profit_fee_ratio": round(prof_fee_ratio, 2) if prof_fee_ratio is not None else None,
                 "pool_slot_swaps": int(slot_counts[v_slot]),

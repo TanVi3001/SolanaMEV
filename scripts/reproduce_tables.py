@@ -221,6 +221,7 @@ def reproduce_v5_audits() -> list[str]:
     r1 = load_json("v5-20261231/rq1_jito_txspan_audit_v5.json")
     r2b = load_json("v5-20261231/rq2_bam_v5_nonabsorbing_attenuation.json")
     r2s = load_json("v5-20261231/rq2_simd_exogenous_v5.json")
+    r2tp = load_json("v5-20261231/rq2_confirmatory_tp_profile_v5.json")
     r3 = load_json("v5-20261231/rq3_welfare_jitter_fees_v5.json")
     r4 = load_json("v5-20261231/rq4_v5_pu_hardplus_ctx_screen.json")
 
@@ -239,12 +240,23 @@ def reproduce_v5_audits() -> list[str]:
         f"non-absorbing DID_M={dm['est']:+.2f} [{dm['ci95'][0]:+.2f}, {dm['ci95'][1]:+.2f}] (p={dm['p']:.3f}); "
         f"sec. failed_share={fs['est']:+.2f} pp (Holm p={fs['p_holm']:.3f}, placebo_95=[{fs['placebo_95'][0]:+.2f}, {fs['placebo_95'][1]:+.2f}])."
     )
-    mex = r2s["specs"]["M_exo_cex_only"]
     lines.append(
-        f"- RQ2 SIMD/Alpenglow M_exo (Binance SOL/USDT): failed={100*mex['failed_share']['linear_step_50ms']['est']:+.2f} pp/50ms "
-        f"(Holm p={mex['failed_share']['linear_step_50ms']['p_holm']:.4f}), priority={100*mex['priority_share']['linear_step_50ms']['est']:+.2f} pp/50ms "
-        f"(Holm p={mex['priority_share']['linear_step_50ms']['p_holm']:.4f}), Alpenglow failed={100*mex['failed_share']['separate_steps']['alpenglow_1064']['est']:+.2f} pp "
-        f"(Holm p={mex['failed_share']['separate_steps']['alpenglow_1064']['p_holm']:.4f}), launch_s0={100*mex['launch_s0']['separate_steps']['alpenglow_1064']['est']:+.2f} pp."
+        f"- RQ2 Confirmatory 756-case profile: n={r2tp['total_confirmatory_strict_cases']}, "
+        f"tx_span=2: {r2tp['tx_span_eq_2_count']}/{r2tp['total_confirmatory_strict_cases']} ({r2tp['tx_span_eq_2_pct']:.2f}%), "
+        f"median tx_span={r2tp['tx_span_median']:.1f}, pool_slot_swaps median={r2tp['pool_slot_swaps_median']:.1f}, "
+        f"WSOL >=5x fee={r2tp['wsol_profit_ge_5x_fee_pct']:.2f}% (med {r2tp['wsol_profit_fee_ratio_median']:.1f}x)."
+    )
+    mex = r2s["specs"]["M_exo_cex_only"]
+    md = r2s["mediator_diagnostics"]
+    mpr = r2s["specs"]["M_exo_onchain_price_only"]
+    mnd = r2s["specs"]["M_no_swap_density"]
+    lines.append(
+        f"- RQ2 SIMD/Alpenglow 5-tier ladder (corr swap_density={md['corr_simd_steps_vs_log_swap_density']:.4f}, CEX vol={md['corr_simd_steps_vs_cex_log_vol']:.4f}): "
+        f"M_exo failed={100*mex['failed_share']['linear_step_50ms']['est']:+.2f} pp (Holm {mex['failed_share']['linear_step_50ms']['p_holm']:.4f}), "
+        f"priority={100*mex['priority_share']['linear_step_50ms']['est']:+.2f} pp (Holm {mex['priority_share']['linear_step_50ms']['p_holm']:.4f}); "
+        f"Price-only={100*mpr['failed_share']['linear_step_50ms']['est']:+.2f}/{100*mpr['priority_share']['linear_step_50ms']['est']:+.2f} pp; "
+        f"No-swap-density={100*mnd['failed_share']['linear_step_50ms']['est']:+.2f}/{100*mnd['priority_share']['linear_step_50ms']['est']:+.2f} pp; "
+        f"Alpenglow M_exo failed={100*mex['failed_share']['separate_steps']['alpenglow_1064']['est']:+.2f} pp (Holm {mex['failed_share']['separate_steps']['alpenglow_1064']['p_holm']:.4f})."
     )
     wb = r3["scenarios"]["B"]["core_welfare_and_profit"]
     wc = r3["scenarios"]["C"]["core_welfare_and_profit"]

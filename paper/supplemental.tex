@@ -84,7 +84,7 @@ The eight core RQ2 scripts (\path{rq2-prereg-20261213/CODE.sha256}) and 26 suppl
 \begin{itemize}
   \item \textbf{Ingestion (Sec.~4.2):} \path{pipeline/run_pilot.py}, \path{pipeline/car_reader.py}, \path{detection/swap_extractor_v2.py}.
   \item \textbf{RQ1 Detection (Sec.~4.3, 6.2, Tab.~6, Fig.~3):} \path{detection/m3_09_strict_round_trip.py}, \path{validation/evaluate_strict_rule.py}, \path{validation/rq1_controls_v2.py}, \path{validation/hpc_1_rq1_controls_full.py}, \path{validation/hpc_5_nonwsol_fee_audit.py}, \path{validation/rq1_tier_a_p09_p10_audit.py}, \path{validation/rq1_jito_txspan_audit_v5.py}, \path{jobs/hpc_v3/hpc_v3_rq1.py}, \path{jobs/hpc_v3/hpc_v3_rq1_patch.py}.
-  \item \textbf{RQ2 Causal (Sec.~5.1, 6.3, Tab.~7, Figs.~4, 5):} \path{causal/build_strict_turn_panel.py}, \path{pipeline/bam_status_for_leaders.py}, \path{causal/rq2_confirm_analysis.py}, \path{causal/slot_time_fee_launch_analysis.py}, \path{causal/rq2_confirm_v2_audit.py}, \path{causal/rq2_local_sa_fig3_v2.py}, \path{causal/rq2_rr_full_horizon_v3.py}, \path{causal/rq2_sun_abraham_reg_v3.py}, \path{causal/rq2_simd_v2_audit.py}, \path{causal/rq2_simd_multisig_4steps_v3.py}, \path{causal/rq2_historical_bam_audit.py}, \path{causal/hpc_3_simd_8k_steps.py}, \path{causal/hpc_4_assump1_migration.py}, \path{causal/rq2_bam_migration_tradesize_v4.py}, \path{causal/rq2_simd_market_controls_v4.py}, \path{causal/rq2_bam_v5_nonabsorbing_attenuation.py}, \path{causal/rq2_simd_exogenous_v5.py}, \path{causal/export_simd_epoch_series.py}.
+  \item \textbf{RQ2 Causal (Sec.~5.1, 6.3, Tab.~7, Figs.~4, 5):} \path{causal/build_strict_turn_panel.py}, \path{pipeline/bam_status_for_leaders.py}, \path{causal/rq2_confirm_analysis.py}, \path{causal/slot_time_fee_launch_analysis.py}, \path{causal/rq2_confirm_v2_audit.py}, \path{causal/rq2_local_sa_fig3_v2.py}, \path{causal/rq2_rr_full_horizon_v3.py}, \path{causal/rq2_sun_abraham_reg_v3.py}, \path{causal/rq2_simd_v2_audit.py}, \path{causal/rq2_simd_multisig_4steps_v3.py}, \path{causal/rq2_historical_bam_audit.py}, \path{causal/hpc_3_simd_8k_steps.py}, \path{causal/hpc_4_assump1_migration.py}, \path{causal/rq2_bam_migration_tradesize_v4.py}, \path{causal/rq2_simd_market_controls_v4.py}, \path{causal/rq2_bam_v5_nonabsorbing_attenuation.py}, \path{causal/rq2_simd_exogenous_v5.py}, \path{causal/rq2_confirmatory_tp_profile_v5.py}, \path{causal/export_simd_epoch_series.py}.
   \item \textbf{RQ3 Replay (Sec.~5.2, 6.4, Tab.~8--9, Fig.~6):} \path{replay/m6_reconstruct_strict.py}, \path{replay/m6_strict_r0_r4.py}, \path{replay/m6_replay_v2.py}, \path{replay/m6_replay_v2_sensitivity.py}, \path{replay/m6_replay_v3.py}, \path{replay/m6_replay_v3_joint_audit.py}, \path{replay/m6_replay_v3_grid_cu_audit.py}, \path{replay/m6_replay_v4_fmamm_200ms.py}, \path{replay/m6_replay_v5_welfare_jitter_fees.py}.
   \item \textbf{RQ4 Recognition (Sec.~4.4, 6.5, Tab.~10--11):} \path{fingerprint/m5v2_build_windows.py}, \path{fingerprint/m5v2_seq_extract.py}, \path{fingerprint/m5v2_static_f.py}, \path{fingerprint/m5v2_dual_train.py}, \path{fingerprint/m5v2_t2_botneg.py}, \path{fingerprint/m5v2_wave3_audit.py}, \path{fingerprint/hpc_2_fast_split.py}, \path{fingerprint/hpc2_ext_oof_export.py}, \path{fingerprint/rq4_samescale_wallet_ci_audit.py}, \path{fingerprint/rq4_otherbot_leakfree_v3.py}, \path{fingerprint/rq4_part3_gnn_ranker_v4.py}, \path{fingerprint/rq4_part3_temporal_baserate_v4.py}, \path{fingerprint/rq4_v5_pu_hardplus_ctx_screen.py}, \path{jobs/hpc_v3/hpc_v3_rq4.py}.
   \item \textbf{Verification \& Figures:} \path{scripts/verify_artifact.py}, \path{scripts/reproduce_tables.py}, \path{scripts/plot_paper_figures.py}.
@@ -137,12 +137,13 @@ Late-epoch migration & 12k clusters (60.74M swaps) & Sep.\ payer $4.5\times$--$6
 \caption{RQ2 Extended BAM Robustness: Attenuation Debiasing, Non-Absorbing $\mathrm{DID}_M$, Disconnect Endogeneity, Secondary Placebos, Historical Resolution, Trade-Size, Rambachan--Roth FLCIs, and Saturated Regressions}
 \label{tab:s2_bam}
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
 \toprule
 \hd{Audit / Estimator} & \hd{Sample / Specification} & \hd{Estimate [95\% CI]} & \hd{Diagnostics / Notes}\\
 \midrule
 Noise-attenuation bound & 756 obs., 221.2 noise ($\rho{=}0.707$) & Primary $-12.1\%$ [$-51.1$, $+43.8$] & Trillium hist.\ debiased $-5.8\%$ [$-43.7$, $+46.9$]; sensitivity $\rho{=}0.5$: [$-72.3, +62.0$], $\rho{=}0.8$: [$-45.2, +38.7$]\\
+Confirmatory 756-case prof. & All 10k clusters (67.92M swaps) & \texttt{tx\_span}=2: 34/756 (4.5\%) & Median \texttt{tx\_span} 249.5 (vs.\ 88.4\% =2 early); 82.1\% PumpSwap, 15.9\% DAMM~v2; med.\ 12.0 swaps/slot/pool; 95.1\% WSOL $\ge 5\times$ fee (med.\ $549\times$)\\
 Non-absorbing $\mathrm{DID}_M$ & 176 join / 51 leave cells (999 boot) & Swp-wt $+2.95$ [$+0.60$, $+5.95$] & $p = 0.031$ (placebo $+0.28$, $p=0.938$); unweighted $+2.53$ [$-0.78, +5.67$], $p=0.133$; joiners $+3.93$, leavers $-1.22$\\
 Disconnect endogeneity & 15,153 post cells (461 val.) & Net MEV $-0.065$~pp ($p{=}0.810$) & Log epoch swap density $-3.06$~pp/1-SD ($p<0.001$); own density $-2.20$~pp ($p<0.001$); high-uptime ($\ge 90\%$, 371 val.) FE Pois.\ $-14.2\%$ [$-46.3, +36.9$]\\
 Secondary BAM placebos & 3 locked secondary outcomes & Failed $-1.12$~pp ($p_{\mathrm{Holm}}{=}0.017$) & 95\% placebos: $\log_{10}$ fee [$-0.0003, +0.0049$] (lead $p{=}0.021$); Failed [$-1.20, -0.51$]~pp (inside placebo); Launch s0 [$-2.41, -0.07$]~pp\\
@@ -164,13 +165,14 @@ Saturated Sun--Abraham & 34,530 val.$\times$epoch cells (499 boot) & OLS $-0.36$
 \caption{RQ2 Extended SIMD-0525 and Alpenglow Audits: Strictly Exogenous Binance CEX Controls ($\mathrm{M_{exo}}$), On-Chain Mediator Controls (M1/M2), HAC/Local Windows, and 14-Epoch Multi-Signature Bias}
 \label{tab:s3_simd}
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
 \toprule
 \hd{Audit / Specification} & \hd{Outcome} & \hd{Estimate [95\% CI]} & \hd{Inference / Details}\\
 \midrule
-Exogenous $\mathrm{M_{exo}}$ (CEX) & Failed share (pp/50~ms) & $-6.57$ [$-8.66$, $-4.48$] & Holm $p < 0.0001$; steps $-8.15, -9.35, -5.15, +0.18$~pp (Wald $p{=}0.0002$); zero on-chain mediators; CEX vol corr.\ $0.166$\\
+Exogenous $\mathrm{M_{exo}}$ (CEX) & Failed share (pp/50~ms) & $-6.57$ [$-8.66$, $-4.48$] & Holm $p < 0.0001$; steps $-8.15, -9.35, -5.15, +0.18$~pp (Wald $p{=}0.0002$); CEX vol $r{=}0.166$ vs.\ swap density $r{=}-0.694$\\
 Exogenous $\mathrm{M_{exo}}$ (CEX) & Priority share (pp/50~ms) & $-1.13$ [$-1.69$, $-0.57$] & Holm $p = 0.00044$ (unadj.\ $p{=}0.00012$); steps $-0.39, -2.31, +0.51, -1.26$~pp; $\log_{10}$ fee $-0.023$ (Holm $p{=}0.0012$)\\
+5-tier ladder (price / no-dens) & Failed / Priority (pp/50~ms) & Price $-7.09$/$-0.90$; No-d.\ $-5.54$/$-0.24$ & Price-only Holm $p \le 0.0021$ (Alp.\ $+4.91$/$-5.89$); No-swap-density Fail Holm $<0.0001$, Prio $p{=}0.406$ (Alp.\ $+8.01$/$-5.55$)\\
 Exogenous $\mathrm{M_{exo}}$ (Alp.) & Failed / Launch s0 / 1s & $+5.34$ / $-5.51$ / $-4.72$~pp & Separate-step Alpenglow: Failed Holm $p{=}0.0104$ [$+1.91, +8.78$]; Launch s0 Holm $p{=}0.0070$; Launch 1s Holm $p{=}0.0144$\\
 Baseline separate steps & Failed share (pp) & $-5.82, -9.69, -3.72, -1.23$ & e1020/e1024 Holm $p \le 0.0001$; e1037 $p=0.230$, e1053 $p=0.463$; equal-steps Wald $p = 0.00054$; Alp.\ $+5.14$ ($p=0.019$)\\
 Baseline separate steps & Priority share (pp) & $-0.52, -2.08, +0.79, -1.75$ & e1024/e1053 Holm $p = 0.0005$; e1020/e1037 n.s.; equal-steps Wald $p = 0.00139$; Alp.\ $-0.12$ (n.s.)\\

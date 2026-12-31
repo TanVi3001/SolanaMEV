@@ -126,6 +126,7 @@
 ## Extended v5 Audits (RQ1-RQ4 TDSC Major Revision)
 - RQ1 Jito tx_span=2: main 750/1146 (65.45%) vs. ctrl 56/80 (70.00%, Fisher p=0.465); MH OR=0.862.
 - RQ2 BAM v5: debiased (rho=0.7074) -12.1% [-51.1, +43.8]; non-absorbing DID_M=+2.95 [+0.60, +5.95] (p=0.031); sec. failed_share=-1.12 pp (Holm p=0.017, placebo_95=[-1.20, -0.51]).
-- RQ2 SIMD/Alpenglow M_exo (Binance SOL/USDT): failed=-6.57 pp/50ms (Holm p=0.0000), priority=-1.13 pp/50ms (Holm p=0.0004), Alpenglow failed=+5.34 pp (Holm p=0.0104), launch_s0=-5.51 pp.
+- RQ2 Confirmatory 756-case profile: n=756, tx_span=2: 34/756 (4.50%), median tx_span=249.5, pool_slot_swaps median=12.0, WSOL >=5x fee=95.12% (med 549.1x).
+- RQ2 SIMD/Alpenglow 5-tier ladder (corr swap_density=-0.6936, CEX vol=0.1664): M_exo failed=-6.57 pp (Holm 0.0000), priority=-1.13 pp (Holm 0.0004); Price-only=-7.09/-0.90 pp; No-swap-density=-5.54/-0.24 pp; Alpenglow M_exo failed=+5.34 pp (Holm 0.0104).
 - RQ3 Welfare (SOL): Sc.B FM-AMM 400ms +164.53, Avg+arb +189.90, R4 k8 spam +24.57; Sc.C FM-AMM 400ms +160.11, R4 k8 spam -17.24; Cross-slot FM-AMM 400ms=90.14% (+141.39 SOL).
 - RQ4 v5: hard+ fee_only=25.6%, without_fee=43.9%, gbdt_ctx=54.9%; 8.83M PU screening gbdt_ctx AUROC=0.952, AUPRC=0.121, Top-0.01% nom_prec=38.0%, unlabelled otherbot=30.0%, bot_sig=99.3%.

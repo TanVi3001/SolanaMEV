@@ -1,0 +1,29 @@
+{
+  "version": "rq2-confirmatory-tp-profile-v5-20261231",
+  "runtime_s": 817.2,
+  "total_confirmatory_strict_cases": 756,
+  "tx_span_eq_2_count": 34,
+  "tx_span_eq_2_pct": 4.5,
+  "tx_span_le_4_pct": 4.89,
+  "tx_span_median": 249.5,
+  "delegated_payer_pct": 0.26,
+  "multileg_entry_pct": 0.0,
+  "wsol_cases": 697,
+  "wsol_profit_gt_fee_pct": 99.28,
+  "wsol_profit_ge_5x_fee_pct": 95.12,
+  "wsol_profit_fee_ratio_median": 549.08,
+  "wsol_profit_fee_ratio_iqr": [
+    65.06,
+    1937.46
+  ],
+  "pool_slot_swaps_median": 12.0,
+  "pool_slot_swaps_mean": 14.7,
+  "venue_counts": {
+    "PumpSwap AMM": 621,
+    "DAMM v2 / cp_amm": 120,
+    "Bonding curve program": 5,
+    "Dynamic Bonding Curve (DBC)": 4,
+    "AMM v4": 3,
+    "LaunchLab": 3
+  }
+}

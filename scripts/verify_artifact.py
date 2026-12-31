@@ -54,6 +54,7 @@ APPENDIX_B_SCRIPTS = [
     "causal/rq2_simd_market_controls_v4.py",
     "causal/rq2_bam_v5_nonabsorbing_attenuation.py",
     "causal/rq2_simd_exogenous_v5.py",
+    "causal/rq2_confirmatory_tp_profile_v5.py",
     "causal/export_simd_epoch_series.py",
     "replay/m6_replay_v2.py",
     "replay/m6_replay_v2_sensitivity.py",
