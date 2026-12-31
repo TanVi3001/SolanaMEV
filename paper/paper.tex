@@ -33,6 +33,11 @@
 \renewcommand{\dbltopfraction}{0.98}
 \renewcommand{\textfraction}{0.02}
 \setcounter{topnumber}{5}
+\setlength{\textfloatsep}{7pt plus 1.5pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 1.5pt minus 2pt}
+\setlength{\intextsep}{6pt plus 1.5pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{2pt}
 
 \newtheorem{proposition}{Proposition}
 \newtheorem{theorem}{Theorem}
@@ -58,7 +63,7 @@ E-mail: dungtrt@uit.edu.vn. (Corresponding author: Tuan-Dung~Tran.)}}
 
 \IEEEtitleabstractindextext{%
 \begin{abstract}
-Sandwich attacks on Solana decentralized exchanges exploit a public leader schedule, fast slots, and off-ledger auctions to extract maximal extractable value. Prior Solana studies remain descriptive, lacking chance controls, pre-registered upgrade evaluations, and realistic replay constraints. We present SolMEV, a CPU-reproducible cluster-sampling framework unifying permutation-gated detection, causal upgrade evaluation, counterfactual replay, and out-of-attack wallet recognition. Across 12,546 64-slot clusters (epochs 741--1084), we audit Jito's Block Assembly Marketplace (BAM) and 50-ms slot cuts, replay 1,265 cases, and evaluate 330 attackers. On 2,000 early clusters, our strict rule exceeds controls fivefold (1,364 cases; 57.3\% single-bundle vs.\ 31.7\% short-span controls; blinded kappa 0.902), whereas later windows fail order controls. On 10,000 confirmatory clusters, Poisson models rule out BAM reductions beyond 36.1\% at 95\% confidence on late-epoch strict-rule rates (8.5\% drop, p-value 0.626), while each 50-ms step lowers failed-transaction share by 3.91 percentage points under market controls. Under slippage limits, causal spam erodes loss reduction for random ordering (76.2\% to 38.4\%) and eight concurrent proposers (72.9\% to 33.7\%), whereas marginal-price batching retains 92.0\%--100.0\%. Outside attack clusters, context-augmented trees achieve 88.6\% activity-matched and 77.7\% fee-matched wallet-macro hit@1, with full-cluster screening (1:2,947 prevalence) reaching 37.9\% top-0.01\% precision.
+Sandwich attacks on Solana decentralized exchanges exploit public leader schedules, fast slots, and off-ledger auctions. Prior studies remain descriptive, lacking chance controls, locked upgrade evaluations, and realistic replay constraints. We present SolMEV, a CPU-reproducible cluster-sampling framework unifying permutation-gated detection, causal upgrade evaluation, counterfactual replay, and out-of-attack wallet recognition across 12,546 64-slot clusters (epochs 741--1084; 84.45M swaps). On 2,000 early clusters, our strict rule passes 5x controls (1,364 cases; 90.4\% slippage pressure vs.\ 11.0\% controls; kappa 0.902), whereas late windows fail order controls (29.3\% noise) and span-stratified Jito checks expose Simpson's paradox. On 10,000 confirmatory clusters, Block Assembly Marketplace yields null reductions (-8.5\% raw; -12.1\% debiased, CI -51.1\% to +43.8\%; non-absorbing DiD corroborated). Under exogenous Binance controls, 50-ms SIMD-0525 cuts reduce failed transactions by 6.57 pp and priority fees by 1.13 pp (Holm p < 0.001), while Alpenglow pairs a +5.34 pp failure surge with a -5.51 pp launch drop. Spam erodes random ordering (76.2\% to 38.4\%) and eight-proposer MCP (72.9\% to 33.7\%, -17.2 SOL welfare), while marginal-price batching retains 92.0\%--100.0\% (+164.5/+160.1 SOL welfare; 12.3\%/6.5\% failures). Context-augmented trees retain 54.9\% hit@1 under four-way fee matching and 38.0\% top-0.01\% precision (99.3\% bot signatures), while unseen wallets drift to 14.4\%--27.8\%.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -87,12 +92,13 @@ The authors thank the University of Information Technology, Vietnam National Uni
 
 \input{sections/bib.tex}
 
+\vspace{-6pt}
 \begin{IEEEbiographynophoto}{Tan-Vi Le}
-is pursuing the B.S.\ degree at the University of Information Technology, Vietnam National University Ho Chi Minh City (UIT--VNUHCM), Ho Chi Minh City, Vietnam. His research interests include blockchain security, decentralized finance (DeFi), maximal extractable value (MEV), and empirical machine learning for on-chain systems.
+is pursuing the B.S.\ degree at the University of Information Technology, Vietnam National University Ho Chi Minh City (UIT--VNUHCM), Vietnam. His research interests include blockchain security, DeFi, MEV, and empirical machine learning.
 \end{IEEEbiographynophoto}
-
+\vspace{-8pt}
 \begin{IEEEbiographynophoto}{Tuan-Dung Tran}
-is a faculty member at the University of Information Technology, Vietnam National University Ho Chi Minh City (UIT--VNUHCM), Ho Chi Minh City, Vietnam. His research interests include distributed systems, blockchain security, network measurement, and dependable computing.
+is a faculty member at the University of Information Technology, Vietnam National University Ho Chi Minh City (UIT--VNUHCM), Vietnam. His research interests include distributed systems, blockchain security, network measurement, and dependable computing.
 \end{IEEEbiographynophoto}
 
 \end{document}

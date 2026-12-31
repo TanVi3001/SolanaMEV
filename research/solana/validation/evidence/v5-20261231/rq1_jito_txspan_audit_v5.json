@@ -1,0 +1,158 @@
+{
+  "version": "rq1-jito-txspan-audit-v5-20261231",
+  "runtime_s": 0.02,
+  "early_main_total": 1364,
+  "early_main_matched_tx_index": 1296,
+  "early_main_unmatched_tx_index": 68,
+  "early_main_pooled": {
+    "total": 1364,
+    "all_three_one_bundle": 781,
+    "rate": 0.5726,
+    "no_bundle": 537,
+    "other": 46
+  },
+  "early_distant_pooled": {
+    "total": 383,
+    "all_three_one_bundle": 0,
+    "rate": 0.0,
+    "no_bundle": 231,
+    "other": 152
+  },
+  "main_by_span_all": {
+    "2": {
+      "total": 1146,
+      "all_three_one_bundle": 750,
+      "rate": 0.6545,
+      "no_bundle": 396,
+      "other": 0
+    },
+    "3": {
+      "total": 58,
+      "all_three_one_bundle": 3,
+      "rate": 0.0517,
+      "no_bundle": 55,
+      "other": 0
+    },
+    "4": {
+      "total": 1,
+      "all_three_one_bundle": 0,
+      "rate": 0.0,
+      "no_bundle": 1,
+      "other": 0
+    },
+    "5_10": {
+      "total": 13,
+      "all_three_one_bundle": 0,
+      "rate": 0.0,
+      "no_bundle": 12,
+      "other": 1
+    },
+    "11plus": {
+      "total": 78,
+      "all_three_one_bundle": 0,
+      "rate": 0.0,
+      "no_bundle": 33,
+      "other": 45
+    },
+    "span_le_4": {
+      "total": 1205,
+      "all_three_one_bundle": 753,
+      "rate": 0.6249,
+      "no_bundle": 452,
+      "other": 0
+    },
+    "all_matched": {
+      "total": 1296,
+      "all_three_one_bundle": 753,
+      "rate": 0.581,
+      "no_bundle": 497,
+      "other": 46
+    },
+    "unmatched": {
+      "total": 68,
+      "all_three_one_bundle": 28,
+      "rate": 0.4118,
+      "no_bundle": 40,
+      "other": 0
+    }
+  },
+  "strata_comparison_main_vs_distinct_ctrl": {
+    "2": {
+      "main": {
+        "total": 1146,
+        "all_three_one_bundle": 750,
+        "rate": 0.6545,
+        "no_bundle": 396,
+        "other": 0
+      },
+      "distinct_pool_ctrl": {
+        "total": 80,
+        "all_three_one_bundle": 56,
+        "rate": 0.7,
+        "no_bundle": 19,
+        "other": 5
+      },
+      "diff_pp": -4.55,
+      "odds_ratio": 0.812,
+      "fisher_p": 0.465361
+    },
+    "3": {
+      "main": {
+        "total": 58,
+        "all_three_one_bundle": 3,
+        "rate": 0.0517,
+        "no_bundle": 55,
+        "other": 0
+      },
+      "distinct_pool_ctrl": {
+        "total": 49,
+        "all_three_one_bundle": 1,
+        "rate": 0.0204,
+        "no_bundle": 30,
+        "other": 18
+      },
+      "diff_pp": 3.13,
+      "odds_ratio": 2.618,
+      "fisher_p": 0.623314
+    },
+    "4": {
+      "main": {
+        "total": 1,
+        "all_three_one_bundle": 0,
+        "rate": 0.0,
+        "no_bundle": 1,
+        "other": 0
+      },
+      "distinct_pool_ctrl": {
+        "total": 51,
+        "all_three_one_bundle": 0,
+        "rate": 0.0,
+        "no_bundle": 29,
+        "other": 22
+      },
+      "diff_pp": 0.0,
+      "odds_ratio": "inf",
+      "fisher_p": 1.0
+    },
+    "span_le_4": {
+      "main": {
+        "total": 1205,
+        "all_three_one_bundle": 753,
+        "rate": 0.6249,
+        "no_bundle": 452,
+        "other": 0
+      },
+      "distinct_pool_ctrl": {
+        "total": 180,
+        "all_three_one_bundle": 57,
+        "rate": 0.3167,
+        "no_bundle": 78,
+        "other": 45
+      },
+      "diff_pp": 30.82,
+      "odds_ratio": 3.595,
+      "fisher_p": 0.0
+    }
+  },
+  "mantel_haenszel_or_span_2_3_4": 0.862
+}

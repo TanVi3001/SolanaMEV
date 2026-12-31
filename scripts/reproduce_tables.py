@@ -217,6 +217,55 @@ def reproduce_tables_x_xi() -> list[str]:
     return lines
 
 
+def reproduce_v5_audits() -> list[str]:
+    r1 = load_json("v5-20261231/rq1_jito_txspan_audit_v5.json")
+    r2b = load_json("v5-20261231/rq2_bam_v5_nonabsorbing_attenuation.json")
+    r2s = load_json("v5-20261231/rq2_simd_exogenous_v5.json")
+    r3 = load_json("v5-20261231/rq3_welfare_jitter_fees_v5.json")
+    r4 = load_json("v5-20261231/rq4_v5_pu_hardplus_ctx_screen.json")
+
+    lines = ["", "## Extended v5 Audits (RQ1-RQ4 TDSC Major Revision)"]
+    s2 = r1["strata_comparison_main_vs_distinct_ctrl"]["2"]
+    lines.append(
+        f"- RQ1 Jito tx_span=2: main {s2['main']['all_three_one_bundle']}/{s2['main']['total']} "
+        f"({100*s2['main']['rate']:.2f}%) vs. ctrl {s2['distinct_pool_ctrl']['all_three_one_bundle']}/{s2['distinct_pool_ctrl']['total']} "
+        f"({100*s2['distinct_pool_ctrl']['rate']:.2f}%, Fisher p={s2['fisher_p']:.3f}); MH OR={r1['mantel_haenszel_or_span_2_3_4']:.3f}."
+    )
+    deb = [x for x in r2b["noise_attenuation_bounds"]["primary_fe_poisson_debiased"] if abs(x["signal_share_rho"] - 0.7074) < 0.01][0]
+    dm = r2b["did_m_swap_weighted"]["did_m"]
+    fs = r2b["secondary_outcomes_with_placebo"]["failed_share"]
+    lines.append(
+        f"- RQ2 BAM v5: debiased (rho=0.7074) {deb['debiased_est_pct']:+.1f}% [{deb['debiased_ci95_lo_pct']:+.1f}, {deb['debiased_ci95_hi_pct']:+.1f}]; "
+        f"non-absorbing DID_M={dm['est']:+.2f} [{dm['ci95'][0]:+.2f}, {dm['ci95'][1]:+.2f}] (p={dm['p']:.3f}); "
+        f"sec. failed_share={fs['est']:+.2f} pp (Holm p={fs['p_holm']:.3f}, placebo_95=[{fs['placebo_95'][0]:+.2f}, {fs['placebo_95'][1]:+.2f}])."
+    )
+    mex = r2s["specs"]["M_exo_cex_only"]
+    lines.append(
+        f"- RQ2 SIMD/Alpenglow M_exo (Binance SOL/USDT): failed={100*mex['failed_share']['linear_step_50ms']['est']:+.2f} pp/50ms "
+        f"(Holm p={mex['failed_share']['linear_step_50ms']['p_holm']:.4f}), priority={100*mex['priority_share']['linear_step_50ms']['est']:+.2f} pp/50ms "
+        f"(Holm p={mex['priority_share']['linear_step_50ms']['p_holm']:.4f}), Alpenglow failed={100*mex['failed_share']['separate_steps']['alpenglow_1064']['est']:+.2f} pp "
+        f"(Holm p={mex['failed_share']['separate_steps']['alpenglow_1064']['p_holm']:.4f}), launch_s0={100*mex['launch_s0']['separate_steps']['alpenglow_1064']['est']:+.2f} pp."
+    )
+    wb = r3["scenarios"]["B"]["core_welfare_and_profit"]
+    wc = r3["scenarios"]["C"]["core_welfare_and_profit"]
+    cs = r3["scenarios"]["B"]["cross_slot_frontrun_400ms"]["CrossSlot_FMAMM_400ms_no_drift_monop"]
+    lines.append(
+        f"- RQ3 Welfare (SOL): Sc.B FM-AMM 400ms {wb['R2_FMAMM_400ms']['net_user_welfare_gain_sol']:+.2f}, Avg+arb {wb['R2_Avg_400ms_arb50']['net_user_welfare_gain_sol']:+.2f}, "
+        f"R4 k8 spam {wb['R4_k8_spam_5k']['net_user_welfare_gain_sol']:+.2f}; Sc.C FM-AMM 400ms {wc['R2_FMAMM_400ms']['net_user_welfare_gain_sol']:+.2f}, "
+        f"R4 k8 spam {wc['R4_k8_spam_5k']['net_user_welfare_gain_sol']:+.2f}; Cross-slot FM-AMM 400ms={cs['victim_red_pct']:.2f}% ({cs['net_user_welfare_gain_sol']:+.2f} SOL)."
+    )
+    hp = r4["hardplus_strict_fee_matched"]["models"]
+    pu = r4["baserate_screening_gbdt_cluster_ctx"]
+    t01 = pu["global_top_pct"]["top_0.01pct"]
+    lines.append(
+        f"- RQ4 v5: hard+ fee_only={100*hp['fee_only_5']['W_hit1']:.1f}%, without_fee={100*hp['without_fee_27']['W_hit1']:.1f}%, "
+        f"gbdt_ctx={100*hp['gbdt_cluster_ctx']['W_hit1']:.1f}%; 8.83M PU screening gbdt_ctx AUROC={pu['auroc']:.3f}, AUPRC={pu['auprc']:.3f}, "
+        f"Top-0.01% nom_prec={100*t01['nominal_precision']:.1f}%, unlabelled otherbot={t01['pu_audit_of_unlabelled_alerts']['confirmed_otherbot_pct_of_unlabelled']:.1f}%, "
+        f"bot_sig={t01['pu_audit_of_unlabelled_alerts']['any_automated_bot_signature_pct_of_unlabelled']:.1f}%."
+    )
+    return lines
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Regenerate SolMEV Tables VI-XI from named locked JSON artifacts.")
     ap.add_argument("--out-md", type=pathlib.Path, default=None, help="Optional path to write Markdown report")
@@ -227,6 +276,7 @@ def main() -> int:
     out += reproduce_table_vii()
     out += reproduce_tables_viii_ix()
     out += reproduce_tables_x_xi()
+    out += reproduce_v5_audits()
     text = "\n".join(out) + "\n"
 
     if args.out_md is not None:

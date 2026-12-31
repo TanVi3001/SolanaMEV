@@ -1,0 +1,217 @@
+{
+  "version": "rq4-v5-pu-hardplus-ctx-screen-20261231",
+  "runtime_s": 1033.7,
+  "total_non_attack_windows": 8829726,
+  "positive_attacker_windows": 2996,
+  "base_prevalence": 0.000339,
+  "hardplus_strict_fee_matched": {
+    "n_sets": 2731,
+    "n_wallets": 327,
+    "mean_set_size": 13.21,
+    "set_averaged_chance": 0.1398,
+    "models": {
+      "fee_only_5": {
+        "n_sets": 2731,
+        "n_wallets": 327,
+        "W_hit1": 0.2561,
+        "W_hit1_ci95": [
+          0.24,
+          0.2736
+        ],
+        "S_hit1": 0.1944,
+        "mean_rank": 5.703,
+        "raw_auprc": 0.1533
+      },
+      "without_fee_27": {
+        "n_sets": 2731,
+        "n_wallets": 327,
+        "W_hit1": 0.4386,
+        "W_hit1_ci95": [
+          0.4018,
+          0.4721
+        ],
+        "S_hit1": 0.4648,
+        "mean_rank": 2.951,
+        "raw_auprc": 0.3991
+      },
+      "gbdt_32": {
+        "n_sets": 2731,
+        "n_wallets": 327,
+        "W_hit1": 0.5049,
+        "W_hit1_ci95": [
+          0.4683,
+          0.5419
+        ],
+        "S_hit1": 0.4951,
+        "mean_rank": 2.676,
+        "raw_auprc": 0.4195
+      },
+      "gbdt_cluster_ctx": {
+        "n_sets": 2731,
+        "n_wallets": 327,
+        "W_hit1": 0.5495,
+        "W_hit1_ci95": [
+          0.5129,
+          0.586
+        ],
+        "S_hit1": 0.5073,
+        "mean_rank": 2.666,
+        "raw_auprc": 0.4329
+      }
+    }
+  },
+  "baserate_screening_gbdt32": {
+    "auprc": 0.1194,
+    "auroc": 0.9521,
+    "auprc_lift_over_base": 351.9,
+    "background_unlabelled_otherbot_pct": 1.6,
+    "background_unlabelled_any_botsig_pct": 16.24,
+    "global_top_pct": {
+      "top_0.01pct": {
+        "alerts": 883,
+        "tp_known_attacker": 344,
+        "fp_unlabelled": 539,
+        "nominal_precision": 0.3896,
+        "recall": 0.1148,
+        "fpr": 6.1e-05,
+        "lift_over_base": 1148.2,
+        "pu_audit_of_unlabelled_alerts": {
+          "unique_unlabelled_wallets": 211,
+          "confirmed_otherbot_roundtrip_windows": 138,
+          "confirmed_otherbot_pct_of_unlabelled": 25.6,
+          "any_automated_bot_signature_windows": 538,
+          "any_automated_bot_signature_pct_of_unlabelled": 99.8,
+          "effective_bot_triage_precision_including_otherbot": 0.5459
+        }
+      },
+      "top_0.05pct": {
+        "alerts": 4415,
+        "tp_known_attacker": 738,
+        "fp_unlabelled": 3677,
+        "nominal_precision": 0.1672,
+        "recall": 0.2463,
+        "fpr": 0.000417,
+        "lift_over_base": 492.6,
+        "pu_audit_of_unlabelled_alerts": {
+          "unique_unlabelled_wallets": 1397,
+          "confirmed_otherbot_roundtrip_windows": 1863,
+          "confirmed_otherbot_pct_of_unlabelled": 50.7,
+          "any_automated_bot_signature_windows": 2766,
+          "any_automated_bot_signature_pct_of_unlabelled": 75.2,
+          "effective_bot_triage_precision_including_otherbot": 0.5891
+        }
+      },
+      "top_0.1pct": {
+        "alerts": 8830,
+        "tp_known_attacker": 919,
+        "fp_unlabelled": 7911,
+        "nominal_precision": 0.1041,
+        "recall": 0.3067,
+        "fpr": 0.000896,
+        "lift_over_base": 306.7,
+        "pu_audit_of_unlabelled_alerts": {
+          "unique_unlabelled_wallets": 3617,
+          "confirmed_otherbot_roundtrip_windows": 3483,
+          "confirmed_otherbot_pct_of_unlabelled": 44.0,
+          "any_automated_bot_signature_windows": 4875,
+          "any_automated_bot_signature_pct_of_unlabelled": 61.6,
+          "effective_bot_triage_precision_including_otherbot": 0.4985
+        }
+      },
+      "top_0.5pct": {
+        "alerts": 44149,
+        "tp_known_attacker": 1550,
+        "fp_unlabelled": 42599,
+        "nominal_precision": 0.0351,
+        "recall": 0.5174,
+        "fpr": 0.004826,
+        "lift_over_base": 103.5,
+        "pu_audit_of_unlabelled_alerts": {
+          "unique_unlabelled_wallets": 25573,
+          "confirmed_otherbot_roundtrip_windows": 8918,
+          "confirmed_otherbot_pct_of_unlabelled": 20.9,
+          "any_automated_bot_signature_windows": 16394,
+          "any_automated_bot_signature_pct_of_unlabelled": 38.5,
+          "effective_bot_triage_precision_including_otherbot": 0.2371
+        }
+      }
+    }
+  },
+  "baserate_screening_gbdt_cluster_ctx": {
+    "auprc": 0.1209,
+    "auroc": 0.9515,
+    "auprc_lift_over_base": 356.5,
+    "background_unlabelled_otherbot_pct": 1.6,
+    "background_unlabelled_any_botsig_pct": 16.24,
+    "global_top_pct": {
+      "top_0.01pct": {
+        "alerts": 883,
+        "tp_known_attacker": 336,
+        "fp_unlabelled": 547,
+        "nominal_precision": 0.3805,
+        "recall": 0.1121,
+        "fpr": 6.2e-05,
+        "lift_over_base": 1121.5,
+        "pu_audit_of_unlabelled_alerts": {
+          "unique_unlabelled_wallets": 223,
+          "confirmed_otherbot_roundtrip_windows": 164,
+          "confirmed_otherbot_pct_of_unlabelled": 30.0,
+          "any_automated_bot_signature_windows": 543,
+          "any_automated_bot_signature_pct_of_unlabelled": 99.3,
+          "effective_bot_triage_precision_including_otherbot": 0.5663
+        }
+      },
+      "top_0.05pct": {
+        "alerts": 4415,
+        "tp_known_attacker": 740,
+        "fp_unlabelled": 3675,
+        "nominal_precision": 0.1676,
+        "recall": 0.247,
+        "fpr": 0.000416,
+        "lift_over_base": 494.0,
+        "pu_audit_of_unlabelled_alerts": {
+          "unique_unlabelled_wallets": 1375,
+          "confirmed_otherbot_roundtrip_windows": 1867,
+          "confirmed_otherbot_pct_of_unlabelled": 50.8,
+          "any_automated_bot_signature_windows": 2739,
+          "any_automated_bot_signature_pct_of_unlabelled": 74.5,
+          "effective_bot_triage_precision_including_otherbot": 0.5905
+        }
+      },
+      "top_0.1pct": {
+        "alerts": 8830,
+        "tp_known_attacker": 931,
+        "fp_unlabelled": 7899,
+        "nominal_precision": 0.1054,
+        "recall": 0.3107,
+        "fpr": 0.000895,
+        "lift_over_base": 310.7,
+        "pu_audit_of_unlabelled_alerts": {
+          "unique_unlabelled_wallets": 3632,
+          "confirmed_otherbot_roundtrip_windows": 3528,
+          "confirmed_otherbot_pct_of_unlabelled": 44.7,
+          "any_automated_bot_signature_windows": 4847,
+          "any_automated_bot_signature_pct_of_unlabelled": 61.4,
+          "effective_bot_triage_precision_including_otherbot": 0.505
+        }
+      },
+      "top_0.5pct": {
+        "alerts": 44149,
+        "tp_known_attacker": 1581,
+        "fp_unlabelled": 42568,
+        "nominal_precision": 0.0358,
+        "recall": 0.5277,
+        "fpr": 0.004823,
+        "lift_over_base": 105.5,
+        "pu_audit_of_unlabelled_alerts": {
+          "unique_unlabelled_wallets": 25410,
+          "confirmed_otherbot_roundtrip_windows": 8980,
+          "confirmed_otherbot_pct_of_unlabelled": 21.1,
+          "any_automated_bot_signature_windows": 16185,
+          "any_automated_bot_signature_pct_of_unlabelled": 38.0,
+          "effective_bot_triage_precision_including_otherbot": 0.2392
+        }
+      }
+    }
+  }
+}

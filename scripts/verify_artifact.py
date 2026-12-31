@@ -40,6 +40,7 @@ APPENDIX_B_SCRIPTS = [
     "validation/hpc_1_rq1_controls_full.py",
     "validation/hpc_5_nonwsol_fee_audit.py",
     "validation/rq1_tier_a_p09_p10_audit.py",
+    "validation/rq1_jito_txspan_audit_v5.py",
     "causal/rq2_confirm_v2_audit.py",
     "causal/rq2_local_sa_fig3_v2.py",
     "causal/rq2_rr_full_horizon_v3.py",
@@ -51,6 +52,8 @@ APPENDIX_B_SCRIPTS = [
     "causal/hpc_4_assump1_migration.py",
     "causal/rq2_bam_migration_tradesize_v4.py",
     "causal/rq2_simd_market_controls_v4.py",
+    "causal/rq2_bam_v5_nonabsorbing_attenuation.py",
+    "causal/rq2_simd_exogenous_v5.py",
     "causal/export_simd_epoch_series.py",
     "replay/m6_replay_v2.py",
     "replay/m6_replay_v2_sensitivity.py",
@@ -58,6 +61,7 @@ APPENDIX_B_SCRIPTS = [
     "replay/m6_replay_v3_joint_audit.py",
     "replay/m6_replay_v3_grid_cu_audit.py",
     "replay/m6_replay_v4_fmamm_200ms.py",
+    "replay/m6_replay_v5_welfare_jitter_fees.py",
     "fingerprint/m5v2_wave3_audit.py",
     "fingerprint/hpc_2_fast_split.py",
     "fingerprint/hpc2_ext_oof_export.py",
@@ -65,6 +69,7 @@ APPENDIX_B_SCRIPTS = [
     "fingerprint/rq4_otherbot_leakfree_v3.py",
     "fingerprint/rq4_part3_gnn_ranker_v4.py",
     "fingerprint/rq4_part3_temporal_baserate_v4.py",
+    "fingerprint/rq4_v5_pu_hardplus_ctx_screen.py",
     "plot_all_final_charts_20261219.py",
 ]
 
@@ -158,7 +163,7 @@ def main() -> int:
         status = "PASS" if fail == 0 else "FAIL"
         print(f"  [{status}] {sub}/SHA256SUMS: {ok} OK, {fail} FAIL")
         total_fail += fail
-    for sub in ["rq3-v2-20261227", "wave2-v2-20261227", "wave3-v2-20261227", "hpc-v2.1-20261227", "v3-20261228", "v4-20261229"]:
+    for sub in ["rq3-v2-20261227", "wave2-v2-20261227", "wave3-v2-20261227", "hpc-v2.1-20261227", "v3-20261228", "v4-20261229", "v5-20261231"]:
         subdir = EVIDENCE_DIR / sub
         ok, fail = verify_manifest(subdir / "SHA256SUMS", subdir)
         status = "PASS" if fail == 0 else "FAIL"

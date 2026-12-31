@@ -1,0 +1,287 @@
+{
+  "version": "rq2-bam-v5-nonabsorbing-attenuation-20261231",
+  "runtime_s": 87.62,
+  "primary_recheck": {
+    "known_bam_turns": 103066,
+    "cases_used": 645,
+    "leaders_used": 216,
+    "est_pct": -8.54,
+    "ci95_pct": [
+      -36.14,
+      30.98
+    ],
+    "p": 0.626
+  },
+  "noise_attenuation_bounds": {
+    "confirmatory_obs_cases": 756.0,
+    "confirmatory_expected_order_noise": 221.2,
+    "order_noise_fraction": 0.2926,
+    "implied_signal_fraction_rho_order": 0.7074,
+    "primary_fe_poisson_debiased": [
+      {
+        "signal_share_rho": 0.5,
+        "debiased_est_pct": -17.1,
+        "debiased_ci95_lo_pct": -72.3,
+        "debiased_ci95_hi_pct": 62.0
+      },
+      {
+        "signal_share_rho": 0.6,
+        "debiased_est_pct": -14.2,
+        "debiased_ci95_lo_pct": -60.2,
+        "debiased_ci95_hi_pct": 51.6
+      },
+      {
+        "signal_share_rho": 0.7074,
+        "debiased_est_pct": -12.1,
+        "debiased_ci95_lo_pct": -51.1,
+        "debiased_ci95_hi_pct": 43.8
+      },
+      {
+        "signal_share_rho": 0.8,
+        "debiased_est_pct": -10.7,
+        "debiased_ci95_lo_pct": -45.2,
+        "debiased_ci95_hi_pct": 38.7
+      },
+      {
+        "signal_share_rho": 1.0,
+        "debiased_est_pct": -8.5,
+        "debiased_ci95_lo_pct": -36.1,
+        "debiased_ci95_hi_pct": 31.0
+      }
+    ],
+    "historical_trillium_fe_poisson_debiased": [
+      {
+        "signal_share_rho": 0.5,
+        "debiased_est_pct": -8.2,
+        "debiased_ci95_lo_pct": -61.9,
+        "debiased_ci95_hi_pct": 66.4
+      },
+      {
+        "signal_share_rho": 0.6,
+        "debiased_est_pct": -6.8,
+        "debiased_ci95_lo_pct": -51.6,
+        "debiased_ci95_hi_pct": 55.3
+      },
+      {
+        "signal_share_rho": 0.7074,
+        "debiased_est_pct": -5.8,
+        "debiased_ci95_lo_pct": -43.7,
+        "debiased_ci95_hi_pct": 46.9
+      },
+      {
+        "signal_share_rho": 0.8,
+        "debiased_est_pct": -5.1,
+        "debiased_ci95_lo_pct": -38.7,
+        "debiased_ci95_hi_pct": 41.5
+      },
+      {
+        "signal_share_rho": 1.0,
+        "debiased_est_pct": -4.1,
+        "debiased_ci95_lo_pct": -30.9,
+        "debiased_ci95_hi_pct": 33.2
+      }
+    ]
+  },
+  "did_m_swap_weighted": {
+    "weighted": true,
+    "n_boot": 999,
+    "n_join_cells": 176,
+    "n_leave_cells": 51,
+    "join_weight_share": 0.8095,
+    "did_m": {
+      "est": 2.9499,
+      "se": 1.3696,
+      "ci95": [
+        0.5963,
+        5.9459
+      ],
+      "p": 0.0313
+    },
+    "did_joiners": {
+      "est": 3.9319,
+      "se": 1.6443,
+      "ci95": [
+        1.1929,
+        7.5549
+      ],
+      "p": 0.0168
+    },
+    "did_leavers": {
+      "est": -1.223,
+      "se": 2.3325,
+      "ci95": [
+        -6.7672,
+        2.0186
+      ],
+      "p": 0.6001
+    },
+    "did_placebo": {
+      "est": 0.2804,
+      "se": 3.629,
+      "ci95": [
+        -4.9193,
+        8.4747
+      ],
+      "p": 0.9384
+    }
+  },
+  "did_m_unweighted": {
+    "weighted": false,
+    "n_boot": 999,
+    "n_join_cells": 176,
+    "n_leave_cells": 51,
+    "join_weight_share": 0.7753,
+    "did_m": {
+      "est": 2.526,
+      "se": 1.6812,
+      "ci95": [
+        -0.7801,
+        5.6746
+      ],
+      "p": 0.133
+    },
+    "did_joiners": {
+      "est": 4.1773,
+      "se": 1.5669,
+      "ci95": [
+        1.4583,
+        7.4168
+      ],
+      "p": 0.0077
+    },
+    "did_leavers": {
+      "est": -3.1724,
+      "se": 5.2064,
+      "ci95": [
+        -15.0808,
+        4.3448
+      ],
+      "p": 0.5423
+    },
+    "did_placebo": {
+      "est": 0.4593,
+      "se": 2.9626,
+      "ci95": [
+        -4.1923,
+        7.0151
+      ],
+      "p": 0.8768
+    }
+  },
+  "disconnect_endogeneity_audit": {
+    "n_post_adoption_cells": 15153,
+    "overall_off_bam_cell_rate": 0.1359,
+    "predictor_log_epoch_swap_density": {
+      "n_cells": 15153,
+      "n_validators": 461,
+      "beta_per_1sd_pp": -3.057,
+      "se_pp": 0.452,
+      "p": 0.0
+    },
+    "predictor_epoch_mev_rate": {
+      "n_cells": 15153,
+      "n_validators": 461,
+      "beta_per_1sd_pp": -0.065,
+      "se_pp": 0.272,
+      "p": 0.8103
+    },
+    "predictor_log_own_swap_density": {
+      "n_cells": 15153,
+      "n_validators": 461,
+      "beta_per_1sd_pp": -2.198,
+      "se_pp": 0.304,
+      "p": 0.0
+    },
+    "predictor_lag_own_mev_rate": {
+      "n_cells": 8122,
+      "n_validators": 367,
+      "beta_per_1sd_pp": 0.839,
+      "se_pp": 0.38,
+      "p": 0.0275
+    },
+    "high_uptime_ge90pct_subsample": {
+      "n_high_uptime_adopters": 371,
+      "primary_fe_poisson": {
+        "est_pct": -14.21,
+        "ci95_pct": [
+          -46.25,
+          36.93
+        ],
+        "p": 0.5207,
+        "cases_used": 572,
+        "leaders_used": 185
+      }
+    }
+  },
+  "uniform_placebo_skewness_diagnosis": {
+    "adopters": {
+      "n_leaders": 475,
+      "median_turns": 37.0,
+      "mean_turns": 108.2,
+      "total_turns": 51416,
+      "total_cases": 328,
+      "share_with_cases_pct": 27.2,
+      "pooled_rate_per_1e5": 1.492
+    },
+    "never_adopters": {
+      "n_leaders": 376,
+      "median_turns": 22.5,
+      "mean_turns": 137.4,
+      "total_turns": 51650,
+      "total_cases": 317,
+      "share_with_cases_pct": 23.1,
+      "pooled_rate_per_1e5": 1.442
+    },
+    "adopter_to_nonadopter_mean_turns_ratio": 0.79
+  },
+  "secondary_outcomes_with_placebo": {
+    "log10_fee": {
+      "unit": "log10_fee",
+      "est": 0.0051,
+      "ci95": [
+        -0.0007,
+        0.0109
+      ],
+      "p_raw": 0.0871,
+      "p_holm": 0.17421,
+      "lead_p": 0.02127,
+      "placebo_95": [
+        -0.0003,
+        0.0049
+      ],
+      "outside_placebo": true
+    },
+    "failed_share": {
+      "unit": "pp",
+      "est": -1.1244,
+      "ci95": [
+        -1.9228,
+        -0.326
+      ],
+      "p_raw": 0.00578,
+      "p_holm": 0.01733,
+      "lead_p": 0.70142,
+      "placebo_95": [
+        -1.1966,
+        -0.5099
+      ],
+      "outside_placebo": false
+    },
+    "launch_s0": {
+      "unit": "pp",
+      "est": -0.2485,
+      "ci95": [
+        -2.3599,
+        1.8629
+      ],
+      "p_raw": 0.81758,
+      "p_holm": 0.81758,
+      "lead_p": 0.24752,
+      "placebo_95": [
+        -2.4075,
+        -0.0674
+      ],
+      "outside_placebo": false
+    }
+  }
+}

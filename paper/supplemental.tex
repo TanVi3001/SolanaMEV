@@ -83,19 +83,19 @@ python3 scripts/plot_paper_figures.py
 The eight core RQ2 scripts (\path{rq2-prereg-20261213/CODE.sha256}) and 26 supplementary scripts (\path{rq-supplement-20261215/CODE.sha256}) were frozen before confirmatory outcomes were inspected and remain 100\% unmodified. Operational deviations and cluster QC completeness logs archived in \path{DEVIATIONS.md} comprise cluster fetch concurrency adjustments, a one-line \path{None}-safe venue sort fix in \path{replay/m6_reconstruct_strict.py}, retaining two zero-fee-reward early clusters (0.1\%) after QC, writing \path{causal/slot_time_fee_launch_analysis.py} post-extraction before inspecting fee/launch outcomes, and omitting the unimplemented off-ledger Jito bundle-share secondary outcome from \path{rq2_bam_secondary.py} (because Old Faithful excludes off-ledger bundle metadata). Artifact scripts (relative to \path{research/solana/}) map to main-paper sections as follows:
 \begin{itemize}
   \item \textbf{Ingestion (Sec.~4.2):} \path{pipeline/run_pilot.py}, \path{pipeline/car_reader.py}, \path{detection/swap_extractor_v2.py}.
-  \item \textbf{RQ1 Detection (Sec.~4.3, 6.2, Tab.~6, Fig.~3):} \path{detection/m3_09_strict_round_trip.py}, \path{validation/evaluate_strict_rule.py}, \path{validation/rq1_controls_v2.py}, \path{validation/hpc_1_rq1_controls_full.py}, \path{validation/hpc_5_nonwsol_fee_audit.py}, \path{validation/rq1_tier_a_p09_p10_audit.py}, \path{jobs/hpc_v3/hpc_v3_rq1.py}, \path{jobs/hpc_v3/hpc_v3_rq1_patch.py}.
-  \item \textbf{RQ2 Causal (Sec.~5.1, 6.3, Tab.~7, Figs.~4, 5):} \path{causal/build_strict_turn_panel.py}, \path{pipeline/bam_status_for_leaders.py}, \path{causal/rq2_confirm_analysis.py}, \path{causal/slot_time_fee_launch_analysis.py}, \path{causal/rq2_confirm_v2_audit.py}, \path{causal/rq2_local_sa_fig3_v2.py}, \path{causal/rq2_rr_full_horizon_v3.py}, \path{causal/rq2_sun_abraham_reg_v3.py}, \path{causal/rq2_simd_v2_audit.py}, \path{causal/rq2_simd_multisig_4steps_v3.py}, \path{causal/rq2_historical_bam_audit.py}, \path{causal/hpc_3_simd_8k_steps.py}, \path{causal/hpc_4_assump1_migration.py}, \path{causal/rq2_bam_migration_tradesize_v4.py}, \path{causal/rq2_simd_market_controls_v4.py}, \path{causal/export_simd_epoch_series.py}.
-  \item \textbf{RQ3 Replay (Sec.~5.2, 6.4, Tab.~8--9, Fig.~6):} \path{replay/m6_reconstruct_strict.py}, \path{replay/m6_strict_r0_r4.py}, \path{replay/m6_replay_v2.py}, \path{replay/m6_replay_v2_sensitivity.py}, \path{replay/m6_replay_v3.py}, \path{replay/m6_replay_v3_joint_audit.py}, \path{replay/m6_replay_v3_grid_cu_audit.py}, \path{replay/m6_replay_v4_fmamm_200ms.py}.
-  \item \textbf{RQ4 Recognition (Sec.~4.4, 6.5, Tab.~10--11):} \path{fingerprint/m5v2_build_windows.py}, \path{fingerprint/m5v2_seq_extract.py}, \path{fingerprint/m5v2_static_f.py}, \path{fingerprint/m5v2_dual_train.py}, \path{fingerprint/m5v2_t2_botneg.py}, \path{fingerprint/m5v2_wave3_audit.py}, \path{fingerprint/hpc_2_fast_split.py}, \path{fingerprint/hpc2_ext_oof_export.py}, \path{fingerprint/rq4_samescale_wallet_ci_audit.py}, \path{fingerprint/rq4_otherbot_leakfree_v3.py}, \path{fingerprint/rq4_part3_gnn_ranker_v4.py}, \path{fingerprint/rq4_part3_temporal_baserate_v4.py}, \path{jobs/hpc_v3/hpc_v3_rq4.py}.
+  \item \textbf{RQ1 Detection (Sec.~4.3, 6.2, Tab.~6, Fig.~3):} \path{detection/m3_09_strict_round_trip.py}, \path{validation/evaluate_strict_rule.py}, \path{validation/rq1_controls_v2.py}, \path{validation/hpc_1_rq1_controls_full.py}, \path{validation/hpc_5_nonwsol_fee_audit.py}, \path{validation/rq1_tier_a_p09_p10_audit.py}, \path{validation/rq1_jito_txspan_audit_v5.py}, \path{jobs/hpc_v3/hpc_v3_rq1.py}, \path{jobs/hpc_v3/hpc_v3_rq1_patch.py}.
+  \item \textbf{RQ2 Causal (Sec.~5.1, 6.3, Tab.~7, Figs.~4, 5):} \path{causal/build_strict_turn_panel.py}, \path{pipeline/bam_status_for_leaders.py}, \path{causal/rq2_confirm_analysis.py}, \path{causal/slot_time_fee_launch_analysis.py}, \path{causal/rq2_confirm_v2_audit.py}, \path{causal/rq2_local_sa_fig3_v2.py}, \path{causal/rq2_rr_full_horizon_v3.py}, \path{causal/rq2_sun_abraham_reg_v3.py}, \path{causal/rq2_simd_v2_audit.py}, \path{causal/rq2_simd_multisig_4steps_v3.py}, \path{causal/rq2_historical_bam_audit.py}, \path{causal/hpc_3_simd_8k_steps.py}, \path{causal/hpc_4_assump1_migration.py}, \path{causal/rq2_bam_migration_tradesize_v4.py}, \path{causal/rq2_simd_market_controls_v4.py}, \path{causal/rq2_bam_v5_nonabsorbing_attenuation.py}, \path{causal/rq2_simd_exogenous_v5.py}, \path{causal/export_simd_epoch_series.py}.
+  \item \textbf{RQ3 Replay (Sec.~5.2, 6.4, Tab.~8--9, Fig.~6):} \path{replay/m6_reconstruct_strict.py}, \path{replay/m6_strict_r0_r4.py}, \path{replay/m6_replay_v2.py}, \path{replay/m6_replay_v2_sensitivity.py}, \path{replay/m6_replay_v3.py}, \path{replay/m6_replay_v3_joint_audit.py}, \path{replay/m6_replay_v3_grid_cu_audit.py}, \path{replay/m6_replay_v4_fmamm_200ms.py}, \path{replay/m6_replay_v5_welfare_jitter_fees.py}.
+  \item \textbf{RQ4 Recognition (Sec.~4.4, 6.5, Tab.~10--11):} \path{fingerprint/m5v2_build_windows.py}, \path{fingerprint/m5v2_seq_extract.py}, \path{fingerprint/m5v2_static_f.py}, \path{fingerprint/m5v2_dual_train.py}, \path{fingerprint/m5v2_t2_botneg.py}, \path{fingerprint/m5v2_wave3_audit.py}, \path{fingerprint/hpc_2_fast_split.py}, \path{fingerprint/hpc2_ext_oof_export.py}, \path{fingerprint/rq4_samescale_wallet_ci_audit.py}, \path{fingerprint/rq4_otherbot_leakfree_v3.py}, \path{fingerprint/rq4_part3_gnn_ranker_v4.py}, \path{fingerprint/rq4_part3_temporal_baserate_v4.py}, \path{fingerprint/rq4_v5_pu_hardplus_ctx_screen.py}, \path{jobs/hpc_v3/hpc_v3_rq4.py}.
   \item \textbf{Verification \& Figures:} \path{scripts/verify_artifact.py}, \path{scripts/reproduce_tables.py}, \path{scripts/plot_paper_figures.py}.
 \end{itemize}
 
 \subsection{Complete RQ4 Feature Inventory and Hyperparameters}
-\textbf{Negative-control matching bins:} Within each 64-slot cluster, swap-activity bins map a wallet's swap count $n > 0$ to $\min(10, \lfloor \log_2 n \rfloor + 1)$ (powers-of-two strata: $1$, $2\text{--}3$, $4\text{--}7$, \dots), defining \texttt{std} matching. Fee-matched \texttt{hard} controls additionally match 0.5-decade median-fee bins $\lfloor 2\,\log_{10}(\text{median fee}) \rfloor$. Non-sandwich \texttt{otherbot} controls draw windows from non-attacker wallets exhibiting non-adjacent or cross-slot round trips (matched by nearest activity bin), while \texttt{highfee} restricts negatives to windows at or above each cluster's 90th-percentile median fee with activity bin $\ge 2$.
+\textbf{Negative-control matching bins:} Within each 64-slot cluster, swap-activity bins map a wallet's swap count $n > 0$ to $\min(10, \lfloor \log_2 n \rfloor + 1)$ (powers-of-two strata: $1$, $2\text{--}3$, $4\text{--}7$, \dots), defining \texttt{std} matching. Fee-matched \texttt{hard} controls additionally match 0.5-decade median-fee bins $\lfloor 2\,\log_{10}(\text{median fee}) \rfloor$. Four-way strict fee-matched \texttt{hard+} controls further match \path{feepayer_is_trader} (binary) and \path{fee_cv} quartiles ($0$, $(0,0.2]$, $(0.2,1.0]$, $>1.0$; 2,731 sets, 327 wallets, mean size 13.21, chance 14.0\%). Non-sandwich \texttt{otherbot} controls draw windows from non-attacker wallets exhibiting non-adjacent or cross-slot round trips (matched by nearest activity bin), while \texttt{highfee} restricts negatives to windows at or above each cluster's 90th-percentile median fee with activity bin $\ge 2$. In \texttt{hard+} and 8.83M PU screening, our 40-feature cluster-context GBDT appends eight cluster-normalized features (within-cluster z-scores/ranks of swap count, log fee, pool count, slot count, top-10 share, and cluster swap/fee summaries) to the 32 window features.
 
 \textbf{32 window features:} fee structure (\path{log_fee_med}, \path{log_fee_max}, \path{fee_cv}, \path{fee_n_distinct}, \path{feepayer_is_trader}); volume and direction (\path{log_sol_amt_med}, \path{log_sol_amt_iqr}, \path{sol_side_share}, \path{buy_share}); slot position and neighbors (\path{log_txidx_med}, \path{log_txidx_min}, \path{top10_share}, \path{prev_other_share}, \path{next_other_share}); activity and cadence (\path{n_swaps}, \path{n_slots}, \path{span_slots}, \path{swaps_per_slot}, \path{dslot_med}, \path{dslot_zero_share}, \path{multileg_share}, \path{n_pools}, \path{n_tokens}, \path{log_pool_busy_med}); and eight DEX-product shares (\path{prod_raydium_{0,3,4,7}}, \path{prod_pumpswap_1}, \path{prod_damm_2}, \path{prod_meteora_5}, \path{prod_orca_6}; the ninth residual share \path{prod_other} is omitted from tabular window features to avoid exact sum-to-one collinearity).
 
-\textbf{34 per-swap sequence features} (up to $L_{\max} = 128$ swaps): \path{buy}, \path{sol_side}, \path{log_sol}, \path{log_fee}, \path{payer_diff}, \path{multileg}, \path{log_legs}, \path{fee_rk_slot}, \path{fee_rk_pool}, \path{fee_rk_range}, \path{txi_rk_slot}, \path{log_txi}, \path{slot_rel}, \path{sp_n}, \path{prev_other}, \path{next_other}, \path{prev_none}, \path{next_none}, \path{slot_n}, \path{pool_busy}, the nine one-hot product indicators \path{prod0}--\path{prod7} and \path{prod_other}, \path{log_dslot}, \path{same_slot_prev}, \path{same_pool_prev}, \path{flip_same_pool}, and \path{w_slot_n}.
+\textbf{34 per-swap sequence features} (up to $n_{\max} = 128$ swaps): \path{buy}, \path{sol_side}, \path{log_sol}, \path{log_fee}, \path{payer_diff}, \path{multileg}, \path{log_legs}, \path{fee_rk_slot}, \path{fee_rk_pool}, \path{fee_rk_range}, \path{txi_rk_slot}, \path{log_txi}, \path{slot_rel}, \path{sp_n}, \path{prev_other}, \path{next_other}, \path{prev_none}, \path{next_none}, \path{slot_n}, \path{pool_busy}, the nine one-hot product indicators \path{prod0}--\path{prod7} and \path{prod_other}, \path{log_dslot}, \path{same_slot_prev}, \path{same_pool_prev}, \path{flip_same_pool}, and \path{w_slot_n}.
 
 \textbf{18 pool-context features} (up to $P_{\max} = 16$ pools): \path{p_busy}, \path{p_traders}, \path{p_fee_med}, \path{p_payer_diff}, \path{p_multileg}, \path{p_w_share}, \path{p_w_n}, \path{p_w_flip}, \path{p_w_fee_rk}, and the nine one-hot product indicators \path{prod0}--\path{prod7} and \path{prod_other}.
 
@@ -120,34 +120,38 @@ Tables~\ref{tab:s1_rq1}--\ref{tab:s4_rq34} consolidate all secondary validation,
 16-slot prefix truncation & 4,546 clusters (32-slot int.) & 0 / 1,226 div.\ (0.00\%) & Retained: 186/323 expl., 942/1,364 early, 98/169 conf.; 4.8\%--16.3\% prior-8-slot swaps\\
 Tier~A unbroken slicing & 39 ranges (20.61M swaps) & 0 / 1,165 div.\ (0.00\%) & 0/298 at shift 0 (2,773 clusters); 0 omitted, 0 spurious across shifts $\{0,8,16,32\}$ (11,096 clusters)\\
 8-bin $\bmod\,64$ uniformity & 39 Tier~A ranges (395 cases) & $\chi^2 = 7.72$, $p = 0.357$ & Boundary bins 1.92 \& 1.72 vs.\ interior 1.52--2.29 / $10^5$; paired $t=-1.27$ ($p=0.210$); shift-32 $p=0.826$\\
-Non-WSOL SOL-fee audit & 102 main + 20 Tier~A cases & 102 / 102 pass (100.0\%) & Non-WSOL share 2.35\%--7.80\%; min profit/fee $3.17\times$, median $267.4\times$; 0 cases dropped\\
-Short-span Jito controls & 180 distinct pools (early) & 57 / 180 (31.7\%) & \texttt{tx\_span}=2: 56/80 (70.0\%); =3: 1/49 (2.0\%); =4: 0/51 (0.0\%); vs.\ 57.3\% main ($p < 10^{-9}$)\\
+Non-WSOL SOL-fee audit & 102 main + 20 priced Tier~A & 102/102 \& 20/20 pass & Non-WSOL share 2.35\%--7.80\%; min profit/fee $3.17\times$, median $267.4\times$; 1 of 21 Tier~A unpriced, 0 dropped\\
+\texttt{tx\_span}-stratified Jito & 1,296 matched main vs.\ 180 ctrl & MH OR $= 0.862$ (paradox) & \texttt{tx\_span}=2: 750/1,146 (65.45\%) main vs.\ 56/80 (70.00\%) ctrl ($p{=}0.465$); =3: 3/58 (5.17\%) vs.\ 1/49 (2.04\%, $p{=}0.623$); =4: 0/1 vs.\ 0/51\\
 Exploratory Jito & 546 clusters (323 main) & 194 / 323 (60.1\%) & 0/108 (0.0\%) same-slot distant; recovers 104/113 length-3 Jito-bundle baseline victims\\
 Victim slippage pressure & 281 expl.\ decoded limits & 90.4\% [83.4, 94.8] & Within 0.5\% of limit (82.6\% within 0.1\%), vs.\ 11.0\% for same-slot non-victim swaps\\
-Stratified human audit & 60 expl.\ holdout cases & $\kappa = 0.71$ [0.57, 0.85] & 50/60 pre-adj.\ agreement (59/60 post-feedback); 20/20 main-class classified as sandwiches\\
-Blinded \texttt{tx\_span}=2 audit & 40 triplets (20 pos, 20 ctrl) & $\kappa = 0.902$ [0.76, 1.00] & 38/40 3-class (\texttt{1}/\texttt{0}/\texttt{?}); binary $\kappa = 0.949$ on 39 decided; 20/20 controls unanimously rejected\\
+Stratified human audit & 60 expl.\ holdout cases & $\kappa = 0.71$ [0.57, 0.85] & 2 independent annotators (50/60 pre-adj., 59/60 post-feedback); 20/20 main-class confirmed\\
+Blinded \texttt{tx\_span}=2 audit & 40 triplets (20 pos, 20 ctrl) & $\kappa = 0.902$ [0.76, 1.00] & 38/40 3-class (\texttt{1}/\texttt{0}/\texttt{?}); binary $\kappa = 0.949$ on 39 decided; 20/20 distinct-pool controls unanimously rejected\\
 Multi-wallet heuristic audit & 546 expl.\ clusters & 644 obs.\ vs.\ 1,334.6 ctrl & Fails order control every span; 53/644 (8.2\%) single Jito bundle; 1.26\% vs.\ 0.93\% slippage\\
-Late-epoch migration & 12k clusters (60.74M swaps) & Sep.\ payer $4.5\times$--$6\times$ & Sep.\ payer 1.08--1.46\% $\to$ 4.66--6.57\%; multi-leg CPI $\to$ 28.69\%; signer-chg 0.00 $\to$ 0.87 / $10^5$\\
+Late-epoch migration & 12k clusters (60.74M swaps) & Sep.\ payer $4.5\times$--$6\times$ & Sep.\ payer 1.08--1.46\% $\to$ 4.66--6.57\%; multi-leg CPI $\to$ 28.69\%; signer-chg 0.0 $\to$ 8.7 / $10^6$\\
 \bottomrule
 \end{tabular*}
 \end{table*}
 
 \begin{table*}[t]
 \centering
-\caption{RQ2 Extended BAM Robustness: Historical Resolution, Offsets, Assumption~1 Balance, Trade-Size, Complementary Patterns, Rambachan--Roth FLCIs, and Saturated Sun--Abraham Regressions}
+\caption{RQ2 Extended BAM Robustness: Attenuation Debiasing, Non-Absorbing $\mathrm{DID}_M$, Disconnect Endogeneity, Secondary Placebos, Historical Resolution, Trade-Size, Rambachan--Roth FLCIs, and Saturated Regressions}
 \label{tab:s2_bam}
 \scriptsize
-\setlength{\tabcolsep}{3.2pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
 \toprule
 \hd{Audit / Estimator} & \hd{Sample / Specification} & \hd{Estimate [95\% CI]} & \hd{Diagnostics / Notes}\\
 \midrule
+Noise-attenuation bound & 756 obs., 221.2 noise ($\rho{=}0.707$) & Primary $-12.1\%$ [$-51.1$, $+43.8$] & Trillium hist.\ debiased $-5.8\%$ [$-43.7$, $+46.9$]; sensitivity $\rho{=}0.5$: [$-72.3, +62.0$], $\rho{=}0.8$: [$-45.2, +38.7$]\\
+Non-absorbing $\mathrm{DID}_M$ & 176 join / 51 leave cells (999 boot) & Swp-wt $+2.95$ [$+0.60$, $+5.95$] & $p = 0.031$ (placebo $+0.28$, $p=0.938$); unweighted $+2.53$ [$-0.78, +5.67$], $p=0.133$; joiners $+3.93$, leavers $-1.22$\\
+Disconnect endogeneity & 15,153 post cells (461 val.) & Net MEV $-0.065$~pp ($p{=}0.810$) & Log epoch swap density $-3.06$~pp/1-SD ($p<0.001$); own density $-2.20$~pp ($p<0.001$); high-uptime ($\ge 90\%$, 371 val.) FE Pois.\ $-14.2\%$ [$-46.3, +36.9$]\\
+Secondary BAM placebos & 3 locked secondary outcomes & Failed $-1.12$~pp ($p_{\mathrm{Holm}}{=}0.017$) & 95\% placebos: $\log_{10}$ fee [$-0.0003, +0.0049$] (lead $p{=}0.021$); Failed [$-1.20, -0.51$]~pp (inside placebo); Launch s0 [$-2.41, -0.07$]~pp\\
 Trillium hist.\ vote-acct & 145 epochs, 750/756 (99.2\%) & $-4.1\%$ [$-30.9$, $+33.2$] & $p = 0.803$; 999-boot [$-34.4, +25.4$]; 4-lead $p = 0.592$; 97.79\% PDA match (79,090 turns); $-3.7\%$ id-FE\\
 Per-turn vs.\ per-swap & 103,066 known-BAM turns & $-9.9\%$ [$-36.4$, $+27.8$] & $p = 0.559$ (per-turn) vs.\ $-8.5\%$ (per-swap); no-leader-FE $+0.35\%$; 467/475 (98.3\%) switch off-BAM\\
-Stake-quintile placebo & 5 strata, 999 draws & Med.\ $-1.4\%$ [$-38.5$, $+55.0$] & Centered at 0 (share as extreme 0.704) vs.\ uniform placebo skew [$-42.7\%, +1.7\%$]\\
+Stake-quintile placebo & 5 strata, 999 draws & Med.\ $-1.4\%$ [$-38.5$, $+55.0$] & Centered at 0 (share 0.704); uniform skew [$-42.7\%, +1.7\%$] driven by adopter/non-adopter turn ratio 0.79 (108.2 vs.\ 137.4)\\
 Assump.~1 flow balance & 79,071 post-BAM turns (729 ldrs) & Total $\beta = -2.14$ ($p = 0.733$) & Retail $p=0.943$, bot $p=0.143$, pools $p=0.984$, HHI $p=0.200$, UTC $\chi^2=3.35$ ($p=0.646$); log SOL $+0.064$ ($p<0.001$)\\
 Trade-size controls & 103,045 matched turns (645 cases) & Linear $-12.7\%$ [$-39.2$, $+25.4$] & $p = 0.463$; quad.\ $-12.9\%$ ($p=0.453$); full covs.\ $-13.4\%$ ($p=0.434$); quartiles $-11.5\%$ ($p=0.502$); Q1--Q4 all $p \ge 0.148$\\
-Late-epoch signer/split & 10k clusters (3,358 known-BAM) & Comb.\ $+13.9\%$ [$-5.4$, $+37.1$] & $p = 0.170$ (CS-DiD $-0.13$ [$-1.23, +0.99$]); shared-payer $0.83\times$ ($+138.2\%$), 2-slot $1.04\times$ ($+9.5\%$), both FAIL gate\\
+Late-epoch signer/split & 10k clusters (3,358 known-BAM) & Comb.\ $+13.9\%$ [$-5.4$, $+37.1$] & Descriptive only: shared-payer $0.83\times$ ($+138.2\%$), 2-slot $1.04\times$ ($+9.5\%$), both sit at order-control noise floor\\
 Rambachan--Roth $[0, 23]$ & Joint 999-boot cov., equal wt. & Est.\ $+0.150$ (SE 0.408) & $\bar{M}=0.5$: [$-0.82, +1.12$]; $\bar{M}=1.0$: [$-1.10, +1.40$]; $\bar{M}=1.5$: [$-1.39, +1.69$]; $\bar{M}=2.0$: [$-1.69, +1.98$]; joint-boot [$-4.54, +4.80$]\\
 Rambachan--Roth $[0, 125]$ & Full horizon, CS swap wt. & Est.\ $-0.216$ (SE 0.394) & $\bar{M}=0.5$: [$-1.94, +1.50$]; $\bar{M}=1.0$: [$-3.01, +2.58$]; $\bar{M}=1.5$: [$-4.08, +3.65$]; $\bar{M}=2.0$: [$-5.15, +4.72$]; $g{-}1$ $\bar{M}=1$: [$-8.11, +8.86$]\\
 Saturated Sun--Abraham & 34,530 val.$\times$epoch cells (499 boot) & OLS $-0.36$ [$-1.30$, $+0.49$] & $p = 0.404$ (share-wt.\ $-0.28$, $p=0.458$); WLS $-0.47$ [$-1.08, +0.12$], $p=0.131$; balanced 54-cohort CS $+0.28$\\
@@ -157,51 +161,51 @@ Saturated Sun--Abraham & 34,530 val.$\times$epoch cells (499 boot) & OLS $-0.36$
 
 \begin{table*}[t]
 \centering
-\caption{RQ2 Extended SIMD-0525 and Alpenglow Audits: Separate Steps, M1/M2 Market-Regime Controls, HAC/Local Windows, and 14-Epoch / 3,605-Block Multi-Signature Bias}
+\caption{RQ2 Extended SIMD-0525 and Alpenglow Audits: Strictly Exogenous Binance CEX Controls ($\mathrm{M_{exo}}$), On-Chain Mediator Controls (M1/M2), HAC/Local Windows, and 14-Epoch Multi-Signature Bias}
 \label{tab:s3_simd}
 \scriptsize
-\setlength{\tabcolsep}{3.2pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
 \toprule
 \hd{Audit / Specification} & \hd{Outcome} & \hd{Estimate [95\% CI]} & \hd{Inference / Details}\\
 \midrule
+Exogenous $\mathrm{M_{exo}}$ (CEX) & Failed share (pp/50~ms) & $-6.57$ [$-8.66$, $-4.48$] & Holm $p < 0.0001$; steps $-8.15, -9.35, -5.15, +0.18$~pp (Wald $p{=}0.0002$); zero on-chain mediators; CEX vol corr.\ $0.166$\\
+Exogenous $\mathrm{M_{exo}}$ (CEX) & Priority share (pp/50~ms) & $-1.13$ [$-1.69$, $-0.57$] & Holm $p = 0.00044$ (unadj.\ $p{=}0.00012$); steps $-0.39, -2.31, +0.51, -1.26$~pp; $\log_{10}$ fee $-0.023$ (Holm $p{=}0.0012$)\\
+Exogenous $\mathrm{M_{exo}}$ (Alp.) & Failed / Launch s0 / 1s & $+5.34$ / $-5.51$ / $-4.72$~pp & Separate-step Alpenglow: Failed Holm $p{=}0.0104$ [$+1.91, +8.78$]; Launch s0 Holm $p{=}0.0070$; Launch 1s Holm $p{=}0.0144$\\
 Baseline separate steps & Failed share (pp) & $-5.82, -9.69, -3.72, -1.23$ & e1020/e1024 Holm $p \le 0.0001$; e1037 $p=0.230$, e1053 $p=0.463$; equal-steps Wald $p = 0.00054$; Alp.\ $+5.14$ ($p=0.019$)\\
 Baseline separate steps & Priority share (pp) & $-0.52, -2.08, +0.79, -1.75$ & e1024/e1053 Holm $p = 0.0005$; e1020/e1037 n.s.; equal-steps Wald $p = 0.00139$; Alp.\ $-0.12$ (n.s.)\\
-M1/M2 market controls & Failed share (pp/50~ms) & M2 $-3.91$ [$-5.76$, $-2.06$] & Holm $p = 0.00025$ (M1 $-3.65$, $p = 0.00065$); M2 steps $-4.32, -3.02, -4.38, -2.96$ (Wald $p = 0.926$, uniform)\\
-M1/M2 market controls & Priority share (pp/50~ms) & M2 $-0.18$ [$-0.76$, $+0.40$] & unadj.\ $p = 0.536$, Holm $p = 1.000$ (M1 $-0.28$, $p = 0.360$); M2 steps $-0.55, -0.70, +1.07, -0.94$, all Holm $p \ge 0.19$ (attenuates to null)\\
-M2 Alpenglow controls & Launch s0 / 1s / Failed & $-5.53$ / $-6.32$ / $+7.00$~pp & All Holm $p \le 0.0076$ under M2 separate steps; confirms launch drops persist beyond DEX volume/volatility\\
-Newey--West HAC (lags 0--12) & Failed / Priority (pp) & $-7.25$ / $-0.96$ & Failed all $p \le 0.00002$; Priority all $p \le 0.046$ (lag-6 $p = 0.033$)\\
-Calendar HAC \& Block Boot. & Failed / Priority (pp) & Cal.\ $-7.60$ / $-1.34$ & Cal.\ $p = 0.0001$ / $0.012$; length-5 moving-block boot [$-11.74, -3.84$] / [$-2.15, -0.08$]\\
-Local transition windows & $\pm 3$ and $\pm 5$ epochs & Failed $-2.02$ / $-2.31$~pp & Priority $-0.16$ / $-0.64$~pp (smaller same-sign averages around boundaries)\\
-Multi-sig bias (3,605 blks) & 14 epochs (1.30M non-vote) & $+1.12$ / $+0.93$ / $+0.34$~pp & All non-vote ($+1.12$, 6.93\% multi-sig, 1.120 sigs/tx), compact DEX ($+0.93$), DEX+launchpad registry ($+0.34$)\\
-Multi-sig boundary shifts & 4 SIMD steps + Alp. & DEX+launchpad mean $-0.141$~pp & Steps: $-0.267, -0.109, -0.386, +0.200$~pp (Alp.\ $-0.305$); compact DEX mean $+0.378$~pp (opposite sign to $-0.92$)\\
+M1/M2 mediator controls & Failed / Priority (pp/50~ms) & M2 $-3.91$ / $-0.18$ & Failed Holm $p = 0.00025$ (Wald $p{=}0.926$); Priority attenuates to null ($p{=}0.536$) due to on-chain swap density mediator\\
+M2 Alpenglow controls & Launch s0 / 1s / Failed & $-5.53$ / $-6.32$ / $+7.00$~pp & All Holm $p \le 0.0076$ under M2 separate steps; confirms both launch drop and failed-tx surge across specs\\
+Newey--West HAC (lags 0--12) & Epoch-collapsed (121 ep.) & Failed $-7.25$ / Pri.\ $-0.96$ & Epoch-level WLS (vs.\ cluster-level $-7.01/-0.92$ with UTC FEs): Failed all $p \le 0.00002$; Priority all $p \le 0.046$\\
+Calendar HAC \& Block Boot. & Failed / Priority (pp) & Cal.\ $-7.60$ / $-1.34$ & Cal.\ $p = 0.0001$ / $0.012$; length-5 moving-block boot [$-11.74, -3.84$] / [$-2.15, -0.08$]; $\pm 3/\pm 5$ local $-2.02/-2.31$\\
+Multi-sig bias (3,605 blks) & 14 epochs (1.30M non-vote) & $+1.12$ / $+0.93$ / $+0.34$~pp & All non-vote ($+1.12$, 6.93\% multi-sig), compact DEX ($+0.93$, step shift $+0.38$), DEX+launchpad ($+0.34$, shift $-0.14$)\\
 \bottomrule
 \end{tabular*}
 \end{table*}
 
 \begin{table*}[t]
 \centering
-\caption{RQ3 Extended Counterfactual Replay Stress Tests and RQ4 Deep Recognition, Drift, and Base-Rate Screening Audits}
+\caption{RQ3 Extended Counterfactual Replay Stress Tests (Net Welfare, Local Fee Market, Arrival Jitter, Cross-Slot) and RQ4 Deep Recognition (\texttt{hard+}, PU Learning Audit, Drift) Audits}
 \label{tab:s4_rq34}
 \scriptsize
-\setlength{\tabcolsep}{3.1pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
 \toprule
 \hd{RQ / Audit Component} & \hd{Scope / Setting} & \hd{Key Result} & \hd{Detailed Breakdown / Stability}\\
 \midrule
-RQ3: FM-AMM vs.\ Avg-FBA & 1,265 Sc.B / 1,230 Sc.C & $+61.2$ to $+73.9$~pp & FM-AMM 92.0/93.1/94.5/100.0\% (50--400~ms); Avg-FBA+50\% arb 99.96\% (0.07~SOL); 100\% arb 100.0\%\\
-RQ3: 200-ms sub-slot coupling & 1,265 cases (R0 170.34~SOL) & R1 28.6\% / R4 $k{=}8$ 27.8\% & Down from 36.4\% / 35.4\% (fail 13.49\% / 13.57\%); 200-ms full-slot FM-AMM retains 100.0\% (50-ms 92.6\%)\\
-RQ3: Failure decomposition & $\alpha{=}0 \to$ single $\to$ spam & R1 9.85\% $\to$ 12.90\% (Sc.B) & Sc.C explicit: R1 7.11\% $\to$ 14.60\%, R4 6.96\% $\to$ 14.55\%, Avg 400 5.02\% $\to$ 9.44\%, FM-AMM 8.17\% ($+0.00$~pp spam)\\
-RQ3: Paired spam CIs & Sc.B / Sc.C attacker boot. & All straddle 0 & Sc.B $\mathrm{R2}_{400}-\mathrm{R1}_{\mathrm{sp}}$ $+0.48$ [$-9.48, +10.46$], $-\mathrm{R4}_{8s}$ $+5.11$ [$-1.61, +12.28$], $-\mathrm{R4}_{8d}$ $+3.02$ [$-5.28, +11.48$]\\
-RQ3: Slot-$t{+}1$ \& $\pm 2\%$ drift & 637 cont.\ cases / R2 400~ms & Cont.\ 38.4\%--42.2\% & $-2\%$ drift: 77.3\% raw / 77.2\% comm.; $+2\%$ drift: 75.9\% raw but 34.7\% comm.\ (1,050 victim failures)\\
-RQ3: Hindsight, grid \& CU & Chron.\ split 632/633; 101-pt; 12M CU & Split $<1$~pp; grid $\le 2.25$~pp & 101-pt $[0,16]$: R0 $+4.05\%$; 12M-CU (100k--300k/swap): R1 spam 38.3\%--41.3\%, R4 $k{=}8$ 34.8\%--37.9\%\\
-RQ3: Joint, CLMM \& router & 56 pairs; 2 CLMM; 556 router & Joint $\le 2.4$~pp; CLMM $<0.2$~pp & Joint 1,190 pairs: R1 sp 36.5\%, R2 400 40.2\%, R4 33.0\%; non-router 1,081 cases: 37.1\% / 37.6\% / 31.9\%\\
+RQ3: Net user welfare (SOL) & 1,265 Sc.B / 1,230 Sc.C & FM-AMM $+164.5$ / $+160.1$ & Ord.\ slip $+8.50$/$+6.03$~SOL; Avg+arb $+189.9$/$+182.1$ ($-16.95$/$-16.04$ improvement); R1 sp $+39.1$/$+1.7$; R4 $k{=}8$ sp $+24.6$/$-17.2$~SOL\\
+RQ3: Local fee-market sweep & 5k / 50k / 500k / 5M lamp. & R1 $36.4 \to 53.8\%$ & R1 median $m$: $32{\to}32{\to}16{\to}4$ (p90 $64{\to}16$); R4 $k{=}8$: $35.5{\to}36.0{\to}38.8{\to}53.0\%$ (median $m$: $32{\to}32{\to}16{\to}2$, p90 $128{\to}16$)\\
+RQ3: Arrival-time jitter & Gauss $\sigma{\in}\{25,50,100\}$, Unif. & FM-AMM 91.4\%--94.9\% & Under independent $\mathrm{Uniform}(0,400\text{ ms})$: FM-AMM 50/200~ms retain 91.4\%/94.9\% ($+77.1$/$+126.1$~SOL net welfare); Avg 16.6\%/29.3\%\\
+RQ3: Cross-slot ($t{\pm}1$) 400~ms & 0\% to $-2\%$ drift / 50\% arb & FM-AMM 90.1\%--96.5\% & Zero-drift monop.: FM-AMM 90.14\% ($+141.4$~SOL, $\Pi{=}13.6$) vs.\ Avg 22.61\% ($+22.5$~SOL); $-2\%$ drift 94.6\%; 50\% arb 96.5\%\\
+RQ3: 200-ms sub-slot coupling & 1,265 cases (R0 170.34~SOL) & R1 28.6\% / R4 $k{=}8$ 27.8\% & Sub-slot split truncates cross-half victims ($173.02{\to}170.34$~SOL); from v4 full-slot seed 36.4\%/35.4\% (12.88--12.90\% fail vs.\ 13.07\% Tab.~8 seed); 200-ms FM-AMM 100.0\%\\
+RQ3: Failure decomposition & $\alpha{=}0 \to$ single $\to$ spam & R1 9.85\% $\to$ 12.90\% (v4) & Sc.C explicit: R1 7.11\% $\to$ 14.60\%, R4 6.96\% $\to$ 14.55\%, Avg 400 5.02\% $\to$ 9.44\%, FM-AMM 8.17\% ($+0.00$~pp attacker-induced)\\
+RQ3: Slot-$t{+}1$, grid, CU, joint & 637 cont.; 101-pt; 12M CU; 56 pairs & All rankings preserved & Slot-$t{+}1$ Avg 38.4--42.2\%; 101-pt $\le 2.25$~pp; 12M-CU R1 38.3--41.3\%, R4 34.8--37.9\%; joint $\le 2.4$~pp; CLMM $<0.2$~pp\\
 \midrule
+RQ4: \texttt{hard+} 4-way fee ctrl & 2,731 sets, 327 wal. (ch.\ 14.0\%) & \texttt{gbdt\_ctx} 54.9\% W@1 & \texttt{fee\_only\_5} drops to 25.6\% (S@1 19.4\%, AUPRC 0.153); \texttt{without\_fee\_27} 43.9\% (0.399); \texttt{gbdt\_32} 50.5\%; \texttt{gbdt\_ctx} 54.9\% [51.3, 58.6] (0.433)\\
+RQ4: PU audit (8.83M triage) & \texttt{gbdt\_ctx} (40) vs.\ \texttt{gbdt\_32} & 0.952 AUROC / 0.121 AUPRC & Top-0.01\% (883 alerts): 38.0\% nom.\ prec., 11.2\% rec.; 547 unlabelled: 30.0\% confirmed \texttt{otherbot} ($18.8\times$ bg 1.60\%), 99.3\% bot sig.\ (bg 16.24\%), eff.\ prec.\ 56.6\% (Top-0.05\%: 59.1\%, 50.8\% \texttt{otherbot})\\
 RQ4: True GNN \& logit fusion & 2,314 cl., 330 unseen wal. & GNN \texttt{hard} $+1.58$~pp ($p{=}0.004$) & 97.7\%/94.8\% shared-pool sets; within-set softmax AUPRC GBDT+context 0.825/0.717; Logit Ens.\ beats GNN ($p \le 0.008$)\\
-RQ4: 20-test Holm \& ties & 5 metrics $\times$ 4 comparators & Holm $p \le 0.028$ vs.\ ext. & Ties: 0.14\%/0.22\% vs.\ 16.18\% Zheng GBDT; neg.\ reuse 0.56\% (59,384 unique); in-fold z-score identical ($\le 0.1$~pp)\\
-RQ4: Flip-masked \texttt{otherbot} & 2,996 sets, 330 wallets & 83.0\% W-hit@1 ($-0.2$~pp) & Zero \texttt{flip\_same\_pool} leakage (31.98\% vs.\ 31.92\%); \texttt{highfee} in-fold 98.9\% / 91.6\% / 0.929 AUPRC\\
-RQ4: Temporal split & 741--849 $\to$ 850--919 & GBDT+context 70.5\% / 59.2\% S@1 & vs.\ Hybrid 64.2\% / 46.0\%; 6 unseen future wallets (209 sets) drop to 14.4\%--27.8\% S-hit@1 (3--4$\times$ chance)\\
-RQ4: Base-rate screening & 8.83M windows (1:2,947) & 0.952 AUROC / 0.119 AUPRC & Bg-prior GBDT (32 feat.): 37.9\% Top-0.01\% prec.\ ($1{,}118\times$ lift, FPR 0.0062\%); 36.1\% prec.\ at 0.01\% FPR; 62.6\% R@50\\
+RQ4: 20-test Holm, ties \& flip & 5 metrics $\times$ 4 comparators & Holm $p \le 0.028$ vs.\ ext. & Ties: 0.14\%/0.22\% vs.\ 16.18\% Zheng GBDT; neg.\ reuse 0.56\%; flip-masked \texttt{otherbot} 83.0\% ($-0.2$~pp); in-fold z-score $\le 0.1$~pp\\
+RQ4: Temporal split & 741--849 $\to$ 850--919 & GBDT+ctx 70.5\% / 59.2\% S@1 & vs.\ Hybrid 64.2\% / 46.0\%; 6 newly emerging unseen wallets (209 sets) drop to 14.4\%--27.8\% S-hit@1 ($3\times$--$4\times$ chance)\\
 \bottomrule
 \end{tabular*}
 \end{table*}

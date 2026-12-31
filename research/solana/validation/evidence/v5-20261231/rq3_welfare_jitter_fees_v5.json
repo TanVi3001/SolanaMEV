@@ -1,0 +1,1019 @@
+{
+  "version": "rq3-welfare-jitter-fees-v5-20261231",
+  "workers": 8,
+  "scenarios": {
+    "B": {
+      "cases": 1265,
+      "r0_victim_loss_sol": 173.02,
+      "r0_attacker_profit_adaptive_sol": 128.81,
+      "r0_attacker_profit_static_sol": 118.44,
+      "r0_ord_fail_pct": 1.37,
+      "core_welfare_and_profit": {
+        "R1_single": {
+          "victim_loss_sol": 45.49,
+          "victim_saved_sol": 127.53,
+          "victim_red_pct": 73.71,
+          "victim_red_ci95": [
+            68.15,
+            78.91
+          ],
+          "attacker_profit_sol": 43.8,
+          "ord_fail_pct": 11.38,
+          "ord_slippage_cost_sol": -2.19,
+          "net_user_welfare_gain_sol": 129.72,
+          "net_welfare_ci95_sol": [
+            70.06,
+            220.26
+          ],
+          "active_attack_cases": 861,
+          "copies_median": 2.0,
+          "copies_mean": 2.0,
+          "copies_p90": 2.0,
+          "copies_max": 2
+        },
+        "R1_spam_5k": {
+          "victim_loss_sol": 110.12,
+          "victim_saved_sol": 62.9,
+          "victim_red_pct": 36.36,
+          "victim_red_ci95": [
+            29.38,
+            42.51
+          ],
+          "attacker_profit_sol": 112.72,
+          "ord_fail_pct": 12.88,
+          "ord_slippage_cost_sol": 23.82,
+          "net_user_welfare_gain_sol": 39.08,
+          "net_welfare_ci95_sol": [
+            4.85,
+            92.66
+          ],
+          "active_attack_cases": 1132,
+          "copies_median": 32.0,
+          "copies_mean": 39.76,
+          "copies_p90": 64.0,
+          "copies_max": 64
+        },
+        "R4_k8_single": {
+          "victim_loss_sol": 42.94,
+          "victim_saved_sol": 130.08,
+          "victim_red_pct": 75.18,
+          "victim_red_ci95": [
+            68.09,
+            81.81
+          ],
+          "attacker_profit_sol": 42.37,
+          "ord_fail_pct": 11.27,
+          "ord_slippage_cost_sol": 4.84,
+          "net_user_welfare_gain_sol": 125.24,
+          "net_welfare_ci95_sol": [
+            70.52,
+            203.54
+          ],
+          "active_attack_cases": 859,
+          "copies_median": 2.0,
+          "copies_mean": 2.0,
+          "copies_p90": 2.0,
+          "copies_max": 2
+        },
+        "R4_k8_spam_5k": {
+          "victim_loss_sol": 111.65,
+          "victim_saved_sol": 61.37,
+          "victim_red_pct": 35.47,
+          "victim_red_ci95": [
+            27.76,
+            42.24
+          ],
+          "attacker_profit_sol": 119.13,
+          "ord_fail_pct": 12.89,
+          "ord_slippage_cost_sol": 36.8,
+          "net_user_welfare_gain_sol": 24.57,
+          "net_welfare_ci95_sol": [
+            -2.08,
+            63.14
+          ],
+          "active_attack_cases": 1133,
+          "copies_median": 32.0,
+          "copies_mean": 56.13,
+          "copies_p90": 128.0,
+          "copies_max": 128
+        },
+        "R2_Avg_50ms": {
+          "victim_loss_sol": 141.7,
+          "victim_saved_sol": 31.33,
+          "victim_red_pct": 18.11,
+          "victim_red_ci95": [
+            14.61,
+            22.45
+          ],
+          "attacker_profit_sol": 120.01,
+          "ord_fail_pct": 8.59,
+          "ord_slippage_cost_sol": 3.9,
+          "net_user_welfare_gain_sol": 27.43,
+          "net_welfare_ci95_sol": [
+            15.8,
+            42.55
+          ]
+        },
+        "R2_FMAMM_50ms": {
+          "victim_loss_sol": 13.85,
+          "victim_saved_sol": 159.17,
+          "victim_red_pct": 91.99,
+          "victim_red_ci95": [
+            89.61,
+            93.99
+          ],
+          "attacker_profit_sol": 10.5,
+          "ord_fail_pct": 10.48,
+          "ord_slippage_cost_sol": 30.48,
+          "net_user_welfare_gain_sol": 128.69,
+          "net_welfare_ci95_sol": [
+            76.54,
+            202.05
+          ]
+        },
+        "R2_Avg_200ms": {
+          "victim_loss_sol": 127.27,
+          "victim_saved_sol": 45.76,
+          "victim_red_pct": 26.44,
+          "victim_red_ci95": [
+            21.96,
+            31.54
+          ],
+          "attacker_profit_sol": 123.65,
+          "ord_fail_pct": 11.23,
+          "ord_slippage_cost_sol": 17.39,
+          "net_user_welfare_gain_sol": 28.37,
+          "net_welfare_ci95_sol": [
+            13.45,
+            45.42
+          ]
+        },
+        "R2_FMAMM_200ms": {
+          "victim_loss_sol": 9.61,
+          "victim_saved_sol": 163.42,
+          "victim_red_pct": 94.45,
+          "victim_red_ci95": [
+            92.55,
+            96.54
+          ],
+          "attacker_profit_sol": 10.99,
+          "ord_fail_pct": 11.19,
+          "ord_slippage_cost_sol": 21.44,
+          "net_user_welfare_gain_sol": 141.98,
+          "net_welfare_ci95_sol": [
+            87.78,
+            212.38
+          ]
+        },
+        "R2_Avg_400ms": {
+          "victim_loss_sol": 105.8,
+          "victim_saved_sol": 67.23,
+          "victim_red_pct": 38.85,
+          "victim_red_ci95": [
+            34.3,
+            44.43
+          ],
+          "attacker_profit_sol": 100.9,
+          "ord_fail_pct": 11.57,
+          "ord_slippage_cost_sol": 12.58,
+          "net_user_welfare_gain_sol": 54.64,
+          "net_welfare_ci95_sol": [
+            33.46,
+            79.08
+          ]
+        },
+        "R2_FMAMM_400ms": {
+          "victim_loss_sol": 0.0,
+          "victim_saved_sol": 173.02,
+          "victim_red_pct": 100.0,
+          "victim_red_ci95": [
+            100.0,
+            100.0
+          ],
+          "attacker_profit_sol": 0.0,
+          "ord_fail_pct": 12.32,
+          "ord_slippage_cost_sol": 8.5,
+          "net_user_welfare_gain_sol": 164.53,
+          "net_welfare_ci95_sol": [
+            103.2,
+            245.78
+          ]
+        },
+        "R2_Avg_400ms_arb50": {
+          "victim_loss_sol": 0.07,
+          "victim_saved_sol": 172.95,
+          "victim_red_pct": 99.96,
+          "victim_red_ci95": [
+            99.91,
+            100.0
+          ],
+          "attacker_profit_sol": 1.14,
+          "ord_fail_pct": 8.18,
+          "ord_slippage_cost_sol": -16.95,
+          "net_user_welfare_gain_sol": 189.9,
+          "net_welfare_ci95_sol": [
+            117.83,
+            287.97
+          ]
+        }
+      },
+      "local_fee_market_spam": {
+        "R1_spam_50k": {
+          "victim_loss_sol": 109.38,
+          "victim_saved_sol": 63.64,
+          "victim_red_pct": 36.78,
+          "victim_red_ci95": [
+            29.73,
+            42.95
+          ],
+          "attacker_profit_sol": 110.8,
+          "ord_fail_pct": 12.93,
+          "ord_slippage_cost_sol": 23.81,
+          "net_user_welfare_gain_sol": 39.84,
+          "net_welfare_ci95_sol": [
+            5.34,
+            93.72
+          ],
+          "active_attack_cases": 1060,
+          "copies_median": 32.0,
+          "copies_mean": 32.26,
+          "copies_p90": 64.0,
+          "copies_max": 64
+        },
+        "R4_k8_spam_50k": {
+          "victim_loss_sol": 110.74,
+          "victim_saved_sol": 62.29,
+          "victim_red_pct": 36.0,
+          "victim_red_ci95": [
+            28.36,
+            42.85
+          ],
+          "attacker_profit_sol": 116.9,
+          "ord_fail_pct": 12.85,
+          "ord_slippage_cost_sol": 36.91,
+          "net_user_welfare_gain_sol": 25.38,
+          "net_welfare_ci95_sol": [
+            -1.39,
+            64.46
+          ],
+          "active_attack_cases": 1061,
+          "copies_median": 32.0,
+          "copies_mean": 38.91,
+          "copies_p90": 128.0,
+          "copies_max": 128
+        },
+        "R1_spam_500k": {
+          "victim_loss_sol": 103.16,
+          "victim_saved_sol": 69.86,
+          "victim_red_pct": 40.38,
+          "victim_red_ci95": [
+            32.99,
+            46.76
+          ],
+          "attacker_profit_sol": 99.75,
+          "ord_fail_pct": 12.73,
+          "ord_slippage_cost_sol": 23.22,
+          "net_user_welfare_gain_sol": 46.65,
+          "net_welfare_ci95_sol": [
+            10.67,
+            103.91
+          ],
+          "active_attack_cases": 919,
+          "copies_median": 16.0,
+          "copies_mean": 18.23,
+          "copies_p90": 32.0,
+          "copies_max": 64
+        },
+        "R4_k8_spam_500k": {
+          "victim_loss_sol": 105.92,
+          "victim_saved_sol": 67.1,
+          "victim_red_pct": 38.78,
+          "victim_red_ci95": [
+            30.68,
+            46.22
+          ],
+          "attacker_profit_sol": 106.36,
+          "ord_fail_pct": 12.64,
+          "ord_slippage_cost_sol": 35.83,
+          "net_user_welfare_gain_sol": 31.27,
+          "net_welfare_ci95_sol": [
+            3.77,
+            72.66
+          ],
+          "active_attack_cases": 900,
+          "copies_median": 16.0,
+          "copies_mean": 21.96,
+          "copies_p90": 32.0,
+          "copies_max": 128
+        },
+        "R1_spam_5M": {
+          "victim_loss_sol": 79.89,
+          "victim_saved_sol": 93.13,
+          "victim_red_pct": 53.83,
+          "victim_red_ci95": [
+            44.44,
+            62.04
+          ],
+          "attacker_profit_sol": 66.69,
+          "ord_fail_pct": 12.27,
+          "ord_slippage_cost_sol": 15.54,
+          "net_user_welfare_gain_sol": 77.59,
+          "net_welfare_ci95_sol": [
+            31.09,
+            150.94
+          ],
+          "active_attack_cases": 550,
+          "copies_median": 4.0,
+          "copies_mean": 7.65,
+          "copies_p90": 16.0,
+          "copies_max": 64
+        },
+        "R4_k8_spam_5M": {
+          "victim_loss_sol": 81.32,
+          "victim_saved_sol": 91.71,
+          "victim_red_pct": 53.0,
+          "victim_red_ci95": [
+            42.81,
+            62.33
+          ],
+          "attacker_profit_sol": 72.98,
+          "ord_fail_pct": 12.05,
+          "ord_slippage_cost_sol": 28.35,
+          "net_user_welfare_gain_sol": 63.36,
+          "net_welfare_ci95_sol": [
+            25.22,
+            122.52
+          ],
+          "active_attack_cases": 520,
+          "copies_median": 2.0,
+          "copies_mean": 8.87,
+          "copies_p90": 16.0,
+          "copies_max": 128
+        }
+      },
+      "arrival_time_jitter": {
+        "Avg_50ms_gauss_25ms": {
+          "victim_loss_sol": 142.41,
+          "victim_saved_sol": 30.61,
+          "victim_red_pct": 17.69,
+          "victim_red_ci95": [
+            14.33,
+            21.98
+          ],
+          "attacker_profit_sol": 128.27,
+          "ord_fail_pct": 9.06,
+          "ord_slippage_cost_sol": 10.05,
+          "net_user_welfare_gain_sol": 20.56,
+          "net_welfare_ci95_sol": [
+            5.91,
+            40.47
+          ]
+        },
+        "FMAMM_50ms_gauss_25ms": {
+          "victim_loss_sol": 12.72,
+          "victim_saved_sol": 160.31,
+          "victim_red_pct": 92.65,
+          "victim_red_ci95": [
+            91.18,
+            94.11
+          ],
+          "attacker_profit_sol": 11.58,
+          "ord_fail_pct": 11.34,
+          "ord_slippage_cost_sol": 47.98,
+          "net_user_welfare_gain_sol": 112.32,
+          "net_welfare_ci95_sol": [
+            59.58,
+            181.55
+          ]
+        },
+        "Avg_200ms_gauss_25ms": {
+          "victim_loss_sol": 126.34,
+          "victim_saved_sol": 46.69,
+          "victim_red_pct": 26.98,
+          "victim_red_ci95": [
+            22.54,
+            31.97
+          ],
+          "attacker_profit_sol": 125.36,
+          "ord_fail_pct": 11.15,
+          "ord_slippage_cost_sol": 19.83,
+          "net_user_welfare_gain_sol": 26.85,
+          "net_welfare_ci95_sol": [
+            11.94,
+            43.13
+          ]
+        },
+        "FMAMM_200ms_gauss_25ms": {
+          "victim_loss_sol": 9.66,
+          "victim_saved_sol": 163.37,
+          "victim_red_pct": 94.42,
+          "victim_red_ci95": [
+            92.54,
+            96.47
+          ],
+          "attacker_profit_sol": 11.46,
+          "ord_fail_pct": 11.27,
+          "ord_slippage_cost_sol": 23.84,
+          "net_user_welfare_gain_sol": 139.53,
+          "net_welfare_ci95_sol": [
+            86.12,
+            209.61
+          ]
+        },
+        "Avg_50ms_gauss_50ms": {
+          "victim_loss_sol": 142.69,
+          "victim_saved_sol": 30.33,
+          "victim_red_pct": 17.53,
+          "victim_red_ci95": [
+            14.16,
+            21.8
+          ],
+          "attacker_profit_sol": 132.08,
+          "ord_fail_pct": 9.51,
+          "ord_slippage_cost_sol": 16.12,
+          "net_user_welfare_gain_sol": 14.22,
+          "net_welfare_ci95_sol": [
+            0.59,
+            31.81
+          ]
+        },
+        "FMAMM_50ms_gauss_50ms": {
+          "victim_loss_sol": 12.7,
+          "victim_saved_sol": 160.32,
+          "victim_red_pct": 92.66,
+          "victim_red_ci95": [
+            91.24,
+            94.14
+          ],
+          "attacker_profit_sol": 11.91,
+          "ord_fail_pct": 11.69,
+          "ord_slippage_cost_sol": 61.04,
+          "net_user_welfare_gain_sol": 99.28,
+          "net_welfare_ci95_sol": [
+            39.86,
+            169.73
+          ]
+        },
+        "Avg_200ms_gauss_50ms": {
+          "victim_loss_sol": 125.92,
+          "victim_saved_sol": 47.1,
+          "victim_red_pct": 27.22,
+          "victim_red_ci95": [
+            22.7,
+            32.18
+          ],
+          "attacker_profit_sol": 128.1,
+          "ord_fail_pct": 11.2,
+          "ord_slippage_cost_sol": 23.72,
+          "net_user_welfare_gain_sol": 23.39,
+          "net_welfare_ci95_sol": [
+            6.74,
+            39.89
+          ]
+        },
+        "FMAMM_200ms_gauss_50ms": {
+          "victim_loss_sol": 9.59,
+          "victim_saved_sol": 163.43,
+          "victim_red_pct": 94.46,
+          "victim_red_ci95": [
+            92.6,
+            96.44
+          ],
+          "attacker_profit_sol": 12.07,
+          "ord_fail_pct": 11.5,
+          "ord_slippage_cost_sol": 26.96,
+          "net_user_welfare_gain_sol": 136.48,
+          "net_welfare_ci95_sol": [
+            82.95,
+            205.37
+          ]
+        },
+        "Avg_50ms_gauss_100ms": {
+          "victim_loss_sol": 142.27,
+          "victim_saved_sol": 30.76,
+          "victim_red_pct": 17.78,
+          "victim_red_ci95": [
+            14.45,
+            22.05
+          ],
+          "attacker_profit_sol": 136.68,
+          "ord_fail_pct": 9.87,
+          "ord_slippage_cost_sol": 24.36,
+          "net_user_welfare_gain_sol": 6.39,
+          "net_welfare_ci95_sol": [
+            -8.85,
+            23.18
+          ]
+        },
+        "FMAMM_50ms_gauss_100ms": {
+          "victim_loss_sol": 12.7,
+          "victim_saved_sol": 160.33,
+          "victim_red_pct": 92.66,
+          "victim_red_ci95": [
+            91.4,
+            93.99
+          ],
+          "attacker_profit_sol": 11.59,
+          "ord_fail_pct": 12.2,
+          "ord_slippage_cost_sol": 68.78,
+          "net_user_welfare_gain_sol": 91.55,
+          "net_welfare_ci95_sol": [
+            31.16,
+            160.47
+          ]
+        },
+        "Avg_200ms_gauss_100ms": {
+          "victim_loss_sol": 124.59,
+          "victim_saved_sol": 48.43,
+          "victim_red_pct": 27.99,
+          "victim_red_ci95": [
+            23.75,
+            32.89
+          ],
+          "attacker_profit_sol": 127.81,
+          "ord_fail_pct": 11.31,
+          "ord_slippage_cost_sol": 26.02,
+          "net_user_welfare_gain_sol": 22.41,
+          "net_welfare_ci95_sol": [
+            7.96,
+            36.17
+          ]
+        },
+        "FMAMM_200ms_gauss_100ms": {
+          "victim_loss_sol": 9.23,
+          "victim_saved_sol": 163.8,
+          "victim_red_pct": 94.67,
+          "victim_red_ci95": [
+            92.99,
+            96.22
+          ],
+          "attacker_profit_sol": 11.92,
+          "ord_fail_pct": 12.22,
+          "ord_slippage_cost_sol": 33.16,
+          "net_user_welfare_gain_sol": 130.64,
+          "net_welfare_ci95_sol": [
+            77.56,
+            198.39
+          ]
+        },
+        "Avg_50ms_uniform_400ms": {
+          "victim_loss_sol": 144.32,
+          "victim_saved_sol": 28.7,
+          "victim_red_pct": 16.59,
+          "victim_red_ci95": [
+            13.44,
+            21.77
+          ],
+          "attacker_profit_sol": 146.86,
+          "ord_fail_pct": 10.88,
+          "ord_slippage_cost_sol": 29.01,
+          "net_user_welfare_gain_sol": -0.31,
+          "net_welfare_ci95_sol": [
+            -31.68,
+            32.48
+          ]
+        },
+        "FMAMM_50ms_uniform_400ms": {
+          "victim_loss_sol": 14.84,
+          "victim_saved_sol": 158.18,
+          "victim_red_pct": 91.42,
+          "victim_red_ci95": [
+            89.65,
+            93.27
+          ],
+          "attacker_profit_sol": 12.32,
+          "ord_fail_pct": 13.21,
+          "ord_slippage_cost_sol": 81.12,
+          "net_user_welfare_gain_sol": 77.06,
+          "net_welfare_ci95_sol": [
+            15.6,
+            143.62
+          ]
+        },
+        "Avg_200ms_uniform_400ms": {
+          "victim_loss_sol": 122.36,
+          "victim_saved_sol": 50.67,
+          "victim_red_pct": 29.28,
+          "victim_red_ci95": [
+            25.68,
+            33.63
+          ],
+          "attacker_profit_sol": 132.28,
+          "ord_fail_pct": 12.1,
+          "ord_slippage_cost_sol": 33.69,
+          "net_user_welfare_gain_sol": 16.98,
+          "net_welfare_ci95_sol": [
+            -0.5,
+            32.27
+          ]
+        },
+        "FMAMM_200ms_uniform_400ms": {
+          "victim_loss_sol": 8.89,
+          "victim_saved_sol": 164.14,
+          "victim_red_pct": 94.86,
+          "victim_red_ci95": [
+            94.01,
+            95.83
+          ],
+          "attacker_profit_sol": 12.48,
+          "ord_fail_pct": 13.63,
+          "ord_slippage_cost_sol": 38.01,
+          "net_user_welfare_gain_sol": 126.13,
+          "net_welfare_ci95_sol": [
+            69.3,
+            198.6
+          ]
+        }
+      },
+      "cross_slot_frontrun_400ms": {
+        "CrossSlot_FMAMM_400ms_no_drift_monop": {
+          "victim_loss_sol": 17.07,
+          "victim_saved_sol": 155.96,
+          "victim_red_pct": 90.14,
+          "victim_red_ci95": [
+            88.25,
+            92.42
+          ],
+          "attacker_profit_sol": 13.59,
+          "ord_fail_pct": 11.85,
+          "ord_slippage_cost_sol": 14.57,
+          "net_user_welfare_gain_sol": 141.39,
+          "net_welfare_ci95_sol": [
+            89.37,
+            210.12
+          ]
+        },
+        "CrossSlot_FMAMM_400ms_drift_m05_monop": {
+          "victim_loss_sol": 14.84,
+          "victim_saved_sol": 158.19,
+          "victim_red_pct": 91.43,
+          "victim_red_ci95": [
+            89.43,
+            93.66
+          ],
+          "attacker_profit_sol": 11.51,
+          "ord_fail_pct": 11.95,
+          "ord_slippage_cost_sol": 14.4,
+          "net_user_welfare_gain_sol": 143.79,
+          "net_welfare_ci95_sol": [
+            90.78,
+            213.92
+          ]
+        },
+        "CrossSlot_FMAMM_400ms_drift_m10_monop": {
+          "victim_loss_sol": 12.48,
+          "victim_saved_sol": 160.55,
+          "victim_red_pct": 92.79,
+          "victim_red_ci95": [
+            91.24,
+            94.53
+          ],
+          "attacker_profit_sol": 9.96,
+          "ord_fail_pct": 12.02,
+          "ord_slippage_cost_sol": 14.11,
+          "net_user_welfare_gain_sol": 146.44,
+          "net_welfare_ci95_sol": [
+            92.33,
+            218.1
+          ]
+        },
+        "CrossSlot_FMAMM_400ms_drift_m20_monop": {
+          "victim_loss_sol": 9.35,
+          "victim_saved_sol": 163.68,
+          "victim_red_pct": 94.6,
+          "victim_red_ci95": [
+            93.03,
+            96.15
+          ],
+          "attacker_profit_sol": 7.8,
+          "ord_fail_pct": 11.81,
+          "ord_slippage_cost_sol": 13.08,
+          "net_user_welfare_gain_sol": 150.6,
+          "net_welfare_ci95_sol": [
+            94.59,
+            224.67
+          ]
+        },
+        "CrossSlot_FMAMM_400ms_no_drift_arb50": {
+          "victim_loss_sol": 5.99,
+          "victim_saved_sol": 167.03,
+          "victim_red_pct": 96.54,
+          "victim_red_ci95": [
+            95.31,
+            97.68
+          ],
+          "attacker_profit_sol": 2.43,
+          "ord_fail_pct": 12.02,
+          "ord_slippage_cost_sol": 10.54,
+          "net_user_welfare_gain_sol": 156.49,
+          "net_welfare_ci95_sol": [
+            98.11,
+            233.57
+          ]
+        },
+        "CrossSlot_Avg_400ms_no_drift_monop": {
+          "victim_loss_sol": 133.91,
+          "victim_saved_sol": 39.12,
+          "victim_red_pct": 22.61,
+          "victim_red_ci95": [
+            18.84,
+            26.92
+          ],
+          "attacker_profit_sol": 134.96,
+          "ord_fail_pct": 12.22,
+          "ord_slippage_cost_sol": 16.62,
+          "net_user_welfare_gain_sol": 22.5,
+          "net_welfare_ci95_sol": [
+            6.21,
+            38.16
+          ]
+        },
+        "CrossSlot_Avg_400ms_drift_m05_monop": {
+          "victim_loss_sol": 112.27,
+          "victim_saved_sol": 60.75,
+          "victim_red_pct": 35.11,
+          "victim_red_ci95": [
+            29.74,
+            40.64
+          ],
+          "attacker_profit_sol": 108.67,
+          "ord_fail_pct": 11.74,
+          "ord_slippage_cost_sol": 17.15,
+          "net_user_welfare_gain_sol": 43.61,
+          "net_welfare_ci95_sol": [
+            23.06,
+            65.74
+          ]
+        },
+        "CrossSlot_Avg_400ms_drift_m10_monop": {
+          "victim_loss_sol": 109.73,
+          "victim_saved_sol": 63.29,
+          "victim_red_pct": 36.58,
+          "victim_red_ci95": [
+            31.21,
+            42.25
+          ],
+          "attacker_profit_sol": 105.82,
+          "ord_fail_pct": 11.61,
+          "ord_slippage_cost_sol": 15.59,
+          "net_user_welfare_gain_sol": 47.71,
+          "net_welfare_ci95_sol": [
+            25.1,
+            71.17
+          ]
+        },
+        "CrossSlot_Avg_400ms_drift_m20_monop": {
+          "victim_loss_sol": 108.26,
+          "victim_saved_sol": 64.76,
+          "victim_red_pct": 37.43,
+          "victim_red_ci95": [
+            32.41,
+            43.01
+          ],
+          "attacker_profit_sol": 103.53,
+          "ord_fail_pct": 11.54,
+          "ord_slippage_cost_sol": 14.91,
+          "net_user_welfare_gain_sol": 49.85,
+          "net_welfare_ci95_sol": [
+            26.85,
+            74.29
+          ]
+        },
+        "CrossSlot_Avg_400ms_no_drift_arb50": {
+          "victim_loss_sol": 28.7,
+          "victim_saved_sol": 144.32,
+          "victim_red_pct": 83.41,
+          "victim_red_ci95": [
+            80.7,
+            86.51
+          ],
+          "attacker_profit_sol": 13.86,
+          "ord_fail_pct": 8.59,
+          "ord_slippage_cost_sol": -1.4,
+          "net_user_welfare_gain_sol": 145.72,
+          "net_welfare_ci95_sol": [
+            93.97,
+            216.45
+          ]
+        }
+      }
+    },
+    "C": {
+      "cases": 1230,
+      "r0_victim_loss_sol": 166.14,
+      "r0_attacker_profit_adaptive_sol": 123.9,
+      "r0_attacker_profit_static_sol": 115.6,
+      "r0_ord_fail_pct": 0.67,
+      "core_welfare_and_profit": {
+        "R1_single": {
+          "victim_loss_sol": 40.52,
+          "victim_saved_sol": 125.62,
+          "victim_red_pct": 75.61,
+          "victim_red_ci95": [
+            67.7,
+            83.78
+          ],
+          "attacker_profit_sol": 44.74,
+          "ord_fail_pct": 7.81,
+          "ord_slippage_cost_sol": 0.18,
+          "net_user_welfare_gain_sol": 125.44,
+          "net_welfare_ci95_sol": [
+            66.41,
+            217.97
+          ],
+          "active_attack_cases": 851,
+          "copies_median": 2.0,
+          "copies_mean": 2.0,
+          "copies_p90": 2.0,
+          "copies_max": 2
+        },
+        "R1_spam_5k": {
+          "victim_loss_sol": 106.18,
+          "victim_saved_sol": 59.95,
+          "victim_red_pct": 36.09,
+          "victim_red_ci95": [
+            30.13,
+            42.07
+          ],
+          "attacker_profit_sol": 132.73,
+          "ord_fail_pct": 11.57,
+          "ord_slippage_cost_sol": 58.29,
+          "net_user_welfare_gain_sol": 1.66,
+          "net_welfare_ci95_sol": [
+            -42.33,
+            60.85
+          ],
+          "active_attack_cases": 1112,
+          "copies_median": 32.0,
+          "copies_mean": 40.84,
+          "copies_p90": 64.0,
+          "copies_max": 64
+        },
+        "R4_k8_single": {
+          "victim_loss_sol": 45.49,
+          "victim_saved_sol": 120.64,
+          "victim_red_pct": 72.62,
+          "victim_red_ci95": [
+            67.98,
+            77.03
+          ],
+          "attacker_profit_sol": 43.78,
+          "ord_fail_pct": 7.64,
+          "ord_slippage_cost_sol": 2.09,
+          "net_user_welfare_gain_sol": 118.55,
+          "net_welfare_ci95_sol": [
+            66.65,
+            197.72
+          ],
+          "active_attack_cases": 852,
+          "copies_median": 2.0,
+          "copies_mean": 2.0,
+          "copies_p90": 2.0,
+          "copies_max": 2
+        },
+        "R4_k8_spam_5k": {
+          "victim_loss_sol": 111.11,
+          "victim_saved_sol": 55.03,
+          "victim_red_pct": 33.12,
+          "victim_red_ci95": [
+            27.39,
+            38.37
+          ],
+          "attacker_profit_sol": 142.46,
+          "ord_fail_pct": 11.55,
+          "ord_slippage_cost_sol": 72.27,
+          "net_user_welfare_gain_sol": -17.24,
+          "net_welfare_ci95_sol": [
+            -60.06,
+            31.03
+          ],
+          "active_attack_cases": 1114,
+          "copies_median": 32.0,
+          "copies_mean": 56.42,
+          "copies_p90": 128.0,
+          "copies_max": 128
+        },
+        "R2_Avg_50ms": {
+          "victim_loss_sol": 139.68,
+          "victim_saved_sol": 26.46,
+          "victim_red_pct": 15.93,
+          "victim_red_ci95": [
+            12.52,
+            19.71
+          ],
+          "attacker_profit_sol": 117.84,
+          "ord_fail_pct": 4.58,
+          "ord_slippage_cost_sol": 4.51,
+          "net_user_welfare_gain_sol": 21.95,
+          "net_welfare_ci95_sol": [
+            10.81,
+            34.93
+          ]
+        },
+        "R2_FMAMM_50ms": {
+          "victim_loss_sol": 13.54,
+          "victim_saved_sol": 152.59,
+          "victim_red_pct": 91.85,
+          "victim_red_ci95": [
+            89.27,
+            93.76
+          ],
+          "attacker_profit_sol": 9.6,
+          "ord_fail_pct": 5.4,
+          "ord_slippage_cost_sol": 18.32,
+          "net_user_welfare_gain_sol": 134.27,
+          "net_welfare_ci95_sol": [
+            81.09,
+            211.67
+          ]
+        },
+        "R2_Avg_200ms": {
+          "victim_loss_sol": 126.2,
+          "victim_saved_sol": 39.94,
+          "victim_red_pct": 24.04,
+          "victim_red_ci95": [
+            19.72,
+            28.86
+          ],
+          "attacker_profit_sol": 120.19,
+          "ord_fail_pct": 7.19,
+          "ord_slippage_cost_sol": 17.6,
+          "net_user_welfare_gain_sol": 22.34,
+          "net_welfare_ci95_sol": [
+            8.29,
+            37.33
+          ]
+        },
+        "R2_FMAMM_200ms": {
+          "victim_loss_sol": 9.82,
+          "victim_saved_sol": 156.31,
+          "victim_red_pct": 94.09,
+          "victim_red_ci95": [
+            92.13,
+            96.04
+          ],
+          "attacker_profit_sol": 9.68,
+          "ord_fail_pct": 6.11,
+          "ord_slippage_cost_sol": 12.49,
+          "net_user_welfare_gain_sol": 143.82,
+          "net_welfare_ci95_sol": [
+            89.53,
+            219.25
+          ]
+        },
+        "R2_Avg_400ms": {
+          "victim_loss_sol": 105.63,
+          "victim_saved_sol": 60.51,
+          "victim_red_pct": 36.42,
+          "victim_red_ci95": [
+            31.29,
+            42.12
+          ],
+          "attacker_profit_sol": 97.8,
+          "ord_fail_pct": 7.49,
+          "ord_slippage_cost_sol": 11.84,
+          "net_user_welfare_gain_sol": 48.66,
+          "net_welfare_ci95_sol": [
+            29.29,
+            72.21
+          ]
+        },
+        "R2_FMAMM_400ms": {
+          "victim_loss_sol": 0.0,
+          "victim_saved_sol": 166.14,
+          "victim_red_pct": 100.0,
+          "victim_red_ci95": [
+            100.0,
+            100.0
+          ],
+          "attacker_profit_sol": 0.0,
+          "ord_fail_pct": 6.48,
+          "ord_slippage_cost_sol": 6.03,
+          "net_user_welfare_gain_sol": 160.11,
+          "net_welfare_ci95_sol": [
+            100.53,
+            239.79
+          ]
+        },
+        "R2_Avg_400ms_arb50": {
+          "victim_loss_sol": 0.07,
+          "victim_saved_sol": 166.06,
+          "victim_red_pct": 99.96,
+          "victim_red_ci95": [
+            99.91,
+            100.0
+          ],
+          "attacker_profit_sol": 1.15,
+          "ord_fail_pct": 4.02,
+          "ord_slippage_cost_sol": -16.04,
+          "net_user_welfare_gain_sol": 182.1,
+          "net_welfare_ci95_sol": [
+            115.31,
+            276.92
+          ]
+        }
+      }
+    }
+  },
+  "runtime_s": 289.4
+}
