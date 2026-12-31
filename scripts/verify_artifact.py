@@ -41,6 +41,7 @@ APPENDIX_B_SCRIPTS = [
     "validation/hpc_5_nonwsol_fee_audit.py",
     "validation/rq1_tier_a_p09_p10_audit.py",
     "validation/rq1_jito_txspan_audit_v5.py",
+    "validation/rq2_confirmatory_slippage_v5.py",
     "causal/rq2_confirm_v2_audit.py",
     "causal/rq2_local_sa_fig3_v2.py",
     "causal/rq2_rr_full_horizon_v3.py",
@@ -71,6 +72,7 @@ APPENDIX_B_SCRIPTS = [
     "fingerprint/rq4_part3_gnn_ranker_v4.py",
     "fingerprint/rq4_part3_temporal_baserate_v4.py",
     "fingerprint/rq4_v5_pu_hardplus_ctx_screen.py",
+    "fingerprint/rq4_post940_transfer_v5.py",
     "plot_all_final_charts_20261219.py",
 ]
 

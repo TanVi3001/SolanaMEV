@@ -222,8 +222,10 @@ def reproduce_v5_audits() -> list[str]:
     r2b = load_json("v5-20261231/rq2_bam_v5_nonabsorbing_attenuation.json")
     r2s = load_json("v5-20261231/rq2_simd_exogenous_v5.json")
     r2tp = load_json("v5-20261231/rq2_confirmatory_tp_profile_v5.json")
+    r2sl = load_json("v5-20261231/rq2_confirmatory_slippage_v5.json")
     r3 = load_json("v5-20261231/rq3_welfare_jitter_fees_v5.json")
     r4 = load_json("v5-20261231/rq4_v5_pu_hardplus_ctx_screen.json")
+    r4tr = load_json("v5-20261231/rq4_post940_transfer_v5.json")
 
     lines = ["", "## Extended v5 Audits (RQ1-RQ4 TDSC Major Revision)"]
     s2 = r1["strata_comparison_main_vs_distinct_ctrl"]["2"]
@@ -245,6 +247,14 @@ def reproduce_v5_audits() -> list[str]:
         f"tx_span=2: {r2tp['tx_span_eq_2_count']}/{r2tp['total_confirmatory_strict_cases']} ({r2tp['tx_span_eq_2_pct']:.2f}%), "
         f"median tx_span={r2tp['tx_span_median']:.1f}, pool_slot_swaps median={r2tp['pool_slot_swaps_median']:.1f}, "
         f"WSOL >=5x fee={r2tp['wsol_profit_ge_5x_fee_pct']:.2f}% (med {r2tp['wsol_profit_fee_ratio_median']:.1f}x)."
+    )
+    sl2 = r2sl["tx_span_eq_2_within_0_5pct"]
+    sl3 = r2sl["tx_span_ge_3_within_0_5pct"]
+    lines.append(
+        f"- RQ2 Confirmatory external RPC slippage ({r2sl['cases_with_decoded_limit']} decoded): "
+        f"tx_span=2 {sl2['hits']}/{sl2['n']} ({sl2['pct']:.1f}%, <=0.1%: {r2sl['tx_span_eq_2_within_0_1pct']['pct']:.1f}%) vs. "
+        f"tx_span>=3 {sl3['hits']}/{sl3['n']} ({sl3['pct']:.1f}%, CI {sl3['ci95_pct']}), "
+        f"pop-weighted={r2sl['population_weighted_within_0_5pct']:.2f}%."
     )
     mex = r2s["specs"]["M_exo_cex_only"]
     md = r2s["mediator_diagnostics"]
@@ -274,6 +284,16 @@ def reproduce_v5_audits() -> list[str]:
         f"gbdt_ctx={100*hp['gbdt_cluster_ctx']['W_hit1']:.1f}%; 8.83M PU screening gbdt_ctx AUROC={pu['auroc']:.3f}, AUPRC={pu['auprc']:.3f}, "
         f"Top-0.01% nom_prec={100*t01['nominal_precision']:.1f}%, unlabelled otherbot={t01['pu_audit_of_unlabelled_alerts']['confirmed_otherbot_pct_of_unlabelled']:.1f}%, "
         f"bot_sig={t01['pu_audit_of_unlabelled_alerts']['any_automated_bot_signature_pct_of_unlabelled']:.1f}%."
+    )
+    tr_c = r4tr["transfer_gbdt_cluster_ctx"]
+    tr01 = tr_c["global_top_pct"]["top_0.01pct"]
+    tr_d = tr_c["discrimination"]
+    lines.append(
+        f"- RQ4 Post-940 zero-shot transfer ({r4tr['total_post940_non_attack_windows']:,} windows, 2,000 clusters): "
+        f"Top-0.01% otherbot={tr01['otherbot_pct']:.1f}% ({tr01['otherbot_enrichment']:.2f}x bg), bot_sig={tr01['any_botsig_pct']:.1f}%; "
+        f"AUROC early_att={tr_d['persisting_early_attackers']['auroc']:.3f}, unseen_p940={tr_d['post940_strict_attackers_unseen']['auroc']:.3f}, "
+        f"span2={tr_d['post940_tight_span2_attackers']['auroc']:.3f}; band 1040-1084 otherbot={tr_c['by_confirmatory_band']['1040-1084']['top_0.01pct_otherbot_pct']:.1f}% "
+        f"vs gbdt32 {r4tr['transfer_gbdt32']['by_confirmatory_band']['1040-1084']['top_0.01pct_otherbot_pct']:.1f}%."
     )
     return lines
 

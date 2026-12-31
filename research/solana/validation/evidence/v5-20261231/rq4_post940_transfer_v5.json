@@ -1,0 +1,317 @@
+{
+  "version": "rq4-post940-transfer-v5-20261231",
+  "runtime_s": 1467.6,
+  "train_scope": "2,314 early clusters (epochs 741--919, 330 attackers)",
+  "eval_scope": "2000 epoch-stratified confirmatory clusters (epochs 940--1084, seed 20261231)",
+  "total_post940_non_attack_windows": 8269946,
+  "unique_persisting_early_attackers_active_post940": 6,
+  "unique_post940_strict_attackers_with_non_attack_windows": 297,
+  "transfer_gbdt32": {
+    "background": {
+      "total_windows": 8269946,
+      "otherbot_pct": 18.02,
+      "any_botsig_pct": 27.82,
+      "delegated_payer_pct": 3.92,
+      "multileg_cpi_pct": 7.64,
+      "top10_slot_pct": 0.59,
+      "persisting_early_attacker_windows": 951,
+      "post940_strict_attacker_windows": 18985,
+      "post940_span2_attacker_windows": 17
+    },
+    "global_top_pct": {
+      "top_0.01pct": {
+        "alerts": 827,
+        "otherbot_pct": 87.3,
+        "otherbot_enrichment": 4.84,
+        "any_botsig_pct": 89.8,
+        "any_botsig_enrichment": 3.23,
+        "delegated_payer_pct": 2.3,
+        "multileg_cpi_pct": 0.0,
+        "persisting_early_att_hits": 102,
+        "persisting_early_att_recall_pct": 10.7,
+        "post940_strict_att_hits": 505,
+        "post940_strict_att_recall_pct": 2.7,
+        "post940_span2_att_hits": 0,
+        "post940_span2_att_recall_pct": 0.0
+      },
+      "top_0.05pct": {
+        "alerts": 4135,
+        "otherbot_pct": 57.8,
+        "otherbot_enrichment": 3.21,
+        "any_botsig_pct": 62.7,
+        "any_botsig_enrichment": 2.25,
+        "delegated_payer_pct": 4.3,
+        "multileg_cpi_pct": 0.2,
+        "persisting_early_att_hits": 242,
+        "persisting_early_att_recall_pct": 25.4,
+        "post940_strict_att_hits": 1155,
+        "post940_strict_att_recall_pct": 6.1,
+        "post940_span2_att_hits": 0,
+        "post940_span2_att_recall_pct": 0.0
+      },
+      "top_0.1pct": {
+        "alerts": 8270,
+        "otherbot_pct": 47.7,
+        "otherbot_enrichment": 2.64,
+        "any_botsig_pct": 58.2,
+        "any_botsig_enrichment": 2.09,
+        "delegated_payer_pct": 9.6,
+        "multileg_cpi_pct": 0.2,
+        "persisting_early_att_hits": 282,
+        "persisting_early_att_recall_pct": 29.7,
+        "post940_strict_att_hits": 1475,
+        "post940_strict_att_recall_pct": 7.8,
+        "post940_span2_att_hits": 1,
+        "post940_span2_att_recall_pct": 5.9
+      },
+      "top_0.5pct": {
+        "alerts": 41350,
+        "otherbot_pct": 27.5,
+        "otherbot_enrichment": 1.53,
+        "any_botsig_pct": 42.8,
+        "any_botsig_enrichment": 1.54,
+        "delegated_payer_pct": 14.3,
+        "multileg_cpi_pct": 0.7,
+        "persisting_early_att_hits": 373,
+        "persisting_early_att_recall_pct": 39.2,
+        "post940_strict_att_hits": 2320,
+        "post940_strict_att_recall_pct": 12.2,
+        "post940_span2_att_hits": 1,
+        "post940_span2_att_recall_pct": 5.9
+      }
+    },
+    "discrimination": {
+      "persisting_early_attackers": {
+        "n_pos": 951,
+        "prevalence": 0.000115,
+        "auroc": 0.8985,
+        "auprc": 0.0323,
+        "auprc_lift": 280.8
+      },
+      "post940_strict_attackers_all": {
+        "n_pos": 18985,
+        "prevalence": 0.002296,
+        "auroc": 0.7831,
+        "auprc": 0.0529,
+        "auprc_lift": 23.0
+      },
+      "post940_strict_attackers_unseen": {
+        "n_pos": 18467,
+        "prevalence": 0.002233,
+        "auroc": 0.7791,
+        "auprc": 0.0387,
+        "auprc_lift": 17.3
+      },
+      "post940_tight_span2_attackers": {
+        "n_pos": 17,
+        "prevalence": 2e-06,
+        "auroc": 0.52,
+        "auprc": 0.0,
+        "auprc_lift": 7.4
+      },
+      "post940_otherbot_roundtrip": {
+        "n_pos": 1490486,
+        "prevalence": 0.180229,
+        "auroc": 0.8044,
+        "auprc": 0.3947,
+        "auprc_lift": 2.2
+      }
+    },
+    "by_confirmatory_band": {
+      "940-963": {
+        "windows": 1808912,
+        "bg_otherbot_pct": 22.43,
+        "bg_any_botsig_pct": 30.0,
+        "top_0.01pct_otherbot_pct": 98.9,
+        "top_0.01pct_otherbot_lift": 4.41,
+        "top_0.01pct_botsig_pct": 99.4,
+        "top_0.05pct_otherbot_pct": 70.7,
+        "top_0.05pct_botsig_pct": 72.3
+      },
+      "964-999": {
+        "windows": 2125987,
+        "bg_otherbot_pct": 20.6,
+        "bg_any_botsig_pct": 28.23,
+        "top_0.01pct_otherbot_pct": 91.1,
+        "top_0.01pct_otherbot_lift": 4.42,
+        "top_0.01pct_botsig_pct": 93.4,
+        "top_0.05pct_otherbot_pct": 69.6,
+        "top_0.05pct_botsig_pct": 75.6
+      },
+      "1000-1039": {
+        "windows": 2384626,
+        "bg_otherbot_pct": 16.82,
+        "bg_any_botsig_pct": 27.04,
+        "top_0.01pct_otherbot_pct": 72.7,
+        "top_0.01pct_otherbot_lift": 4.32,
+        "top_0.01pct_botsig_pct": 75.6,
+        "top_0.05pct_otherbot_pct": 47.9,
+        "top_0.05pct_botsig_pct": 51.8
+      },
+      "1040-1084": {
+        "windows": 1950421,
+        "bg_otherbot_pct": 12.6,
+        "bg_any_botsig_pct": 26.31,
+        "top_0.01pct_otherbot_pct": 32.3,
+        "top_0.01pct_otherbot_lift": 2.57,
+        "top_0.01pct_botsig_pct": 35.9,
+        "top_0.05pct_otherbot_pct": 35.4,
+        "top_0.05pct_botsig_pct": 52.1
+      }
+    }
+  },
+  "transfer_gbdt_cluster_ctx": {
+    "background": {
+      "total_windows": 8269946,
+      "otherbot_pct": 18.02,
+      "any_botsig_pct": 27.82,
+      "delegated_payer_pct": 3.92,
+      "multileg_cpi_pct": 7.64,
+      "top10_slot_pct": 0.59,
+      "persisting_early_attacker_windows": 951,
+      "post940_strict_attacker_windows": 18985,
+      "post940_span2_attacker_windows": 17
+    },
+    "global_top_pct": {
+      "top_0.01pct": {
+        "alerts": 827,
+        "otherbot_pct": 90.1,
+        "otherbot_enrichment": 5.0,
+        "any_botsig_pct": 92.3,
+        "any_botsig_enrichment": 3.32,
+        "delegated_payer_pct": 2.1,
+        "multileg_cpi_pct": 0.0,
+        "persisting_early_att_hits": 116,
+        "persisting_early_att_recall_pct": 12.2,
+        "post940_strict_att_hits": 522,
+        "post940_strict_att_recall_pct": 2.7,
+        "post940_span2_att_hits": 0,
+        "post940_span2_att_recall_pct": 0.0
+      },
+      "top_0.05pct": {
+        "alerts": 4135,
+        "otherbot_pct": 59.3,
+        "otherbot_enrichment": 3.29,
+        "any_botsig_pct": 64.7,
+        "any_botsig_enrichment": 2.33,
+        "delegated_payer_pct": 4.4,
+        "multileg_cpi_pct": 0.2,
+        "persisting_early_att_hits": 249,
+        "persisting_early_att_recall_pct": 26.2,
+        "post940_strict_att_hits": 1183,
+        "post940_strict_att_recall_pct": 6.2,
+        "post940_span2_att_hits": 0,
+        "post940_span2_att_recall_pct": 0.0
+      },
+      "top_0.1pct": {
+        "alerts": 8270,
+        "otherbot_pct": 48.7,
+        "otherbot_enrichment": 2.7,
+        "any_botsig_pct": 57.1,
+        "any_botsig_enrichment": 2.05,
+        "delegated_payer_pct": 7.5,
+        "multileg_cpi_pct": 0.3,
+        "persisting_early_att_hits": 294,
+        "persisting_early_att_recall_pct": 30.9,
+        "post940_strict_att_hits": 1515,
+        "post940_strict_att_recall_pct": 8.0,
+        "post940_span2_att_hits": 0,
+        "post940_span2_att_recall_pct": 0.0
+      },
+      "top_0.5pct": {
+        "alerts": 41350,
+        "otherbot_pct": 28.7,
+        "otherbot_enrichment": 1.59,
+        "any_botsig_pct": 41.2,
+        "any_botsig_enrichment": 1.48,
+        "delegated_payer_pct": 11.4,
+        "multileg_cpi_pct": 0.7,
+        "persisting_early_att_hits": 369,
+        "persisting_early_att_recall_pct": 38.8,
+        "post940_strict_att_hits": 2321,
+        "post940_strict_att_recall_pct": 12.2,
+        "post940_span2_att_hits": 1,
+        "post940_span2_att_recall_pct": 5.9
+      }
+    },
+    "discrimination": {
+      "persisting_early_attackers": {
+        "n_pos": 951,
+        "prevalence": 0.000115,
+        "auroc": 0.8954,
+        "auprc": 0.0388,
+        "auprc_lift": 337.2
+      },
+      "post940_strict_attackers_all": {
+        "n_pos": 18985,
+        "prevalence": 0.002296,
+        "auroc": 0.7867,
+        "auprc": 0.055,
+        "auprc_lift": 24.0
+      },
+      "post940_strict_attackers_unseen": {
+        "n_pos": 18467,
+        "prevalence": 0.002233,
+        "auroc": 0.7827,
+        "auprc": 0.039,
+        "auprc_lift": 17.5
+      },
+      "post940_tight_span2_attackers": {
+        "n_pos": 17,
+        "prevalence": 2e-06,
+        "auroc": 0.4775,
+        "auprc": 0.0,
+        "auprc_lift": 3.1
+      },
+      "post940_otherbot_roundtrip": {
+        "n_pos": 1490486,
+        "prevalence": 0.180229,
+        "auroc": 0.798,
+        "auprc": 0.3826,
+        "auprc_lift": 2.1
+      }
+    },
+    "by_confirmatory_band": {
+      "940-963": {
+        "windows": 1808912,
+        "bg_otherbot_pct": 22.43,
+        "bg_any_botsig_pct": 30.0,
+        "top_0.01pct_otherbot_pct": 99.4,
+        "top_0.01pct_otherbot_lift": 4.43,
+        "top_0.01pct_botsig_pct": 99.4,
+        "top_0.05pct_otherbot_pct": 69.8,
+        "top_0.05pct_botsig_pct": 71.6
+      },
+      "964-999": {
+        "windows": 2125987,
+        "bg_otherbot_pct": 20.6,
+        "bg_any_botsig_pct": 28.23,
+        "top_0.01pct_otherbot_pct": 93.4,
+        "top_0.01pct_otherbot_lift": 4.53,
+        "top_0.01pct_botsig_pct": 93.4,
+        "top_0.05pct_otherbot_pct": 69.2,
+        "top_0.05pct_botsig_pct": 74.8
+      },
+      "1000-1039": {
+        "windows": 2384626,
+        "bg_otherbot_pct": 16.82,
+        "bg_any_botsig_pct": 27.04,
+        "top_0.01pct_otherbot_pct": 73.9,
+        "top_0.01pct_otherbot_lift": 4.4,
+        "top_0.01pct_botsig_pct": 77.3,
+        "top_0.05pct_otherbot_pct": 52.2,
+        "top_0.05pct_botsig_pct": 57.0
+      },
+      "1040-1084": {
+        "windows": 1950421,
+        "bg_otherbot_pct": 12.6,
+        "bg_any_botsig_pct": 26.31,
+        "top_0.01pct_otherbot_pct": 46.2,
+        "top_0.01pct_otherbot_lift": 3.66,
+        "top_0.01pct_botsig_pct": 51.8,
+        "top_0.05pct_otherbot_pct": 36.8,
+        "top_0.05pct_botsig_pct": 55.7
+      }
+    }
+  }
+}
