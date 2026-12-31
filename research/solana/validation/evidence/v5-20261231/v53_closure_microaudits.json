@@ -1,0 +1,209 @@
+{
+  "version": "v53-closure-microaudits-20261231",
+  "runtime_s": 530.1,
+  "bam_didm_joiner_diagnostics": {
+    "n_join_cells": 129,
+    "n_leave_cells": 51,
+    "join_cells_with_cases_gt0": 4,
+    "join_cells_zero_cases_pct": 96.9,
+    "join_mean_swaps_if_cases_gt0": 1716.2,
+    "join_mean_swaps_if_cases_eq0": 1081.1,
+    "did_m_recomputed": 3.016,
+    "top5_joiners_share_of_didm_numerator": 0.951,
+    "top3_joiners_cases_and_swaps": [
+      {
+        "epoch": 1065,
+        "cases_t": 2,
+        "cases_t1": 0,
+        "swaps": 1503,
+        "dy": 133.07
+      },
+      {
+        "epoch": 1024,
+        "cases_t": 1,
+        "cases_t1": 0,
+        "swaps": 4018,
+        "dy": 24.89
+      },
+      {
+        "epoch": 1006,
+        "cases_t": 1,
+        "cases_t1": 0,
+        "swaps": 681,
+        "dy": 146.84
+      }
+    ],
+    "trimmed_did_m_swap_weighted": {
+      "drop_top_1_joiners": 1.974,
+      "drop_top_3_joiners": 0.902,
+      "drop_top_5_joiners": 0.157,
+      "drop_top_10_joiners": -0.128
+    }
+  },
+  "rq4_clctx40_std_hard": {
+    "std": {
+      "n_sets": 2996,
+      "n_wallets": 330,
+      "W_hit1": 0.874,
+      "W_hit1_ci95": [
+        0.8438,
+        0.901
+      ],
+      "S_hit1": 0.7377,
+      "mean_rank": 1.958,
+      "raw_auprc": 0.7315
+    },
+    "hard": {
+      "n_sets": 2968,
+      "n_wallets": 330,
+      "W_hit1": 0.7627,
+      "W_hit1_ci95": [
+        0.7263,
+        0.7941
+      ],
+      "S_hit1": 0.577,
+      "mean_rank": 2.41,
+      "raw_auprc": 0.5441
+    },
+    "runtime_s": 475.4
+  },
+  "rq3_r4_shuf_and_revert_sensitivity": {
+    "scenarios": {
+      "B": {
+        "n_cases": 1265,
+        "r0_loss_sol": 173.02,
+        "total_ordinary_swaps": 2921,
+        "r0_ordinary_reverts": 40,
+        "fmamm_400ms_incremental_reverts": 320,
+        "r4_shuffled_spam": {
+          "R4_k2_shuf_spam": {
+            "n_cases": 1265,
+            "victim_red_pct": 38.61,
+            "attacker_profit_sol": 107.21,
+            "ord_fail_pct": 12.74,
+            "ord_slippage_cost_sol": 27.5,
+            "net_user_welfare_gain_sol": 39.3,
+            "net_welfare_ci95_sol": [
+              11.5,
+              86.4
+            ]
+          },
+          "R4_k4_shuf_spam": {
+            "n_cases": 1265,
+            "victim_red_pct": 36.12,
+            "attacker_profit_sol": 112.86,
+            "ord_fail_pct": 12.93,
+            "ord_slippage_cost_sol": 32.25,
+            "net_user_welfare_gain_sol": 30.24,
+            "net_welfare_ci95_sol": [
+              2.5,
+              69.8
+            ]
+          },
+          "R4_k8_shuf_spam": {
+            "n_cases": 1265,
+            "victim_red_pct": 35.7,
+            "attacker_profit_sol": 121.22,
+            "ord_fail_pct": 13.08,
+            "ord_slippage_cost_sol": 36.39,
+            "net_user_welfare_gain_sol": 25.38,
+            "net_welfare_ci95_sol": [
+              -2.8,
+              65.0
+            ]
+          }
+        },
+        "fmamm_400ms_revert_cost_sensitivity": {
+          "base_fee_5k_lamports": {
+            "cost_per_revert_sol": 5e-06,
+            "total_revert_cost_sol": 0.002,
+            "adjusted_net_welfare_sol": 164.53
+          },
+          "typical_prio_100k_lamports": {
+            "cost_per_revert_sol": 0.0001,
+            "total_revert_cost_sol": 0.032,
+            "adjusted_net_welfare_sol": 164.5
+          },
+          "congestion_10x_1M_lamports": {
+            "cost_per_revert_sol": 0.001,
+            "total_revert_cost_sol": 0.32,
+            "adjusted_net_welfare_sol": 164.21
+          },
+          "severe_retry_10M_lamports_0.01SOL": {
+            "cost_per_revert_sol": 0.01,
+            "total_revert_cost_sol": 3.199,
+            "adjusted_net_welfare_sol": 161.33
+          }
+        }
+      },
+      "C": {
+        "n_cases": 1230,
+        "r0_loss_sol": 166.14,
+        "total_ordinary_swaps": 2684,
+        "r0_ordinary_reverts": 18,
+        "fmamm_400ms_incremental_reverts": 156,
+        "r4_shuffled_spam": {
+          "R4_k2_shuf_spam": {
+            "n_cases": 1230,
+            "victim_red_pct": 38.71,
+            "attacker_profit_sol": 121.41,
+            "ord_fail_pct": 11.04,
+            "ord_slippage_cost_sol": 53.5,
+            "net_user_welfare_gain_sol": 10.82,
+            "net_welfare_ci95_sol": [
+              -29.9,
+              57.7
+            ]
+          },
+          "R4_k4_shuf_spam": {
+            "n_cases": 1230,
+            "victim_red_pct": 38.18,
+            "attacker_profit_sol": 135.8,
+            "ord_fail_pct": 11.53,
+            "ord_slippage_cost_sol": 66.51,
+            "net_user_welfare_gain_sol": -3.08,
+            "net_welfare_ci95_sol": [
+              -52.2,
+              43.7
+            ]
+          },
+          "R4_k8_shuf_spam": {
+            "n_cases": 1230,
+            "victim_red_pct": 37.71,
+            "attacker_profit_sol": 144.32,
+            "ord_fail_pct": 11.55,
+            "ord_slippage_cost_sol": 71.88,
+            "net_user_welfare_gain_sol": -9.23,
+            "net_welfare_ci95_sol": [
+              -66.0,
+              50.2
+            ]
+          }
+        },
+        "fmamm_400ms_revert_cost_sensitivity": {
+          "base_fee_5k_lamports": {
+            "cost_per_revert_sol": 5e-06,
+            "total_revert_cost_sol": 0.001,
+            "adjusted_net_welfare_sol": 160.11
+          },
+          "typical_prio_100k_lamports": {
+            "cost_per_revert_sol": 0.0001,
+            "total_revert_cost_sol": 0.016,
+            "adjusted_net_welfare_sol": 160.09
+          },
+          "congestion_10x_1M_lamports": {
+            "cost_per_revert_sol": 0.001,
+            "total_revert_cost_sol": 0.156,
+            "adjusted_net_welfare_sol": 159.95
+          },
+          "severe_retry_10M_lamports_0.01SOL": {
+            "cost_per_revert_sol": 0.01,
+            "total_revert_cost_sol": 1.559,
+            "adjusted_net_welfare_sol": 158.55
+          }
+        }
+      }
+    },
+    "runtime_s": 53.0
+  }
+}

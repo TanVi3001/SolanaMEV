@@ -226,6 +226,7 @@ def reproduce_v5_audits() -> list[str]:
     r3 = load_json("v5-20261231/rq3_welfare_jitter_fees_v5.json")
     r4 = load_json("v5-20261231/rq4_v5_pu_hardplus_ctx_screen.json")
     r4tr = load_json("v5-20261231/rq4_post940_transfer_v5.json")
+    v53 = load_json("v5-20261231/v53_closure_microaudits.json")
 
     lines = ["", "## Extended v5 Audits (RQ1-RQ4 TDSC Major Revision)"]
     s2 = r1["strata_comparison_main_vs_distinct_ctrl"]["2"]
@@ -305,6 +306,25 @@ def reproduce_v5_audits() -> list[str]:
         f"S-hit@1={100*s_le['hit1']:.1f}%, Rank={s_le['mean_rank']:.2f}, AUPRC={s_le['auprc']:.3f}; "
         f"hard W-hit@1={100*h_le['wallet_macro_hit1']:.1f}%, S-hit@1={100*h_le['hit1']:.1f}%, Rank={h_le['mean_rank']:.2f}, AUPRC={h_le['auprc']:.3f}; "
         f"GBDT+context within-set softmax AUPRC={s_pc['softmax_auprc']:.3f} (std) / {h_pc['softmax_auprc']:.3f} (hard)."
+    )
+    dj = v53["bam_didm_joiner_diagnostics"]
+    c40s = v53["rq4_clctx40_std_hard"]["std"]
+    c40h = v53["rq4_clctx40_std_hard"]["hard"]
+    r3b = v53["rq3_r4_shuf_and_revert_sensitivity"]["scenarios"]["B"]
+    r3c = v53["rq3_r4_shuf_and_revert_sensitivity"]["scenarios"]["C"]
+    lines.append(
+        f"- v5.3 Closure Micro-Audits: BAM DID_M joiners zero={dj['join_cells_zero_cases_pct']:.1f}% ({dj['join_cells_with_cases_gt0']} pos cells = {100*dj['top5_joiners_share_of_didm_numerator']:.1f}% num; "
+        f"drop top 3/5/10={dj['trimmed_did_m_swap_weighted']['drop_top_3_joiners']:+.2f}/{dj['trimmed_did_m_swap_weighted']['drop_top_5_joiners']:+.2f}/{dj['trimmed_did_m_swap_weighted']['drop_top_10_joiners']:+.2f}); "
+        f"GBDT+cl.ctx(40) std={100*c40s['W_hit1']:.1f}%/{100*c40s['S_hit1']:.1f}% (rk {c40s['mean_rank']:.2f}, AP {c40s['raw_auprc']:.3f}), "
+        f"hard={100*c40h['W_hit1']:.1f}%/{100*c40h['S_hit1']:.1f}% (rk {c40h['mean_rank']:.2f}, AP {c40h['raw_auprc']:.3f}); "
+        f"R4 shuf Sc.B k2/k4/k8 NetW={r3b['r4_shuffled_spam']['R4_k2_shuf_spam']['net_user_welfare_gain_sol']:+.2f}/"
+        f"{r3b['r4_shuffled_spam']['R4_k4_shuf_spam']['net_user_welfare_gain_sol']:+.2f}/"
+        f"{r3b['r4_shuffled_spam']['R4_k8_shuf_spam']['net_user_welfare_gain_sol']:+.2f} SOL, "
+        f"Sc.C k2/k4/k8 NetW={r3c['r4_shuffled_spam']['R4_k2_shuf_spam']['net_user_welfare_gain_sol']:+.2f}/"
+        f"{r3c['r4_shuffled_spam']['R4_k4_shuf_spam']['net_user_welfare_gain_sol']:+.2f}/"
+        f"{r3c['r4_shuffled_spam']['R4_k8_shuf_spam']['net_user_welfare_gain_sol']:+.2f} SOL; "
+        f"FM-AMM 400ms revert-adj @0.01 SOL={r3b['fmamm_400ms_revert_cost_sensitivity']['severe_retry_10M_lamports_0.01SOL']['adjusted_net_welfare_sol']:+.2f}/"
+        f"{r3c['fmamm_400ms_revert_cost_sensitivity']['severe_retry_10M_lamports_0.01SOL']['adjusted_net_welfare_sol']:+.2f} SOL."
     )
     return lines
 

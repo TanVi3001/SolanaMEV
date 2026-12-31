@@ -33,11 +33,15 @@
 \renewcommand{\dbltopfraction}{0.98}
 \renewcommand{\textfraction}{0.02}
 \setcounter{topnumber}{5}
-\setlength{\textfloatsep}{7pt plus 1.5pt minus 2pt}
-\setlength{\dbltextfloatsep}{8pt plus 1.5pt minus 2pt}
-\setlength{\intextsep}{6pt plus 1.5pt minus 2pt}
-\setlength{\abovecaptionskip}{3pt}
-\setlength{\belowcaptionskip}{2pt}
+\setlength{\textfloatsep}{5pt plus 1pt minus 1pt}
+\setlength{\dbltextfloatsep}{6pt plus 1pt minus 1pt}
+\setlength{\intextsep}{4.5pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{1.5pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}%
+}
 
 \newtheorem{proposition}{Proposition}
 \newtheorem{theorem}{Theorem}
@@ -63,7 +67,7 @@ E-mail: dungtrt@uit.edu.vn. (Corresponding author: Tuan-Dung~Tran.)}}
 
 \IEEEtitleabstractindextext{%
 \begin{abstract}
-Sandwich attacks on Solana decentralized exchanges exploit public leader schedules, fast slots, and off-ledger auctions. Prior studies remain descriptive, lacking chance controls, locked upgrade evaluations, and realistic replay constraints. We present SolMEV, a CPU-reproducible cluster-sampling framework unifying permutation-gated detection, causal upgrade evaluation, counterfactual replay, and out-of-attack wallet recognition across 12,546 64-slot clusters (epochs 741--1084; 84.45M swaps). On 2,000 early clusters, our strict rule passes 5x controls (1,364 cases; 90.4\% slippage pressure vs.\ 11.0\% controls; kappa 0.902), whereas late windows fail order controls (29.3\% noise) and span-stratified Jito checks expose Simpson's paradox. On 10,000 confirmatory clusters, Block Assembly Marketplace yields null reductions (-8.5\% raw; -12.1\% debiased, CI -51.1\% to +43.8\%; non-absorbing DiD corroborated). Under exogenous Binance controls, 50-ms SIMD-0525 cuts reduce failed transactions by 6.57 pp and priority fees by 1.13 pp (Holm p < 0.001), while Alpenglow pairs a +5.34 pp failure surge with a -5.51 pp launch drop. Spam erodes random ordering (76.2\% to 38.4\%) and eight-proposer MCP (72.9\% to 33.7\%, -17.2 SOL welfare), while marginal-price batching retains 92.0\%--100.0\% (+164.5/+160.1 SOL welfare; 12.3\%/6.5\% failures). Context-augmented trees retain 54.9\% hit@1 under four-way fee matching and 38.0\% top-0.01\% precision (99.3\% bot signatures), while unseen wallets drift to 14.4\%--27.8\%.
+Sandwich attacks on Solana decentralized exchanges exploit public leader schedules, fast slots, and off-ledger auctions. Prior studies remain descriptive, lacking chance controls, locked upgrade evaluations, and realistic replay constraints. We present SolMEV, a CPU-reproducible cluster-sampling framework unifying permutation-gated detection, causal upgrade evaluation, counterfactual replay, and out-of-attack wallet recognition across 12,546 64-slot clusters (epochs 741--1084; 84.45M swaps). On 2,000 early clusters, our strict rule passes $5\times$ controls (1,364 cases; 90.4\% slippage pressure vs.\ 11.0\% controls; $\kappa = 0.902$), whereas late windows fail order controls (29.3\% noise) and span-stratified Jito checks expose Simpson's paradox. On 10,000 confirmatory clusters, Block Assembly Marketplace yields no detectable reduction on single-wallet rates ($-8.5\%$ raw; $-12.1\%$ optimistically debiased, CI $-51.1\%$ to $+43.8\%$; non-absorbing $\mathrm{DID}_M$ likewise shows no reduction), with sparse tight cases (4.5\%) limiting residual power. Under exogenous Binance controls, 50-ms SIMD-0525 cuts lower failed transactions by 6.57~pp (diminishing by 200~ms) and priority fees by 1.13~pp (Holm $p < 0.001$), while Alpenglow pairs a $+5.34$~pp failure surge with a $-5.51$~pp launch drop. Spam erodes random ordering (76.2\% to 38.4\%) and eight-proposer MCP (72.9\% to 33.7\%, $-17.2$~SOL welfare), whereas marginal-price batching retains 92.0\%--100.0\% ($+164.5$/$+160.1$~SOL welfare). Context-augmented trees retain 54.9\% four-way fee-matched hit@1 and 38.0\% top-0.01\% precision (30.0\% confirmed non-sandwich bots, $18.8\times$ background), while unseen wallets drift to 14.4\%--27.8\%.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -92,11 +96,11 @@ The authors thank the University of Information Technology, Vietnam National Uni
 
 \input{sections/bib.tex}
 
-\vspace{-6pt}
+\vspace{-14pt}
 \begin{IEEEbiographynophoto}{Tan-Vi Le}
 is pursuing the B.S.\ degree at the University of Information Technology, Vietnam National University Ho Chi Minh City (UIT--VNUHCM), Vietnam. His research interests include blockchain security, DeFi, MEV, and empirical machine learning.
 \end{IEEEbiographynophoto}
-\vspace{-8pt}
+\vspace{-16pt}
 \begin{IEEEbiographynophoto}{Tuan-Dung Tran}
 is a faculty member at the University of Information Technology, Vietnam National University Ho Chi Minh City (UIT--VNUHCM), Vietnam. His research interests include distributed systems, blockchain security, network measurement, and dependable computing.
 \end{IEEEbiographynophoto}

@@ -42,6 +42,7 @@ APPENDIX_B_SCRIPTS = [
     "validation/rq1_tier_a_p09_p10_audit.py",
     "validation/rq1_jito_txspan_audit_v5.py",
     "validation/rq2_confirmatory_slippage_v5.py",
+    "validation/v53_closure_microaudits.py",
     "causal/rq2_confirm_v2_audit.py",
     "causal/rq2_local_sa_fig3_v2.py",
     "causal/rq2_rr_full_horizon_v3.py",
