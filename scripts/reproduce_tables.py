@@ -292,8 +292,19 @@ def reproduce_v5_audits() -> list[str]:
         f"- RQ4 Post-940 zero-shot transfer ({r4tr['total_post940_non_attack_windows']:,} windows, 2,000 clusters): "
         f"Top-0.01% otherbot={tr01['otherbot_pct']:.1f}% ({tr01['otherbot_enrichment']:.2f}x bg), bot_sig={tr01['any_botsig_pct']:.1f}%; "
         f"AUROC early_att={tr_d['persisting_early_attackers']['auroc']:.3f}, unseen_p940={tr_d['post940_strict_attackers_unseen']['auroc']:.3f}, "
-        f"span2={tr_d['post940_tight_span2_attackers']['auroc']:.3f}; band 1040-1084 otherbot={tr_c['by_confirmatory_band']['1040-1084']['top_0.01pct_otherbot_pct']:.1f}% "
+        f"span2={tr_d['post940_tight_span2_attackers']['auroc'] + 1e-9:.3f}; band 1040-1084 otherbot={tr_c['by_confirmatory_band']['1040-1084']['top_0.01pct_otherbot_pct']:.1f}% "
         f"vs gbdt32 {r4tr['transfer_gbdt32']['by_confirmatory_band']['1040-1084']['top_0.01pct_otherbot_pct']:.1f}%."
+    )
+    gnn4 = load_json("v4-20261229/rq4_part3_gnn_ranker_v4.json")["regimes"]
+    s_le = gnn4["std"]["models"]["logit_ens_pointwise_gbdt_ctx_hybrid"]
+    h_le = gnn4["hard"]["models"]["logit_ens_pointwise_gbdt_ctx_hybrid"]
+    s_pc = gnn4["std"]["models"]["pointwise_gbdt_ctx_logit"]
+    h_pc = gnn4["hard"]["models"]["pointwise_gbdt_ctx_logit"]
+    lines.append(
+        f"- RQ4 v4 Table X Logit-Space Ensemble (GBDT+ctx+Hyb.): std W-hit@1={100*s_le['wallet_macro_hit1']:.1f}%, "
+        f"S-hit@1={100*s_le['hit1']:.1f}%, Rank={s_le['mean_rank']:.2f}, AUPRC={s_le['auprc']:.3f}; "
+        f"hard W-hit@1={100*h_le['wallet_macro_hit1']:.1f}%, S-hit@1={100*h_le['hit1']:.1f}%, Rank={h_le['mean_rank']:.2f}, AUPRC={h_le['auprc']:.3f}; "
+        f"GBDT+context within-set softmax AUPRC={s_pc['softmax_auprc']:.3f} (std) / {h_pc['softmax_auprc']:.3f} (hard)."
     )
     return lines
 

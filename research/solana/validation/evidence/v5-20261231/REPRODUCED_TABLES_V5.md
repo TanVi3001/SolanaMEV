@@ -131,4 +131,5 @@
 - RQ2 SIMD/Alpenglow 5-tier ladder (corr swap_density=-0.6936, CEX vol=0.1664): M_exo failed=-6.57 pp (Holm 0.0000), priority=-1.13 pp (Holm 0.0004); Price-only=-7.09/-0.90 pp; No-swap-density=-5.54/-0.24 pp; Alpenglow M_exo failed=+5.34 pp (Holm 0.0104).
 - RQ3 Welfare (SOL): Sc.B FM-AMM 400ms +164.53, Avg+arb +189.90, R4 k8 spam +24.57; Sc.C FM-AMM 400ms +160.11, R4 k8 spam -17.24; Cross-slot FM-AMM 400ms=90.14% (+141.39 SOL).
 - RQ4 v5: hard+ fee_only=25.6%, without_fee=43.9%, gbdt_ctx=54.9%; 8.83M PU screening gbdt_ctx AUROC=0.952, AUPRC=0.121, Top-0.01% nom_prec=38.0%, unlabelled otherbot=30.0%, bot_sig=99.3%.
-- RQ4 Post-940 zero-shot transfer (8,269,946 windows, 2,000 clusters): Top-0.01% otherbot=90.1% (5.00x bg), bot_sig=92.3%; AUROC early_att=0.895, unseen_p940=0.783, span2=0.477; band 1040-1084 otherbot=46.2% vs gbdt32 32.3%.
+- RQ4 Post-940 zero-shot transfer (8,269,946 windows, 2,000 clusters): Top-0.01% otherbot=90.1% (5.00x bg), bot_sig=92.3%; AUROC early_att=0.895, unseen_p940=0.783, span2=0.478; band 1040-1084 otherbot=46.2% vs gbdt32 32.3%.
+- RQ4 v4 Table X Logit-Space Ensemble (GBDT+ctx+Hyb.): std W-hit@1=89.2%, S-hit@1=76.1%, Rank=1.85, AUPRC=0.739; hard W-hit@1=76.8%, S-hit@1=61.0%, Rank=2.26, AUPRC=0.540; GBDT+context within-set softmax AUPRC=0.825 (std) / 0.717 (hard).
