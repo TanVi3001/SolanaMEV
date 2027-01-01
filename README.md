@@ -9,7 +9,7 @@ Official research artifact, CPU-reproducible source code, SHA-256 locked empiric
 
 > **Auditing Solana Sandwich Attacks Across Protocol Upgrades via Cluster Sampling and Counterfactual Replay**
 >
-> **Authors:** Tan-Vi Le and Tuan-Dung Tran (Corresponding Author: `dungtrt@uit.edu.vn`)
+> **Authors:** Tan-Vi Le, Minh-Trong Tra, and Tuan-Dung Tran (Corresponding Author: `dungtrt@uit.edu.vn`)
 > **Affiliation:** University of Information Technology, Vietnam National University Ho Chi Minh City (UIT--VNUHCM)
 
 ---
@@ -148,7 +148,7 @@ Re-running the entire pipeline from raw Old Faithful CAR archives requires **8 C
 
 ```bibtex
 @article{le2026solmev,
-  author  = {Tan-Vi Le and Tuan-Dung Tran},
+  author  = {Tan-Vi Le and Minh-Trong Tra and Tuan-Dung Tran},
   title   = {Auditing Solana Sandwich Attacks Across Protocol Upgrades via Cluster Sampling and Counterfactual Replay},
   journal = {IEEE Transactions on Dependable and Secure Computing},
   year    = {2026},

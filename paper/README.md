@@ -3,7 +3,7 @@
 This directory contains the self-contained `IEEEtran` (`10pt,journal,compsoc`) LaTeX source, vector PDF figures, and compiled PDFs for:
 
 > **Auditing Solana Sandwich Attacks Across Protocol Upgrades via Cluster Sampling and Counterfactual Replay**
-> Tan-Vi Le and Tuan-Dung Tran (University of Information Technology, VNU-HCM)
+> Tan-Vi Le, Minh-Trong Tra, and Tuan-Dung Tran (University of Information Technology, VNU-HCM)
 
 ## Contents
 
