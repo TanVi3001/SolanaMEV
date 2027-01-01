@@ -100,10 +100,12 @@ SolanaMEV/
 │   ├── verify_artifact.py                     # Full SHA-256 & manifest verifier (55 scripts, 10 evidence dirs)
 │   ├── reproduce_tables.py                    # Regenerates Tables VI–XI & v5/v5.3 audits from locked JSONs
 │   └── plot_paper_figures.py                  # Renders Figs. 3, 5, and 6 vector PDFs
-├── paper/                                     # Self-contained IEEE TDSC LaTeX source (18p main + 5p supp.)
+├── paper/                                     # Self-contained IEEE TDSC LaTeX source & compiled PDFs
 │   ├── paper.tex                              # Main manuscript (18 pages, compsoc IEEEtran)
+│   ├── paper.pdf                              # Pre-compiled 18-page main manuscript (v5.3.1, 0/0/0)
 │   ├── supplemental.tex                       # Supplemental Material (5 pages, S.1–S.3)
-│   ├── SHA256SUMS.txt                         # 20 frozen LaTeX & figure digests
+│   ├── supplemental.pdf                       # Pre-compiled 5-page supplemental document (v5.3.1, 0/0/0)
+│   ├── SHA256SUMS.txt                         # 20 frozen LaTeX, figure & PDF digests
 │   ├── sections/                              # 01_intro.tex .. 08_conclusion.tex, bib.tex
 │   └── figures/                               # Embedded-font vector PDFs (Figs. 1–6)
 └── research/solana/                           # Core SolMEV codebase & locked evidence
