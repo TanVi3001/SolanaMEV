@@ -329,6 +329,79 @@ def reproduce_v5_audits() -> list[str]:
     return lines
 
 
+def reproduce_v6_audits() -> list[str]:
+    b6 = load_json("v6-20270101/rq2_v6_bam_audit.json")
+    s6 = load_json("v6-20270101/rq2_v6_simd_sensitivity.json")
+    r6 = load_json("v6-20270101/rq3_v6_unified_welfare.json")
+    q6 = load_json("v6-20270101/rq4_v6_hardplus_pu_rolling.json")
+    j6 = load_json("v6-20270101/rq1_v6_jito_and_boundary_ci.json")
+
+    lines = ["", "## Extended v6 Audits (Telemetry Provenance, Unified Common-Baseline Replay, Strict Ties & Rolling Cutoffs)"]
+    mh = j6["jito_mh_span_2_3_4"]
+    ta = j6["tier_a_slicing_unique_vs_shifted"]
+    lines.append(
+        f"- RQ1 v6 Jito & Tier A: span 2-4 {j6['jito_exact_decomposition_1364']['span_2_to_4_main']} vs. "
+        f"{j6['jito_exact_decomposition_1364']['span_2_to_4_distinct_ctrl']} (MH OR={mh['mh_or']:.3f} {mh['mh_or_ci95_rbg']}, "
+        f"std RD={mh['mh_risk_diff_pp']:+.2f} pp {mh['mh_risk_diff_pp_ci95']}); Tier A unique={ta['unique_interior_cases_shift0']} "
+        f"(0/{ta['total_comparisons_across_4_shifts']}), boundary diff={ta['boundary_vs_interior_paired_diff_per_100k']:+.3f} "
+        f"{ta['boundary_vs_interior_ci95_per_100k']} (p={ta['boundary_vs_interior_p']:.3f})."
+    )
+    fe_t = b6["fe_poisson_rebuilt"]["primary_trillium_145ep_vote_fe"]["per_swap"]
+    fe_p = b6["fe_poisson_rebuilt"]["onchain_pda_bamraw_964_1084_only"]["per_swap"]
+    dm_t = b6["did_m_unified_and_lovo"]["trillium_145ep_vote_fe"]["swap_weighted"]
+    dm_p = b6["did_m_unified_and_lovo"]["onchain_pda_964_1084_only"]["swap_weighted"]
+    cs_t = b6["cohort_cs_did_and_joint_rr"]["trillium_post940_documented_cohorts"]["pre24"]
+    cs_p = b6["cohort_cs_did_and_joint_rr"]["pda_post964_documented_cohorts"]["pre24"]
+    lines.append(
+        f"- RQ2 v6 Clean BAM (0 forced zeros): Trillium 145-ep FE={fe_t['est_pct']:+.2f}% {fe_t['ci95_pct']} (p={fe_t['p']:.3f}), "
+        f"DID_M={dm_t['est']:+.2f} {dm_t['ci95']} (p={dm_t['p_boot_normal']:.3f}, LOVO={dm_t['lovo_range']}), CS pre24={cs_t['post_att_per_100k']:+.2f}; "
+        f"PDA 964+ FE={fe_p['est_pct']:+.2f}% {fe_p['ci95_pct']} (p={fe_p['p']:.3f}), DID_M={dm_p['est']:+.2f} {dm_p['ci95']} "
+        f"(p={dm_p['p_boot_normal']:.3f}, LOVO={dm_p['lovo_range']}), CS pre24={cs_p['post_att_per_100k']:+.2f}."
+    )
+    ov = s6["date_overlap_audit"]
+    ex_q = s6["specs"]["M_exo_quadratic"]
+    lg_q = s6["specs"]["M_exo_lag1_nonoverlap_quadratic"]
+    ex_l = s6["specs"]["M_exo_linear"]
+    lines.append(
+        f"- RQ2 v6 SIMD/Alpenglow Sensitivity (overlap {ov['adjacent_overlap_share_pct']:.1f}% -> 0.0% lag-1): "
+        f"M_exo_lag1 Fail={100*lg_q['failed_share']['common_slope_step_50ms']['est']:+.2f} pp (Holm {lg_q['failed_share']['common_slope_step_50ms']['p_holm']:.4f}), "
+        f"Prio={100*lg_q['priority_share']['common_slope_step_50ms']['est']:+.2f} pp (Holm {lg_q['priority_share']['common_slope_step_50ms']['p_holm']:.4f}); "
+        f"Alpenglow Fail M_exo com={100*ex_q['failed_share']['common_slope_alpenglow']['est']:+.2f} (Holm {ex_q['failed_share']['common_slope_alpenglow']['p_holm']:.4f}) "
+        f"vs sep={100*ex_q['failed_share']['separate_steps']['alpenglow_1064']['est']:+.2f} (Holm {ex_q['failed_share']['separate_steps']['alpenglow_1064']['p_holm']:.4f}), "
+        f"lin com={100*ex_l['failed_share']['common_slope_alpenglow']['est']:+.2f}."
+    )
+    for sc in ("B", "C"):
+        sr = r6["scenarios"][sc]["rules"]
+        fm = sr["R2_FMAMM_400ms"]
+        arb = sr["R2_Avg_400ms_arb50"]
+        r1 = sr["R1_spam"]
+        r4s = sr["R4_k8_spam_shuf"]
+        r4d = sr["R4_k8_spam_det"]
+        lines.append(
+            f"- RQ3 v6 Unified Common-Baseline Sc.{sc}: R1_spam={r1['attack_harm_reduction_pct_ci95'][0]:.2f}% (Gain {r1['common_baseline_r0_user_gain']['total_filled_both_gain_sol_ci95'][0]:+.2f} SOL); "
+            f"R4_k8_shuf={r4s['attack_harm_reduction_pct_ci95'][0]:.2f}% (Gain {r4s['common_baseline_r0_user_gain']['total_filled_both_gain_sol_ci95']}); "
+            f"R4_k8_det={r4d['attack_harm_reduction_pct_ci95'][0]:.2f}% (Gain {r4d['common_baseline_r0_user_gain']['total_filled_both_gain_sol_ci95']}); "
+            f"FM-AMM 400ms={fm['attack_harm_reduction_pct_ci95'][0]:.2f}% (Gain {fm['common_baseline_r0_user_gain']['total_filled_both_gain_sol_ci95'][0]:+.2f}, c_miss 2%={fm['opportunity_cost_adjusted_welfare_sol']['c_miss_2.0pct']:+.2f}); "
+            f"Avg+arb={arb['attack_harm_reduction_pct_ci95'][0]:.2f}% (Gain {arb['common_baseline_r0_user_gain']['total_filled_both_gain_sol_ci95'][0]:+.2f})."
+        )
+    hp1 = q6["hardplus_ln1p_3bin_common"]["models"]
+    hp2 = q6["hardplus_log10_4bin_common"]["models"]
+    b01 = q6["screening_8_83m_paired_comparison"]["budgets"]["top_0.01pct"]
+    rc = q6["rolling_chronological_cutoffs"]
+    lines.append(
+        f"- RQ4 v6 Strict Ties-as-Misses hard+ (327 common wal): ln1p Fee={100*hp1['fee_only_5']['ties_as_misses']['W_hit1']:.1f}% / cl.ctx={100*hp1['gbdt_cl_ctx_40']['ties_as_misses']['W_hit1']:.1f}%; "
+        f"log10 Fee={100*hp2['fee_only_5']['ties_as_misses']['W_hit1']:.1f}% / GBDT32={100*hp2['gbdt_32']['ties_as_misses']['W_hit1']:.1f}% / cl.ctx={100*hp2['gbdt_cl_ctx_40']['ties_as_misses']['W_hit1']:.1f}%."
+    )
+    lines.append(
+        f"- RQ4 v6 Paired 8.83M Top-0.01% ({b01['K_alerts']} alerts): GBDT32={b01['gbdt32_tp_windows']} win ({b01['gbdt32_distinct_pos_wallets']} wal) vs "
+        f"cl.ctx(40)={b01['gbdt_clctx40_tp_windows']} ({b01['gbdt_clctx40_distinct_pos_wallets']} wal), diff={b01['diff_tp_windows_clctx_minus_32']} {b01['diff_tp_windows_ci95_wallet_boot']}; "
+        f"Rolling cutoffs emerging W@1 (cl.ctx): 810={100*rc['cutoff_810']['models']['gbdt_cl_ctx_40']['unseen_emerging_only']['ties_as_misses']['W_hit1']:.1f}%, "
+        f"849={100*rc['cutoff_849']['models']['gbdt_cl_ctx_40']['unseen_emerging_only']['ties_as_misses']['W_hit1']:.1f}%, "
+        f"880={100*rc['cutoff_880']['models']['gbdt_cl_ctx_40']['unseen_emerging_only']['ties_as_misses']['W_hit1']:.1f}%."
+    )
+    return lines
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Regenerate SolMEV Tables VI-XI from named locked JSON artifacts.")
     ap.add_argument("--out-md", type=pathlib.Path, default=None, help="Optional path to write Markdown report")
@@ -340,6 +413,7 @@ def main() -> int:
     out += reproduce_tables_viii_ix()
     out += reproduce_tables_x_xi()
     out += reproduce_v5_audits()
+    out += reproduce_v6_audits()
     text = "\n".join(out) + "\n"
 
     if args.out_md is not None:

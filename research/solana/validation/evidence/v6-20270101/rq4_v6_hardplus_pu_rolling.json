@@ -1,0 +1,862 @@
+{
+  "version": "rq4-v6-hardplus-pu-rolling-20270101",
+  "runtime_s": 1734.6,
+  "common_eligible_wallets": 327,
+  "hardplus_ln1p_3bin_common": {
+    "n_sets": 2731,
+    "n_wallets": 327,
+    "unique_neg_wallets": 26483,
+    "neg_wallets_reused_across_folds": 1983,
+    "neg_wallet_cross_fold_reuse_pct": 7.49,
+    "models": {
+      "fee_only_5": {
+        "n_sets": 2731,
+        "n_wallets": 327,
+        "set_averaged_chance": 0.1398,
+        "wallet_weighted_chance": 0.1692,
+        "mean_rank": 5.793,
+        "raw_auprc": 0.1545,
+        "ties_as_misses": {
+          "W_hit1": 0.0641,
+          "W_hit1_ci95": [
+            0.0485,
+            0.0797
+          ],
+          "S_hit1": 0.0886
+        },
+        "fractional_tie_credit": {
+          "W_hit1": 0.2513,
+          "W_hit1_ci95": [
+            0.2333,
+            0.2678
+          ],
+          "S_hit1": 0.1828
+        }
+      },
+      "without_fee_27": {
+        "n_sets": 2731,
+        "n_wallets": 327,
+        "set_averaged_chance": 0.1398,
+        "wallet_weighted_chance": 0.1692,
+        "mean_rank": 2.956,
+        "raw_auprc": 0.3974,
+        "ties_as_misses": {
+          "W_hit1": 0.4532,
+          "W_hit1_ci95": [
+            0.4174,
+            0.4921
+          ],
+          "S_hit1": 0.4658
+        },
+        "fractional_tie_credit": {
+          "W_hit1": 0.4534,
+          "W_hit1_ci95": [
+            0.4174,
+            0.4923
+          ],
+          "S_hit1": 0.4663
+        }
+      },
+      "gbdt_32": {
+        "n_sets": 2731,
+        "n_wallets": 327,
+        "set_averaged_chance": 0.1398,
+        "wallet_weighted_chance": 0.1692,
+        "mean_rank": 2.737,
+        "raw_auprc": 0.4163,
+        "ties_as_misses": {
+          "W_hit1": 0.4951,
+          "W_hit1_ci95": [
+            0.4586,
+            0.5331
+          ],
+          "S_hit1": 0.4826
+        },
+        "fractional_tie_credit": {
+          "W_hit1": 0.4961,
+          "W_hit1_ci95": [
+            0.4596,
+            0.5335
+          ],
+          "S_hit1": 0.4837
+        }
+      },
+      "gbdt_cl_ctx_40": {
+        "n_sets": 2731,
+        "n_wallets": 327,
+        "set_averaged_chance": 0.1398,
+        "wallet_weighted_chance": 0.1692,
+        "mean_rank": 2.751,
+        "raw_auprc": 0.4226,
+        "ties_as_misses": {
+          "W_hit1": 0.5003,
+          "W_hit1_ci95": [
+            0.463,
+            0.5375
+          ],
+          "S_hit1": 0.4833
+        },
+        "fractional_tie_credit": {
+          "W_hit1": 0.501,
+          "W_hit1_ci95": [
+            0.4634,
+            0.5383
+          ],
+          "S_hit1": 0.4846
+        }
+      }
+    }
+  },
+  "hardplus_log10_4bin_common": {
+    "n_sets": 2838,
+    "n_wallets": 327,
+    "unique_neg_wallets": 31728,
+    "neg_wallets_reused_across_folds": 3178,
+    "neg_wallet_cross_fold_reuse_pct": 10.02,
+    "models": {
+      "fee_only_5": {
+        "n_sets": 2838,
+        "n_wallets": 327,
+        "set_averaged_chance": 0.1095,
+        "wallet_weighted_chance": 0.1218,
+        "mean_rank": 6.051,
+        "raw_auprc": 0.1565,
+        "ties_as_misses": {
+          "W_hit1": 0.1478,
+          "W_hit1_ci95": [
+            0.1222,
+            0.1742
+          ],
+          "S_hit1": 0.1272
+        },
+        "fractional_tie_credit": {
+          "W_hit1": 0.3042,
+          "W_hit1_ci95": [
+            0.28,
+            0.3286
+          ],
+          "S_hit1": 0.2039
+        }
+      },
+      "without_fee_27": {
+        "n_sets": 2838,
+        "n_wallets": 327,
+        "set_averaged_chance": 0.1095,
+        "wallet_weighted_chance": 0.1218,
+        "mean_rank": 3.015,
+        "raw_auprc": 0.376,
+        "ties_as_misses": {
+          "W_hit1": 0.4733,
+          "W_hit1_ci95": [
+            0.4352,
+            0.511
+          ],
+          "S_hit1": 0.4665
+        },
+        "fractional_tie_credit": {
+          "W_hit1": 0.4743,
+          "W_hit1_ci95": [
+            0.4372,
+            0.5122
+          ],
+          "S_hit1": 0.4672
+        }
+      },
+      "gbdt_32": {
+        "n_sets": 2838,
+        "n_wallets": 327,
+        "set_averaged_chance": 0.1095,
+        "wallet_weighted_chance": 0.1218,
+        "mean_rank": 2.828,
+        "raw_auprc": 0.395,
+        "ties_as_misses": {
+          "W_hit1": 0.5497,
+          "W_hit1_ci95": [
+            0.5152,
+            0.5841
+          ],
+          "S_hit1": 0.4708
+        },
+        "fractional_tie_credit": {
+          "W_hit1": 0.5522,
+          "W_hit1_ci95": [
+            0.5164,
+            0.5867
+          ],
+          "S_hit1": 0.4718
+        }
+      },
+      "gbdt_cl_ctx_40": {
+        "n_sets": 2838,
+        "n_wallets": 327,
+        "set_averaged_chance": 0.1095,
+        "wallet_weighted_chance": 0.1218,
+        "mean_rank": 2.809,
+        "raw_auprc": 0.4014,
+        "ties_as_misses": {
+          "W_hit1": 0.5456,
+          "W_hit1_ci95": [
+            0.5076,
+            0.5819
+          ],
+          "S_hit1": 0.4739
+        },
+        "fractional_tie_credit": {
+          "W_hit1": 0.5475,
+          "W_hit1_ci95": [
+            0.5096,
+            0.5842
+          ],
+          "S_hit1": 0.4752
+        }
+      }
+    }
+  },
+  "screening_8_83m_paired_comparison": {
+    "n_windows": 8829726,
+    "gbdt32_auroc": 0.9525,
+    "gbdt32_auprc": 0.114,
+    "gbdt_clctx40_auroc": 0.9528,
+    "gbdt_clctx40_auprc": 0.1138,
+    "budgets": {
+      "top_0.01pct": {
+        "K_alerts": 883,
+        "gbdt32_tp_windows": 338,
+        "gbdt32_distinct_pos_wallets": 185,
+        "gbdt32_distinct_unlabelled_wallets": 232,
+        "gbdt_clctx40_tp_windows": 326,
+        "gbdt_clctx40_distinct_pos_wallets": 175,
+        "gbdt_clctx40_distinct_unlabelled_wallets": 226,
+        "diff_tp_windows_clctx_minus_32": -12,
+        "diff_tp_windows_ci95_wallet_boot": [
+          -31.0,
+          8.0
+        ],
+        "diff_distinct_wallets_clctx_minus_32": -10,
+        "diff_distinct_wallets_ci95": [
+          -19.0,
+          -2.0
+        ]
+      },
+      "top_0.05pct": {
+        "K_alerts": 4415,
+        "gbdt32_tp_windows": 779,
+        "gbdt32_distinct_pos_wallets": 266,
+        "gbdt32_distinct_unlabelled_wallets": 1466,
+        "gbdt_clctx40_tp_windows": 763,
+        "gbdt_clctx40_distinct_pos_wallets": 263,
+        "gbdt_clctx40_distinct_unlabelled_wallets": 1434,
+        "diff_tp_windows_clctx_minus_32": -16,
+        "diff_tp_windows_ci95_wallet_boot": [
+          -41.0,
+          4.0
+        ],
+        "diff_distinct_wallets_clctx_minus_32": -3,
+        "diff_distinct_wallets_ci95": [
+          -10.0,
+          3.0
+        ]
+      },
+      "top_0.1pct": {
+        "K_alerts": 8830,
+        "gbdt32_tp_windows": 940,
+        "gbdt32_distinct_pos_wallets": 282,
+        "gbdt32_distinct_unlabelled_wallets": 3790,
+        "gbdt_clctx40_tp_windows": 950,
+        "gbdt_clctx40_distinct_pos_wallets": 279,
+        "gbdt_clctx40_distinct_unlabelled_wallets": 3766,
+        "diff_tp_windows_clctx_minus_32": 10,
+        "diff_tp_windows_ci95_wallet_boot": [
+          -13.0,
+          39.0
+        ],
+        "diff_distinct_wallets_clctx_minus_32": -3,
+        "diff_distinct_wallets_ci95": [
+          -8.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "rolling_chronological_cutoffs": {
+    "cutoff_810": {
+      "train_epochs": "741-810",
+      "test_epochs": "811-919",
+      "n_train_sets": 1491,
+      "n_test_sets": 1505,
+      "n_unseen_emerging_wallets": 22,
+      "models": {
+        "gbdt_32": {
+          "all_future": {
+            "n_sets": 1505,
+            "n_wallets": 60,
+            "set_averaged_chance": 0.0477,
+            "wallet_weighted_chance": 0.0477,
+            "mean_rank": 2.513,
+            "raw_auprc": 0.4864,
+            "ties_as_misses": {
+              "W_hit1": 0.71,
+              "W_hit1_ci95": [
+                0.626,
+                0.7825
+              ],
+              "S_hit1": 0.5336
+            },
+            "fractional_tie_credit": {
+              "W_hit1": 0.71,
+              "W_hit1_ci95": [
+                0.626,
+                0.7825
+              ],
+              "S_hit1": 0.5336
+            }
+          },
+          "unseen_emerging_only": {
+            "n_sets": 878,
+            "n_wallets": 22,
+            "set_averaged_chance": 0.0476,
+            "wallet_weighted_chance": 0.0476,
+            "mean_rank": 2.79,
+            "raw_auprc": 0.3671,
+            "ties_as_misses": {
+              "W_hit1": 0.4644,
+              "W_hit1_ci95": [
+                0.3076,
+                0.6144
+              ],
+              "S_hit1": 0.4362
+            },
+            "fractional_tie_credit": {
+              "W_hit1": 0.4644,
+              "W_hit1_ci95": [
+                0.3076,
+                0.6144
+              ],
+              "S_hit1": 0.4362
+            }
+          },
+          "per_emerging_wallet": {
+            "23LDgDmL": {
+              "n_sets": 3,
+              "hit1": 0.333
+            },
+            "3CUQBT46": {
+              "n_sets": 1,
+              "hit1": 1.0
+            },
+            "4PHRb2Za": {
+              "n_sets": 2,
+              "hit1": 0.0
+            },
+            "4gAGBDuA": {
+              "n_sets": 1,
+              "hit1": 1.0
+            },
+            "5cJT1m56": {
+              "n_sets": 52,
+              "hit1": 0.0
+            },
+            "6GxSn8st": {
+              "n_sets": 2,
+              "hit1": 0.5
+            },
+            "7nRRcwo7": {
+              "n_sets": 17,
+              "hit1": 0.059
+            },
+            "89grwsNN": {
+              "n_sets": 1,
+              "hit1": 1.0
+            },
+            "8JvnZudA": {
+              "n_sets": 1,
+              "hit1": 0.0
+            },
+            "94hcX1Dk": {
+              "n_sets": 39,
+              "hit1": 0.59
+            },
+            "98kkrP3h": {
+              "n_sets": 3,
+              "hit1": 0.0
+            },
+            "9Z6cnduQ": {
+              "n_sets": 2,
+              "hit1": 0.5
+            },
+            "Ae2y1DPK": {
+              "n_sets": 2,
+              "hit1": 1.0
+            },
+            "BBM1y7LW": {
+              "n_sets": 4,
+              "hit1": 0.25
+            },
+            "C3PF71Q4": {
+              "n_sets": 1,
+              "hit1": 1.0
+            },
+            "DuxoEew4": {
+              "n_sets": 89,
+              "hit1": 0.292
+            },
+            "Eg4NxC7p": {
+              "n_sets": 117,
+              "hit1": 0.615
+            },
+            "G5h2vkQn": {
+              "n_sets": 48,
+              "hit1": 0.188
+            },
+            "G6yupwyG": {
+              "n_sets": 2,
+              "hit1": 0.5
+            },
+            "Magic5Km": {
+              "n_sets": 10,
+              "hit1": 0.7
+            },
+            "STorreSu": {
+              "n_sets": 476,
+              "hit1": 0.489
+            },
+            "oeMyMFUt": {
+              "n_sets": 5,
+              "hit1": 0.2
+            }
+          }
+        },
+        "gbdt_cl_ctx_40": {
+          "all_future": {
+            "n_sets": 1505,
+            "n_wallets": 60,
+            "set_averaged_chance": 0.0477,
+            "wallet_weighted_chance": 0.0477,
+            "mean_rank": 2.475,
+            "raw_auprc": 0.5112,
+            "ties_as_misses": {
+              "W_hit1": 0.6923,
+              "W_hit1_ci95": [
+                0.6086,
+                0.7695
+              ],
+              "S_hit1": 0.5515
+            },
+            "fractional_tie_credit": {
+              "W_hit1": 0.6923,
+              "W_hit1_ci95": [
+                0.6086,
+                0.7695
+              ],
+              "S_hit1": 0.5518
+            }
+          },
+          "unseen_emerging_only": {
+            "n_sets": 878,
+            "n_wallets": 22,
+            "set_averaged_chance": 0.0476,
+            "wallet_weighted_chance": 0.0476,
+            "mean_rank": 2.738,
+            "raw_auprc": 0.4059,
+            "ties_as_misses": {
+              "W_hit1": 0.4269,
+              "W_hit1_ci95": [
+                0.2862,
+                0.5931
+              ],
+              "S_hit1": 0.4579
+            },
+            "fractional_tie_credit": {
+              "W_hit1": 0.4269,
+              "W_hit1_ci95": [
+                0.2862,
+                0.5932
+              ],
+              "S_hit1": 0.4584
+            }
+          },
+          "per_emerging_wallet": {
+            "23LDgDmL": {
+              "n_sets": 3,
+              "hit1": 0.667
+            },
+            "3CUQBT46": {
+              "n_sets": 1,
+              "hit1": 1.0
+            },
+            "4PHRb2Za": {
+              "n_sets": 2,
+              "hit1": 0.0
+            },
+            "4gAGBDuA": {
+              "n_sets": 1,
+              "hit1": 1.0
+            },
+            "5cJT1m56": {
+              "n_sets": 52,
+              "hit1": 0.019
+            },
+            "6GxSn8st": {
+              "n_sets": 2,
+              "hit1": 0.5
+            },
+            "7nRRcwo7": {
+              "n_sets": 17,
+              "hit1": 0.059
+            },
+            "89grwsNN": {
+              "n_sets": 1,
+              "hit1": 0.0
+            },
+            "8JvnZudA": {
+              "n_sets": 1,
+              "hit1": 0.0
+            },
+            "94hcX1Dk": {
+              "n_sets": 39,
+              "hit1": 0.59
+            },
+            "98kkrP3h": {
+              "n_sets": 3,
+              "hit1": 0.0
+            },
+            "9Z6cnduQ": {
+              "n_sets": 2,
+              "hit1": 0.5
+            },
+            "Ae2y1DPK": {
+              "n_sets": 2,
+              "hit1": 1.0
+            },
+            "BBM1y7LW": {
+              "n_sets": 4,
+              "hit1": 0.0
+            },
+            "C3PF71Q4": {
+              "n_sets": 1,
+              "hit1": 1.0
+            },
+            "DuxoEew4": {
+              "n_sets": 89,
+              "hit1": 0.236
+            },
+            "Eg4NxC7p": {
+              "n_sets": 117,
+              "hit1": 0.59
+            },
+            "G5h2vkQn": {
+              "n_sets": 48,
+              "hit1": 0.188
+            },
+            "G6yupwyG": {
+              "n_sets": 2,
+              "hit1": 0.5
+            },
+            "Magic5Km": {
+              "n_sets": 10,
+              "hit1": 0.8
+            },
+            "STorreSu": {
+              "n_sets": 476,
+              "hit1": 0.544
+            },
+            "oeMyMFUt": {
+              "n_sets": 5,
+              "hit1": 0.2
+            }
+          }
+        }
+      }
+    },
+    "cutoff_849": {
+      "train_epochs": "741-849",
+      "test_epochs": "850-919",
+      "n_train_sets": 2199,
+      "n_test_sets": 797,
+      "n_unseen_emerging_wallets": 6,
+      "models": {
+        "gbdt_32": {
+          "all_future": {
+            "n_sets": 797,
+            "n_wallets": 19,
+            "set_averaged_chance": 0.0476,
+            "wallet_weighted_chance": 0.0476,
+            "mean_rank": 2.202,
+            "raw_auprc": 0.6653,
+            "ties_as_misses": {
+              "W_hit1": 0.5846,
+              "W_hit1_ci95": [
+                0.3997,
+                0.7776
+              ],
+              "S_hit1": 0.6725
+            },
+            "fractional_tie_credit": {
+              "W_hit1": 0.5861,
+              "W_hit1_ci95": [
+                0.4005,
+                0.779
+              ],
+              "S_hit1": 0.6731
+            }
+          },
+          "unseen_emerging_only": {
+            "n_sets": 209,
+            "n_wallets": 6,
+            "set_averaged_chance": 0.0476,
+            "wallet_weighted_chance": 0.0476,
+            "mean_rank": 4.947,
+            "raw_auprc": 0.1259,
+            "ties_as_misses": {
+              "W_hit1": 0.0821,
+              "W_hit1_ci95": [
+                0.0,
+                0.1599
+              ],
+              "S_hit1": 0.1627
+            },
+            "fractional_tie_credit": {
+              "W_hit1": 0.087,
+              "W_hit1_ci95": [
+                0.0098,
+                0.1646
+              ],
+              "S_hit1": 0.1651
+            }
+          },
+          "per_emerging_wallet": {
+            "4PHRb2Za": {
+              "n_sets": 2,
+              "hit1": 0.0
+            },
+            "5cJT1m56": {
+              "n_sets": 52,
+              "hit1": 0.058
+            },
+            "7nRRcwo7": {
+              "n_sets": 17,
+              "hit1": 0.0
+            },
+            "8JvnZudA": {
+              "n_sets": 1,
+              "hit1": 0.0
+            },
+            "DuxoEew4": {
+              "n_sets": 89,
+              "hit1": 0.247
+            },
+            "G5h2vkQn": {
+              "n_sets": 48,
+              "hit1": 0.188
+            }
+          }
+        },
+        "gbdt_cl_ctx_40": {
+          "all_future": {
+            "n_sets": 797,
+            "n_wallets": 19,
+            "set_averaged_chance": 0.0476,
+            "wallet_weighted_chance": 0.0476,
+            "mean_rank": 2.312,
+            "raw_auprc": 0.6646,
+            "ties_as_misses": {
+              "W_hit1": 0.585,
+              "W_hit1_ci95": [
+                0.3961,
+                0.7796
+              ],
+              "S_hit1": 0.6662
+            },
+            "fractional_tie_credit": {
+              "W_hit1": 0.585,
+              "W_hit1_ci95": [
+                0.3961,
+                0.7796
+              ],
+              "S_hit1": 0.6662
+            }
+          },
+          "unseen_emerging_only": {
+            "n_sets": 209,
+            "n_wallets": 6,
+            "set_averaged_chance": 0.0476,
+            "wallet_weighted_chance": 0.0476,
+            "mean_rank": 5.316,
+            "raw_auprc": 0.1115,
+            "ties_as_misses": {
+              "W_hit1": 0.0706,
+              "W_hit1_ci95": [
+                0.0,
+                0.1294
+              ],
+              "S_hit1": 0.134
+            },
+            "fractional_tie_credit": {
+              "W_hit1": 0.0706,
+              "W_hit1_ci95": [
+                0.0,
+                0.1294
+              ],
+              "S_hit1": 0.134
+            }
+          },
+          "per_emerging_wallet": {
+            "4PHRb2Za": {
+              "n_sets": 2,
+              "hit1": 0.0
+            },
+            "5cJT1m56": {
+              "n_sets": 52,
+              "hit1": 0.077
+            },
+            "7nRRcwo7": {
+              "n_sets": 17,
+              "hit1": 0.0
+            },
+            "8JvnZudA": {
+              "n_sets": 1,
+              "hit1": 0.0
+            },
+            "DuxoEew4": {
+              "n_sets": 89,
+              "hit1": 0.18
+            },
+            "G5h2vkQn": {
+              "n_sets": 48,
+              "hit1": 0.167
+            }
+          }
+        }
+      }
+    },
+    "cutoff_880": {
+      "train_epochs": "741-880",
+      "test_epochs": "881-919",
+      "n_train_sets": 2526,
+      "n_test_sets": 470,
+      "n_unseen_emerging_wallets": 2,
+      "models": {
+        "gbdt_32": {
+          "all_future": {
+            "n_sets": 470,
+            "n_wallets": 10,
+            "set_averaged_chance": 0.0476,
+            "wallet_weighted_chance": 0.0476,
+            "mean_rank": 1.93,
+            "raw_auprc": 0.8022,
+            "ties_as_misses": {
+              "W_hit1": 0.7137,
+              "W_hit1_ci95": [
+                0.5135,
+                0.8989
+              ],
+              "S_hit1": 0.7979
+            },
+            "fractional_tie_credit": {
+              "W_hit1": 0.7168,
+              "W_hit1_ci95": [
+                0.5209,
+                0.8992
+              ],
+              "S_hit1": 0.8
+            }
+          },
+          "unseen_emerging_only": {
+            "n_sets": 69,
+            "n_wallets": 2,
+            "set_averaged_chance": 0.0476,
+            "wallet_weighted_chance": 0.0476,
+            "mean_rank": 6.717,
+            "raw_auprc": 0.0987,
+            "ties_as_misses": {
+              "W_hit1": 0.0679,
+              "W_hit1_ci95": [
+                0.0588,
+                0.0769
+              ],
+              "S_hit1": 0.0725
+            },
+            "fractional_tie_credit": {
+              "W_hit1": 0.0826,
+              "W_hit1_ci95": [
+                0.0769,
+                0.0882
+              ],
+              "S_hit1": 0.0797
+            }
+          },
+          "per_emerging_wallet": {
+            "5cJT1m56": {
+              "n_sets": 52,
+              "hit1": 0.077
+            },
+            "7nRRcwo7": {
+              "n_sets": 17,
+              "hit1": 0.059
+            }
+          }
+        },
+        "gbdt_cl_ctx_40": {
+          "all_future": {
+            "n_sets": 470,
+            "n_wallets": 10,
+            "set_averaged_chance": 0.0476,
+            "wallet_weighted_chance": 0.0476,
+            "mean_rank": 1.896,
+            "raw_auprc": 0.7948,
+            "ties_as_misses": {
+              "W_hit1": 0.7058,
+              "W_hit1_ci95": [
+                0.5024,
+                0.8904
+              ],
+              "S_hit1": 0.7979
+            },
+            "fractional_tie_credit": {
+              "W_hit1": 0.7089,
+              "W_hit1_ci95": [
+                0.5071,
+                0.8905
+              ],
+              "S_hit1": 0.8
+            }
+          },
+          "unseen_emerging_only": {
+            "n_sets": 69,
+            "n_wallets": 2,
+            "set_averaged_chance": 0.0476,
+            "wallet_weighted_chance": 0.0476,
+            "mean_rank": 6.457,
+            "raw_auprc": 0.1031,
+            "ties_as_misses": {
+              "W_hit1": 0.0871,
+              "W_hit1_ci95": [
+                0.0588,
+                0.1154
+              ],
+              "S_hit1": 0.1014
+            },
+            "fractional_tie_credit": {
+              "W_hit1": 0.1018,
+              "W_hit1_ci95": [
+                0.0882,
+                0.1154
+              ],
+              "S_hit1": 0.1087
+            }
+          },
+          "per_emerging_wallet": {
+            "5cJT1m56": {
+              "n_sets": 52,
+              "hit1": 0.115
+            },
+            "7nRRcwo7": {
+              "n_sets": 17,
+              "hit1": 0.059
+            }
+          }
+        }
+      }
+    }
+  }
+}

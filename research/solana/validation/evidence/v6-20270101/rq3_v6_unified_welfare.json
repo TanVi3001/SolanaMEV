@@ -1,0 +1,2776 @@
+{
+  "version": "m6-replay-v6-unified-welfare-20270101",
+  "draws": {
+    "selection_draws": 30,
+    "evaluation_draws": 60
+  },
+  "dataset_counts": {
+    "sol_cases": 1265,
+    "distinct_pool_slot_pairs": 1190,
+    "victim_observations": 1507,
+    "distinct_victim_sigs": 1486
+  },
+  "scenarios": {
+    "B": {
+      "n_cases": 1265,
+      "r0_adaptive_harm_sol": 173.02,
+      "r0_ord_swaps_total": 2921.0,
+      "r0_ord_fail_all_pct": 1.37,
+      "rules": {
+        "R0_adaptive": {
+          "incremental_attack_harm_sol": 173.0248,
+          "attack_harm_reduction_pct_ci95": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "common_sample_attack_harm_reduction_pct": 0.0,
+          "attacker_profit_sol": 128.81,
+          "ord_fail_all_pct": 1.37,
+          "ord_fail_explicit_limit_pct": 1.37,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 0.0,
+            "ordinary_filled_both_gain_sol": 0.0,
+            "total_filled_both_gain_sol_ci95": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1444.0,
+            "r0_only_lost_fills": 0.0,
+            "rule_only_newly_filled": 0.0,
+            "neither_exec": 63.0,
+            "victim_fill_rate_pct": 95.82,
+            "lost_fill_vol_sol": 0.0,
+            "newly_filled_vol_sol": 0.0
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2881.0,
+            "r0_only_lost_fills": 0.0,
+            "rule_only_newly_filled": 0.0,
+            "neither_exec": 40.0,
+            "extra_reverts_vs_r0": 0.0,
+            "lost_fill_vol_sol": 0.0,
+            "newly_filled_vol_sol": 0.0
+          },
+          "net_lost_fill_volume_all_users_sol": 0.0,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 0.0,
+            "c_miss_0.5pct": 0.0,
+            "c_miss_1.0pct": 0.0,
+            "c_miss_2.0pct": 0.0,
+            "c_miss_5.0pct": 0.0
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 0.0,
+            "100k_lamports": 0.0,
+            "1M_lamports": 0.0,
+            "10M_lamports_0.01SOL": 0.0
+          }
+        },
+        "R0_historical_a1": {
+          "incremental_attack_harm_sol": 158.4666,
+          "attack_harm_reduction_pct_ci95": [
+            8.41,
+            5.12,
+            13.77
+          ],
+          "common_sample_attack_harm_reduction_pct": 8.97,
+          "attacker_profit_sol": 118.44,
+          "ord_fail_all_pct": 0.72,
+          "ord_fail_explicit_limit_pct": 0.72,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 15.51,
+            "ordinary_filled_both_gain_sol": -4.05,
+            "total_filled_both_gain_sol_ci95": [
+              11.47,
+              7.45,
+              16.07
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              10.51,
+              6.61,
+              15.16
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1444.0,
+            "r0_only_lost_fills": 0.0,
+            "rule_only_newly_filled": 63.0,
+            "neither_exec": 0.0,
+            "victim_fill_rate_pct": 100.0,
+            "lost_fill_vol_sol": 0.0,
+            "newly_filled_vol_sol": 76.96
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2881.0,
+            "r0_only_lost_fills": 0.0,
+            "rule_only_newly_filled": 19.0,
+            "neither_exec": 21.0,
+            "extra_reverts_vs_r0": 0.0,
+            "lost_fill_vol_sol": 0.0,
+            "newly_filled_vol_sol": 25.16
+          },
+          "net_lost_fill_volume_all_users_sol": -102.12,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 11.47,
+            "c_miss_0.5pct": 11.98,
+            "c_miss_1.0pct": 12.49,
+            "c_miss_2.0pct": 13.51,
+            "c_miss_5.0pct": 16.57
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 11.47,
+            "100k_lamports": 11.47,
+            "1M_lamports": 11.47,
+            "10M_lamports_0.01SOL": 11.47
+          }
+        },
+        "R1_single": {
+          "incremental_attack_harm_sol": 45.4483,
+          "attack_harm_reduction_pct_ci95": [
+            73.73,
+            68.35,
+            79.27
+          ],
+          "common_sample_attack_harm_reduction_pct": 72.94,
+          "attacker_profit_sol": 43.8,
+          "ord_fail_all_pct": 11.39,
+          "ord_fail_explicit_limit_pct": 11.39,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 123.3,
+            "ordinary_filled_both_gain_sol": 1.6,
+            "total_filled_both_gain_sol_ci95": [
+              124.9,
+              65.78,
+              217.57
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              129.18,
+              68.88,
+              223.7
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1369.5,
+            "r0_only_lost_fills": 74.5,
+            "rule_only_newly_filled": 29.8,
+            "neither_exec": 33.2,
+            "victim_fill_rate_pct": 92.85,
+            "lost_fill_vol_sol": 123.33,
+            "newly_filled_vol_sol": 31.81
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2571.4,
+            "r0_only_lost_fills": 309.6,
+            "rule_only_newly_filled": 16.9,
+            "neither_exec": 23.1,
+            "extra_reverts_vs_r0": 292.7,
+            "lost_fill_vol_sol": 672.7,
+            "newly_filled_vol_sol": 23.58
+          },
+          "net_lost_fill_volume_all_users_sol": 740.65,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 124.9,
+            "c_miss_0.5pct": 121.2,
+            "c_miss_1.0pct": 117.5,
+            "c_miss_2.0pct": 110.09,
+            "c_miss_5.0pct": 87.87
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 124.9,
+            "100k_lamports": 124.87,
+            "1M_lamports": 124.57,
+            "10M_lamports_0.01SOL": 121.53
+          }
+        },
+        "R1_spam": {
+          "incremental_attack_harm_sol": 110.0729,
+          "attack_harm_reduction_pct_ci95": [
+            36.38,
+            29.66,
+            42.74
+          ],
+          "common_sample_attack_harm_reduction_pct": 34.23,
+          "attacker_profit_sol": 112.72,
+          "ord_fail_all_pct": 12.9,
+          "ord_fail_explicit_limit_pct": 12.9,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 57.42,
+            "ordinary_filled_both_gain_sol": -24.14,
+            "total_filled_both_gain_sol_ci95": [
+              33.28,
+              -1.2,
+              86.54
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              38.81,
+              4.56,
+              93.17
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1347.4,
+            "r0_only_lost_fills": 96.7,
+            "rule_only_newly_filled": 30.0,
+            "neither_exec": 33.0,
+            "victim_fill_rate_pct": 91.4,
+            "lost_fill_vol_sol": 151.55,
+            "newly_filled_vol_sol": 31.88
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2528.1,
+            "r0_only_lost_fills": 352.9,
+            "rule_only_newly_filled": 16.2,
+            "neither_exec": 23.8,
+            "extra_reverts_vs_r0": 336.8,
+            "lost_fill_vol_sol": 696.21,
+            "newly_filled_vol_sol": 23.12
+          },
+          "net_lost_fill_volume_all_users_sol": 792.75,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 33.28,
+            "c_miss_0.5pct": 29.32,
+            "c_miss_1.0pct": 25.36,
+            "c_miss_2.0pct": 17.43,
+            "c_miss_5.0pct": -6.35
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 33.28,
+            "100k_lamports": 33.24,
+            "1M_lamports": 32.88,
+            "10M_lamports_0.01SOL": 29.25
+          }
+        },
+        "R2_Avg_50ms": {
+          "incremental_attack_harm_sol": 141.6977,
+          "attack_harm_reduction_pct_ci95": [
+            18.11,
+            14.62,
+            22.24
+          ],
+          "common_sample_attack_harm_reduction_pct": 17.19,
+          "attacker_profit_sol": 120.01,
+          "ord_fail_all_pct": 8.59,
+          "ord_fail_explicit_limit_pct": 8.59,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 28.3,
+            "ordinary_filled_both_gain_sol": -4.36,
+            "total_filled_both_gain_sol_ci95": [
+              23.94,
+              13.04,
+              37.02
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              26.96,
+              15.49,
+              40.11
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1398.0,
+            "r0_only_lost_fills": 46.0,
+            "rule_only_newly_filled": 33.0,
+            "neither_exec": 30.0,
+            "victim_fill_rate_pct": 94.96,
+            "lost_fill_vol_sol": 82.75,
+            "newly_filled_vol_sol": 42.08
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2657.0,
+            "r0_only_lost_fills": 224.0,
+            "rule_only_newly_filled": 13.0,
+            "neither_exec": 27.0,
+            "extra_reverts_vs_r0": 211.0,
+            "lost_fill_vol_sol": 469.41,
+            "newly_filled_vol_sol": 14.39
+          },
+          "net_lost_fill_volume_all_users_sol": 495.68,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 23.94,
+            "c_miss_0.5pct": 21.46,
+            "c_miss_1.0pct": 18.98,
+            "c_miss_2.0pct": 14.02,
+            "c_miss_5.0pct": -0.85
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 23.94,
+            "100k_lamports": 23.91,
+            "1M_lamports": 23.71,
+            "10M_lamports_0.01SOL": 21.7
+          }
+        },
+        "R2_Avg_200ms": {
+          "incremental_attack_harm_sol": 127.2686,
+          "attack_harm_reduction_pct_ci95": [
+            26.44,
+            22.11,
+            31.33
+          ],
+          "common_sample_attack_harm_reduction_pct": 25.22,
+          "attacker_profit_sol": 123.65,
+          "ord_fail_all_pct": 11.23,
+          "ord_fail_explicit_limit_pct": 11.23,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 41.98,
+            "ordinary_filled_both_gain_sol": -17.78,
+            "total_filled_both_gain_sol_ci95": [
+              24.2,
+              9.2,
+              41.15
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              27.97,
+              12.75,
+              45.79
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1380.0,
+            "r0_only_lost_fills": 64.0,
+            "rule_only_newly_filled": 21.0,
+            "neither_exec": 42.0,
+            "victim_fill_rate_pct": 92.97,
+            "lost_fill_vol_sol": 105.83,
+            "newly_filled_vol_sol": 17.84
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2579.0,
+            "r0_only_lost_fills": 302.0,
+            "rule_only_newly_filled": 14.0,
+            "neither_exec": 26.0,
+            "extra_reverts_vs_r0": 288.0,
+            "lost_fill_vol_sol": 523.31,
+            "newly_filled_vol_sol": 14.24
+          },
+          "net_lost_fill_volume_all_users_sol": 597.06,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 24.2,
+            "c_miss_0.5pct": 21.21,
+            "c_miss_1.0pct": 18.23,
+            "c_miss_2.0pct": 12.26,
+            "c_miss_5.0pct": -5.66
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 24.19,
+            "100k_lamports": 24.16,
+            "1M_lamports": 23.87,
+            "10M_lamports_0.01SOL": 20.89
+          }
+        },
+        "R2_Avg_400ms": {
+          "incremental_attack_harm_sol": 105.7996,
+          "attack_harm_reduction_pct_ci95": [
+            38.85,
+            34.62,
+            44.42
+          ],
+          "common_sample_attack_harm_reduction_pct": 37.78,
+          "attacker_profit_sol": 100.9,
+          "ord_fail_all_pct": 11.57,
+          "ord_fail_explicit_limit_pct": 11.57,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 63.83,
+            "ordinary_filled_both_gain_sol": -12.96,
+            "total_filled_both_gain_sol_ci95": [
+              50.87,
+              29.75,
+              77.63
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              54.26,
+              32.41,
+              81.98
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1372.0,
+            "r0_only_lost_fills": 72.0,
+            "rule_only_newly_filled": 21.0,
+            "neither_exec": 42.0,
+            "victim_fill_rate_pct": 92.44,
+            "lost_fill_vol_sol": 148.4,
+            "newly_filled_vol_sol": 18.28
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2570.0,
+            "r0_only_lost_fills": 311.0,
+            "rule_only_newly_filled": 13.0,
+            "neither_exec": 27.0,
+            "extra_reverts_vs_r0": 298.0,
+            "lost_fill_vol_sol": 553.37,
+            "newly_filled_vol_sol": 11.2
+          },
+          "net_lost_fill_volume_all_users_sol": 672.28,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 50.87,
+            "c_miss_0.5pct": 47.51,
+            "c_miss_1.0pct": 44.15,
+            "c_miss_2.0pct": 37.42,
+            "c_miss_5.0pct": 17.25
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 50.87,
+            "100k_lamports": 50.83,
+            "1M_lamports": 50.52,
+            "10M_lamports_0.01SOL": 47.38
+          }
+        },
+        "R2_Avg_400ms_arb50": {
+          "incremental_attack_harm_sol": 0.0738,
+          "attack_harm_reduction_pct_ci95": [
+            99.96,
+            99.91,
+            100.0
+          ],
+          "common_sample_attack_harm_reduction_pct": 99.96,
+          "attacker_profit_sol": 1.14,
+          "ord_fail_all_pct": 8.18,
+          "ord_fail_explicit_limit_pct": 8.18,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 173.13,
+            "ordinary_filled_both_gain_sol": 16.82,
+            "total_filled_both_gain_sol_ci95": [
+              189.95,
+              113.84,
+              297.53
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              189.77,
+              116.51,
+              292.42
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1402.0,
+            "r0_only_lost_fills": 42.0,
+            "rule_only_newly_filled": 22.0,
+            "neither_exec": 41.0,
+            "victim_fill_rate_pct": 94.49,
+            "lost_fill_vol_sol": 82.9,
+            "newly_filled_vol_sol": 18.33
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2671.0,
+            "r0_only_lost_fills": 210.0,
+            "rule_only_newly_filled": 11.0,
+            "neither_exec": 29.0,
+            "extra_reverts_vs_r0": 199.0,
+            "lost_fill_vol_sol": 503.83,
+            "newly_filled_vol_sol": 16.22
+          },
+          "net_lost_fill_volume_all_users_sol": 552.17,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 189.95,
+            "c_miss_0.5pct": 187.18,
+            "c_miss_1.0pct": 184.42,
+            "c_miss_2.0pct": 178.9,
+            "c_miss_5.0pct": 162.34
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 189.94,
+            "100k_lamports": 189.92,
+            "1M_lamports": 189.73,
+            "10M_lamports_0.01SOL": 187.76
+          }
+        },
+        "R2_FMAMM_50ms": {
+          "incremental_attack_harm_sol": 13.8529,
+          "attack_harm_reduction_pct_ci95": [
+            91.99,
+            89.61,
+            93.98
+          ],
+          "common_sample_attack_harm_reduction_pct": 91.6,
+          "attacker_profit_sol": 10.5,
+          "ord_fail_all_pct": 10.48,
+          "ord_fail_explicit_limit_pct": 10.48,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 124.61,
+            "ordinary_filled_both_gain_sol": -30.91,
+            "total_filled_both_gain_sol_ci95": [
+              93.69,
+              46.83,
+              155.24
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              128.26,
+              71.28,
+              207.36
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1269.0,
+            "r0_only_lost_fills": 175.0,
+            "rule_only_newly_filled": 27.0,
+            "neither_exec": 36.0,
+            "victim_fill_rate_pct": 86.0,
+            "lost_fill_vol_sol": 564.42,
+            "newly_filled_vol_sol": 20.91
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2602.0,
+            "r0_only_lost_fills": 279.0,
+            "rule_only_newly_filled": 13.0,
+            "neither_exec": 27.0,
+            "extra_reverts_vs_r0": 266.0,
+            "lost_fill_vol_sol": 688.52,
+            "newly_filled_vol_sol": 13.27
+          },
+          "net_lost_fill_volume_all_users_sol": 1218.76,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 93.69,
+            "c_miss_0.5pct": 87.6,
+            "c_miss_1.0pct": 81.5,
+            "c_miss_2.0pct": 69.32,
+            "c_miss_5.0pct": 32.75
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 93.69,
+            "100k_lamports": 93.65,
+            "1M_lamports": 93.28,
+            "10M_lamports_0.01SOL": 89.55
+          }
+        },
+        "R2_FMAMM_200ms": {
+          "incremental_attack_harm_sol": 9.6053,
+          "attack_harm_reduction_pct_ci95": [
+            94.45,
+            92.67,
+            96.33
+          ],
+          "common_sample_attack_harm_reduction_pct": 94.08,
+          "attacker_profit_sol": 10.99,
+          "ord_fail_all_pct": 11.19,
+          "ord_fail_explicit_limit_pct": 11.19,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 129.05,
+            "ordinary_filled_both_gain_sol": -21.91,
+            "total_filled_both_gain_sol_ci95": [
+              107.15,
+              61.35,
+              165.81
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              141.51,
+              84.26,
+              218.79
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1258.0,
+            "r0_only_lost_fills": 186.0,
+            "rule_only_newly_filled": 28.0,
+            "neither_exec": 35.0,
+            "victim_fill_rate_pct": 85.34,
+            "lost_fill_vol_sol": 590.05,
+            "newly_filled_vol_sol": 24.23
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2583.0,
+            "r0_only_lost_fills": 298.0,
+            "rule_only_newly_filled": 11.0,
+            "neither_exec": 29.0,
+            "extra_reverts_vs_r0": 287.0,
+            "lost_fill_vol_sol": 723.24,
+            "newly_filled_vol_sol": 11.2
+          },
+          "net_lost_fill_volume_all_users_sol": 1277.86,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 107.15,
+            "c_miss_0.5pct": 100.76,
+            "c_miss_1.0pct": 94.37,
+            "c_miss_2.0pct": 81.59,
+            "c_miss_5.0pct": 43.25
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 107.14,
+            "100k_lamports": 107.1,
+            "1M_lamports": 106.7,
+            "10M_lamports_0.01SOL": 102.7
+          }
+        },
+        "R2_FMAMM_400ms": {
+          "incremental_attack_harm_sol": 0.0,
+          "attack_harm_reduction_pct_ci95": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "common_sample_attack_harm_reduction_pct": 100.0,
+          "attacker_profit_sol": 0.0,
+          "ord_fail_all_pct": 12.32,
+          "ord_fail_explicit_limit_pct": 12.32,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 140.09,
+            "ordinary_filled_both_gain_sol": -8.97,
+            "total_filled_both_gain_sol_ci95": [
+              131.13,
+              79.32,
+              202.23
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              164.06,
+              100.46,
+              249.77
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1253.0,
+            "r0_only_lost_fills": 191.0,
+            "rule_only_newly_filled": 25.0,
+            "neither_exec": 38.0,
+            "victim_fill_rate_pct": 84.8,
+            "lost_fill_vol_sol": 599.79,
+            "newly_filled_vol_sol": 22.18
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2551.0,
+            "r0_only_lost_fills": 330.0,
+            "rule_only_newly_filled": 10.0,
+            "neither_exec": 30.0,
+            "extra_reverts_vs_r0": 320.0,
+            "lost_fill_vol_sol": 755.42,
+            "newly_filled_vol_sol": 8.58
+          },
+          "net_lost_fill_volume_all_users_sol": 1324.44,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 131.13,
+            "c_miss_0.5pct": 124.5,
+            "c_miss_1.0pct": 117.88,
+            "c_miss_2.0pct": 104.64,
+            "c_miss_5.0pct": 64.9
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 131.12,
+            "100k_lamports": 131.08,
+            "1M_lamports": 130.64,
+            "10M_lamports_0.01SOL": 126.27
+          }
+        },
+        "R4_k2_single_shuf": {
+          "incremental_attack_harm_sol": 44.0562,
+          "attack_harm_reduction_pct_ci95": [
+            74.54,
+            68.83,
+            80.47
+          ],
+          "common_sample_attack_harm_reduction_pct": 73.84,
+          "attacker_profit_sol": 41.62,
+          "ord_fail_all_pct": 10.39,
+          "ord_fail_explicit_limit_pct": 10.39,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 125.37,
+            "ordinary_filled_both_gain_sol": -7.4,
+            "total_filled_both_gain_sol_ci95": [
+              117.96,
+              65.01,
+              200.65
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              121.56,
+              68.22,
+              205.38
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1386.8,
+            "r0_only_lost_fills": 57.2,
+            "rule_only_newly_filled": 40.4,
+            "neither_exec": 22.6,
+            "victim_fill_rate_pct": 94.71,
+            "lost_fill_vol_sol": 93.5,
+            "newly_filled_vol_sol": 46.41
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2600.8,
+            "r0_only_lost_fills": 280.2,
+            "rule_only_newly_filled": 16.8,
+            "neither_exec": 23.2,
+            "extra_reverts_vs_r0": 263.4,
+            "lost_fill_vol_sol": 572.54,
+            "newly_filled_vol_sol": 23.76
+          },
+          "net_lost_fill_volume_all_users_sol": 595.87,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 117.96,
+            "c_miss_0.5pct": 114.98,
+            "c_miss_1.0pct": 112.0,
+            "c_miss_2.0pct": 106.05,
+            "c_miss_5.0pct": 88.17
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 117.96,
+            "100k_lamports": 117.94,
+            "1M_lamports": 117.68,
+            "10M_lamports_0.01SOL": 115.16
+          }
+        },
+        "R4_k2_spam_shuf": {
+          "incremental_attack_harm_sol": 106.3291,
+          "attack_harm_reduction_pct_ci95": [
+            38.55,
+            32.18,
+            44.64
+          ],
+          "common_sample_attack_harm_reduction_pct": 36.51,
+          "attacker_profit_sol": 106.71,
+          "ord_fail_all_pct": 12.42,
+          "ord_fail_explicit_limit_pct": 12.42,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 61.36,
+            "ordinary_filled_both_gain_sol": -27.75,
+            "total_filled_both_gain_sol_ci95": [
+              33.61,
+              6.07,
+              76.22
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              38.95,
+              10.65,
+              83.04
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1358.9,
+            "r0_only_lost_fills": 85.1,
+            "rule_only_newly_filled": 39.9,
+            "neither_exec": 23.1,
+            "victim_fill_rate_pct": 92.82,
+            "lost_fill_vol_sol": 132.77,
+            "newly_filled_vol_sol": 45.98
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2543.2,
+            "r0_only_lost_fills": 337.8,
+            "rule_only_newly_filled": 15.0,
+            "neither_exec": 25.0,
+            "extra_reverts_vs_r0": 322.8,
+            "lost_fill_vol_sol": 672.72,
+            "newly_filled_vol_sol": 21.75
+          },
+          "net_lost_fill_volume_all_users_sol": 737.76,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 33.61,
+            "c_miss_0.5pct": 29.92,
+            "c_miss_1.0pct": 26.23,
+            "c_miss_2.0pct": 18.86,
+            "c_miss_5.0pct": -3.28
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 33.61,
+            "100k_lamports": 33.58,
+            "1M_lamports": 33.24,
+            "10M_lamports_0.01SOL": 29.93
+          }
+        },
+        "R4_k2_single_det": {
+          "incremental_attack_harm_sol": 39.5184,
+          "attack_harm_reduction_pct_ci95": [
+            77.16,
+            70.97,
+            82.87
+          ],
+          "common_sample_attack_harm_reduction_pct": 76.47,
+          "attacker_profit_sol": 40.51,
+          "ord_fail_all_pct": 10.34,
+          "ord_fail_explicit_limit_pct": 10.34,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 129.49,
+            "ordinary_filled_both_gain_sol": -6.43,
+            "total_filled_both_gain_sol_ci95": [
+              123.06,
+              68.43,
+              206.11
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              127.08,
+              72.02,
+              212.22
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1385.9,
+            "r0_only_lost_fills": 58.1,
+            "rule_only_newly_filled": 40.2,
+            "neither_exec": 22.8,
+            "victim_fill_rate_pct": 94.63,
+            "lost_fill_vol_sol": 100.87,
+            "newly_filled_vol_sol": 45.08
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2602.7,
+            "r0_only_lost_fills": 278.3,
+            "rule_only_newly_filled": 16.4,
+            "neither_exec": 23.7,
+            "extra_reverts_vs_r0": 261.9,
+            "lost_fill_vol_sol": 580.7,
+            "newly_filled_vol_sol": 23.36
+          },
+          "net_lost_fill_volume_all_users_sol": 613.13,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 123.06,
+            "c_miss_0.5pct": 119.99,
+            "c_miss_1.0pct": 116.93,
+            "c_miss_2.0pct": 110.8,
+            "c_miss_5.0pct": 92.4
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 123.06,
+            "100k_lamports": 123.03,
+            "1M_lamports": 122.78,
+            "10M_lamports_0.01SOL": 120.26
+          }
+        },
+        "R4_k2_spam_det": {
+          "incremental_attack_harm_sol": 105.8111,
+          "attack_harm_reduction_pct_ci95": [
+            38.85,
+            32.04,
+            45.5
+          ],
+          "common_sample_attack_harm_reduction_pct": 36.77,
+          "attacker_profit_sol": 107.21,
+          "ord_fail_all_pct": 12.45,
+          "ord_fail_explicit_limit_pct": 12.45,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 61.73,
+            "ordinary_filled_both_gain_sol": -28.54,
+            "total_filled_both_gain_sol_ci95": [
+              33.19,
+              4.82,
+              77.29
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              38.67,
+              9.45,
+              83.93
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1358.5,
+            "r0_only_lost_fills": 85.5,
+            "rule_only_newly_filled": 38.9,
+            "neither_exec": 24.1,
+            "victim_fill_rate_pct": 92.73,
+            "lost_fill_vol_sol": 134.18,
+            "newly_filled_vol_sol": 44.18
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2541.6,
+            "r0_only_lost_fills": 339.4,
+            "rule_only_newly_filled": 15.8,
+            "neither_exec": 24.2,
+            "extra_reverts_vs_r0": 323.7,
+            "lost_fill_vol_sol": 669.58,
+            "newly_filled_vol_sol": 23.36
+          },
+          "net_lost_fill_volume_all_users_sol": 736.22,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 33.19,
+            "c_miss_0.5pct": 29.51,
+            "c_miss_1.0pct": 25.82,
+            "c_miss_2.0pct": 18.46,
+            "c_miss_5.0pct": -3.62
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 33.19,
+            "100k_lamports": 33.15,
+            "1M_lamports": 32.82,
+            "10M_lamports_0.01SOL": 29.48
+          }
+        },
+        "R4_k4_single_shuf": {
+          "incremental_attack_harm_sol": 43.6394,
+          "attack_harm_reduction_pct_ci95": [
+            74.78,
+            68.75,
+            80.86
+          ],
+          "common_sample_attack_harm_reduction_pct": 74.1,
+          "attacker_profit_sol": 42.48,
+          "ord_fail_all_pct": 10.82,
+          "ord_fail_explicit_limit_pct": 10.82,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 125.7,
+            "ordinary_filled_both_gain_sol": -1.56,
+            "total_filled_both_gain_sol_ci95": [
+              124.15,
+              66.33,
+              214.25
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              127.83,
+              69.38,
+              219.33
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1378.1,
+            "r0_only_lost_fills": 65.9,
+            "rule_only_newly_filled": 35.1,
+            "neither_exec": 27.9,
+            "victim_fill_rate_pct": 93.78,
+            "lost_fill_vol_sol": 110.97,
+            "newly_filled_vol_sol": 39.19
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2588.3,
+            "r0_only_lost_fills": 292.7,
+            "rule_only_newly_filled": 16.8,
+            "neither_exec": 23.2,
+            "extra_reverts_vs_r0": 275.9,
+            "lost_fill_vol_sol": 609.16,
+            "newly_filled_vol_sol": 22.64
+          },
+          "net_lost_fill_volume_all_users_sol": 658.3,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 124.15,
+            "c_miss_0.5pct": 120.85,
+            "c_miss_1.0pct": 117.56,
+            "c_miss_2.0pct": 110.98,
+            "c_miss_5.0pct": 91.23
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 124.14,
+            "100k_lamports": 124.12,
+            "1M_lamports": 123.84,
+            "10M_lamports_0.01SOL": 121.08
+          }
+        },
+        "R4_k4_spam_shuf": {
+          "incremental_attack_harm_sol": 112.1603,
+          "attack_harm_reduction_pct_ci95": [
+            35.18,
+            29.08,
+            41.17
+          ],
+          "common_sample_attack_harm_reduction_pct": 32.9,
+          "attacker_profit_sol": 114.1,
+          "ord_fail_all_pct": 12.7,
+          "ord_fail_explicit_limit_pct": 12.7,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 55.14,
+            "ordinary_filled_both_gain_sol": -26.22,
+            "total_filled_both_gain_sol_ci95": [
+              28.92,
+              -4.03,
+              77.36
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              34.65,
+              0.97,
+              84.64
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1354.0,
+            "r0_only_lost_fills": 90.1,
+            "rule_only_newly_filled": 34.6,
+            "neither_exec": 28.4,
+            "victim_fill_rate_pct": 92.14,
+            "lost_fill_vol_sol": 142.01,
+            "newly_filled_vol_sol": 36.25
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2534.6,
+            "r0_only_lost_fills": 346.4,
+            "rule_only_newly_filled": 15.5,
+            "neither_exec": 24.5,
+            "extra_reverts_vs_r0": 330.9,
+            "lost_fill_vol_sol": 685.26,
+            "newly_filled_vol_sol": 21.11
+          },
+          "net_lost_fill_volume_all_users_sol": 769.91,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 28.92,
+            "c_miss_0.5pct": 25.07,
+            "c_miss_1.0pct": 21.22,
+            "c_miss_2.0pct": 13.52,
+            "c_miss_5.0pct": -9.58
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 28.92,
+            "100k_lamports": 28.88,
+            "1M_lamports": 28.53,
+            "10M_lamports_0.01SOL": 25.06
+          }
+        },
+        "R4_k4_single_det": {
+          "incremental_attack_harm_sol": 41.7112,
+          "attack_harm_reduction_pct_ci95": [
+            75.89,
+            70.08,
+            80.74
+          ],
+          "common_sample_attack_harm_reduction_pct": 75.16,
+          "attacker_profit_sol": 41.72,
+          "ord_fail_all_pct": 10.9,
+          "ord_fail_explicit_limit_pct": 10.9,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 127.26,
+            "ordinary_filled_both_gain_sol": -4.21,
+            "total_filled_both_gain_sol_ci95": [
+              123.05,
+              69.48,
+              203.21
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              127.11,
+              71.73,
+              208.57
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1375.9,
+            "r0_only_lost_fills": 68.1,
+            "rule_only_newly_filled": 34.8,
+            "neither_exec": 28.2,
+            "victim_fill_rate_pct": 93.62,
+            "lost_fill_vol_sol": 116.01,
+            "newly_filled_vol_sol": 37.8
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2586.0,
+            "r0_only_lost_fills": 295.0,
+            "rule_only_newly_filled": 16.7,
+            "neither_exec": 23.3,
+            "extra_reverts_vs_r0": 278.3,
+            "lost_fill_vol_sol": 624.94,
+            "newly_filled_vol_sol": 23.47
+          },
+          "net_lost_fill_volume_all_users_sol": 679.67,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 123.05,
+            "c_miss_0.5pct": 119.66,
+            "c_miss_1.0pct": 116.26,
+            "c_miss_2.0pct": 109.46,
+            "c_miss_5.0pct": 89.07
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 123.05,
+            "100k_lamports": 123.02,
+            "1M_lamports": 122.74,
+            "10M_lamports_0.01SOL": 119.94
+          }
+        },
+        "R4_k4_spam_det": {
+          "incremental_attack_harm_sol": 110.4087,
+          "attack_harm_reduction_pct_ci95": [
+            36.19,
+            30.09,
+            42.08
+          ],
+          "common_sample_attack_harm_reduction_pct": 34.03,
+          "attacker_profit_sol": 112.86,
+          "ord_fail_all_pct": 12.88,
+          "ord_fail_explicit_limit_pct": 12.88,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 57.14,
+            "ordinary_filled_both_gain_sol": -33.12,
+            "total_filled_both_gain_sol_ci95": [
+              24.03,
+              -4.11,
+              63.26
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              29.5,
+              0.96,
+              70.35
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1352.9,
+            "r0_only_lost_fills": 91.1,
+            "rule_only_newly_filled": 34.7,
+            "neither_exec": 28.3,
+            "victim_fill_rate_pct": 92.08,
+            "lost_fill_vol_sol": 137.7,
+            "newly_filled_vol_sol": 37.31
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2529.6,
+            "r0_only_lost_fills": 351.4,
+            "rule_only_newly_filled": 15.3,
+            "neither_exec": 24.8,
+            "extra_reverts_vs_r0": 336.1,
+            "lost_fill_vol_sol": 690.61,
+            "newly_filled_vol_sol": 20.43
+          },
+          "net_lost_fill_volume_all_users_sol": 770.58,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 24.03,
+            "c_miss_0.5pct": 20.17,
+            "c_miss_1.0pct": 16.32,
+            "c_miss_2.0pct": 8.62,
+            "c_miss_5.0pct": -14.5
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 24.03,
+            "100k_lamports": 23.99,
+            "1M_lamports": 23.64,
+            "10M_lamports_0.01SOL": 20.1
+          }
+        },
+        "R4_k8_single_shuf": {
+          "incremental_attack_harm_sol": 43.1266,
+          "attack_harm_reduction_pct_ci95": [
+            75.07,
+            68.16,
+            82.25
+          ],
+          "common_sample_attack_harm_reduction_pct": 74.34,
+          "attacker_profit_sol": 42.37,
+          "ord_fail_all_pct": 11.21,
+          "ord_fail_explicit_limit_pct": 11.21,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 125.83,
+            "ordinary_filled_both_gain_sol": -4.92,
+            "total_filled_both_gain_sol_ci95": [
+              120.91,
+              65.38,
+              205.86
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              124.98,
+              68.33,
+              210.29
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1372.2,
+            "r0_only_lost_fills": 71.8,
+            "rule_only_newly_filled": 31.9,
+            "neither_exec": 31.1,
+            "victim_fill_rate_pct": 93.17,
+            "lost_fill_vol_sol": 120.7,
+            "newly_filled_vol_sol": 33.56
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2575.8,
+            "r0_only_lost_fills": 305.2,
+            "rule_only_newly_filled": 17.6,
+            "neither_exec": 22.4,
+            "extra_reverts_vs_r0": 287.6,
+            "lost_fill_vol_sol": 642.98,
+            "newly_filled_vol_sol": 23.83
+          },
+          "net_lost_fill_volume_all_users_sol": 706.29,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 120.91,
+            "c_miss_0.5pct": 117.38,
+            "c_miss_1.0pct": 113.85,
+            "c_miss_2.0pct": 106.79,
+            "c_miss_5.0pct": 85.6
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 120.91,
+            "100k_lamports": 120.88,
+            "1M_lamports": 120.58,
+            "10M_lamports_0.01SOL": 117.64
+          }
+        },
+        "R4_k8_spam_shuf": {
+          "incremental_attack_harm_sol": 111.8568,
+          "attack_harm_reduction_pct_ci95": [
+            35.35,
+            28.06,
+            42.24
+          ],
+          "common_sample_attack_harm_reduction_pct": 33.1,
+          "attacker_profit_sol": 119.13,
+          "ord_fail_all_pct": 12.88,
+          "ord_fail_explicit_limit_pct": 12.88,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 55.5,
+            "ordinary_filled_both_gain_sol": -37.02,
+            "total_filled_both_gain_sol_ci95": [
+              18.49,
+              -9.65,
+              56.63
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              24.15,
+              -4.34,
+              63.48
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1348.3,
+            "r0_only_lost_fills": 95.7,
+            "rule_only_newly_filled": 31.8,
+            "neither_exec": 31.2,
+            "victim_fill_rate_pct": 91.58,
+            "lost_fill_vol_sol": 146.09,
+            "newly_filled_vol_sol": 33.98
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2528.4,
+            "r0_only_lost_fills": 352.6,
+            "rule_only_newly_filled": 16.4,
+            "neither_exec": 23.6,
+            "extra_reverts_vs_r0": 336.2,
+            "lost_fill_vol_sol": 687.52,
+            "newly_filled_vol_sol": 22.51
+          },
+          "net_lost_fill_volume_all_users_sol": 777.12,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 18.49,
+            "c_miss_0.5pct": 14.6,
+            "c_miss_1.0pct": 10.71,
+            "c_miss_2.0pct": 2.94,
+            "c_miss_5.0pct": -20.37
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 18.48,
+            "100k_lamports": 18.45,
+            "1M_lamports": 18.09,
+            "10M_lamports_0.01SOL": 14.48
+          }
+        },
+        "R4_k8_single_det": {
+          "incremental_attack_harm_sol": 40.0044,
+          "attack_harm_reduction_pct_ci95": [
+            76.88,
+            70.31,
+            82.64
+          ],
+          "common_sample_attack_harm_reduction_pct": 76.16,
+          "attacker_profit_sol": 42.71,
+          "ord_fail_all_pct": 11.33,
+          "ord_fail_explicit_limit_pct": 11.33,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 128.83,
+            "ordinary_filled_both_gain_sol": -4.18,
+            "total_filled_both_gain_sol_ci95": [
+              124.65,
+              69.11,
+              208.42
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              128.84,
+              72.43,
+              213.21
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1371.9,
+            "r0_only_lost_fills": 72.1,
+            "rule_only_newly_filled": 33.2,
+            "neither_exec": 29.8,
+            "victim_fill_rate_pct": 93.23,
+            "lost_fill_vol_sol": 120.28,
+            "newly_filled_vol_sol": 34.92
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2573.1,
+            "r0_only_lost_fills": 307.9,
+            "rule_only_newly_filled": 17.0,
+            "neither_exec": 23.0,
+            "extra_reverts_vs_r0": 291.0,
+            "lost_fill_vol_sol": 652.38,
+            "newly_filled_vol_sol": 24.05
+          },
+          "net_lost_fill_volume_all_users_sol": 713.7,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 124.65,
+            "c_miss_0.5pct": 121.09,
+            "c_miss_1.0pct": 117.52,
+            "c_miss_2.0pct": 110.38,
+            "c_miss_5.0pct": 88.97
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 124.65,
+            "100k_lamports": 124.62,
+            "1M_lamports": 124.32,
+            "10M_lamports_0.01SOL": 121.36
+          }
+        },
+        "R4_k8_spam_det": {
+          "incremental_attack_harm_sol": 111.2238,
+          "attack_harm_reduction_pct_ci95": [
+            35.72,
+            28.68,
+            42.5
+          ],
+          "common_sample_attack_harm_reduction_pct": 33.49,
+          "attacker_profit_sol": 121.22,
+          "ord_fail_all_pct": 13.07,
+          "ord_fail_explicit_limit_pct": 13.07,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 56.18,
+            "ordinary_filled_both_gain_sol": -36.7,
+            "total_filled_both_gain_sol_ci95": [
+              19.48,
+              -8.46,
+              58.34
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              25.1,
+              -3.25,
+              65.59
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1350.3,
+            "r0_only_lost_fills": 93.7,
+            "rule_only_newly_filled": 32.7,
+            "neither_exec": 30.3,
+            "victim_fill_rate_pct": 91.77,
+            "lost_fill_vol_sol": 142.99,
+            "newly_filled_vol_sol": 34.92
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2523.6,
+            "r0_only_lost_fills": 357.4,
+            "rule_only_newly_filled": 15.6,
+            "neither_exec": 24.4,
+            "extra_reverts_vs_r0": 341.8,
+            "lost_fill_vol_sol": 694.13,
+            "newly_filled_vol_sol": 21.61
+          },
+          "net_lost_fill_volume_all_users_sol": 780.6,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 19.48,
+            "c_miss_0.5pct": 15.57,
+            "c_miss_1.0pct": 11.67,
+            "c_miss_2.0pct": 3.87,
+            "c_miss_5.0pct": -19.55
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 19.48,
+            "100k_lamports": 19.44,
+            "1M_lamports": 19.07,
+            "10M_lamports_0.01SOL": 15.45
+          }
+        }
+      },
+      "paired_r4_det_minus_shuf": {
+        "k2_det_minus_shuf": {
+          "red_diff_pp_ci95": [
+            0.3,
+            -1.18,
+            1.59
+          ],
+          "gain_diff_sol_ci95": [
+            -0.42,
+            -3.36,
+            2.3
+          ]
+        },
+        "k4_det_minus_shuf": {
+          "red_diff_pp_ci95": [
+            1.01,
+            0.26,
+            2.1
+          ],
+          "gain_diff_sol_ci95": [
+            -4.89,
+            -16.0,
+            1.66
+          ]
+        },
+        "k8_det_minus_shuf": {
+          "red_diff_pp_ci95": [
+            0.37,
+            -0.26,
+            1.22
+          ],
+          "gain_diff_sol_ci95": [
+            0.99,
+            -1.31,
+            3.61
+          ]
+        }
+      }
+    },
+    "C": {
+      "n_cases": 1230,
+      "r0_adaptive_harm_sol": 166.14,
+      "r0_ord_swaps_total": 2684.0,
+      "r0_ord_fail_all_pct": 0.67,
+      "rules": {
+        "R0_adaptive": {
+          "incremental_attack_harm_sol": 166.1355,
+          "attack_harm_reduction_pct_ci95": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "common_sample_attack_harm_reduction_pct": 0.0,
+          "attacker_profit_sol": 123.9,
+          "ord_fail_all_pct": 0.67,
+          "ord_fail_explicit_limit_pct": 0.85,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 0.0,
+            "ordinary_filled_both_gain_sol": 0.0,
+            "total_filled_both_gain_sol_ci95": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1363.0,
+            "r0_only_lost_fills": 0.0,
+            "rule_only_newly_filled": 0.0,
+            "neither_exec": 21.0,
+            "victim_fill_rate_pct": 98.48,
+            "lost_fill_vol_sol": 0.0,
+            "newly_filled_vol_sol": 0.0
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2666.0,
+            "r0_only_lost_fills": 0.0,
+            "rule_only_newly_filled": 0.0,
+            "neither_exec": 18.0,
+            "extra_reverts_vs_r0": 0.0,
+            "lost_fill_vol_sol": 0.0,
+            "newly_filled_vol_sol": 0.0
+          },
+          "net_lost_fill_volume_all_users_sol": 0.0,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 0.0,
+            "c_miss_0.5pct": 0.0,
+            "c_miss_1.0pct": 0.0,
+            "c_miss_2.0pct": 0.0,
+            "c_miss_5.0pct": 0.0
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 0.0,
+            "100k_lamports": 0.0,
+            "1M_lamports": 0.0,
+            "10M_lamports_0.01SOL": 0.0
+          }
+        },
+        "R0_historical_a1": {
+          "incremental_attack_harm_sol": 154.0695,
+          "attack_harm_reduction_pct_ci95": [
+            7.26,
+            4.18,
+            11.98
+          ],
+          "common_sample_attack_harm_reduction_pct": 7.46,
+          "attacker_profit_sol": 115.6,
+          "ord_fail_all_pct": 0.37,
+          "ord_fail_explicit_limit_pct": 0.47,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 12.39,
+            "ordinary_filled_both_gain_sol": -2.64,
+            "total_filled_both_gain_sol_ci95": [
+              9.76,
+              6.06,
+              13.93
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              9.43,
+              5.73,
+              13.63
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1363.0,
+            "r0_only_lost_fills": 0.0,
+            "rule_only_newly_filled": 21.0,
+            "neither_exec": 0.0,
+            "victim_fill_rate_pct": 100.0,
+            "lost_fill_vol_sol": 0.0,
+            "newly_filled_vol_sol": 22.32
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2666.0,
+            "r0_only_lost_fills": 0.0,
+            "rule_only_newly_filled": 8.0,
+            "neither_exec": 10.0,
+            "extra_reverts_vs_r0": 0.0,
+            "lost_fill_vol_sol": 0.0,
+            "newly_filled_vol_sol": 12.13
+          },
+          "net_lost_fill_volume_all_users_sol": -34.45,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 9.76,
+            "c_miss_0.5pct": 9.93,
+            "c_miss_1.0pct": 10.1,
+            "c_miss_2.0pct": 10.45,
+            "c_miss_5.0pct": 11.48
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 9.76,
+            "100k_lamports": 9.76,
+            "1M_lamports": 9.76,
+            "10M_lamports_0.01SOL": 9.76
+          }
+        },
+        "R1_single": {
+          "incremental_attack_harm_sol": 40.3298,
+          "attack_harm_reduction_pct_ci95": [
+            75.72,
+            67.46,
+            83.46
+          ],
+          "common_sample_attack_harm_reduction_pct": 75.17,
+          "attacker_profit_sol": 44.74,
+          "ord_fail_all_pct": 7.79,
+          "ord_fail_explicit_limit_pct": 9.82,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 122.28,
+            "ordinary_filled_both_gain_sol": -0.37,
+            "total_filled_both_gain_sol_ci95": [
+              121.91,
+              63.91,
+              212.46
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              125.44,
+              66.62,
+              217.09
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1306.9,
+            "r0_only_lost_fills": 56.1,
+            "rule_only_newly_filled": 12.5,
+            "neither_exec": 8.5,
+            "victim_fill_rate_pct": 95.34,
+            "lost_fill_vol_sol": 85.87,
+            "newly_filled_vol_sol": 12.21
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2465.9,
+            "r0_only_lost_fills": 200.1,
+            "rule_only_newly_filled": 9.0,
+            "neither_exec": 9.1,
+            "extra_reverts_vs_r0": 191.2,
+            "lost_fill_vol_sol": 231.21,
+            "newly_filled_vol_sol": 12.46
+          },
+          "net_lost_fill_volume_all_users_sol": 292.41,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 121.91,
+            "c_miss_0.5pct": 120.44,
+            "c_miss_1.0pct": 118.98,
+            "c_miss_2.0pct": 116.06,
+            "c_miss_5.0pct": 107.29
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 121.91,
+            "100k_lamports": 121.88,
+            "1M_lamports": 121.67,
+            "10M_lamports_0.01SOL": 119.56
+          }
+        },
+        "R1_spam": {
+          "incremental_attack_harm_sol": 106.0498,
+          "attack_harm_reduction_pct_ci95": [
+            36.17,
+            29.77,
+            41.48
+          ],
+          "common_sample_attack_harm_reduction_pct": 32.97,
+          "attacker_profit_sol": 132.73,
+          "ord_fail_all_pct": 11.59,
+          "ord_fail_explicit_limit_pct": 14.6,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 52.21,
+            "ordinary_filled_both_gain_sol": -58.48,
+            "total_filled_both_gain_sol_ci95": [
+              -6.27,
+              -55.32,
+              49.02
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              1.61,
+              -45.59,
+              57.62
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1259.8,
+            "r0_only_lost_fills": 103.2,
+            "rule_only_newly_filled": 12.1,
+            "neither_exec": 8.9,
+            "victim_fill_rate_pct": 91.9,
+            "lost_fill_vol_sol": 137.93,
+            "newly_filled_vol_sol": 11.66
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2366.7,
+            "r0_only_lost_fills": 299.3,
+            "rule_only_newly_filled": 6.3,
+            "neither_exec": 11.7,
+            "extra_reverts_vs_r0": 293.0,
+            "lost_fill_vol_sol": 295.55,
+            "newly_filled_vol_sol": 8.79
+          },
+          "net_lost_fill_volume_all_users_sol": 413.03,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": -6.27,
+            "c_miss_0.5pct": -8.34,
+            "c_miss_1.0pct": -10.4,
+            "c_miss_2.0pct": -14.53,
+            "c_miss_5.0pct": -26.92
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": -6.27,
+            "100k_lamports": -6.31,
+            "1M_lamports": -6.66,
+            "10M_lamports_0.01SOL": -10.11
+          }
+        },
+        "R2_Avg_50ms": {
+          "incremental_attack_harm_sol": 139.6771,
+          "attack_harm_reduction_pct_ci95": [
+            15.93,
+            12.29,
+            19.69
+          ],
+          "common_sample_attack_harm_reduction_pct": 15.26,
+          "attacker_profit_sol": 117.84,
+          "ord_fail_all_pct": 4.58,
+          "ord_fail_explicit_limit_pct": 5.77,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 24.22,
+            "ordinary_filled_both_gain_sol": -4.53,
+            "total_filled_both_gain_sol_ci95": [
+              19.69,
+              9.38,
+              34.86
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              21.93,
+              11.27,
+              36.95
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1331.0,
+            "r0_only_lost_fills": 32.0,
+            "rule_only_newly_filled": 15.0,
+            "neither_exec": 6.0,
+            "victim_fill_rate_pct": 97.25,
+            "lost_fill_vol_sol": 63.42,
+            "newly_filled_vol_sol": 15.42
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2554.0,
+            "r0_only_lost_fills": 112.0,
+            "rule_only_newly_filled": 7.0,
+            "neither_exec": 11.0,
+            "extra_reverts_vs_r0": 105.0,
+            "lost_fill_vol_sol": 133.82,
+            "newly_filled_vol_sol": 10.61
+          },
+          "net_lost_fill_volume_all_users_sol": 171.21,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 19.69,
+            "c_miss_0.5pct": 18.83,
+            "c_miss_1.0pct": 17.97,
+            "c_miss_2.0pct": 16.26,
+            "c_miss_5.0pct": 11.13
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 19.68,
+            "100k_lamports": 19.67,
+            "1M_lamports": 19.56,
+            "10M_lamports_0.01SOL": 18.47
+          }
+        },
+        "R2_Avg_200ms": {
+          "incremental_attack_harm_sol": 126.1964,
+          "attack_harm_reduction_pct_ci95": [
+            24.04,
+            19.23,
+            28.92
+          ],
+          "common_sample_attack_harm_reduction_pct": 23.1,
+          "attacker_profit_sol": 120.19,
+          "ord_fail_all_pct": 7.19,
+          "ord_fail_explicit_limit_pct": 9.06,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 37.35,
+            "ordinary_filled_both_gain_sol": -17.65,
+            "total_filled_both_gain_sol_ci95": [
+              19.7,
+              5.89,
+              37.45
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              22.29,
+              9.1,
+              39.91
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1319.0,
+            "r0_only_lost_fills": 44.0,
+            "rule_only_newly_filled": 11.0,
+            "neither_exec": 10.0,
+            "victim_fill_rate_pct": 96.1,
+            "lost_fill_vol_sol": 81.85,
+            "newly_filled_vol_sol": 10.01
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2483.0,
+            "r0_only_lost_fills": 183.0,
+            "rule_only_newly_filled": 8.0,
+            "neither_exec": 10.0,
+            "extra_reverts_vs_r0": 175.0,
+            "lost_fill_vol_sol": 190.86,
+            "newly_filled_vol_sol": 11.88
+          },
+          "net_lost_fill_volume_all_users_sol": 250.82,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 19.7,
+            "c_miss_0.5pct": 18.44,
+            "c_miss_1.0pct": 17.19,
+            "c_miss_2.0pct": 14.68,
+            "c_miss_5.0pct": 7.15
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 19.69,
+            "100k_lamports": 19.67,
+            "1M_lamports": 19.49,
+            "10M_lamports_0.01SOL": 17.62
+          }
+        },
+        "R2_Avg_400ms": {
+          "incremental_attack_harm_sol": 105.6279,
+          "attack_harm_reduction_pct_ci95": [
+            36.42,
+            31.43,
+            42.13
+          ],
+          "common_sample_attack_harm_reduction_pct": 35.6,
+          "attacker_profit_sol": 97.8,
+          "ord_fail_all_pct": 7.49,
+          "ord_fail_explicit_limit_pct": 9.44,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 59.53,
+            "ordinary_filled_both_gain_sol": -11.9,
+            "total_filled_both_gain_sol_ci95": [
+              47.64,
+              28.62,
+              73.32
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              48.61,
+              28.97,
+              74.65
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1320.0,
+            "r0_only_lost_fills": 43.0,
+            "rule_only_newly_filled": 11.0,
+            "neither_exec": 10.0,
+            "victim_fill_rate_pct": 96.17,
+            "lost_fill_vol_sol": 82.4,
+            "newly_filled_vol_sol": 9.55
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2476.0,
+            "r0_only_lost_fills": 190.0,
+            "rule_only_newly_filled": 7.0,
+            "neither_exec": 11.0,
+            "extra_reverts_vs_r0": 183.0,
+            "lost_fill_vol_sol": 213.56,
+            "newly_filled_vol_sol": 9.61
+          },
+          "net_lost_fill_volume_all_users_sol": 276.8,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 47.64,
+            "c_miss_0.5pct": 46.25,
+            "c_miss_1.0pct": 44.87,
+            "c_miss_2.0pct": 42.1,
+            "c_miss_5.0pct": 33.8
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 47.63,
+            "100k_lamports": 47.61,
+            "1M_lamports": 47.42,
+            "10M_lamports_0.01SOL": 45.49
+          }
+        },
+        "R2_Avg_400ms_arb50": {
+          "incremental_attack_harm_sol": 0.0738,
+          "attack_harm_reduction_pct_ci95": [
+            99.96,
+            99.9,
+            100.0
+          ],
+          "common_sample_attack_harm_reduction_pct": 99.96,
+          "attacker_profit_sol": 1.15,
+          "ord_fail_all_pct": 4.02,
+          "ord_fail_explicit_limit_pct": 5.07,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 168.69,
+            "ordinary_filled_both_gain_sol": 16.06,
+            "total_filled_both_gain_sol_ci95": [
+              184.76,
+              112.47,
+              286.69
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              182.13,
+              113.13,
+              277.37
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1344.0,
+            "r0_only_lost_fills": 19.0,
+            "rule_only_newly_filled": 11.0,
+            "neither_exec": 10.0,
+            "victim_fill_rate_pct": 97.9,
+            "lost_fill_vol_sol": 24.97,
+            "newly_filled_vol_sol": 9.55
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2570.0,
+            "r0_only_lost_fills": 96.0,
+            "rule_only_newly_filled": 6.0,
+            "neither_exec": 12.0,
+            "extra_reverts_vs_r0": 90.0,
+            "lost_fill_vol_sol": 159.6,
+            "newly_filled_vol_sol": 8.34
+          },
+          "net_lost_fill_volume_all_users_sol": 166.67,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 184.76,
+            "c_miss_0.5pct": 183.92,
+            "c_miss_1.0pct": 183.09,
+            "c_miss_2.0pct": 181.42,
+            "c_miss_5.0pct": 176.42
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 184.76,
+            "100k_lamports": 184.75,
+            "1M_lamports": 184.66,
+            "10M_lamports_0.01SOL": 183.78
+          }
+        },
+        "R2_FMAMM_50ms": {
+          "incremental_attack_harm_sol": 13.5433,
+          "attack_harm_reduction_pct_ci95": [
+            91.85,
+            89.42,
+            93.98
+          ],
+          "common_sample_attack_harm_reduction_pct": 91.48,
+          "attacker_profit_sol": 9.6,
+          "ord_fail_all_pct": 5.4,
+          "ord_fail_explicit_limit_pct": 6.81,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 119.19,
+            "ordinary_filled_both_gain_sol": -18.34,
+            "total_filled_both_gain_sol_ci95": [
+              100.85,
+              56.08,
+              159.05
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              134.26,
+              77.55,
+              208.68
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1213.0,
+            "r0_only_lost_fills": 150.0,
+            "rule_only_newly_filled": 15.0,
+            "neither_exec": 6.0,
+            "victim_fill_rate_pct": 88.73,
+            "lost_fill_vol_sol": 513.83,
+            "newly_filled_vol_sol": 13.99
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2531.0,
+            "r0_only_lost_fills": 135.0,
+            "rule_only_newly_filled": 8.0,
+            "neither_exec": 10.0,
+            "extra_reverts_vs_r0": 127.0,
+            "lost_fill_vol_sol": 220.37,
+            "newly_filled_vol_sol": 11.88
+          },
+          "net_lost_fill_volume_all_users_sol": 708.33,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 100.85,
+            "c_miss_0.5pct": 97.31,
+            "c_miss_1.0pct": 93.77,
+            "c_miss_2.0pct": 86.69,
+            "c_miss_5.0pct": 65.44
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 100.85,
+            "100k_lamports": 100.83,
+            "1M_lamports": 100.59,
+            "10M_lamports_0.01SOL": 98.23
+          }
+        },
+        "R2_FMAMM_200ms": {
+          "incremental_attack_harm_sol": 9.8241,
+          "attack_harm_reduction_pct_ci95": [
+            94.09,
+            92.19,
+            96.05
+          ],
+          "common_sample_attack_harm_reduction_pct": 93.81,
+          "attacker_profit_sol": 9.68,
+          "ord_fail_all_pct": 6.11,
+          "ord_fail_explicit_limit_pct": 7.7,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 123.11,
+            "ordinary_filled_both_gain_sol": -12.5,
+            "total_filled_both_gain_sol_ci95": [
+              110.61,
+              67.26,
+              167.04
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              143.81,
+              88.55,
+              217.28
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1203.0,
+            "r0_only_lost_fills": 160.0,
+            "rule_only_newly_filled": 14.0,
+            "neither_exec": 7.0,
+            "victim_fill_rate_pct": 87.93,
+            "lost_fill_vol_sol": 537.96,
+            "newly_filled_vol_sol": 13.29
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2513.0,
+            "r0_only_lost_fills": 153.0,
+            "rule_only_newly_filled": 7.0,
+            "neither_exec": 11.0,
+            "extra_reverts_vs_r0": 146.0,
+            "lost_fill_vol_sol": 255.59,
+            "newly_filled_vol_sol": 9.61
+          },
+          "net_lost_fill_volume_all_users_sol": 770.65,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 110.61,
+            "c_miss_0.5pct": 106.76,
+            "c_miss_1.0pct": 102.9,
+            "c_miss_2.0pct": 95.2,
+            "c_miss_5.0pct": 72.08
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 110.61,
+            "100k_lamports": 110.58,
+            "1M_lamports": 110.32,
+            "10M_lamports_0.01SOL": 107.69
+          }
+        },
+        "R2_FMAMM_400ms": {
+          "incremental_attack_harm_sol": 0.0,
+          "attack_harm_reduction_pct_ci95": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "common_sample_attack_harm_reduction_pct": 100.0,
+          "attacker_profit_sol": 0.0,
+          "ord_fail_all_pct": 6.48,
+          "ord_fail_explicit_limit_pct": 8.17,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 134.74,
+            "ordinary_filled_both_gain_sol": -6.03,
+            "total_filled_both_gain_sol_ci95": [
+              128.71,
+              79.39,
+              192.36
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              160.11,
+              100.22,
+              239.57
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1205.0,
+            "r0_only_lost_fills": 158.0,
+            "rule_only_newly_filled": 13.0,
+            "neither_exec": 8.0,
+            "victim_fill_rate_pct": 88.01,
+            "lost_fill_vol_sol": 535.9,
+            "newly_filled_vol_sol": 11.79
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2503.0,
+            "r0_only_lost_fills": 163.0,
+            "rule_only_newly_filled": 7.0,
+            "neither_exec": 11.0,
+            "extra_reverts_vs_r0": 156.0,
+            "lost_fill_vol_sol": 281.33,
+            "newly_filled_vol_sol": 9.61
+          },
+          "net_lost_fill_volume_all_users_sol": 795.83,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 128.71,
+            "c_miss_0.5pct": 124.73,
+            "c_miss_1.0pct": 120.75,
+            "c_miss_2.0pct": 112.79,
+            "c_miss_5.0pct": 88.92
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 128.71,
+            "100k_lamports": 128.68,
+            "1M_lamports": 128.41,
+            "10M_lamports_0.01SOL": 125.7
+          }
+        },
+        "R4_k2_single_shuf": {
+          "incremental_attack_harm_sol": 40.587,
+          "attack_harm_reduction_pct_ci95": [
+            75.57,
+            68.19,
+            82.56
+          ],
+          "common_sample_attack_harm_reduction_pct": 75.13,
+          "attacker_profit_sol": 42.08,
+          "ord_fail_all_pct": 7.31,
+          "ord_fail_explicit_limit_pct": 9.21,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 122.69,
+            "ordinary_filled_both_gain_sol": -5.84,
+            "total_filled_both_gain_sol_ci95": [
+              116.85,
+              64.75,
+              195.99
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              119.7,
+              67.19,
+              199.71
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1317.0,
+            "r0_only_lost_fills": 46.0,
+            "rule_only_newly_filled": 14.2,
+            "neither_exec": 6.8,
+            "victim_fill_rate_pct": 96.19,
+            "lost_fill_vol_sol": 69.96,
+            "newly_filled_vol_sol": 14.36
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2479.9,
+            "r0_only_lost_fills": 186.1,
+            "rule_only_newly_filled": 7.9,
+            "neither_exec": 10.1,
+            "extra_reverts_vs_r0": 178.2,
+            "lost_fill_vol_sol": 207.61,
+            "newly_filled_vol_sol": 11.8
+          },
+          "net_lost_fill_volume_all_users_sol": 251.41,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 116.85,
+            "c_miss_0.5pct": 115.59,
+            "c_miss_1.0pct": 114.33,
+            "c_miss_2.0pct": 111.82,
+            "c_miss_5.0pct": 104.27
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 116.84,
+            "100k_lamports": 116.82,
+            "1M_lamports": 116.64,
+            "10M_lamports_0.01SOL": 114.75
+          }
+        },
+        "R4_k2_spam_shuf": {
+          "incremental_attack_harm_sol": 101.7213,
+          "attack_harm_reduction_pct_ci95": [
+            38.77,
+            30.64,
+            45.87
+          ],
+          "common_sample_attack_harm_reduction_pct": 35.92,
+          "attacker_profit_sol": 122.62,
+          "ord_fail_all_pct": 11.14,
+          "ord_fail_explicit_limit_pct": 14.03,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 57.03,
+            "ordinary_filled_both_gain_sol": -52.62,
+            "total_filled_both_gain_sol_ci95": [
+              4.41,
+              -37.3,
+              55.31
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              11.79,
+              -28.18,
+              62.13
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1266.0,
+            "r0_only_lost_fills": 97.0,
+            "rule_only_newly_filled": 13.5,
+            "neither_exec": 7.5,
+            "victim_fill_rate_pct": 92.45,
+            "lost_fill_vol_sol": 132.2,
+            "newly_filled_vol_sol": 13.73
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2378.1,
+            "r0_only_lost_fills": 287.9,
+            "rule_only_newly_filled": 7.0,
+            "neither_exec": 11.0,
+            "extra_reverts_vs_r0": 280.9,
+            "lost_fill_vol_sol": 280.81,
+            "newly_filled_vol_sol": 11.41
+          },
+          "net_lost_fill_volume_all_users_sol": 387.88,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 4.41,
+            "c_miss_0.5pct": 2.47,
+            "c_miss_1.0pct": 0.53,
+            "c_miss_2.0pct": -3.35,
+            "c_miss_5.0pct": -14.98
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 4.41,
+            "100k_lamports": 4.37,
+            "1M_lamports": 4.05,
+            "10M_lamports_0.01SOL": 0.77
+          }
+        },
+        "R4_k2_single_det": {
+          "incremental_attack_harm_sol": 40.5085,
+          "attack_harm_reduction_pct_ci95": [
+            75.62,
+            67.96,
+            82.96
+          ],
+          "common_sample_attack_harm_reduction_pct": 75.15,
+          "attacker_profit_sol": 42.52,
+          "ord_fail_all_pct": 7.2,
+          "ord_fail_explicit_limit_pct": 9.07,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 122.53,
+            "ordinary_filled_both_gain_sol": -5.9,
+            "total_filled_both_gain_sol_ci95": [
+              116.63,
+              63.53,
+              197.1
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              119.73,
+              65.96,
+              202.07
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1318.2,
+            "r0_only_lost_fills": 44.8,
+            "rule_only_newly_filled": 14.4,
+            "neither_exec": 6.6,
+            "victim_fill_rate_pct": 96.28,
+            "lost_fill_vol_sol": 73.65,
+            "newly_filled_vol_sol": 14.48
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2483.2,
+            "r0_only_lost_fills": 182.8,
+            "rule_only_newly_filled": 7.6,
+            "neither_exec": 10.4,
+            "extra_reverts_vs_r0": 175.1,
+            "lost_fill_vol_sol": 210.47,
+            "newly_filled_vol_sol": 11.44
+          },
+          "net_lost_fill_volume_all_users_sol": 258.19,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 116.63,
+            "c_miss_0.5pct": 115.34,
+            "c_miss_1.0pct": 114.05,
+            "c_miss_2.0pct": 111.47,
+            "c_miss_5.0pct": 103.72
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 116.63,
+            "100k_lamports": 116.61,
+            "1M_lamports": 116.43,
+            "10M_lamports_0.01SOL": 114.58
+          }
+        },
+        "R4_k2_spam_det": {
+          "incremental_attack_harm_sol": 101.6424,
+          "attack_harm_reduction_pct_ci95": [
+            38.82,
+            30.57,
+            46.2
+          ],
+          "common_sample_attack_harm_reduction_pct": 36.04,
+          "attacker_profit_sol": 121.41,
+          "ord_fail_all_pct": 10.85,
+          "ord_fail_explicit_limit_pct": 13.67,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 57.31,
+            "ordinary_filled_both_gain_sol": -53.92,
+            "total_filled_both_gain_sol_ci95": [
+              3.39,
+              -37.21,
+              51.25
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              10.57,
+              -29.11,
+              58.6
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1269.2,
+            "r0_only_lost_fills": 93.8,
+            "rule_only_newly_filled": 13.3,
+            "neither_exec": 7.7,
+            "victim_fill_rate_pct": 92.67,
+            "lost_fill_vol_sol": 128.81,
+            "newly_filled_vol_sol": 13.07
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2385.9,
+            "r0_only_lost_fills": 280.1,
+            "rule_only_newly_filled": 7.0,
+            "neither_exec": 11.0,
+            "extra_reverts_vs_r0": 273.1,
+            "lost_fill_vol_sol": 275.57,
+            "newly_filled_vol_sol": 10.71
+          },
+          "net_lost_fill_volume_all_users_sol": 380.6,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 3.39,
+            "c_miss_0.5pct": 1.48,
+            "c_miss_1.0pct": -0.42,
+            "c_miss_2.0pct": -4.23,
+            "c_miss_5.0pct": -15.64
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 3.38,
+            "100k_lamports": 3.35,
+            "1M_lamports": 3.03,
+            "10M_lamports_0.01SOL": -0.15
+          }
+        },
+        "R4_k4_single_shuf": {
+          "incremental_attack_harm_sol": 44.4548,
+          "attack_harm_reduction_pct_ci95": [
+            73.24,
+            68.17,
+            77.64
+          ],
+          "common_sample_attack_harm_reduction_pct": 72.68,
+          "attacker_profit_sol": 41.18,
+          "ord_fail_all_pct": 7.54,
+          "ord_fail_explicit_limit_pct": 9.5,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 118.35,
+            "ordinary_filled_both_gain_sol": -2.72,
+            "total_filled_both_gain_sol_ci95": [
+              115.64,
+              65.25,
+              189.46
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              118.96,
+              67.17,
+              194.36
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1311.7,
+            "r0_only_lost_fills": 51.3,
+            "rule_only_newly_filled": 13.4,
+            "neither_exec": 7.6,
+            "victim_fill_rate_pct": 95.74,
+            "lost_fill_vol_sol": 82.51,
+            "newly_filled_vol_sol": 13.38
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2473.6,
+            "r0_only_lost_fills": 192.4,
+            "rule_only_newly_filled": 8.1,
+            "neither_exec": 10.0,
+            "extra_reverts_vs_r0": 184.3,
+            "lost_fill_vol_sol": 223.57,
+            "newly_filled_vol_sol": 11.12
+          },
+          "net_lost_fill_volume_all_users_sol": 281.58,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 115.64,
+            "c_miss_0.5pct": 114.23,
+            "c_miss_1.0pct": 112.82,
+            "c_miss_2.0pct": 110.01,
+            "c_miss_5.0pct": 101.56
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 115.64,
+            "100k_lamports": 115.62,
+            "1M_lamports": 115.42,
+            "10M_lamports_0.01SOL": 113.41
+          }
+        },
+        "R4_k4_spam_shuf": {
+          "incremental_attack_harm_sol": 110.314,
+          "attack_harm_reduction_pct_ci95": [
+            33.6,
+            27.8,
+            38.83
+          ],
+          "common_sample_attack_harm_reduction_pct": 30.55,
+          "attacker_profit_sol": 137.74,
+          "ord_fail_all_pct": 11.42,
+          "ord_fail_explicit_limit_pct": 14.39,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 48.54,
+            "ordinary_filled_both_gain_sol": -67.22,
+            "total_filled_both_gain_sol_ci95": [
+              -18.68,
+              -70.59,
+              25.65
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              -11.39,
+              -60.31,
+              33.93
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1263.0,
+            "r0_only_lost_fills": 100.0,
+            "rule_only_newly_filled": 13.4,
+            "neither_exec": 7.6,
+            "victim_fill_rate_pct": 92.23,
+            "lost_fill_vol_sol": 137.1,
+            "newly_filled_vol_sol": 13.02
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2371.6,
+            "r0_only_lost_fills": 294.4,
+            "rule_only_newly_filled": 6.0,
+            "neither_exec": 12.1,
+            "extra_reverts_vs_r0": 288.5,
+            "lost_fill_vol_sol": 278.96,
+            "newly_filled_vol_sol": 8.61
+          },
+          "net_lost_fill_volume_all_users_sol": 394.44,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": -18.68,
+            "c_miss_0.5pct": -20.65,
+            "c_miss_1.0pct": -22.62,
+            "c_miss_2.0pct": -26.57,
+            "c_miss_5.0pct": -38.4
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": -18.68,
+            "100k_lamports": -18.71,
+            "1M_lamports": -19.05,
+            "10M_lamports_0.01SOL": -22.43
+          }
+        },
+        "R4_k4_single_det": {
+          "incremental_attack_harm_sol": 39.973,
+          "attack_harm_reduction_pct_ci95": [
+            75.94,
+            66.93,
+            84.78
+          ],
+          "common_sample_attack_harm_reduction_pct": 75.49,
+          "attacker_profit_sol": 42.81,
+          "ord_fail_all_pct": 7.38,
+          "ord_fail_explicit_limit_pct": 9.3,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 123.17,
+            "ordinary_filled_both_gain_sol": -3.6,
+            "total_filled_both_gain_sol_ci95": [
+              119.57,
+              64.11,
+              206.23
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              122.57,
+              66.31,
+              209.86
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1312.3,
+            "r0_only_lost_fills": 50.7,
+            "rule_only_newly_filled": 13.1,
+            "neither_exec": 7.9,
+            "victim_fill_rate_pct": 95.76,
+            "lost_fill_vol_sol": 73.95,
+            "newly_filled_vol_sol": 12.97
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2477.6,
+            "r0_only_lost_fills": 188.4,
+            "rule_only_newly_filled": 8.3,
+            "neither_exec": 9.7,
+            "extra_reverts_vs_r0": 180.1,
+            "lost_fill_vol_sol": 218.08,
+            "newly_filled_vol_sol": 11.87
+          },
+          "net_lost_fill_volume_all_users_sol": 267.19,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 119.57,
+            "c_miss_0.5pct": 118.24,
+            "c_miss_1.0pct": 116.9,
+            "c_miss_2.0pct": 114.23,
+            "c_miss_5.0pct": 106.21
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 119.57,
+            "100k_lamports": 119.55,
+            "1M_lamports": 119.35,
+            "10M_lamports_0.01SOL": 117.39
+          }
+        },
+        "R4_k4_spam_det": {
+          "incremental_attack_harm_sol": 102.6552,
+          "attack_harm_reduction_pct_ci95": [
+            38.21,
+            29.61,
+            46.36
+          ],
+          "common_sample_attack_harm_reduction_pct": 35.61,
+          "attacker_profit_sol": 135.8,
+          "ord_fail_all_pct": 11.49,
+          "ord_fail_explicit_limit_pct": 14.48,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 56.8,
+            "ordinary_filled_both_gain_sol": -66.65,
+            "total_filled_both_gain_sol_ci95": [
+              -9.85,
+              -56.27,
+              38.77
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              -3.17,
+              -48.54,
+              46.33
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1264.9,
+            "r0_only_lost_fills": 98.1,
+            "rule_only_newly_filled": 12.8,
+            "neither_exec": 8.2,
+            "victim_fill_rate_pct": 92.32,
+            "lost_fill_vol_sol": 125.33,
+            "newly_filled_vol_sol": 12.53
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2369.0,
+            "r0_only_lost_fills": 297.0,
+            "rule_only_newly_filled": 6.6,
+            "neither_exec": 11.4,
+            "extra_reverts_vs_r0": 290.4,
+            "lost_fill_vol_sol": 292.23,
+            "newly_filled_vol_sol": 9.66
+          },
+          "net_lost_fill_volume_all_users_sol": 395.37,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": -9.85,
+            "c_miss_0.5pct": -11.83,
+            "c_miss_1.0pct": -13.81,
+            "c_miss_2.0pct": -17.76,
+            "c_miss_5.0pct": -29.62
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": -9.86,
+            "100k_lamports": -9.89,
+            "1M_lamports": -10.23,
+            "10M_lamports_0.01SOL": -13.61
+          }
+        },
+        "R4_k8_single_shuf": {
+          "incremental_attack_harm_sol": 45.5246,
+          "attack_harm_reduction_pct_ci95": [
+            72.6,
+            67.38,
+            76.95
+          ],
+          "common_sample_attack_harm_reduction_pct": 72.01,
+          "attacker_profit_sol": 43.78,
+          "ord_fail_all_pct": 7.58,
+          "ord_fail_explicit_limit_pct": 9.55,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 117.31,
+            "ordinary_filled_both_gain_sol": -2.05,
+            "total_filled_both_gain_sol_ci95": [
+              115.26,
+              64.62,
+              190.82
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              118.56,
+              67.26,
+              194.5
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1307.8,
+            "r0_only_lost_fills": 55.2,
+            "rule_only_newly_filled": 13.2,
+            "neither_exec": 7.8,
+            "victim_fill_rate_pct": 95.44,
+            "lost_fill_vol_sol": 85.52,
+            "newly_filled_vol_sol": 13.35
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2472.3,
+            "r0_only_lost_fills": 193.7,
+            "rule_only_newly_filled": 8.2,
+            "neither_exec": 9.8,
+            "extra_reverts_vs_r0": 185.5,
+            "lost_fill_vol_sol": 226.9,
+            "newly_filled_vol_sol": 11.67
+          },
+          "net_lost_fill_volume_all_users_sol": 287.39,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 115.26,
+            "c_miss_0.5pct": 113.82,
+            "c_miss_1.0pct": 112.38,
+            "c_miss_2.0pct": 109.51,
+            "c_miss_5.0pct": 100.89
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 115.26,
+            "100k_lamports": 115.24,
+            "1M_lamports": 115.03,
+            "10M_lamports_0.01SOL": 112.98
+          }
+        },
+        "R4_k8_spam_shuf": {
+          "incremental_attack_harm_sol": 111.1206,
+          "attack_harm_reduction_pct_ci95": [
+            33.11,
+            27.65,
+            38.07
+          ],
+          "common_sample_attack_harm_reduction_pct": 30.02,
+          "attacker_profit_sol": 142.46,
+          "ord_fail_all_pct": 11.55,
+          "ord_fail_explicit_limit_pct": 14.55,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 47.7,
+            "ordinary_filled_both_gain_sol": -72.27,
+            "total_filled_both_gain_sol_ci95": [
+              -24.57,
+              -77.1,
+              22.06
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              -17.26,
+              -66.73,
+              28.59
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1262.4,
+            "r0_only_lost_fills": 100.6,
+            "rule_only_newly_filled": 12.4,
+            "neither_exec": 8.6,
+            "victim_fill_rate_pct": 92.11,
+            "lost_fill_vol_sol": 130.68,
+            "newly_filled_vol_sol": 12.59
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2367.6,
+            "r0_only_lost_fills": 298.4,
+            "rule_only_newly_filled": 6.5,
+            "neither_exec": 11.6,
+            "extra_reverts_vs_r0": 292.0,
+            "lost_fill_vol_sol": 293.79,
+            "newly_filled_vol_sol": 9.23
+          },
+          "net_lost_fill_volume_all_users_sol": 402.64,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": -24.57,
+            "c_miss_0.5pct": -26.59,
+            "c_miss_1.0pct": -28.6,
+            "c_miss_2.0pct": -32.63,
+            "c_miss_5.0pct": -44.71
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": -24.58,
+            "100k_lamports": -24.61,
+            "1M_lamports": -24.95,
+            "10M_lamports_0.01SOL": -28.38
+          }
+        },
+        "R4_k8_single_det": {
+          "incremental_attack_harm_sol": 38.9617,
+          "attack_harm_reduction_pct_ci95": [
+            76.55,
+            66.98,
+            86.15
+          ],
+          "common_sample_attack_harm_reduction_pct": 76.06,
+          "attacker_profit_sol": 44.93,
+          "ord_fail_all_pct": 7.66,
+          "ord_fail_explicit_limit_pct": 9.66,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 123.91,
+            "ordinary_filled_both_gain_sol": -2.56,
+            "total_filled_both_gain_sol_ci95": [
+              121.35,
+              63.14,
+              213.04
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              124.62,
+              65.63,
+              217.51
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1308.1,
+            "r0_only_lost_fills": 54.9,
+            "rule_only_newly_filled": 12.4,
+            "neither_exec": 8.6,
+            "victim_fill_rate_pct": 95.41,
+            "lost_fill_vol_sol": 81.37,
+            "newly_filled_vol_sol": 12.2
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2469.8,
+            "r0_only_lost_fills": 196.2,
+            "rule_only_newly_filled": 8.5,
+            "neither_exec": 9.5,
+            "extra_reverts_vs_r0": 187.7,
+            "lost_fill_vol_sol": 231.77,
+            "newly_filled_vol_sol": 12.18
+          },
+          "net_lost_fill_volume_all_users_sol": 288.76,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": 121.35,
+            "c_miss_0.5pct": 119.91,
+            "c_miss_1.0pct": 118.47,
+            "c_miss_2.0pct": 115.58,
+            "c_miss_5.0pct": 106.92
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": 121.35,
+            "100k_lamports": 121.33,
+            "1M_lamports": 121.12,
+            "10M_lamports_0.01SOL": 119.05
+          }
+        },
+        "R4_k8_spam_det": {
+          "incremental_attack_harm_sol": 103.476,
+          "attack_harm_reduction_pct_ci95": [
+            37.72,
+            28.35,
+            46.72
+          ],
+          "common_sample_attack_harm_reduction_pct": 34.88,
+          "attacker_profit_sol": 144.32,
+          "ord_fail_all_pct": 11.54,
+          "ord_fail_explicit_limit_pct": 14.54,
+          "common_baseline_r0_user_gain": {
+            "victim_filled_both_gain_sol": 55.43,
+            "ordinary_filled_both_gain_sol": -71.98,
+            "total_filled_both_gain_sol_ci95": [
+              -16.55,
+              -72.82,
+              41.32
+            ],
+            "legacy_harm_saved_plus_ord_gain_ci95": [
+              -9.32,
+              -62.69,
+              49.15
+            ]
+          },
+          "victim_execution_transitions": {
+            "both_exec": 1263.6,
+            "r0_only_lost_fills": 99.4,
+            "rule_only_newly_filled": 12.1,
+            "neither_exec": 8.9,
+            "victim_fill_rate_pct": 92.17,
+            "lost_fill_vol_sol": 129.9,
+            "newly_filled_vol_sol": 12.09
+          },
+          "ordinary_execution_transitions": {
+            "both_exec": 2367.7,
+            "r0_only_lost_fills": 298.3,
+            "rule_only_newly_filled": 6.6,
+            "neither_exec": 11.5,
+            "extra_reverts_vs_r0": 291.8,
+            "lost_fill_vol_sol": 293.12,
+            "newly_filled_vol_sol": 9.43
+          },
+          "net_lost_fill_volume_all_users_sol": 401.5,
+          "opportunity_cost_adjusted_welfare_sol": {
+            "c_miss_0.0pct": -16.55,
+            "c_miss_0.5pct": -18.56,
+            "c_miss_1.0pct": -20.57,
+            "c_miss_2.0pct": -24.58,
+            "c_miss_5.0pct": -36.63
+          },
+          "revert_fee_adjusted_welfare_sol": {
+            "5k_lamports": -16.55,
+            "100k_lamports": -16.59,
+            "1M_lamports": -16.93,
+            "10M_lamports_0.01SOL": -20.34
+          }
+        }
+      },
+      "paired_r4_det_minus_shuf": {
+        "k2_det_minus_shuf": {
+          "red_diff_pp_ci95": [
+            0.05,
+            -1.5,
+            1.55
+          ],
+          "gain_diff_sol_ci95": [
+            -1.03,
+            -6.62,
+            4.48
+          ]
+        },
+        "k4_det_minus_shuf": {
+          "red_diff_pp_ci95": [
+            4.61,
+            0.51,
+            9.05
+          ],
+          "gain_diff_sol_ci95": [
+            8.82,
+            -1.79,
+            20.57
+          ]
+        },
+        "k8_det_minus_shuf": {
+          "red_diff_pp_ci95": [
+            4.6,
+            -0.01,
+            10.55
+          ],
+          "gain_diff_sol_ci95": [
+            8.02,
+            -1.52,
+            23.51
+          ]
+        }
+      }
+    }
+  },
+  "runtime_s": 268.1
+}

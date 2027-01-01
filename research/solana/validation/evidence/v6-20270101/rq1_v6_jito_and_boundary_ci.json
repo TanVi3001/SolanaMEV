@@ -1,0 +1,45 @@
+{
+  "version": "rq1-v6-jito-and-boundary-ci-20270101",
+  "jito_exact_decomposition_1364": {
+    "span_2_to_4_main": "753/1205 (62.49%)",
+    "span_2_to_4_distinct_ctrl": "57/180 (31.67%)",
+    "span_ge_5_main": "0/91 (0.00%)",
+    "missing_tx_index_unmatched_main": "28/68 (41.18%)",
+    "pooled_all_1364_main": "781/1364 (57.26%)"
+  },
+  "jito_mh_span_2_3_4": {
+    "mh_or": 0.862,
+    "mh_or_ci95_rbg": [
+      0.535,
+      1.388
+    ],
+    "mh_risk_diff_pp": -2.52,
+    "mh_risk_diff_pp_ci95": [
+      -10.34,
+      5.3
+    ]
+  },
+  "jito_mh_span_2_3_excluding_sparse_span4": {
+    "mh_or": 0.862,
+    "mh_or_ci95_rbg": [
+      0.535,
+      1.388
+    ],
+    "mh_risk_diff_pp": -2.54,
+    "mh_risk_diff_pp_ci95": [
+      -10.44,
+      5.36
+    ]
+  },
+  "tier_a_slicing_unique_vs_shifted": {
+    "unique_interior_cases_shift0": 298,
+    "total_comparisons_across_4_shifts": 1165,
+    "total_divergences": 0,
+    "boundary_vs_interior_paired_diff_per_100k": -0.2718,
+    "boundary_vs_interior_ci95_per_100k": [
+      -0.704,
+      0.16
+    ],
+    "boundary_vs_interior_p": 0.21037
+  }
+}

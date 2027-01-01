@@ -37,21 +37,22 @@ python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\ac
 pip install -r requirements.txt
 ```
 
-### Three-Command End-to-End Verification
+### Four-Command End-to-End Verification
 
-Run the three commands below from the repository root on any CPU workstation (no GPU or RPC access required):
+Run the four commands below from the repository root on any CPU workstation (no GPU or RPC access required):
 
 ```bash
-# 1. Verify all 34 pre-frozen CODE.sha256 scripts, 55 pipeline/audit scripts,
-#    20 manuscript digests (paper/SHA256SUMS.txt), and all 10 locked evidence manifests:
+# 1. Verify all 34 pre-frozen CODE.sha256 scripts, 64 pipeline/audit scripts & fixtures,
+#    20 manuscript digests (paper/SHA256SUMS.txt), and all 11 locked evidence manifests:
 python3 scripts/verify_artifact.py
 
-# 2. Regenerate Tables VI-XI and all v5/v5.3 robustness summaries directly from locked JSONs:
-python3 scripts/reproduce_tables.py
-# Optional: write Markdown summary
-# python3 scripts/reproduce_tables.py --out-md research/solana/validation/evidence/v5-20261231/REPRODUCED_TABLES_V5.md
+# 2. Run the end-to-end de-identified mini-fixture check (recomputing RQ2 FE Poisson & RQ3 replay from observations):
+python3 scripts/reproduce_fixture.py
 
-# 3. Re-render quantitative vector PDF figures (Figs. 3, 5, and 6):
+# 3. Regenerate Tables VI-XI and all v5/v6 robustness summaries directly from locked JSONs:
+python3 scripts/reproduce_tables.py
+
+# 4. Re-render quantitative vector PDF figures (Figs. 3, 4, 5, and 6):
 python3 scripts/plot_paper_figures.py
 ```
 
@@ -76,15 +77,15 @@ OVERALL: ALL CHECKS PASSED (0 failures)
 
 ---
 
-## 4. Key Verified Empirical Findings
+## 4. Key Verified Empirical Findings (v6.0)
 
 | Research Question | Sample Scope | Main Verified Result |
 |---|---|---|
-| **RQ1: Detection & Migration** | `12,546` 64-slot clusters (`84.45M` full / `60.74M` interior swaps) | Early bands (epochs 741--919) pass 25-draw controls (**5.73×–5.79×**; **1,364** cases; **90.4%** slippage pressure vs. **11.0%** controls; blinded `tx_span=2` $\kappa = 0.902$). Span-stratified Jito checks expose Simpson's paradox (**65.45%** vs. **70.00%** at `tx_span=2`, MH OR **0.862**). Late bands (940--1084) fail order controls (**3.19×–3.97×**, **29.3%** noise) as delegated fee-payers surge **4.5×–6×** and multi-leg CPI reaches **28.69%**. |
-| **RQ2: BAM (Pre-registered)** | `10,000` confirmatory clusters (`103,066` known-BAM turns) | FE Poisson yields **$-8.5\%$** ($p = 0.626$), widening to **$-12.1\%$** (CI $-51.1\%$ to $+43.8\%$) under optimistic noise debiasing ($\rho = 0.7074$), while sparse tight cases (**4.5%**, `20/33` = **60.6%** slippage vs. **10.0%** wide-span) limit residual power. Non-absorbing $\mathrm{DID}_M$ (`+2.95`, $p=0.031$) is driven by 4 positive joiner cells (**95.1%** numerator; trimming top 3/5/10 collapses to **`+0.90 / +0.16 / -0.13`**). High-uptime (`-14.2%`), trade-size (`-12.7%`), and 145-epoch Trillium (`-4.1%`) confirm null effect. |
-| **RQ2: SIMD-0525 & Alpenglow** | `8,000` post-BAM clusters (epochs 964--1084) | Under strictly exogenous Binance SOL/USDT controls (`M_exo`), 50-ms SIMD-0525 cuts reduce failed-tx share by **$-6.57$ pp/step** (diminishing by 200 ms) and priority-fee share by **$-1.13$ pp/step** (Holm $p < 0.001$), whereas on-chain swap density (`M2`) causes mediator attenuation (`-3.91` / `-0.18` pp). Alpenglow (epoch 1064) pairs a **$+5.34$ to $+7.00$ pp** failure surge with a **$-5.51$ to $-6.91$ pp** launch-slot drop (Holm $p \le 0.010$). |
-| **RQ3: Counterfactual Replay** | `1,265` Sc.B / `1,230` Sc.C rebuilt SOL cases | Causal multi-copy spam halves **R1** (76.2% $\to$ **38.4%**, `+39.1 / +1.7` SOL) and **R4 MCP $k=8$** (72.9% $\to$ **33.7%**, turning Sc.C net welfare negative at **`-9.2` SOL** shuf. / **`-17.2` SOL** det.). **FM-AMM marginal-price clearing** retains **92.0%–100.0%** and **`+164.5 / +160.1` SOL** net welfare (`+161.3 / +158.6` SOL even after `0.01 SOL/revert` cost sensitivity; **90.1%–94.9%** under cross-slot front-running and arrival jitter). |
-| **RQ4: Wallet Recognition** | `2,314` early clusters (`8.83M` windows) + `2,000` post-940 clusters (`8.27M`) | CPU **`GBDT+context`** leads at **88.6%** W-hit@1 (`std`) and **77.7%** (`hard`, `0.571` AUPRC); `GBDT+cl. ctx (40)` retains **54.9%** under four-way `hard+` fee matching (`fee_only` drops to **25.6%**). `8.83M`-window PU triage reaches **0.952 AUROC** and **38.0%** top-0.01% precision (**30.0%** non-circular confirmed `otherbot`, $18.8\times$ bg; **99.3%** descriptive bot signatures). Zero-shot post-940 transfer preserves **90.1%** `otherbot` enrichment while brand-new tight wallets drift to **0.478 AUROC**. |
+| **RQ1: Detection & Migration** | `12,546` 64-slot clusters (`84.45M` full / `60.74M` interior swaps) | Early bands (epochs 741--919) pass 25-draw controls (**5.73×–5.79×**; **1,364** cases), corroborated by **90.4%** slippage pressure on 281 decoded exploratory cases vs. **11.0%** non-victims and blinded $\kappa = 0.902$ on 40 triplets. Span-stratified Jito checks reveal confounding by span (**753/1,205** vs. **57/180** across spans 2–4; MH OR **0.862** `[0.535, 1.388]`, std RD **$-2.52$ pp**). Late bands (940--1084) fail order controls (**3.19×–3.97×**, **29.3%** noise) as delegated fee-payers surge **4.5×–6×** and multi-leg CPI reaches **28.69%**. |
+| **RQ2: BAM (Telemetry-Clean)** | `10,000` confirmatory clusters (`145` epochs `940--1084`) | Resolving pre-epoch-964 on-chain `bam_raw` missingness via continuous 145-epoch Trillium (`+37.4%`, $p=0.130$) and strictly observable post-964 PDA (`-2.1%`, $p=0.923$; zero forced zeros) confirms no detectable BAM reduction across FE Poisson, left-censored-excluded subpanels (`+20.5% / -13.6%`), documented-cohort CS-DiD (`+0.26 / -0.16`), and unified untrimmed $\mathrm{DID}_M$ (**`+3.87`** `[-1.54, +8.14]` $p=0.105$; **`+3.02`** `[-0.05, +6.54]` $p=0.082$), while sparse tight cases (**4.5%**) limit residual power. |
+| **RQ2: SIMD-0525 & Alpenglow** | `8,000` post-964 clusters (epochs 964--1084) | Under exogenous Binance (`M_exo`) and zero-overlap lag-1 (`M_exo_lag1`) controls, 50-ms SIMD-0525 cuts associate robustly with **$-6.57 / -6.67$ pp/step** failed-tx share (diminishing to $+0.18$ pp by 200 ms) and **$-1.13 / -1.23$ pp/step** priority-fee share (Holm $p \le 0.001$), invariant across linear/quadratic/cubic trends. Alpenglow (epoch 1064) associates with a **$-5.51$ to $-7.33$ pp** launch-slot drop across every trend alongside a trend-sensitive failure shift (`+5.34` pp sep. / `+5.23` pp com.; `-1.72` pp linear). |
+| **RQ3: Unified Common-Baseline Replay** | `1,265` Sc.B / `1,230` Sc.C rebuilt SOL cases (`1,507` obs / `1,486` sigs) | In one unified single-run harness (30+60 draws, common adaptive R0 benchmark), causal multi-copy spam halves **R1** (73.7% $\to$ **36.4%**, `+33.3 / -6.3` SOL) and **R4 MCP $k=8$** (75.1% $\to$ **35.4%** Sc.B / **33.1%** Sc.C; user-gain CIs straddle zero at `+18.5 / -24.6` SOL). **FM-AMM marginal-price clearing** retains **92.0%–100.0%** and **`+131.1 / +128.7` SOL** common-baseline filled-both user gain (**`+104.6 / +112.8` SOL** even at 2% missed-fill opportunity cost; **90.1%–94.9%** under cross-slot front-running and jitter). |
+| **RQ4: Wallet Recognition** | `2,314` early clusters (`8.83M` windows) + `2,000` post-940 clusters (`8.27M`) | CPU **`GBDT+context`** leads at **88.6%** W-hit@1 (`std`) and **77.7%** (`hard`, `0.571` AUPRC); under strict ties-as-misses four-way `hard+` matching (both `ln1p` and `log10` binning), `fee_only` drops to **6.4%–14.8%** while `GBDT+cl. ctx (40)` retains **50.0%–54.6%**. `8.83M`-window PU triage reaches **0.953 AUROC** and **38.0%–39.0%** nominal top-0.01% precision (`GBDT-32` 338 windows / 185 wallets vs. `cl.ctx` 326 / 175), while unseen emerging wallets drift from **42.7%** (`cut=810`) to **7.1%–8.7%** (`cut=849/880`). |
 
 ---
 
@@ -97,14 +98,16 @@ SolanaMEV/
 ├── CITATION.cff                               # Structured citation metadata
 ├── requirements.txt                           # Python 3.12 CPU-only dependencies
 ├── scripts/
-│   ├── verify_artifact.py                     # Full SHA-256 & manifest verifier (55 scripts, 10 evidence dirs)
-│   ├── reproduce_tables.py                    # Regenerates Tables VI–XI & v5/v5.3 audits from locked JSONs
-│   └── plot_paper_figures.py                  # Renders Figs. 3, 5, and 6 vector PDFs
+│   ├── verify_artifact.py                     # Full SHA-256 & manifest verifier (64 scripts/fixtures, 11 evidence dirs)
+│   ├── reproduce_fixture.py                   # End-to-end de-identified RQ2/RQ3 mini-fixture reproduction (< 1s)
+│   ├── reproduce_tables.py                    # Regenerates Tables VI–XI & v5/v6 audits from locked JSONs
+│   └── plot_paper_figures.py                  # Renders Figs. 3, 4, 5, and 6 vector PDFs
+├── fixtures/v6_mini_fixture/                  # De-identified mini-panels for end-to-end RQ2/RQ3 verification
 ├── paper/                                     # Self-contained IEEE TDSC LaTeX source & compiled PDFs
 │   ├── paper.tex                              # Main manuscript (18 pages, compsoc IEEEtran)
-│   ├── paper.pdf                              # Pre-compiled 18-page main manuscript (v5.3.1, 0/0/0)
+│   ├── paper.pdf                              # Pre-compiled 18-page main manuscript (v6.0, 3 authors, 0/0/0)
 │   ├── supplemental.tex                       # Supplemental Material (5 pages, S.1–S.3)
-│   ├── supplemental.pdf                       # Pre-compiled 5-page supplemental document (v5.3.1, 0/0/0)
+│   ├── supplemental.pdf                       # Pre-compiled 5-page supplemental document (v6.0, 3 authors, 0/0/0)
 │   ├── SHA256SUMS.txt                         # 20 frozen LaTeX, figure & PDF digests
 │   ├── sections/                              # 01_intro.tex .. 08_conclusion.tex, bib.tex
 │   └── figures/                               # Embedded-font vector PDFs (Figs. 1–6)
@@ -152,6 +155,6 @@ Re-running the entire pipeline from raw Old Faithful CAR archives requires **8 C
   title   = {Auditing Solana Sandwich Attacks Across Protocol Upgrades via Cluster Sampling and Counterfactual Replay},
   journal = {IEEE Transactions on Dependable and Secure Computing},
   year    = {2026},
-  note    = {Submitted manuscript; artifact v5.3-tdsc}
+  note    = {Submitted manuscript; artifact v6.0-tdsc}
 }
 ```

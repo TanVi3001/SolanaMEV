@@ -6,7 +6,7 @@ Time on Solana is divided into slots and epochs of 432,000 slots. Each leader pr
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.90\textwidth]{figures/Fig1.pdf}
+\includegraphics[width=0.77\textwidth]{figures/Fig1.pdf}
 \caption{Overview of the SolMEV framework across three phases and five modules: (1)~Sampling, (2)~Detection (RQ1), (3)~Wallet Recognition (RQ4; detailed in Fig.~\ref{fig:wallet_model}), (4)~Causal Estimation (RQ2), and (5)~Counterfactual Replay (RQ3). Solid black, teal, and red arrows indicate data streams, the parallel CPU tree stream, and training/evaluation loops, respectively; dashed arrows denote auxiliary inputs and cross-module synchronization.}
 \label{fig:pipeline}
 \end{figure*}
@@ -33,31 +33,29 @@ Alpenglow & Epoch 1064 (Oct.\ 21, 2026) & Descr.\ event study\\
 
 \subsection{System and Threat Model}
 \label{sec:threat}
-\textbf{System model.} Solana orders transactions sequentially within each four-slot leader turn under a public, pre-epoch stake-weighted leader schedule. AMM pools hold reserves in Solana Program Library (SPL) token vaults, exposing pre- and post-transaction balances directly on the public ledger. Validators run either standard clients, the Jito auction client (accepting off-ledger bundles and on-chain SOL tips), or Jito's TEE-mediated BAM client.
+\textbf{System model.} Solana orders transactions sequentially within each four-slot leader turn under a public, pre-epoch stake-weighted schedule. AMM pools hold reserves in Solana Program Library (SPL) token vaults, exposing pre- and post-transaction balances directly on the public ledger. Validators run standard clients, the Jito auction client (off-ledger bundles and on-chain SOL tips), or Jito's TEE-mediated BAM client.
 
-\textbf{Adversary model and scope boundary.} We model economically rational MEV searchers who observe pending retail swaps via public remote procedure call (RPC) nodes, private order-flow relays, or validator feeds. Searchers submit single-copy or low-cost multi-copy state-checking transactions that execute only if pool reserves move favorably, pay priority fees or Jito tips, and evade single-wallet detection rules by delegating separate fee payers, rotating signers, or splitting exits across slots. Validators are modeled as revenue-maximizing (accepting Jito or BAM auctions) or colluding with searchers. Under BAM, the TEE is trusted to conceal intra-enclave transaction contents during block assembly, whereas network-layer timing, RPC leakage, and validator opt-in/opt-out remain outside the TEE boundary. To avoid conflating detection with unverified heuristics, Algorithm~\ref{alg:sandwich} targets single-wallet same-slot patterns (while Sections~\ref{sec:rq1}--\ref{sec:rq2} explicitly audit delegated-payer, signer-changing, and multi-wallet migration), and counterfactual replay (R1, R2, R4) models protocol-enforced ordering under honest block production while R3 separately tests leader evasion.
+\textbf{Adversary model and scope boundary.} Economically rational searchers observe pending retail swaps via public RPC nodes, private relays, or validator feeds, submitting single-copy or low-cost multi-copy state-checking transactions, paying priority fees or Jito tips, and evading single-wallet rules via delegated fee payers, rotated signers, or cross-slot exits. Validators are revenue-maximizing or colluding. Under BAM, the TEE conceals intra-enclave assembly while network timing, RPC leakage, and validator opt-in/opt-out lie outside the TEE boundary. Algorithm~\ref{alg:sandwich} targets single-wallet same-slot patterns (Sections~\ref{sec:rq1}--\ref{sec:rq2} audit multi-wallet/delegated-payer migration), and replay (R1, R2, R4) models honest protocol-enforced ordering while R3 tests leader evasion.
 
-\textbf{Auditor model.} The auditor operates passively from public ledger archives and public validator metadata alone, without privileged validator telemetry or active mainnet probing. Under this vantage point, SolMEV audits four security properties---detection validity, upgrade impact, ordering-defense resilience, and behavioral recognizability---formalized as RQ1--RQ4 below.
+\textbf{Auditor model.} The auditor operates passively from public ledger archives and validator metadata alone, without privileged telemetry or mainnet probing, auditing four properties formalized as RQ1--RQ4 below.
 
 \subsection{Definitions and Problem Formulation}
-A single-wallet sandwich is a round trip on one pool in which one wallet buys a token, sells nearly all of it back, remains profitable after network fees, and brackets at least one same-direction victim swap by another wallet in ledger order. In our main class (\emph{same-slot adjacent}), both attacker legs execute within one slot and the first victim appears within five transactions of the entry leg. Round trips with a later same-slot victim (\emph{same-slot distant}), cross-slot spans up to $W = 8$ slots (two leader turns), and multi-wallet patterns are logged separately so they are not conflated with verified same-slot sandwiches. Same-slot token-launch activity denotes outsider purchases executed in the same slot that a token's pool is created.
+A single-wallet sandwich is a one-pool round trip where one wallet buys a token, sells nearly all of it back with positive net profit after network fees, and brackets at least one same-direction victim swap by another wallet in ledger order. In our main class (\emph{same-slot adjacent}), both legs execute in one slot and the first victim appears within five transactions of entry; wider-span (\emph{same-slot distant}, cross-slot up to $W = 8$ slots) and multi-wallet patterns are logged separately. Same-slot token-launch activity denotes outsider purchases in the pool-creation slot.
 
-For a victim swap with input amount $d_{\mathrm{in}}$, executed token output $q_1$, and attacker-free counterfactual output $q_0$ (computed from the pre-slot pool state), the counterfactual \emph{victim loss} in input units is $\Lambda_v = (d_{\mathrm{in}} / q_0)(q_0 - q_1) = d_{\mathrm{in}}(1 - q_1 / q_0)$. This measure values lost tokens at the unmanipulated counterfactual price and is bounded above by $d_{\mathrm{in}}$. A \emph{wallet window} is the sequence of swaps executed by one wallet inside one sampled 64-slot cluster $\mathcal{C}$, and slots lying at least $W$ slots from both boundaries of $\mathcal{C}$ are \emph{interior slots}.
-
-Without chance controls, locked causal designs, and realistic execution models, empirical MEV studies risk mistaking random co-occurrence in busy pools for attacks, conflating validator selection with protocol effects, and overstating mitigation gains when slippage limits, ordinary-user slippage, or spam are ignored. This paper investigates four research questions:
+For a victim swap with input $d_{\mathrm{in}}$, executed output $q_1$, and attacker-free counterfactual output $q_0$ (from pre-slot reserves), \emph{victim loss} in input units is $\Lambda_v = (d_{\mathrm{in}} / q_0)(q_0 - q_1) = d_{\mathrm{in}}(1 - q_1 / q_0) \le d_{\mathrm{in}}$. A \emph{wallet window} is one wallet's swaps inside one sampled 64-slot cluster $\mathcal{C}$, and slots at least $W$ slots from both boundaries of $\mathcal{C}$ are \emph{interior slots}. We investigate four research questions (notation in Table~\ref{tab:notation}):
 \begin{itemize}
-  \item \textbf{RQ1 (Chance-controlled detection):} Can a ledger-only strict rule on 64-slot cluster samples separate genuine same-slot sandwiches from random co-occurrence under label- and order-permutation controls?
-  \item \textbf{RQ2 (Upgrade evaluation):} What is the causal effect of staggered (non-absorbing) BAM adoption on strict-rule case rates after accounting for noise attenuation, and how do the 50-ms SIMD-0525 cuts and Alpenglow associate with priority-fee shares, failed-transaction shares, and launch-slot activity under exogenous market controls?
-  \item \textbf{RQ3 (Counterfactual replay):} How do four ordering-rule families trade off victim-loss reduction, ordinary-swap failure rates, and net user welfare on observed interior slots under on-chain slippage limits, arrival jitter, cross-slot front-running, and multi-copy spam?
-  \item \textbf{RQ4 (Out-of-attack wallet recognition):} Can unseen attacker wallets be recognized from non-attack wallet windows relative to up to $K = 20$ activity- and strictly fee-matched negatives, under temporal drift and positive-unlabeled (PU) base-rate screening?
+  \item \textbf{RQ1 (Chance-controlled detection):} Can a ledger-only strict rule on 64-slot clusters separate genuine same-slot sandwiches from random co-occurrence under label- and order-permutation controls?
+  \item \textbf{RQ2 (Upgrade evaluation):} What is the causal effect of staggered (non-absorbing) BAM adoption under continuous 145-epoch telemetry and measurement-error sensitivity, and how do SIMD-0525 cuts and Alpenglow associate with priority-fee, failed-tx, and launch-slot shares under exogenous controls?
+  \item \textbf{RQ3 (Counterfactual replay):} How do four ordering-rule families trade off incremental attack harm, ordinary-swap failures, and common-baseline user execution gains under on-chain slippage limits, arrival jitter, cross-slot front-running, and multi-copy spam?
+  \item \textbf{RQ4 (Out-of-attack wallet recognition):} Can unseen attacker wallets be recognized from non-attack windows relative to up to $K = 20$ activity- and strictly fee-matched negatives, under temporal drift and PU screening?
 \end{itemize}
-Table~\ref{tab:notation} summarizes the notation used throughout the paper.
 
 \begin{table}[t]
 \centering
 \caption{Notation (disambiguated to avoid overloading $L$)}
 \label{tab:notation}
-\footnotesize
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}cl@{}}
 \toprule
 \hd{Symbol} & \hd{Meaning}\\

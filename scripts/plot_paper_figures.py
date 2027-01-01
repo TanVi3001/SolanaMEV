@@ -6,14 +6,15 @@ Unified SolMEV IEEE TDSC Editorial Style:
   - Times New Roman / STIX serif typography across all 4 figures (pdf.fonttype=42)
   - Colorblind- & grayscale-safe high-contrast palette (Navy, Crimson, Emerald, Amber, Indigo, Teal)
   - Zero overlapping labels via precision hairline leaders and external header legends
-  - Full integration of v5 evidence (non-absorbing DID_M, exogenous CEX controls, Alpenglow +7.00 pp,
-    and RQ3 Net User Welfare in SOL).
+  - Full integration of v6 evidence (recovered 145-epoch BAM telemetry provenance + clean
+    documented-cohort CS-DiD, lag-1 non-overlapping CEX controls + Alpenglow trend sensitivity,
+    and unified single-run RQ3 common-baseline user welfare in SOL).
 
 Figures produced:
-  1. paper/figures/fig3_rq2_bam.pdf          (1-col, 3.50 in, 3-panel BAM event study)
+  1. paper/figures/fig3_rq2_bam.pdf          (1-col, 3.50 in, 3-panel BAM provenance & clean CS-DiD)
   2. paper/figures/fig4_rq1_gate_migration.pdf (2-col, 7.16 in, 3-panel RQ1 gate & migration)
   3. paper/figures/fig5_rq2_simd_alpenglow.pdf (2-col, 7.16 in, 2-panel 121-epoch trajectories)
-  4. paper/figures/fig6_rq3_pareto.pdf       (2-col, 7.16 in, 2-panel Pareto + Net Welfare)
+  4. paper/figures/fig6_rq3_pareto.pdf       (2-col, 7.16 in, 2-panel unified Pareto + common-baseline gain)
 
 Usage:
     python3 scripts/plot_paper_figures.py
@@ -81,30 +82,22 @@ def load_json(rel: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Figure 3: Full-Horizon BAM Cohort Event Study (1-column, 3.50 in, Serif)
+# Figure 3: BAM Telemetry Provenance & Clean Documented-Cohort Event Study
 # ---------------------------------------------------------------------------
 def plot_fig3() -> None:
     apply_tdsc_style()
-    v3 = load_json("v3-20261228/hpc_v3_rq2.json")
-    bam_v5_p = EVIDENCE / "v5-20261231/rq2_bam_v5_nonabsorbing_attenuation.json"
-    bam_v5 = json.loads(bam_v5_p.read_text(encoding="utf-8")) if bam_v5_p.exists() else None
-
-    bins = v3["t31_t32_rr_sa_fig3"]["fig3_full_unclipped_bins"]
-    kb = np.array([b["kb"] for b in bins], dtype=float)
-    x = kb + 3.0
-    y_cs = np.array([b["cs_est"] for b in bins], dtype=float)
-    lo_cs = np.array([b["cs_ci95"][0] for b in bins], dtype=float)
-    hi_cs = np.array([b["cs_ci95"][1] for b in bins], dtype=float)
-    y_sa = np.array([b["sa_est"] for b in bins], dtype=float)
-    n_coh = np.array([b["n_cohorts"] for b in bins], dtype=int)
+    v6 = load_json("v6-20270101/rq2_v6_bam_audit.json")
+    prov = v6["telemetry_provenance"]
+    cs_tril = v6["cohort_cs_did_and_joint_rr"]["trillium_post940_documented_cohorts"]["pre24"]
+    cs_pda = v6["cohort_cs_did_and_joint_rr"]["pda_post964_documented_cohorts"]["pre24"]
 
     fig, (ax1, ax2, ax3) = plt.subplots(
-        3, 1, figsize=(3.50, 4.55), dpi=300, sharex=True,
-        gridspec_kw={"height_ratios": [2.30, 1.20, 0.95], "hspace": 0.34},
+        3, 1, figsize=(3.50, 5.15), dpi=300,
+        gridspec_kw={"height_ratios": [1.42, 2.08, 0.98], "hspace": 0.68},
     )
 
     def style_panel(ax, title_str: str) -> None:
-        ax.set_title(title_str, loc="left", pad=3.5, fontsize=8.1, fontweight="bold", color=C_SLATE)
+        ax.set_title(title_str, loc="left", pad=3.5, fontsize=8.0, fontweight="bold", color=C_SLATE)
         ax.yaxis.grid(True, color="#D5DCE4", lw=0.48, ls=":")
         ax.set_axisbelow(True)
         ax.spines["top"].set_color(C_BORDER)
@@ -113,87 +106,90 @@ def plot_fig3() -> None:
         ax.spines["right"].set_linewidth(0.55)
         ax.spines["left"].set_color(C_SLATE)
         ax.spines["bottom"].set_color(C_SLATE)
-        ax.tick_params(direction="in", top=False, right=False, pad=2.8, labelsize=7.5)
+        ax.tick_params(direction="in", top=False, right=False, pad=2.6, labelsize=7.3)
 
-    # Panel (a): Zoomed main view
-    y_lo_z, y_hi_z = -4.0, 6.4
-    h_ref = ax1.axvspan(-24, 0, color="#EAEFF4", alpha=0.95, zorder=0, label=r"$[g{-}24,\,g{-}1]$ ref.")
-    h_ci = ax1.fill_between(
-        x, np.clip(lo_cs, y_lo_z, y_hi_z), np.clip(hi_cs, y_lo_z, y_hi_z),
-        color=C_NAVY, alpha=0.18, lw=0, zorder=1, clip_on=True, label="95% boot CI",
-    )
-    ax1.axhline(0, color=C_SLATE, lw=0.68, zorder=2)
-    ax1.axvline(0, color=C_CRIMSON, lw=0.95, ls="--", zorder=2)
-    (h_sa,) = ax1.plot(
-        x, y_sa, color=C_AMBER, lw=1.10, ls="--", dashes=(3.4, 1.8), marker="^", ms=2.9,
-        markevery=2, mfc="white", mec=C_AMBER, mew=0.75, alpha=0.95, zorder=3, label="Sun–Abraham IW",
-    )
-    (h_cs,) = ax1.plot(
-        x, y_cs, color=C_NAVY, lw=1.35, ls="-", marker="o", ms=2.2, mfc=C_NAVY,
-        mec="white", mew=0.35, zorder=4, label="CS-DiD",
-    )
+    # Panel (a): BAM Telemetry Coverage across audited epoch checkpoints (940-1084)
+    ep_keys = ["940", "950", "963", "964", "965", "1000", "1050", "1084"]
+    x_ep = np.arange(len(ep_keys))
+    y_tril = [prov["trillium_isbam_sample_epochs"][e].get("is_bam_true", 0) for e in ep_keys]
+    y_cf = [prov["pda_clientfamily_sample_epochs"][e].get("BAM_family", 0) for e in ep_keys]
+    y_raw = [prov["pda_raw_sample_epochs"][e].get("connected", 0) for e in ep_keys]
 
-    trunc_lo = lo_cs < y_lo_z
-    h_tr = None
-    if np.any(trunc_lo):
-        h_tr = ax1.scatter(
-            x[trunc_lo], np.full(np.sum(trunc_lo), y_lo_z + 0.30),
-            marker="v", s=13, color=C_NAVY, linewidths=0.2, zorder=5, label=r"CI $< -4$ (see b)",
-        )
+    ax1.axvspan(-0.45, 2.48, color="#FDEDEC", alpha=0.85, zorder=0)
+    ax1.axvline(2.5, color=C_CRIMSON, lw=0.95, ls="--", zorder=2)
+    (l1,) = ax1.plot(x_ep, y_tril, color=C_NAVY, lw=1.35, marker="o", ms=3.5, label="Trillium is_bam", zorder=4)
+    (l2,) = ax1.plot(x_ep, y_cf, color=C_TEAL, lw=1.20, ls="--", marker="s", ms=3.2, mfc="white", label="PDA client_family", zorder=4)
+    (l3,) = ax1.plot(x_ep, y_raw, color=C_CRIMSON, lw=1.25, ls=":", marker="^", ms=3.6, label="PDA bam_raw", zorder=5)
 
-    style_panel(ax1, "(a) Zoomed event-study horizon")
-    ax1.text(
-        4.5, 5.85, "BAM adoption", fontsize=7.4, color=C_CRIMSON, fontweight="bold",
-        ha="left", va="top",
-        bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor="#E6B0AA", alpha=0.92, lw=0.55),
-    )
-    if bam_v5 is not None:
-        dm = bam_v5["did_m_swap_weighted"]["did_m"]["est"]
-        ax1.text(
-            0.985, 0.13,
-            f"FE Pois.: \u22128.5% ($p{{=}}0.63$)\nNon-abs. $\\mathrm{{DID}}_M$: $+{dm:.2f}$",
-            transform=ax1.transAxes, fontsize=6.4, ha="right", va="bottom", color=C_SLATE,
-            bbox=dict(boxstyle="round,pad=0.20", facecolor="white", edgecolor=C_BORDER, alpha=0.94, lw=0.55),
-            zorder=6,
-        )
-    ax1.set_ylim(y_lo_z, y_hi_z)
-    ax1.set_yticks([-4, -2, 0, 2, 4, 6])
+    ax1.text(1.0, 215, "PDA bam_raw\n100% unknown\n(ep 940–963)", fontsize=6.2, fontweight="bold",
+             color=C_CRIMSON, ha="center", va="center", linespacing=1.06,
+             bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor="#E6B0AA", alpha=0.92, lw=0.5))
+    ax1.text(5.4, 155, "97.8–99.8%\ncross-source\nagreement", fontsize=6.1, color=C_SLATE,
+             ha="center", va="center", linespacing=1.05,
+             bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor=C_BORDER, alpha=0.92, lw=0.5))
 
-    # Panel (b): Full unclipped 95% CI
-    ax2.axvspan(-24, 0, color="#EAEFF4", alpha=0.95, zorder=0)
-    ax2.fill_between(x, lo_cs, hi_cs, color=C_NAVY, alpha=0.21, lw=0, zorder=1, clip_on=True)
-    ax2.axhline(0, color=C_SLATE, lw=0.68, zorder=2)
+    style_panel(ax1, "(a) BAM-connected validators by telemetry source")
+    ax1.set_xticks(x_ep)
+    ax1.set_xticklabels(ep_keys, fontsize=7.0)
+    ax1.set_xlim(-0.4, len(ep_keys) - 0.6)
+    ax1.set_ylim(-20, 445)
+    ax1.set_yticks([0, 150, 300, 420])
+    ax1.set_ylabel("Validators", fontsize=7.6)
+    ax1.legend(handles=[l1, l2, l3], loc="lower left", bbox_to_anchor=(-0.01, 1.15), ncol=3,
+               frameon=False, borderaxespad=0.0, fontsize=6.4, handlelength=1.25,
+               columnspacing=0.70, handletextpad=0.25)
+
+    # Panel (b): Clean documented-cohort CS-DiD event study (zero forced zeros, pre24 ref.)
+    kb_t = np.array(sorted(int(k) for k in cs_tril["event_bins"].keys()), dtype=float)
+    yt = np.array([cs_tril["event_bins"][str(int(k))] for k in kb_t], dtype=float)
+    kb_p = np.array(sorted(int(k) for k in cs_pda["event_bins"].keys()), dtype=float)
+    yp = np.array([cs_pda["event_bins"][str(int(k))] for k in kb_p], dtype=float)
+
+    h_ref = ax2.axvspan(-24, 0, color="#EAEFF4", alpha=0.95, zorder=0, label=r"$[g{-}24,\,g{-}1]$ ref.")
+    ax2.axhline(0, color=C_SLATE, lw=0.70, zorder=2)
     ax2.axvline(0, color=C_CRIMSON, lw=0.95, ls="--", zorder=2)
-    ax2.plot(x, y_cs, color=C_NAVY, lw=1.10, zorder=3)
-    style_panel(ax2, "(b) Full unclipped 95% bootstrap CI")
-    y_min_full = min(-22.0, float(np.floor(lo_cs.min() - 1.5)))
-    ax2.set_ylim(y_min_full, 10.8)
-    ax2.set_yticks([-20, -10, 0, 10])
+    (h_tril,) = ax2.plot(kb_t + 3.0, yt, color=C_NAVY, lw=1.30, marker="o", ms=2.3, mfc=C_NAVY,
+                         mec="white", mew=0.3, zorder=4, label="Tril. post-940 (379)")
+    (h_pda,) = ax2.plot(kb_p + 3.0, yp, color=C_AMBER, lw=1.15, ls="--", marker="^", ms=2.8,
+                        mfc="white", mec=C_AMBER, mew=0.7, zorder=3, label="PDA post-964 (370)")
 
-    # Panel (c): Contributing cohorts per bin
+    style_panel(ax2, "(b) Clean documented-cohort CS-DiD (zero forced zeros)")
+    ax2.text(3.5, 4.75, "BAM adoption", fontsize=6.5, color=C_CRIMSON, fontweight="bold",
+             ha="left", va="top",
+             bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="#E6B0AA", alpha=0.94, lw=0.5))
+    ax2.text(
+        0.985, 0.04,
+        "Tril. 145-ep: FE +37.4% ($p{=}0.13$); $\\mathrm{DID}_M$ +3.87 ($p{=}0.105$)\n"
+        "PDA 964+: FE \u22122.1% ($p{=}0.92$); $\\mathrm{DID}_M$ +3.02 ($p{=}0.082$)",
+        transform=ax2.transAxes, fontsize=5.75, ha="right", va="bottom", color=C_SLATE,
+        bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor=C_BORDER, alpha=0.96, lw=0.5),
+        zorder=6,
+    )
+    ax2.set_xlim(-132, 138)
+    ax2.set_xticks([-120, -84, -48, 0, 36, 72, 108])
+    ax2.set_ylim(-4.1, 5.2)
+    ax2.set_yticks([-4, -2, 0, 2, 4])
+    ax2.set_ylabel(r"Gap (/$10^5$ sw.)", fontsize=7.6)
+    ax2.legend(handles=[h_tril, h_pda, h_ref], loc="lower left", bbox_to_anchor=(-0.02, 1.13), ncol=3,
+               frameon=False, borderaxespad=0.0, fontsize=5.7, handlelength=1.05,
+               columnspacing=0.45, handletextpad=0.20)
+
+    # Panel (c): Swap-weighted exposure per 6-epoch bin (in 10^5 swaps)
+    wt = np.array([cs_tril["event_weights"][str(int(k))] / 1e5 for k in kb_t], dtype=float)
+    wp = np.array([cs_pda["event_weights"][str(int(k))] / 1e5 for k in kb_p], dtype=float)
     ax3.axvspan(-24, 0, color="#EAEFF4", alpha=0.95, zorder=0)
     ax3.axvline(0, color=C_CRIMSON, lw=0.95, ls="--", zorder=2)
-    ax3.bar(kb + 0.35, n_coh, width=5.3, align="edge", color="#9FB3C8", edgecolor=C_SLATE, lw=0.48, zorder=3)
-    style_panel(ax3, "(c) Contributing cohorts per 6-epoch bin")
-    ax3.set_xlabel("Epochs relative to BAM adoption (6-epoch bins)", fontsize=7.9, labelpad=3.5)
-    ax3.set_xlim(-148, 129)
-    ax3.set_xticks([-144, -108, -72, -36, 0, 36, 72, 108])
-    ax3.set_ylim(0, 56)
-    ax3.set_yticks([0, 25, 50])
+    ax3.bar(kb_t + 0.4, wt, width=5.0, align="edge", color="#9FB3C8", edgecolor=C_NAVY, lw=0.35, alpha=0.82, zorder=3, label="Tril.")
+    ax3.plot(kb_p + 3.0, wp, color=C_AMBER, lw=1.10, ls="-", zorder=4, label="PDA")
+    style_panel(ax3, r"(c) Treated swap weight per 6-epoch bin ($10^5$ swaps)")
+    ax3.set_xlabel("Epochs relative to documented BAM adoption", fontsize=7.7, labelpad=3.0)
+    ax3.set_xlim(-132, 138)
+    ax3.set_xticks([-120, -84, -48, 0, 36, 72, 108])
+    ax3.set_ylim(0, 6.6)
+    ax3.set_yticks([0, 3, 6])
+    ax3.set_ylabel(r"$10^5$ swaps", fontsize=7.5)
 
-    fig.subplots_adjust(left=0.175, right=0.985, top=0.855, bottom=0.105)
-    p1, p2, p3 = ax1.get_position(), ax2.get_position(), ax3.get_position()
-    fig.text(0.032, 0.5 * (p1.y1 + p2.y0), r"Case-rate gap (per $10^5$ swaps)",
-             rotation="vertical", va="center", ha="center", fontsize=8.0, color=C_SLATE)
-    fig.text(0.032, 0.5 * (p3.y1 + p3.y0), "Cohorts",
-             rotation="vertical", va="center", ha="center", fontsize=8.0, color=C_SLATE)
-
-    leg_handles = [h_cs, h_sa, h_ref, h_ci] + ([h_tr] if h_tr is not None else [])
-    ax1.legend(
-        handles=leg_handles, loc="lower left", bbox_to_anchor=(-0.01, 1.13), ncol=3,
-        frameon=False, borderaxespad=0.0, fontsize=6.7, handlelength=1.35,
-        columnspacing=0.85, labelspacing=0.38, handletextpad=0.30,
-    )
+    fig.subplots_adjust(left=0.175, right=0.985, top=0.920, bottom=0.080, hspace=0.68)
 
     out = FIG_DIR / "fig3_rq2_bam.pdf"
     fig.savefig(out, bbox_inches="tight", pad_inches=0.04)
@@ -324,8 +320,10 @@ def plot_fig5() -> None:
     series = load_json("v3-20261228/simd_epoch_series_v3.json")["outcomes"]
     hpc3 = load_json("hpc-v2.1-20261227/hpc3_simd_8k_steps.json")["outcomes"]
     v4_m2 = load_json("v4-20261229/rq2_simd_market_controls_v4.json")["specs"]["M2_full_market_controls"]
-    v5_p = EVIDENCE / "v5-20261231/rq2_simd_exogenous_v5.json"
-    v5_exo = json.loads(v5_p.read_text(encoding="utf-8"))["specs"]["M_exo_cex_only"] if v5_p.exists() else None
+    v6_simd = load_json("v6-20270101/rq2_v6_simd_sensitivity.json")["specs"]
+    v6_exo = v6_simd["M_exo_quadratic"]
+    v6_lag1 = v6_simd["M_exo_lag1_nonoverlap_quadratic"]
+    v6_lin = v6_simd["M_exo_linear"]
 
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.16, 4.55), dpi=300, sharex=True)
     fig.subplots_adjust(left=0.082, right=0.985, top=0.84, bottom=0.095, hspace=0.24)
@@ -348,39 +346,32 @@ def plot_fig5() -> None:
 
     f_m2 = v4_m2["failed_share"]["linear_step_50ms"]["est"] * 100.0
     f_wp = v4_m2["failed_share"]["separate_steps"]["equal_steps_p"]
-    af_m2 = v4_m2["failed_share"]["separate_steps"]["alpenglow_1064"]["est"] * 100.0
     p_m2 = v4_m2["priority_share"]["linear_step_50ms"]["est"] * 100.0
     p_m2_p = v4_m2["priority_share"]["linear_step_50ms"]["p"]
 
-    if v5_exo is not None:
-        f_exo = v5_exo["failed_share"]["linear_step_50ms"]["est"] * 100.0
-        f_exo_h = v5_exo["failed_share"]["linear_step_50ms"]["p_holm"]
-        p_exo = v5_exo["priority_share"]["linear_step_50ms"]["est"] * 100.0
-        p_exo_h = v5_exo["priority_share"]["linear_step_50ms"]["p_holm"]
-        af_exo = v5_exo["failed_share"]["separate_steps"]["alpenglow_1064"]["est"] * 100.0
-        def sgn(v: float) -> str:
-            return f"\u2212{abs(v):.2f}" if v < 0 else f"+{v:.2f}"
-        box_a = (
-            f"Exog. CEX ($M_{{\\mathrm{{exo}}}}$): {sgn(f_exo)} pp/50 ms (Holm $p{{<}}0.001$)\n"
-            f"Full M2 controls: {sgn(f_m2)} pp/50 ms (Wald $p{{=}}{f_wp:.2f}$)"
-        )
-        p_exo_tag = "Holm $p{<}0.001$" if p_exo_h < 0.001 else f"Holm $p{{=}}{p_exo_h:.2f}$"
-        box_b = (
-            f"Exog. CEX ($M_{{\\mathrm{{exo}}}}$): {sgn(p_exo)} pp/50 ms ({p_exo_tag})\n"
-            f"Full M2 controls: {sgn(p_m2)} pp/50 ms (n.s., $p{{=}}{p_m2_p:.2f}$)"
-        )
-        alp_lbl = f"Alpenglow surge:\n+{af_m2:.2f} pp*** (M2) / +{af_exo:.2f} pp* (CEX)"
-    else:
-        box_a = (
-            f"M2 market-controlled slope:\n"
-            f"{f_m2:+.2f} pp / 50 ms (Holm $p < 0.001$)\n"
-            f"Uniform steps (Wald $p = {f_wp:.2f}$)"
-        )
-        box_b = (
-            f"M2 market-controlled slope:\n"
-            f"{p_m2:+.2f} pp / 50 ms (n.s., $p = {p_m2_p:.2f}$)"
-        )
-        alp_lbl = f"Alpenglow surge:\n+{af_m2:.2f} pp*** (M2)"
+    f_exo = v6_exo["failed_share"]["common_slope_step_50ms"]["est"] * 100.0
+    f_lag = v6_lag1["failed_share"]["common_slope_step_50ms"]["est"] * 100.0
+    p_exo = v6_exo["priority_share"]["common_slope_step_50ms"]["est"] * 100.0
+    p_lag = v6_lag1["priority_share"]["common_slope_step_50ms"]["est"] * 100.0
+    af_sep = v6_exo["failed_share"]["separate_steps"]["alpenglow_1064"]["est"] * 100.0
+    af_com = v6_exo["failed_share"]["common_slope_alpenglow"]["est"] * 100.0
+    af_lin = v6_lin["failed_share"]["common_slope_alpenglow"]["est"] * 100.0
+
+    def sgn(v: float) -> str:
+        return f"\u2212{abs(v):.2f}" if v < 0 else f"+{v:.2f}"
+
+    box_a = (
+        f"Exog. CEX ($M_{{\\mathrm{{exo}}}}$): {sgn(f_exo)} pp / lag-1 {sgn(f_lag)} pp (Holm $p{{<}}0.001$)\n"
+        f"Full M2 controls: {sgn(f_m2)} pp/50 ms (Wald $p{{=}}{f_wp:.2f}$)"
+    )
+    box_b = (
+        f"Exog. CEX ($M_{{\\mathrm{{exo}}}}$): {sgn(p_exo)} pp / lag-1 {sgn(p_lag)} pp (Holm $p{{\\leq}}0.001$)\n"
+        f"Full M2 controls: {sgn(p_m2)} pp/50 ms (n.s., $p{{=}}{p_m2_p:.2f}$)"
+    )
+    alp_lbl = (
+        f"Alpenglow (trend-sensitive):\n"
+        f"sep. +{af_sep:.2f} pp* / com. +{af_com:.2f} (n.s.); lin. {sgn(af_lin)}"
+    )
 
     def draw_ts(ax, key, ylabel, title, col, fill_col, ylim):
         ep_rows = series[key]["epochs"]
@@ -494,75 +485,62 @@ def plot_fig5() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Figure 6: RQ3 Counterfactual Replay Pareto Frontier + Net Welfare (SOL)
+# Figure 6: RQ3 Unified Single-Run Pareto Frontier + Common-Baseline Gain (SOL)
 # ---------------------------------------------------------------------------
 def plot_fig6() -> None:
     apply_tdsc_style()
-    v3 = load_json("v3-20261228/rq3_replay_v3_results.json")["scenarios"]
-    v4 = load_json("v4-20261229/rq3_fmamm_200ms_faildecomp_v4.json")["scenarios"]
-    v5_p = EVIDENCE / "v5-20261231/rq3_welfare_jitter_fees_v5.json"
-    v5 = json.loads(v5_p.read_text(encoding="utf-8"))["scenarios"] if v5_p.exists() else None
-    v53_p = EVIDENCE / "v5-20261231/v53_closure_microaudits.json"
-    v53 = json.loads(v53_p.read_text(encoding="utf-8"))["rq3_r4_shuf_and_revert_sensitivity"]["scenarios"] if v53_p.exists() else None
+    v6 = load_json("v6-20270101/rq3_v6_unified_welfare.json")["scenarios"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.40), dpi=300, sharey=True)
-    fig.subplots_adjust(left=0.072, right=0.988, top=0.795, bottom=0.145, wspace=0.085)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.45), dpi=300, sharey=True)
+    fig.subplots_adjust(left=0.072, right=0.988, top=0.790, bottom=0.145, wspace=0.085)
 
     def draw_panel(ax, sc_key: str, fail_field: str, title: str, xlabel: str) -> None:
-        r3 = v3[sc_key]["rules_attacker_ci"]
-        r4 = v4[sc_key]["rules"]
-        w5 = v5[sc_key]["core_welfare_and_profit"] if v5 else None
+        rules = v6[sc_key]["rules"]
 
-        # Subtle emerald Pareto-optimal zone highlight (top-left = high reduction, lower failure)
         x_lim = (7.4, 15.2) if sc_key == "B" else (3.6, 16.4)
         opt_x = 12.6 if sc_key == "B" else 9.0
         ax.fill_between([x_lim[0], opt_x], 86.0, 113.0, color="#E8F8F5", alpha=0.55, zorder=0)
-        if sc_key == "B":
-            ax.text(x_lim[0] + 0.18, 111.8, "High-protection frontier", fontsize=6.3,
-                    style="italic", color=C_EMERALD, ha="left", va="top", zorder=1)
-        else:
-            ax.text(x_lim[0] + 0.22, 111.8, "High-protection frontier", fontsize=6.3,
-                    style="italic", color=C_EMERALD, ha="left", va="top", zorder=1)
+        ax.text(x_lim[0] + 0.18, 111.8, "High-protection frontier", fontsize=6.3,
+                style="italic", color=C_EMERALD, ha="left", va="top", zorder=1)
+
+        def get_xy_err(rk: str):
+            r = rules[rk]
+            ci = r["attack_harm_reduction_pct_ci95"]
+            return r[fail_field], ci[0], ci[0] - ci[1], ci[2] - ci[0]
+
+        def fmt_gain(rk: str) -> str:
+            g, lo, hi = rules[rk]["common_baseline_r0_user_gain"]["total_filled_both_gain_sol_ci95"]
+            sgn = "\u2212" if g < 0 else "+"
+            ns = " n.s." if (lo <= 0 <= hi) else ""
+            return f"({sgn}{abs(g):.1f} SOL{ns})"
 
         # 1. FM-AMM marginal-price curve (50, 200, 400 ms)
-        fm_keys = [("R2_fmamm_50ms", "50 ms"), ("R2_fmamm_200ms", "200 ms"), ("R2_fmamm_400ms", "400 ms")]
-        fmx = [r4[k][fail_field] for k, _ in fm_keys]
-        fmy = [r4[k]["reduction_ci95"][0] * 100.0 for k, _ in fm_keys]
-        fml = [(r4[k]["reduction_ci95"][0] - r4[k]["reduction_ci95"][1]) * 100.0 for k, _ in fm_keys]
-        fmh = [(r4[k]["reduction_ci95"][2] - r4[k]["reduction_ci95"][0]) * 100.0 for k, _ in fm_keys]
+        fm_keys = ["R2_FMAMM_50ms", "R2_FMAMM_200ms", "R2_FMAMM_400ms"]
+        fmx, fmy, fml, fmh = zip(*[get_xy_err(k) for k in fm_keys])
         ax.plot(fmx, fmy, color=C_EMERALD, linewidth=1.45, linestyle="-", zorder=3)
         ax.errorbar(fmx, fmy, yerr=[fml, fmh], fmt="^", color=C_EMERALD, markersize=5.8,
                     elinewidth=0.9, capsize=2.2, zorder=5)
 
         # 2. Average-price FBA curve (50, 200, 400 ms)
-        avg_keys = [("R2_50ms", "50 ms"), ("R2_200ms", "200 ms"), ("R2_400ms", "400 ms")]
-        avx = [r3[k][fail_field] for k, _ in avg_keys]
-        avy = [r3[k]["reduction_ci95"][0] * 100.0 for k, _ in avg_keys]
-        avl = [(r3[k]["reduction_ci95"][0] - r3[k]["reduction_ci95"][1]) * 100.0 for k, _ in avg_keys]
-        avh = [(r3[k]["reduction_ci95"][2] - r3[k]["reduction_ci95"][0]) * 100.0 for k, _ in avg_keys]
+        avg_keys = ["R2_Avg_50ms", "R2_Avg_200ms", "R2_Avg_400ms"]
+        avx, avy, avl, avh = zip(*[get_xy_err(k) for k in avg_keys])
         ax.plot(avx, avy, color=C_AMBER, linewidth=1.25, linestyle="--", zorder=3)
         ax.errorbar(avx, avy, yerr=[avl, avh], fmt="s", color=C_AMBER, markersize=5.0,
                     elinewidth=0.9, capsize=2.2, zorder=5)
 
         # 3. Avg-FBA 400 ms + 50% exit arb
-        arb_x = r4["R2_avg_400ms_half_arb"][fail_field]
-        arb_y = r4["R2_avg_400ms_half_arb"]["reduction_ci95"][0] * 100.0
+        arb_x, arb_y, _, _ = get_xy_err("R2_Avg_400ms_arb50")
         ax.scatter([arb_x], [arb_y], marker="*", s=95, color="#D4AC0D", edgecolor="#5D4037", linewidth=0.65, zorder=6)
 
         # 4. Single-copy (hollow) vs. Causal spam (filled)
         pairs = [
-            ("R1_single_oos", "R1_spam_oos", C_NAVY, "o", "R1"),
+            ("R1_single", "R1_spam", C_NAVY, "o", "R1"),
             ("R4_k2_single_shuf", "R4_k2_spam_shuf", C_TEAL, "D", "R4 k=2"),
             ("R4_k8_single_shuf", "R4_k8_spam_shuf", C_CRIMSON, "P", "R4 k=8"),
         ]
         for sk, spk, col, mk, lbl in pairs:
-            sx, sy = r3[sk][fail_field], r3[sk]["reduction_ci95"][0] * 100.0
-            sl = (r3[sk]["reduction_ci95"][0] - r3[sk]["reduction_ci95"][1]) * 100.0
-            sh = (r3[sk]["reduction_ci95"][2] - r3[sk]["reduction_ci95"][0]) * 100.0
-            px, py = r3[spk][fail_field], r3[spk]["reduction_ci95"][0] * 100.0
-            pl = (r3[spk]["reduction_ci95"][0] - r3[spk]["reduction_ci95"][1]) * 100.0
-            ph = (r3[spk]["reduction_ci95"][2] - r3[spk]["reduction_ci95"][0]) * 100.0
-
+            sx, sy, sl, sh = get_xy_err(sk)
+            px, py, pl, ph = get_xy_err(spk)
             ax.errorbar([sx], [sy], yerr=[[sl], [sh]], fmt=mk, color=col, markerfacecolor="white",
                         markeredgewidth=1.35, markersize=5.8, elinewidth=0.9, capsize=2.2, zorder=5)
             ax.errorbar([px], [py], yerr=[[pl], [ph]], fmt=mk, color=col, markerfacecolor=col,
@@ -577,46 +555,41 @@ def plot_fig6() -> None:
 
         def callout(txt, xy, xytext, col, ha="left", va="center", bold=False, leader=True):
             kw = dict(
-                fontsize=6.4, color=col, ha=ha, va=va,
+                fontsize=6.3, color=col, ha=ha, va=va,
                 fontweight="bold" if bold else "normal", linespacing=1.06, zorder=7,
             )
             if leader:
                 kw["arrowprops"] = dict(arrowstyle="-", color=col, lw=0.60, alpha=0.75, shrinkA=1, shrinkB=3)
             ax.annotate(txt, xy=xy, xytext=xytext, **kw)
 
-        # Precision zero-collision callouts with Net User Welfare (SOL)
+        r1s_x, r1s_y, _, _ = get_xy_err("R1_single")
+        r1p_x, r1p_y, _, _ = get_xy_err("R1_spam")
+        r42s_x, r42s_y, _, _ = get_xy_err("R4_k2_single_shuf")
+        r48s_x, r48s_y, _, _ = get_xy_err("R4_k8_single_shuf")
+        r48p_x, r48p_y, _, _ = get_xy_err("R4_k8_spam_shuf")
+
         if sc_key == "B":
-            w_fm = f"\n(+{w5['R2_FMAMM_400ms']['net_user_welfare_gain_sol']:.1f} SOL)" if w5 else ""
-            w_arb = f"\n(+{w5['R2_Avg_400ms_arb50']['net_user_welfare_gain_sol']:.1f} SOL)" if w5 else ""
-            r4s_val = v53["B"]["r4_shuffled_spam"]["R4_k8_shuf_spam"]["net_user_welfare_gain_sol"] if v53 else (w5["R4_k8_spam_5k"]["net_user_welfare_gain_sol"] if w5 else None)
-            w_r4s = f"\n(+{r4s_val:.1f} SOL)" if r4s_val is not None else ""
-
-            callout(f"FM-AMM 400 ms\n100.0%{w_fm}", (fmx[2], fmy[2]), (12.95, 102.5), C_EMERALD, ha="left", bold=True)
-            callout("FM-AMM 50 ms (92.0%)", (fmx[0], fmy[0]), (9.40, 84.5), C_EMERALD, ha="center")
-            callout(f"Avg+50% arb\n99.96%{w_arb}", (arb_x, arb_y), (8.95, 98.5), C_GOLD, ha="left", bold=True)
-            callout("R1 single\n(76.2%)", (r3["R1_single_oos"][fail_field], r3["R1_single_oos"]["reduction_ci95"][0]*100), (12.35, 79.5), C_NAVY, ha="left", bold=True)
-            callout("R4 $k{=}2$ single", (r3["R4_k2_single_shuf"][fail_field], r3["R4_k2_single_shuf"]["reduction_ci95"][0]*100), (8.85, 72.5), C_TEAL, ha="center")
-            callout("R4 $k{=}8$ single\n(72.9%)", (r3["R4_k8_single_shuf"][fail_field], r3["R4_k8_single_shuf"]["reduction_ci95"][0]*100), (9.95, 58.0), C_CRIMSON, ha="right")
-            callout("R1 spam (38.4%)", (r3["R1_spam_oos"][fail_field], r3["R1_spam_oos"]["reduction_ci95"][0]*100), (13.35, 51.5), C_NAVY, ha="left", bold=True)
-            callout(f"R4 $k{{=}}8$ spam\n33.7%{w_r4s}", (r3["R4_k8_spam_shuf"][fail_field], r3["R4_k8_spam_shuf"]["reduction_ci95"][0]*100), (13.35, 19.0), C_CRIMSON, ha="left", bold=True)
-            callout("Avg-FBA 400 ms\n(38.9%, spam-inv.)", (avx[2], avy[2]), (10.55, 42.5), C_AMBER, ha="right", bold=True)
-            callout("Avg 50 ms (18.1%)", (avx[0], avy[0]), (8.55, 9.5), C_AMBER, ha="left", leader=False)
+            callout(f"FM-AMM 400 ms\n100.0%\n{fmt_gain('R2_FMAMM_400ms')}", (fmx[2], fmy[2]), (12.88, 102.0), C_EMERALD, ha="left", bold=True)
+            callout(f"FM-AMM 50 ms ({fmy[0]:.1f}%)", (fmx[0], fmy[0]), (9.45, 84.5), C_EMERALD, ha="center")
+            callout(f"Avg+50% arb\n99.96%\n{fmt_gain('R2_Avg_400ms_arb50')}", (arb_x, arb_y), (8.92, 98.5), C_GOLD, ha="left", bold=True)
+            callout(f"R1 single\n({r1s_y:.1f}%)", (r1s_x, r1s_y), (12.35, 79.0), C_NAVY, ha="left", bold=True)
+            callout("R4 $k{=}2$ single", (r42s_x, r42s_y), (8.85, 72.5), C_TEAL, ha="center")
+            callout(f"R4 $k{{=}}8$ single\n({r48s_y:.1f}%)", (r48s_x, r48s_y), (9.95, 58.0), C_CRIMSON, ha="right")
+            callout(f"R1 spam ({r1p_y:.1f}%)", (r1p_x, r1p_y), (13.30, 52.5), C_NAVY, ha="left", bold=True)
+            callout(f"R4 $k{{=}}8$ spam\n{r48p_y:.1f}%\n{fmt_gain('R4_k8_spam_shuf')}", (r48p_x, r48p_y), (13.25, 19.0), C_CRIMSON, ha="left", bold=True)
+            callout(f"Avg-FBA 400 ms\n({avy[2]:.1f}%, spam-inv.)", (avx[2], avy[2]), (10.55, 42.5), C_AMBER, ha="right", bold=True)
+            callout(f"Avg 50 ms ({avy[0]:.1f}%)", (avx[0], avy[0]), (8.55, 9.5), C_AMBER, ha="left", leader=False)
         else:
-            w_fm = f" (+{w5['R2_FMAMM_400ms']['net_user_welfare_gain_sol']:.1f} SOL)" if w5 else ""
-            w_arb = f"\n(+{w5['R2_Avg_400ms_arb50']['net_user_welfare_gain_sol']:.1f} SOL)" if w5 else ""
-            w_r4_val = v53["C"]["r4_shuffled_spam"]["R4_k8_shuf_spam"]["net_user_welfare_gain_sol"] if v53 else (w5["R4_k8_spam_5k"]["net_user_welfare_gain_sol"] if w5 else None)
-            w_r4s = f"\n(\u2212{abs(w_r4_val):.1f} SOL)" if (w_r4_val is not None and w_r4_val < 0) else (f"\n(+{w_r4_val:.1f} SOL)" if w_r4_val is not None else "")
-
-            callout(f"FM-AMM 400 ms\n100.0%{w_fm}", (fmx[2], fmy[2]), (9.55, 103.5), C_EMERALD, ha="left", bold=True)
-            callout("FM-AMM 50 ms\n(91.9%)", (fmx[0], fmy[0]), (7.35, 81.0), C_EMERALD, ha="center")
-            callout(f"Avg+50% arb\n99.96%{w_arb}", (arb_x, arb_y), (3.85, 87.5), C_GOLD, ha="left", bold=True, leader=True)
-            callout("R1 single\n(77.5%)", (r3["R1_single_oos"][fail_field], r3["R1_single_oos"]["reduction_ci95"][0]*100), (11.20, 81.5), C_NAVY, ha="left", bold=True)
-            callout("R4 $k{=}2$ single", (r3["R4_k2_single_shuf"][fail_field], r3["R4_k2_single_shuf"]["reduction_ci95"][0]*100), (7.50, 68.0), C_TEAL, ha="right")
-            callout("R4 $k{=}8$ single\n(73.3%)", (r3["R4_k8_single_shuf"][fail_field], r3["R4_k8_single_shuf"]["reduction_ci95"][0]*100), (9.50, 55.5), C_CRIMSON, ha="right")
-            callout("R1 spam\n(37.6%)", (r3["R1_spam_oos"][fail_field], r3["R1_spam_oos"]["reduction_ci95"][0]*100), (16.15, 62.5), C_NAVY, ha="right", bold=True)
-            callout(f"R4 $k{{=}}8$ spam\n34.1%{w_r4s}", (r3["R4_k8_spam_shuf"][fail_field], r3["R4_k8_spam_shuf"]["reduction_ci95"][0]*100), (14.20, 14.5), C_CRIMSON, ha="center", bold=True)
-            callout("Avg-FBA 400 ms\n(36.4%)", (avx[2], avy[2]), (7.95, 42.5), C_AMBER, ha="right", bold=True)
-            callout("Avg 50 ms (15.9%)", (avx[0], avy[0]), (5.65, 8.0), C_AMBER, ha="left", leader=False)
+            callout(f"FM-AMM 400 ms\n100.0% {fmt_gain('R2_FMAMM_400ms')}", (fmx[2], fmy[2]), (9.45, 103.5), C_EMERALD, ha="left", bold=True)
+            callout(f"FM-AMM 50 ms\n({fmy[0]:.1f}%)", (fmx[0], fmy[0]), (7.35, 81.0), C_EMERALD, ha="center")
+            callout(f"Avg+50% arb\n99.96%\n{fmt_gain('R2_Avg_400ms_arb50')}", (arb_x, arb_y), (3.85, 87.5), C_GOLD, ha="left", bold=True)
+            callout(f"R1 single\n({r1s_y:.1f}%)", (r1s_x, r1s_y), (11.20, 81.5), C_NAVY, ha="left", bold=True)
+            callout("R4 $k{=}2$ single", (r42s_x, r42s_y), (7.50, 68.0), C_TEAL, ha="right")
+            callout(f"R4 $k{{=}}8$ single\n({r48s_y:.1f}%)", (r48s_x, r48s_y), (9.50, 55.5), C_CRIMSON, ha="right")
+            callout(f"R1 spam\n({r1p_y:.1f}%)", (r1p_x, r1p_y), (16.15, 62.5), C_NAVY, ha="right", bold=True)
+            callout(f"R4 $k{{=}}8$ spam\n{r48p_y:.1f}%\n{fmt_gain('R4_k8_spam_shuf')}", (r48p_x, r48p_y), (14.05, 14.5), C_CRIMSON, ha="center", bold=True)
+            callout(f"Avg-FBA 400 ms\n({avy[2]:.1f}%)", (avx[2], avy[2]), (7.95, 42.5), C_AMBER, ha="right", bold=True)
+            callout(f"Avg 50 ms ({avy[0]:.1f}%)", (avx[0], avy[0]), (5.65, 8.0), C_AMBER, ha="left", leader=False)
 
         ax.set_xlim(*x_lim)
         ax.set_ylim(3.0, 114.5)
@@ -627,7 +600,7 @@ def plot_fig6() -> None:
         ax.spines["right"].set_visible(False)
 
     draw_panel(ax1, "B", "ord_fail_all_pct", "(a) Scenario B: All 1,265 Rebuilt SOL Cases", "Ordinary-swap failure rate (%) ← better")
-    draw_panel(ax2, "C", "ord_fail_explicit_limit_only_pct", "(b) Scenario C: 1,230 Complete-Case Explicit Limits", "Explicit-limit ordinary failure rate (%) ← better")
+    draw_panel(ax2, "C", "ord_fail_explicit_limit_pct", "(b) Scenario C: 1,230 Complete-Case Explicit Limits", "Explicit-limit ordinary failure rate (%) ← better")
     ax1.set_ylabel("Victim-loss reduction vs. R0 (%) ↑ better", fontsize=8.0)
 
     handles = [

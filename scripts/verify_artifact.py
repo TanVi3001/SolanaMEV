@@ -41,6 +41,7 @@ APPENDIX_B_SCRIPTS = [
     "validation/hpc_5_nonwsol_fee_audit.py",
     "validation/rq1_tier_a_p09_p10_audit.py",
     "validation/rq1_jito_txspan_audit_v5.py",
+    "validation/rq1_v6_jito_and_boundary_ci.py",
     "validation/rq2_confirmatory_slippage_v5.py",
     "validation/v53_closure_microaudits.py",
     "causal/rq2_confirm_v2_audit.py",
@@ -57,6 +58,8 @@ APPENDIX_B_SCRIPTS = [
     "causal/rq2_bam_v5_nonabsorbing_attenuation.py",
     "causal/rq2_simd_exogenous_v5.py",
     "causal/rq2_confirmatory_tp_profile_v5.py",
+    "causal/rq2_v6_bam_audit.py",
+    "causal/rq2_v6_simd_sensitivity.py",
     "causal/export_simd_epoch_series.py",
     "replay/m6_replay_v2.py",
     "replay/m6_replay_v2_sensitivity.py",
@@ -65,6 +68,7 @@ APPENDIX_B_SCRIPTS = [
     "replay/m6_replay_v3_grid_cu_audit.py",
     "replay/m6_replay_v4_fmamm_200ms.py",
     "replay/m6_replay_v5_welfare_jitter_fees.py",
+    "replay/m6_replay_v6_unified_welfare.py",
     "fingerprint/m5v2_wave3_audit.py",
     "fingerprint/hpc_2_fast_split.py",
     "fingerprint/hpc2_ext_oof_export.py",
@@ -74,6 +78,7 @@ APPENDIX_B_SCRIPTS = [
     "fingerprint/rq4_part3_temporal_baserate_v4.py",
     "fingerprint/rq4_v5_pu_hardplus_ctx_screen.py",
     "fingerprint/rq4_post940_transfer_v5.py",
+    "fingerprint/rq4_v6_hardplus_pu_rolling_audit.py",
     "plot_all_final_charts_20261219.py",
 ]
 
@@ -135,10 +140,17 @@ def main() -> int:
         print(f"  [{status}] {rel_manifest}: {ok} OK, {fail} FAIL")
         total_fail += fail
 
-    # 2. Supplemental Section S.2 reproduction & figure scripts
-    print("\n[2/4] Reproduction & figure scripts")
+    # 2. Supplemental Section S.2 reproduction, fixture & figure scripts
+    print("\n[2/4] Reproduction, fixture & figure scripts")
     missing_scripts = [s for s in APPENDIX_B_SCRIPTS if not (SOLANA_DIR / s).exists()]
-    for top_s in ("scripts/reproduce_tables.py", "scripts/plot_paper_figures.py"):
+    for top_s in (
+        "scripts/reproduce_tables.py",
+        "scripts/reproduce_fixture.py",
+        "scripts/plot_paper_figures.py",
+        "fixtures/v6_mini_fixture/rq2_mini_panel_deid.csv",
+        "fixtures/v6_mini_fixture/rq3_mini_rebuilt_deid.jsonl",
+        "research/solana/pipeline/configs/rq2-20261213/rq2_confirm_realized_windows_10k.csv.gz",
+    ):
         if not (REPO_ROOT / top_s).exists():
             missing_scripts.append(top_s)
     if missing_scripts:
@@ -146,7 +158,7 @@ def main() -> int:
             print(f"  [MISSING] {s}")
         total_fail += len(missing_scripts)
     else:
-        print(f"  [PASS] {len(APPENDIX_B_SCRIPTS) + 2}/{len(APPENDIX_B_SCRIPTS) + 2} scripts present")
+        print(f"  [PASS] {len(APPENDIX_B_SCRIPTS) + 6}/{len(APPENDIX_B_SCRIPTS) + 6} scripts, fixtures & sampling frame present")
 
     # 3. Manuscript files in paper/
     print("\n[3/4] Manuscript SHA-256 manifest (paper/SHA256SUMS.txt)")
@@ -167,7 +179,7 @@ def main() -> int:
         status = "PASS" if fail == 0 else "FAIL"
         print(f"  [{status}] {sub}/SHA256SUMS: {ok} OK, {fail} FAIL")
         total_fail += fail
-    for sub in ["rq3-v2-20261227", "wave2-v2-20261227", "wave3-v2-20261227", "hpc-v2.1-20261227", "v3-20261228", "v4-20261229", "v5-20261231"]:
+    for sub in ["rq3-v2-20261227", "wave2-v2-20261227", "wave3-v2-20261227", "hpc-v2.1-20261227", "v3-20261228", "v4-20261229", "v5-20261231", "v6-20270101"]:
         subdir = EVIDENCE_DIR / sub
         ok, fail = verify_manifest(subdir / "SHA256SUMS", subdir)
         status = "PASS" if fail == 0 else "FAIL"

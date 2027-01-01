@@ -33,11 +33,14 @@
 \renewcommand{\dbltopfraction}{0.98}
 \renewcommand{\textfraction}{0.02}
 \setcounter{topnumber}{5}
-\setlength{\textfloatsep}{5pt plus 1pt minus 1pt}
-\setlength{\dbltextfloatsep}{6pt plus 1pt minus 1pt}
-\setlength{\intextsep}{4.5pt plus 1pt minus 1pt}
-\setlength{\abovecaptionskip}{2pt}
-\setlength{\belowcaptionskip}{1.5pt}
+\setlength{\textfloatsep}{3.5pt plus 1pt minus 1pt}
+\setlength{\dbltextfloatsep}{4pt plus 1pt minus 1pt}
+\setlength{\intextsep}{3.5pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{1.5pt}
+\setlength{\belowcaptionskip}{1pt}
+\def\IEEEbibitemsep{0pt plus .1pt}
+\AtBeginEnvironment{itemize}{\setlength{\itemsep}{0.5pt}\setlength{\topsep}{1.5pt}\setlength{\parsep}{0pt}}
+\AtBeginEnvironment{enumerate}{\setlength{\itemsep}{0.5pt}\setlength{\topsep}{1.5pt}\setlength{\parsep}{0pt}}
 \AtBeginDocument{%
   \setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}%
   \setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}%
@@ -67,7 +70,7 @@ E-mail: dungtrt@uit.edu.vn. (Corresponding author: Tuan-Dung~Tran.)}}
 
 \IEEEtitleabstractindextext{%
 \begin{abstract}
-Sandwich attacks on Solana decentralized exchanges exploit public leader schedules, fast slots, and off-ledger auctions. Prior studies remain descriptive, lacking chance controls, locked upgrade evaluations, and realistic replay constraints. We present SolMEV, a CPU-reproducible cluster-sampling framework unifying permutation-gated detection, causal upgrade evaluation, counterfactual replay, and out-of-attack wallet recognition across 12,546 64-slot clusters (epochs 741--1084; 84.45M swaps). On 2,000 early clusters, our strict rule passes $5\times$ controls (1,364 cases; 90.4\% slippage pressure vs.\ 11.0\% controls; $\kappa = 0.902$), whereas late windows fail order controls (29.3\% noise) and span-stratified Jito checks expose Simpson's paradox. On 10,000 confirmatory clusters, Block Assembly Marketplace yields no detectable reduction on single-wallet rates ($-8.5\%$ raw; $-12.1\%$ optimistically debiased, CI $-51.1\%$ to $+43.8\%$; non-absorbing $\mathrm{DID}_M$ likewise shows no reduction), with sparse tight cases (4.5\%) limiting residual power. Under exogenous Binance controls, 50-ms SIMD-0525 cuts lower failed transactions by 6.57~pp (diminishing by 200~ms) and priority fees by 1.13~pp (Holm $p < 0.001$), while Alpenglow pairs a $+5.34$~pp failure surge with a $-5.51$~pp launch drop. Spam erodes random ordering (76.2\% to 38.4\%) and eight-proposer MCP (72.9\% to 33.7\%, $-17.2$~SOL welfare), whereas marginal-price batching retains 92.0\%--100.0\% ($+164.5$/$+160.1$~SOL welfare). Context-augmented trees retain 54.9\% four-way fee-matched hit@1 and 38.0\% top-0.01\% precision (30.0\% confirmed non-sandwich bots, $18.8\times$ background), while unseen wallets drift to 14.4\%--27.8\%.
+Sandwich attacks on Solana decentralized exchanges exploit public leader schedules, fast slots, and off-ledger auctions, yet prior studies lack within-slot chance controls, verified upgrade telemetry, and common-baseline replay. We present SolMEV, a CPU-reproducible cluster-sampling framework unifying permutation-gated detection, causal upgrade evaluation, counterfactual replay, and out-of-attack wallet recognition across 12,546 64-slot clusters (epochs 741--1084; 84.45M swaps). On 2,000 early clusters, our strict rule passes $5\times$ controls (1,364 cases), corroborated by 90.4\% victim slippage pressure on 281 exploratory cases (vs.\ 11.0\% non-victims) and blinded $\kappa = 0.902$ on 40 triplets, whereas late windows fail order controls (29.3\% noise) and span-stratified Jito checks reveal span confounding (MH OR $0.862$). On 10,000 confirmatory clusters, resolving pre-epoch-964 on-chain telemetry gaps via continuous 145-epoch Trillium ($+37.4\%$, $p = 0.13$) and post-964 on-chain records ($-2.1\%$, $p = 0.92$) shows no detectable Block Assembly Marketplace reduction on single-wallet rates, corroborated by non-absorbing $\mathrm{DID}_M$ ($+3.87$, $p = 0.105$; $+3.02$, $p = 0.082$), while sparse tight cases (4.5\%) limit residual power. Under exogenous Binance controls, 50-ms SIMD-0525 cuts associate with $-6.57$~pp failed-tx share ($-6.67$~pp lag-1 non-overlapping; $+0.18$~pp by 200~ms) and $-1.13$~pp priority-fee share (Holm $p \le 0.001$), while Alpenglow pairs a $-5.51$ to $-6.91$~pp launch drop with a trend-sensitive failure shift. In unified replay, spam erodes random ordering (73.7\% to 36.4\%) and eight-proposer MCP (75.1\% to 35.4\% Sc.~B; 33.1\% Sc.~C, user-gain CIs straddling zero), whereas FM-AMM clearing retains 92.0\%--100.0\% and $+131.1$/$+128.7$~SOL common-baseline user gain. Context-augmented trees retain 50.0\%--54.6\% strict ties-as-misses four-way fee-matched hit@1 (vs.\ 6.4\%--14.8\% fee-only) and 38.0\%--39.0\% nominal top-0.01\% precision, while emerging wallets drift to 7.1\%--42.7\% across rolling cutoffs.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -98,15 +101,15 @@ The authors thank the University of Information Technology, Vietnam National Uni
 
 \vspace{-14pt}
 \begin{IEEEbiographynophoto}{Tan-Vi Le}
-is pursuing the B.S.\ degree at the University of Information Technology, Vietnam National University Ho Chi Minh City (UIT--VNUHCM), Vietnam. His research interests include blockchain security, DeFi, MEV, and empirical machine learning.
+is pursuing the B.S.\ degree at UIT--VNUHCM, Vietnam. His research interests include blockchain security, DeFi, MEV, and empirical ML.
 \end{IEEEbiographynophoto}
-\vspace{-16pt}
+\vspace{-18pt}
 \begin{IEEEbiographynophoto}{Minh-Trong Tra}
-is pursuing the B.S.\ degree at the University of Information Technology, Vietnam National University Ho Chi Minh City (UIT--VNUHCM), Vietnam. His research interests include blockchain security, DeFi, and distributed systems.
+is pursuing the B.S.\ degree at UIT--VNUHCM, Vietnam. His research interests include blockchain security, DeFi, and distributed systems.
 \end{IEEEbiographynophoto}
-\vspace{-16pt}
+\vspace{-18pt}
 \begin{IEEEbiographynophoto}{Tuan-Dung Tran}
-is a faculty member at the University of Information Technology, Vietnam National University Ho Chi Minh City (UIT--VNUHCM), Vietnam. His research interests include distributed systems, blockchain security, network measurement, and dependable computing.
+is a faculty member at UIT--VNUHCM, Vietnam. His research interests include distributed systems, blockchain security, and dependable computing.
 \end{IEEEbiographynophoto}
 
 \end{document}
