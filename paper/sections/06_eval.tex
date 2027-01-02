@@ -10,7 +10,7 @@ All primary production stages run on CPU hardware using fixed random seeds, with
 \caption{Archive ingestion footprint vs.\ measured post-processing, modeling, and workstation reproduction compute (Wall: wall-clock hours; Effort: core-/GPU-hours or data footprint)}
 \label{tab:cost}
 \scriptsize
-\renewcommand{\arraystretch}{0.90}
+\renewcommand{\arraystretch}{0.82}
 \setlength{\tabcolsep}{1.0pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
 \toprule
@@ -48,7 +48,7 @@ Table~\ref{tab:detect} and Fig.~\ref{fig:rq1_migration}(a) evaluate our frozen s
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.61\textwidth]{figures/fig4_rq1_gate_migration.pdf}
+\includegraphics[width=0.54\textwidth]{figures/fig4_rq1_gate_migration.pdf}
 \caption{RQ1 permutation-gate transition and execution-structure migration across 12,000 clusters (epochs 741--1084). (a)~Observed-to-control ratios $\mathrm{Obs}/\max(\mathrm{Label},\mathrm{Order})$ under 25-draw full-pool label and within-slot order permutations; both early bands clear the $5\times$ gate (solid navy) whereas all four confirmatory bands fail (hatched crimson). (b)~Co-occurring delegated fee-payer ($4.5\times$--$6\times$ surge) and multi-leg CPI shares (climbing to 28.69\%) across 60.74M interior swaps. (c)~Native-scale relaxed bracket rates: signer-changing brackets (per $10^6$ swaps, rising from 0.0 to 8.7) and 2-slot multi-split brackets (per $10^5$ swaps, rising to 11.6) during gate-failing epochs.}
 \label{fig:rq1_migration}
 \end{figure*}
@@ -57,7 +57,7 @@ Tracking swap-execution structure across 60.74M interior swaps in 12,000 cluster
 
 Independent external checks never read by the detector corroborate passing early cases while quantifying the late-epoch validity collapse and Jito span confounding (Supplemental Material, Table~S-I). First, on-chain victim slippage pressure strongly validates passing detections: 90.4\% (95\% CI 83.4\%--94.8\%) of 281 decoded exploratory cases push victims within 0.5\% of their on-chain slippage limit, versus 11.0\% for same-slot non-victims. Second, beyond our initial dual-annotator checks ($\kappa = 0.71$ on 60 exploratory cases; $\kappa = 0.902$ on 40 distinct-pool \texttt{tx\_span}$=2$ triplets), we execute a SHA-256 pre-committed \emph{same-pool, cross-regime blinded human audit} ($N = 80$, concealing epoch, slot, era, BAM status, and detector label) balancing 20 early strict cases, 20 early same-pool matched controls, 20 late strict cases (10 BAM, 10 non-BAM), and 20 late same-pool matched controls (10 BAM, 10 non-BAM), matched 1-to-1 on DEX venue, \texttt{tx\_span} bin, and pool-activity bin (39/40 Tier-1 same-wallet same-pool non-strict round trips---27 partial/unprofitable, 6 opposite-direction-mid, 5 multi-leg arbitrage, 1 same-slot distant---plus 1 opposite-direction different-wallet fallback). Two blinded annotators working independently (one author and one non-author annotator, both masked via the pre-committed SHA-256 key) achieve 91.2\% 3-class agreement ($\kappa = 0.792$, CI $0.647$--$0.920$) and 94.8\% binary agreement on 77 decided cases ($\kappa = 0.865$, CI $0.712$--$0.969$; late 40: 97.5\%, $\kappa = 0.895$). Horvitz--Thompson (HT) population-weighted human precision across all 1,364 early strict cases reaches 68.4\% unanimous (70.1\%--93.4\% per annotator; 9/12 unanimous and 0/12 rejected on \texttt{tx\_span}$=2$, with the inter-annotator spread driven by three conservative \texttt{?} marks on this 86.9\%-weight stratum), but collapses to 3.66\% unanimous (3.66\%--4.54\% per annotator) across the 749 known-BAM late cases: 5/6 (83.3\%) tight \texttt{tx\_span}$=2$ late cases are unanimously confirmed versus 0/14 (0.0\%, Wilson CI 0.0\%--21.5\%) wide \texttt{tx\_span}$\ge 3$ cases---directly showing that profitable wide same-pool round trips in late epochs are overwhelmingly incidental. Annotators reject 20/20 (100.0\%) non-strict late same-pool controls and 18/20 (90.0\%) early same-pool controls (and 16/18 controls matched at \texttt{tx\_span}$=2$); unblinding confirms the only two early controls unanimously marked positive are genuine 2-leg CPI-wrapped sandwiches by one bot excluded by our single-leg rule.
 
-Third, directly comparing SolMEV against Liu et al.~\cite{liu2026darker} and Heimbach et al.~\cite{heimbach2026hide} on the 45-epoch overlap (epochs 946--990; 3,284 clusters, 17.44M interior swaps, 0.811\% slot sampling fraction; Table~S-I) separates scope differences from chance-control validity. Using cluster-scaled entity thresholds ($n_{\min} = 2$, audited across $n_{\min} \in \{1, 2, 3, 5, 10, 100\}$ so sparse clusters do not handicap comparators), SolMEV's 190 same-slot cases (750 distinct pool--victim swaps) are 100.0\% recovered by Liu Phase-1 shape (299,003 candidates), 54.3\% by Liu Phase-2 intent (2,198 cases; 255 entities), 85.9\% by Heimbach H1 structural (124,510), and 78.1\% by Heimbach H3 bot-filtered (13,043; 628 entities). Loss decomposition shows cross-slot spans ($>0$ slots) account for 87.4\% of Liu P2 (1,921/2,198) and 94.9\% of Heimbach H3 (12,384/13,043) missed by SolMEV; the single-wallet restriction accounts for 0 in-slot cases in either filtered comparator (0/2,198 Liu P2 and 0/13,043 Heimbach H3, vs.\ 123/299,003 Liu P1 and 15/124,510 Heimbach H1 before bot filtering); adjacency gaps ($>5$ swaps) explain 136 Liu P2 and 349 Heimbach H3 cases; and multi-leg decoding accounts for just 1 case each. Crucially, under identical 25-draw within-slot order permutations on epochs 946--990, SolMEV ($190$ vs.\ $60.72$, $3.13\times$), Liu P1 ($0.64\times$), Liu P2 ($232$ vs.\ $122.32$, $1.90\times$), Heimbach H1 Wide ($1.22\times$), and Heimbach H3 ($533$ vs.\ $171.96$, $3.10\times$) \emph{all fail the $5\times$ gate}---only Heimbach Tight \texttt{T} (\texttt{tx\_span}$=2$, 14 vs.\ 2.32, $6.03\times$) clears $5\times$. In a pre-committed blinded $N=30$ disagreement audit (10 SolMEV-only, 10 Liu P2, 10 Heimbach H3), annotators agree 80\% (8/10 unanimous reject) on wide in-slot SolMEV cases, whereas 20 cross-slot ($1$--$8$ slot) disagreements yield 0/20 unanimous positives (30\% raw agreement, overall $\kappa = -0.067$: 0/20 conservative vs.\ 14/20 permissive, 6/20 rejected), confirming high human adjudication ambiguity on cross-slot Solana brackets.
+Third, directly comparing SolMEV against Liu et al.~\cite{liu2026darker} and Heimbach et al.~\cite{heimbach2026hide} on the 45-epoch overlap (epochs 946--990; 3,284 clusters, 17.44M interior swaps, 0.811\% slot sampling fraction; Table~S-I) separates scope differences from chance-control validity. Using cluster-scaled entity thresholds ($n_{\min} = 2$, audited across $n_{\min} \in \{1, 2, 3, 5, 10, 100\}$ so sparse clusters do not handicap comparators), SolMEV's 190 same-slot cases (750 distinct pool--victim swaps) are 100.0\% recovered by Liu Phase-1 shape (299,003 candidates), 54.3\% by Liu Phase-2 intent (2,198 cases; 255 entities), 85.9\% by Heimbach H1 structural (124,510), and 78.1\% by Heimbach H3 bot-filtered (13,043; 628 entities). Loss decomposition shows cross-slot spans ($>0$ slots) account for 87.4\% of Liu P2 (1,921/2,198) and 94.9\% of Heimbach H3 (12,384/13,043) missed by SolMEV; the single-wallet restriction accounts for 0 in-slot cases in either filtered comparator (0/277 in-slot Liu P2 and 0/659 in-slot Heimbach H3; 0/2,198 and 0/13,043 total, vs.\ 123/299,003 Liu P1 and 15/124,510 Heimbach H1 before bot filtering); adjacency gaps ($>5$ swaps) explain 136 Liu P2 and 349 Heimbach H3 cases; and multi-leg decoding accounts for just 1 case each. Crucially, under identical 25-draw within-slot order permutations on epochs 946--990, SolMEV ($190$ vs.\ $60.72$, $3.13\times$), Liu P1 ($0.64\times$), Liu P2 ($232$ vs.\ $122.32$, $1.90\times$), Heimbach H1 Wide ($1.22\times$), and Heimbach H3 ($533$ vs.\ $171.96$, $3.10\times$) \emph{all fail the $5\times$ gate}---only Heimbach Tight \texttt{T} (\texttt{tx\_span}$=2$, 14 vs.\ 2.32, $6.03\times$) clears $5\times$. In a pre-committed blinded $N=30$ disagreement audit (10 SolMEV-only, 10 Liu P2, 10 Heimbach H3), annotators agree 80\% (8/10 unanimous reject) on wide in-slot SolMEV cases, whereas 20 cross-slot ($1$--$8$ slot) disagreements yield 0/20 unanimous positives (30\% raw agreement, overall $\kappa = -0.067$: 0/20 conservative vs.\ 14/20 permissive, 6/20 rejected), confirming high human adjudication ambiguity on cross-slot Solana brackets.
 
 Fourth, auditing Jito bundle co-membership across the 1,364 early main-class cases reveals substantial confounding by transaction span (\texttt{tx\_span}): overall, 781/1,364 (57.3\%) share one Jito bundle (0.0\% on 383 \emph{same-slot distant} cases), decomposing into 753/1,205 (62.5\%) within the controls' span range ($\texttt{tx\_span} \in \{2, 3, 4\}$) versus 57/180 (31.7\%) for distinct-pool controls, 0/91 (0.0\%) at $\texttt{tx\_span} \ge 5$, and 28/68 (41.2\%) missing \texttt{tx\_index}. Within-span comparisons flip direction across strata: at \texttt{tx\_span} $= 2$, single-bundle co-membership is 65.45\% (750/1,146) versus 70.00\% (56/80) for controls (Fisher $p = 0.465$); at \texttt{tx\_span} $= 3$, 5.17\% (3/58) versus 2.04\% (1/49, $p = 0.623$); and at \texttt{tx\_span} $= 4$, 0/1 versus 0/51---yielding Mantel--Haenszel stratified OR $= 0.862$ (95\% CI $0.535$--$1.388$) and standardized risk difference $-2.52$~pp (95\% CI $-10.34$ to $+5.30$~pp). Pooled control rates fell to 31.7\% primarily because controls contained far more $\texttt{tx\_span} \in \{3, 4\}$ pairs that rarely fit inside three-transaction bundles. Single-bundle co-membership therefore verifies tight adjacency (recovering 104/113 victims of a length-3 Jito baseline \cite{gerzon2025jito}) rather than standalone sandwich proof, reinforcing permutation gating ($5.76\times$), slippage pressure (90.4\% vs.\ 11.0\%), and same-pool blinded adjudication as primary validators. Finally, all 102 non-WSOL main-class cases and all 20 priced Tier~A non-WSOL cases (1 of 21 unpriced) remain net profitable after SOL fees (minimum $3.17\times$, median $267.4\times$), and Lemma~\ref{lem:interior} exhibits zero boundary divergences (0/1,226 truncated; 0/298 unique Tier~A shift-0 cases and 0/1,165 across four shifts).
 
@@ -66,7 +66,7 @@ Fourth, auditing Jito bundle co-membership across the 1,364 early main-class cas
 \caption{Strict-rule (same-slot adjacent) counts against 25-draw full-pool label- and true within-slot order-permutation controls across all 12,546 64-slot clusters (Swaps: full 64-slot decoded swaps in millions; confirmatory 48-slot interior subset is 50.93M; $\dagger$: separate slice of 39 unbroken multi-thousand-slot Tier~A ranges outside the 12,546 clusters, evaluated under the same 25-draw audit)}
 \label{tab:detect}
 \scriptsize
-\renewcommand{\arraystretch}{0.85}
+\renewcommand{\arraystretch}{0.80}
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
 \toprule
@@ -97,7 +97,7 @@ Crucially, removing forced pre-964 zeros also resolves our non-absorbing $\mathr
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.59\columnwidth]{figures/fig3_rq2_bam.pdf}
+\includegraphics[width=0.52\columnwidth]{figures/fig3_rq2_bam.pdf}
 \caption{BAM telemetry provenance and clean documented-cohort event study across 10,000 confirmatory clusters (zero forced pre-964 zeros). (a)~Connected validators at audited epoch checkpoints showing on-chain PDA \texttt{bam\_raw} 100\% unknown across epochs 940--963 vs.\ continuous Trillium \texttt{is\_bam} and PDA \texttt{client\_family} (97.8\%--99.8\% agreement). (b)~Clean documented-cohort CS-DiD (\texttt{pre24} ref.) for Trillium post-940 (379 cohorts; ATT $+0.26$, $p = 0.49$) and PDA post-964 (370 cohorts; ATT $-0.16$, $p = 0.74$), with clean FE Poisson and unified $\mathrm{DID}_M$ summaries. (c)~Treated swap weight ($10^5$ swaps) per 6-epoch bin.}
 \label{fig:event}
 \end{figure}
@@ -106,39 +106,39 @@ Outcome dilution and BAM-stratified calibration explain why confirmatory data ca
 
 \begin{table}[t]
 \centering
-\caption{Confirmatory upgrade estimates with 95\% CIs (\textnormal{[C]}: clean v6, zero forced pre-964 zeros; \textnormal{[L]}: legacy locked provenance; \textnormal{[P]}: post-hoc; pp: percentage points; Holm $p$ for sec./SIMD/Alp.; $\mathrm{DID}_M$: untrimmed switcher ATT; $\mathrm{M_{exo}}$ / $\mathrm{M_{exo,lag1}}$: contemp.\ / zero-overlap lag-1 Binance controls; bold clears all gates)}
+\caption{Confirmatory upgrade estimates with 95\% CIs (\textnormal{[C]}: clean v6, zero forced pre-964 zeros; \textnormal{[L]}: legacy locked provenance; \textnormal{[P]}: post-hoc; pp: percentage points for SIMD/Alp.; Holm $p$ for sec./SIMD/Alp.; $\mathrm{DID}_M$: untrimmed switcher ATT per $10^5$ swaps; $\mathrm{M_{exo}}$/$\mathrm{M_{exo,lag1}}$: contemp./zero-overlap lag-1 Binance controls; bold clears all gates)}
 \label{tab:causal}
 \scriptsize
-\renewcommand{\arraystretch}{0.83}
-\setlength{\tabcolsep}{0.6pt}
+\renewcommand{\arraystretch}{0.79}
+\setlength{\tabcolsep}{1.8pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
 \toprule
 \hd{Upg.} & \hd{Outcome / Spec.} & \hd{Est.\ [95\% CI]} & \hd{$p$}\\
 \midrule
-BAM \textnormal{[C]} & Tril.\ 145-ep FE Pois.\ (\%) & $+37.4$ [$-8.9$, $+107.2$] & 0.130\\
-BAM \textnormal{[C]} & PDA 964+ FE Pois.\ (\%) & $-2.1$ [$-35.8$, $+49.4$] & 0.923\\
-BAM \textnormal{[C]} & No left-cens.\ Tril./PDA (\%) & $+20.5$ / $-13.6$ & .449/.572\\
-BAM \textnormal{[C]} & $\mathrm{DID}_M$ Tril.\ 145-ep (/$10^5$) & $+3.87$ [$-1.54$, $+8.14$] & 0.105\\
-BAM \textnormal{[C]} & $\mathrm{DID}_M$ PDA 964+ (/$10^5$) & $+3.02$ [$-0.05$, $+6.54$] & 0.082\\
-BAM \textnormal{[C]} & CS-DiD Tril./PDA \texttt{pre24} & $+0.26$ / $-0.16$ & .493/.738\\
-BAM \textnormal{[L]} & Legacy FE Pois.\ (forced-0) & $-8.5$ [$-36.1$, $+31.0$] & 0.626\\
-BAM \textnormal{[L]} & Legacy CS $g{-}1$ / \texttt{pre24} & $+0.37$ / $-0.22$ & .618/.583\\
+BAM \textnormal{[C]} & Tril.\ 145-ep Pois.\ (\%) & $+37.4$ [$-8.9$, $+107.2$] & 0.130\\
+BAM \textnormal{[C]} & PDA 964+ Pois.\ (\%) & $-2.1$ [$-35.8$, $+49.4$] & 0.923\\
+BAM \textnormal{[C]} & No left-cens.\ Tril./PDA & $+20.5$/$-13.6$\% & .449/.572\\
+BAM \textnormal{[C]} & $\mathrm{DID}_M$ Tril.\ 145-ep & $+3.87$ [$-1.54$, $+8.14$] & 0.105\\
+BAM \textnormal{[C]} & $\mathrm{DID}_M$ PDA 964+ & $+3.02$ [$-0.05$, $+6.54$] & 0.082\\
+BAM \textnormal{[C]} & CS-DiD Tril./PDA \texttt{pre24} & $+0.26$/$-0.16$ & .493/.738\\
+BAM \textnormal{[L]} & Legacy Pois.\ (forced-0) & $-8.5$ [$-36.1$, $+31.0$] & 0.626\\
+BAM \textnormal{[L]} & Legacy CS $g{-}1$/\texttt{pre24} & $+0.37$/$-0.22$ & .618/.583\\
 BAM \textnormal{[L]} & Sec.\ Fail (pl.\ $[-1.2,-0.5]$) & $-1.12$ [$-1.92$, $-0.33$] & 0.017\\
-BAM \textnormal{[L]} & Sec.\ $\log_{10}$ fee / Launch s0 & $+0.0051$ / $-0.25$~pp & .174/.818\\
+BAM \textnormal{[L]} & Sec.\ $\log_{10}$ fee / Lnch.\ s0 & $+0.0051$/$-0.25$~pp & .174/.818\\
 \midrule
-SIMD \textnormal{[L]} & Failed base (pp/50~ms) & $\mathbf{-7.01}$ [$-8.93$, $-5.09$] & \textbf{$<$0.001}\\
-SIMD \textnormal{[P]} & Failed $\mathrm{M_{exo}}$/$\mathrm{lag1}$ & $\mathbf{-6.57}$ / $\mathbf{-6.67}$ & \textbf{$<$0.001}\\
-SIMD \textnormal{[P]} & Failed M2 (on-chain/50~ms) & $\mathbf{-3.91}$ [$-5.76$, $-2.06$] & \textbf{$<$0.001}\\
-SIMD \textnormal{[P]} & Steps 1020/24/37/53 ($\mathrm{M_{exo}}$) & $-8.15, -9.35, -5.15, +0.18$ & --\\
+SIMD \textnormal{[L]} & Failed base (/50~ms) & $\mathbf{-7.01}$ [$-8.93$, $-5.09$] & \textbf{$<$0.001}\\
+SIMD \textnormal{[P]} & Failed $\mathrm{M_{exo}}$/$\mathrm{lag1}$ & $\mathbf{-6.57}$/$\mathbf{-6.67}$ & \textbf{$<$0.001}\\
+SIMD \textnormal{[P]} & Failed M2 (on-ch./50~ms) & $\mathbf{-3.91}$ [$-5.76$, $-2.06$] & \textbf{$<$0.001}\\
+SIMD \textnormal{[P]} & Steps 1020--53 ($\mathrm{M_{exo}}$) & $-8.15,-9.35,-5.15,+0.18$ & --\\
 \midrule
-SIMD \textnormal{[L]} & Priority base (pp/50~ms) & $\mathbf{-0.92}$ [$-1.44$, $-0.40$] & \textbf{0.003}\\
-SIMD \textnormal{[P]} & Priority $\mathrm{M_{exo}}$/$\mathrm{lag1}$ & $\mathbf{-1.13}$ / $\mathbf{-1.23}$ & \textbf{.0004/.0013}\\
-SIMD \textnormal{[P]} & Priority M2 (on-chain/50~ms) & $-0.18$ [$-0.76$, $+0.40$] & 1.000\\
+SIMD \textnormal{[L]} & Priority base (/50~ms) & $\mathbf{-0.92}$ [$-1.44$, $-0.40$] & \textbf{0.003}\\
+SIMD \textnormal{[P]} & Priority $\mathrm{M_{exo}}$/$\mathrm{lag1}$ & $\mathbf{-1.13}$/$\mathbf{-1.23}$ & \textbf{.0004/.0013}\\
+SIMD \textnormal{[P]} & Priority M2 (on-ch./50~ms) & $-0.18$ [$-0.76$, $+0.40$] & 1.000\\
 \midrule
-Alp.\ \textnormal{[P]} & Failed $\mathrm{M_{exo}}$ com./sep. & $+5.23$ / $\mathbf{+5.34}$ & .091/\textbf{.010}\\
-Alp.\ \textnormal{[P]} & Failed $\mathrm{M_{exo}}$ lin./cub. & $-1.72$ / $\mathbf{+7.55}$ & .294/\textbf{.007}\\
-Alp.\ \textnormal{[P]} & Launch s0 $\mathrm{M_{exo}}$/$\mathrm{lag1}$ & $\mathbf{-6.24}$ / $\mathbf{-7.33}$ & \textbf{.004/.0005}\\
-Alp.\ \textnormal{[L]} & Launch s0 / 1s base (pp) & $\mathbf{-6.91}$ / $\mathbf{-5.80}$ & \textbf{.001/.039}\\
+Alp.\ \textnormal{[P]} & Failed $\mathrm{M_{exo}}$ com./sep. & $+5.23$/$\mathbf{+5.34}$ & .091/\textbf{.010}\\
+Alp.\ \textnormal{[P]} & Failed $\mathrm{M_{exo}}$ lin./cub. & $-1.72$/$\mathbf{+7.55}$ & .294/\textbf{.007}\\
+Alp.\ \textnormal{[P]} & Launch s0 $\mathrm{M_{exo}}$/$\mathrm{lag1}$ & $\mathbf{-6.24}$/$\mathbf{-7.33}$ & \textbf{.004/.0005}\\
+Alp.\ \textnormal{[L]} & Launch s0/1s base (pp) & $\mathbf{-6.91}$/$\mathbf{-5.80}$ & \textbf{.001/.039}\\
 \bottomrule
 \end{tabular*}
 \end{table}
@@ -148,7 +148,7 @@ Across the 8,000 post-964 confirmatory clusters (121 epochs; Table~\ref{tab:caus
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.61\textwidth]{figures/fig5_rq2_simd_alpenglow.pdf}
+\includegraphics[width=0.54\textwidth]{figures/fig5_rq2_simd_alpenglow.pdf}
 \caption{121-epoch trajectories across 8,000 post-964 confirmatory clusters (epochs 964--1084) with 95\% cluster-level CIs and regime weighted means (solid dark bars). Vertical dashed lines mark the four 50-ms SIMD-0525 slot cuts (epochs 1020, 1024, 1037, 1053) and the dotted line marks Alpenglow (epoch 1064). (a)~Failed-transaction share associates robustly with lower failure rates across slot cuts ($-6.57$~pp/step under $\mathrm{M_{exo}}$ and $-6.67$~pp under zero-overlap lag-1 CEX controls, both Holm $p < 0.001$), followed by a trend-sensitive Alpenglow shift ($+5.34$~pp separate steps $p = 0.010$ vs.\ $+5.23$~pp common slope $p = 0.091$; reversing to $-1.72$~pp under linear trends). (b)~Priority-fee share likewise declines across slot cuts under $\mathrm{M_{exo}}$ ($-1.13$~pp) and lag-1 CEX ($-1.23$~pp, Holm $p \le 0.0013$), whereas conditioning on post-treatment on-chain swap density (M2) attenuates it to null ($-0.18$~pp, raw $p = 0.536$, Holm $p = 1.000$).}
 \label{fig:simd_series}
 \end{figure*}
@@ -159,7 +159,7 @@ In the descriptive Alpenglow event study (epoch 1064), same-slot token-launch bu
 
 \subsection{RQ3: Counterfactual Replay of Ordering Mitigations}
 \label{sec:rq3}
-\noindent\textbf{Takeaway:} In one unified single-run replay benchmarked against a common adaptive R0 baseline, causal multi-copy spam halves R1 and R4 MCP protection (leaving Scenario~C user-gain CIs straddling zero), whereas FM-AMM marginal-price batching retains 92.0\%--100.0\% harm reduction and $+131.1$/$+128.7$~SOL common-baseline user gain (positive even under 2\% missed-fill opportunity costs, arrival jitter, and cross-slot front-running).
+\noindent\textbf{Takeaway:} In one unified single-run replay benchmarked against a common adaptive R0 baseline, causal multi-copy spam halves R1 and R4 MCP protection (leaving Scenario~C user-gain CIs straddling zero), whereas FM-AMM marginal-price batching retains 92.0\%--100.0\% harm reduction and $+131.1$/$+128.7$~SOL common-baseline user gain (positive even under 2\%--5\% missed-fill opportunity costs, arrival jitter, and cross-slot front-running).
 
 Across the 1,364 early strict-rule cases, 1,356 (99.41\%) occur on constant-product AMMs or SPL-vault bonding curves (542 PumpSwap, 634 Raydium AMM~v4, 83 Raydium CPMM, 20 LaunchLab, 77 DAMM~v2), alongside 6 on CLMMs, 1 on a DLMM, and 1 unidentified program. Vault reconstruction succeeds on 1,296 cases (95.0\%; 67 out-of-range implied fees and 1 non-chaining balance excluded; 2 narrow-tick CLMM cases shift results by $<0.2$~pp when dropped). We replay all 1,265 SOL-denominated cases across 1,190 pool--slot pairs, 371 attackers, and 1,507 victim observations (1,486 distinct victim transaction signatures) in \emph{one unified single-run harness} (30 selection plus 60 independent evaluation draws; Tables~\ref{tab:replay}--\ref{tab:replay_scC}, Fig.~\ref{fig:rq3_pareto}). In Scenario~B, adaptive R0 harm is 173.02~SOL ($\Pi_{\mathrm{ad}} = 128.81$~SOL, ordinary failure 1.37\%, vs.\ historical $\alpha = 1$ harm 158.47~SOL and $\Pi = 118.44$~SOL); complete-case Scenario~C retains 1,230 cases with all victim limits decoded (adaptive R0 harm 166.14~SOL, $\Pi_{\mathrm{ad}} = 123.90$~SOL, ordinary failure 0.67\% all / 0.85\% explicit).
 
@@ -167,7 +167,7 @@ Against single-copy adaptive attackers, R1 random ordering (73.7\% harm reductio
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.59\textwidth]{figures/fig6_rq3_pareto.pdf}
+\includegraphics[width=0.52\textwidth]{figures/fig6_rq3_pareto.pdf}
 \caption{Unified single-run RQ3 Pareto trade-off between incremental attack-harm reduction (\%, 95\% attacker-bootstrap CIs) and ordinary-swap failure rate (\%), annotated with common-baseline filled-both user execution gain vs.\ adaptive R0 (SOL; \emph{n.s.}\ marks 95\% CIs straddling zero) across (a)~Scenario~B (1,265 SOL cases, R0 173.02~SOL) and (b)~Scenario~C (1,230 explicit-limit cases, R0 166.14~SOL). Causal multi-copy spam collapses R1 and R4 MCP $k=8$ (leaving user-gain CIs straddling zero at $+18.5$/$-24.6$~SOL), whereas FM-AMM marginal-price clearing \cite{canidio2023batch} ($+131.1$/$+128.7$~SOL) and Avg-FBA with 50\% exit arbitrage ($+190.0$/$+184.8$~SOL) dominate the frontier.}
 \label{fig:rq3_pareto}
 \end{figure*}
@@ -179,7 +179,7 @@ Decomposing R2 batch clearing on this same common R0 benchmark separates attack 
 \caption{Unified single-run out-of-sample counterfactual replay on 1,265 rebuilt SOL cases (Scenario~B; adaptive R0 harm 173.02~SOL, $\Pi_{\mathrm{ad}} = 128.81$~SOL, R0 fail 1.37\%, 30 selection + 60 evaluation draws, 5,000-lamport/copy fee; Comm.: common-sample harm reduction; Gain: common-baseline filled-both user gain vs.\ adaptive R0 in SOL; $\dagger$: R3 static 31.1\%, evasion 6.0\%; bold best, underline second)}
 \label{tab:replay}
 \scriptsize
-\renewcommand{\arraystretch}{0.83}
+\renewcommand{\arraystretch}{0.79}
 \setlength{\tabcolsep}{1.5pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
@@ -209,7 +209,7 @@ R4 MCP, $k=8$ (det.) & 76.9\% [70.3, 82.6] & 11.33\% & 35.7\% [28.7, 42.5] & 33.
 \caption{Unified complete-case sensitivity (Scenario~C, 1,230 SOL cases with all victim limits decoded; adaptive R0 harm 166.14~SOL, 95\% attacker-bootstrap CIs; Fail~A/E: all vs.\ explicit-limit ordinary failure; Gain: spam common-baseline filled-both user gain vs.\ adaptive R0 in SOL; $\dagger$: R3 static 32.4\%, evasion 6.2\%; bold best, underline second)}
 \label{tab:replay_scC}
 \scriptsize
-\renewcommand{\arraystretch}{0.83}
+\renewcommand{\arraystretch}{0.79}
 \setlength{\tabcolsep}{0.9pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
@@ -242,10 +242,10 @@ Table~\ref{tab:fp} reports five-fold nested wallet-disjoint CV across all 2,314 
 
 \begin{table*}[t]
 \centering
-\caption{Five-fold nested wallet-disjoint recognition on 330 unseen attacker wallets across all 2,314 pooled clusters (2,996 \textnormal{\texttt{std}} and 2,966 \textnormal{\texttt{hard}} sets; inner 3-fold tree tuning / 4-fold neural epoch selection; all AUPRC values on raw scores; Logit Ens.\ combines fold-standardized $\mathrm{logit}(\text{tree})$ with Hybrid logits; set-averaged chance shown, with wallet-weighted chance 4.79\% \textnormal{\texttt{std}} / 5.35\% \textnormal{\texttt{hard}}; W-hit@1: wallet-macro; S-hit@1: set-level; bold best, underline second)}
+\caption{Five-fold nested wallet-disjoint recognition on 330 unseen attacker wallets across all 2,314 pooled clusters (2,996 \textnormal{\texttt{std}} and 2,966 \textnormal{\texttt{hard}} sets; inner 3-fold tree tuning / 4-fold neural epoch selection; all AUPRC values on raw scores; Logit Ens.\ combines fold-standardized $\mathrm{logit}(\text{tree})$ with Hybrid logits; chance row shows wallet-weighted chance (4.79\% \textnormal{\texttt{std}} / 5.35\% \textnormal{\texttt{hard}}) in W-hit@1 and set-averaged chance (4.8\% / 7.4\%) in S-hit@1; W-hit@1: wallet-macro; S-hit@1: set-level; bold best, underline second)}
 \label{tab:fp}
 \scriptsize
-\renewcommand{\arraystretch}{0.82}
+\renewcommand{\arraystretch}{0.79}
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
 \toprule
@@ -287,7 +287,7 @@ Table~\ref{tab:fp_controls} disentangles fee bidding from non-fee behavioral foo
 \caption{Five-fold wallet-disjoint fee ablations, four-way strict fee control (\textnormal{\texttt{hard+}}, strict ties-as-misses on 327 common wallets: \texttt{ln1p} 3-bin wallet/set chance 16.9/14.0\%, $\log_{10}$ 4-bin 12.2/11.0\%), and non-sandwich bot controls (95\% wallet-clustered CIs for W@1; bold best per regime)}
 \label{tab:fp_controls}
 \scriptsize
-\renewcommand{\arraystretch}{0.86}
+\renewcommand{\arraystretch}{0.80}
 \setlength{\tabcolsep}{0.9pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
 \toprule

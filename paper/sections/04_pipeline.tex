@@ -14,6 +14,7 @@ Table~\ref{tab:samples} summarizes our three 64-slot cluster samples spanning ep
 \caption{Cluster samples and swap counts (64-slot: all decoded swaps; Int.: 48-slot interior analysis swaps, with 50.49M in 145-epoch Trillium and 33.35M in post-964 PDA \texttt{bam\_raw} panels; 60.74M = 9.81M + 50.93M)}
 \label{tab:samples}
 \scriptsize
+\renewcommand{\arraystretch}{0.82}
 \setlength{\tabcolsep}{1.6pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
 \toprule
@@ -95,7 +96,7 @@ We evaluate three model families mirroring Table~\ref{tab:fp}. First, external d
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.61\textwidth]{figures/Fig2.pdf}
+\includegraphics[width=0.55\textwidth]{figures/Fig2.pdf}
 \caption{Wallet-recognition architecture (Module~3, RQ4). Three ledger-only neural streams encode the swap sequence ($h_{\mathrm{S}}$, 193-d, length $n_{\mathrm{s}}$), pool context ($h_{\mathrm{P}}$, 128-d), and 32 window statistics ($h_{\mathrm{X}}$, 64-d) into a 385-d vector for listwise scoring ($s_{\mathrm{hyb}}$, trained with $J_{\mathrm{list}}$), paired with a parallel CPU tree backbone (GBDT+context) via in-fold logit-space fusion supporting 1-vs-20 ranking ($\le 21$ windows per set), four-way \texttt{hard+} fee matching, temporal-drift evaluation, and full-cluster PU triage.}
 \label{fig:wallet_model}
 \end{figure*}

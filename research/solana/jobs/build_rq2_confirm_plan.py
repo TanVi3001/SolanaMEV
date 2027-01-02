@@ -27,6 +27,6 @@ def main():
                           "source_config": cfg(e).relative_to(ROOT).as_posix(), "sampling_probability": round(m / len(free), 8),
                           "sampling_cluster_id": f"e{e}-b{b:04d}"})
     OUT.write_text(json.dumps({"schema_version": "j1.source-windows.v1", "plan_id": "rq2-confirm-20261213",
-        "sampling": {"design": __doc__.strip(), "seed": SEED, "cluster_slots": SL, "strata": summary}, "windows": W}, indent=1) + "\n")
+        "sampling": {"design": __doc__.strip(), "seed": SEED, "cluster_slots": SL, "strata": summary}, "windows": W}, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(len(W), summary)
 if __name__ == "__main__": main()

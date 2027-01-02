@@ -21,7 +21,7 @@
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage[hidelinks]{hyperref}
-\AtBeginEnvironment{table}{\setlength{\belowcaptionskip}{4pt}}
+\AtBeginEnvironment{table}{\setlength{\belowcaptionskip}{2pt}}
 \newcommand{\hd}[1]{{\bfseries\boldmath #1}}
 
 \ifdefined\SHOWCHANGES
@@ -33,17 +33,19 @@
 \renewcommand{\dbltopfraction}{0.98}
 \renewcommand{\textfraction}{0.02}
 \setcounter{topnumber}{5}
-\setlength{\textfloatsep}{3.5pt plus 1pt minus 1pt}
-\setlength{\dbltextfloatsep}{4pt plus 1pt minus 1pt}
-\setlength{\intextsep}{3.5pt plus 1pt minus 1pt}
-\setlength{\abovecaptionskip}{1.5pt}
-\setlength{\belowcaptionskip}{1pt}
-\def\IEEEbibitemsep{0pt plus .1pt}
-\AtBeginEnvironment{itemize}{\setlength{\itemsep}{0.5pt}\setlength{\topsep}{1.5pt}\setlength{\parsep}{0pt}}
-\AtBeginEnvironment{enumerate}{\setlength{\itemsep}{0.5pt}\setlength{\topsep}{1.5pt}\setlength{\parsep}{0pt}}
+\setlength{\textfloatsep}{2pt plus 0.5pt minus 0.5pt}
+\setlength{\dbltextfloatsep}{2.5pt plus 0.5pt minus 0.5pt}
+\setlength{\floatsep}{2pt plus 0.5pt minus 0.5pt}
+\setlength{\dblfloatsep}{2.5pt plus 0.5pt minus 0.5pt}
+\setlength{\intextsep}{2pt plus 0.5pt minus 0.5pt}
+\setlength{\abovecaptionskip}{1pt}
+\setlength{\belowcaptionskip}{0.5pt}
+\def\IEEEbibitemsep{-0.8pt plus .1pt}
+\AtBeginEnvironment{itemize}{\setlength{\itemsep}{0pt}\setlength{\topsep}{0.5pt}\setlength{\parsep}{0pt}}
+\AtBeginEnvironment{enumerate}{\setlength{\itemsep}{0pt}\setlength{\topsep}{0.5pt}\setlength{\parsep}{0pt}}
 \AtBeginDocument{%
-  \setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}%
-  \setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\abovedisplayskip}{2.5pt plus 0.5pt minus 0.5pt}%
+  \setlength{\belowdisplayskip}{2.5pt plus 0.5pt minus 0.5pt}%
 }
 
 \newtheorem{proposition}{Proposition}
@@ -95,21 +97,23 @@ Blockchains, decentralized exchanges (DEXs), decentralized finance (DeFi), diffe
 \else
   \section*{Acknowledgment}
 \fi
-The authors thank the University of Information Technology, Vietnam National University Ho Chi Minh City (UIT--VNUHCM), for providing High Performance Computing resources used in this study, and acknowledge the public ledger and validator datasets maintained by Old Faithful (Triton One), Jito, and Trillium.
+The authors thank the University of Information Technology, Vietnam National University Ho Chi Minh City (UIT--VNUHCM), for HPC resources and acknowledge public datasets from Old Faithful (Triton One), Jito, and Trillium.
 
+{\renewcommand{\baselinestretch}{0.94}\selectfont
 \input{sections/bib.tex}
+}
 
-\vspace{-14pt}
+\vskip -2\baselineskip plus -1fil
 \begin{IEEEbiographynophoto}{Tan-Vi Le}
-is pursuing the B.S.\ degree at UIT--VNUHCM, Vietnam. His research interests include blockchain security, DeFi, MEV, and empirical ML.
+is pursuing the B.S.\ degree at UIT--VNUHCM, Vietnam, focusing on blockchain security, DeFi, MEV, and empirical ML.
 \end{IEEEbiographynophoto}
-\vspace{-18pt}
+\vskip -2.7\baselineskip plus -1fil
 \begin{IEEEbiographynophoto}{Minh-Trong Tra}
-is pursuing the B.S.\ degree at UIT--VNUHCM, Vietnam. His research interests include blockchain security, DeFi, and distributed systems.
+is pursuing the B.S.\ degree at UIT--VNUHCM, Vietnam, focusing on blockchain security, DeFi, and distributed systems.
 \end{IEEEbiographynophoto}
-\vspace{-18pt}
+\vskip -2.7\baselineskip plus -1fil
 \begin{IEEEbiographynophoto}{Tuan-Dung Tran}
-is a faculty member at UIT--VNUHCM, Vietnam. His research interests include distributed systems, blockchain security, and dependable computing.
+is a faculty member at UIT--VNUHCM, Vietnam, researching distributed systems, blockchain security, and dependable computing.
 \end{IEEEbiographynophoto}
 
 \end{document}

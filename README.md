@@ -112,10 +112,10 @@ SolanaMEV/
 │   └── benchmark_workstation_repro.py         # Timed single-pass workstation reproduction benchmark (38.2 s, 115 MiB RSS)
 ├── fixtures/v6_mini_fixture/                  # De-identified mini-panels for end-to-end RQ1-RQ4 verification
 ├── paper/                                     # Self-contained IEEE TDSC LaTeX source & compiled PDFs
-│   ├── paper.tex                              # Main manuscript (20 pages, compsoc IEEEtran)
-│   ├── paper.pdf                              # Pre-compiled 20-page main manuscript (v6.3, 3 authors, 0/0/0)
+│   ├── paper.tex                              # Main manuscript (19 pages, compsoc IEEEtran)
+│   ├── paper.pdf                              # Pre-compiled 19-page main manuscript (v6.4, 3 authors, 0/0/0)
 │   ├── supplemental.tex                       # Supplemental Material (6 pages, S.1-S.3)
-│   ├── supplemental.pdf                       # Pre-compiled 6-page supplemental document (v6.3, 3 authors, 0/0/0)
+│   ├── supplemental.pdf                       # Pre-compiled 6-page supplemental document (v6.4, 3 authors, 0/0/0)
 │   ├── SHA256SUMS.txt                         # 19 frozen LaTeX, figure & PDF digests
 │   ├── sections/                              # 01_intro.tex .. 08_conclusion.tex, bib.tex
 │   └── figures/                               # Embedded-font vector PDFs (Figs. 1-6)
