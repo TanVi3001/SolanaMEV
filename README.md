@@ -116,7 +116,7 @@ SolanaMEV/
 │   ├── paper.pdf                              # Pre-compiled 19-page main manuscript (v6.4, 3 authors, 0/0/0)
 │   ├── supplemental.tex                       # Supplemental Material (6 pages, S.1-S.3)
 │   ├── supplemental.pdf                       # Pre-compiled 6-page supplemental document (v6.4, 3 authors, 0/0/0)
-│   ├── SHA256SUMS.txt                         # 19 frozen LaTeX, figure & PDF digests
+│   ├── SHA256SUMS.txt                         # 20 frozen LaTeX, figure, response-letter & PDF digests
 │   ├── sections/                              # 01_intro.tex .. 08_conclusion.tex, bib.tex
 │   └── figures/                               # Embedded-font vector PDFs (Figs. 1-6)
 └── research/solana/                           # Core SolMEV codebase & locked evidence
