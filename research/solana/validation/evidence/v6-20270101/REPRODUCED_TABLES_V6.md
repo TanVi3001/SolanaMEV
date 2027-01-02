@@ -1,6 +1,6 @@
-# SolMEV Reproduced Tables VI-XI (Direct from Named Locked JSON Inputs)
+# SolMEV Reproduced Tables 6-11 (Direct from Named Locked JSON Inputs)
 
-## Table VI — Strict-Rule 25-Draw Permutation Controls (12,546 Clusters + 39 Tier A)
+## Table 6 — Strict-Rule 25-Draw Permutation Controls (12,546 Clusters + 39 Tier A)
 | Band | Obs. | Label ctrl | Order ctrl | Obs./max | Verdict |
 | :--- | ---: | ---: | ---: | ---: | :---: |
 | Exploratory dev | 160 | 12.2 | 28.4 | 5.64x | PASS |
@@ -144,7 +144,8 @@
 - RQ3 v6 Stress Common-Baseline (Sc.B): Jitter Unif FM-AMM 200ms=94.86% (Gain +91.93, c2%=+61.53); Cross-slot FM-AMM 400ms=90.14% (Gain [108.0, 66.01, 167.74], c2%=+82.86) vs Avg=22.61% (Gain +17.71).
 - RQ3 v6 Out-of-Sample Policy Learning (632 train -> 633 test, Sc.B): R1 past-global red=48.36% (Pi=26.23 vs full 48.11 SOL, 54.5% retained); R4 past-global red=47.96% (Pi=26.25 vs 50.40, 52.1%); Avg-FBA past-global red=76.73% (Pi=11.34 vs 44.22); FM-AMM=100.0% / 0.00 SOL.
 - RQ4 v6 Strict Ties-as-Misses hard+ (327 common wal): ln1p Fee=6.4% / cl.ctx=50.0%; log10 Fee=14.8% / GBDT32=55.0% / cl.ctx=54.6%.
-- RQ4 v6 Paired 8.83M Top-0.01% (883 alerts): GBDT32=338 win (185 wal) vs cl.ctx(40)=326 (175 wal), diff=-12 [-31.0, 8.0]; Rolling cutoffs emerging W@1 (cl.ctx): 810=42.7%, 849=7.1%, 880=8.7%.
+- RQ4 v6 Paired 8.83M Top-0.01% (883 alerts): GBDT32=338/883 (38.3%, 185 wal) vs cl.ctx(40)=326/883 (36.9%, 175 wal), diff=-12 [-31.0, 8.0]; Rolling cutoffs emerging W@1 (cl.ctx): 810=42.7%, 849=7.1%, 880=8.7%.
+- RQ1 v6.2 Sampled-cluster boundary-vs-interior 95% CIs (/10^5 swaps): early_2000=+3.53 [-0.029, 7.097] (p=0.0519); exploratory_546=+1.22 [-3.629, 6.062]; confirmatory_2000=-0.07 [-0.679, 0.528].
 - Local workstation single-pass benchmark (8 physical cores, 11.71 GiB RAM): 7 stages completed in 38.16 s wall-clock, max peak RSS=114.52 MiB (0.112 GiB).
 - RQ1 v6.1 Same-pool cross-regime blinded audit (N=80, key SHA-256 verified): 3-class 73/80 (91.2%) kappa=0.792 [0.6466, 0.9195], binary kappa=0.865; Early HT TP=68.44% unan (70.08%-93.44%) vs. Late HT TP=3.66%-4.54% (BAM=1 0.38% vs. BAM=0 5.47%-6.83%); controls rejected: Late 20/20, Early 18/20.
 - RQ1 v6.1 Overlap comparator audit (epochs 946-990, 3284 clusters, 17,438,835 swaps): 25-draw within-slot ratios: SolMEV=3.13x, Liu P2=1.90x, Heimbach H3=3.10x (all FAIL) vs. Heimbach Tight T=14/2.32=6.03x (PASS); Blinded N=30 disagreements: in-slot 8/10 unan reject, cross-slot 0/20 unan pos (kappa=-0.067).

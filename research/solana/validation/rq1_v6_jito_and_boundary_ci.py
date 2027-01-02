@@ -102,22 +102,39 @@ def main() -> int:
     m_unm = j5["main_by_span_all"]["unmatched"]
     c_le4 = st["span_le_4"]["distinct_pool_ctrl"]
 
-    # Boundary vs interior rate-difference CIs from Tier A p09/p10 audit
+    # Boundary vs interior rate-difference CIs from Tier A p09/p10 audit AND 4,546 sampled clusters
     p9 = json.loads((EV / "v3-20261228/rq1_tier_a_p09_p10_v3.json").read_text(encoding="utf-8"))
+    v3_rq1 = json.loads((EV / "v3-20261228/hpc_v3_rq1.json").read_text(encoding="utf-8"))["t21_t22"]
     ta_b = p9["p10_mod64_complete_range_audit"]["boundary_vs_interior_paired_39ranges"]
     from scipy import stats as _st
+
+    def _paired_ci(diff_val: float | None, t_val: float | None, n_obs: int) -> list[float] | None:
+        if diff_val is None or not t_val or abs(t_val) <= 1e-9 or n_obs <= 1:
+            return None
+        se = abs(diff_val / t_val)
+        q = float(_st.t.ppf(0.975, n_obs - 1))
+        return [round(diff_val - q * se, 3), round(diff_val + q * se, 3)]
+
     diff_ta = ta_b.get("diff_mean")
-    t_ta = ta_b.get("t")
-    df_ta = int(ta_b.get("n_ranges", 39)) - 1
-    if diff_ta is not None and t_ta and abs(t_ta) > 1e-9:
-        se_ta = abs(diff_ta / t_ta)
-        q_ta = float(_st.t.ppf(0.975, df_ta))
-        ta_ci = [round(diff_ta - q_ta * se_ta, 3), round(diff_ta + q_ta * se_ta, 3)]
-    else:
-        ta_ci = None
+    ta_ci = _paired_ci(diff_ta, ta_b.get("t"), int(ta_b.get("n_ranges", 39)))
+
+    sampled_boundary_cis = {}
+    for sk in ("exploratory_546", "early_2000", "confirmatory_sample_2000"):
+        b = v3_rq1[sk]["t22_mod64_balance"]["cases_per_100k_swaps"]
+        sampled_boundary_cis[sk] = {
+            "n_clusters": int(b["n_clusters"]),
+            "boundary_mean_per_100k": round(float(b["boundary_mean"]), 3),
+            "interior_mean_per_100k": round(float(b["interior_mean"]), 3),
+            "diff_mean_per_100k": round(float(b["diff_mean"]), 3),
+            "ci95_per_100k": _paired_ci(b["diff_mean"], b["t"], int(b["n_clusters"])),
+            "t": round(float(b["t"]), 3),
+            "p": round(float(b["p"]), 5),
+            "pooled_boundary_per_100k": v3_rq1[sk]["t22_mod64_balance"]["pooled_boundary_rate_per_100k"],
+            "pooled_interior_per_100k": v3_rq1[sk]["t22_mod64_balance"]["pooled_interior_rate_per_100k"],
+        }
 
     out = {
-        "version": "rq1-v6-jito-and-boundary-ci-20270101",
+        "version": "rq1-v6-jito-and-boundary-ci-20270102",
         "jito_exact_decomposition_1364": {
             "span_2_to_4_main": f"{m_le4['all_three_one_bundle']}/{m_le4['total']} ({100*m_le4['rate']:.2f}%)",
             "span_2_to_4_distinct_ctrl": f"{c_le4['all_three_one_bundle']}/{c_le4['total']} ({100*c_le4['rate']:.2f}%)",
@@ -135,6 +152,7 @@ def main() -> int:
             "boundary_vs_interior_ci95_per_100k": ta_ci,
             "boundary_vs_interior_p": ta_b.get("p"),
         },
+        "sampled_clusters_boundary_vs_interior_ci": sampled_boundary_cis,
     }
 
     out_p = EV / "v6-20270101/rq1_v6_jito_and_boundary_ci.json"

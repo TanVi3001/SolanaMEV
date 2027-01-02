@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Regenerate all main paper tables (Tables VI-XI) directly from named locked JSON artifacts.
+"""Regenerate all main paper tables (Tables 6-11) directly from named locked JSON artifacts.
 
 Addresses IEEE TDSC reproducibility review (Page 6): unlike verify_artifact.py (which verifies
 SHA-256 digests and file presence), this script parses the named locked JSON outputs and
-recomputes/prints every reported metric across Tables VI, VII, VIII, IX, X, and XI, checking
+recomputes/prints every reported metric across Tables 6, 7, 8, 9, 10, and 11, checking
 cross-table arithmetic consistency and optionally writing a Markdown verification report.
 
 Usage:
@@ -39,7 +39,7 @@ def reproduce_table_vi() -> list[str]:
     t2 = load_json("v3-20261228/hpc_v3_rq1_patch.json")
     bl = load_json("v3-20261228/blind_shortspan_40_results.json")
     p9 = load_json("v3-20261228/rq1_tier_a_p09_p10_v3.json")
-    lines = ["## Table VI — Strict-Rule 25-Draw Permutation Controls (12,546 Clusters + 39 Tier A)",
+    lines = ["## Table 6 — Strict-Rule 25-Draw Permutation Controls (12,546 Clusters + 39 Tier A)",
              "| Band | Obs. | Label ctrl | Order ctrl | Obs./max | Verdict |",
              "| :--- | ---: | ---: | ---: | ---: | :---: |"]
     for key, label in [
@@ -411,11 +411,18 @@ def reproduce_v6_audits() -> list[str]:
         f"log10 Fee={100*hp2['fee_only_5']['ties_as_misses']['W_hit1']:.1f}% / GBDT32={100*hp2['gbdt_32']['ties_as_misses']['W_hit1']:.1f}% / cl.ctx={100*hp2['gbdt_cl_ctx_40']['ties_as_misses']['W_hit1']:.1f}%."
     )
     lines.append(
-        f"- RQ4 v6 Paired 8.83M Top-0.01% ({b01['K_alerts']} alerts): GBDT32={b01['gbdt32_tp_windows']} win ({b01['gbdt32_distinct_pos_wallets']} wal) vs "
-        f"cl.ctx(40)={b01['gbdt_clctx40_tp_windows']} ({b01['gbdt_clctx40_distinct_pos_wallets']} wal), diff={b01['diff_tp_windows_clctx_minus_32']} {b01['diff_tp_windows_ci95_wallet_boot']}; "
+        f"- RQ4 v6 Paired 8.83M Top-0.01% ({b01['K_alerts']} alerts): GBDT32={b01['gbdt32_tp_windows']}/883 ({100*b01['gbdt32_tp_windows']/b01['K_alerts']:.1f}%, {b01['gbdt32_distinct_pos_wallets']} wal) vs "
+        f"cl.ctx(40)={b01['gbdt_clctx40_tp_windows']}/883 ({100*b01['gbdt_clctx40_tp_windows']/b01['K_alerts']:.1f}%, {b01['gbdt_clctx40_distinct_pos_wallets']} wal), diff={b01['diff_tp_windows_clctx_minus_32']} {b01['diff_tp_windows_ci95_wallet_boot']}; "
         f"Rolling cutoffs emerging W@1 (cl.ctx): 810={100*rc['cutoff_810']['models']['gbdt_cl_ctx_40']['unseen_emerging_only']['ties_as_misses']['W_hit1']:.1f}%, "
         f"849={100*rc['cutoff_849']['models']['gbdt_cl_ctx_40']['unseen_emerging_only']['ties_as_misses']['W_hit1']:.1f}%, "
         f"880={100*rc['cutoff_880']['models']['gbdt_cl_ctx_40']['unseen_emerging_only']['ties_as_misses']['W_hit1']:.1f}%."
+    )
+    j1b = load_json("v6-20270101/rq1_v6_jito_and_boundary_ci.json")["sampled_clusters_boundary_vs_interior_ci"]
+    lines.append(
+        f"- RQ1 v6.2 Sampled-cluster boundary-vs-interior 95% CIs (/10^5 swaps): "
+        f"early_2000={j1b['early_2000']['diff_mean_per_100k']:+.2f} {j1b['early_2000']['ci95_per_100k']} (p={j1b['early_2000']['p']:.4f}); "
+        f"exploratory_546={j1b['exploratory_546']['diff_mean_per_100k']:+.2f} {j1b['exploratory_546']['ci95_per_100k']}; "
+        f"confirmatory_2000={j1b['confirmatory_sample_2000']['diff_mean_per_100k']:+.2f} {j1b['confirmatory_sample_2000']['ci95_per_100k']}."
     )
     wb = load_json("v6-20270101/workstation_repro_bench_v6.json")
     lines.append(
@@ -464,11 +471,11 @@ def reproduce_v6_audits() -> list[str]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Regenerate SolMEV Tables VI-XI from named locked JSON artifacts.")
+    ap = argparse.ArgumentParser(description="Regenerate SolMEV Tables 6-11 from named locked JSON artifacts.")
     ap.add_argument("--out-md", type=pathlib.Path, default=None, help="Optional path to write Markdown report")
     args = ap.parse_args()
 
-    out = ["# SolMEV Reproduced Tables VI-XI (Direct from Named Locked JSON Inputs)", ""]
+    out = ["# SolMEV Reproduced Tables 6-11 (Direct from Named Locked JSON Inputs)", ""]
     out += reproduce_table_vi()
     out += reproduce_table_vii()
     out += reproduce_tables_viii_ix()

@@ -365,7 +365,7 @@ def plot_fig5() -> None:
         f"Full M2 controls: {sgn(f_m2)} pp/50 ms (Wald $p{{=}}{f_wp:.2f}$)"
     )
     box_b = (
-        f"Exog. CEX ($M_{{\\mathrm{{exo}}}}$): {sgn(p_exo)} pp / lag-1 {sgn(p_lag)} pp (Holm $p{{\\leq}}0.001$)\n"
+        f"Exog. CEX ($M_{{\\mathrm{{exo}}}}$): {sgn(p_exo)} pp / lag-1 {sgn(p_lag)} pp (Holm $p{{\\leq}}0.0013$)\n"
         f"Full M2 controls: {sgn(p_m2)} pp/50 ms (n.s., $p{{=}}{p_m2_p:.2f}$)"
     )
     alp_lbl = (
@@ -508,11 +508,16 @@ def plot_fig6() -> None:
             ci = r["attack_harm_reduction_pct_ci95"]
             return r[fail_field], ci[0], ci[0] - ci[1], ci[2] - ci[0]
 
+        from decimal import Decimal, ROUND_HALF_UP
+
+        def r1(v: float) -> str:
+            return str(Decimal(str(v)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
         def fmt_gain(rk: str) -> str:
             g, lo, hi = rules[rk]["common_baseline_r0_user_gain"]["total_filled_both_gain_sol_ci95"]
             sgn = "\u2212" if g < 0 else "+"
             ns = " n.s." if (lo <= 0 <= hi) else ""
-            return f"({sgn}{abs(g):.1f} SOL{ns})"
+            return f"({sgn}{r1(abs(g))} SOL{ns})"
 
         # 1. FM-AMM marginal-price curve (50, 200, 400 ms)
         fm_keys = ["R2_FMAMM_50ms", "R2_FMAMM_200ms", "R2_FMAMM_400ms"]
@@ -570,26 +575,26 @@ def plot_fig6() -> None:
 
         if sc_key == "B":
             callout(f"FM-AMM 400 ms\n100.0%\n{fmt_gain('R2_FMAMM_400ms')}", (fmx[2], fmy[2]), (12.88, 102.0), C_EMERALD, ha="left", bold=True)
-            callout(f"FM-AMM 50 ms ({fmy[0]:.1f}%)", (fmx[0], fmy[0]), (9.45, 84.5), C_EMERALD, ha="center")
+            callout(f"FM-AMM 50 ms ({r1(fmy[0])}%)", (fmx[0], fmy[0]), (9.45, 84.5), C_EMERALD, ha="center")
             callout(f"Avg+50% arb\n99.96%\n{fmt_gain('R2_Avg_400ms_arb50')}", (arb_x, arb_y), (8.92, 98.5), C_GOLD, ha="left", bold=True)
-            callout(f"R1 single\n({r1s_y:.1f}%)", (r1s_x, r1s_y), (12.35, 79.0), C_NAVY, ha="left", bold=True)
+            callout(f"R1 single\n({r1(r1s_y)}%)", (r1s_x, r1s_y), (12.35, 79.0), C_NAVY, ha="left", bold=True)
             callout("R4 $k{=}2$ single", (r42s_x, r42s_y), (8.85, 72.5), C_TEAL, ha="center")
-            callout(f"R4 $k{{=}}8$ single\n({r48s_y:.1f}%)", (r48s_x, r48s_y), (9.95, 58.0), C_CRIMSON, ha="right")
-            callout(f"R1 spam ({r1p_y:.1f}%)", (r1p_x, r1p_y), (13.30, 52.5), C_NAVY, ha="left", bold=True)
-            callout(f"R4 $k{{=}}8$ spam\n{r48p_y:.1f}%\n{fmt_gain('R4_k8_spam_shuf')}", (r48p_x, r48p_y), (13.25, 19.0), C_CRIMSON, ha="left", bold=True)
-            callout(f"Avg-FBA 400 ms\n({avy[2]:.1f}%, spam-inv.)", (avx[2], avy[2]), (10.55, 42.5), C_AMBER, ha="right", bold=True)
-            callout(f"Avg 50 ms ({avy[0]:.1f}%)", (avx[0], avy[0]), (8.55, 9.5), C_AMBER, ha="left", leader=False)
+            callout(f"R4 $k{{=}}8$ single\n({r1(r48s_y)}%)", (r48s_x, r48s_y), (9.95, 58.0), C_CRIMSON, ha="right")
+            callout(f"R1 spam ({r1(r1p_y)}%)", (r1p_x, r1p_y), (13.30, 52.5), C_NAVY, ha="left", bold=True)
+            callout(f"R4 $k{{=}}8$ spam\n{r1(r48p_y)}%\n{fmt_gain('R4_k8_spam_shuf')}", (r48p_x, r48p_y), (13.25, 19.0), C_CRIMSON, ha="left", bold=True)
+            callout(f"Avg-FBA 400 ms\n({r1(avy[2])}%, spam-inv.)", (avx[2], avy[2]), (10.55, 42.5), C_AMBER, ha="right", bold=True)
+            callout(f"Avg 50 ms ({r1(avy[0])}%)", (avx[0], avy[0]), (8.55, 9.5), C_AMBER, ha="left", leader=False)
         else:
             callout(f"FM-AMM 400 ms\n100.0% {fmt_gain('R2_FMAMM_400ms')}", (fmx[2], fmy[2]), (9.45, 103.5), C_EMERALD, ha="left", bold=True)
-            callout(f"FM-AMM 50 ms\n({fmy[0]:.1f}%)", (fmx[0], fmy[0]), (7.35, 81.0), C_EMERALD, ha="center")
+            callout(f"FM-AMM 50 ms\n({r1(fmy[0])}%)", (fmx[0], fmy[0]), (7.35, 81.0), C_EMERALD, ha="center")
             callout(f"Avg+50% arb\n99.96%\n{fmt_gain('R2_Avg_400ms_arb50')}", (arb_x, arb_y), (3.85, 87.5), C_GOLD, ha="left", bold=True)
-            callout(f"R1 single\n({r1s_y:.1f}%)", (r1s_x, r1s_y), (11.20, 81.5), C_NAVY, ha="left", bold=True)
+            callout(f"R1 single\n({r1(r1s_y)}%)", (r1s_x, r1s_y), (11.20, 81.5), C_NAVY, ha="left", bold=True)
             callout("R4 $k{=}2$ single", (r42s_x, r42s_y), (7.50, 68.0), C_TEAL, ha="right")
-            callout(f"R4 $k{{=}}8$ single\n({r48s_y:.1f}%)", (r48s_x, r48s_y), (9.50, 55.5), C_CRIMSON, ha="right")
-            callout(f"R1 spam\n({r1p_y:.1f}%)", (r1p_x, r1p_y), (16.15, 62.5), C_NAVY, ha="right", bold=True)
-            callout(f"R4 $k{{=}}8$ spam\n{r48p_y:.1f}%\n{fmt_gain('R4_k8_spam_shuf')}", (r48p_x, r48p_y), (14.05, 14.5), C_CRIMSON, ha="center", bold=True)
-            callout(f"Avg-FBA 400 ms\n({avy[2]:.1f}%)", (avx[2], avy[2]), (7.95, 42.5), C_AMBER, ha="right", bold=True)
-            callout(f"Avg 50 ms ({avy[0]:.1f}%)", (avx[0], avy[0]), (5.65, 8.0), C_AMBER, ha="left", leader=False)
+            callout(f"R4 $k{{=}}8$ single\n({r1(r48s_y)}%)", (r48s_x, r48s_y), (9.50, 55.5), C_CRIMSON, ha="right")
+            callout(f"R1 spam\n({r1(r1p_y)}%)", (r1p_x, r1p_y), (16.15, 62.5), C_NAVY, ha="right", bold=True)
+            callout(f"R4 $k{{=}}8$ spam\n{r1(r48p_y)}%\n{fmt_gain('R4_k8_spam_shuf')}", (r48p_x, r48p_y), (14.05, 14.5), C_CRIMSON, ha="center", bold=True)
+            callout(f"Avg-FBA 400 ms\n({r1(avy[2])}%)", (avx[2], avy[2]), (7.95, 42.5), C_AMBER, ha="right", bold=True)
+            callout(f"Avg 50 ms ({r1(avy[0])}%)", (avx[0], avy[0]), (5.65, 8.0), C_AMBER, ha="left", leader=False)
 
         ax.set_xlim(*x_lim)
         ax.set_ylim(3.0, 114.5)
@@ -604,7 +609,7 @@ def plot_fig6() -> None:
     ax1.set_ylabel("Victim-loss reduction vs. R0 (%) ↑ better", fontsize=8.0)
 
     handles = [
-        Line2D([0], [0], marker="^", color=C_EMERALD, lw=1.35, markersize=5.8, label="FM-AMM FBA [17] (50–400 ms)"),
+        Line2D([0], [0], marker="^", color=C_EMERALD, lw=1.35, markersize=5.8, label="FM-AMM FBA [18] (50–400 ms)"),
         Line2D([0], [0], marker="s", color=C_AMBER, lw=1.25, ls="--", markersize=4.8, label="Avg-price FBA (50–400 ms)"),
         Line2D([0], [0], marker="*", color="none", markerfacecolor="#D4AC0D", markeredgecolor="#5D4037", markersize=8.5, label="Avg-FBA 400 ms + 50% arb."),
         Line2D([0], [0], marker="o", color=C_NAVY, markerfacecolor=C_NAVY, lw=0, markersize=5.4, label="R1 random order"),
