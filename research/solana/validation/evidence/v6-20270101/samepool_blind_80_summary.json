@@ -1,0 +1,84 @@
+{
+  "version": "samepool-blind-80-v6-20270101",
+  "runtime_s": 596.2,
+  "seed": 20270101,
+  "key_sha256_precommit": "ae83b941b239fd309c4ea5ba398f9f56e843acc65cbbf57f67c62642535a67f0",
+  "arm_counts": {
+    "A2_early_samepool_ctrl": 20,
+    "B2_late_samepool_ctrl": 20,
+    "B1_late_strict": 20,
+    "A1_early_strict": 20
+  },
+  "stratum_counts": {
+    "early_ctrl_tight": 12,
+    "late_bam1_ctrl_tight": 1,
+    "late_bam0_wide_span3p": 5,
+    "early_tight_span2": 12,
+    "late_bam0_tight_span2": 5,
+    "late_bam0_ctrl_tight": 5,
+    "late_bam1_wide_span3p": 9,
+    "early_wide_span3p": 8,
+    "late_bam0_ctrl_wide": 5,
+    "early_ctrl_wide": 8,
+    "late_bam1_tight_span2": 1,
+    "late_bam1_ctrl_wide": 9
+  },
+  "population_stats": {
+    "early_total_strict": 1364,
+    "early_tight_span2": 1185,
+    "early_wide_span3p": 179,
+    "early_venues": {
+      "AMM v4": 634,
+      "CPMM": 83,
+      "DLMM / lb_clmm": 1,
+      "PumpSwap AMM": 542,
+      "CLMM": 6,
+      "unknown": 1,
+      "LaunchLab": 20,
+      "DAMM v2 / cp_amm": 77
+    },
+    "late_total_strict": 756,
+    "late_known_trillium_bam": 749,
+    "late_bam1_tight_span2": 1,
+    "late_bam1_wide_span3p": 265,
+    "late_bam0_tight_span2": 33,
+    "late_bam0_wide_span3p": 450,
+    "late_venues": {
+      "DAMM v2 / cp_amm": 118,
+      "PumpSwap AMM": 616,
+      "Dynamic Bonding Curve (DBC)": 4,
+      "AMM v4": 3,
+      "Bonding curve program": 5,
+      "LaunchLab": 3
+    },
+    "early_ctrl_t1_pool": 13999,
+    "early_ctrl_t2_pool": 23990,
+    "late_ctrl_t1_pool": 37519,
+    "late_ctrl_t2_pool": 60000
+  },
+  "control_subtypes": {
+    "early_A2": {
+      "rt_partial_or_unprofitable": 15,
+      "rt_multileg_arb": 2,
+      "rt_opposite_mid": 2,
+      "rt_same_slot_distant": 1
+    },
+    "late_B2": {
+      "same_pool_opp_dir_diff_wallet": 1,
+      "rt_opposite_mid": 4,
+      "rt_partial_or_unprofitable": 12,
+      "rt_multileg_arb": 3
+    }
+  },
+  "match_quality": {
+    "A2_exact_venue": 20,
+    "A2_exact_span_bin": 20,
+    "A2_exact_act_bin": 19,
+    "A2_tier1_same_wallet_rt": 20,
+    "B2_exact_bam": 20,
+    "B2_exact_venue": 20,
+    "B2_exact_span_bin": 20,
+    "B2_exact_act_bin": 20,
+    "B2_tier1_same_wallet_rt": 19
+  }
+}

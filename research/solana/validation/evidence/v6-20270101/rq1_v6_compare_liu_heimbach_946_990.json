@@ -1,0 +1,298 @@
+{
+  "version": "rq1-v6-compare-liu-heimbach-946-990-20270102",
+  "runtime_s": 679.6,
+  "overlap_epochs": [
+    946,
+    990
+  ],
+  "clusters_scanned": 3284,
+  "interior_swaps": 17438835,
+  "slot_sampling_fraction": 0.008109,
+  "cluster_scaled_n_min": {
+    "liu_nmin_scaled": 2,
+    "heim_nmin_scaled": 2
+  },
+  "detector_totals": {
+    "solmev_strict_main": 190,
+    "solmev_other_tiers": {
+      "span_5_8": 49848,
+      "span_2_4": 19995,
+      "same_slot_distant": 475,
+      "span_1": 1695
+    },
+    "liu_p1_shape": {
+      "total": 299003,
+      "in_block": 3471,
+      "cross_block": 295532,
+      "signer_changing_shared_payer": 123,
+      "multi_split": 3051,
+      "profitable_gross_pct": 47.22,
+      "unique_entities": 33870
+    },
+    "liu_p2_cluster_scaled": {
+      "entities": 255,
+      "total": 2198,
+      "in_block": 232,
+      "cross_block": 1966,
+      "signer_changing_shared_payer": 0,
+      "multi_split": 6
+    },
+    "liu_n_min_sensitivity": {
+      "n_min_1": {
+        "entities": 1700,
+        "cases": 3643,
+        "in_block": 279
+      },
+      "n_min_2": {
+        "entities": 255,
+        "cases": 2198,
+        "in_block": 232
+      },
+      "n_min_3": {
+        "entities": 154,
+        "cases": 1996,
+        "in_block": 221
+      },
+      "n_min_5": {
+        "entities": 88,
+        "cases": 1780,
+        "in_block": 215
+      },
+      "n_min_10": {
+        "entities": 43,
+        "cases": 1484,
+        "in_block": 192
+      },
+      "n_min_100": {
+        "entities": 2,
+        "cases": 309,
+        "in_block": 50
+      }
+    },
+    "heimbach_h1_structural": {
+      "total": 124510,
+      "T_tight": 14,
+      "W_within_block_wide": 951,
+      "C_cross_block_wide": 123545,
+      "T_W_C_pct": [
+        0.01,
+        0.76,
+        99.22
+      ],
+      "signer_changing_shared_payer": 15,
+      "unique_entities": 18923
+    },
+    "heimbach_h3_cluster_scaled": {
+      "entities": 628,
+      "total": 13043,
+      "T_tight": 13,
+      "W_within_block_wide": 520,
+      "C_cross_block_wide": 12510,
+      "T_W_C_pct": [
+        0.1,
+        3.99,
+        95.91
+      ]
+    },
+    "heimbach_n_min_sensitivity": {
+      "n_min_1": {
+        "entities": 2446,
+        "cases": 14861,
+        "T": 13,
+        "W": 530,
+        "C": 14318
+      },
+      "n_min_2": {
+        "entities": 628,
+        "cases": 13043,
+        "T": 13,
+        "W": 520,
+        "C": 12510
+      },
+      "n_min_5": {
+        "entities": 362,
+        "cases": 12333,
+        "T": 11,
+        "W": 509,
+        "C": 11813
+      },
+      "n_min_10": {
+        "entities": 245,
+        "cases": 11597,
+        "T": 11,
+        "W": 463,
+        "C": 11123
+      },
+      "n_min_100": {
+        "entities": 11,
+        "cases": 1467,
+        "T": 0,
+        "W": 89,
+        "C": 1378
+      }
+    }
+  },
+  "victim_level_agreement": {
+    "solmev_vs_liu_p1": {
+      "n_a": 750,
+      "n_b": 1377217,
+      "intersection": 750,
+      "jaccard": 0.0005,
+      "a_in_b_pct": 100.0,
+      "b_in_a_pct": 0.05
+    },
+    "solmev_vs_liu_p2_scaled": {
+      "n_a": 750,
+      "n_b": 21135,
+      "intersection": 407,
+      "jaccard": 0.0189,
+      "a_in_b_pct": 54.27,
+      "b_in_a_pct": 1.93
+    },
+    "solmev_vs_heim_h1": {
+      "n_a": 750,
+      "n_b": 344684,
+      "intersection": 644,
+      "jaccard": 0.0019,
+      "a_in_b_pct": 85.87,
+      "b_in_a_pct": 0.19
+    },
+    "solmev_vs_heim_h3_scaled": {
+      "n_a": 750,
+      "n_b": 54751,
+      "intersection": 586,
+      "jaccard": 0.0107,
+      "a_in_b_pct": 78.13,
+      "b_in_a_pct": 1.07
+    },
+    "liu_p2_vs_heim_h3_scaled": {
+      "n_a": 21135,
+      "n_b": 54751,
+      "intersection": 9963,
+      "jaccard": 0.1511,
+      "a_in_b_pct": 47.14,
+      "b_in_a_pct": 18.2
+    },
+    "all_three_intersection": 377
+  },
+  "loss_decomposition": {
+    "liu_p2_missed_by_solmev": {
+      "1_cross_slot_span_gt_0": 1921,
+      "matched_solmev": 128,
+      "4_adjacency_rule_gap_gt_5": 136,
+      "5_ratio_outside_0.95_1.00": 8,
+      "6_non_positive_net_profit_after_fees": 4,
+      "3_decoding_multileg_nlegs_gt_1": 1
+    },
+    "heim_h3_missed_by_solmev": {
+      "1_cross_slot_span_gt_0": 12384,
+      "4_adjacency_rule_gap_gt_5": 349,
+      "matched_solmev": 305,
+      "6_non_positive_net_profit_after_fees": 4,
+      "3_decoding_multileg_nlegs_gt_1": 1
+    },
+    "solmev_missed_by_liu_p2": {
+      "matched_liu_p2": 103,
+      "filtered_by_win_rate_lt_0.85": 65,
+      "filtered_by_n_min_scaled": 3,
+      "filtered_by_median_fg_gt_75": 19
+    },
+    "solmev_missed_by_heim_h3": {
+      "matched_heim_h3": 154,
+      "filtered_by_n_min_scaled": 2,
+      "missed_h1_ratio_0.95_to_0.99": 14,
+      "missed_h1_dust_lt_0.01_SOL": 4,
+      "filtered_by_density_lt_0.25": 13,
+      "filtered_by_profit_rate_lt_0.60": 3
+    },
+    "unmodeled_decoding_scope_note": "Swap parquets cover SPL-vault AMMs (PumpSwap, Raydium v4/CPMM/CLMM, Meteora DAMM v2/DLMM, LaunchLab, DBC). Native-SOL Pump.fun bonding curves, Lifinity/SolFi oracle pools, and standalone non-swap SPL token bridge transfers (Liu HS3-iii / Heimbach evasive transfer) lie outside swap-parquet decoding scope."
+  },
+  "within_slot_order_permutation_25draws": {
+    "solmev_strict_inslot": {
+      "obs": 190,
+      "perm_mean": 60.72,
+      "perm_sd": 7.21,
+      "perm_ci95": [
+        47.6,
+        75.2
+      ],
+      "obs_over_perm": 3.129,
+      "passes_5x_gate": false
+    },
+    "liu_p1_shape_inslot": {
+      "obs": 3471,
+      "perm_mean": 5446.96,
+      "perm_sd": 43.46,
+      "perm_ci95": [
+        5375.8,
+        5524.8
+      ],
+      "obs_over_perm": 0.637,
+      "passes_5x_gate": false
+    },
+    "liu_p2_scaled_inslot": {
+      "obs": 232,
+      "perm_mean": 122.32,
+      "perm_sd": 7.18,
+      "perm_ci95": [
+        107.8,
+        134.6
+      ],
+      "obs_over_perm": 1.897,
+      "passes_5x_gate": false
+    },
+    "heim_h1_tight_T": {
+      "obs": 14,
+      "perm_mean": 2.32,
+      "perm_sd": 1.46,
+      "perm_ci95": [
+        0.0,
+        4.8
+      ],
+      "obs_over_perm": 6.034,
+      "passes_5x_gate": true
+    },
+    "heim_h1_wide_W": {
+      "obs": 951,
+      "perm_mean": 780.76,
+      "perm_sd": 25.49,
+      "perm_ci95": [
+        722.6,
+        810.0
+      ],
+      "obs_over_perm": 1.218,
+      "passes_5x_gate": false
+    },
+    "heim_h1_inslot_TW": {
+      "obs": 965,
+      "perm_mean": 783.08,
+      "perm_sd": 25.58,
+      "perm_ci95": [
+        725.2,
+        813.4
+      ],
+      "obs_over_perm": 1.232,
+      "passes_5x_gate": false
+    },
+    "heim_h3_scaled_inslot": {
+      "obs": 533,
+      "perm_mean": 171.96,
+      "perm_sd": 11.19,
+      "perm_ci95": [
+        151.8,
+        188.4
+      ],
+      "obs_over_perm": 3.1,
+      "passes_5x_gate": false
+    }
+  },
+  "blinded_disagreement_export": {
+    "n_total": 30,
+    "arms": {
+      "solmev_not_both_comparators": 10,
+      "heimbach_h3_not_solmev": 10,
+      "liu_p2_not_solmev": 10
+    },
+    "key_sha256_precommit": "e79817ffa56b3dd807b8a87d3c8d352b4e4b904b0015fc61118f45b88f69bc41"
+  }
+}

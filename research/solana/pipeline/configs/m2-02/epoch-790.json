@@ -1,0 +1,24 @@
+{
+  "car_cid": "bafyreig5y4xuvbi5x6rmtydiovio6m64alqjgr4wovf3btjql5q6gwgr2q",
+  "car_sha256": "03d18dc20633512e9a8a5ef284c0fc304cd391a37d2ac252baceeb614e98b343",
+  "car_size_bytes": 867044279404,
+  "end_slot_exclusive": 341712000,
+  "epoch": 790,
+  "faithful_cli": {
+    "sha256": "d2e2a4b59a88f48c486b5961a4f3e82f111fe008a647344e109a6746d5d81c01",
+    "url": "https://github.com/rpcpool/yellowstone-faithful/releases/download/v0.7.34/faithful-cli_linux_amd64",
+    "version": "v0.7.34"
+  },
+  "fetch_workers": 8,
+  "max_cache_megabytes": 512,
+  "max_supported_transaction_version": 0,
+  "network": "mainnet",
+  "retry_attempts": 4,
+  "retry_base_seconds": 1.5,
+  "rpc_host": "127.0.0.1",
+  "rpc_request_timeout_seconds": 120,
+  "rpc_start_timeout_seconds": 180,
+  "schema_version": "1.0.0",
+  "source_base_url": "https://files.old-faithful.net/790",
+  "start_slot": 341280000
+}

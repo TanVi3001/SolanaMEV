@@ -1,0 +1,409 @@
+{
+  "version": "m6-replay-v6-outofsample-policy-20270101",
+  "scenario": "B",
+  "train_n": 632,
+  "test_n": 633,
+  "train_epochs": [
+    741,
+    770
+  ],
+  "test_epochs": [
+    770,
+    915
+  ],
+  "test_r0_adaptive_harm_sol": 78.59,
+  "test_r0_adaptive_profit_sol": 59.05,
+  "runtime_s": 20.0,
+  "rules": {
+    "R1": {
+      "train_best_global_policy": {
+        "alpha": 0.75,
+        "copies": [
+          32,
+          32
+        ]
+      },
+      "train_obs_stratum_policies": {
+        "r0_i0": {
+          "alpha": 1.0,
+          "copies": [
+            32,
+            32
+          ]
+        },
+        "r0_i1": {
+          "alpha": 1.0,
+          "copies": [
+            32,
+            32
+          ]
+        },
+        "r0_i2": {
+          "alpha": 0.25,
+          "copies": [
+            16,
+            16
+          ]
+        },
+        "r1_i0": {
+          "alpha": 1.0,
+          "copies": [
+            32,
+            32
+          ]
+        },
+        "r1_i1": {
+          "alpha": 1.0,
+          "copies": [
+            32,
+            32
+          ]
+        },
+        "r1_i2": {
+          "alpha": 0.5,
+          "copies": [
+            32,
+            32
+          ]
+        },
+        "r2_i0": {
+          "alpha": 1.0,
+          "copies": [
+            32,
+            32
+          ]
+        },
+        "r2_i1": {
+          "alpha": 1.0,
+          "copies": [
+            32,
+            32
+          ]
+        },
+        "r2_i2": {
+          "alpha": 0.75,
+          "copies": [
+            32,
+            32
+          ]
+        }
+      },
+      "regimes_on_633_test": {
+        "I_full_oracle_case": {
+          "victim_loss_sol": 50.14,
+          "victim_red_pct": 36.2,
+          "victim_red_ci95": [
+            29.32,
+            45.67
+          ],
+          "attacker_profit_sol": 48.11,
+          "attacker_profit_ci95": [
+            22.43,
+            80.99
+          ]
+        },
+        "I_past_obs_stratum": {
+          "victim_loss_sol": 37.3,
+          "victim_red_pct": 52.53,
+          "victim_red_ci95": [
+            47.14,
+            61.0
+          ],
+          "attacker_profit_sol": 22.81,
+          "attacker_profit_ci95": [
+            8.64,
+            40.26
+          ]
+        },
+        "I_past_global": {
+          "victim_loss_sol": 40.58,
+          "victim_red_pct": 48.36,
+          "victim_red_ci95": [
+            42.41,
+            58.04
+          ],
+          "attacker_profit_sol": 26.23,
+          "attacker_profit_ci95": [
+            9.9,
+            45.71
+          ]
+        },
+        "I_static_single": {
+          "victim_loss_sol": 26.8,
+          "victim_red_pct": 65.9,
+          "victim_red_ci95": [
+            62.71,
+            71.63
+          ],
+          "attacker_profit_sol": -1.68,
+          "attacker_profit_ci95": [
+            -8.15,
+            4.75
+          ]
+        }
+      },
+      "value_of_case_specific_info_sol": {
+        "full_minus_past_obs": 25.3,
+        "full_minus_past_global": 21.88,
+        "past_obs_retained_share_pct": 47.4,
+        "past_global_retained_share_pct": 54.5
+      }
+    },
+    "R4": {
+      "train_best_global_policy": {
+        "alpha": 0.75,
+        "copies": [
+          8,
+          8
+        ]
+      },
+      "train_obs_stratum_policies": {
+        "r0_i0": {
+          "alpha": 1.0,
+          "copies": [
+            2,
+            2
+          ]
+        },
+        "r0_i1": {
+          "alpha": 1.0,
+          "copies": [
+            8,
+            8
+          ]
+        },
+        "r0_i2": {
+          "alpha": 0.25,
+          "copies": [
+            4,
+            4
+          ]
+        },
+        "r1_i0": {
+          "alpha": 1.0,
+          "copies": [
+            2,
+            2
+          ]
+        },
+        "r1_i1": {
+          "alpha": 1.0,
+          "copies": [
+            8,
+            8
+          ]
+        },
+        "r1_i2": {
+          "alpha": 0.5,
+          "copies": [
+            8,
+            8
+          ]
+        },
+        "r2_i0": {
+          "alpha": 1.0,
+          "copies": [
+            4,
+            4
+          ]
+        },
+        "r2_i1": {
+          "alpha": 1.0,
+          "copies": [
+            8,
+            8
+          ]
+        },
+        "r2_i2": {
+          "alpha": 0.75,
+          "copies": [
+            8,
+            8
+          ]
+        }
+      },
+      "regimes_on_633_test": {
+        "I_full_oracle_case": {
+          "victim_loss_sol": 51.73,
+          "victim_red_pct": 34.18,
+          "victim_red_ci95": [
+            27.51,
+            44.22
+          ],
+          "attacker_profit_sol": 50.4,
+          "attacker_profit_ci95": [
+            22.72,
+            85.11
+          ]
+        },
+        "I_past_obs_stratum": {
+          "victim_loss_sol": 37.93,
+          "victim_red_pct": 51.74,
+          "victim_red_ci95": [
+            46.27,
+            60.16
+          ],
+          "attacker_profit_sol": 23.37,
+          "attacker_profit_ci95": [
+            8.98,
+            41.26
+          ]
+        },
+        "I_past_global": {
+          "victim_loss_sol": 40.9,
+          "victim_red_pct": 47.96,
+          "victim_red_ci95": [
+            41.92,
+            57.91
+          ],
+          "attacker_profit_sol": 26.25,
+          "attacker_profit_ci95": [
+            10.14,
+            45.32
+          ]
+        },
+        "I_static_single": {
+          "victim_loss_sol": 26.99,
+          "victim_red_pct": 65.66,
+          "victim_red_ci95": [
+            62.16,
+            71.46
+          ],
+          "attacker_profit_sol": -2.97,
+          "attacker_profit_ci95": [
+            -10.81,
+            4.66
+          ]
+        }
+      },
+      "value_of_case_specific_info_sol": {
+        "full_minus_past_obs": 27.03,
+        "full_minus_past_global": 24.15,
+        "past_obs_retained_share_pct": 46.4,
+        "past_global_retained_share_pct": 52.1
+      }
+    },
+    "R2_Avg": {
+      "train_best_global_alpha": 0.5,
+      "regimes_on_633_test": {
+        "I_full_oracle_case": {
+          "victim_loss_sol": 45.56,
+          "victim_red_pct": 42.02,
+          "victim_red_ci95": [
+            34.56,
+            52.34
+          ],
+          "attacker_profit_sol": 44.22,
+          "attacker_profit_ci95": [
+            19.68,
+            74.81
+          ]
+        },
+        "I_past_obs_stratum": {
+          "victim_loss_sol": 27.57,
+          "victim_red_pct": 64.92,
+          "victim_red_ci95": [
+            60.26,
+            70.6
+          ],
+          "attacker_profit_sol": 4.07,
+          "attacker_profit_ci95": [
+            -4.23,
+            14.61
+          ]
+        },
+        "I_past_global": {
+          "victim_loss_sol": 18.29,
+          "victim_red_pct": 76.73,
+          "victim_red_ci95": [
+            73.52,
+            80.46
+          ],
+          "attacker_profit_sol": 11.34,
+          "attacker_profit_ci95": [
+            3.19,
+            21.22
+          ]
+        },
+        "I_static_a1": {
+          "victim_loss_sol": 33.04,
+          "victim_red_pct": 57.95,
+          "victim_red_ci95": [
+            53.86,
+            63.76
+          ],
+          "attacker_profit_sol": 12.15,
+          "attacker_profit_ci95": [
+            2.04,
+            24.42
+          ]
+        }
+      },
+      "value_of_case_specific_info_sol": {
+        "full_minus_past_obs": 40.15,
+        "full_minus_past_global": 32.88
+      }
+    },
+    "R2_FMAMM": {
+      "train_best_global_alpha": 0.0,
+      "regimes_on_633_test": {
+        "I_full_oracle_case": {
+          "victim_loss_sol": 0.0,
+          "victim_red_pct": 100.0,
+          "victim_red_ci95": [
+            100.0,
+            100.0
+          ],
+          "attacker_profit_sol": 0.0,
+          "attacker_profit_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "I_past_obs_stratum": {
+          "victim_loss_sol": 0.0,
+          "victim_red_pct": 100.0,
+          "victim_red_ci95": [
+            100.0,
+            100.0
+          ],
+          "attacker_profit_sol": 0.0,
+          "attacker_profit_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "I_past_global": {
+          "victim_loss_sol": 0.0,
+          "victim_red_pct": 100.0,
+          "victim_red_ci95": [
+            100.0,
+            100.0
+          ],
+          "attacker_profit_sol": 0.0,
+          "attacker_profit_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "I_static_a1": {
+          "victim_loss_sol": 30.71,
+          "victim_red_pct": 60.92,
+          "victim_red_ci95": [
+            48.19,
+            71.38
+          ],
+          "attacker_profit_sol": -836.53,
+          "attacker_profit_ci95": [
+            -1383.6,
+            -379.96
+          ]
+        }
+      },
+      "value_of_case_specific_info_sol": {
+        "full_minus_past_obs": 0.0,
+        "full_minus_past_global": 0.0
+      }
+    }
+  }
+}

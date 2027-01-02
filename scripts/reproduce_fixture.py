@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end de-identified fixture runner (derives RQ1, RQ2, and RQ3 rows directly from observations).
+"""End-to-end de-identified fixture runner (derives RQ1, RQ2, RQ3, and RQ4 rows directly from observations).
 
 Run in < 5 seconds on any CPU workstation with zero RPC or raw-archive access:
     python3 scripts/reproduce_fixture.py
@@ -93,11 +93,53 @@ def demo_rq3_replay() -> None:
     print(f"  R4 MCP k=8 (1+1 copies) shuf harm   = {r4_shuf_loss:.4f} SOL | det harm = {r4_det_loss:.4f} SOL\n")
 
 
+def demo_rq4_ranking_tie_check() -> None:
+    """Verify RQ4 strict ties-as-misses vs. fractional-tie hit@1 and wallet- vs. set-averaged chance."""
+    data = json.loads((FIX / "rq4_mini_sets_deid.json").read_text(encoding="utf-8"))
+    sets = data["sets"]
+
+    def score_key(key: str) -> dict:
+        w_strict: dict[str, list[float]] = {}
+        w_frac: dict[str, list[float]] = {}
+        w_ch: dict[str, list[float]] = {}
+        s_strict, s_frac, s_ch = [], [], []
+        for row in sets:
+            sc = row[key]
+            pos = sc[0]
+            gt = sum(1 for v in sc[1:] if v > pos)
+            eq = sum(1 for v in sc if v == pos)
+            h_strict = 1.0 if (gt == 0 and eq == 1) else 0.0
+            h_frac = (1.0 / eq) if gt == 0 else 0.0
+            ch = 1.0 / len(sc)
+            w = row["wallet"]
+            w_strict.setdefault(w, []).append(h_strict)
+            w_frac.setdefault(w, []).append(h_frac)
+            w_ch.setdefault(w, []).append(ch)
+            s_strict.append(h_strict)
+            s_frac.append(h_frac)
+            s_ch.append(ch)
+        return {
+            "w_strict": sum(sum(v) / len(v) for v in w_strict.values()) / len(w_strict),
+            "w_frac": sum(sum(v) / len(v) for v in w_frac.values()) / len(w_frac),
+            "s_strict": sum(s_strict) / len(s_strict),
+            "w_chance": sum(sum(v) / len(v) for v in w_ch.values()) / len(w_ch),
+            "s_chance": sum(s_ch) / len(s_ch),
+        }
+
+    m = score_key("scores_model")
+    f = score_key("scores_fee_only")
+    print(f"[RQ4] De-identified 12-set (5-wallet) ranking tie-convention fixture:")
+    print(f"  Chance baseline: wallet-macro = {m['w_chance']*100:.2f}% | set-averaged = {m['s_chance']*100:.2f}%")
+    print(f"  Model          : W-hit@1 strict = {m['w_strict']*100:.2f}% | frac = {m['w_frac']*100:.2f}% | S-hit@1 strict = {m['s_strict']*100:.2f}%")
+    print(f"  Fee-only       : W-hit@1 strict = {f['w_strict']*100:.2f}% | frac = {f['w_frac']*100:.2f}% (shows tie collapse under strict rule)\n")
+
+
 def main() -> int:
     print("=== SolMEV De-Identified End-to-End Mini Fixture Verification ===\n")
     demo_rq1_lemma1_edge_case()
     demo_rq2_fe_poisson()
     demo_rq3_replay()
+    demo_rq4_ranking_tie_check()
     print("FIXTURE CHECK PASSED.")
     return 0
 

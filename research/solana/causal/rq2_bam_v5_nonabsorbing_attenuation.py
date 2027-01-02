@@ -427,16 +427,21 @@ def main() -> int:
 
     # 1. Noise-attenuation debiased bounds using exact confirmatory RQ1 order-control noise share
     rq1_full = json.loads((EV / "hpc-v2.1-20261227/hpc1_rq1_controls_full.json").read_text(encoding="utf-8"))
+    if "groups" not in rq1_full or not isinstance(rq1_full["groups"], dict):
+        raise ValueError("Schema mismatch in hpc1_rq1_controls_full.json: missing top-level 'groups' dict")
+    expected_conf_keys = ("confirm_940-963", "confirm_964-999", "confirm_1000-1039", "confirm_1040-1084")
     conf_obs = 0.0
     conf_ord = 0.0
-    for k, v in rq1_full.get("bands", rq1_full).items():
-        if isinstance(v, dict) and k.startswith("conf"):
-            conf_obs += float(v.get("obs", 0))
-            conf_ord += float(v.get("order_mean", v.get("order", 0)))
-    # Fallback verify from exact known totals if keys differ
-    if conf_obs == 0:
-        conf_obs = 756.0
-        conf_ord = 28.0 + 40.5 + 87.5 + 65.2
+    for k in expected_conf_keys:
+        if k not in rq1_full["groups"]:
+            raise ValueError(f"Schema mismatch in hpc1_rq1_controls_full.json: missing group '{k}'")
+        v = rq1_full["groups"][k]
+        if "observed_main" not in v or "v2_order_within_slot" not in v or "mean" not in v["v2_order_within_slot"]:
+            raise ValueError(f"Schema mismatch in hpc1_rq1_controls_full.json group '{k}': missing observed_main/v2_order_within_slot.mean")
+        conf_obs += float(v["observed_main"])
+        conf_ord += float(v["v2_order_within_slot"]["mean"])
+    if conf_obs <= 0:
+        raise ValueError(f"Invalid confirmatory observed_main total: {conf_obs}")
     noise_frac = conf_ord / conf_obs
     rho_order = 1.0 - noise_frac
 

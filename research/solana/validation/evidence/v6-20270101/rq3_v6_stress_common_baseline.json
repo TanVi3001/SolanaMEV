@@ -1,0 +1,1143 @@
+{
+  "version": "m6-replay-v6-stress-common-baseline-20270101",
+  "scenario": "B",
+  "n_cases": 1265,
+  "r0_adaptive_harm_sol": 173.02,
+  "runtime_s": 71.8,
+  "rules": {
+    "R0_adaptive": {
+      "incremental_attack_harm_sol": 173.0248,
+      "attack_harm_reduction_pct_ci95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "common_sample_attack_harm_reduction_pct": 0.0,
+      "attacker_profit_sol": 128.81,
+      "ord_fail_all_pct": 1.37,
+      "ord_fail_explicit_limit_pct": 1.37,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 0.0,
+        "ordinary_filled_both_gain_sol": 0.0,
+        "total_filled_both_gain_sol_ci95": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1444.0,
+        "r0_only_lost_fills": 0.0,
+        "rule_only_newly_filled": 0.0,
+        "neither_exec": 63.0,
+        "lost_fill_vol_sol": 0.0,
+        "newly_filled_vol_sol": 0.0
+      },
+      "net_lost_fill_volume_all_users_sol": 0.0,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 0.0,
+        "c_miss_0.5pct": 0.0,
+        "c_miss_1.0pct": 0.0,
+        "c_miss_2.0pct": 0.0,
+        "c_miss_5.0pct": 0.0
+      }
+    },
+    "Jitter_FMAMM_50ms_gauss_25ms": {
+      "incremental_attack_harm_sol": 12.7184,
+      "attack_harm_reduction_pct_ci95": [
+        92.65,
+        91.05,
+        94.18
+      ],
+      "common_sample_attack_harm_reduction_pct": 92.31,
+      "attacker_profit_sol": 11.58,
+      "ord_fail_all_pct": 11.34,
+      "ord_fail_explicit_limit_pct": 11.34,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 125.27,
+        "ordinary_filled_both_gain_sol": -48.45,
+        "total_filled_both_gain_sol_ci95": [
+          76.83,
+          33.44,
+          140.49
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          111.86,
+          56.46,
+          192.36
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1264.9,
+        "r0_only_lost_fills": 179.1,
+        "rule_only_newly_filled": 29.5,
+        "neither_exec": 33.5,
+        "lost_fill_vol_sol": 570.55,
+        "newly_filled_vol_sol": 25.73
+      },
+      "net_lost_fill_volume_all_users_sol": 1390.06,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 76.83,
+        "c_miss_0.5pct": 69.88,
+        "c_miss_1.0pct": 62.92,
+        "c_miss_2.0pct": 49.02,
+        "c_miss_5.0pct": 7.32
+      }
+    },
+    "Jitter_Avg_50ms_gauss_25ms": {
+      "incremental_attack_harm_sol": 142.4132,
+      "attack_harm_reduction_pct_ci95": [
+        17.69,
+        14.29,
+        21.71
+      ],
+      "common_sample_attack_harm_reduction_pct": 16.46,
+      "attacker_profit_sol": 128.27,
+      "ord_fail_all_pct": 9.06,
+      "ord_fail_explicit_limit_pct": 9.06,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 27.44,
+        "ordinary_filled_both_gain_sol": -10.51,
+        "total_filled_both_gain_sol_ci95": [
+          16.92,
+          2.23,
+          36.43
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          20.1,
+          5.35,
+          40.71
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1391.1,
+        "r0_only_lost_fills": 52.9,
+        "rule_only_newly_filled": 31.1,
+        "neither_exec": 31.9,
+        "lost_fill_vol_sol": 89.94,
+        "newly_filled_vol_sol": 36.01
+      },
+      "net_lost_fill_volume_all_users_sol": 524.54,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 16.92,
+        "c_miss_0.5pct": 14.3,
+        "c_miss_1.0pct": 11.68,
+        "c_miss_2.0pct": 6.43,
+        "c_miss_5.0pct": -9.3
+      }
+    },
+    "Jitter_FMAMM_200ms_gauss_25ms": {
+      "incremental_attack_harm_sol": 9.6567,
+      "attack_harm_reduction_pct_ci95": [
+        94.42,
+        92.69,
+        96.28
+      ],
+      "common_sample_attack_harm_reduction_pct": 94.05,
+      "attacker_profit_sol": 11.46,
+      "ord_fail_all_pct": 11.27,
+      "ord_fail_explicit_limit_pct": 11.27,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 129.15,
+        "ordinary_filled_both_gain_sol": -24.31,
+        "total_filled_both_gain_sol_ci95": [
+          104.85,
+          58.78,
+          166.76
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          139.06,
+          80.98,
+          217.14
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1257.3,
+        "r0_only_lost_fills": 186.7,
+        "rule_only_newly_filled": 28.2,
+        "neither_exec": 34.8,
+        "lost_fill_vol_sol": 591.78,
+        "newly_filled_vol_sol": 24.35
+      },
+      "net_lost_fill_volume_all_users_sol": 1293.1,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 104.85,
+        "c_miss_0.5pct": 98.38,
+        "c_miss_1.0pct": 91.92,
+        "c_miss_2.0pct": 78.98,
+        "c_miss_5.0pct": 40.19
+      }
+    },
+    "Jitter_Avg_200ms_gauss_25ms": {
+      "incremental_attack_harm_sol": 126.3391,
+      "attack_harm_reduction_pct_ci95": [
+        26.98,
+        22.55,
+        31.82
+      ],
+      "common_sample_attack_harm_reduction_pct": 25.72,
+      "attacker_profit_sol": 125.36,
+      "ord_fail_all_pct": 11.15,
+      "ord_fail_explicit_limit_pct": 11.15,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 42.93,
+        "ordinary_filled_both_gain_sol": -20.23,
+        "total_filled_both_gain_sol_ci95": [
+          22.7,
+          6.99,
+          40.59
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          26.46,
+          9.73,
+          43.22
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1381.3,
+        "r0_only_lost_fills": 62.7,
+        "rule_only_newly_filled": 21.0,
+        "neither_exec": 42.0,
+        "lost_fill_vol_sol": 105.63,
+        "newly_filled_vol_sol": 17.79
+      },
+      "net_lost_fill_volume_all_users_sol": 601.62,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 22.7,
+        "c_miss_0.5pct": 19.69,
+        "c_miss_1.0pct": 16.68,
+        "c_miss_2.0pct": 10.67,
+        "c_miss_5.0pct": -7.38
+      }
+    },
+    "Jitter_FMAMM_50ms_gauss_50ms": {
+      "incremental_attack_harm_sol": 12.7039,
+      "attack_harm_reduction_pct_ci95": [
+        92.66,
+        91.06,
+        94.09
+      ],
+      "common_sample_attack_harm_reduction_pct": 92.31,
+      "attacker_profit_sol": 11.91,
+      "ord_fail_all_pct": 11.69,
+      "ord_fail_explicit_limit_pct": 11.69,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 125.26,
+        "ordinary_filled_both_gain_sol": -61.5,
+        "total_filled_both_gain_sol_ci95": [
+          63.76,
+          16.4,
+          127.33
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          98.82,
+          40.85,
+          181.58
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1262.5,
+        "r0_only_lost_fills": 181.5,
+        "rule_only_newly_filled": 29.5,
+        "neither_exec": 33.5,
+        "lost_fill_vol_sol": 568.6,
+        "newly_filled_vol_sol": 24.24
+      },
+      "net_lost_fill_volume_all_users_sol": 1463.37,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 63.76,
+        "c_miss_0.5pct": 56.44,
+        "c_miss_1.0pct": 49.12,
+        "c_miss_2.0pct": 34.49,
+        "c_miss_5.0pct": -9.41
+      }
+    },
+    "Jitter_Avg_50ms_gauss_50ms": {
+      "incremental_attack_harm_sol": 142.6918,
+      "attack_harm_reduction_pct_ci95": [
+        17.53,
+        14.03,
+        21.6
+      ],
+      "common_sample_attack_harm_reduction_pct": 16.15,
+      "attacker_profit_sol": 132.08,
+      "ord_fail_all_pct": 9.51,
+      "ord_fail_explicit_limit_pct": 9.51,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 27.27,
+        "ordinary_filled_both_gain_sol": -16.53,
+        "total_filled_both_gain_sol_ci95": [
+          10.73,
+          -3.81,
+          28.98
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          13.8,
+          -1.14,
+          33.84
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1385.9,
+        "r0_only_lost_fills": 58.1,
+        "rule_only_newly_filled": 31.8,
+        "neither_exec": 31.2,
+        "lost_fill_vol_sol": 91.16,
+        "newly_filled_vol_sol": 34.02
+      },
+      "net_lost_fill_volume_all_users_sol": 553.33,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 10.73,
+        "c_miss_0.5pct": 7.97,
+        "c_miss_1.0pct": 5.2,
+        "c_miss_2.0pct": -0.33,
+        "c_miss_5.0pct": -16.93
+      }
+    },
+    "Jitter_FMAMM_200ms_gauss_50ms": {
+      "incremental_attack_harm_sol": 9.5913,
+      "attack_harm_reduction_pct_ci95": [
+        94.46,
+        92.81,
+        96.27
+      ],
+      "common_sample_attack_harm_reduction_pct": 94.09,
+      "attacker_profit_sol": 12.07,
+      "ord_fail_all_pct": 11.5,
+      "ord_fail_explicit_limit_pct": 11.5,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 129.25,
+        "ordinary_filled_both_gain_sol": -27.43,
+        "total_filled_both_gain_sol_ci95": [
+          101.82,
+          57.16,
+          164.27
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          136.0,
+          79.41,
+          213.61
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1254.3,
+        "r0_only_lost_fills": 189.7,
+        "rule_only_newly_filled": 27.4,
+        "neither_exec": 35.6,
+        "lost_fill_vol_sol": 594.92,
+        "newly_filled_vol_sol": 23.46
+      },
+      "net_lost_fill_volume_all_users_sol": 1311.35,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 101.82,
+        "c_miss_0.5pct": 95.26,
+        "c_miss_1.0pct": 88.71,
+        "c_miss_2.0pct": 75.59,
+        "c_miss_5.0pct": 36.25
+      }
+    },
+    "Jitter_Avg_200ms_gauss_50ms": {
+      "incremental_attack_harm_sol": 125.9215,
+      "attack_harm_reduction_pct_ci95": [
+        27.22,
+        22.82,
+        32.09
+      ],
+      "common_sample_attack_harm_reduction_pct": 25.98,
+      "attacker_profit_sol": 128.1,
+      "ord_fail_all_pct": 11.2,
+      "ord_fail_explicit_limit_pct": 11.2,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 43.45,
+        "ordinary_filled_both_gain_sol": -24.12,
+        "total_filled_both_gain_sol_ci95": [
+          19.33,
+          0.13,
+          37.28
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          22.99,
+          3.96,
+          40.82
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1381.1,
+        "r0_only_lost_fills": 62.9,
+        "rule_only_newly_filled": 22.0,
+        "neither_exec": 41.0,
+        "lost_fill_vol_sol": 107.98,
+        "newly_filled_vol_sol": 19.25
+      },
+      "net_lost_fill_volume_all_users_sol": 616.1,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 19.33,
+        "c_miss_0.5pct": 16.25,
+        "c_miss_1.0pct": 13.17,
+        "c_miss_2.0pct": 7.01,
+        "c_miss_5.0pct": -11.47
+      }
+    },
+    "Jitter_FMAMM_50ms_gauss_100ms": {
+      "incremental_attack_harm_sol": 12.6953,
+      "attack_harm_reduction_pct_ci95": [
+        92.66,
+        91.37,
+        93.9
+      ],
+      "common_sample_attack_harm_reduction_pct": 92.28,
+      "attacker_profit_sol": 11.59,
+      "ord_fail_all_pct": 12.2,
+      "ord_fail_explicit_limit_pct": 12.2,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 126.33,
+        "ordinary_filled_both_gain_sol": -69.24,
+        "total_filled_both_gain_sol_ci95": [
+          57.09,
+          6.02,
+          124.58
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          91.09,
+          32.09,
+          174.47
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1261.3,
+        "r0_only_lost_fills": 182.7,
+        "rule_only_newly_filled": 31.8,
+        "neither_exec": 31.2,
+        "lost_fill_vol_sol": 574.25,
+        "newly_filled_vol_sol": 28.12
+      },
+      "net_lost_fill_volume_all_users_sol": 1517.27,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 57.09,
+        "c_miss_0.5pct": 49.5,
+        "c_miss_1.0pct": 41.92,
+        "c_miss_2.0pct": 26.74,
+        "c_miss_5.0pct": -18.77
+      }
+    },
+    "Jitter_Avg_50ms_gauss_100ms": {
+      "incremental_attack_harm_sol": 142.2676,
+      "attack_harm_reduction_pct_ci95": [
+        17.78,
+        14.41,
+        21.88
+      ],
+      "common_sample_attack_harm_reduction_pct": 16.11,
+      "attacker_profit_sol": 136.68,
+      "ord_fail_all_pct": 9.87,
+      "ord_fail_explicit_limit_pct": 9.87,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 27.6,
+        "ordinary_filled_both_gain_sol": -24.53,
+        "total_filled_both_gain_sol_ci95": [
+          3.07,
+          -15.44,
+          20.99
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          6.23,
+          -12.04,
+          25.72
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1377.8,
+        "r0_only_lost_fills": 66.2,
+        "rule_only_newly_filled": 34.4,
+        "neither_exec": 28.6,
+        "lost_fill_vol_sol": 101.55,
+        "newly_filled_vol_sol": 37.32
+      },
+      "net_lost_fill_volume_all_users_sol": 578.84,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 3.07,
+        "c_miss_0.5pct": 0.17,
+        "c_miss_1.0pct": -2.72,
+        "c_miss_2.0pct": -8.51,
+        "c_miss_5.0pct": -25.88
+      }
+    },
+    "Jitter_FMAMM_200ms_gauss_100ms": {
+      "incremental_attack_harm_sol": 9.2275,
+      "attack_harm_reduction_pct_ci95": [
+        94.67,
+        93.13,
+        96.22
+      ],
+      "common_sample_attack_harm_reduction_pct": 94.3,
+      "attacker_profit_sol": 11.92,
+      "ord_fail_all_pct": 12.22,
+      "ord_fail_explicit_limit_pct": 12.22,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 129.1,
+        "ordinary_filled_both_gain_sol": -33.63,
+        "total_filled_both_gain_sol_ci95": [
+          95.47,
+          52.64,
+          155.11
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          130.17,
+          75.58,
+          205.78
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1251.5,
+        "r0_only_lost_fills": 192.5,
+        "rule_only_newly_filled": 27.2,
+        "neither_exec": 35.8,
+        "lost_fill_vol_sol": 597.48,
+        "newly_filled_vol_sol": 23.67
+      },
+      "net_lost_fill_volume_all_users_sol": 1394.31,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 95.47,
+        "c_miss_0.5pct": 88.5,
+        "c_miss_1.0pct": 81.53,
+        "c_miss_2.0pct": 67.59,
+        "c_miss_5.0pct": 25.76
+      }
+    },
+    "Jitter_Avg_200ms_gauss_100ms": {
+      "incremental_attack_harm_sol": 124.5936,
+      "attack_harm_reduction_pct_ci95": [
+        27.99,
+        23.95,
+        32.79
+      ],
+      "common_sample_attack_harm_reduction_pct": 26.62,
+      "attacker_profit_sol": 127.81,
+      "ord_fail_all_pct": 11.31,
+      "ord_fail_explicit_limit_pct": 11.31,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 44.4,
+        "ordinary_filled_both_gain_sol": -26.46,
+        "total_filled_both_gain_sol_ci95": [
+          17.95,
+          0.95,
+          33.98
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          21.98,
+          5.27,
+          38.3
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1376.2,
+        "r0_only_lost_fills": 67.8,
+        "rule_only_newly_filled": 22.7,
+        "neither_exec": 40.3,
+        "lost_fill_vol_sol": 119.77,
+        "newly_filled_vol_sol": 20.95
+      },
+      "net_lost_fill_volume_all_users_sol": 628.7,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 17.95,
+        "c_miss_0.5pct": 14.8,
+        "c_miss_1.0pct": 11.66,
+        "c_miss_2.0pct": 5.37,
+        "c_miss_5.0pct": -13.49
+      }
+    },
+    "Jitter_FMAMM_50ms_uniform_400ms": {
+      "incremental_attack_harm_sol": 14.8438,
+      "attack_harm_reduction_pct_ci95": [
+        91.42,
+        89.57,
+        93.05
+      ],
+      "common_sample_attack_harm_reduction_pct": 90.95,
+      "attacker_profit_sol": 12.32,
+      "ord_fail_all_pct": 13.21,
+      "ord_fail_explicit_limit_pct": 13.21,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 126.0,
+        "ordinary_filled_both_gain_sol": -81.53,
+        "total_filled_both_gain_sol_ci95": [
+          44.47,
+          -11.36,
+          114.52
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          76.65,
+          14.22,
+          158.38
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1245.2,
+        "r0_only_lost_fills": 198.8,
+        "rule_only_newly_filled": 30.4,
+        "neither_exec": 32.6,
+        "lost_fill_vol_sol": 597.79,
+        "newly_filled_vol_sol": 29.06
+      },
+      "net_lost_fill_volume_all_users_sol": 1622.03,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 44.47,
+        "c_miss_0.5pct": 36.36,
+        "c_miss_1.0pct": 28.25,
+        "c_miss_2.0pct": 12.03,
+        "c_miss_5.0pct": -36.63
+      }
+    },
+    "Jitter_Avg_50ms_uniform_400ms": {
+      "incremental_attack_harm_sol": 144.3237,
+      "attack_harm_reduction_pct_ci95": [
+        16.59,
+        13.12,
+        21.31
+      ],
+      "common_sample_attack_harm_reduction_pct": 14.39,
+      "attacker_profit_sol": 146.86,
+      "ord_fail_all_pct": 10.88,
+      "ord_fail_explicit_limit_pct": 10.88,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 25.32,
+        "ordinary_filled_both_gain_sol": -29.51,
+        "total_filled_both_gain_sol_ci95": [
+          -4.19,
+          -36.55,
+          33.12
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          -0.81,
+          -32.03,
+          37.38
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1357.4,
+        "r0_only_lost_fills": 86.6,
+        "rule_only_newly_filled": 31.2,
+        "neither_exec": 31.8,
+        "lost_fill_vol_sol": 129.15,
+        "newly_filled_vol_sol": 32.71
+      },
+      "net_lost_fill_volume_all_users_sol": 740.09,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": -4.19,
+        "c_miss_0.5pct": -7.89,
+        "c_miss_1.0pct": -11.59,
+        "c_miss_2.0pct": -18.99,
+        "c_miss_5.0pct": -41.19
+      }
+    },
+    "Jitter_FMAMM_200ms_uniform_400ms": {
+      "incremental_attack_harm_sol": 8.8853,
+      "attack_harm_reduction_pct_ci95": [
+        94.86,
+        93.93,
+        95.72
+      ],
+      "common_sample_attack_harm_reduction_pct": 94.56,
+      "attacker_profit_sol": 12.48,
+      "ord_fail_all_pct": 13.63,
+      "ord_fail_explicit_limit_pct": 13.63,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 130.44,
+        "ordinary_filled_both_gain_sol": -38.51,
+        "total_filled_both_gain_sol_ci95": [
+          91.93,
+          45.25,
+          160.81
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          125.63,
+          67.67,
+          206.84
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1239.9,
+        "r0_only_lost_fills": 204.1,
+        "rule_only_newly_filled": 28.0,
+        "neither_exec": 35.0,
+        "lost_fill_vol_sol": 616.01,
+        "newly_filled_vol_sol": 24.85
+      },
+      "net_lost_fill_volume_all_users_sol": 1520.15,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 91.93,
+        "c_miss_0.5pct": 84.33,
+        "c_miss_1.0pct": 76.73,
+        "c_miss_2.0pct": 61.53,
+        "c_miss_5.0pct": 15.92
+      }
+    },
+    "Jitter_Avg_200ms_uniform_400ms": {
+      "incremental_attack_harm_sol": 122.3576,
+      "attack_harm_reduction_pct_ci95": [
+        29.28,
+        26.19,
+        33.78
+      ],
+      "common_sample_attack_harm_reduction_pct": 27.54,
+      "attacker_profit_sol": 132.28,
+      "ord_fail_all_pct": 12.1,
+      "ord_fail_explicit_limit_pct": 12.1,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 46.73,
+        "ordinary_filled_both_gain_sol": -34.2,
+        "total_filled_both_gain_sol_ci95": [
+          12.53,
+          -9.4,
+          31.44
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          16.47,
+          -3.61,
+          34.75
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1360.8,
+        "r0_only_lost_fills": 83.2,
+        "rule_only_newly_filled": 26.0,
+        "neither_exec": 37.0,
+        "lost_fill_vol_sol": 150.64,
+        "newly_filled_vol_sol": 27.34
+      },
+      "net_lost_fill_volume_all_users_sol": 724.99,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 12.53,
+        "c_miss_0.5pct": 8.9,
+        "c_miss_1.0pct": 5.28,
+        "c_miss_2.0pct": -1.97,
+        "c_miss_5.0pct": -23.72
+      }
+    },
+    "CrossSlot_FMAMM_400ms_no_drift_monop": {
+      "incremental_attack_harm_sol": 17.0665,
+      "attack_harm_reduction_pct_ci95": [
+        90.14,
+        88.23,
+        92.23
+      ],
+      "common_sample_attack_harm_reduction_pct": 89.53,
+      "attacker_profit_sol": 13.59,
+      "ord_fail_all_pct": 11.85,
+      "ord_fail_explicit_limit_pct": 11.85,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 123.1,
+        "ordinary_filled_both_gain_sol": -15.1,
+        "total_filled_both_gain_sol_ci95": [
+          108.0,
+          66.01,
+          167.74
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          140.86,
+          86.25,
+          213.31
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1251.0,
+        "r0_only_lost_fills": 193.0,
+        "rule_only_newly_filled": 25.0,
+        "neither_exec": 38.0,
+        "lost_fill_vol_sol": 600.53,
+        "newly_filled_vol_sol": 23.15
+      },
+      "net_lost_fill_volume_all_users_sol": 1257.11,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 108.0,
+        "c_miss_0.5pct": 101.71,
+        "c_miss_1.0pct": 95.43,
+        "c_miss_2.0pct": 82.86,
+        "c_miss_5.0pct": 45.14
+      }
+    },
+    "CrossSlot_FMAMM_400ms_drift_m05_monop": {
+      "incremental_attack_harm_sol": 14.8356,
+      "attack_harm_reduction_pct_ci95": [
+        91.43,
+        89.36,
+        93.44
+      ],
+      "common_sample_attack_harm_reduction_pct": 90.89,
+      "attacker_profit_sol": 11.51,
+      "ord_fail_all_pct": 11.95,
+      "ord_fail_explicit_limit_pct": 11.95,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 125.61,
+        "ordinary_filled_both_gain_sol": -14.93,
+        "total_filled_both_gain_sol_ci95": [
+          110.69,
+          67.86,
+          171.9
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          143.26,
+          88.11,
+          217.18
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1250.0,
+        "r0_only_lost_fills": 194.0,
+        "rule_only_newly_filled": 26.0,
+        "neither_exec": 37.0,
+        "lost_fill_vol_sol": 600.04,
+        "newly_filled_vol_sol": 23.68
+      },
+      "net_lost_fill_volume_all_users_sol": 1264.76,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 110.69,
+        "c_miss_0.5pct": 104.36,
+        "c_miss_1.0pct": 98.04,
+        "c_miss_2.0pct": 85.39,
+        "c_miss_5.0pct": 47.45
+      }
+    },
+    "CrossSlot_FMAMM_400ms_drift_m10_monop": {
+      "incremental_attack_harm_sol": 12.4755,
+      "attack_harm_reduction_pct_ci95": [
+        92.79,
+        91.05,
+        94.5
+      ],
+      "common_sample_attack_harm_reduction_pct": 92.38,
+      "attacker_profit_sol": 9.96,
+      "ord_fail_all_pct": 12.02,
+      "ord_fail_explicit_limit_pct": 12.02,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 128.05,
+        "ordinary_filled_both_gain_sol": -14.64,
+        "total_filled_both_gain_sol_ci95": [
+          113.41,
+          69.07,
+          175.34
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          145.91,
+          89.52,
+          220.48
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1250.0,
+        "r0_only_lost_fills": 194.0,
+        "rule_only_newly_filled": 25.0,
+        "neither_exec": 38.0,
+        "lost_fill_vol_sol": 596.56,
+        "newly_filled_vol_sol": 22.18
+      },
+      "net_lost_fill_volume_all_users_sol": 1266.84,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 113.41,
+        "c_miss_0.5pct": 107.08,
+        "c_miss_1.0pct": 100.74,
+        "c_miss_2.0pct": 88.07,
+        "c_miss_5.0pct": 50.07
+      }
+    },
+    "CrossSlot_FMAMM_400ms_drift_m20_monop": {
+      "incremental_attack_harm_sol": 9.3464,
+      "attack_harm_reduction_pct_ci95": [
+        94.6,
+        93.06,
+        96.01
+      ],
+      "common_sample_attack_harm_reduction_pct": 94.3,
+      "attacker_profit_sol": 7.8,
+      "ord_fail_all_pct": 11.81,
+      "ord_fail_explicit_limit_pct": 11.81,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 130.86,
+        "ordinary_filled_both_gain_sol": -13.64,
+        "total_filled_both_gain_sol_ci95": [
+          117.22,
+          70.92,
+          180.87
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          150.04,
+          91.86,
+          228.82
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1251.0,
+        "r0_only_lost_fills": 193.0,
+        "rule_only_newly_filled": 25.0,
+        "neither_exec": 38.0,
+        "lost_fill_vol_sol": 598.52,
+        "newly_filled_vol_sol": 22.18
+      },
+      "net_lost_fill_volume_all_users_sol": 1257.19,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 117.22,
+        "c_miss_0.5pct": 110.93,
+        "c_miss_1.0pct": 104.64,
+        "c_miss_2.0pct": 92.07,
+        "c_miss_5.0pct": 54.36
+      }
+    },
+    "CrossSlot_FMAMM_400ms_no_drift_arb50": {
+      "incremental_attack_harm_sol": 5.9946,
+      "attack_harm_reduction_pct_ci95": [
+        96.54,
+        95.31,
+        97.62
+      ],
+      "common_sample_attack_harm_reduction_pct": 96.31,
+      "attacker_profit_sol": 2.43,
+      "ord_fail_all_pct": 12.02,
+      "ord_fail_explicit_limit_pct": 12.02,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 133.77,
+        "ordinary_filled_both_gain_sol": -11.04,
+        "total_filled_both_gain_sol_ci95": [
+          122.73,
+          74.39,
+          190.67
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          155.99,
+          95.55,
+          238.76
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1253.0,
+        "r0_only_lost_fills": 191.0,
+        "rule_only_newly_filled": 25.0,
+        "neither_exec": 38.0,
+        "lost_fill_vol_sol": 600.4,
+        "newly_filled_vol_sol": 22.18
+      },
+      "net_lost_fill_volume_all_users_sol": 1303.43,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 122.73,
+        "c_miss_0.5pct": 116.21,
+        "c_miss_1.0pct": 109.7,
+        "c_miss_2.0pct": 96.66,
+        "c_miss_5.0pct": 57.56
+      }
+    },
+    "CrossSlot_Avg_400ms_no_drift_monop": {
+      "incremental_attack_harm_sol": 133.909,
+      "attack_harm_reduction_pct_ci95": [
+        22.61,
+        18.48,
+        27.04
+      ],
+      "common_sample_attack_harm_reduction_pct": 21.05,
+      "attacker_profit_sol": 134.96,
+      "ord_fail_all_pct": 12.22,
+      "ord_fail_explicit_limit_pct": 12.22,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 34.73,
+        "ordinary_filled_both_gain_sol": -17.02,
+        "total_filled_both_gain_sol_ci95": [
+          17.71,
+          1.12,
+          34.31
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          22.09,
+          4.02,
+          38.04
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1363.0,
+        "r0_only_lost_fills": 81.0,
+        "rule_only_newly_filled": 18.0,
+        "neither_exec": 45.0,
+        "lost_fill_vol_sol": 156.91,
+        "newly_filled_vol_sol": 16.97
+      },
+      "net_lost_fill_volume_all_users_sol": 670.95,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 17.71,
+        "c_miss_0.5pct": 14.35,
+        "c_miss_1.0pct": 11.0,
+        "c_miss_2.0pct": 4.29,
+        "c_miss_5.0pct": -15.84
+      }
+    },
+    "CrossSlot_Avg_400ms_drift_m05_monop": {
+      "incremental_attack_harm_sol": 112.2699,
+      "attack_harm_reduction_pct_ci95": [
+        35.11,
+        30.34,
+        40.77
+      ],
+      "common_sample_attack_harm_reduction_pct": 33.96,
+      "attacker_profit_sol": 108.67,
+      "ord_fail_all_pct": 11.74,
+      "ord_fail_explicit_limit_pct": 11.74,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 56.91,
+        "ordinary_filled_both_gain_sol": -17.55,
+        "total_filled_both_gain_sol_ci95": [
+          39.36,
+          18.99,
+          63.13
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          43.21,
+          20.75,
+          68.21
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1371.0,
+        "r0_only_lost_fills": 73.0,
+        "rule_only_newly_filled": 19.0,
+        "neither_exec": 44.0,
+        "lost_fill_vol_sol": 147.89,
+        "newly_filled_vol_sol": 17.49
+      },
+      "net_lost_fill_volume_all_users_sol": 674.37,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 39.36,
+        "c_miss_0.5pct": 35.99,
+        "c_miss_1.0pct": 32.62,
+        "c_miss_2.0pct": 25.87,
+        "c_miss_5.0pct": 5.64
+      }
+    },
+    "CrossSlot_Avg_400ms_drift_m10_monop": {
+      "incremental_attack_harm_sol": 109.7318,
+      "attack_harm_reduction_pct_ci95": [
+        36.58,
+        31.78,
+        42.02
+      ],
+      "common_sample_attack_harm_reduction_pct": 35.46,
+      "attacker_profit_sol": 105.82,
+      "ord_fail_all_pct": 11.61,
+      "ord_fail_explicit_limit_pct": 11.61,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 59.88,
+        "ordinary_filled_both_gain_sol": -15.98,
+        "total_filled_both_gain_sol_ci95": [
+          43.89,
+          21.69,
+          70.99
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          47.31,
+          24.19,
+          75.0
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1371.0,
+        "r0_only_lost_fills": 73.0,
+        "rule_only_newly_filled": 20.0,
+        "neither_exec": 43.0,
+        "lost_fill_vol_sol": 147.89,
+        "newly_filled_vol_sol": 18.28
+      },
+      "net_lost_fill_volume_all_users_sol": 669.54,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 43.89,
+        "c_miss_0.5pct": 40.54,
+        "c_miss_1.0pct": 37.2,
+        "c_miss_2.0pct": 30.5,
+        "c_miss_5.0pct": 10.41
+      }
+    },
+    "CrossSlot_Avg_400ms_drift_m20_monop": {
+      "incremental_attack_harm_sol": 108.262,
+      "attack_harm_reduction_pct_ci95": [
+        37.43,
+        32.7,
+        42.93
+      ],
+      "common_sample_attack_harm_reduction_pct": 36.33,
+      "attacker_profit_sol": 103.53,
+      "ord_fail_all_pct": 11.54,
+      "ord_fail_explicit_limit_pct": 11.54,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 61.34,
+        "ordinary_filled_both_gain_sol": -15.29,
+        "total_filled_both_gain_sol_ci95": [
+          46.06,
+          23.22,
+          74.1
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          49.48,
+          25.4,
+          78.41
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1371.0,
+        "r0_only_lost_fills": 73.0,
+        "rule_only_newly_filled": 20.0,
+        "neither_exec": 43.0,
+        "lost_fill_vol_sol": 147.89,
+        "newly_filled_vol_sol": 18.28
+      },
+      "net_lost_fill_volume_all_users_sol": 668.63,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 46.06,
+        "c_miss_0.5pct": 42.71,
+        "c_miss_1.0pct": 39.37,
+        "c_miss_2.0pct": 32.68,
+        "c_miss_5.0pct": 12.62
+      }
+    },
+    "CrossSlot_Avg_400ms_no_drift_arb50": {
+      "incremental_attack_harm_sol": 28.705,
+      "attack_harm_reduction_pct_ci95": [
+        83.41,
+        80.39,
+        86.16
+      ],
+      "common_sample_attack_harm_reduction_pct": 83.37,
+      "attacker_profit_sol": 13.86,
+      "ord_fail_all_pct": 8.59,
+      "ord_fail_explicit_limit_pct": 8.59,
+      "common_baseline_r0_user_gain": {
+        "victim_filled_both_gain_sol": 142.84,
+        "ordinary_filled_both_gain_sol": 1.0,
+        "total_filled_both_gain_sol_ci95": [
+          143.84,
+          89.63,
+          219.43
+        ],
+        "legacy_harm_saved_plus_ord_gain_ci95": [
+          145.32,
+          90.86,
+          216.22
+        ]
+      },
+      "victim_execution_transitions": {
+        "both_exec": 1398.0,
+        "r0_only_lost_fills": 46.0,
+        "rule_only_newly_filled": 22.0,
+        "neither_exec": 41.0,
+        "lost_fill_vol_sol": 92.54,
+        "newly_filled_vol_sol": 18.33
+      },
+      "net_lost_fill_volume_all_users_sol": 548.79,
+      "opportunity_cost_adjusted_welfare_sol": {
+        "c_miss_0.0pct": 143.84,
+        "c_miss_0.5pct": 141.09,
+        "c_miss_1.0pct": 138.35,
+        "c_miss_2.0pct": 132.86,
+        "c_miss_5.0pct": 116.4
+      }
+    }
+  }
+}

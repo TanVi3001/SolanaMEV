@@ -160,7 +160,7 @@ def reproduce_tables_viii_ix() -> list[str]:
     g1r = gc["g1_dense_scale_grid_audit"]["scenario_b_rules"]
     g2c = gc["g2_writelock_cu_and_copy_cap_audit"]["solana_12m_cu_writelock_regimes"]
     lines.append(
-        f"- Dense 101-pt [0,16] scale-grid audit (Prop. 2): R0 profit +{gc['g1_dense_scale_grid_audit']['r0_scenario_b']['profit_rel_change_pct']:.2f}%, "
+        f"- Dense 101-pt [0,16] scale-grid audit (Remark 2): R0 profit +{gc['g1_dense_scale_grid_audit']['r0_scenario_b']['profit_rel_change_pct']:.2f}%, "
         f"R1_single={g1r['R1_single']['dense101']['reduction_pct']:.1f}% ({g1r['R1_single']['diff_red_pp']:+.2f} pp), "
         f"R1_spam={g1r['R1_spam']['dense101']['reduction_pct']:.1f}% ({g1r['R1_spam']['diff_red_pp']:+.2f} pp), "
         f"R2_400ms={g1r['R2_400ms']['dense101']['reduction_pct']:.1f}% ({g1r['R2_400ms']['diff_red_pp']:+.2f} pp), "
@@ -384,6 +384,24 @@ def reproduce_v6_audits() -> list[str]:
             f"FM-AMM 400ms={fm['attack_harm_reduction_pct_ci95'][0]:.2f}% (Gain {fm['common_baseline_r0_user_gain']['total_filled_both_gain_sol_ci95'][0]:+.2f}, c_miss 2%={fm['opportunity_cost_adjusted_welfare_sol']['c_miss_2.0pct']:+.2f}); "
             f"Avg+arb={arb['attack_harm_reduction_pct_ci95'][0]:.2f}% (Gain {arb['common_baseline_r0_user_gain']['total_filled_both_gain_sol_ci95'][0]:+.2f})."
         )
+    st6 = load_json("v6-20270101/rq3_v6_stress_common_baseline.json")["rules"]
+    j200 = st6["Jitter_FMAMM_200ms_uniform_400ms"]
+    cs0 = st6["CrossSlot_FMAMM_400ms_no_drift_monop"]
+    csa = st6["CrossSlot_Avg_400ms_no_drift_monop"]
+    lines.append(
+        f"- RQ3 v6 Stress Common-Baseline (Sc.B): Jitter Unif FM-AMM 200ms={j200['attack_harm_reduction_pct_ci95'][0]:.2f}% "
+        f"(Gain {j200['common_baseline_r0_user_gain']['total_filled_both_gain_sol_ci95'][0]:+.2f}, c2%={j200['opportunity_cost_adjusted_welfare_sol']['c_miss_2.0pct']:+.2f}); "
+        f"Cross-slot FM-AMM 400ms={cs0['attack_harm_reduction_pct_ci95'][0]:.2f}% (Gain {cs0['common_baseline_r0_user_gain']['total_filled_both_gain_sol_ci95']}, c2%={cs0['opportunity_cost_adjusted_welfare_sol']['c_miss_2.0pct']:+.2f}) "
+        f"vs Avg={csa['attack_harm_reduction_pct_ci95'][0]:.2f}% (Gain {csa['common_baseline_r0_user_gain']['total_filled_both_gain_sol_ci95'][0]:+.2f})."
+    )
+    oos6 = load_json("v6-20270101/rq3_v6_outofsample_policy.json")["rules"]
+    r1o, r4o, avo = oos6["R1"], oos6["R4"], oos6["R2_Avg"]
+    lines.append(
+        f"- RQ3 v6 Out-of-Sample Policy Learning (632 train -> 633 test, Sc.B): "
+        f"R1 past-global red={r1o['regimes_on_633_test']['I_past_global']['victim_red_pct']:.2f}% (Pi={r1o['regimes_on_633_test']['I_past_global']['attacker_profit_sol']:.2f} vs full {r1o['regimes_on_633_test']['I_full_oracle_case']['attacker_profit_sol']:.2f} SOL, {r1o['value_of_case_specific_info_sol']['past_global_retained_share_pct']:.1f}% retained); "
+        f"R4 past-global red={r4o['regimes_on_633_test']['I_past_global']['victim_red_pct']:.2f}% (Pi={r4o['regimes_on_633_test']['I_past_global']['attacker_profit_sol']:.2f} vs {r4o['regimes_on_633_test']['I_full_oracle_case']['attacker_profit_sol']:.2f}, {r4o['value_of_case_specific_info_sol']['past_global_retained_share_pct']:.1f}%); "
+        f"Avg-FBA past-global red={avo['regimes_on_633_test']['I_past_global']['victim_red_pct']:.2f}% (Pi={avo['regimes_on_633_test']['I_past_global']['attacker_profit_sol']:.2f} vs {avo['regimes_on_633_test']['I_full_oracle_case']['attacker_profit_sol']:.2f}); FM-AMM=100.0% / 0.00 SOL."
+    )
     hp1 = q6["hardplus_ln1p_3bin_common"]["models"]
     hp2 = q6["hardplus_log10_4bin_common"]["models"]
     b01 = q6["screening_8_83m_paired_comparison"]["budgets"]["top_0.01pct"]
@@ -398,6 +416,49 @@ def reproduce_v6_audits() -> list[str]:
         f"Rolling cutoffs emerging W@1 (cl.ctx): 810={100*rc['cutoff_810']['models']['gbdt_cl_ctx_40']['unseen_emerging_only']['ties_as_misses']['W_hit1']:.1f}%, "
         f"849={100*rc['cutoff_849']['models']['gbdt_cl_ctx_40']['unseen_emerging_only']['ties_as_misses']['W_hit1']:.1f}%, "
         f"880={100*rc['cutoff_880']['models']['gbdt_cl_ctx_40']['unseen_emerging_only']['ties_as_misses']['W_hit1']:.1f}%."
+    )
+    wb = load_json("v6-20270101/workstation_repro_bench_v6.json")
+    lines.append(
+        f"- Local workstation single-pass benchmark ({wb['host']['cpu_physical']} physical cores, {wb['host']['total_ram_gib']} GiB RAM): "
+        f"{len(wb['stages'])} stages completed in {wb['total_wall_s']:.2f} s wall-clock, max peak RSS={wb['max_stage_peak_rss_mib']:.2f} MiB "
+        f"({wb['max_stage_peak_rss_gib']:.3f} GiB)."
+    )
+    bl80 = load_json("v6-20270101/samepool_blind_80_results.json")
+    lines.append(
+        f"- RQ1 v6.1 Same-pool cross-regime blinded audit (N=80, key SHA-256 verified): "
+        f"3-class {bl80['overall_80']['kappa_3class']['raw_agree']} kappa={bl80['overall_80']['kappa_3class']['kappa']:.3f} {bl80['overall_80']['kappa_3class']['ci95']}, "
+        f"binary kappa={bl80['overall_80']['kappa_binary_decided']['kappa']:.3f}; "
+        f"Early HT TP={bl80['arms']['A1_early_ht_population_weighted']['ht_unanimous_tp_pct']:.2f}% unan ({bl80['arms']['A1_early_ht_population_weighted']['ht_a2_tp_pct']:.2f}%-{bl80['arms']['A1_early_ht_population_weighted']['ht_a1_tp_pct']:.2f}%) "
+        f"vs. Late HT TP={bl80['arms']['B1_late_ht_population_weighted']['ht_unanimous_tp_pct']:.2f}%-{bl80['arms']['B1_late_ht_population_weighted']['ht_a1_tp_pct']:.2f}% "
+        f"(BAM=1 {bl80['arms']['B1_late_BAM1_ht_weighted']['ht_unanimous_tp_pct']:.2f}% vs. BAM=0 {bl80['arms']['B1_late_BAM0_ht_weighted']['ht_unanimous_tp_pct']:.2f}%-{bl80['arms']['B1_late_BAM0_ht_weighted']['ht_a1_tp_pct']:.2f}%); "
+        f"controls rejected: Late {bl80['arms']['B2_late_samepool_ctrl_20']['unanimous_neg']}/20, Early {bl80['arms']['A2_early_samepool_ctrl_20']['unanimous_neg']}/20."
+    )
+    cmp9 = load_json("v6-20270101/rq1_v6_compare_liu_heimbach_946_990.json")
+    dis3 = load_json("v6-20270101/disagree_946_990_results.json")
+    wp = cmp9["within_slot_order_permutation_25draws"]
+    lines.append(
+        f"- RQ1 v6.1 Overlap comparator audit (epochs 946-990, {cmp9['clusters_scanned']} clusters, {cmp9['interior_swaps']:,} swaps): "
+        f"25-draw within-slot ratios: SolMEV={wp['solmev_strict_inslot']['obs_over_perm']:.2f}x, Liu P2={wp['liu_p2_scaled_inslot']['obs_over_perm']:.2f}x, "
+        f"Heimbach H3={wp['heim_h3_scaled_inslot']['obs_over_perm']:.2f}x (all FAIL) vs. Heimbach Tight T={wp['heim_h1_tight_T']['obs']}/{wp['heim_h1_tight_T']['perm_mean']:.2f}={wp['heim_h1_tight_T']['obs_over_perm']:.2f}x (PASS); "
+        f"Blinded N=30 disagreements: in-slot {dis3['by_slot_span']['in_slot_span0']['unanimous_neg']}/10 unan reject, cross-slot {dis3['by_slot_span']['cross_slot_span_gt0']['unanimous_pos']}/20 unan pos (kappa={dis3['overall_30']['kappa_3class']['kappa']:.3f})."
+    )
+    b01 = load_json("v6-20270101/rq2_v6_bam_stratified_b0_b1.json")
+    p_tr = b01["panels"]["trillium_145ep_vote_fe"]
+    p_pd = b01["panels"]["onchain_pda_964_1084"]
+    cov = b01["confirmatory_tight_span_coverage_by_bam_and_venue"]
+    lines.append(
+        f"- RQ2 v6.1 BAM-stratified b0/b1 & tight split: FE perm b1/b0 Trillium={p_tr['fe_poisson_permuted_background_b1_over_b0']['b1_over_b0_fe']:.3f} "
+        f"(p={p_tr['fe_poisson_permuted_background_b1_over_b0']['p_h0_b1_eq_b0']:.3f}), PDA={p_pd['fe_poisson_permuted_background_b1_over_b0']['b1_over_b0_fe']:.3f} "
+        f"(p={p_pd['fe_poisson_permuted_background_b1_over_b0']['p_h0_b1_eq_b0']:.3f}); "
+        f"tight tx_span=2: BAM=0 {cov['by_trillium_bam']['BAM_0']['tight_span2']}/483 (6.83%) vs. BAM=1 {cov['by_trillium_bam']['BAM_1']['tight_span2']}/266 (0.38%, Fisher p={cov['fisher_tight_share_bam1_vs_bam0_p']})."
+    )
+    sl6 = load_json("v6-20270101/rq2_v6_slippage_coverage_and_controls.json")
+    lines.append(
+        f"- RQ2 v6.1 Confirmatory RPC slippage (tx v1, 379/379 found): BAM decode balance p={sl6['coverage_and_balance']['by_bam_status']['decode_rate_balance_p']:.3f}; "
+        f"tight={sl6['victim_slippage_proximity']['tight_span2_0_5pct']['pct']:.2f}% ({sl6['victim_slippage_proximity']['tight_span2_0_5pct']['hits']}/{sl6['victim_slippage_proximity']['tight_span2_0_5pct']['n']}), "
+        f"wide={sl6['victim_slippage_proximity']['wide_span3p_0_5pct']['pct']:.2f}% ({sl6['victim_slippage_proximity']['wide_span3p_0_5pct']['hits']}/{sl6['victim_slippage_proximity']['wide_span3p_0_5pct']['n']}, "
+        f"p={sl6['contemporary_post940_nonvictim_controls']['fisher_wide_vs_contemp_nv_p']:.3f} vs. contemp non-victims {sl6['contemporary_post940_nonvictim_controls']['within_0_5pct']['hits']}/{sl6['contemporary_post940_nonvictim_controls']['within_0_5pct']['n']}={sl6['contemporary_post940_nonvictim_controls']['within_0_5pct']['pct']:.2f}%); "
+        f"HT={sl6['victim_slippage_proximity']['overall_ht_poststrat_0_5pct']:.2f}%, rho_slip={100*sl6['contemporary_post940_nonvictim_controls']['mixture_implied_rho_slip_contemporary_nv']:.2f}%."
     )
     return lines
 

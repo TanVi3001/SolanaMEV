@@ -626,6 +626,12 @@ def plot_fig6() -> None:
 
 
 def main() -> int:
+    global FIG_DIR
+    import argparse
+    ap = argparse.ArgumentParser(description="Generate Figs. 3, 4, 5, 6 IEEE TDSC vector PDFs.")
+    ap.add_argument("--out-dir", type=pathlib.Path, default=FIG_DIR, help="Output directory for generated PDFs")
+    args = ap.parse_args()
+    FIG_DIR = args.out_dir
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     plot_fig3()
     plot_fig4()

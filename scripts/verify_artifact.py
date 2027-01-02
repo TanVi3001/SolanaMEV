@@ -3,9 +3,9 @@
 
 Checks:
 1. Frozen RQ2 and supplementary code hashes (CODE.sha256).
-2. Presence of all 15 pipeline scripts referenced in Appendix B.
+2. Presence of all 80 pipeline, audit, fixture, benchmark, and sampling-frame artifacts referenced in Supplemental Section S.2.
 3. Manuscript file integrity against paper/SHA256SUMS.txt.
-4. Locked early-sample evidence SHA256SUMS (jobs 469857, 469188, 469189).
+4. Locked evidence SHA256SUMS across all 11 evidence directories.
 """
 
 from __future__ import annotations
@@ -42,7 +42,14 @@ APPENDIX_B_SCRIPTS = [
     "validation/rq1_tier_a_p09_p10_audit.py",
     "validation/rq1_jito_txspan_audit_v5.py",
     "validation/rq1_v6_jito_and_boundary_ci.py",
+    "validation/rq1_v6_build_samepool_blind80.py",
+    "validation/rq1_v6_export_samepool_excel.py",
+    "validation/rq1_v6_score_samepool_blind80.py",
+    "validation/rq1_v6_compare_liu_heimbach_946_990.py",
+    "validation/rq1_v6_export_disagree_excel.py",
+    "validation/rq1_v6_score_disagree30.py",
     "validation/rq2_confirmatory_slippage_v5.py",
+    "validation/rq2_v6_slippage_coverage_and_controls.py",
     "validation/v53_closure_microaudits.py",
     "causal/rq2_confirm_v2_audit.py",
     "causal/rq2_local_sa_fig3_v2.py",
@@ -59,6 +66,7 @@ APPENDIX_B_SCRIPTS = [
     "causal/rq2_simd_exogenous_v5.py",
     "causal/rq2_confirmatory_tp_profile_v5.py",
     "causal/rq2_v6_bam_audit.py",
+    "causal/rq2_v6_bam_stratified_b0_b1.py",
     "causal/rq2_v6_simd_sensitivity.py",
     "causal/export_simd_epoch_series.py",
     "replay/m6_replay_v2.py",
@@ -69,6 +77,8 @@ APPENDIX_B_SCRIPTS = [
     "replay/m6_replay_v4_fmamm_200ms.py",
     "replay/m6_replay_v5_welfare_jitter_fees.py",
     "replay/m6_replay_v6_unified_welfare.py",
+    "replay/m6_replay_v6_stress_common_baseline.py",
+    "replay/m6_replay_v6_outofsample_policy.py",
     "fingerprint/m5v2_wave3_audit.py",
     "fingerprint/hpc_2_fast_split.py",
     "fingerprint/hpc2_ext_oof_export.py",
@@ -147,9 +157,15 @@ def main() -> int:
         "scripts/reproduce_tables.py",
         "scripts/reproduce_fixture.py",
         "scripts/plot_paper_figures.py",
+        "scripts/benchmark_workstation_repro.py",
         "fixtures/v6_mini_fixture/rq2_mini_panel_deid.csv",
         "fixtures/v6_mini_fixture/rq3_mini_rebuilt_deid.jsonl",
+        "fixtures/v6_mini_fixture/rq4_mini_sets_deid.json",
         "research/solana/pipeline/configs/rq2-20261213/rq2_confirm_realized_windows_10k.csv.gz",
+        "research/solana/pipeline/configs/m2-02/tier-b-bam-122026-source-windows.json",
+        "research/solana/pipeline/configs/m2-02/tier-b-ext-20261213-source-windows.json",
+        "research/solana/pipeline/configs/rq2-20261213/rq2-confirm-source-windows.json",
+        "research/solana/pipeline/configs/early-20261215/early-source-windows.json",
     ):
         if not (REPO_ROOT / top_s).exists():
             missing_scripts.append(top_s)
@@ -158,7 +174,7 @@ def main() -> int:
             print(f"  [MISSING] {s}")
         total_fail += len(missing_scripts)
     else:
-        print(f"  [PASS] {len(APPENDIX_B_SCRIPTS) + 6}/{len(APPENDIX_B_SCRIPTS) + 6} scripts, fixtures & sampling frame present")
+        print(f"  [PASS] {len(APPENDIX_B_SCRIPTS) + 12}/{len(APPENDIX_B_SCRIPTS) + 12} scripts, fixtures & sampling frame present")
 
     # 3. Manuscript files in paper/
     print("\n[3/4] Manuscript SHA-256 manifest (paper/SHA256SUMS.txt)")

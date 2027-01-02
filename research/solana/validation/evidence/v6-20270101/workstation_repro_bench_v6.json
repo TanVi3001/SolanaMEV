@@ -1,0 +1,82 @@
+{
+  "version": "workstation-repro-bench-v6-20270101",
+  "host": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "cpu_logical": 12,
+    "cpu_physical": 8,
+    "cpu_model": "12th Gen Intel(R) Core(TM) i5-12450HX",
+    "total_ram_gib": 11.71
+  },
+  "scope_note": "Measured end-to-end single-pass CPU reproduction on a local workstation (verification, bit-exact 10k+2k sampling plan rebuild, RQ1-RQ4 fixture check, Tables VI-XI regeneration, Figs. 3-6 vector rendering, and full 1,265-case RQ3 counterfactual policy replay). Full 10k-cluster confirmatory post-processing from raw Old Faithful CAR archives was separately measured on a 16-CPU, 64-GB Slurm allocation (Table V: 1.72 h, 27.5 CPU-h).",
+  "total_wall_s": 38.163,
+  "max_stage_peak_rss_mib": 114.52,
+  "max_stage_peak_rss_gib": 0.112,
+  "stages": [
+    {
+      "stage": "1_verify_artifact",
+      "command": "C:\\Users\\Le Tan Vi\\AppData\\Local\\Programs\\Python\\Python311\\python.exe scripts/verify_artifact.py",
+      "exit_code": 0,
+      "wall_s": 0.263,
+      "peak_rss_mib": 16.85,
+      "stdout_tail": "OVERALL: ALL CHECKS PASSED (0 failures)"
+    },
+    {
+      "stage": "2_build_10k_confirm_plan",
+      "command": "C:\\Users\\Le Tan Vi\\AppData\\Local\\Programs\\Python\\Python311\\python.exe research/solana/jobs/build_rq2_confirm_plan.py",
+      "exit_code": 0,
+      "wall_s": 0.728,
+      "peak_rss_mib": 40.29,
+      "stdout_tail": "10000 {'pre': {'epochs_available': 24, 'epochs_missing': [], 'clusters': 2000}, 'post': {'epochs_available': 121, 'epochs_missing': [], 'clusters': 8000}}",
+      "sha256_verified": "8777c1700df85f7eb9be7a1b31f6fbc82105e149d8d1336875116cf211dd02ce"
+    },
+    {
+      "stage": "3_build_2k_early_plan",
+      "command": "C:\\Users\\Le Tan Vi\\AppData\\Local\\Programs\\Python\\Python311\\python.exe research/solana/jobs/build_early_plan.py",
+      "exit_code": 0,
+      "wall_s": 0.29,
+      "peak_rss_mib": 24.32,
+      "stdout_tail": "2000 blocks; 179 epochs; 31 epochs with 12",
+      "sha256_verified": "6196fecdf403940c014dacc2fce64478c4dd1f886f7f73bb2db8f9d10b29a7da"
+    },
+    {
+      "stage": "4_reproduce_fixture_rq1_to_rq4",
+      "command": "C:\\Users\\Le Tan Vi\\AppData\\Local\\Programs\\Python\\Python311\\python.exe scripts/reproduce_fixture.py",
+      "exit_code": 0,
+      "wall_s": 0.436,
+      "peak_rss_mib": 30.37,
+      "stdout_tail": "FIXTURE CHECK PASSED."
+    },
+    {
+      "stage": "5_reproduce_tables",
+      "command": "C:\\Users\\Le Tan Vi\\AppData\\Local\\Programs\\Python\\Python311\\python.exe scripts/reproduce_tables.py --out-md C:\\TEMP\\solmev_bench_9_1pt13q\\reproduced_tables.md",
+      "exit_code": 0,
+      "wall_s": 0.128,
+      "peak_rss_mib": 15.86,
+      "stdout_tail": "Wrote reproduced tables -> C:\\TEMP\\solmev_bench_9_1pt13q\\reproduced_tables.md (147 lines)"
+    },
+    {
+      "stage": "6_plot_paper_figures_3_to_6",
+      "command": "C:\\Users\\Le Tan Vi\\AppData\\Local\\Programs\\Python\\Python311\\python.exe scripts/plot_paper_figures.py --out-dir C:\\TEMP\\solmev_bench_9_1pt13q\\figures",
+      "exit_code": 0,
+      "wall_s": 7.792,
+      "peak_rss_mib": 91.12,
+      "stdout_tail": "ALL 4 IEEE TDSC FIGURES GENERATED SUCCESSFULLY.",
+      "pdfs_generated": [
+        "fig3_rq2_bam.pdf",
+        "fig4_rq1_gate_migration.pdf",
+        "fig5_rq2_simd_alpenglow.pdf",
+        "fig6_rq3_pareto.pdf"
+      ]
+    },
+    {
+      "stage": "7_rq3_full_1265_oos_replay",
+      "command": "C:\\Users\\Le Tan Vi\\AppData\\Local\\Programs\\Python\\Python311\\python.exe research/solana/replay/m6_replay_v6_outofsample_policy.py --out C:\\TEMP\\solmev_bench_9_1pt13q\\rq3_oos_bench.json",
+      "exit_code": 0,
+      "wall_s": 28.426,
+      "peak_rss_mib": 114.52,
+      "stdout_tail": "DONE in 28.1s -> C:\\TEMP\\solmev_bench_9_1pt13q\\rq3_oos_bench.json",
+      "r1_past_global_red_pct": 48.36
+    }
+  ]
+}
