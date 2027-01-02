@@ -366,7 +366,7 @@ def plot_fig5() -> None:
     )
     box_b = (
         f"Exog. CEX ($M_{{\\mathrm{{exo}}}}$): {sgn(p_exo)} pp / lag-1 {sgn(p_lag)} pp (Holm $p{{\\leq}}0.0013$)\n"
-        f"Full M2 controls: {sgn(p_m2)} pp/50 ms (n.s., $p{{=}}{p_m2_p:.2f}$)"
+        f"Full M2 controls: {sgn(p_m2)} pp/50 ms (n.s., raw $p{{=}}{p_m2_p:.2f}$)"
     )
     alp_lbl = (
         f"Alpenglow (trend-sensitive):\n"
@@ -609,7 +609,7 @@ def plot_fig6() -> None:
     ax1.set_ylabel("Victim-loss reduction vs. R0 (%) ↑ better", fontsize=8.0)
 
     handles = [
-        Line2D([0], [0], marker="^", color=C_EMERALD, lw=1.35, markersize=5.8, label="FM-AMM FBA [18] (50–400 ms)"),
+        Line2D([0], [0], marker="^", color=C_EMERALD, lw=1.35, markersize=5.8, label="FM-AMM FBA [17] (50–400 ms)"),
         Line2D([0], [0], marker="s", color=C_AMBER, lw=1.25, ls="--", markersize=4.8, label="Avg-price FBA (50–400 ms)"),
         Line2D([0], [0], marker="*", color="none", markerfacecolor="#D4AC0D", markeredgecolor="#5D4037", markersize=8.5, label="Avg-FBA 400 ms + 50% arb."),
         Line2D([0], [0], marker="o", color=C_NAVY, markerfacecolor=C_NAVY, lw=0, markersize=5.4, label="R1 random order"),
