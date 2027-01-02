@@ -192,7 +192,7 @@ def plot_fig3() -> None:
     fig.subplots_adjust(left=0.175, right=0.985, top=0.920, bottom=0.080, hspace=0.68)
 
     out = FIG_DIR / "fig3_rq2_bam.pdf"
-    fig.savefig(out, bbox_inches="tight", pad_inches=0.04)
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.04, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"[OK] Generated {out}")
 
@@ -307,7 +307,7 @@ def plot_fig4() -> None:
              ha="center", va="bottom", fontsize=7.9, color=C_SLATE)
 
     out = FIG_DIR / "fig4_rq1_gate_migration.pdf"
-    fig.savefig(out, bbox_inches="tight", pad_inches=0.04)
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.04, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"[OK] Generated {out}")
 
@@ -479,7 +479,7 @@ def plot_fig5() -> None:
     )
 
     out = FIG_DIR / "fig5_rq2_simd_alpenglow.pdf"
-    fig.savefig(out, bbox_inches="tight", pad_inches=0.05)
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.05, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"[OK] Generated {out}")
 
@@ -625,7 +625,7 @@ def plot_fig6() -> None:
     )
 
     out = FIG_DIR / "fig6_rq3_pareto.pdf"
-    fig.savefig(out, bbox_inches="tight", pad_inches=0.04)
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.04, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"[OK] Generated {out}")
 
